@@ -4330,7 +4330,7 @@ mất ổ lúc 01:59 -&gt; bản dump gần nhất 00:00 -&gt; mất 1 giờ 59 
 mất ổ lúc 09:30 -&gt; bản dump gần nhất 06:00 -&gt; mất 3 giờ 30 phút dữ liệu
 mất ổ lúc 17:45 -&gt; bản dump gần nhất 12:00 -&gt; mất 5 giờ 45 phút dữ liệu
 (giả định bản dump gần nhất chạy xong và còn đọc được)</div>
-<p>Dump dày hơn thì mất ít hơn, nhưng không bao giờ gần bằng không và mỗi lượt đều tốn tải. Muốn RPO nhỏ phải <strong>lưu trữ WAL liên tục</strong> (chép nhật ký ra nơi khác ngay khi sinh ra) cộng một bản chụp nền. Đó là PITR (khôi phục tới một thời điểm) ở bài 15.2, và là thứ operator tự động hoá.</p>
+<p>Dump dày hơn thì mất ít hơn, nhưng không bao giờ gần bằng 0 và mỗi lượt đều tốn tải. Muốn RPO nhỏ phải <strong>lưu trữ WAL liên tục</strong> (chép nhật ký ra nơi khác ngay khi sinh ra) cộng một bản chụp nền. Đó là PITR (khôi phục tới một thời điểm) ở bài 15.2, và là thứ operator tự động hoá.</p>
 <p><strong>Bản chụp nền</strong> (base backup) là bản sao <em>vật lý</em> toàn bộ thư mục dữ liệu của Postgres (thứ <code>pg_basebackup</code> tạo ra), dùng làm mốc để phát lại WAL lên trên. WAL <strong>không</strong> phát lại được lên một tệp <code>pg_dump</code>. Đừng nhầm ba thứ sau:</p>
 <table><thead><tr><th>Tên</th><th>Là gì</th><th>Phát lại WAL lên được?</th></tr></thead><tbody>
 <tr><td>Bản chụp nền (base backup)</td><td>Tệp dữ liệu của cả máy chủ Postgres, chép qua Postgres hoặc công cụ hiểu Postgres</td><td>Được</td></tr>

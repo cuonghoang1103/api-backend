@@ -70,7 +70,7 @@ with Session(engine) as session:
     in_table = session.scalar(select(func.count(Visit.id)))
 print("list:", len(in_memory), "  table:", in_table)
 ` }, lenh: ['uv run pg.py --empty', 'uv run visits.py', 'uv run visits.py', 'uv run visits.py'] }),
-    p('The list begins at zero each time, the table goes on counting. The data are not in your program any more. They are in **another program** that keeps running when yours ends, and yours talks to it over a connection:', 'Lần nào danh sách cũng bắt đầu từ số không, còn bảng thì đếm tiếp. Dữ liệu không còn nằm trong chương trình của bạn nữa. Nó nằm trong **một chương trình khác**, vẫn chạy khi chương trình của bạn đã xong, và hai bên nói chuyện qua một kết nối:'),
+    p('The list begins at zero each time, the table goes on counting. The data are not in your program any more. They are in **another program** that keeps running when yours ends, and yours talks to it over a connection:', 'Lần nào danh sách cũng bắt đầu từ số 0, còn bảng thì đếm tiếp. Dữ liệu không còn nằm trong chương trình của bạn nữa. Nó nằm trong **một chương trình khác**, vẫn chạy khi chương trình của bạn đã xong, và hai bên nói chuyện qua một kết nối:'),
     hinh(`
   your program                    PostgreSQL
  ┌──────────────────────┐        ┌───────────────┐

@@ -526,7 +526,7 @@ GROUP BY u.name ORDER BY u.name;</code></pre>
 <p>Giờ các con số đúng: Cuong có 3 note và 3 bình luận, Minh có 2 note và 0 bình luận (và anh ấy trở lại). <code>count(DISTINCT n.id)</code> bỏ qua bản trùng do fan-out; <code>count(c.id)</code> chỉ đếm bình luận thật (bỏ các NULL mà LEFT JOIN tạo cho Minh). Với tổng (sum), cách sửa tương đương là tổng hợp <em>trước</em> khi join — một truy vấn con ở Chương 7 — để views của mỗi note được cộng một lần, không phải một lần mỗi bình luận.</p>
 
 <h3>Sửa 2: count(cột), không phải count(*), khi một LEFT JOIN có thể sinh NULL</h3>
-<p>Thêm một điểm tinh tế. Để đếm note mỗi user <em>kể cả</em> user bằng không, một LEFT JOIN là đúng — nhưng <code>count(*)</code> sẽ đếm dòng giữ chỗ và báo 1 cho một user không có note. <code>count(n.id)</code> chỉ đếm note thật:</p>
+<p>Thêm một điểm tinh tế. Để đếm note mỗi user <em>kể cả</em> user bằng 0, một LEFT JOIN là đúng — nhưng <code>count(*)</code> sẽ đếm dòng giữ chỗ và báo 1 cho một user không có note. <code>count(n.id)</code> chỉ đếm note thật:</p>
 <pre><code class="language-sql">SELECT u.name, count(n.id) AS notes, count(*) AS rows_star
 FROM app_user u LEFT JOIN note n ON n.user_id = u.id
 GROUP BY u.name ORDER BY notes DESC, u.name;</code></pre>

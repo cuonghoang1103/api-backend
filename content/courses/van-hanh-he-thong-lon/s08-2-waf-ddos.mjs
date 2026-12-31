@@ -96,7 +96,7 @@ scoped origin 4 blocked 2 false_positive 0
 <p>Giả sử có 1.000 lượt gửi hợp lệ, hai mươi lượt bị chặn. Tỉ lệ chặn nhầm trên mẫu là 20 ÷ 1.000 = 2%. Nếu cả hai mươi lượt đều từ một công cụ hỗ trợ người khuyết tật, số chung che mất chuyện cả nhóm không dùng được. So kết quả theo hành trình và loại ứng dụng khách, có kiểm soát quyền riêng tư.</p>
 <p>Phân biệt khớp luật với hành động. Trong chế độ quan sát, hệ thống có thể ghi lượt khớp mà vẫn cho qua. Bạn so quyết định ấy với tập trường hợp bình thường đã biết kết quả trước khi bật chặn.</p>
 <h3>Thử luật với sáu nội dung bình thường</h3>
-<p>Mã Node mở máy chủ tạm trên địa chỉ cục bộ. Bên gửi đưa sáu nội dung nhỏ gồm các byte bằng không. Mã thử biết hai lượt nào cần bị từ chối theo chính sách mẫu. Máy chủ kiểm giới hạn kích thước. Đây là ví dụ đánh giá luật tại máy, chưa đo sức mạng hay thử sản phẩm WAF thật.</p>
+<p>Mã Node mở máy chủ tạm trên địa chỉ cục bộ. Bên gửi đưa sáu nội dung nhỏ gồm các byte bằng 0. Mã thử biết hai lượt nào cần bị từ chối theo chính sách mẫu. Máy chủ kiểm giới hạn kích thước. Đây là ví dụ đánh giá luật tại máy, chưa đo sức mạng hay thử sản phẩm WAF thật.</p>
 <p>Mã chạy ba chế độ gồm quan sát, một giới hạn chung và giới hạn theo đường. Hai biểu mẫu đặt phòng lớn vẫn hợp lệ trong bài này. Máy chủ đếm lượt tới phần đại diện cho máy gốc rồi đóng sau mỗi lần chạy.</p>
 <p>Lưu mã thành <code>waf-ddos.mjs</code> rồi chạy lệnh dưới đây.</p>
 <!-- lab -->

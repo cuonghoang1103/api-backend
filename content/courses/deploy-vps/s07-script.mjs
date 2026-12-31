@@ -2701,7 +2701,7 @@ ${slide('dv-07', 26, 'Symlink đã về, tiến trình thì chưa')}
 <p>Và một tính chất chỉ tồn tại vì các nhánh hỏng đã được chạy: <strong>trap dọn dẹp khôi phục cả TIẾN TRÌNH, không chỉ con trỏ.</strong></p>
 
 <div class="callout ok">
-<p><strong>Bất biến tới tận cùng.</strong> Chạy script hoàn chỉnh ba lần liên tiếp trên cùng một bản: ba lần thành công, không còn thư mục tạm nào sót, và một tệp nhật ký cho mỗi lần chạy. Cái <code>trap don_dep EXIT</code> xoá <code>\$TAM</code> trên MỌI đường đi, thành công hay hỏng — bài 7.2 đo được 5,8 MB rác sau ba lần chạy hỏng khi không có nó, và bằng không khi có.</p>
+<p><strong>Bất biến tới tận cùng.</strong> Chạy script hoàn chỉnh ba lần liên tiếp trên cùng một bản: ba lần thành công, không còn thư mục tạm nào sót, và một tệp nhật ký cho mỗi lần chạy. Cái <code>trap don_dep EXIT</code> xoá <code>\$TAM</code> trên MỌI đường đi, thành công hay hỏng — bài 7.2 đo được 5,8 MB rác sau ba lần chạy hỏng khi không có nó, và bằng 0 khi có.</p>
 </div>
 
 <h3>Ghi lại production đang chạy gì — bằng SHA đã khoá</h3>

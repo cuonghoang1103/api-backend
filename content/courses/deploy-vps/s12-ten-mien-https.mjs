@@ -425,7 +425,7 @@ res : vidu.test.		60	IN	A	203.0.113.20
 api : status: NOERROR</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Máy có thẩm quyền đổi NGAY</span><span class="v">Hai giây sau khi sửa, <code>auth</code> đã trả <code>.20</code>. Ai kiểm bằng cách hỏi máy có thẩm quyền — hoặc có resolver chưa đệm gì — sẽ kết luận "chạy rồi".</span></div>
-  <div class="kv"><span class="k">Resolver giữ IP cũ tới hết TTL còn lại</span><span class="v">Nó đã đệm <code>.10</code> với 46 giây còn lại, và cứ trả cái đó tới khi đếm về không, rồi mới lấy <code>.20</code> với TTL mới 60. Không có gì hỏng cả; TTL hứa đúng điều đó.</span></div>
+  <div class="kv"><span class="k">Resolver giữ IP cũ tới hết TTL còn lại</span><span class="v">Nó đã đệm <code>.10</code> với 46 giây còn lại, và cứ trả cái đó tới khi đếm về 0, rồi mới lấy <code>.20</code> với TTL mới 60. Không có gì hỏng cả; TTL hứa đúng điều đó.</span></div>
   <div class="kv"><span class="k">"Không tồn tại" cũng bị đệm</span><span class="v">Resolver đã bị hỏi <code>api.vidu.test</code> TRƯỚC khi tên đó có. Nó đệm câu NXDOMAIN (không có tên này) trong khoảng bằng trường cuối của SOA — ở đây 30 giây — và cứ nói "không có" sau khi bản ghi đã được tạo. Đó là bộ đệm âm (negative caching, RFC 2308); ở vùng thật trường đó hay là 300–3600 giây.</span></div>
 </div>
 <p>Phóng to các con số lên là thành đúng buổi tối SWP391. Bản ghi A của <code>cuongthai.com</code> có TTL 1200 giây; nhiều nhà DNS mặc định 3600 hoặc hơn. Resolver của trường đang đệm IP cũ; điện thoại dùng 4G của hai bạn trong nhóm hỏi một resolver chưa đệm. Cả hai đều ĐÚNG.</p>

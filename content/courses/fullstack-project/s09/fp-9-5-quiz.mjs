@@ -76,7 +76,7 @@ export default {
          'Disable type checking during the Docker build|||Tắt kiểm kiểu lúc build Docker',
          'Run npm install instead of npm ci|||Chạy npm install thay cho npm ci'],
         1,
-        'EN: npm ls zod showed it belongs only to api. The web imports the contract with import type, so zod never reaches the browser; tsc still needs its declarations. Docker starts from nothing, which makes it a detector for undeclared dependencies.|||VI: npm ls zod cho thấy nó chỉ thuộc api. Web import hợp đồng bằng import type nên zod không tới trình duyệt; tsc vẫn cần khai báo kiểu của nó. Docker bắt đầu từ số không, nên nó là máy dò phụ thuộc chưa khai.'),
+        'EN: npm ls zod showed it belongs only to api. The web imports the contract with import type, so zod never reaches the browser; tsc still needs its declarations. Docker starts from nothing, which makes it a detector for undeclared dependencies.|||VI: npm ls zod cho thấy nó chỉ thuộc api. Web import hợp đồng bằng import type nên zod không tới trình duyệt; tsc vẫn cần khai báo kiểu của nó. Docker bắt đầu từ số 0, nên nó là máy dò phụ thuộc chưa khai.'),
       q('curl -I localhost:41830/khong-co.png returns 200 text/html. You add location ~ \\.[a-zA-Z0-9]+$ { try_files $uri =404; } and now every post image under /chiase/ is 404. Why?|||curl -I localhost:41830/khong-co.png trả 200 text/html. Bạn thêm location ~ \\.[a-zA-Z0-9]+$ { try_files $uri =404; } và giờ mọi ảnh bài viết dưới /chiase/ đều 404. Vì sao?',
         ['The regex outranks the plain prefix|||Regex ưu tiên hơn prefix thường',
          'MinIO rejects the proxied image requests|||MinIO từ chối request ảnh qua proxy',

@@ -14,7 +14,7 @@ const G = walkWf('wf-8-4', 'Relationships and JOINs', 'Quan hệ và JOIN', [
     '<p>Dữ liệu thật không phải một bảng: người dùng viết bài, bài nhận bình luận, bài mang thẻ. Các bảng trỏ vào nhau bằng khoá, và JOIN ghép các mảnh lại thành một kết quả. Bài này phủ những phép nối bạn sẽ viết hằng tuần và cái bẫy hiệu năng mà ORM khiến ta dễ rơi vào.</p>'],
   [2, 'After this lesson you can…',
     '<p>You will be able to explain primary and foreign keys, model one-to-many and many-to-many relationships, choose between INNER and LEFT JOIN, count related rows including zeros, decide what happens when a parent row is deleted, and recognise the N plus one query problem.</p>',
-    '<p>Bạn sẽ giải thích được khoá chính và khoá ngoại, mô hình hoá quan hệ một-nhiều và nhiều-nhiều, chọn giữa INNER và LEFT JOIN, đếm dòng liên quan kể cả số không, quyết định chuyện gì xảy ra khi xoá một dòng cha, và nhận ra vấn đề N cộng một truy vấn.</p>'],
+    '<p>Bạn sẽ giải thích được khoá chính và khoá ngoại, mô hình hoá quan hệ một-nhiều và nhiều-nhiều, chọn giữa INNER và LEFT JOIN, đếm dòng liên quan kể cả số 0, quyết định chuyện gì xảy ra khi xoá một dòng cha, và nhận ra vấn đề N cộng một truy vấn.</p>'],
   [3, 'Keys connect tables',
     '<p>Each post stores the id of its author in user_id: that one number is the whole relationship. One user has many posts; each post has at most one author. A foreign key makes the database check that the number points at a real user.</p>',
     '<p>Mỗi bài lưu id của tác giả trong user_id: một con số đó là toàn bộ quan hệ. Một người dùng có nhiều bài; mỗi bài có nhiều nhất một tác giả. Khoá ngoại khiến CSDL kiểm rằng con số đó trỏ tới một người dùng có thật.</p>'],
@@ -23,7 +23,7 @@ const G = walkWf('wf-8-4', 'Relationships and JOINs', 'Quan hệ và JOIN', [
     '<p>INNER JOIN chỉ giữ dòng có cặp ở cả hai bên, nên bài không có tác giả biến mất. LEFT JOIN giữ mọi dòng của bảng bên trái và điền NULL cho bên thiếu. Hãy chọn bằng câu hỏi: dòng bên trái có thể tồn tại mà không có cặp không?</p>'],
   [5, 'Counting with zeros',
     '<p>"Posts per user" with LEFT JOIN listed An with zero posts. The same query with INNER JOIN silently dropped her. Counting the right side\'s id, not star, is what turns her row into a zero. Joins can also chain: comments, their post and their author in one query.</p>',
-    '<p>"Số bài mỗi người" với LEFT JOIN liệt kê An với không bài. Cùng truy vấn với INNER JOIN lặng lẽ bỏ cô ấy. Đếm id của bên phải, không phải dấu sao, là thứ biến dòng của cô thành số không. Phép nối còn xâu chuỗi được: bình luận, bài của nó và tác giả của nó trong một truy vấn.</p>'],
+    '<p>"Số bài mỗi người" với LEFT JOIN liệt kê An với không bài. Cùng truy vấn với INNER JOIN lặng lẽ bỏ cô ấy. Đếm id của bên phải, không phải dấu sao, là thứ biến dòng của cô thành số 0. Phép nối còn xâu chuỗi được: bình luận, bài của nó và tác giả của nó trong một truy vấn.</p>'],
   [6, 'Many-to-many',
     '<p>A post has many tags and a tag belongs to many posts. Neither table can hold that in one column, so a third table, post_tags, stores pairs of ids. Its composite primary key stops the same pair from being added twice.</p>',
     '<p>Một bài có nhiều thẻ và một thẻ thuộc nhiều bài. Không bảng nào chứa được điều đó trong một cột, nên một bảng thứ ba, post_tags, lưu các cặp id. Khoá chính ghép của nó ngăn cùng một cặp bị thêm hai lần.</p>'],
@@ -164,7 +164,7 @@ ${ra(OUT['_t8/out/joins'])}
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — quên điều kiện ON.</strong> <code>SELECT … FROM posts, users</code> hay một JOIN với ON sai sẽ ghép mọi bài với mọi người dùng: 6 bài × 3 người = 18 dòng vô nghĩa, và trên bảng thật là hàng triệu. Nếu phép nối trả nhiều dòng hơn hẳn mỗi bảng, hãy kiểm mệnh đề ON trước tiên.</p></div>
 
-<h3>Bước 3 — đếm dòng liên quan, kể cả số không</h3>
+<h3>Bước 3 — đếm dòng liên quan, kể cả số 0</h3>
 ${ra(OUT['_t8/out/joins-count'])}
 <p>An chưa viết gì. Với <code>LEFT JOIN</code> cô xuất hiện với 0; với <code>INNER JOIN</code> cô đơn giản là biến mất — một bảng điều khiển dựng trên truy vấn đó sẽ không bao giờ hiện người dùng không hoạt động. Hãy đếm <code>posts.id</code>, không phải <code>*</code>: với dòng của An, LEFT JOIN sinh một dòng có các cột bài là NULL, và <code>count(posts.id)</code> bỏ qua NULL (Bài 8.2), ra 0. Truy vấn thứ ba xâu chuỗi hai phép nối: mỗi bình luận kèm tiêu đề bài và tên người viết.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — WHERE trên bảng bên phải biến LEFT JOIN thành INNER JOIN.</strong> <code>… LEFT JOIN posts ON … WHERE posts.published = 1</code> lại loại An, vì dòng NULL của cô không qua được WHERE. Hãy đặt điều kiện về bảng bên phải vào mệnh đề ON: <code>LEFT JOIN posts ON posts.user_id = users.id AND posts.published = 1</code>.</p></div>

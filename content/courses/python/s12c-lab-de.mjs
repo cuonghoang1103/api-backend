@@ -43,7 +43,7 @@ const B6 = bai({
     h('What comes next', 'Học gì tiếp'),
     ul(['Ready today: [LLM apps](/courses/llm-apps), if your program shall call a language model, and [Docker](/courses/docker), so that it runs the same everywhere.', 'Đã có sẵn: [Ứng dụng LLM](/courses/llm-apps) nếu chương trình cần gọi mô hình ngôn ngữ, và [Docker](/courses/docker) để nó chạy ở đâu cũng như nhau.'], ['Being written: FastAPI (other programs ask yours; you know type hints and Pydantic already, that is half of it), RAG, AI Agents and Data Engineering. They begin where this course ends.', 'Đang soạn: FastAPI (để chương trình khác gọi chương trình của bạn; bạn đã biết type hint và Pydantic, tức là một nửa rồi), RAG, AI Agents và Data Engineering. Các khoá đó bắt đầu từ chỗ khoá này kết thúc.']),
   ],
-  chot: [['Unknown is not zero.', 'Không biết không phải là số không.'], ['The simplest architecture that is right wins.', 'Kiến trúc đơn giản nhất mà đúng thì thắng.'], ['You are finished when you can defend each number.', 'Bạn xong khi bảo vệ được từng con số.']],
+  chot: [['Unknown is not zero.', 'Không biết không phải là số 0.'], ['The simplest architecture that is right wins.', 'Kiến trúc đơn giản nhất mà đúng thì thắng.'], ['You are finished when you can defend each number.', 'Bạn xong khi bảo vệ được từng con số.']],
 });
 
 const B7 = quiz({

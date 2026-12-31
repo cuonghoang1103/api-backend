@@ -2514,7 +2514,7 @@ Workers |    RPS | Tang toc | Hieu suat | p95 (ms) | Chi phi $/thang | $/1 trieu
 <p>Nhìn hai bảng đối lập ngay trước mắt:</p>
 <ul>
   <li><strong>Phần A (không trạng thái, nặng CPU):</strong> Tăng từ 1 &rarr; 2 &rarr; 4 worker đẩy RPS lên rất đẹp (<code>553,3 &rarr; 1.093,7 &rarr; 2.160,8 RPS</code>, <strong>tăng tốc 3,91&times;, hiệu suất mở rộng 98%</strong>), kéo p95 từ <code>53,76 ms</code> tụt xuống <code>11,07 ms</code>, và giữ đơn giá gần như đi ngang (<code>0,0167 &rarr; 0,0171 USD / 1 triệu req</code>). Mở rộng ngang ở đây mua được đúng sức mạnh tương xứng đồng tiền.</li>
-  <li><strong>Phần B (khoá ghi CSDL dùng chung):</strong> Tăng từ 1 &rarr; 4 worker chỉ nhích RPS từ <code>229,3</code> lên <code>231,3</code> (<strong>1,01&times;</strong> &mdash; gần như bằng không), p95 vẫn kẹt quanh <code>72 ms</code>, còn đơn giá mỗi request bị đội lên <strong>3,97&times;</strong> (<code>0,0404 &rarr; 0,1601 USD / 1 triệu req</code>). Bốn máy app đang đứng xếp hàng chờ cùng một khoá ghi 4 ms!</li>
+  <li><strong>Phần B (khoá ghi CSDL dùng chung):</strong> Tăng từ 1 &rarr; 4 worker chỉ nhích RPS từ <code>229,3</code> lên <code>231,3</code> (<strong>1,01&times;</strong> &mdash; gần như bằng 0), p95 vẫn kẹt quanh <code>72 ms</code>, còn đơn giá mỗi request bị đội lên <strong>3,97&times;</strong> (<code>0,0404 &rarr; 0,1601 USD / 1 triệu req</code>). Bốn máy app đang đứng xếp hàng chờ cùng một khoá ghi 4 ms!</li>
 </ul>
 
 <div class="lz-stack">

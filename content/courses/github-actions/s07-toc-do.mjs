@@ -1536,7 +1536,7 @@ ${slide('ga-07', 21, 'Tách ba việc ra ba job: đồng hồ −13%, máy-giây
 <tr><td>bản dựng Linux (ngoài đường)</td><td>0</td><td>241 → 121 s</td><td>543 → 543 s (1,00×)</td></tr>
 </tbody>
 </table>
-<p>Định luật thường được nhắc cho CPU; với đường ống CI, điều chỉnh duy nhất là "toàn bộ" ở đây là ĐƯỜNG TỚI HẠN, không phải tổng mọi job. Một job ngoài đường có tỉ phần bằng không, dù nó to cỡ nào. Và hàng đầu tiên cho thấy điều chỉnh thứ hai: công thức dự đoán 1,67 lần, nhưng khi macOS xuống dưới 323 s của Windows thì Windows thành đường tới hạn và lần chạy chỉ xuống được 429 s. <strong>Mỗi phép tăng tốc trên đường đều có thể DỜI chính cái đường.</strong> Sau mỗi thay đổi, hãy tính lại.</p>
+<p>Định luật thường được nhắc cho CPU; với đường ống CI, điều chỉnh duy nhất là "toàn bộ" ở đây là ĐƯỜNG TỚI HẠN, không phải tổng mọi job. Một job ngoài đường có tỉ phần bằng 0, dù nó to cỡ nào. Và hàng đầu tiên cho thấy điều chỉnh thứ hai: công thức dự đoán 1,67 lần, nhưng khi macOS xuống dưới 323 s của Windows thì Windows thành đường tới hạn và lần chạy chỉ xuống được 429 s. <strong>Mỗi phép tăng tốc trên đường đều có thể DỜI chính cái đường.</strong> Sau mỗi thay đổi, hãy tính lại.</p>
 
 <h3>Các đòn bẩy cấu trúc, ngoài <code>needs:</code></h3>
 <table>
@@ -1597,7 +1597,7 @@ tong ca kho            2.343              —               —</div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Amdahl&#39;s law (định luật Amdahl)</span><span class="v">Tăng tốc một phần chỉ giúp toàn bộ theo đúng tỉ phần của phần ấy. Ngoài đường tới hạn, tỉ phần bằng không.</span></div>
+  <div class="kv"><span class="k">Amdahl&#39;s law (định luật Amdahl)</span><span class="v">Tăng tốc một phần chỉ giúp toàn bộ theo đúng tỉ phần của phần ấy. Ngoài đường tới hạn, tỉ phần bằng 0.</span></div>
   <div class="kv"><span class="k">Per-job overhead (chi phí cố định mỗi job)</span><span class="v">Thứ job nào cũng trả trước khi làm việc thật: khởi động máy, checkout, dựng công cụ, cài phụ thuộc.</span></div>
   <div class="kv"><span class="k">Sharding (chia mảnh)</span><span class="v">Chia một bộ test cho nhiều job song song.</span></div>
   <div class="kv"><span class="k">Frequency weighting (trọng số tần suất)</span><span class="v">Nhân một khoản tiết kiệm với số lần workflow chạy; khoản nhỏ trên workflow chạy nhiều có thể thắng khoản lớn trên workflow hiếm chạy.</span></div>
@@ -1618,7 +1618,7 @@ tong ca kho            2.343              —               —</div>
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">GitHub Docs — Usage limits, billing, and administration</span><span class="lc-sub">docs.github.com/en/actions/learn-github-actions/usage-limits-billing-and-administration — giới hạn đồng thời theo tài khoản, trần 6 tiếng cho một job, và thời hạn giữ 35 ngày của lần chạy, thứ đặt biên cho lượng lịch sử bạn đo được.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">GitHub REST API — workflow run timing</span><span class="lc-sub">docs.github.com/en/rest/actions/workflow-runs#get-workflow-run-usage — <code>run_duration_ms</code> và số mili giây tính tiền theo từng nền tảng trong một lời gọi, cách rẻ nhất để dựng cái bảng tần suất bên trên.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Định luật Amdahl</span><span class="lc-sub">en.wikipedia.org/wiki/Amdahl%27s_law — bản hình thức của lập luận trong bài này: tăng tốc một thành phần thì lợi ích toàn hệ bị chặn bởi TỈ PHẦN của thành phần ấy, và một thành phần nằm ngoài đường tới hạn có tỉ phần bằng không.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Định luật Amdahl</span><span class="lc-sub">en.wikipedia.org/wiki/Amdahl%27s_law — bản hình thức của lập luận trong bài này: tăng tốc một thành phần thì lợi ích toàn hệ bị chặn bởi TỈ PHẦN của thành phần ấy, và một thành phần nằm ngoài đường tới hạn có tỉ phần bằng 0.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">PostgreSQL — cái index làm một truy vấn nhanh lên mà ứng dụng thì không</span><span class="lc-sub">/courses/postgresql/learn${REF} — cùng bài học ấy trong một cơ sở dữ liệu: tối ưu một truy vấn vốn không phải chỗ nghẽn, đo trước và sau.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Deploy VPS — dựng song song ở nhà, tráo trên máy chủ</span><span class="lc-sub">/courses/deploy-vps/learn${REF} — một thắng lợi TÁI CẤU TRÚC chứ không phải tối ưu: cùng khối việc, dời tới chỗ nó chạy song song được, đo ra nhanh gấp khoảng 3 lần.</span></span></div>
 </div>
@@ -1836,7 +1836,7 @@ ${slide('ga-07', 26, 'Nếu kho riêng tư: 76% tiền nằm ở workflow phát 
              "WINDOWS":{"total_ms":0,"jobs":1,…},
              "MACOS":{"total_ms":0,"jobs":1,…}},
  "run_duration_ms":116000}</div>
-<p>Số tính tiền bằng không vì kho công khai. Muốn biết cùng lần chạy ấy <em>SẼ</em> tốn bao nhiêu nếu riêng tư, áp luật có ghi trong tài liệu — mỗi job làm tròn <strong>LÊN</strong> phút nguyên, nhân giá của loại runner — vào thời lượng từng job. Với lần chạy sân tập ấy (<a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36009578496" target="_blank" rel="noopener">36009578496</a>):</p>
+<p>Số tính tiền bằng 0 vì kho công khai. Muốn biết cùng lần chạy ấy <em>SẼ</em> tốn bao nhiêu nếu riêng tư, áp luật có ghi trong tài liệu — mỗi job làm tròn <strong>LÊN</strong> phút nguyên, nhân giá của loại runner — vào thời lượng từng job. Với lần chạy sân tập ấy (<a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36009578496" target="_blank" rel="noopener">36009578496</a>):</p>
 <table>
 <thead><tr><th>Job</th><th>Chạy</th><th>Phút tính tiền</th><th>Giá</th><th>Tiền</th></tr></thead>
 <tbody>

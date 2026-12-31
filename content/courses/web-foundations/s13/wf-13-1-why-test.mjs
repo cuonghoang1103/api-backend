@@ -214,7 +214,7 @@ ${ra(OUT['_t13/out/e2e-timing'])}
   <div class="kv"><span class="k">Nên kiểm</span><span class="v">Luật nghiệp vụ (giá, phân quyền, kiểm tra dữ liệu) · giá trị biên (0, rỗng, đúng mốc) · nhánh lỗi (đầu vào sai, máy chủ 500, mất mạng) · mọi bug bạn đã sửa, để nó không bao giờ quay lại.</span></div>
   <div class="kv"><span class="k">Thường bỏ qua</span><span class="v">Chính framework (React có render) · từng hàm phụ riêng lẻ (kiểm chúng qua hàm công khai) · điểm ảnh CSS chính xác · getter tầm thường.</span></div>
 </div>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — chạy theo độ phủ 100%.</strong> Công cụ đo độ phủ cho biết dòng nào đã chạy trong lúc test, không cho biết có gì đã được <em>kiểm</em>. Một test gọi <code>total()</code> mà không khẳng định gì cho độ phủ đầy đủ và độ an toàn bằng không. Dùng độ phủ để tìm vùng chưa test, rồi viết test khẳng định luật thật. (Khoá Testing đi sâu hơn với mutation testing — kiểm tra chính các test.)</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — chạy theo độ phủ 100%.</strong> Công cụ đo độ phủ cho biết dòng nào đã chạy trong lúc test, không cho biết có gì đã được <em>kiểm</em>. Một test gọi <code>total()</code> mà không khẳng định gì cho độ phủ đầy đủ và độ an toàn bằng 0. Dùng độ phủ để tìm vùng chưa test, rồi viết test khẳng định luật thật. (Khoá Testing đi sâu hơn với mutation testing — kiểm tra chính các test.)</p></div>
 
 <div class="callout ok">
 <p><strong>🧪 Luyện tập (15 phút, làm trên giấy)</strong></p>

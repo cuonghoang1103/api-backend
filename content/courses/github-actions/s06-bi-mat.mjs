@@ -696,7 +696,7 @@ permissions:
   packages: write</code></pre>
 
 <div class="callout ok">
-<p><strong>Ba phạm vi, mỗi cái tự kiếm chỗ đứng.</strong> <code>contents: read</code> để checkout; <code>packages: write</code> để đẩy ảnh lên GHCR; <code>actions: write</code> cho những lời gọi tự quản của chính workflow. Mọi thứ khác — issue, pull request, deployment, sự kiện bảo mật — ngầm định là <code>none</code>, bởi nêu tên bất kỳ phạm vi nào cũng đưa phần còn lại về không. Đó là toàn bộ cơ chế, và nó khiến bản quyền-tối-thiểu của một workflow trở thành bản DỄ VIẾT nhất.</p>
+<p><strong>Ba phạm vi, mỗi cái tự kiếm chỗ đứng.</strong> <code>contents: read</code> để checkout; <code>packages: write</code> để đẩy ảnh lên GHCR; <code>actions: write</code> cho những lời gọi tự quản của chính workflow. Mọi thứ khác — issue, pull request, deployment, sự kiện bảo mật — ngầm định là <code>none</code>, bởi nêu tên bất kỳ phạm vi nào cũng đưa phần còn lại về 0. Đó là toàn bộ cơ chế, và nó khiến bản quyền-tối-thiểu của một workflow trở thành bản DỄ VIẾT nhất.</p>
 </div>
 
 <h3>Đo thật: thiếu một quyền trông ra sao</h3>
@@ -766,7 +766,7 @@ jobs:
 </div>
 
 <div class="pitfall">
-<p><strong>Bẫy — thêm <code>permissions:</code> rồi làm vỡ một bước mà không ai nhớ là nó cần quyền.</strong> Khai bất kỳ phạm vi nào cũng đưa phần còn lại về không, nên một workflow âm thầm dựa vào <code>issues: write</code> để đăng một bình luận sẽ THÔI đăng, một cách im lặng, với một lỗi 403 chôn trong đầu ra của một action. Thứ tự an toàn là: thêm khối với những phạm vi bạn BIẾT, chạy một lần, rồi đọc log tìm lỗi quyền — chứ không phải thêm vào rồi cho rằng xanh nghĩa là đủ. Đây là thay đổi duy nhất mà câu "nó vẫn qua" là bằng chứng YẾU.</p>
+<p><strong>Bẫy — thêm <code>permissions:</code> rồi làm vỡ một bước mà không ai nhớ là nó cần quyền.</strong> Khai bất kỳ phạm vi nào cũng đưa phần còn lại về 0, nên một workflow âm thầm dựa vào <code>issues: write</code> để đăng một bình luận sẽ THÔI đăng, một cách im lặng, với một lỗi 403 chôn trong đầu ra của một action. Thứ tự an toàn là: thêm khối với những phạm vi bạn BIẾT, chạy một lần, rồi đọc log tìm lỗi quyền — chứ không phải thêm vào rồi cho rằng xanh nghĩa là đủ. Đây là thay đổi duy nhất mà câu "nó vẫn qua" là bằng chứng YẾU.</p>
 </div>
 
 <h3>Environment, thứ kho này không dùng</h3>
@@ -1123,7 +1123,7 @@ steps:
 <div class="out">id-token: write khai o  0 / 11 workflow cua kho nay</div>
 
 <div class="pitfall">
-<p><strong>Bẫy — quên <code>id-token: write</code>, rồi đọc lỗi ấy thành lỗi của nhà cung cấp.</strong> Thiếu nó thì job hoàn toàn không xin được token, và cú hỏng lộ ra ở phía đám mây dưới dạng một lỗi thông tin đăng nhập — thứ khiến người ta đi kiểm ARN của vai trò và chính sách tin cậy, mà cả hai đều ổn. Nó là MỘT dòng trong <code>permissions:</code>, và theo bài 6.2 thì khai nó cũng đưa mọi phạm vi khác về không, nên <code>contents: read</code> phải được liệt kê cùng, không thì cả bước checkout cũng vỡ — với kho <strong>RIÊNG TƯ</strong>. <em>(Đính chính 24/09/2026: với kho công khai, checkout vẫn thành công khi chỉ có <code>id-token: write</code>, đã đo trên sân tập, vì nội dung công khai đọc được mà không cần quyền. Cứ liệt kê <code>contents: read</code>; ngày kho chuyển sang riêng tư không phải ngày để phát hiện chuyện này.)</em></p>
+<p><strong>Bẫy — quên <code>id-token: write</code>, rồi đọc lỗi ấy thành lỗi của nhà cung cấp.</strong> Thiếu nó thì job hoàn toàn không xin được token, và cú hỏng lộ ra ở phía đám mây dưới dạng một lỗi thông tin đăng nhập — thứ khiến người ta đi kiểm ARN của vai trò và chính sách tin cậy, mà cả hai đều ổn. Nó là MỘT dòng trong <code>permissions:</code>, và theo bài 6.2 thì khai nó cũng đưa mọi phạm vi khác về 0, nên <code>contents: read</code> phải được liệt kê cùng, không thì cả bước checkout cũng vỡ — với kho <strong>RIÊNG TƯ</strong>. <em>(Đính chính 24/09/2026: với kho công khai, checkout vẫn thành công khi chỉ có <code>id-token: write</code>, đã đo trên sân tập, vì nội dung công khai đọc được mà không cần quyền. Cứ liệt kê <code>contents: read</code>; ngày kho chuyển sang riêng tư không phải ngày để phát hiện chuyện này.)</em></p>
 </div>
 
 <h3>Viết chính sách tin cậy phía cloud</h3>
@@ -1461,7 +1461,7 @@ ${slide('ga-06', 23, 'Chấm lại api-backend ngày 24/09/2026: nhiều workflo
 </div>
 
 <div class="pitfall">
-<p><strong>Bẫy — coi một hàng XANH là vĩnh viễn.</strong> Mọi kết quả xanh bên trên là tính chất của những TỆP HIỆN TẠI, không phải của cái kho. <code>pull_request_target</code> bằng không cho tới khi có người cần một bot gắn nhãn. Nội suy sự kiện bằng không cho tới khi có người thêm một bước echo tên nhánh ra. Mấy phép đo ấy là một BỨC ẢNH CHỤP, và thứ duy nhất giữ chúng xanh là bốn phép kiểm ấy đủ rẻ để chạy lại — mà đó chính là việc của bài 6.5.</p>
+<p><strong>Bẫy — coi một hàng XANH là vĩnh viễn.</strong> Mọi kết quả xanh bên trên là tính chất của những TỆP HIỆN TẠI, không phải của cái kho. <code>pull_request_target</code> bằng không cho tới khi có người cần một bot gắn nhãn. Nội suy sự kiện bằng 0 cho tới khi có người thêm một bước echo tên nhánh ra. Mấy phép đo ấy là một BỨC ẢNH CHỤP, và thứ duy nhất giữ chúng xanh là bốn phép kiểm ấy đủ rẻ để chạy lại — mà đó chính là việc của bài 6.5.</p>
 </div>
 
 <h3>Environment, đo trên sân tập</h3>

@@ -322,7 +322,7 @@ LISTEN 0      511          0.0.0.0:8080      0.0.0.0:*    users:(("nginx",pid=13
 <div class="kv-grid">
   <div class="kv"><span class="k">Một terminal</span><span class="v">Bạn mở được shell, chạy một lệnh, và đọc được output của nó. Đó là toàn bộ điều kiện cho công cụ.</span></div>
   <div class="kv"><span class="k">Request và response</span><span class="v">Bạn biết client gửi một request HTTP và server trả một response kèm mã trạng thái.</span></div>
-  <div class="kv"><span class="k">Header</span><span class="v">Bạn biết một request và một response mang các header (<code>Host</code>, <code>Content-Type</code>…) — ta xây tiếp trên đó, không bắt đầu từ số không.</span></div>
+  <div class="kv"><span class="k">Header</span><span class="v">Bạn biết một request và một response mang các header (<code>Host</code>, <code>Content-Type</code>…) — ta xây tiếp trên đó, không bắt đầu từ số 0.</span></div>
   <div class="kv"><span class="k">Một máy Linux hoặc Docker</span><span class="v">Một máy Linux bất kỳ, một VM, WSL, hay Docker Desktop là đủ; mọi ví dụ đều chạy trên một cái.</span></div>
 </div>
 <h3>Thứ bạn KHÔNG cần</h3>
@@ -381,7 +381,7 @@ LISTEN 0      511          0.0.0.0:8080      0.0.0.0:*    users:(("nginx",pid=13
 <p>Đọc chậm đoạn giữa. <code>nginx -t</code> báo <code>unexpected "}"</code> ở dòng 8 — dòng mà Nginx <em>phát hiện</em> ra lỗi; ở đây trùng dòng thiếu dấu chấm phẩy, nhưng rất hay là dòng <em>ngay sau</em> nó. Vì reload được nối bằng <code>&amp;&amp;</code> nên nó không chạy, và <code>curl</code> vẫn nhận phiên bản MỘT: tệp hỏng không bao giờ chạm tới máy chủ đang chạy. Thêm một chi tiết thật từ lần chạy đầu: request gửi đúng khoảnh khắc reload vẫn có thể do worker cũ trả lời, nên đợi một chút rồi hãy kiểm.</p>
 <h3>🔗 Nếu phần nền còn lung lay</h3>
 <a class="link-card lien-ket-cheo" href="/courses/linux-bash/learn?lessonSlug=lnx-9-2-curl" target="_blank" rel="noopener"><span class="lc-ico">🐧</span><span class="lc-body"><span class="lc-title">Linux &amp; Bash · 9.2 — curl: những cờ thật sự quan trọng</span><span class="lc-sub">Công cụ bạn chạy sau mọi thay đổi trong khoá này</span></span></a>
-<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-6-1-request-response" target="_blank" rel="noopener"><span class="lc-ico">🌐</span><span class="lc-body"><span class="lc-title">Nền tảng Web · 6.1 — Request và response</span><span class="lc-sub">Hình dạng của HTTP, từ số không</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-6-1-request-response" target="_blank" rel="noopener"><span class="lc-ico">🌐</span><span class="lc-body"><span class="lc-title">Nền tảng Web · 6.1 — Request và response</span><span class="lc-sub">Hình dạng của HTTP, từ số 0</span></span></a>
 <a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-6-4-headers-json" target="_blank" rel="noopener"><span class="lc-ico">📨</span><span class="lc-body"><span class="lc-title">Nền tảng Web · 6.4 — Header, JSON và phần thân</span><span class="lc-sub">Host và Content-Type là gì trước khi Nginx đọc chúng</span></span></a>
 <a class="link-card lien-ket-cheo" href="/courses/docker/learn?lessonSlug=dk-10-5-nginx-lap-rap" target="_blank" rel="noopener"><span class="lc-ico">🐳</span><span class="lc-body"><span class="lc-title">Docker · 10.5 — nginx đứng trước, và cả cái tệp</span><span class="lc-sub">Chạy nginx bằng container, gắn cấu hình của riêng bạn</span></span></a>
 

@@ -418,7 +418,7 @@ env:
 
 <h3>Hai hình dạng đáng giữ</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">biểu thức → <code>env:</code> → biến shell</span><span class="lz-lnote">mặc định an toàn cho bất cứ thứ gì tới từ context <code>github</code>. Thêm hai dòng, bề mặt tấn công bằng không</span></div>
+<div class="lz-layer"><span class="lz-lname">biểu thức → <code>env:</code> → biến shell</span><span class="lz-lnote">mặc định an toàn cho bất cứ thứ gì tới từ context <code>github</code>. Thêm hai dòng, bề mặt tấn công bằng 0</span></div>
 <div class="lz-layer"><span class="lz-lname">biểu thức → <code>with:</code> → tham số của action</span><span class="lz-lnote">action nhận tham số dưới dạng biến môi trường, nên đường này vốn đã an toàn trước injection vào shell. Nó KHÔNG an toàn trước việc <em>CHÍNH ACTION</em> làm điều gì đó không an toàn với giá trị — Chương 4 nói một action thật ra làm được những gì</span></div>
 <div class="lz-layer"><span class="lz-lname">biểu thức đặt thẳng vào <code>run:</code></span><span class="lz-lnote">chỉ chấp nhận được với những giá trị bạn kiểm soát trọn vẹn: <code>&#36;{{ runner.os }}</code>, <code>&#36;{{ matrix.os }}</code>, một hằng bạn tự viết trong <code>env:</code>. Không bao giờ cho thứ gì người dùng gõ vào</span></div>
 <div class="lz-layer"><span class="lz-lname">biểu thức trong <code>key:</code> của cache</span><span class="lz-lnote">không có shell nào dính vào cả — cái khoá là một chuỗi mà action cache nhận. Đây là chỗ <code>hashFiles()</code> sống, và bài 3.4 kiểm chứng chính xác nó tính ra cái gì</span></div>

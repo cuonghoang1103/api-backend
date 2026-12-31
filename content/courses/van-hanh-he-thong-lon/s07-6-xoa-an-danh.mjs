@@ -109,7 +109,7 @@ unique_matches 4
 <p>Mã tiếp tục so tệp xuất giả với bảng đối chiếu giả độc lập. Hai bảng đều không có danh tính thật. Lần đầu chỉ nhóm theo nhãn chung. Lần sau thêm phòng, khiến tổ hợp cụ thể hơn.</p>
 <p>Lưu mã thành <code>xoa-an-danh.py</code> rồi chạy lệnh dưới đây.</p>
 <!-- lab -->
-<p>Xoá hồ sơ rồi vẫn còn hai phiên và một dòng ở mỗi nơi trong ba nơi kia. Dọn tiếp thì cả bốn phép đếm về không. Tài khoản thứ hai nằm ngoài phạm vi xoá.</p>
+<p>Xoá hồ sơ rồi vẫn còn hai phiên và một dòng ở mỗi nơi trong ba nơi kia. Dọn tiếp thì cả bốn phép đếm về 0. Tài khoản thứ hai nằm ngoài phạm vi xoá.</p>
 <p>Lần nhóm đầu có ít nhất hai dòng mỗi nhóm. Thêm trường phòng thì mức thấp nhất còn một. Phép nối trả bốn lượt khớp, mỗi dòng giả ứng với một lượt. Một nguồn thứ hai có cùng tổ hợp có thể khiến dòng tưởng đã ẩn danh trở thành duy nhất.</p>
 <h3>K-ẩn danh giúp được bao nhiêu?</h3>
 <p>Với tập đặc điểm đã chọn, k-ẩn danh (k-anonymity) yêu cầu mỗi tổ hợp xuất hiện ít nhất k lần. Với k bằng hai, mỗi người có ít nhất một người khác cùng đặc điểm. Chọn đặc điểm nào rất quan trọng. Phòng và giờ chính xác có thể phân biệt những người vốn trông giống nhau.</p>

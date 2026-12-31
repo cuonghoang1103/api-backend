@@ -42,7 +42,7 @@ ${gallery('dv-01', [
   [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
   [3, ['Working tree → artifact: what goes, what stays', 'Cây làm việc → tạo tác']], [4, ['The naive package carries passwords and rubbish (measured again 29/09)', 'Gói ngây thơ chở theo mật khẩu']], [5, ['The test: if it were deleted on the server, would anything be lost?', 'Phép thử: xoá thì có mất gì?']],
   [6, ['Four exclude files, four different sets of rules', 'Bốn file loại trừ, bốn luật']], [7, ['A 5-minute inventory: ?? untracked, !! ignored', 'Kiểm kê 5 phút: ?? và !!']],
-  [8, ['git archive: starting from zero', 'git archive: bắt đầu từ số không']], [9, ['Same commit, Mac and Ubuntu: same sha256', 'Cùng commit, Mac và Ubuntu: cùng sha256']], [10, ['Bytes 5–8 of a gzip are the TIME, and the Mac always writes them', 'Byte 5–8 của gzip là GIỜ']],
+  [8, ['git archive: starting from zero', 'git archive: bắt đầu từ số 0']], [9, ['Same commit, Mac and Ubuntu: same sha256', 'Cùng commit, Mac và Ubuntu: cùng sha256']], [10, ['Bytes 5–8 of a gzip are the TIME, and the Mac always writes them', 'Byte 5–8 của gzip là GIỜ']],
   [11, ['A plain tar differs on every clone; SOURCE_DATE_EPOCH fixes it', 'tar thường và SOURCE_DATE_EPOCH']], [12, ['The flags for a reproducible tar, which bsdtar lacks', 'Bảng cờ tar tái lập — bsdtar không có']], [13, ['A packaging script that refuses a dirty tree', 'Script đóng gói từ chối cây bẩn']],
   [14, ['npm ci refuses; npm install changes things on its own', 'npm ci từ chối, npm install tự sửa']], [15, ['node_modules copied from a Mac die on Linux', 'node_modules từ Mac chết trên Linux']], [16, ['npm ci twice: the same tree, byte for byte', 'Hai lần npm ci: cùng một cây']],
   [17, ['set -e is off inside || and && lists', 'set -e tắt trong || và &&']], [18, ['Where to build: match the PLATFORM, not the location', 'Dựng ở đâu: khớp nền tảng']],
@@ -321,7 +321,7 @@ rsync -az --delete \\
   --exclude '.git' --exclude 'node_modules' --exclude '.env' \\
   --exclude 'tai-len' --exclude 'logs' --exclude '*.orig' \\
   ./ vps:/srv/app/</code></pre>
-<div class="pitfall"><strong>Bẫy — danh sách loại trừ là danh sách bạn phải BẢO TRÌ, và do đó là danh sách bạn sẽ QUÊN.</strong> Tháng sau thêm một thư mục <code>.cache/</code> là nó đi theo. Thêm <code>.env.production</code> là nó đi theo. Mỗi lần deploy là một cơ hội để sót một mục, và chẳng có gì báo cho bạn. Đó là lý do phần còn lại của chương này dựng tạo tác từ những thứ được <em>BAO GỒM</em> — <code>git archive</code> khởi đầu từ số không rồi chỉ thêm vào những tệp đã commit, nên một thư mục mới bị loại trừ theo MẶC ĐỊNH chứ không theo TRÍ NHỚ.</div>
+<div class="pitfall"><strong>Bẫy — danh sách loại trừ là danh sách bạn phải BẢO TRÌ, và do đó là danh sách bạn sẽ QUÊN.</strong> Tháng sau thêm một thư mục <code>.cache/</code> là nó đi theo. Thêm <code>.env.production</code> là nó đi theo. Mỗi lần deploy là một cơ hội để sót một mục, và chẳng có gì báo cho bạn. Đó là lý do phần còn lại của chương này dựng tạo tác từ những thứ được <em>BAO GỒM</em> — <code>git archive</code> khởi đầu từ số 0 rồi chỉ thêm vào những tệp đã commit, nên một thư mục mới bị loại trừ theo MẶC ĐỊNH chứ không theo TRÍ NHỚ.</div>
 <p>Nếu buộc phải dùng rsync thì ít nhất hãy gộp hai danh sách thành một: <code>rsync --exclude-from=.gitignore</code> tái dùng đúng cái bạn vốn đã bảo trì. Nó không phải bản dịch hoàn hảo — cú pháp mẫu của rsync chỉ GIAO NHAU với của git chứ không trùng khớp — nhưng một danh sách đôi khi thiếu chính xác vẫn hơn hai danh sách trôi dạt khỏi nhau.</p>
 
 <h3>Một cuộc kiểm kê năm phút cho chính dự án của bạn</h3>
@@ -702,8 +702,8 @@ $ git -c core.autocrlf=true archive --worktree-attributes --format=tar HEAD | sh
 <p class="lead">Một tạo tác nên là một HÀM của một commit: cùng đầu vào cho cùng đầu ra, mọi lần, trên mọi máy. Khi nó như vậy, bạn so một mã băm là biết ngay hai máy chủ có đang chạy cùng một thứ hay không. Khi nó không như vậy thì "cùng một phiên bản" là một lời khẳng định bạn không kiểm được.</p>
 
 <h3>Khởi đầu từ thứ ĐƯỢC BAO GỒM, không phải thứ bị loại trừ</h3>
-${slide('dv-01', 8, 'git archive: bắt đầu từ số không')}
-<p>Bài 1.1 kết thúc bằng lý lẽ: danh sách loại trừ là danh sách bạn sẽ quên. <code>git archive</code> lật ngược nó lại — nó khởi đầu từ số không rồi viết ra ĐÚNG những tệp tại một commit:</p>
+${slide('dv-01', 8, 'git archive: bắt đầu từ số 0')}
+<p>Bài 1.1 kết thúc bằng lý lẽ: danh sách loại trừ là danh sách bạn sẽ quên. <code>git archive</code> lật ngược nó lại — nó khởi đầu từ số 0 rồi viết ra ĐÚNG những tệp tại một commit:</p>
 <pre><code class="language-bash"><span class="tok-comment"># tep nen cua DUNG mot commit — khong .git, khong thu chua commit</span>
 git archive --format=tar HEAD | gzip &gt; ban-phat-hanh.tar.gz
 
@@ -862,7 +862,7 @@ $ git archive --format=tar.gz --prefix=app/ HEAD | sha256sum
 ── macOS, git 2.51.1 ──
 $ git archive --format=tar.gz --prefix=app/ HEAD | shasum -a 256
 5319192c9d739e77b5660f016e5b960bf5d6300f255003cb4f0a38955df8081c  -</div>
-<p>Giống hệt, qua hai hệ điều hành và hai phiên bản git — <code>--format=tar.gz</code> dùng bộ nén gzip dựng sẵn của chính git, thứ ghi MTIME bằng không. Ngoại lệ là một thiết lập mà phần lớn máy Windows đều có. Git for Windows thường chạy với <code>core.autocrlf=true</code>, và <code>git archive</code> áp phép chuyển đổi đó khi ghi tệp ra:</p>
+<p>Giống hệt, qua hai hệ điều hành và hai phiên bản git — <code>--format=tar.gz</code> dùng bộ nén gzip dựng sẵn của chính git, thứ ghi MTIME bằng 0. Ngoại lệ là một thiết lập mà phần lớn máy Windows đều có. Git for Windows thường chạy với <code>core.autocrlf=true</code>, và <code>git archive</code> áp phép chuyển đổi đó khi ghi tệp ra:</p>
 <div class="out">$ git archive --format=tar HEAD | shasum -a 256 | cut -c1-16
 4c0653cc7496e950
 $ git -c core.autocrlf=true archive --format=tar HEAD | shasum -a 256 | cut -c1-16
@@ -898,7 +898,7 @@ $ git -c core.autocrlf=true archive --worktree-attributes --format=tar HEAD | sh
 <h3>📌 Tóm tắt</h3>
 <ul>
 <li><code>git archive</code> của một commit tái lập tới từng byte — đo giống hệt qua hai bản clone, hai máy và hai phiên bản git.</li>
-<li>Byte 5–8 của gzip chứa giờ; GNU gzip ghi số không khi đọc ống dẫn, gzip của Apple ghi giờ hiện tại — dùng <code>gzip -n</code> ở mọi nơi.</li>
+<li>Byte 5–8 của gzip chứa giờ; GNU gzip ghi số 0 khi đọc ống dẫn, gzip của Apple ghi giờ hiện tại — dùng <code>gzip -n</code> ở mọi nơi.</li>
 <li><code>tar</code> trơn trên một bản clone mới lệch mỗi lần; <code>SOURCE_DATE_EPOCH</code> cộng <code>--sort=name</code>, ghim chủ sở hữu và <code>gzip -n</code> làm nó giống hệt.</li>
 <li>bsdtar của macOS không có các cờ đó; hãy build trên Linux, dùng <code>git archive</code>, hoặc cài <code>gtar</code>.</li>
 <li><code>core.autocrlf=true</code> nhét CRLF vào tạo tác dựng trên Windows; <code>* text=auto eol=lf</code> trong <code>.gitattributes</code> sửa được.</li>
@@ -908,7 +908,7 @@ $ git -c core.autocrlf=true archive --worktree-attributes --format=tar HEAD | sh
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">reproducible-builds.org — SOURCE_DATE_EPOCH</span><span class="lc-sub">reproducible-builds.org/docs/source-date-epoch — đặc tả của biến này, và công cụ nào tôn trọng nó.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">reproducible-builds.org — Siêu dữ liệu trong tệp nén</span><span class="lc-sub">reproducible-builds.org/docs/archives — giải thích từng cờ <code>--sort=name</code>, <code>--mtime</code>, chủ sở hữu và PAX.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">git-archive(1)</span><span class="lc-sub">git-scm.com/docs/git-archive — <code>--prefix</code>, <code>--format</code>, <code>--worktree-attributes</code>, và cách giờ commit trở thành giờ của tệp.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 1952 — Định dạng tệp GZIP, mục 2.3.1</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc1952#section-2.3 — trường MTIME, và đúng cái câu nói rằng nó CÓ THỂ bằng không khi không có dấu thời gian nào.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 1952 — Định dạng tệp GZIP, mục 2.3.1</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc1952#section-2.3 — trường MTIME, và đúng cái câu nói rằng nó CÓ THỂ bằng 0 khi không có dấu thời gian nào.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">gitattributes(5) — export-ignore</span><span class="lc-sub">git-scm.com/docs/gitattributes#_creating_an_archive — thuộc tính này, kèm ghi chú rằng nó CHỈ áp cho archive.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">reproducible-builds.org</span><span class="lc-sub">reproducible-builds.org/docs — bài toán tổng quát, kèm danh sách những thứ hay rò rỉ vào một bản dựng: dấu thời gian, đường dẫn, ngôn ngữ hệ thống, mã định danh bản dựng.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Git &amp; GitHub — commit, tag và rev-parse</span><span class="lc-sub">/courses/git/learn${REF} — cái định danh trong tên tạo tác tới từ đâu, và vì sao mã băm ngắn là đủ.</span></span></div>
@@ -2183,7 +2183,7 @@ ${slide('dv-01', 31, 'Bảng tra nhanh Chương 1 (2/2)')}
             ],
             correctIndex: 3,
             points: 1,
-            explanation: "EN: Bytes 5–8 are the gzip MTIME. GNU gzip writes zero when reading a pipe; Apple gzip was measured writing the current time — and the teammate already IS using a pipe, which is why that tempting answer fails. gzip -n stores no name and no time on every platform; git's built-in tar.gz writes zero as well.|||VI: Byte 5–8 là MTIME của gzip. GNU gzip ghi số không khi đọc ống dẫn; gzip của Apple được đo là ghi giờ hiện tại — và bạn kia vốn ĐANG dùng ống dẫn, nên đáp án hấp dẫn đó sai. gzip -n không lưu tên, không lưu giờ trên mọi nền tảng; tar.gz dựng sẵn của git cũng ghi số không.",
+            explanation: "EN: Bytes 5–8 are the gzip MTIME. GNU gzip writes zero when reading a pipe; Apple gzip was measured writing the current time — and the teammate already IS using a pipe, which is why that tempting answer fails. gzip -n stores no name and no time on every platform; git's built-in tar.gz writes zero as well.|||VI: Byte 5–8 là MTIME của gzip. GNU gzip ghi số 0 khi đọc ống dẫn; gzip của Apple được đo là ghi giờ hiện tại — và bạn kia vốn ĐANG dùng ống dẫn, nên đáp án hấp dẫn đó sai. gzip -n không lưu tên, không lưu giờ trên mọi nền tảng; tar.gz dựng sẵn của git cũng ghi số 0.",
           },
           {
             question: "CI packages the built dist/ directory with tar czf dist.tgz dist on two runners from the same commit. The sha256 differ; tar tvzf --full-time shows the same files with different times and owners. Which change makes the two archives identical?|||CI đóng gói thư mục dist/ đã build bằng tar czf dist.tgz dist trên hai runner, cùng một commit. Hai mã sha256 khác nhau; tar tvzf --full-time cho thấy cùng các tệp nhưng khác giờ và chủ sở hữu. Thay đổi nào làm hai tệp nén giống hệt nhau?",

@@ -704,7 +704,7 @@ root.walkRules(rule => {
 
 <h3>Bốn cách phá hoà — sắp theo chi phí</h3>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">SẮP LẠI nguồn (Q4)</span><span class="lz-d">Chi phí: gần bằng KHÔNG. Chỉ áp khi hai bên CÙNG độ đặc hiệu. Ví dụ: hai utility trong cùng chuỗi — cho <code>cn()</code> giải quyết. Ví dụ khác: một quy tắc CSS thường lớp-đơn thua utility vì viết TRƯỚC directives Tailwind — chuyển nó xuống dưới.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">SẮP LẠI nguồn (Q4)</span><span class="lz-d">Chi phí: gần bằng 0. Chỉ áp khi hai bên CÙNG độ đặc hiệu. Ví dụ: hai utility trong cùng chuỗi — cho <code>cn()</code> giải quyết. Ví dụ khác: một quy tắc CSS thường lớp-đơn thua utility vì viết TRƯỚC directives Tailwind — chuyển nó xuống dưới.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Chi phí: một dòng. Đặt quy tắc trong <code>@layer components</code> và Tailwind DI DỜI nó vào giữa base và utilities (bài 7.1). Chỉ dùng khi bạn muốn utility <em>đè</em> nó — ví dụ default cho một component nhưng cho phép override.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">TĂNG độ đặc hiệu (Q3)</span><span class="lz-d">Chi phí: một selector dài hơn. Áp khi Q3 nói đối thủ có độ đặc hiệu CAO HƠN. Ví dụ: <code>.card &gt; .card__body</code> đè utility <code>.p-4</code> đơn vì 0,2,0 &gt; 0,1,0. Vá: đổi cấu trúc HTML để không cần double-class, hoặc chấp nhận rằng utility ĐANG không đủ đặc hiệu.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Chi phí: mọi utility TƯƠNG LAI trên cùng thuộc tính giờ cũng phải <code>!important</code>. Áp KHI VÀ CHỈ KHI: bạn không kiểm soát selector đối thủ (bên thứ ba, thư viện UI). Trong chính kho này, phạm vi hợp lệ nhỏ đến mức không có ví dụ nào trong các quy tắc <code>.rich-content</code> cần đến nó.</span></div>
@@ -771,7 +771,7 @@ root.walkRules(rule => {
 <div class="kv-grid">
   <div class="kv"><span class="k">Specificity (Q3)</span><span class="v">Độ đặc hiệu — đếm theo <em>id, class, element</em>; cao hơn thắng trước khi xét thứ tự nguồn.</span></div>
   <div class="kv"><span class="k">Source order (Q4)</span><span class="v">Thứ tự nguồn — tie-breaker khi độ đặc hiệu HOÀ: quy tắc phát sinh sau thắng.</span></div>
-  <div class="kv"><span class="k">Sắp lại nguồn</span><span class="v">Bản vá rẻ nhất (gần bằng không): để <code>cn()</code> giải quyết, hoặc chuyển quy tắc xuống dưới directives.</span></div>
+  <div class="kv"><span class="k">Sắp lại nguồn</span><span class="v">Bản vá rẻ nhất (gần bằng 0): để <code>cn()</code> giải quyết, hoặc chuyển quy tắc xuống dưới directives.</span></div>
   <div class="kv"><span class="k"><code>@layer</code></span><span class="v">Một dòng; di dời quy tắc vào giữa base và utilities — nhưng chỉ phá HOÀ, không bao giờ thắng độ đặc hiệu.</span></div>
   <div class="kv"><span class="k">Tăng độ đặc hiệu</span><span class="v">Một selector dài hơn khi đối thủ thật sự đặc hiệu hơn bạn (Q3).</span></div>
   <div class="kv"><span class="k">Chi phí <code>!important</code></span><span class="v">Mọi utility tương lai trên thuộc tính đó cũng phải <code>!important</code> — chỉ đáng cho mã bạn không sửa được.</span></div>

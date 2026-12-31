@@ -742,7 +742,7 @@ ${giai('Xem đáp án', `<p>1. Chỉ ở các request <code>hong=true</code> (ro
   <li><strong>@TransactionalEventListener / TransactionPhase</strong> — listener gắn vào BEFORE_COMMIT, AFTER_COMMIT (mặc định), AFTER_ROLLBACK hoặc AFTER_COMPLETION.</li>
   <li><strong>@ApplicationModuleListener</strong> — lối tắt của Spring Modulith: bất đồng bộ + giao dịch mới + sau commit.</li>
   <li><strong>Sổ sự kiện (event publication registry)</strong> — bảng <code>event_publication</code>; lưu mỗi sự kiện cho từng listener cùng giao dịch nghiệp vụ cho tới khi xong.</li>
-  <li><strong>Giao ít nhất một lần (at-least-once)</strong> — sự kiện có thể được giao nhiều lần, không bao giờ bằng không; bên nhận phải idempotent.</li>
+  <li><strong>Giao ít nhất một lần (at-least-once)</strong> — sự kiện có thể được giao nhiều lần, không bao giờ bằng 0; bên nhận phải idempotent.</li>
 </ul>
 
 <h3>📌 Tóm tắt</h3>
@@ -1350,7 +1350,7 @@ const L146_VI = `
 <div class="ml-vi">
 <span class="eyebrow">Chương 14 · Bài 14.6 · Lab</span>
 <h2>Lab chương 14 + câu hỏi phỏng vấn</h2>
-<p class="lead">Dịch vụ email của trường chập chờn: có lúc chết vài phút, có lúc giao cùng một yêu cầu hai lần. Nhóm SWP391 của bạn vẫn phải bảo đảm mọi sinh viên được báo khi lượt đặt được duyệt, bị từ chối hoặc hết hạn — không bao giờ bằng không, không bao giờ hai lần, và không bao giờ báo về một quyết định đã bị rollback. Nhiệm vụ: đưa mọi quyết định qua RabbitMQ bằng outbox, một relay an toàn khi chạy hai instance, và một worker email idempotent có hàng chết. Bộ chấm mười mục chạy mã của bạn trên broker thật, dừng broker giữa chừng, gửi tin trùng và tin rác, và đẩy đồng hồ tới trước.</p>
+<p class="lead">Dịch vụ email của trường chập chờn: có lúc chết vài phút, có lúc giao cùng một yêu cầu hai lần. Nhóm SWP391 của bạn vẫn phải bảo đảm mọi sinh viên được báo khi lượt đặt được duyệt, bị từ chối hoặc hết hạn — không bao giờ bằng 0, không bao giờ hai lần, và không bao giờ báo về một quyết định đã bị rollback. Nhiệm vụ: đưa mọi quyết định qua RabbitMQ bằng outbox, một relay an toàn khi chạy hai instance, và một worker email idempotent có hàng chết. Bộ chấm mười mục chạy mã của bạn trên broker thật, dừng broker giữa chừng, gửi tin trùng và tin rác, và đẩy đồng hồ tới trước.</p>
 
 <h3>Điểm xuất phát</h3>
 <p>Bản khởi đầu là LabFlow sau bài 14.2: đã có job BR-13 (<code>HetHanDuyet</code>) với ShedLock, <code>spring-boot-starter-amqp</code> đã nằm trong <code>pom.xml</code>, và <code>BookingDecided</code> được phát khi duyệt, từ chối và hết hạn. Chưa có hàng đợi, chưa có outbox, chưa có worker.</p>

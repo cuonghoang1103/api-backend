@@ -54,7 +54,7 @@ export default {
         ],
         "correctIndex": 0,
         "points": 1,
-        "explanation": "A follows because the short ratio is zero. B and C ignore the joint condition. D is unrelated to notification.|||A đúng vì tỉ lệ ngắn bằng không. B và C bỏ qua điều kiện cùng đạt. D không liên quan tới gửi tin."
+        "explanation": "A follows because the short ratio is zero. B and C ignore the joint condition. D is unrelated to notification.|||A đúng vì tỉ lệ ngắn bằng 0. B và C bỏ qua điều kiện cùng đạt. D không liên quan tới gửi tin."
     },
     {
         "question": "A database fault explains two dependent alerts. Mail delivery also fails independently. Which incidents should the router keep visible?|||Lỗi cơ sở dữ liệu giải thích hai cảnh báo phụ thuộc. Gửi thư cũng lỗi độc lập. Bộ định tuyến cần giữ sự cố nào?",

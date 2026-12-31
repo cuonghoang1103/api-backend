@@ -155,7 +155,7 @@ total_connections_received:1284419</div>
 
 <h3>Vì sao BỎ luồng đi lại làm nó nhanh hơn</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Không khoá</span><span class="v">Một kho dữ liệu trong bộ nhớ chạy đa luồng buộc phải bảo vệ mọi cấu trúc dữ liệu bằng mutex hoặc một thuật toán không khoá. Cả hai đều tốn thời gian ở MỌI thao tác, và cái giá tăng theo số nhân. Redis trả bằng không.</span></div>
+  <div class="kv"><span class="k">Không khoá</span><span class="v">Một kho dữ liệu trong bộ nhớ chạy đa luồng buộc phải bảo vệ mọi cấu trúc dữ liệu bằng mutex hoặc một thuật toán không khoá. Cả hai đều tốn thời gian ở MỌI thao tác, và cái giá tăng theo số nhân. Redis trả bằng 0.</span></div>
   <div class="kv"><span class="k">Không chuyển ngữ cảnh</span><span class="v">Một lần chuyển ngữ cảnh tốn khoảng 1–3 micro giây — ngang bằng TOÀN BỘ chi phí của một câu lệnh Redis. Một thiết kế chuyển luồng cho mỗi yêu cầu sẽ tốn thời gian chuyển nhiều hơn thời gian làm việc.</span></div>
   <div class="kv"><span class="k">Không tranh chấp dòng cache</span><span class="v">Hai nhân cùng ghi gần một vùng nhớ sẽ liên tục làm hỏng cache của nhau. Một nhân chạm vào tập làm việc của chính nó thì giữ được mọi thứ trong L1 và L2.</span></div>
   <div class="kv"><span class="k">Đằng nào nút thắt cũng nằm chỗ khác</span><span class="v">Redis bị giới hạn bởi băng thông bộ nhớ và I/O mạng, không phải CPU. Thêm nhân không nới rộng cái nào trong hai thứ đó. Một nhân duy nhất làm bão hoà một đường gigabit từ rất lâu trước khi nó cạn chu kỳ.</span></div>

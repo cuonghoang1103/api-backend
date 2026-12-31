@@ -1415,7 +1415,7 @@ $ dem.sh 25        # tren dv15-vps2, cung luc
 917 request trong 25 s:
     917 200</div>
 
-<h3>Lần phát hành hỏng: 21 lỗi, rồi bằng không</h3>
+<h3>Lần phát hành hỏng: 21 lỗi, rồi bằng 0</h3>
 ${slide('dv-15', 14, 'Bắt lỗi trước khi khách thấy: 21 request lỗi thành 0')}
 <p><strong>Lần 3 (<code>4f67bce</code>) — cố tình hỏng.</strong> Mã giờ liệt kê thêm <code>so_dien_thoai</code>, và commit "quên" migration của nó — lý do thật phổ biến nhất khiến một lần deploy làm hỏng trang. Health chỉ chạy <code>select 1</code>, nên nó qua:</p>
 <div class="out">2026-09-29T09:35:11 4f67bce bat-dau mau=xanh

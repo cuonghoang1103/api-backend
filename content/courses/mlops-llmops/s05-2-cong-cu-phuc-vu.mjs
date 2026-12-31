@@ -36,7 +36,7 @@ export default bai({
     h("A contract that catches the wrong input",
       "Quy ước bắt được đầu vào sai"),
     p("The model expects a weekday from one to seven and a reminder flag of zero or one. The input schema names each field and constrains its type and range. A request containing the outcome column should fail because the service cannot know the future when it makes the prediction.",
-      "Model cần thứ trong tuần từ một tới bảy và cờ đã nhắc bằng không hoặc một. Lược đồ đầu vào (schema) đặt tên từng trường rồi giới hạn kiểu và miền giá trị. Yêu cầu chứa cột kết quả cần bị từ chối vì dịch vụ chưa thể biết tương lai khi dự đoán."),
+      "Model cần thứ trong tuần từ một tới bảy và cờ đã nhắc bằng 0 hoặc một. Lược đồ đầu vào (schema) đặt tên từng trường rồi giới hạn kiểu và miền giá trị. Yêu cầu chứa cột kết quả cần bị từ chối vì dịch vụ chưa thể biết tương lai khi dự đoán."),
     p("A caller also needs to know what a successful response means. In this example score is the estimated probability of absence, and version identifies the deployed predictor. If the product team changes the reminder threshold, it can apply the new policy outside the endpoint while keeping a record of both the prediction and the decision.",
       "Bên gọi còn cần biết phản hồi thành công có ý nghĩa gì. Trong ví dụ này score là xác suất vắng ước lượng, version xác định bộ dự đoán đang chạy. Nếu đội sản phẩm đổi ngưỡng nhắc lịch, họ có thể áp chính sách mới bên ngoài điểm cuối rồi lưu cả dự đoán và quyết định."),
     p("A production request should carry a deadline through the feature lookup and the model call. If the caller has already given up, continuing to schedule new work wastes capacity that could serve another booking. A bounded queue with a clear overload response lets the caller decide whether to retry or skip the optional prediction.",
@@ -51,7 +51,7 @@ export default bai({
   may: true, phut: 30,
   viec: [
     ["Use lab.py from <a href=\"/courses/mlops-llmops/learn?lessonSlug=mlops-4-1-registry\">lesson 4.1</a> and <a href=\"/courses/mlops-llmops/learn?lessonSlug=mlops-0-1-cai-dat\">the dataset from lesson 0.1</a> with FastAPI, Pydantic and httpx2 for recent Starlette versions. Save the solution as service.py and run python service.py.", "Dùng lab.py từ <a href=\"/courses/mlops-llmops/learn?lessonSlug=mlops-4-1-registry\">bài 4.1</a> cùng <a href=\"/courses/mlops-llmops/learn?lessonSlug=mlops-0-1-cai-dat\">bộ dữ liệu ở bài 0.1</a> trong môi trường có FastAPI, Pydantic và httpx2 nếu dùng Starlette mới. Lưu lời giải thành service.py rồi chạy python service.py."],
-    ["Predict the status of the valid booking, a weekday of zero and an unexpected no_show field. Check whether the two invalid requests can reach the predictor.", "Đoán mã phản hồi cho lượt hợp lệ, thứ trong tuần bằng không và trường no_show thừa. Kiểm xem hai yêu cầu sai có tới được bộ dự đoán không."],
+    ["Predict the status of the valid booking, a weekday of zero and an unexpected no_show field. Check whether the two invalid requests can reach the predictor.", "Đoán mã phản hồi cho lượt hợp lệ, thứ trong tuần bằng 0 và trường no_show thừa. Kiểm xem hai yêu cầu sai có tới được bộ dự đoán không."],
     ["Change the input to a booking with lead_hours equal to 721 and repeat the test. Decide whether this is an input contract failure or evidence of poor model quality.", "Đổi đầu vào sang lượt đặt có lead_hours bằng 721 rồi thử lại. Xác định đây là lỗi quy ước đầu vào hay bằng chứng model có chất lượng kém."],
   ],
   giai: [
@@ -96,12 +96,12 @@ with TestClient(app) as client:
 422
 422`, 'python'),
     p("Booking uses strict types and forbids unexpected fields. The bounds describe the allowed calendar values, the booking window and the historical counts and rates. They catch many mistakes, although a separate business rule would be needed to check that a zero count always has a zero historical rate.",
-      "Booking dùng kiểu nghiêm ngặt và cấm trường thừa. Các giới hạn mô tả giá trị lịch, khoảng đặt trước và số lượt cùng tỷ lệ trong lịch sử. Chúng bắt được nhiều lỗi, dù vẫn cần luật riêng để kiểm khi số lượt bằng không thì tỷ lệ lịch sử cũng phải bằng không."),
+      "Booking dùng kiểu nghiêm ngặt và cấm trường thừa. Các giới hạn mô tả giá trị lịch, khoảng đặt trước và số lượt cùng tỷ lệ trong lịch sử. Chúng bắt được nhiều lỗi, dù vẫn cần luật riêng để kiểm khi số lượt bằng không thì tỷ lệ lịch sử cũng phải bằng 0."),
     p("The lifespan function fits the model once before yield hands control to the application. The route then builds a table in feature order and returns the probability for class one with the version number. FastAPI runs this def route in a thread pool, whereas putting the same CPU work directly inside async def would block the event loop and could delay even the health check.",
       "Hàm lifespan huấn luyện một lần trước khi yield trao quyền điều khiển cho ứng dụng. Tuyến xử lý dựng bảng đúng thứ tự đặc trưng rồi trả xác suất lớp một cùng số phiên bản. FastAPI chạy tuyến def này trong nhóm luồng riêng, còn đặt nguyên phép tính nặng CPU vào async def sẽ chặn vòng lặp sự kiện và có thể làm chậm cả điểm kiểm sức khoẻ."),
 
     p("Entering TestClient starts the application, so the first September row reaches a ready model and returns HTTP 200 with the same score as in lesson 5.1. The loop then sends a weekday of zero and an extra outcome field, both rejected with 422 before inference. Starlette 1.11.2 warned about the older httpx integration in the lab, but the results remain valid and recent versions recommend httpx2.",
-      "Khi vào khối TestClient, ứng dụng khởi động nên dòng đầu tháng 9 gặp model đã sẵn sàng và nhận HTTP 200 với điểm như bài 5.1. Vòng lặp gửi tiếp thứ bằng không và trường kết quả thừa, cả hai đều bị từ chối với mã 422 trước khi suy luận. Trong lab, Starlette 1.11.2 cảnh báo về cách dùng httpx cũ nhưng kết quả vẫn dùng được, còn với bản mới bạn nên dùng httpx2."),
+      "Khi vào khối TestClient, ứng dụng khởi động nên dòng đầu tháng 9 gặp model đã sẵn sàng và nhận HTTP 200 với điểm như bài 5.1. Vòng lặp gửi tiếp thứ bằng 0 và trường kết quả thừa, cả hai đều bị từ chối với mã 422 trước khi suy luận. Trong lab, Starlette 1.11.2 cảnh báo về cách dùng httpx cũ nhưng kết quả vẫn dùng được, còn với bản mới bạn nên dùng httpx2."),
 
   ],
   tuKiem: [

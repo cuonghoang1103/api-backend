@@ -1182,7 +1182,7 @@ URI 9KB     -&gt; 414</div>
   <div class="lz-layer"><span class="lz-lname">Hãy kiểm cái ĐĨA mà đường tạm nằm trên đó</span><span class="lz-lnote"><code>client_body_temp_path</code> mặc định là một thư mục nằm dưới tiền tố cài Nginx, mà trên nhiều hệ thống thì đó cũng là cái đĩa chứa mọi thứ khác. Nhiều lượt tải lớn đồng thời có thể làm đầy nó, và một cái đĩa đầy thì hạ gục nhiều thứ hơn là chỉ mỗi việc tải file.</span></div>
 </div>
 <div class="note-ct">
-<p><strong>Phép đo đáng lặp lại trên máy chủ của bạn.</strong> Gửi một request vượt trần CÓ <code>Content-Length</code>, và một cái KHÔNG có, rồi so <code>%{size_upload}</code>. Cái đầu tiên PHẢI bằng không. Nếu cả hai đều đẩy trọn cái thân đi thì có thứ gì đó nằm giữa bạn và Nginx đang đệm cái request — một CDN, một bộ cân bằng tải — và cái giới hạn kích thước của bạn không tiết kiệm được lượng băng thông mà bạn tưởng.</p>
+<p><strong>Phép đo đáng lặp lại trên máy chủ của bạn.</strong> Gửi một request vượt trần CÓ <code>Content-Length</code>, và một cái KHÔNG có, rồi so <code>%{size_upload}</code>. Cái đầu tiên PHẢI bằng 0. Nếu cả hai đều đẩy trọn cái thân đi thì có thứ gì đó nằm giữa bạn và Nginx đang đệm cái request — một CDN, một bộ cân bằng tải — và cái giới hạn kích thước của bạn không tiết kiệm được lượng băng thông mà bạn tưởng.</p>
 </div>
 
 <h3>🔬 Tự chạy lại</h3>

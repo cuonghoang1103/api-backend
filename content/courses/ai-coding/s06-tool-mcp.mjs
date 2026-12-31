@@ -1311,7 +1311,7 @@ viec: node mcp/viec-server.mjs - ⏸ Pending approval (run &#96;claude&#96; here
 viec2: node mcp/viec-server.mjs - ✔ Connected</div>
 <p>Claude Code thật đã kết nối với server khoảng 50 dòng của chúng ta. Để ý chỗ khác nhau giữa hai cái:</p>
 <ul>
-<li><code>--scope project</code> ghi vào <code>.mcp.json</code>, tệp này được commit để cả nhóm dùng chung. Nó chờ duyệt, vì một repo vừa kéo về không nên tự ý mở chương trình.</li>
+<li><code>--scope project</code> ghi vào <code>.mcp.json</code>, tệp này được commit để cả nhóm dùng chung. Nó chờ duyệt, vì một repo vừa kéo về 0 nên tự ý mở chương trình.</li>
 <li><code>--scope local</code> chỉ cho mình bạn, trong dự án này. Chính bạn gõ lệnh nên nó chạy.</li>
 </ul>
 <p>Tệp được commit:</p>

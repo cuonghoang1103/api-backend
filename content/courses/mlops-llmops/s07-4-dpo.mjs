@@ -47,7 +47,7 @@ for chosen, rejected in [(-4, -6), (-3, -7), (-6, -4)]:
     p("For each pair, the function subtracts the reference difference from the candidate difference. Multiplying that margin by beta gives the score used in the loss. NumPy’s <code>logaddexp</code> evaluates the logarithm of one plus the exponential of the negative score without first constructing a potentially huge exponential.",
       "Với mỗi cặp, hàm lấy chênh lệch của ứng viên trừ chênh lệch tham chiếu. Nhân khoảng cách ấy với beta cho ta điểm dùng để tính độ mất mát. Hàm <code>logaddexp</code> của NumPy tính logarit của một cộng hàm mũ của điểm đã đổi dấu mà không phải tạo trước một số mũ có thể rất lớn."),
     p("The unchanged model has a margin of zero and a loss near 0.693. In the second row the difference grows from two to four, so the loss falls. In the third row the model favours the rejected response and the loss rises. These toy scores illustrate a calculation and do not represent a trained language model.",
-      "Model chưa đổi có khoảng cách bằng không và độ mất mát gần 0,693. Dòng hai có chênh lệch tăng từ hai lên bốn nên độ mất mát giảm. Dòng ba nghiêng về câu bị loại khiến độ mất mát tăng. Các điểm nhỏ này minh hoạ phép tính, không phải kết quả từ model ngôn ngữ đã huấn luyện."),
+      "Model chưa đổi có khoảng cách bằng 0 và độ mất mát gần 0,693. Dòng hai có chênh lệch tăng từ hai lên bốn nên độ mất mát giảm. Dòng ba nghiêng về câu bị loại khiến độ mất mát tăng. Các điểm nhỏ này minh hoạ phép tính, không phải kết quả từ model ngôn ngữ đã huấn luyện."),
     p("Notice what the objective permits. The chosen reply could become less likely than before while the rejected reply becomes much less likely. The difference would still improve. That is why a team should also read newly generated answers instead of checking only the relative scores of the stored pairs.",
       "Để ý điều mà mục tiêu này cho phép. Câu được chọn có thể trở nên ít khả năng xuất hiện hơn trước trong khi câu bị loại giảm xác suất mạnh hơn nhiều. Chênh lệch vẫn tiến bộ. Vì vậy nhóm cần đọc thêm câu trả lời mới sinh thay vì chỉ kiểm điểm tương đối của các cặp đã lưu."),
     h("What should the operator record?",
@@ -66,7 +66,7 @@ for chosen, rejected in [(-4, -6), (-3, -7), (-6, -4)]:
   may: true,
   phut: 25,
   viec: [
-    ["Use a reference difference of two and current differences of four and zero. Compute the resulting margins, then try beta values 0.1, 0.5 and 1.0.", "Dùng chênh lệch tham chiếu bằng hai và chênh lệch hiện tại bằng bốn rồi bằng không. Tính khoảng cách kết quả rồi thử beta 0,1, 0,5 và 1,0."],
+    ["Use a reference difference of two and current differences of four and zero. Compute the resulting margins, then try beta values 0.1, 0.5 and 1.0.", "Dùng chênh lệch tham chiếu bằng hai và chênh lệch hiện tại bằng bốn rồi bằng 0. Tính khoảng cách kết quả rồi thử beta 0,1, 0,5 và 1,0."],
     ["Convert each scaled margin into a preference score using one divided by one plus the exponential of its negative. Print that score and the corresponding loss.", "Đổi mỗi khoảng cách đã nhân beta thành điểm ưu tiên bằng một chia cho một cộng hàm mũ của giá trị đổi dấu. In điểm đó và độ mất mát tương ứng."],
     ["Explain why a larger beta changes the loss even if the model has not changed. Decide what other evidence you need before selecting a setting.", "Giải thích vì sao beta lớn hơn làm độ mất mát đổi dù model giữ nguyên. Xác định cần thêm bằng chứng gì trước khi chọn thiết lập."],
   ],

@@ -247,7 +247,7 @@ ORDER BY u.id, n.id;</code></pre>
  Minh  | Backup
  Ngoc  |
 (5 rows)</div>
-<p>Dòng của Ngoc sống sót với title trống (NULL) — INNER JOIN sẽ rớt cô ấy. Ô trống đó là tín hiệu "dòng trái này không có cặp khớp bên phải". Đây là cách bạn dựng các báo cáo kiểu "mọi user, kèm số note của họ (kể cả bằng không)".</p>
+<p>Dòng của Ngoc sống sót với title trống (NULL) — INNER JOIN sẽ rớt cô ấy. Ô trống đó là tín hiệu "dòng trái này không có cặp khớp bên phải". Đây là cách bạn dựng các báo cáo kiểu "mọi user, kèm số note của họ (kể cả bằng 0)".</p>
 
 <p>Xem từng cặp dòng một. Đây là một ví dụ nhỏ hơn với ba khách và bốn đơn: Chi không có đơn nào, còn đơn 104 không có khách. Chạy từng bước LEFT JOIN, rồi chuyển sang INNER JOIN để thấy dòng nào biến mất. Thẻ “Khoá trùng” cho thấy vì sao SUM sau khi JOIN có thể ra số quá lớn.</p>
 ${labEmbed('dev-lab', 'join', 'left', 'vi', 'LEFT JOIN, mỗi bước một cặp dòng')}
@@ -291,7 +291,7 @@ ORDER BY u.id NULLS LAST, n.id NULLS LAST;</code></pre>
         | Orphan draft
 (6 rows)</div>
 <div class="callout ok">Thực tế, <strong><code>LEFT JOIN</code> được dùng nhiều nhất</strong> — bạn giữ bảng "chính" ở bên trái và tuỳ chọn đính kèm dữ liệu liên quan. <code>RIGHT JOIN</code> hiếm (chỉ cần lật hai bảng rồi dùng LEFT). <code>FULL JOIN</code> thỉnh thoảng, chủ yếu để đối soát ("cho tôi mọi thứ ở cả hai phía, khớp hay không").</div>
-<div class="note-ct">Trang này dùng LEFT JOIN để hiện "hồ sơ của bạn kèm thống kê kể cả khi tất cả bằng không" — một user mới toanh chưa có bài, chưa có người theo dõi vẫn hiện một hồ sơ đầy đủ, với số không ở chỗ mà INNER JOIN sẽ làm biến mất cả dòng. Và mẫu anti-join chạy các tác vụ dọn dẹp: tìm file đã tải lên mà không bản ghi nào trỏ tới, hay tài khoản không hoạt động.</div>
+<div class="note-ct">Trang này dùng LEFT JOIN để hiện "hồ sơ của bạn kèm thống kê kể cả khi tất cả bằng 0" — một user mới toanh chưa có bài, chưa có người theo dõi vẫn hiện một hồ sơ đầy đủ, với số không ở chỗ mà INNER JOIN sẽ làm biến mất cả dòng. Và mẫu anti-join chạy các tác vụ dọn dẹp: tìm file đã tải lên mà không bản ghi nào trỏ tới, hay tài khoản không hoạt động.</div>
 <h3>Bốn hình dạng, đặt cạnh nhau</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">INNER</span><span class="lz-lnote">Chỉ những cặp đã khớp. Cả hai tập không khớp đều bị bỏ. Số dòng ≤ mỗi bảng.</span></div>

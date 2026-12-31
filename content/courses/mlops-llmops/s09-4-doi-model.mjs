@@ -78,7 +78,7 @@ release False`, 'python'),
     ],
     [
       ["What if the new route has no completions?", "Nếu tuyến mới không hoàn thành tác vụ nào?"],
-      ["Report total spend and zero completions. A cost per successful task has no defined value in that batch.", "Bạn báo tổng chi và số hoàn thành bằng không. Chi phí mỗi tác vụ thành công không xác định trong lô đó."],
+      ["Report total spend and zero completions. A cost per successful task has no defined value in that batch.", "Bạn báo tổng chi và số hoàn thành bằng 0. Chi phí mỗi tác vụ thành công không xác định trong lô đó."],
     ],
   ],
   phongVan: [

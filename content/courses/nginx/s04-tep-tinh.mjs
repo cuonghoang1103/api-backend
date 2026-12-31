@@ -955,7 +955,7 @@ gzip_static (tep)   Content-Length: 30626    ETag: "6a8b2710-77a2"
   <div class="lz-layer"><span class="lz-lname">Giữ hai tệp ĐỒNG BỘ, không thì bạn phục vụ nội dung cũ</span><span class="lz-lnote">Nếu một lần deploy cập nhật <code>app.js</code> mà không cập nhật <code>app.js.gz</code> thì mọi client chấp nhận gzip nhận tệp CŨ còn những người khác nhận tệp MỚI — một con lỗi tái hiện được với một số người và không tái hiện với người khác. Sinh cả hai trong CÙNG một bước dựng là thứ chặn được nó.</span></div>
 </div>
 <div class="note-ct">
-<p><strong>Hôm nay làm gì với chuyện này.</strong> Nếu site của bạn đang nén tại chỗ thì cứ tiếp tục — nó là một cú thắng lớn so với không nén. Bước nâng cấp là một dòng trong quy trình dựng và một dòng trong cấu hình, và phép đo ở trên nói rằng nó cho bạn một gói tin nhỏ hơn với chi phí mỗi request gần như bằng không. Nó có nghĩa lý nhất đúng ở chỗ bạn cảm thấy nó ít nhất: lúc tải nặng, khi cái CPU bạn đang tiêu để nén đi nén lại chính là cái CPU bạn cần cho mọi thứ còn lại.</p>
+<p><strong>Hôm nay làm gì với chuyện này.</strong> Nếu site của bạn đang nén tại chỗ thì cứ tiếp tục — nó là một cú thắng lớn so với không nén. Bước nâng cấp là một dòng trong quy trình dựng và một dòng trong cấu hình, và phép đo ở trên nói rằng nó cho bạn một gói tin nhỏ hơn với chi phí mỗi request gần như bằng 0. Nó có nghĩa lý nhất đúng ở chỗ bạn cảm thấy nó ít nhất: lúc tải nặng, khi cái CPU bạn đang tiêu để nén đi nén lại chính là cái CPU bạn cần cho mọi thứ còn lại.</p>
 </div>
 
 <h3>🔬 Tự chạy lại</h3>

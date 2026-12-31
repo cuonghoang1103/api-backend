@@ -125,7 +125,7 @@ gửi thư lỗi ─────────→ sự cố mail-7 → đội gử
 <p><strong>Cơ bản.</strong> Chống trùng bỏ được bao nhiêu thông báo lặp?</p>
 <details><summary>Xem cách tính</summary><p>Luồng thô có 401 mục, tập riêng biệt có 41. Chênh 360. Gom nhóm giảm 41 mục còn hai lượt gọi.</p></details>
 <p><strong>Nâng cao.</strong> Đổi ví dụ đang tiếp diễn để năm phút cuối không lỗi. Dự đoán quyết định.</p>
-<details><summary>Xem cách làm</summary><p>Đổi danh sách cuối thành [12]*55 + [0]*5. Cả giờ gấp mười một lần mức cho phép, năm phút cuối bằng không. Điều kiện gọi người sai.</p></details>
+<details><summary>Xem cách làm</summary><p>Đổi danh sách cuối thành [12]*55 + [0]*5. Cả giờ gấp mười một lần mức cho phép, năm phút cuối bằng 0. Điều kiện gọi người sai.</p></details>
 <p><strong>Áp vào LabFlow.</strong> Chọn hai đường chung phụ thuộc và một việc độc lập. Viết phạm vi gom, điều kiện ghìm an toàn và bằng chứng việc độc lập vẫn tới đúng đội.</p>
 <h3>Tự kiểm tra</h3>
 <p>1. Dùng gì nhận diện cảnh báo lặp? A. Mã yêu cầu mới. B. Điều kiện và phạm vi ổn định. C. Chỉ giờ gửi cuối.</p>

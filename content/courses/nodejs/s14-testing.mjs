@@ -624,7 +624,7 @@ $ npx vitest run tests/time-real.test.mjs   (1 test, chờ THẬT 1,5 giây)
 <p>Chi tiết khiến chuyện này khả thi nằm trong code ứng dụng chứ không nằm trong test: <code>isExpired(session, now = Date.now())</code> nhận đồng hồ như một tham số có giá trị mặc định. Ngay cả khi không dùng đồng hồ giả, riêng chữ ký hàm đó đã làm cho mốc biên trở nên kiểm được.</p>
 
 <h3>Bốn bài test màu xanh mà chẳng kiểm gì</h3>
-<p>Đây là kiểu hỏng mà không ai cảnh báo bạn. Từng cái một trong số này đều trông như một bài test, đều được đếm là một bài test, đều làm bộ test xanh lè, và đều xác minh đúng bằng không:</p>
+<p>Đây là kiểu hỏng mà không ai cảnh báo bạn. Từng cái một trong số này đều trông như một bài test, đều được đếm là một bài test, đều làm bộ test xanh lè, và đều xác minh đúng bằng 0:</p>
 <pre><code class="language-javascript">async function chuyenTien() { throw new Error('INSUFFICIENT_FUNDS'); }
 async function computeTotal() { return 5; }
 

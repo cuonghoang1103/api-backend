@@ -1053,7 +1053,7 @@ $ git ls-files 'src/*.tsx' | wc -l
 
 <h3>Vì sao thứ tự điểm ngắt trong thuộc tính class không có ý nghĩa</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Mọi utility responsive đều có độ đặc hiệu bằng không</span><span class="lz-d"><code>md:p-4</code> chỉ là một class thường nằm trong một media query. Nó KHÔNG thắng <code>p-2</code> nhờ đặc hiệu hơn, vì nó không hề đặc hiệu hơn.</span></div>
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Mọi utility responsive đều có độ đặc hiệu bằng 0</span><span class="lz-d"><code>md:p-4</code> chỉ là một class thường nằm trong một media query. Nó KHÔNG thắng <code>p-2</code> nhờ đặc hiệu hơn, vì nó không hề đặc hiệu hơn.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Nên kẻ thắng là thứ tự trong bảng kiểu</span><span class="lz-d">Và Tailwind luôn sinh ra các điểm ngắt theo chiều rộng tăng dần — <code>sm</code>, rồi <code>md</code>, rồi <code>lg</code>, bất kể bạn gõ chúng theo thứ tự nào.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Đó là lý do lối ưu-tiên-điện-thoại chạy được</span><span class="lz-d">Giá trị không tiền tố áp ở mọi nơi và mỗi điểm ngắt lớn hơn đè lên nó, vì mỗi cái được sinh ra sau.</span></div>
   <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Và là lý do <code>md:p-4 p-2</code> hành xử y hệt <code>p-2 md:p-4</code></span><span class="lz-d">Thuộc tính class là một TẬP HỢP, không phải một trình tự. Chẳng có gì bạn làm trong markup đổi được luật nào thắng.</span></div>
@@ -1491,7 +1491,7 @@ Done in 24ms
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CLAUDE.md — sự cố theme 02/07/2026</span><span class="lc-sub">bản ghi của chính kho này: cú đụng độ <code>.dark</code>-trên-<code>&lt;html&gt;</code>, và luật rằng kiểu dáng theme toàn cục dùng <code>html.theme-dark</code> hoặc biến CSS chứ không dùng <code>dark:</code>.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Dark mode</span><span class="lc-sub">tailwindcss.com/docs/dark-mode — ba chiến lược, và dạng <code>selector</code> thay thế <code>class</code> từ Tailwind 3.4 trở đi.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:where()</code> và độ đặc hiệu bằng không</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:where — luật rằng <code>:where()</code> LUÔN đóng góp không, chính là toàn bộ khác biệt giữa cú biên dịch <code>class</code> và <code>selector</code> đo được bên trên.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:where()</code> và độ đặc hiệu bằng 0</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:where — luật rằng <code>:where()</code> LUÔN đóng góp không, chính là toàn bộ khác biệt giữa cú biên dịch <code>class</code> và <code>selector</code> đo được bên trên.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chương 6 — biến CSS như cơ chế theme</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cách tiếp cận mà kho này chuyển sang: MỘT tên lớp đúng ở CẢ hai theme vì giá trị phân giải theo từng theme, KHÔNG cần biến thể <code>dark:</code> nào.</span></span></div>
 </div>
 `,

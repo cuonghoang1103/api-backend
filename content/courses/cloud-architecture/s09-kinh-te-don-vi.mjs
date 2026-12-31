@@ -62,7 +62,7 @@ export default bai({
     [["Can a shared cost be assigned twice?", "Khoản chung có được phân bổ hai lần không?"],
       ["Each allocation should reconcile to the original total. Otherwise two teams can both report the full database bill.", "Phân bổ phải khớp tổng gốc. Nếu không, hai đội có thể cùng báo toàn bộ tiền cơ sở dữ liệu."]],
     [["What happens with zero completions?", "Không có buổi hoàn thành thì sao?"],
-      ["The denominator is zero, so the unit cost is undefined. Keep the spending visible and investigate why work failed.", "Mẫu số bằng không nên đơn giá chưa xác định. Đội vẫn báo khoản chi và điều tra vì sao công việc thất bại."]],
+      ["The denominator is zero, so the unit cost is undefined. Keep the spending visible and investigate why work failed.", "Mẫu số bằng 0 nên đơn giá chưa xác định. Đội vẫn báo khoản chi và điều tra vì sao công việc thất bại."]],
   ],
   phongVan: [
     [["How would you explain February to management?", "Bạn giải thích tháng Hai với quản lý thế nào?"],

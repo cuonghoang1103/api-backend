@@ -694,7 +694,7 @@ const L13_VI = `
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 3</span>
 <h2>1.3 — Quyền tối thiểu trong thực tế</h2>
-<p class="lead">“Chỉ cấp những quyền cần cho công việc” nói thì dễ, làm thì khó, vì không ai biết trước danh sách chính xác. Bài này đưa bạn một phương pháp dùng được: bắt đầu từ số không, để AWS nói còn thiếu gì, thêm đúng cái đó — rồi dùng chính công cụ của AWS gỡ những gì chưa bao giờ dùng. Sau đó ta xem một quyền thừa đã khiến một công ty thật trả giá thế nào vào tháng 11/2025.</p>
+<p class="lead">“Chỉ cấp những quyền cần cho công việc” nói thì dễ, làm thì khó, vì không ai biết trước danh sách chính xác. Bài này đưa bạn một phương pháp dùng được: bắt đầu từ số 0, để AWS nói còn thiếu gì, thêm đúng cái đó — rồi dùng chính công cụ của AWS gỡ những gì chưa bao giờ dùng. Sau đó ta xem một quyền thừa đã khiến một công ty thật trả giá thế nào vào tháng 11/2025.</p>
 
 <h3>Bán kính vụ nổ — vì sao “dư một chút” không vô hại</h3>
 <p>Hãy coi quyền là <strong>bán kính vụ nổ</strong> của một thông tin xác thực bị đánh cắp. Khoá chỉ đọc được một thư mục báo cáo thì lộ một thư mục. Khoá có <code>s3:*</code> thì lộ mọi bucket. Khoá sửa được mã Lambda thì, như ta sắp thấy, có thể thành quản trị viên. Bạn không chọn được chuyện một ngày nào đó khoá bị lộ — bài 0.9 và 1.7 cho thấy đội cẩn thận cũng gặp — nhưng bạn chọn được cái lỗ to cỡ nào khi nó xảy ra.</p>

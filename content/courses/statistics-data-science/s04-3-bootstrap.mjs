@@ -84,7 +84,7 @@ BCa [3.45 4.05]`, 'python'),
     p("With only two intervals on the page, the manager might assume both rooms received equally thorough reviews. Put the count and the timing of the invitation beside each interval so readers can see where the evidence is thin and who might have been missed.",
       "Nếu trên bảng chỉ có hai khoảng điểm, người quản lý dễ tưởng hai phòng được đánh giá kỹ như nhau. Ghi ngay cạnh mỗi khoảng số phiếu đã nhận và thời điểm khách được mời chấm, để người đọc thấy phòng nào có ít thông tin và ai có thể bị bỏ sót."),
     loi("A colleague draws ten thousand resamples from three perfect reviews and declares the room certain to keep its rating. Reusing the same cards cannot reveal scores from visitors who never filled in the form. The narrow result describes the diversity of the evidence you had, which in this case was zero.",
-      "Đồng nghiệp rút lại mười nghìn mẫu từ ba phiếu điểm tuyệt đối rồi khẳng định phòng chắc chắn giữ được điểm. Dùng lại cùng các thẻ không thể tiết lộ điểm của khách chưa từng điền phiếu. Kết quả hẹp phản ánh mức đa dạng của bằng chứng đang có, ở đây bằng không."),
+      "Đồng nghiệp rút lại mười nghìn mẫu từ ba phiếu điểm tuyệt đối rồi khẳng định phòng chắc chắn giữ được điểm. Dùng lại cùng các thẻ không thể tiết lộ điểm của khách chưa từng điền phiếu. Kết quả hẹp phản ánh mức đa dạng của bằng chứng đang có, ở đây bằng 0."),
   ],
   may: true, phut: 30,
   viec: [

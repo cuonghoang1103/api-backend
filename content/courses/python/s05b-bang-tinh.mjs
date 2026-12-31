@@ -352,7 +352,7 @@ def clean(text):
 for raw in ("SM-001\\u00a0", "SM-\\u200b002", "  Hue\\u0302\\u0301 \\n"):
     print(raw == clean(raw), ascii(raw), "->", repr(clean(raw)))
 ` }, lenh: 'python3 letters.py' }),
-    p('Copied from a web page or a chat, texts contain hard spaces (`\\u00a0`) and characters of width zero. On the screen both codes look perfect, and the search finds nothing. When two equal texts are not equal, print `ascii(text)`.', 'Chép từ trang web hay khung chat thì chuỗi hay có dấu cách cứng (`\\u00a0`) và ký tự rộng bằng không. Nhìn trên màn hình thì mã nào cũng hoàn hảo, mà tìm thì không ra. Hai chuỗi giống nhau mà không bằng nhau thì in `ascii(chuỗi)`.'),
+    p('Copied from a web page or a chat, texts contain hard spaces (`\\u00a0`) and characters of width zero. On the screen both codes look perfect, and the search finds nothing. When two equal texts are not equal, print `ascii(text)`.', 'Chép từ trang web hay khung chat thì chuỗi hay có dấu cách cứng (`\\u00a0`) và ký tự rộng bằng 0. Nhìn trên màn hình thì mã nào cũng hoàn hảo, mà tìm thì không ra. Hai chuỗi giống nhau mà không bằng nhau thì in `ascii(chuỗi)`.'),
     h('3. Numbers: agree first, then read', '3. Con số: thống nhất trước, đọc sau'),
     chay({ id: '5-8-so', tep: { 'numbers_vn.py': `
 def decimal_of(text, style):

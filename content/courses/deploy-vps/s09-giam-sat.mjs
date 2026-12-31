@@ -272,7 +272,7 @@ some avg10=28.72 avg60=7.56 avg300=3.24 total=778488055
 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
 $ cat /proc/loadavg
 2.81 1.49 1.23 15/841 5551</div>
-<p>Mười lăm tác vụ đang chờ chạy (trường thứ tư, <code>15/841</code>) mà load average một phút mới nói 2,81 — trễ y như trước. PSI (<em>pressure stall information — thông tin kẹt vì áp lực</em>: tỷ lệ thời gian các tác vụ đã sẵn sàng mà phải CHỜ) thì đã nói <strong>28,72%</strong> cho mười giây vừa qua. Đọc dòng <code>some</code> là "trong 28,7% khoảng đó có ít nhất một tác vụ phải chờ CPU". <code>full</code> (mọi tác vụ cùng kẹt) với CPU ở mức toàn hệ thống luôn bằng không; nó có nghĩa với bộ nhớ và I/O.</p>
+<p>Mười lăm tác vụ đang chờ chạy (trường thứ tư, <code>15/841</code>) mà load average một phút mới nói 2,81 — trễ y như trước. PSI (<em>pressure stall information — thông tin kẹt vì áp lực</em>: tỷ lệ thời gian các tác vụ đã sẵn sàng mà phải CHỜ) thì đã nói <strong>28,72%</strong> cho mười giây vừa qua. Đọc dòng <code>some</code> là "trong 28,7% khoảng đó có ít nhất một tác vụ phải chờ CPU". <code>full</code> (mọi tác vụ cùng kẹt) với CPU ở mức toàn hệ thống luôn bằng 0; nó có nghĩa với bộ nhớ và I/O.</p>
 <table><tr><th>Dòng PSI</th><th>Nghĩa</th><th>Đáng báo động khi</th></tr>
 <tr><td><code>cpu some avg10</code></td><td>% của 10 s vừa qua có ai đó chờ CPU</td><td>ở trên ~20–30% suốt vài phút</td></tr>
 <tr><td><code>memory some / full</code></td><td>% thời gian kẹt vì phải thu hồi bộ nhớ</td><td><code>full</code> trên vài % — bước ngay trước OOM killer (Chương 8)</td></tr>

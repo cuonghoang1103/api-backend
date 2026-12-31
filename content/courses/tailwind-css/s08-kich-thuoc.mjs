@@ -206,7 +206,7 @@ run 3: 5.205 ms
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Optimizing for production</span><span class="lc-sub">tailwindcss.com/docs/optimizing-for-production — hướng dẫn chính thức, gồm cả điểm rằng đầu ra nén TỐT BẤT THƯỜNG.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — Render-blocking resources</span><span class="lc-sub">web.dev/render-blocking-resources — vì sao kích thước CSS quan trọng cho lần vẽ đầu theo cách kích thước JavaScript thì không, chính là lập luận DUY NHẤT để quan tâm tới 45 KB.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">HTTP Archive — Web Almanac, chương CSS</span><span class="lc-sub">almanac.httparchive.org — kích thước CSS trung vị trên hàng triệu trang thật, phép so sánh đặt 45 KB vào NGỮ CẢNH chứ không để nó trừu tượng.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Nginx — nén và header cache</span><span class="lc-sub">/courses/nginx/learn${REF} — bật gzip hay brotli và đặt header cache immutable, chính là thứ làm con số 45 KB thành con số ĐÁNG KỂ rồi làm nó thành SỐ KHÔNG ở các lần thăm sau.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Nginx — nén và header cache</span><span class="lc-sub">/courses/nginx/learn${REF} — bật gzip hay brotli và đặt header cache immutable, chính là thứ làm con số 45 KB thành con số ĐÁNG KỂ rồi làm nó thành SỐ 0 ở các lần thăm sau.</span></span></div>
 </div>
 `,
     },

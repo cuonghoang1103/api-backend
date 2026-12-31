@@ -2192,7 +2192,7 @@ so hieu buoc KHONG lien tuc:
 <p>Việc dọn chạy NGƯỢC thứ tự dựng — dựng sau cùng thì tháo đầu tiên — cùng một kỷ luật với một chồng tài nguyên ở bất cứ đâu khác, và nó có nghĩa khi phần dọn của action này phụ thuộc vào việc action kia vẫn còn đó. Chỗ trống trong đánh số là runner dành sẵn slot cho những post-step nó có thể cần; nó quan sát được và vô hại, nhưng đáng nhận ra để một cú nhảy từ bước 8 sang bước 15 trong log không bị đọc thành thiếu mất phần đầu ra.</p>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Một bước qua khi shell của nó thoát bằng không, nên mọi chuyện về độ tin cậy của bước quy về việc biết shell nào đã chạy và nó đã làm gì với các mã thoát — và cái mặc định, không có <code>pipefail</code>, sẽ để một lệnh hỏng bên trong một đường ống báo cáo thành công.</p>
+<p><strong>Một câu.</strong> Một bước qua khi shell của nó thoát bằng 0, nên mọi chuyện về độ tin cậy của bước quy về việc biết shell nào đã chạy và nó đã làm gì với các mã thoát — và cái mặc định, không có <code>pipefail</code>, sẽ để một lệnh hỏng bên trong một đường ống báo cáo thành công.</p>
 </div>
 
 <div class="callout">

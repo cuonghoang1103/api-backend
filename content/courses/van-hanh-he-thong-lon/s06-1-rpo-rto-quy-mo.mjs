@@ -89,7 +89,7 @@ manifest=ok
 <p>Nếu dịch vụ dùng lại được lúc 10:42 thì gián đoạn bốn mươi hai phút. Mục tiêu thời gian phục hồi (recovery time objective, RTO) là mức nhắm tới cho khoảng này. Hãy thống nhất thế nào là dùng được. Cơ sở dữ liệu nhận kết nối mới chỉ là một bước trên đường tới lượt đặt thành công.</p>
 <pre><code class="language-text">09:55 mốc phục hồi → 10:00 sự cố → 10:42 đặt được phòng
        năm phút có nguy cơ         gián đoạn 42 phút</code></pre>
-<p>RPO hai phút và RTO một giờ thì lần này trượt mục tiêu đầu, đạt mục tiêu sau. Nếu khoảng bị mất không có lệnh ghi, số lượt đặt thiếu có thể bằng không. Ghi cả khoảng thời gian và số việc nghiệp vụ.</p>
+<p>RPO hai phút và RTO một giờ thì lần này trượt mục tiêu đầu, đạt mục tiêu sau. Nếu khoảng bị mất không có lệnh ghi, số lượt đặt thiếu có thể bằng 0. Ghi cả khoảng thời gian và số việc nghiệp vụ.</p>
 <h3>Dữ liệu nào cần mục tiêu chặt hơn?</h3>
 <p>Mô tả môn học có thể đăng lại từ hệ thống biên tập. Lượt đặt đã nhận hay mã tham chiếu thanh toán có thể khó dựng lại hơn nhiều. Hỏi quyết định nào phải giữ được, có bản ghi độc lập nào và đối soát mất bao lâu.</p>
 <p>Nếu thanh toán và đặt phòng cùng chung lịch sử giao dịch, phục hồi mỗi bên về một giờ khác nhau có thể tạo khoản đã trả mà không có lượt đặt. Chọn mốc nhất quán và giữ mã tham chiếu bên ngoài để kiểm xem bên thanh toán đã thực hiện gì.</p>

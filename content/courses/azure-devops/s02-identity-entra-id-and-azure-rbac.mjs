@@ -4911,7 +4911,7 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
 </table>
 
 <h3>Mã khởi đầu — chạy để thấy nó sai ở đâu</h3>
-<p>Dùng lại thư mục <code>azure-lab</code> dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (đã có <code>package.json</code> và <code>js-yaml@4</code>). Tạo ba tệp dưới đây trong đó; tên khác hẳn tên ở các lab 0.2 và 1.6 nên không đè nhau. Cần Node 22 trở lên. Mọi tên, ID subscription (toàn số không) và tài khoản đều là dữ liệu giả.</p>
+<p>Dùng lại thư mục <code>azure-lab</code> dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (đã có <code>package.json</code> và <code>js-yaml@4</code>). Tạo ba tệp dưới đây trong đó; tên khác hẳn tên ở các lab 0.2 và 1.6 nên không đè nhau. Cần Node 22 trở lên. Mọi tên, ID subscription (toàn số 0) và tài khoản đều là dữ liệu giả.</p>
 <p><code>identity-plan.json</code> — kế hoạch của LabFlow. <code>scopes</code> đặt tên ngắn cho từng đường dẫn thật; <code>roles</code> là định nghĩa role <em>rút gọn</em> (bản thật của Contributor có nhiều <code>notActions</code> hơn bản ở đây, xem bài 2.2); <code>needs</code> là việc mỗi bên phải làm được (<code>allow</code>) hoặc phải bị chặn (<code>deny</code>):</p>
 <pre><code class="language-json">{
   "adminGroup": "grp-labflow-admins",

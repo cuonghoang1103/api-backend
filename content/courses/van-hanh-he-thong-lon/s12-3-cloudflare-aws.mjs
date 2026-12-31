@@ -118,7 +118,7 @@ guarded True active 3 addresses 1
 <p>Nhấn Ctrl+C để dừng hoặc đặt STOP trong thư mục chạy trước lượt thử tiếp. Tệp đặc trưng nằm trong thư mục tạm được dọn khi thoát. Chương trình không đụng tới mạng hay cấu hình sẵn có.</p>
 <p>Lưu mã vào <code>cloudflare-aws.py</code> trong thư mục riêng rồi chạy lệnh dưới đây.</p>
 <!-- lab -->
-<p>Bộ đọc đầu gặp lỗi vì vượt trần. Bản đang dùng sau đó là hai nhưng số địa chỉ bằng không. Khi có chốt, tệp bị từ chối và ba đặc trưng trước đó vẫn còn. Lượt ghi muộn không thay được bản ba, bản này vẫn giữ một địa chỉ.</p>
+<p>Bộ đọc đầu gặp lỗi vì vượt trần. Bản đang dùng sau đó là hai nhưng số địa chỉ bằng 0. Khi có chốt, tệp bị từ chối và ba đặc trưng trước đó vẫn còn. Lượt ghi muộn không thay được bản ba, bản này vẫn giữ một địa chỉ.</p>
 <p>Mô hình đổi hai cách bảo vệ cùng lúc. Để tách tác dụng, thử bỏ riêng phần giữ bản đang dùng lúc dọn, vẫn giữ điều kiện ghi. Với thứ tự này, bản ba vẫn còn. Quy tắc dọn khác vẫn có thể xoá bản hợp lệ, nên hãy kiểm riêng điều kiện giữ bản đang dùng.</p>
 <h3>Đưa vào hệ thống thật</h3>
 <!-- real -->

@@ -168,7 +168,7 @@ ${cmd('docker exec -d nfd-web node /lab/k/code/ch05/udp-srv.mjs    # một UDP e
 ${run('c51-echo', 'printf', 1)}
 <p>Giờ nhìn trao đổi đó trên dây — ta bắt bằng <code>tcpdump</code>:</p>
 ${run('c51-wire', 'tcpdump', 1)}
-<p>Ba gói, không bắt tay: yêu cầu (<code>length 4</code>), một gói dài 0 khi <code>socat</code> đóng, và câu trả lời (<code>length 13</code>). Không có <code>[S]</code>, <code>[S.]</code>, <code>[.]</code> — không gì giống mười gói của bài 4.1. Gói đầu mang dữ liệu, và câu trả lời đơn giản là một gói độc lập khác. Nếu bạn chỉ cần gửi một thứ nhỏ và có thể nhận một thứ về, UDP làm trong một vòng khứ hồi với số thiết lập bằng không.</p>
+<p>Ba gói, không bắt tay: yêu cầu (<code>length 4</code>), một gói dài 0 khi <code>socat</code> đóng, và câu trả lời (<code>length 13</code>). Không có <code>[S]</code>, <code>[S.]</code>, <code>[.]</code> — không gì giống mười gói của bài 4.1. Gói đầu mang dữ liệu, và câu trả lời đơn giản là một gói độc lập khác. Nếu bạn chỉ cần gửi một thứ nhỏ và có thể nhận một thứ về, UDP làm trong một vòng khứ hồi với số thiết lập bằng 0.</p>
 
 <h3>Mất gói cứ thế xảy ra, và không ai báo bạn</h3>
 <p>Thêm 30% mất gói và gửi 20 gói. Máy chủ đếm xem bao nhiêu thật sự tới:</p>

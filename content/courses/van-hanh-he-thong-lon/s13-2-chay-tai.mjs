@@ -55,7 +55,7 @@ export default {
 <h3>Ghi SLI theo phút</h3>
 <table><tr><th>Phút</th><th>Hành trình</th><th>Phiên bản</th><th>Tổng lượt</th><th>Lượt tốt</th><th>SLI</th><th>p95 ms</th><th>Thiếu</th><th>Thay đổi hoặc quyết định</th></tr>
 <tr><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr></table>
-<p>Mỗi tổ hợp ghi một dòng. Trong bảng tính, thêm cột đánh dấu lượt tốt theo định nghĩa của bạn rồi dùng bảng tổng hợp để nhóm theo phút, thao tác và phiên bản. Tính lượt theo phút bắt đầu. Giữ cả lỗi đường truyền có mã trạng thái bằng không. Nhóm rỗng thì ghi chưa có bằng chứng. So tổng với tệp gốc, tính cả lượt kết thúc sau khi phút ấy đã qua.</p>
+<p>Mỗi tổ hợp ghi một dòng. Trong bảng tính, thêm cột đánh dấu lượt tốt theo định nghĩa của bạn rồi dùng bảng tổng hợp để nhóm theo phút, thao tác và phiên bản. Tính lượt theo phút bắt đầu. Giữ cả lỗi đường truyền có mã trạng thái bằng 0. Nhóm rỗng thì ghi chưa có bằng chứng. So tổng với tệp gốc, tính cả lượt kết thúc sau khi phút ấy đã qua.</p>
 <details><summary>Gợi ý đầu. Xem đồ thị nào?</summary><p>Tách bản mới khỏi bản cũ ở cùng mức tải. So cùng một hành trình ở hai nhóm.</p></details>
 <details><summary>Gợi ý thêm. Vì sao tỉ lệ không đều?</summary><p>Bãi tập lấy phần dư của mã khi chia cho 100. Lượt đặt dùng mỗi mã thứ tư. Hãy kiểm tỉ lệ thực tế của riêng lệnh ghi.</p></details>
 <h3>Thử phát hành canary</h3>

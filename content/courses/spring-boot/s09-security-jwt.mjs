@@ -966,9 +966,9 @@ ${OUT94_KIEM}
 <p>Mọi lỗi đều mang mã lỗi RFC 6750 trong <code>WWW-Authenticate</code>: <code>invalid_token</code> → 401 (đăng nhập lại hoặc refresh), <code>insufficient_scope</code> → 403 (đừng thử lại). Frontend có thể rẽ nhánh theo mã đó.</p>
 
 <h3>Thí nghiệm 3: token đã hết hạn mà vẫn chạy</h3>
-<p>Access token sống 3 giây, gửi một request ngay lập tức và một request sau 5 giây, lần đầu với độ lệch đồng hồ mặc định (60 giây), lần sau với độ lệch bằng không:</p>
+<p>Access token sống 3 giây, gửi một request ngay lập tức và một request sau 5 giây, lần đầu với độ lệch đồng hồ mặc định (60 giây), lần sau với độ lệch bằng 0:</p>
 ${OUT94_HAN}
-<p>Với validator mặc định, token đã quá <code>exp</code> 2 giây vẫn được nhận: <code>JwtTimestampValidator</code> cho phép đồng hồ giữa các server lệch nhau 60 giây. Với <code>PT0S</code>, cùng thời gian chờ đó cho 401 "Jwt expired at …". 60 giây là hợp lý ở production (đồng hồ có trôi); trong test hãy đặt bằng không, nếu không bài test "token hết hạn" sẽ đạt vì lý do sai. Thời gian sống thật của token là <code>exp + skew</code>.</p>
+<p>Với validator mặc định, token đã quá <code>exp</code> 2 giây vẫn được nhận: <code>JwtTimestampValidator</code> cho phép đồng hồ giữa các server lệch nhau 60 giây. Với <code>PT0S</code>, cùng thời gian chờ đó cho 401 "Jwt expired at …". 60 giây là hợp lý ở production (đồng hồ có trôi); trong test hãy đặt bằng 0, nếu không bài test "token hết hạn" sẽ đạt vì lý do sai. Thời gian sống thật của token là <code>exp + skew</code>.</p>
 
 <h3>Những gì resource server KHÔNG kiểm</h3>
 <ul>

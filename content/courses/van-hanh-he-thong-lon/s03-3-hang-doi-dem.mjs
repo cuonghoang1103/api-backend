@@ -163,7 +163,7 @@ ${code('sql', source('giu-cho.sql'))}
 <p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
 <!-- real -->
 <p>Lần đầu âm bảy ghế. Lần có kiểm tra dừng ở năm và lượt gửi lại vẫn nhận 200. Thứ tự kiểm tra quan trọng lắm. Nếu xem tồn kho trước, người vừa lấy ghế cuối có thể nghe báo hết chỗ khi hỏi lại.</p>
-<p>Nhiều tiến trình thì đưa quyết định về nơi dùng chung dữ liệu. Trong Lua, khoá đầu giữ số còn trống, khoá thứ hai nhận diện yêu cầu. Với Redis Cluster, hai khoá phải cùng ô phân vùng (slot). Mình thử trên Redis với một ghế, lần lượt hỏi A, A rồi B. Kết quả là 1, 2 và 0, số còn lại bằng không.</p>
+<p>Nhiều tiến trình thì đưa quyết định về nơi dùng chung dữ liệu. Trong Lua, khoá đầu giữ số còn trống, khoá thứ hai nhận diện yêu cầu. Với Redis Cluster, hai khoá phải cùng ô phân vùng (slot). Mình thử trên Redis với một ghế, lần lượt hỏi A, A rồi B. Kết quả là 1, 2 và 0, số còn lại bằng 0.</p>
 ${code('lua', source('giu-cho.lua'))}
 <p>Đây mới là bước nhận. Bạn cần đặt hạn giữ và có thao tác nguyên tử riêng để trả ghế đúng một lần. Chỉ cho khoá hết hạn thì ghế sẽ mất luôn.</p>
 <p>Với PostgreSQL, truyền mã dòng tồn kho rồi tới số lượng cần lấy. Cùng một lệnh vừa kiểm tra vừa trừ. Mình thử với một ghế, lần đầu trả về số còn lại là 0, lần sau không trả dòng nào. Ghi mã yêu cầu trong cùng giao dịch và kiểm số dòng trả về trước khi xác nhận.</p>

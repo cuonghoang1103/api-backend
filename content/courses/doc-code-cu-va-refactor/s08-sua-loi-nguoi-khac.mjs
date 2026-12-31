@@ -286,7 +286,7 @@ ${O81_CS}
 ${C81_CS}
 <p>${en
   ? 'Its job is to be a <strong>gate for new code</strong>: zero today, so any violation in CI is something a PR just introduced.'
-  : 'Việc của nó là làm <strong>cổng chặn cho code mới</strong>: hôm nay bằng không, nên vi phạm nào xuất hiện trong CI cũng là thứ một PR vừa đưa vào.'}</p>
+  : 'Việc của nó là làm <strong>cổng chặn cho code mới</strong>: hôm nay bằng 0, nên vi phạm nào xuất hiện trong CI cũng là thứ một PR vừa đưa vào.'}</p>
 ${O81_CS_CONG}
 
 <h3>${en ? 'Do not reformat whole files — what it really costs' : 'Đừng format lại cả tệp — cái giá thật'}</h3>
@@ -1390,7 +1390,7 @@ ${O85_BACKLOG}
 <li>${en ? 'Each PR: <strong>under 200 changed lines</strong>, contains a test that is red without the fix (show it), every commit green.' : 'Mỗi PR: <strong>dưới 200 dòng thay đổi</strong>, có test đỏ khi chưa sửa (cho xem), commit nào cũng xanh.'}</li>
 <li>${en ? 'Each PR description has the four sections (root cause, impact, how tested, risks/way back) and lists what is out of scope with a new ticket ID.' : 'Mỗi mô tả PR có đủ bốn mục (nguyên nhân gốc, phạm vi ảnh hưởng, cách kiểm, rủi ro/đường lùi) và liệt kê thứ ngoài phạm vi kèm mã ticket mới.'}</li>
 <li>${en ? 'Before/after evidence on the running app (curl), not only unit tests. Golden master of Chapter 3 identical; e2e of lesson 3.4 green.' : 'Bằng chứng trước/sau trên ứng dụng đang chạy (curl), không chỉ test đơn vị. Golden master Chương 3 giống hệt; e2e của bài 3.4 xanh.'}</li>
-<li>${en ? 'Follow the project’s conventions (8.1): <code>var</code> and single quotes in Node, the existing error-message style in Java; the Checkstyle gate stays at zero.' : 'Theo quy ước dự án (8.1): <code>var</code> và nháy đơn ở Node, đúng kiểu câu báo lỗi đang có ở Java; cổng Checkstyle vẫn bằng không.'}</li>
+<li>${en ? 'Follow the project’s conventions (8.1): <code>var</code> and single quotes in Node, the existing error-message style in Java; the Checkstyle gate stays at zero.' : 'Theo quy ước dự án (8.1): <code>var</code> và nháy đơn ở Node, đúng kiểu câu báo lỗi đang có ở Java; cổng Checkstyle vẫn bằng 0.'}</li>
 <li>${en ? 'Pass the review checklist of lesson 8.3 — do it on your own PRs before asking anyone.' : 'Qua checklist review của bài 8.3 — tự chạy trên PR của mình trước khi nhờ ai.'}</li>
 </ul>
 

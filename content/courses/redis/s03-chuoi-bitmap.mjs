@@ -487,7 +487,7 @@ redis-cli SET s "abc"; redis-cli INCR s</code></pre>
 "10"
 (error) ERR value is not an integer or out of range</div>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Khoá thiếu nghĩa là số không</span><span class="v"><code>INCR</code> trên một khoá không tồn tại sẽ tạo nó với giá trị 1. Không có bước khởi tạo, không có "nếu chưa có thì" — và đó là thứ khiến bộ đếm gọn trong một dòng.</span></div>
+  <div class="kv"><span class="k">Khoá thiếu nghĩa là số 0</span><span class="v"><code>INCR</code> trên một khoá không tồn tại sẽ tạo nó với giá trị 1. Không có bước khởi tạo, không có "nếu chưa có thì" — và đó là thứ khiến bộ đếm gọn trong một dòng.</span></div>
   <div class="kv"><span class="k">64 bit có dấu, và nó BÁO LỖI khi tràn</span><span class="v">Khoảng là ±9,2×10<sup>18</sup>. Vượt qua thì trả về <code>increment or decrement would overflow</code> chứ không quay vòng — một mặc định tốt, và là thứ trong thực tế bạn sẽ không bao giờ chạm tới.</span></div>
   <div class="kv"><span class="k">Không phải số thì LỖI, không ép kiểu</span><span class="v"><code>INCR</code> trên <code>"abc"</code> hỏng to tiếng. Redis không bao giờ đoán, nghĩa là một cái lỗi cùng họ với <code>WRONGTYPE</code> lộ ra ngay lập tức.</span></div>
   <div class="kv"><span class="k">Các biến thể <code>H</code> và <code>Z</code></span><span class="v"><code>HINCRBY</code> trên một trường hash và <code>ZINCRBY</code> trên điểm số của sorted set đều nguyên tử y như vậy — và đó là cách bạn giữ nhiều bộ đếm liên quan trong MỘT khoá (Chương 5) hoặc một bảng xếp hạng sống (Chương 4).</span></div>
@@ -528,7 +528,7 @@ redis-cli MGET "views:m:$((minute-2))" "views:m:$((minute-1))" "views:m:$minute"
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Đặt cái ô vào TÊN KHOÁ</span><span class="lz-t">views:m:29783364</span><span class="lz-d">Chia nguyên mốc thời gian cho độ dài cửa sổ. Không phải tính toán gì lúc đọc, và các ô không bao giờ đụng nhau.</span></div>
   <div class="lz-step"><span class="lz-k">Đặt TTL ngay khi tạo</span><span class="lz-t">EXPIRE ngay sau lệnh INCR đầu tiên</span><span class="lz-d">Không thì bạn tích lại mỗi phút một khoá, mãi mãi. Gọi <code>EXPIRE</code> ở MỌI lượt tăng cũng ổn và chẳng tốn gì — nó chỉ đặt lại cửa sổ.</span></div>
-  <div class="lz-step"><span class="lz-k">Đọc nhiều ô bằng MGET</span><span class="lz-t">một vòng mạng cho cả một giờ tính theo phút</span><span class="lz-d">Sáu mươi khoá trong một câu lệnh (Bài 1.4). Những ô thiếu về dưới dạng <code>nil</code>, và đó đúng là số không.</span></div>
+  <div class="lz-step"><span class="lz-k">Đọc nhiều ô bằng MGET</span><span class="lz-t">một vòng mạng cho cả một giờ tính theo phút</span><span class="lz-d">Sáu mươi khoá trong một câu lệnh (Bài 1.4). Những ô thiếu về dưới dạng <code>nil</code>, và đó đúng là số 0.</span></div>
   <div class="lz-step"><span class="lz-k">Hoặc mỗi ngày một hash</span><span class="lz-t">HINCRBY views:2026-08-22 &lt;phút&gt; 1</span><span class="lz-d">1.440 trường trong một khoá thay vì 1.440 khoá — chi phí phụ ít hơn hẳn, chỉ một TTL phải quản, và <code>HGETALL</code> trả về cả ngày (Chương 5).</span></div>
 </div>
 <pre><code class="language-javascript"><span class="tok-comment">// Bản hai câu lệnh, đóng pipeline nên chỉ tốn một vòng mạng</span>

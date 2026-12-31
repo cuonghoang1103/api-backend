@@ -172,7 +172,7 @@ ${lienKet({ khoa: 'api-design', bai: 'api-3-4-sap-xep', title: 'A key from the U
 <ul>
 <li>Viết index signature và biết nó hứa gì — và vì sao <code>noUncheckedIndexedAccess</code> làm lời hứa đó trung thực.</li>
 <li>Dùng <code>Record&lt;LabCode, Lab&gt;</code> để tsc chứng minh phòng nào cũng có mục, không thừa, không thiếu.</li>
-<li>Tránh hai bẫy hằng ngày: <code>Object.keys</code> trả <code>string[]</code>, và phép đếm âm thầm quên các phòng bằng không.</li>
+<li>Tránh hai bẫy hằng ngày: <code>Object.keys</code> trả <code>string[]</code>, và phép đếm âm thầm quên các phòng bằng 0.</li>
 <li>Chọn giữa object, <code>Record</code> và <code>Map</code>.</li>
 </ul>
 <p>Bảng tra có ở khắp nơi trong code thật: trạng thái → nhãn, vai trò → quyền, id → hàng đã cache. “Cannot read properties of undefined” khi tra bảng là một trong những lỗi production phổ biến nhất của JavaScript; với kiểu đúng nó thành lỗi biên dịch hoặc biến mất.</p>
@@ -209,7 +209,7 @@ ${ra(OUT['15-keys'])}
 <p>Một bảng điều khiển hiện số chỗ đã đặt theo phòng. Bắt đầu bằng object rỗng — tsc từ chối nếu kiểu là đóng:</p>
 ${ma('typescript', CODE.empty)}
 ${ra(OUT['16-empty'])}
-<p>TS2739 liệt kê ba phòng. Lỗi đó là một tính năng: so bản mở (bắt đầu từ <code>{}</code>) với bản <code>Record</code> (bắt đầu từ ba số không):</p>
+<p>TS2739 liệt kê ba phòng. Lỗi đó là một tính năng: so bản mở (bắt đầu từ <code>{}</code>) với bản <code>Record</code> (bắt đầu từ ba số 0):</p>
 ${ma('typescript', CODE.count)}
 ${ra(OUT['17-count'])}
 <p>Từ điển mở đơn giản là không có <code>BE-202</code>: bảng điều khiển in <code>n/a</code> (hoặc <code>NaN</code>, hoặc bỏ qua phòng đó), trong khi câu trả lời đúng là 0. Bản đóng liệt kê đủ mọi phòng. Ba số không được viết tay, trông như vấn đề chép tay ở 2.4 — nhưng đây là bản chép <em>được kiểm</em>: thêm một phòng vào <code>LABS</code> là tsc báo TS2741 ở dòng này tới khi bạn thêm số không của nó. Đó là <code>seatsByLab</code> trong Lab 4, và sửa nó là một trong hai bug logic của bản khởi đầu.</p>

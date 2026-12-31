@@ -915,7 +915,7 @@ git push --dry-run origin main    <span class="tok-comment"># cho xem thứ SẼ
 </a>
 
 <div class="pitfall"><strong>Bẫy:</strong> đọc "! [rejected] (fetch first)" như một lỗi cần vượt qua thay vì như một thông tin. Đó là Git đang bảo vệ commit của đồng nghiệp — remote đang nói "tôi có phần việc anh chưa nhìn thấy". Ép qua nó là xoá phần việc đó khỏi máy chủ. Cách đáp đúng lúc nào cũng là tích hợp trước: <code>git pull --rebase</code>, giải những gì xung đột, chạy test, rồi mới push.</div>
-<p class="note-ct"><strong>Một thói quen nhỏ mà lời to:</strong> trước khi push, chạy <code>git log --oneline @{u}..HEAD</code>. Nó tốn một giây và là khoảnh khắc cuối cùng mà một commit "wip", một dòng debug, hay một file <code>.env</code> lạc lối còn sửa được với giá bằng không. Sau lần push thì nó đã ở trên máy chủ, trong log của CI, và có thể trong bản clone của một đồng nghiệp.</p>
+<p class="note-ct"><strong>Một thói quen nhỏ mà lời to:</strong> trước khi push, chạy <code>git log --oneline @{u}..HEAD</code>. Nó tốn một giây và là khoảnh khắc cuối cùng mà một commit "wip", một dòng debug, hay một file <code>.env</code> lạc lối còn sửa được với giá bằng 0. Sau lần push thì nó đã ở trên máy chủ, trong log của CI, và có thể trong bản clone của một đồng nghiệp.</p>
 </div>
 `,
     },

@@ -119,7 +119,7 @@ verify True ready
 <p>Báo cáo kể đội vận hành cho dịch vụ trở lại thận trọng. Nếu lưu lượng quay về cùng lúc, cả bộ nhớ đệm lẫn hệ thống điện đều có thể chịu áp lực lớn. Những buổi diễn tập trước đã giúp đội có kinh nghiệm xử lý sự cố lớn, dù họ chưa từng thử mất cả mạng xương sống toàn cầu.</p>
 <p>Bạn có thể đọc thêm <a href="/courses/incident-response/learn?lessonSlug=ir-12-4-facebook-2021">bài về cách ứng phó sự cố này</a>. Phần tiếp theo là suy luận của mình cho hệ thống khác. Hãy vẽ các phụ thuộc của từng công cụ sửa lỗi rồi kiểm xem đường đó còn sống trong đúng tình huống khiến mình phải dùng tới nó hay không.</p>
 <h3>Đếm số đường vào thực sự độc lập</h3>
-<p>Giả sử hai bảng điều khiển đều cần cùng một danh bạ, một bảng còn cần thêm dịch vụ xác thực riêng. Khi danh bạ mất, lấy hai đường ban đầu trừ hai đường bị ảnh hưởng, bạn còn không đường nào. Thêm địa chỉ thứ ba mà vẫn cần danh bạ ấy thì kết quả vẫn bằng không.</p>
+<p>Giả sử hai bảng điều khiển đều cần cùng một danh bạ, một bảng còn cần thêm dịch vụ xác thực riêng. Khi danh bạ mất, lấy hai đường ban đầu trừ hai đường bị ảnh hưởng, bạn còn không đường nào. Thêm địa chỉ thứ ba mà vẫn cần danh bạ ấy thì kết quả vẫn bằng 0.</p>
 <p>Bây giờ cho một bảng cách tra đích độc lập trong môi trường diễn tập riêng. Khi mất danh bạ chung, bạn còn một đường. Hãy kiểm luôn dịch vụ xác thực riêng có tới được không. Tính độc lập phải kéo dài từ lúc đăng nhập tới lúc thực hiện thao tác.</p>
 <h3>Diễn tập phép kiểm trước khi chạy</h3>
 <p>Lab Python dùng các tệp nhỏ trong thư mục tạm để tượng trưng cho danh bạ, phép kiểm danh tính và bảng điều khiển. Tệp online tượng trưng cho đường mạng đã sửa. Hàm check kiểm ba tệp và đọc tên đích từ bảng điều khiển trước khi cho thay đổi.</p>

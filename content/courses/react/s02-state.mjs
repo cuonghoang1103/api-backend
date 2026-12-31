@@ -1023,7 +1023,7 @@ ${SD.noiBotVi}
 ${slide('rx-02', 12, 'Submit mặc định tải lại trang — preventDefault chặn')}
 <p>Một số sự kiện đi kèm hành động có sẵn của trình duyệt. Bấm link thì chuyển trang; gửi form thì gửi lên server và <strong>tải một trang mới</strong>. Trong ứng dụng React, điều đó nghĩa là toàn bộ state của bạn mất sạch. Để chứng minh thay vì chỉ nói, một script Playwright mở trang ví dụ trong Chromium thật, bấm bộ đếm ba lần, gõ "lan" vào một form tìm kiếm <em>không</em> có <code>preventDefault</code>, rồi bấm "Tìm":</p>
 ${out(OUT.formReload)}
-<p>Handler <code>onSubmit</code> có chạy — rồi trình duyệt tải lại trang (số lần tải 1 → 2), thay chuỗi truy vấn bằng trường của form (<code>?tu=lan</code>, vì form không ghi <code>method</code> thì dùng GET) và React bắt đầu lại từ số không: đến cả ví dụ được chọn bằng <code>?bai=form</code> cũng mất. Trong môi trường test, jsdom không chuyển trang được, nên cùng lỗi đó chỉ hiện thành một dòng trong output:</p>
+<p>Handler <code>onSubmit</code> có chạy — rồi trình duyệt tải lại trang (số lần tải 1 → 2), thay chuỗi truy vấn bằng trường của form (<code>?tu=lan</code>, vì form không ghi <code>method</code> thì dùng GET) và React bắt đầu lại từ số 0: đến cả ví dụ được chọn bằng <code>?bai=form</code> cũng mất. Trong môi trường test, jsdom không chuyển trang được, nên cùng lỗi đó chỉ hiện thành một dòng trong output:</p>
 ${out(OUT.formJsdom)}
 <p>Cách sửa là một dòng ở đầu handler:</p>
 ${pre('tsx', SN.formTim)}

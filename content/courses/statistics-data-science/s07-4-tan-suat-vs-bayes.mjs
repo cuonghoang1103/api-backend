@@ -66,7 +66,7 @@ old      607  2961  0.2050
     h("Which tool fits the decision?",
       "Chọn công cụ theo quyết định"),
     p("For an experiment program that must keep false alarms under control over many launches, a frequentist plan gives you an explicit operating target. You can simulate repeated launches under no improvement and check how often the program approves a change. That check depends on following the planned stopping and selection rules.",
-      "Với chương trình thử nghiệm cần kiểm soát báo động giả qua nhiều lần ra mắt, kế hoạch tần suất cho bạn một mục tiêu vận hành rõ ràng. Bạn có thể mô phỏng nhiều đợt ra mắt khi hiệu ứng bằng không rồi kiểm tra tỷ lệ duyệt thay đổi. Phép kiểm ấy phụ thuộc vào việc tuân thủ quy tắc dừng và chọn phương án đã định."),
+      "Với chương trình thử nghiệm cần kiểm soát báo động giả qua nhiều lần ra mắt, kế hoạch tần suất cho bạn một mục tiêu vận hành rõ ràng. Bạn có thể mô phỏng nhiều đợt ra mắt khi hiệu ứng bằng 0 rồi kiểm tra tỷ lệ duyệt thay đổi. Phép kiểm ấy phụ thuộc vào việc tuân thủ quy tắc dừng và chọn phương án đã định."),
     p("For a decision that weighs a small chance of harm against a large benefit, a posterior distribution lets you compare consequences across plausible outcomes. You still need to specify the consequences and test whether the assumptions suit the users. Neither interval alone tells you what maintenance is worth.",
       "Với quyết định phải cân nhắc khả năng gây hại nhỏ và lợi ích lớn, phân phối hậu nghiệm giúp bạn so hậu quả trên nhiều kết quả hợp lý. Bạn vẫn cần xác định hậu quả và kiểm tra giả định có phù hợp với người dùng không. Riêng khoảng ước lượng chưa cho biết công bảo trì đáng giá bao nhiêu.")
   ],

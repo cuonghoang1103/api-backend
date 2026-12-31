@@ -145,7 +145,7 @@ ${ra(RA_CHIA_NHOM)}
 ${ma(APP103)}
 ${chiTiet('cong-tac.mjs — tạo tải, rồi gạt công tắc', ma(CONG_TAC))}
 ${ra(RA_CONG_TAC)}
-<p>Bản 2.4.0 thêm "gợi ý phòng" cho 20% người dùng. Người chưa từng đặt phòng làm nó sập (<code>ls.at(-1).phong</code> trên danh sách rỗng). Người trực sửa một dòng trong kho cờ; cửa sổ kế tiếp không còn lỗi nào. Vẫn là tiến trình đó — không build, không deploy, không restart, không gì khác trong 2.4.0 bị gỡ. Đây là thứ cho phép bạn điều tra bình tĩnh: tỉ lệ lỗi bằng không trong lúc bạn đọc 37 dòng lỗi đã được ghi trước khi gạt công tắc.</p>
+<p>Bản 2.4.0 thêm "gợi ý phòng" cho 20% người dùng. Người chưa từng đặt phòng làm nó sập (<code>ls.at(-1).phong</code> trên danh sách rỗng). Người trực sửa một dòng trong kho cờ; cửa sổ kế tiếp không còn lỗi nào. Vẫn là tiến trình đó — không build, không deploy, không restart, không gì khác trong 2.4.0 bị gỡ. Đây là thứ cho phép bạn điều tra bình tĩnh: tỉ lệ lỗi bằng 0 trong lúc bạn đọc 37 dòng lỗi đã được ghi trước khi gạt công tắc.</p>
 <p>Các nhóm thật không sửa tệp JSON trên server: họ dùng một dịch vụ cờ (Unleash, flagd, LaunchDarkly, ConfigCat, hoặc một bảng trong chính cơ sở dữ liệu của họ) có nhật ký kiểm toán và phân quyền, và nói chuyện với nó qua một API chuẩn như OpenFeature. Cơ chế bên trong đúng như ở trên.</p>
 
 <h3>3. Canary: 5% lưu lượng, đo riêng</h3>

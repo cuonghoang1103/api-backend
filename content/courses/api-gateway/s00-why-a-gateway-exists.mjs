@@ -3445,7 +3445,7 @@ curl -i -H "apikey: &#36;KEY_PRO_99" http://127.0.0.1:8000/api/rooms/list</code>
   <tbody>
     <tr><td><strong>Reverse Proxy</strong></td><td>Làm sao che máy chủ bên trong, kết thúc HTTPS và chuyển tiếp HTTP an toàn?</td><td>Bắc–Nam (Client → Server)</td><td>Host, đường dẫn URL, header HTTP, IP khách</td><td>Nginx, Caddy, Cloudflare proxy</td></tr>
     <tr><td><strong>Load Balancer</strong></td><td>Bản sao khoẻ mạnh nào của <em>cùng service này</em> sẽ nhận request kế tiếp?</td><td>Cả hai (đứng trước cụm bản sao)</td><td>L4 (IP/cổng TCP) hoặc L7 (đường dẫn/cookie HTTP) + kiểm sức khoẻ</td><td>HAProxy, AWS ALB/NLB, Nginx <code>upstream</code>, Kong <code>upstream</code></td></tr>
-    <tr><td><strong>API Gateway</strong></td><td>Ai đang gọi API, họ thuộc gói nào, còn hạn mức không, và service nào xử lý đường dẫn này?</td><td>Bắc–Nam (Client ngoài → Nhiều service)</td><td>API key, nội dung JWT, hạn mức consumer, method/path/header</td><td>Kong Gateway, AWS API Gateway, Apigee, Spring Cloud Gateway</td></tr>
+    <tr><td><strong>API Gateway</strong></td><td>Ai đang gọi API, họ thuộc gói nào, còn hạn mức 0, và service nào xử lý đường dẫn này?</td><td>Bắc–Nam (Client ngoài → Nhiều service)</td><td>API key, nội dung JWT, hạn mức consumer, method/path/header</td><td>Kong Gateway, AWS API Gateway, Apigee, Spring Cloud Gateway</td></tr>
     <tr><td><strong>Service Mesh</strong></td><td>Làm sao các service nội bộ xác thực lẫn nhau, mã hoá đường truyền và tự phục hồi lỗi thoáng qua mà không phải viết lại code ở từng ngôn ngữ?</td><td>Đông–Tây (Service A → Service B trong cụm)</td><td>Danh tính service (mTLS/SPIFFE), mã lỗi HTTP/gRPC, retry, độ trễ</td><td>Istio (Envoy), Linkerd (<code>linkerd2-proxy</code>)</td></tr>
   </tbody>
 </table>

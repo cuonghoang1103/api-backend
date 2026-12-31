@@ -2410,7 +2410,7 @@ scp file.txt vps:'/srv/my app/'             <span class="tok-comment"># đườn
 scp vps1:/tmp/a.txt vps2:/tmp/              <span class="tok-comment"># giữa hai máy ở xa</span></code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>-P</code>, không phải <code>-p</code></span><span class="v"><code>scp</code> dùng chữ <code>-P</code> hoa cho cổng; chữ <code>-p</code> thường thì giữ dấu thời gian. Còn <code>ssh</code> lại dùng <code>-p</code> thường cho cổng. Đưa máy đó vào <code>~/.ssh/config</code> (Bài 9.3) là gỡ bỏ vấn đề này hoàn toàn.</span></div>
-  <div class="kv"><span class="k">Không nối tiếp, không so khác biệt</span><span class="v">Một lần truyền hỏng thì bắt đầu lại từ số không, và lần chạy thứ hai gửi lại tất cả. Với bất cứ thứ gì lớn hơn vài megabyte thì đó là việc của <code>rsync</code>.</span></div>
+  <div class="kv"><span class="k">Không nối tiếp, không so khác biệt</span><span class="v">Một lần truyền hỏng thì bắt đầu lại từ số 0, và lần chạy thứ hai gửi lại tất cả. Với bất cứ thứ gì lớn hơn vài megabyte thì đó là việc của <code>rsync</code>.</span></div>
 </div>
 <div class="callout warn"><code>scp</code> đã <strong>bị khai tử ở mức giao thức</strong>. OpenSSH 9 chuyển nó sang dùng SFTP ở bên dưới, và những người phát triển OpenSSH mô tả giao thức gốc là lỗi thời và khó làm cho an toàn. Nó vẫn chạy và vẫn ổn cho một lần dùng nhanh, nhưng với mọi thứ nằm trong script hoặc lặp đi lặp lại thì <code>rsync</code> vừa nhanh hơn vừa được bảo trì tốt hơn. Nếu <code>scp</code> cư xử kỳ quặc với ký tự đại diện hay với những tên file khác thường trên một hệ đời mới, lý do là chính lần đổi giao thức đó.</div>
 

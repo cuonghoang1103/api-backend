@@ -1495,7 +1495,7 @@ ratelimit-remaining: 32;w=3600</div>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Xác thực, kể cả với ảnh công khai</span><span class="lz-t">docker login trong CI</span><span class="lz-d">Một lượt kéo có xác thực được tính vào tài khoản của bạn thay vì cái IP dùng chung, và điều đó lập tức loại bỏ kiểu hỏng "ai đó trên cùng NAT này đã xài hết hạn mức".</span></div>
   <div class="lz-step"><span class="lz-k">2 · Chuyển ảnh của CHÍNH BẠN ra khỏi Hub</span><span class="lz-t">ghcr.io, hoặc registry của đám mây bạn dùng</span><span class="lz-d">Ảnh của bạn mới là thứ bạn kéo nhiều nhất. Ảnh nền từ Hub chiếm phần nhỏ hơn hẳn trong ngân sách.</span></div>
-  <div class="lz-step"><span class="lz-k">3 · Chạy một bộ đệm kéo xuyên</span><span class="lz-t">một registry:2 ở chế độ gương</span><span class="lz-d">Một cái máy kéo từ Hub; mọi máy khác kéo từ nó. Cắt số lượt xuống gần bằng không và làm việc kéo nhanh hơn rất nhiều trên đường truyền chậm — thắng lợi lớn nhất cho một đội ở Việt Nam kéo từ một registry đặt tại Mỹ.</span></div>
+  <div class="lz-step"><span class="lz-k">3 · Chạy một bộ đệm kéo xuyên</span><span class="lz-t">một registry:2 ở chế độ gương</span><span class="lz-d">Một cái máy kéo từ Hub; mọi máy khác kéo từ nó. Cắt số lượt xuống gần bằng 0 và làm việc kéo nhanh hơn rất nhiều trên đường truyền chậm — thắng lợi lớn nhất cho một đội ở Việt Nam kéo từ một registry đặt tại Mỹ.</span></div>
   <div class="lz-step"><span class="lz-k">4 · Đừng kéo thứ bạn đã có</span><span class="lz-t">tránh --pull=always ở chỗ không cần</span><span class="lz-d">Một ảnh đã ghim digest thì không bao giờ cần kéo lại. Script deploy ở Chương 11 kéo đúng MỘT lần cho mỗi bản phát hành.</span></div>
 </div>
 

@@ -3703,7 +3703,7 @@ request canary đã đo | bản hỏng LỌT qua | bản tốt bị huỷ OAN
                   20 |            44.2% |              18.2%
                  200 |             9.5% |               5.2%
                 1000 |             0.0% |               0.1%</div>
-<p>Với 20 request, bản hỏng lọt qua gần một nửa số lần, còn bản tốt cũng bị huỷ oan đáng kể. Với 1000 request thì cổng gần như không nhầm ("0.0%" là đã làm tròn, không phải bằng không). Muốn có mẫu thì phải chờ:</p>
+<p>Với 20 request, bản hỏng lọt qua gần một nửa số lần, còn bản tốt cũng bị huỷ oan đáng kể. Với 1000 request thì cổng gần như không nhầm ("0.0%" là đã làm tròn, không phải bằng 0). Muốn có mẫu thì phải chờ:</p>
 <div class="out">Các nấc setWeight trong rollout-argo.yaml, cả hệ thống 2 request/giây (giả định):
 nấc | phần canary | phút để canary nhận đủ 200 request
  10 |       10.0% | 16.7

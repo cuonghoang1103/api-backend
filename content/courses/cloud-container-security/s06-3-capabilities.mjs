@@ -19,7 +19,7 @@ export const hamBai = bai({
     soDo("A[Compose policy] --> B[Runtime setup]\n  B --> C[Process capability sets]\n  C --> D[Kernel access check]",
       "A[Chính sách Compose] --> B[Thiết lập bộ chạy]\n  B --> C[Tập quyền tiến trình]\n  C --> D[Nhân kiểm truy cập]"),
     p("Suppose the effective mask is zero but the permitted mask contains a bit. That process may still be able to activate a privilege later. For the LabFlow API, review both masks and the bounding set, then check the process after it has finished its startup sequence.",
-      "Giả sử mặt nạ hiệu lực bằng không nhưng mặt nạ được phép có một bit. Tiến trình vẫn có thể kích hoạt quyền sau đó. Với API LabFlow, bạn rà cả hai mặt nạ và tập giới hạn rồi kiểm tiến trình sau khi hoàn tất khởi động."),
+      "Giả sử mặt nạ hiệu lực bằng 0 nhưng mặt nạ được phép có một bit. Tiến trình vẫn có thể kích hoạt quyền sau đó. Với API LabFlow, bạn rà cả hai mặt nạ và tập giới hạn rồi kiểm tiến trình sau khi hoàn tất khởi động."),
     h("Does the proxy really need a privilege?",
       "Proxy có thực sự cần đặc quyền không?"),
     p("Below the privileged port threshold, a process normally needs <code>NET_BIND_SERVICE</code> to bind a socket. Docker sets <code>net.ipv4.ip_unprivileged_port_start</code> to 0 in a container’s own network namespace, and containerd 2.0 and later do the same by default. That is why a non-root proxy can usually bind port 80 there without adding a capability.",
@@ -80,7 +80,7 @@ for (const service of services) {
       `api missing no-new-privileges
 edge unneeded bind privilege`),
     p("The script assumes a host threshold of 1024. Try a listener on port 80 with no additions, then set the threshold to zero to model Docker’s usual private network. The first run calls for review, while the second needs no special binding privilege.",
-      "Script giả định ngưỡng máy chủ là 1024. Bạn thử bên nghe ở cổng 80 không thêm quyền rồi đặt ngưỡng bằng không để mô phỏng mạng riêng thông thường của Docker. Lượt đầu yêu cầu rà soát, còn lượt thứ hai không cần đặc quyền mở cổng."),
+      "Script giả định ngưỡng máy chủ là 1024. Bạn thử bên nghe ở cổng 80 không thêm quyền rồi đặt ngưỡng bằng 0 để mô phỏng mạng riêng thông thường của Docker. Lượt đầu yêu cầu rà soát, còn lượt thứ hai không cần đặc quyền mở cổng."),
     p("The API lacks the restriction on gaining privileges and the proxy asks for a capability it does not need. For a direct listener, verify the threshold and actual effective set on the target host. The script only compares the declared settings with a simplified policy.", "API thiếu hạn chế nhận thêm đặc quyền còn proxy xin quyền không cần. Với bên nghe trực tiếp, bạn xác minh ngưỡng và tập hiệu lực thực tế trên máy đích. Script chỉ so cấu hình khai báo với chính sách đơn giản."),
   ],
   tuKiem: [
@@ -91,7 +91,7 @@ edge unneeded bind privilege`),
     [["Does the privilege restriction remove existing rights?","Chốt hạn chế đặc quyền có bỏ quyền đã có không?"],
       ["It restricts gains during program execution. Existing authority needs separate review.","Nó hạn chế nhận thêm quyền khi chạy chương trình. Quyền đã có cần rà riêng."]],
     [["Why can two hosts differ on a low port?","Vì sao hai máy có thể khác nhau với cổng thấp?"],
-      ["A process using host networking sees the host threshold. Docker normally sets it to zero in the container’s own network, so port 80 usually needs no extra capability there.","Tiến trình dùng mạng máy chủ thấy ngưỡng của máy chủ. Docker thường đặt ngưỡng bằng không trong mạng riêng của container nên cổng 80 ở đó thường không cần thêm capability."]],
+      ["A process using host networking sees the host threshold. Docker normally sets it to zero in the container’s own network, so port 80 usually needs no extra capability there.","Tiến trình dùng mạng máy chủ thấy ngưỡng của máy chủ. Docker thường đặt ngưỡng bằng 0 trong mạng riêng của container nên cổng 80 ở đó thường không cần thêm capability."]],
   ],
   phongVan: [
     [["What would you do after a bind failure?","Bạn làm gì sau lỗi mở cổng?"],

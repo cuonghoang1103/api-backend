@@ -84,7 +84,7 @@ applied 3 30
 <p>Bạn sẽ viết phần nhận cấu hình biết kiểm tra trước khi thay giá trị đang dùng. Bạn sẽ tập dừng ngay ở vùng đầu và khôi phục giá trị cũ sao cho tin tới muộn không đảo ngược quyết định.</p>
 <h3>Tệp cấu hình cũng có đời sống riêng</h3>
 <p>Một bản chương trình có thể mất cả buổi mới tới mọi máy. Dịch vụ cấu hình có thể chuyển tệp trong vài giây. Đường truyền nhanh rất có ích khi bạn cần tắt phần tốn sức. Một sai sót cũng đi nhanh như vậy.</p>
-<p>Hình dung chuỗi nhà hàng gửi bảng giá mới. Tệp đọc được ngon lành mà giá một món lại bằng không. Chi nhánh nhận tệp cần xem giá ấy có hợp lý trước khi in thực đơn. Nếu tệp hỏng, họ vẫn cần thực đơn cũ để phục vụ.</p>
+<p>Hình dung chuỗi nhà hàng gửi bảng giá mới. Tệp đọc được ngon lành mà giá một món lại bằng 0. Chi nhánh nhận tệp cần xem giá ấy có hợp lý trước khi in thực đơn. Nếu tệp hỏng, họ vẫn cần thực đơn cũ để phục vụ.</p>
 <p><strong>Triển khai cấu hình</strong> (configuration rollout) là phân phối một bộ giá trị có kiểm soát. Mỗi phiên bản (revision) nhận diện một bộ như vậy. Các giá trị phụ thuộc nhau nên đi cùng nhau. Worker nhận giới hạn mới nhưng thời gian chờ cũ có thể hành xử khác mọi tổ hợp đã thử.</p>
 <pre><code class="language-text">Người tạo → kiểm tra → lưu phiên bản → vùng đầu
                                         ↓
@@ -100,14 +100,14 @@ applied 3 30
 <p>Tháng 11/2025, sự cố Cloudflare liên quan đến tệp cấu hình dùng cho hệ thống quản lý bot. Tệp lớn lên ngoài dự kiến và vượt giới hạn của phần mềm đọc nó. Với đội mình, câu hỏi là làm sao ngăn tệp sinh tự động tới mọi máy trước khi có một máy đại diện kiểm tra.</p>
 <p>Bên tạo có thể kiểm đầu ra của mình mà vẫn bỏ sót giới hạn của bộ đọc cũ. Hãy thử tệp với bản cũ nhất còn vận hành. Thử cả dữ liệu rỗng, tệp lớn bất thường và giá trị sát từng giới hạn. Nếu mọi vùng dùng chung một nơi sinh tệp, bộ phận phân phối cần tự dừng được.</p>
 <h3>Đo phạm vi ảnh hưởng của tệp lỗi</h3>
-<p>Lưu <code>cau-hinh.py</code> rồi chạy bằng Python 3. Bốn vùng đều bắt đầu từ bản 1. Mỗi vùng dự kiến phục vụ một trăm lượt trong khoảng thử. Bản 2 đúng cú pháp JSON nhưng đặt giới hạn bằng không. Mô hình coi mọi lượt ở vùng nhận bản ấy đều thất bại. Hạt giống là 45. Mình chạy ba lần với Python 3.15.2 đều khớp. Nếu thứ tự xáo khác, vùng đầu có thể đổi.</p>
+<p>Lưu <code>cau-hinh.py</code> rồi chạy bằng Python 3. Bốn vùng đều bắt đầu từ bản 1. Mỗi vùng dự kiến phục vụ một trăm lượt trong khoảng thử. Bản 2 đúng cú pháp JSON nhưng đặt giới hạn bằng 0. Mô hình coi mọi lượt ở vùng nhận bản ấy đều thất bại. Hạt giống là 45. Mình chạy ba lần với Python 3.15.2 đều khớp. Nếu thứ tự xáo khác, vùng đầu có thể đổi.</p>
 <!-- lab -->
 <p>Phát ngay thì cả bốn vùng cài giá trị mới. Bốn lần một trăm là 400 lượt vào thất bại. Khi phát từng vùng và có kiểm tra, vùng đầu từ chối giá trị. Ba vùng kia chưa nhận tệp. Danh sách đang dùng vẫn gồm bốn bản 1.</p>
 <p>Hai biện pháp cùng góp phần. Bước kiểm ngăn vùng đầu áp dụng giá trị sai. Chia đợt giúp bên phân phối dừng sau khi bị từ chối. Bạn thử một giá trị hợp lệ nhưng gây hậu quả xấu để thấy vì sao còn cần kiểm trên lưu lượng thật.</p>
 <h3>Đưa vào hệ thống thật</h3>
 <p>Lưu phần nhận thành <code>nhan-cau-hinh.mjs</code>, chạy bằng Node 22 trở lên. Mã kiểm chuỗi đã có sẵn trong bộ nhớ. Bên nhận thật cần giới hạn kích thước ngay lúc truyền. Mình chạy ba lần đều khớp.</p>
 <!-- real -->
-<p>Bên nhận từ chối JSON hỏng, chuỗi dài hơn 128 byte và giới hạn bằng không. Cả ba đều giữ nguyên đối tượng đang dùng. Bản 2 có giới hạn năm mươi thì qua. Bản cũ tới sau không ghi đè được. Bản 3 khôi phục mức ba mươi ban đầu bằng số phiên bản mới.</p>
+<p>Bên nhận từ chối JSON hỏng, chuỗi dài hơn 128 byte và giới hạn bằng 0. Cả ba đều giữ nguyên đối tượng đang dùng. Bản 2 có giới hạn năm mươi thì qua. Bản cũ tới sau không ghi đè được. Bản 3 khôi phục mức ba mươi ban đầu bằng số phiên bản mới.</p>
 <p>Mỗi yêu cầu nên lấy một bản cấu hình dùng suốt lượt xử lý. Nếu đối tượng đổi giữa chừng, việc đọc từng trường riêng có thể trộn hai phiên bản. Giữ bản tốt trước đó tới khi bản mới qua phép thử thật. Lưu bền vững nếu máy cần phục hồi sau khi khởi động lại mà không liên lạc được với nơi phân phối.</p>
 <p>Khi triển khai, dùng tài khoản thử vào hàng ở vùng đầu. Kiểm tra cả phiên bản dịch vụ báo về và kết quả đặt phòng. So thời gian đợi của đơn cũ nhất với vùng còn dùng tệp cũ. Vùng mới lỗi thì dừng phát, khôi phục giá trị đã biết bằng bản mới hơn.</p>
 <h3>Lỗi hay gặp</h3>
@@ -124,7 +124,7 @@ applied 3 30
 <details><summary>Xem một cách làm</summary><p>Gỡ điều kiện in blocked. Sau khi tăng bad, thoát vòng lặp nếu staged và bad lớn hơn không. Vùng đầu cài bản 2, một trăm lượt vào thất bại. Ba vùng còn lại giữ bản 1. Khôi phục vùng đầu trước khi thử tiếp.</p></details>
 <p><strong>Áp vào LabFlow.</strong> Chọn một thiết lập đăng ký. Ghi khoảng hợp lệ, cách kiểm với sức máy, phép thử vùng đầu và giá trị cần khôi phục. Nhờ đồng nghiệp đọc kế hoạch rồi hỏi bằng chứng nào khiến họ dừng.</p>
 <h3>Tự kiểm tra</h3>
-<p>1. JSON đọc được nhưng giới hạn bằng không. Bước nào phát hiện? A. Kiểm phạm vi. B. Kiểm cú pháp. C. Tải tệp thành công.</p>
+<p>1. JSON đọc được nhưng giới hạn bằng 0. Bước nào phát hiện? A. Kiểm phạm vi. B. Kiểm cú pháp. C. Tải tệp thành công.</p>
 <details><summary>Đáp án</summary><p>A kiểm ý nghĩa giá trị. B chấp nhận JSON hợp lệ. C chỉ xác nhận đã chuyển tệp.</p></details>
 <p>2. Đã dùng bản 2, muốn khôi phục giá trị bản 1 thì phát bản nào? A. Bản 1. B. Bản 3. C. Lại dùng bản 2.</p>
 <details><summary>Đáp án</summary><p>B giữ thứ tự tăng. A có vẻ là tin cũ. C dùng một số cho hai quyết định.</p></details>

@@ -1664,7 +1664,7 @@ sudo lsof -nP +L1 2&gt;/dev/null | awk '\$7&gt;1073741824' | head       <span cl
 38904112  /var/log/app
 COMMAND  PID   USER FD TYPE DEVICE     SIZE/OFF NLINK NODE NAME
 node    41288 deploy 9w REG  253,1  44023414784     0  918 /var/log/app/debug.log (deleted)</div>
-<p>Có người đã <code>rm</code> cái log 41GB rồi mà chẳng giải phóng được gì, vì node vẫn đang giữ file đó mở (Bài 10.1). <code>lsof +L1</code> liệt kê đúng những cái đó: số liên kết bằng không, kích thước khổng lồ. Khởi động lại kẻ đang ghi là nhả ra ngay — và lần sau, hãy <code>truncate -s 0</code> thay vì <code>rm</code>.</p>
+<p>Có người đã <code>rm</code> cái log 41GB rồi mà chẳng giải phóng được gì, vì node vẫn đang giữ file đó mở (Bài 10.1). <code>lsof +L1</code> liệt kê đúng những cái đó: số liên kết bằng 0, kích thước khổng lồ. Khởi động lại kẻ đang ghi là nhả ra ngay — và lần sau, hãy <code>truncate -s 0</code> thay vì <code>rm</code>.</p>
 <div class="pitfall"><strong>Bẫy:</strong> "đĩa chưa đầy, nên không phải vấn đề về đĩa" — trong khi 96% inode đã dùng và <code>df -h</code> trông vẫn bình thường. Sau đó mọi lệnh ghi đều hỏng với <code>No space left on device</code> trong lúc còn hàng gigabyte trống, và thủ phạm thường gặp là hàng triệu file tí hon: một thư mục phiên, một bộ đệm, hay một hòm thư. <code>df -i</code> phải đứng cạnh <code>df -h</code> trong mọi cuộc quét, và đó là lý do nó có mặt trong cuộc quét ở Bài 12.1.</div>
 
 <h3>Công thức 6 — chậm, mà chẳng có gì bận</h3>
@@ -1870,7 +1870,7 @@ connect=7.199762 ttfb=24.818435 total=24.818498</div>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/operating-systems-for-developers/learn?lessonSlug=os-8-1-page-cache" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">OS for Developers · 8.1 — Page cache và vì sao bộ nhớ "free" gần bằng 0</span><span class="lc-sub">Bộ đệm trang, và vì sao bộ nhớ "free" gần bằng không.</span></span>
+  <span class="lc-body"><span class="lc-title">OS for Developers · 8.1 — Page cache và vì sao bộ nhớ "free" gần bằng 0</span><span class="lc-sub">Bộ đệm trang, và vì sao bộ nhớ "free" gần bằng 0.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/operating-systems-for-developers/learn?lessonSlug=os-10-1-fd" target="_blank" rel="noopener">

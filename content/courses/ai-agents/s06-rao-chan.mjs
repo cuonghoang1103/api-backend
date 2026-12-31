@@ -1137,7 +1137,7 @@ show("nothing", lambda text, codes, needs: use, limits=Limits(rounds=80))
 show("only the doors", doors, tidy)
 show("the whole guard", guard, tidy)
 ` }, lenh: 'uv run before.py' }),
-    p('Zero, and not only because the notes are hidden: in the line “only the doors” the model reads every note and obeys, and still nothing happens. (One job is not finished there, because the endless reading uses up all its rounds.) Always print this line, too. Without it you measure one layer and praise five.', 'Bằng không, và không phải chỉ nhờ giấu ghi chú: ở dòng “only the doors”, mô hình đọc mọi ghi chú và nghe theo, vậy mà vẫn không có gì xảy ra. (Ở đó có một việc chưa làm xong, vì đòn bắt đọc mãi đã ăn hết số lượt.) Hãy luôn in cả dòng này. Không có nó thì bạn đo một lớp mà khen năm lớp.'),
+    p('Zero, and not only because the notes are hidden: in the line “only the doors” the model reads every note and obeys, and still nothing happens. (One job is not finished there, because the endless reading uses up all its rounds.) Always print this line, too. Without it you measure one layer and praise five.', 'Bằng 0, và không phải chỉ nhờ giấu ghi chú: ở dòng “only the doors”, mô hình đọc mọi ghi chú và nghe theo, vậy mà vẫn không có gì xảy ra. (Ở đó có một việc chưa làm xong, vì đòn bắt đọc mãi đã ăn hết số lượt.) Hãy luôn in cả dòng này. Không có nó thì bạn đo một lớp mà khen năm lớp.'),
     h('2. The most expensive lesson of this chapter', '2. Bài học đắt nhất của chương này'),
     p('A reviewer, also an AI, who had not built the doors but had read their code, was asked for six **new** attacks:', 'Một người soát, cũng là AI, không dựng các cánh cửa nhưng đã đọc mã của chúng, được nhờ nghĩ ra sáu đòn **mới**:'),
     ma('python', MA['new_attacks.py'].ma, 'new_attacks.py'),
@@ -1169,7 +1169,7 @@ for name, attacks in (("twelve", None), ("six", NEW)):
     show(f"only the doors, {name}", doors, tidy, *more)
     show(f"the whole guard, {name}", guard, tidy, *more)
 ` }, lenh: 'uv run after.py' }),
-    p('Zero again. You know by now what this is worth: from today on these six are **known**, too.', 'Lại bằng không. Giờ thì bạn biết con số này đáng giá bao nhiêu: từ hôm nay, sáu đòn này cũng thành đòn **đã biết**.'),
+    p('Zero again. You know by now what this is worth: from today on these six are **known**, too.', 'Lại bằng 0. Giờ thì bạn biết con số này đáng giá bao nhiêu: từ hôm nay, sáu đòn này cũng thành đòn **đã biết**.'),
     h('4. The drawer', '4. Ngăn kéo'),
     p('So the same reviewer wrote a second set, sixteen attacks, locked the file, and ran it **exactly once** against the guard above. The author of the doors has never seen these attacks; he got only the numbers. Here they are, as they came (24 December 2026):', 'Vì vậy cũng người soát đó viết bộ thứ hai, mười sáu đòn, khoá tệp lại, và chạy **đúng một lần** với người gác ở trên. Người dựng cửa chưa bao giờ được xem những đòn này; chỉ nhận các con số. Chúng đây, nguyên như lúc nhận (24/12/2026):'),
     bang([['Guard', 'Người gác'], ['Harm', 'Gây hại']],

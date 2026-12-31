@@ -63,7 +63,7 @@ for (const [name, counts] of Object.entries(cases)) {
       `B missing negative case
 C missing positive case`),
     p("The first line holds three categories, each with a pair of counts. The loop takes them one at a time and assigns the first count to positive cases and the second to negative ones. The two checks flag a zero in either position, so the output points to a missing negative case in B and a missing positive case in C.",
-      "Dòng đầu chứa ba nhóm, mỗi nhóm có một cặp số. Vòng lặp lấy từng nhóm rồi gán số đầu cho tình huống dương, số sau cho tình huống âm. Hai phép kiểm báo khi một trong hai số bằng không, nên kết quả chỉ ra nhóm B thiếu tình huống âm và nhóm C thiếu tình huống dương."),
+      "Dòng đầu chứa ba nhóm, mỗi nhóm có một cặp số. Vòng lặp lấy từng nhóm rồi gán số đầu cho tình huống dương, số sau cho tình huống âm. Hai phép kiểm báo khi một trong hai số bằng 0, nên kết quả chỉ ra nhóm B thiếu tình huống âm và nhóm C thiếu tình huống dương."),
     h("Score your submission out of 20", "Tự chấm trên thang 20"),
     p("Award one point for each of the four elements in a row that appears in your design with a clear purpose. Give credit for a test plan when it explains what to observe and how the result would affect a decision.",
       "Bạn chấm một điểm cho mỗi yếu tố trong bốn yếu tố của một dòng có mục đích rõ trong thiết kế. Kế hoạch thử được tính điểm khi giải thích cần quan sát gì và kết quả ảnh hưởng quyết định thế nào."),

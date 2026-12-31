@@ -238,7 +238,7 @@ server.listen(<span class="tok-num">3001</span>);</code></pre>
 </div>
 
 <h3>Đọng lại gì</h3>
-<p>WebSocket không phải "HTTP nhanh hơn" — nó là một câu hỏi khác. Polling thì đi hỏi; socket thì được báo. Cái bắt tay là HTTP nên mọi hiểu biết của bạn về cookie và proxy vẫn dùng được, và sau mã 101 thì giá mỗi tin nhắn rơi xuống gần như bằng không. Dùng SSE khi luồng chỉ một chiều, và cứ giữ polling cho những thứ thật sự chỉ đổi mỗi giờ một lần.</p>
+<p>WebSocket không phải "HTTP nhanh hơn" — nó là một câu hỏi khác. Polling thì đi hỏi; socket thì được báo. Cái bắt tay là HTTP nên mọi hiểu biết của bạn về cookie và proxy vẫn dùng được, và sau mã 101 thì giá mỗi tin nhắn rơi xuống gần như bằng 0. Dùng SSE khi luồng chỉ một chiều, và cứ giữ polling cho những thứ thật sự chỉ đổi mỗi giờ một lần.</p>
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-936" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>

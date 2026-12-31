@@ -34,7 +34,7 @@ const G = walkWf('wf-9-1', 'Why TypeScript', 'Vì sao TypeScript', [
     '<p>Bạn viết thêm một chút, học một hệ thống kiểu, và đôi khi phải "cãi nhau" với bộ kiểm. Đổi lại, đổi tên một trường là thấy mọi chỗ hỏng, trình soạn thảo tự gợi ý tên thuộc tính, và cả lớp lỗi không bao giờ tới tay người dùng. Với dự án sống lâu hơn một cuối tuần, đáng giá.</p>'],
   [9, 'Summary & practice',
     '<p>The practice asks you to install TypeScript in an empty folder, run the cart example in both languages, and fix every error the checker reports in the mistakes file. "Done when" checks an exit code of zero and a correct total.</p>',
-    '<p>Bài luyện yêu cầu bạn cài TypeScript trong một thư mục trống, chạy ví dụ giỏ hàng bằng cả hai ngôn ngữ, và sửa mọi lỗi bộ kiểm báo trong tệp lỗi. "Xong khi" kiểm mã thoát bằng không và tổng tiền đúng.</p>'],
+    '<p>Bài luyện yêu cầu bạn cài TypeScript trong một thư mục trống, chạy ví dụ giỏ hàng bằng cả hai ngôn ngữ, và sửa mọi lỗi bộ kiểm báo trong tệp lỗi. "Xong khi" kiểm mã thoát bằng 0 và tổng tiền đúng.</p>'],
 ]);
 
 export default {

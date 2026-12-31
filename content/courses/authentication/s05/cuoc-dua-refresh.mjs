@@ -158,7 +158,7 @@ ${ra(OUT['55-race'])}
 
 <h3>Trong ân hạn đối lại sau ân hạn</h3>
 ${BANG_VI}
-<p>Với cửa sổ 10 giây, tab B nhận token mới của tab A — cả hai tab vẫn đăng nhập, và throughput cho thấy phép kiểm rẻ (~150.000 lần xoay/s trên máy này). Đặt cửa sổ bằng không và cùng cuộc đua kết thúc bằng <code>REUSE_DETECTED</code>: người thật bị đăng xuất. Khác biệt duy nhất giữa một tính năng dùng được và một cái vô dụng là cái cửa sổ ngắn đó. Và cửa sổ không làm yếu phát hiện thật: một lần <em>phát lại</em> 11 giây sau vẫn là trộm, vì một cuộc đua trình duyệt thật xong trong mili giây, không phải giây.</p>
+<p>Với cửa sổ 10 giây, tab B nhận token mới của tab A — cả hai tab vẫn đăng nhập, và throughput cho thấy phép kiểm rẻ (~150.000 lần xoay/s trên máy này). Đặt cửa sổ bằng 0 và cùng cuộc đua kết thúc bằng <code>REUSE_DETECTED</code>: người thật bị đăng xuất. Khác biệt duy nhất giữa một tính năng dùng được và một cái vô dụng là cái cửa sổ ngắn đó. Và cửa sổ không làm yếu phát hiện thật: một lần <em>phát lại</em> 11 giây sau vẫn là trộm, vì một cuộc đua trình duyệt thật xong trong mili giây, không phải giây.</p>
 
 <div class="pitfall co-tieu-de">
 <p><strong>Bẫy — một cửa sổ ân hạn quá dài, hoặc theo tiến trình.</strong> Hai lỗi biến cách vá thành một lỗi. Làm cửa sổ <em>vài phút</em> và nó thành một cửa sổ mà một token bị trộm, đã xoay, vẫn chạy — bạn đã dựng lại cái lỗ mình đóng. Giữ bộ nhớ cửa sổ <em>theo tiến trình</em> và, sau một bộ cân tải, tab A và tab B rơi vào các máy chủ khác nhau không chia sẻ nó — nên cuộc đua lại báo trộm. Cửa sổ phải ngắn (giây) và dùng chung giữa các tiến trình (Redis, Chương 11).</p>
@@ -179,7 +179,7 @@ ${BANG_VI}
 <li>Vì sao cache ân hạn phải dùng chung giữa các tiến trình trên production?</li>
 </ol>
 <p><strong>Lời giải:</strong> (1) <code>REUSE_DETECTED</code> — 11 giây là xa quá bất kỳ cuộc đua thật nào, nên bị coi là một lần phát lại, điều đó đúng. (2) token bị trộm được chấp nhận — một cửa sổ dài là một cửa sổ trộm; giữ nó vài giây. (3) sau một bộ cân tải, hai tab có thể trúng các tiến trình khác nhau; một cache theo tiến trình sẽ không nhận ra cuộc đua, nên tab thứ hai bị báo trộm.</p>
-<p><strong>Đạt khi:</strong> bạn tái hiện được cảnh báo giả với cửa sổ bằng không, vá nó bằng một cái ngắn, và giải thích vì sao nó phải ngắn và dùng chung.</p>
+<p><strong>Đạt khi:</strong> bạn tái hiện được cảnh báo giả với cửa sổ bằng 0, vá nó bằng một cái ngắn, và giải thích vì sao nó phải ngắn và dùng chung.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

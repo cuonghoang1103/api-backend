@@ -282,7 +282,7 @@ ${RUBRIC_VI}
 <li><code>type BookingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED'</code>; mọi trường của <code>BookingRecord</code> là <code>readonly</code>; <code>range: TimeRange</code>.</li>
 <li><code>withStatus</code> trả <code>{ ...b, status }</code>; <code>BookingView</code> vẫn là <code>BookingRecord &amp; { labName: string; userName: string }</code>.</li>
 <li><code>LAB_INFO: Record&lt;LabCode, Lab&gt;</code>; <code>labName(code: LabCode)</code> không cần giá trị dự phòng nữa.</li>
-<li><code>seatsByLab</code> trả <code>Record&lt;LabCode, number&gt;</code> bắt đầu từ ba số không; <code>indexById</code> giữ <code>Record&lt;number, User&gt;</code> mở — id thật sự tới lúc chạy.</li>
+<li><code>seatsByLab</code> trả <code>Record&lt;LabCode, number&gt;</code> bắt đầu từ ba số 0; <code>indexById</code> giữ <code>Record&lt;number, User&gt;</code> mở — id thật sự tới lúc chạy.</li>
 </ol>
 
 <h3>Lời giải tham khảo (đọc sau khi đã thử)</h3>

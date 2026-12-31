@@ -89,7 +89,7 @@ aws cloudformation create-stack-instances --stack-set-name baseline --deployment
   may: true, phut: 30,
   viec: [
     ["Split the network and service excerpts into two files. Draw three consumers and plan the migration to a new export without deleting the old one early.","Tách hai đoạn mạng và dịch vụ thành hai tệp. Vẽ ba bên dùng rồi lập kế hoạch chuyển sang export mới mà không gỡ tên cũ quá sớm."],
-    ["Run the solution twice with node rollout.js. Explain the last two decisions and predict what happens if you change the tolerance to zero.","Chạy lời giải hai lần bằng node rollout.js. Giải thích hai quyết định cuối rồi dự đoán kết quả khi đổi ngưỡng về không."],
+    ["Run the solution twice with node rollout.js. Explain the last two decisions and predict what happens if you change the tolerance to zero.","Chạy lời giải hai lần bằng node rollout.js. Giải thích hai quyết định cuối rồi dự đoán kết quả khi đổi ngưỡng về 0."],
   ],
   giai: [
     p("Start with three consumers of the old VPC export. Publish a second export while the original still exists. Move the API, worker and reporting stacks in that order, checking each service before the next move. The model counts remaining imports after each release.",
@@ -118,7 +118,7 @@ Old imports: 0
     [["What does retaining stacks on removal do?", "Giữ stack khi rời OU có tác dụng gì?"],
       ["The stack stays in the account but the StackSet stops managing it. Someone in that account needs to take over future updates.","Stack ở lại tài khoản nhưng StackSet thôi quản lý. Đội cần giao người trong tài khoản ấy phụ trách các lần cập nhật sau."]],
     [["Does one failure stop this rollout?", "Một lỗi có dừng đợt này không?"],
-      ["With a tolerance of one, the rollout can continue after the first failure in the region. Set the tolerance to zero and the first failure stops new work there.","Với ngưỡng một, đợt triển khai có thể tiếp tục sau lỗi đầu trong vùng. Nếu đặt ngưỡng bằng không, ngay lỗi đầu đã chặn việc mới ở vùng đó."]],
+      ["With a tolerance of one, the rollout can continue after the first failure in the region. Set the tolerance to zero and the first failure stops new work there.","Với ngưỡng một, đợt triển khai có thể tiếp tục sau lỗi đầu trong vùng. Nếu đặt ngưỡng bằng 0, ngay lỗi đầu đã chặn việc mới ở vùng đó."]],
   ],
   phongVan: [
     [["Why split a large stack?", "Sao tách stack lớn?"],

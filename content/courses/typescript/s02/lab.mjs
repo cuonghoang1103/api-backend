@@ -291,7 +291,7 @@ ${BANG_VI}
 ${ma('typescript', YEU_DONG)}
 ${ra(OUT['l7-yeu'])}
 <div class="pitfall co-tieu-de">
-<p><strong>Bẫy — test xanh, trình biên dịch im, bảo vệ bằng không.</strong> 4/10, và phần E là <strong>0 trên 8</strong>: không được bảo vệ hơn bản khởi đầu chút nào. <code>as ScheduleEntry</code> và <code>null as unknown as number</code> không làm giá trị tồn tại; chúng chỉ bảo tsc thôi hỏi. Mỗi dấu <code>!</code> nói “tin tôi đi, nó có đó” — đúng lời hứa bản khởi đầu đã hứa bằng <code>strict: false</code>, giờ giấu ở mười chỗ thay vì một dòng cấu hình. Máy chấm đếm chúng (phần C), và người review code của bạn cũng nên đếm.</p>
+<p><strong>Bẫy — test xanh, trình biên dịch im, bảo vệ bằng 0.</strong> 4/10, và phần E là <strong>0 trên 8</strong>: không được bảo vệ hơn bản khởi đầu chút nào. <code>as ScheduleEntry</code> và <code>null as unknown as number</code> không làm giá trị tồn tại; chúng chỉ bảo tsc thôi hỏi. Mỗi dấu <code>!</code> nói “tin tôi đi, nó có đó” — đúng lời hứa bản khởi đầu đã hứa bằng <code>strict: false</code>, giờ giấu ở mười chỗ thay vì một dòng cấu hình. Máy chấm đếm chúng (phần C), và người review code của bạn cũng nên đếm.</p>
 </div>
 <p><strong>Lần thử B — trung thực về null và undefined, nhưng danh sách vẫn là mảng thường</strong> (<code>lab2/vua/</code>). Không <code>!</code>, không <code>as</code>; trường hợp thiếu đã nằm trong kiểu:</p>
 ${ma('typescript', VUA_KIEU)}

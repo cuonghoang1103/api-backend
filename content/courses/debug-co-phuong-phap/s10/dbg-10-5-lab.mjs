@@ -48,7 +48,7 @@ ${ra(RA_DIEU_TRA)}
 ${ma(L_CAM_MAU, 'bash')}
 ${ra(RA_CAM_MAU)}
 <p>EN: one kill switch; the next measurement window already drops to 0.33% errors and the one after that to zero, with throughput back from ~450 to ~1,460 requests per 5 s. No deploy, no restart. (Rolling back to 2.4.3 would also have stopped it — in minutes instead of seconds, and taking the spelling fixes of 2.5.0 with it.)</p>
-<p>VI: một công tắc ngắt; cửa sổ đo kế tiếp đã giảm còn 0,33% lỗi và cửa sổ sau nữa về không, thông lượng trở lại từ ~450 lên ~1.460 request mỗi 5 s. Không deploy, không restart. (Rollback về 2.4.3 cũng dừng được — nhưng mất vài phút thay vì vài giây, và kéo theo luôn các sửa chính tả của 2.5.0.)</p>
+<p>VI: một công tắc ngắt; cửa sổ đo kế tiếp đã giảm còn 0,33% lỗi và cửa sổ sau nữa về 0, thông lượng trở lại từ ~450 lên ~1.460 request mỗi 5 s. Không deploy, không restart. (Rollback về 2.4.3 cũng dừng được — nhưng mất vài phút thay vì vài giây, và kéo theo luôn các sửa chính tả của 2.5.0.)</p>
 ${ma(L_TRA_LOI, 'json')}
 ${ra(RA_KIEM)}
 ${ra(L_KIEM_SAI)}

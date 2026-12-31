@@ -450,7 +450,7 @@ ${lienKet({ bai: 'dsa-1-2-prefix-sum', title: '1.2 — Tổng tiền tố', sub:
 </ul>
 </div>
 <div class="ml-vi">
-<div class="pitfall co-tieu-de"><p><strong>Đọc code thay vì giải thích.</strong></p><p>"For int i bằng không, i nhỏ hơn n, i cộng cộng, if nums của i…" — ba mươi giây toàn chữ, không một chút thông tin. Hãy nói ý định ("em quét một lượt và giữ vị trí gần nhất của mỗi ký tự") và chỉ đọc to một dòng khi đó là dòng tinh tế.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Đọc code thay vì giải thích.</strong></p><p>"For int i bằng 0, i nhỏ hơn n, i cộng cộng, if nums của i…" — ba mươi giây toàn chữ, không một chút thông tin. Hãy nói ý định ("em quét một lượt và giữ vị trí gần nhất của mỗi ký tự") và chỉ đọc to một dòng khi đó là dòng tinh tế.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Nói "yes" khi không hiểu câu hỏi.</strong></p><p>Yếu tiếng Anh thì rất dễ làm vậy, và đó là thói quen đắt nhất: sau đó bạn giải sai đề suốt 20 phút. Dùng các câu cứu hộ: "Sorry, could you repeat the last part?" (Xin lỗi, anh/chị nhắc lại đoạn cuối được không?), "Could you rephrase that?" (Anh/chị nói cách khác được không?), "Do you mean the indices or the values?" (Ý anh/chị là chỉ số hay giá trị?). Người phỏng vấn chờ sẵn những câu này; không ai trừ điểm vì chúng.</p></div>
 <h3>Lỗi giao tiếp hay gặp</h3>
 <ul>

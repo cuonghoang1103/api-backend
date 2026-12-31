@@ -148,7 +148,7 @@ quota_used 100
 <p>Proxy cho chọn đích tuỳ ý có thể chuyển lưu lượng tới hệ thống ngoài phạm vi thử. Cố định đích vào nơi nhận do lab vừa tạo, chỉ nghe cục bộ và đóng socket khi thoát. Kiểm xem máy bên ngoài có điều khiển được đích hay lệnh dừng tiến trình không.</p>
 <h3>Bài tự làm</h3>
 <p><strong>Cơ bản.</strong> Lô nào cho thấy mất bản sao mà đường chính vẫn dùng được?</p>
-<details><summary>Xem kết quả</summary><p>Sau dòng copy_down có số thành công bằng không, dòng primary vẫn đạt 20. Mình mới biết lượt trao đổi nhỏ ấy còn hoạt động, chưa biết dữ liệu có mới hay không.</p></details>
+<details><summary>Xem kết quả</summary><p>Sau dòng copy_down có số thành công bằng 0, dòng primary vẫn đạt 20. Mình mới biết lượt trao đổi nhỏ ấy còn hoạt động, chưa biết dữ liệu có mới hay không.</p></details>
 <p><strong>Nâng cao.</strong> Đổi lượt xin cuối thành 41. Còn bao nhiêu chỗ đã dùng?</p>
 <details><summary>Xem cách tính</summary><p>Đã nhận 60. Cả 50 lẫn 41 đều làm tổng vượt hạn mức nên bị từ chối. Dòng quota_used còn 60.</p></details>
 <p><strong>Áp vào LabFlow.</strong> Chọn lượt đọc lịch phòng, ghi nơi muốn thêm trễ và cách nhận ra trường hợp ghi đã xong nhưng câu trả lời bị mất.</p>

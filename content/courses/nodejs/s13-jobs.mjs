@@ -283,7 +283,7 @@ app.post('/register', async (req, res) =&gt; {
       title: '13.2 — BullMQ: Queue, Worker, and what a job is in Redis|||13.2 — BullMQ: Queue, Worker, và một job thực chất là gì trong Redis',
       slug: 'nodejs-13-2-bullmq-co-ban',
       type: 'VIDEO',
-      description: 'Một job là một Redis hash 6 trường và một id trong danh sách chờ — mở ra xem tận nơi. addBulk nhanh hơn 11 lần. Và concurrency giúp gấp 81 lần với việc chờ I/O nhưng ĐÚNG BẰNG KHÔNG với việc tốn CPU.',
+      description: 'Một job là một Redis hash 6 trường và một id trong danh sách chờ — mở ra xem tận nơi. addBulk nhanh hơn 11 lần. Và concurrency giúp gấp 81 lần với việc chờ I/O nhưng ĐÚNG BẰNG 0 với việc tốn CPU.',
       content: `${G132}
 
 <div class="ml-en">
@@ -465,7 +465,7 @@ new Worker('email', async (job) =&gt; {
    concurrency  1: 6214,1ms → 16 job/giây
    concurrency 10: 6010,9ms → 17 job/giây
    concurrency 50: 6044,3ms → 17 job/giây</div>
-<p><strong>Không cải thiện chút nào.</strong> Không phải "cải thiện ít hơn" — mà là bằng không. <code>concurrency</code> trong BullMQ nghĩa là "worker này chịu ôm bao nhiêu job cùng lúc", và ôm cùng lúc không phải là chạy song song: vẫn chỉ một event loop. Đây là chương 2 quay lại đòi nợ. Với job tốn CPU, các câu trả lời thật sự chỉ có: thêm <em>tiến trình</em> worker, hoặc dùng sandboxed processor của BullMQ (trỏ worker vào một đường dẫn file thay vì một hàm, nó sẽ fork một tiến trình con cho mỗi job), hoặc <code>worker_threads</code>.</p>
+<p><strong>Không cải thiện chút nào.</strong> Không phải "cải thiện ít hơn" — mà là bằng 0. <code>concurrency</code> trong BullMQ nghĩa là "worker này chịu ôm bao nhiêu job cùng lúc", và ôm cùng lúc không phải là chạy song song: vẫn chỉ một event loop. Đây là chương 2 quay lại đòi nợ. Với job tốn CPU, các câu trả lời thật sự chỉ có: thêm <em>tiến trình</em> worker, hoặc dùng sandboxed processor của BullMQ (trỏ worker vào một đường dẫn file thay vì một hàm, nó sẽ fork một tiến trình con cho mỗi job), hoặc <code>worker_threads</code>.</p>
 <p>Cho nên câu hỏi đầu tiên về bất kỳ job nào không phải "nó nhanh cỡ nào" mà là <strong>"nó CHỜ hay nó TÍNH?"</strong> — hai loại được đối xử ngược nhau hoàn toàn.</p>
 
 <h3>Hai worker, một hàng đợi: job có chạy hai lần không?</h3>
@@ -1446,7 +1446,7 @@ app.get('/health/queues', async (req, res) =&gt; {
 <div class="ml-vi">
 <span class="eyebrow">Chương 13 · Kiểm tra</span>
 <h2>Xem thử đọng lại được gì</h2>
-<p class="lead">Mọi câu dưới đây đều được phân định bởi một phép đo trong bài 13.1 tới 13.5 — 5 email sống sót trên 100 khi làm việc ngay trong request, cái concurrency mua được 81 lần cho I/O và đúng bằng không cho CPU, cú thanh toán bị trừ ba lần, ba tiến trình chỉ sinh ra một lịch chạy. Hàng đợi hỏng trong im lặng, nên hãy tin khối kết quả đo hơn là tin trực giác.</p>
+<p class="lead">Mọi câu dưới đây đều được phân định bởi một phép đo trong bài 13.1 tới 13.5 — 5 email sống sót trên 100 khi làm việc ngay trong request, cái concurrency mua được 81 lần cho I/O và đúng bằng 0 cho CPU, cú thanh toán bị trừ ba lần, ba tiến trình chỉ sinh ra một lịch chạy. Hàng đợi hỏng trong im lặng, nên hãy tin khối kết quả đo hơn là tin trực giác.</p>
 </div>
 `,
       quiz: {

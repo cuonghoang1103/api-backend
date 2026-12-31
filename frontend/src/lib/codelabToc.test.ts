@@ -42,7 +42,9 @@ describe('soChuongCuaModule', () => {
       mod(6, 'stats-ds-4-1-phan-phoi-mau', '4.1 Sampling distributions'),
       mod(7, 'stats-ds-5-1-logic-kiem-dinh', '5.1 Hypothesis testing done right'),
       mod(8, 'stats-ds-6-1-neu-da-hoc-ml', '6.1 Regression for explanation'),
-      mod(9, 'stats-ds-8-1-vi-sao-ab', '8.1 A/B testing and online experiments'),
+      mod(9, 'stats-ds-7-1-tu-duy-bayes', '7.1 Bayesian thinking'),
+      mod(10, 'stats-ds-8-1-vi-sao-ab', '8.1 A/B testing and online experiments'),
+      mod(11, 'stats-ds-9-1-neu-da-hoc-tuong-quan', '9.1 Potential outcomes'),
     ]);
     assert.equal(soChuongTuSlug('stats-ds-4-0-slides'), 4);
     assert.equal(duongBaiHoc(track, 'stats-ds-0-8-bat-dau-tai-day'),
@@ -53,13 +55,17 @@ describe('soChuongCuaModule', () => {
       'Chương 3 — Trực quan hoá không nói dối', 'Chương 4 — Lấy mẫu, bootstrap và khoảng tin cậy',
       'Chương 5 — Kiểm định giả thuyết cho đúng',
       'Chương 6 — Hồi quy để giải thích',
+      'Chương 7 — Thống kê Bayes',
       'Chương 8 — A/B test và thí nghiệm trực tuyến',
+      'Chương 9 — Suy luận nhân quả từ dữ liệu quan sát',
     ]);
     datNgonDich('en');
     try {
       assert.equal(tenChuong(track, 4), 'Chapter 4 — Sampling, the bootstrap and confidence intervals');
       assert.equal(tenChuong(track, 5), 'Chapter 5 — Hypothesis testing done right');
       assert.equal(tenChuong(track, 6), 'Chapter 6 — Regression for explanation');
+      assert.equal(tenChuong(track, 7), 'Chapter 7 — Bayesian statistics');
+      assert.equal(tenChuong(track, 9), 'Chapter 9 — Causal inference from observational data');
       assert.equal(tenChuong(track, 8), 'Chapter 8 — A/B testing and online experiments');
     } finally {
       datNgonDich('vi');

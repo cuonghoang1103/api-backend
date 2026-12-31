@@ -7,7 +7,7 @@
   "docsUrl": "https://docs.python.org/3/library/statistics.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện Mục 0, Chương 1 đến 6 và Chương 8 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
+  "description": "Luyện Mục 0 và Chương 1 đến 9 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
   "modules": [
     {
       "slug": "stats-ds-0-8-bat-dau-tai-day",
@@ -220,6 +220,30 @@
       "description": "Số chênh ở hai mức ban đầu · Từ log số chênh đến tỷ lệ · Cuộc gọi mỗi giờ mở cửa · Báo cáo kiểm tra"
     },
     {
+      "slug": "stats-ds-7-1-tu-duy-bayes",
+      "name": "7.1 Bayesian thinking: priors, likelihoods and posteriors applied to data",
+      "level": "INTERMEDIATE",
+      "description": "Vết nứt trên thấu kính · Hai đợt gieo hạt · Mục tiêu trên nhãn"
+    },
+    {
+      "slug": "stats-ds-7-2-pymc",
+      "name": "7.2 Probabilistic programming with PyMC",
+      "level": "INTERMEDIATE",
+      "description": "Một nhãn bị bỏ sót · Bước đi bị từ chối · Có thể tin các chuỗi mẫu chưa?"
+    },
+    {
+      "slug": "stats-ds-7-3-phan-cap",
+      "name": "7.3 Hierarchical models: partial pooling for many small groups",
+      "level": "INTERMEDIATE",
+      "description": "Hai cách tính trung bình · Mượn thông tin từ các cầu tàu · Tám nhóm tập đàn"
+    },
+    {
+      "slug": "stats-ds-7-4-tan-suat-vs-bayes",
+      "name": "7.4 Frequentist vs Bayesian: when each is the better tool",
+      "level": "INTERMEDIATE",
+      "description": "Mức 95 % bao phủ điều gì? · Từng cặp mức tăng có thể xảy ra · Tiên nghiệm có đổi quyết định? · Xem lại cảnh báo nhiệt"
+    },
+    {
       "slug": "stats-ds-8-1-vi-sao-ab",
       "name": "8.1 Why experiment: the HiPPO, Bing’s headline change and Google’s 41 shades of blue",
       "level": "INTERMEDIATE",
@@ -248,6 +272,36 @@
       "name": "8.5 Building a minimal experimentation pipeline: assignment, logging and analysis",
       "level": "INTERMEDIATE",
       "description": "Tài khoản quay lại · Mỗi độc giả một dòng · Nhật ký đã đầy đủ chưa? · Duyệt triển khai"
+    },
+    {
+      "slug": "stats-ds-9-1-neu-da-hoc-tuong-quan",
+      "name": "9.1 Beyond \"correlation is not causation\": potential outcomes and the fundamental problem",
+      "level": "INTERMEDIATE",
+      "description": "Hai tuyến đường có thể chọn · Ai hưởng lợi từ dụng cụ mới? · Lời mời và lượt đến"
+    },
+    {
+      "slug": "stats-ds-9-2-dag",
+      "name": "9.2 Causal diagrams (DAGs): confounders, colliders and what to control for",
+      "level": "INTERMEDIATE",
+      "description": "Chỉ xem cuộc gọi bị đánh dấu · Mũi tên nào đi vào công tắc? · Thiếu nhóm để so sánh"
+    },
+    {
+      "slug": "stats-ds-9-3-matching",
+      "name": "9.3 Matching and propensity scores",
+      "level": "INTERMEDIATE",
+      "description": "Một lựa chọn hiếm gặp · Tìm cặp đủ gần · Cân bằng sau khi gán trọng số"
+    },
+    {
+      "slug": "stats-ds-9-4-tua-thi-nghiem",
+      "name": "9.4 Quasi-experiments: difference-in-differences, regression discontinuity, instrumental variables",
+      "level": "INTERMEDIATE",
+      "description": "Lịch phà mới · Bước nhảy tại ngưỡng · Phiếu hỗ trợ qua bốc thăm"
+    },
+    {
+      "slug": "stats-ds-9-5-dowhy",
+      "name": "9.5 Doing it in Python with DoWhy, and running refutation tests",
+      "level": "INTERMEDIATE",
+      "description": "Thử bằng nhãn giả · Điều chỉnh theo khối lượng việc · Thiên lệch bao nhiêu thì đổi kế hoạch? · Thử làn ưu tiên"
     }
   ]
 }

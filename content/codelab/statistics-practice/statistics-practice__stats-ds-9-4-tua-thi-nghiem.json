@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-9-4-tua-thi-nghiem",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-9-4-tua-thi-nghiem"
+  },
+  "exercises": [
+    {
+      "title": "A new ferry timetable",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ferry changes its timetable on one route. The planner compares delays in minutes with a second route. A common storm affects both, so the planner checks earlier trends before using difference-in-differences.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>change(treated,1)-change(control,1)</code>, <code>treated[-1]-control[-1]</code>, <code>change(treated,2)-change(control,2)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bến phà đổi lịch trên một tuyến. Người lập lịch so độ trễ tính bằng phút với tuyến thứ hai. Cả hai cùng chịu ảnh hưởng của bão nên chị kiểm xu hướng trước đó rồi mới dùng sai khác kép.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>change(treated,1)-change(control,1)</code>, <code>treated[-1]-control[-1]</code>, <code>change(treated,2)-change(control,2)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The middle entry is the last reading before the change.|||Số ở giữa là lần đo cuối trước khi đổi lịch.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "treated = [12, 10, 5]\ncontrol = [9, 7, 6]\ndef change(series,i):\n    return series[i]-series[i-1]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "treated = [12, 10, 5]\ncontrol = [9, 7, 6]\ndef change(series,i):\n    return series[i]-series[i-1]\n\ndef predict():\n    return (0, -1, -4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The earlier changes match and the later difference-in-differences is −4 minutes. The planner can attribute that reduction to the timetable if untreated trends would have stayed parallel. Matching one earlier change gives limited evidence for this assumption.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai mức thay đổi trước đó giống nhau, còn sai khác kép sau đổi lịch là −4 phút. Người lập lịch có thể quy mức giảm này cho lịch mới nếu xu hướng khi giữ lịch cũ vẫn song song. Một lần thay đổi giống nhau chỉ cho ít bằng chứng về giả định ấy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · change(treated,1)-change(control,1) · The middle entry is the last reading before the change.",
+              "vi": "predict()[0] · change(treated,1)-change(control,1) · Số ở giữa là lần đo cuối trước khi đổi lịch."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · treated[-1]-control[-1] · The middle entry is the last reading before the change.",
+              "vi": "predict()[1] · treated[-1]-control[-1] · Số ở giữa là lần đo cuối trước khi đổi lịch."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · change(treated,2)-change(control,2) · The middle entry is the last reading before the change.",
+              "vi": "predict()[2] · change(treated,2)-change(control,2) · Số ở giữa là lần đo cuối trước khi đổi lịch."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · The middle entry is the last reading before the change.",
+              "vi": "predict() · Số ở giữa là lần đo cuối trước khi đổi lịch."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, -1, -4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both routes changed before the new timetable.|||Cả hai tuyến đều thay đổi trước khi đổi lịch."
+        },
+        {
+          "loi": "Subtract the control change from the treated change.|||Bạn lấy thay đổi ở tuyến đổi lịch trừ thay đổi ở tuyến đối chứng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A jump at the threshold",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A recycling center gives a bonus above a weight threshold. The analyst fits separate straight lines on nearby observations and checks for a pile-up just above the cutoff.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>jump(left, right, counts)</code> in <code>main.py</code>. Left and right each list two (distance x from threshold in kg, payout y in units) points with distinct x on that side. Left x &lt; 0 and right x ≥ 0. An empty side gives None. For each side use intercept y1−x1·(y2−y1)/(x2−x1). Counts is a pair of nonnegative integer visit counts for equally wide bins just left and right. Return (right intercept minus left intercept as float, warning as bool). Warn if right count exceeds twice left count.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import jump; print(jump([(-2,6),(-1,8)], [(1,15),(2,18)], (10,25)))\"</code>. Expect <code>(2.0, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm tái chế thưởng khi khối lượng đạt ngưỡng. Người phân tích khớp đường thẳng riêng trên dữ liệu lân cận ở mỗi phía và kiểm xem có dồn nhiều lượt ngay trên ngưỡng hay không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>jump(left, right, counts)</code> trong <code>main.py</code>. left và right mỗi bên gồm hai điểm với khoảng cách có dấu x tới ngưỡng tính bằng kg và tiền nhận y tính theo đơn vị tiền. Hai x mỗi bên khác nhau. Bên trái x &lt; 0, bên phải x ≥ 0. Thiếu một bên trả None. Mỗi bên dùng tung độ gốc y1−x1·(y2−y1)/(x2−x1). counts là cặp số lượt nguyên không âm trong hai khoảng rộng bằng nhau sát ngưỡng bên trái rồi bên phải. Trả tuple tung độ gốc bên phải trừ bên trái kiểu float và cờ cảnh báo bool. Cảnh báo nếu số lượt bên phải lớn hơn 2 lần bên trái.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import jump; print(jump([(-2,6),(-1,8)], [(1,15),(2,18)], (10,25)))\"</code>. Kết quả cần thấy là <code>(2.0, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "jump([(-2,6),(-1,8)], [(1,15),(2,18)], (10,25))",
+          "output": "(2.0, True)"
+        },
+        {
+          "input": "jump([(-1,5),(-2,3)], [(0,7),(1,9)], (12,10))",
+          "output": "(0.0, False)"
+        },
+        {
+          "input": "jump([], [(1,3),(2,4)], (0,3))",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Extrapolate each line to x = 0 before subtracting.|||Bạn kéo mỗi đường tới x = 0 rồi mới lấy hiệu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def jump(left, right, counts):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def jump(left, right, counts):\n    if not left or not right:\n        return None\n    def intercept(points):\n        (x1,y1),(x2,y2) = points\n        return y1-x1*(y2-y1)/(x2-x1)\n    return intercept(right)-intercept(left), counts[1]>2*counts[0]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The lines meet the cutoff at 10 and 12 units. The analyst should investigate possible sorting before interpreting the local jump as causal. That reading needs continuity without the bonus and no other change at the threshold.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai đường chạm ngưỡng ở mức 10 và 12 đơn vị tiền. Người phân tích nên kiểm khả năng khách chủ động vượt ngưỡng trước khi diễn giải bước nhảy tại chỗ theo nghĩa nhân quả. Cách đọc ấy cần xu hướng liên tục nếu bỏ thưởng và không có thay đổi khác tại ngưỡng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "jump([(-2,6),(-1,8)], [(1,15),(2,18)], (10,25)) · Extrapolate each line to x = 0 before subtracting.",
+              "vi": "jump([(-2,6),(-1,8)], [(1,15),(2,18)], (10,25)) · Bạn kéo mỗi đường tới x = 0 rồi mới lấy hiệu."
+            },
+            "goi": "jump([(-2,6),(-1,8)], [(1,15),(2,18)], (10,25))",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "jump([(-1,5),(-2,3)], [(0,7),(1,9)], (12,10)) · Extrapolate each line to x = 0 before subtracting.",
+              "vi": "jump([(-1,5),(-2,3)], [(0,7),(1,9)], (12,10)) · Bạn kéo mỗi đường tới x = 0 rồi mới lấy hiệu."
+            },
+            "goi": "jump([(-1,5),(-2,3)], [(0,7),(1,9)], (12,10))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "jump([], [(1,3),(2,4)], (0,3)) · Extrapolate each line to x = 0 before subtracting.",
+              "vi": "jump([], [(1,3),(2,4)], (0,3)) · Bạn kéo mỗi đường tới x = 0 rồi mới lấy hiệu."
+            },
+            "goi": "jump([], [(1,3),(2,4)], (0,3))",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare at the cutoff, not the nearest readings.|||Bạn so tại ngưỡng thay vì lấy hai số đo gần nhất."
+        },
+        {
+          "loi": "Check the right bin against twice the left.|||Bạn so ô phải với 2 lần ô trái."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A voucher by lottery",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cooperative randomly offers transport vouchers to growers. The offer changes delivery service use. The manager wants a local effect on sales if the offer acts only through service use and nobody is discouraged by it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>voucher(offered, plain)</code> in <code>main.py</code>. Offered and plain each contain (grower count n, service users k, total sales in kg s) with integer 0 ≤ k ≤ n and s ≥ 0. Return None if either group is empty. Otherwise compute first stage as offered minus plain use rate and reduced form as the same difference in mean kg per grower. Return (first stage, reduced form, Wald ratio) as floats. Use None for the ratio if first stage ≤ 0. Otherwise divide reduced form by first stage.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import voucher; print(voucher((10,7,150), (10,2,120)))\"</code>. Expect <code>(0.5, 3.0, 6.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hợp tác xã bốc thăm tặng phiếu hỗ trợ vận chuyển cho người trồng rau. Lời mời làm thay đổi việc dùng dịch vụ giao hàng. Quản lý muốn biết hiệu ứng lên doanh số ở nhóm đổi lựa chọn nếu lời mời chỉ tác động qua dịch vụ và không khiến ai bỏ dùng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>voucher(offered, plain)</code> trong <code>main.py</code>. offered và plain mỗi bên gồm số người trồng n, số người dùng dịch vụ k và tổng lượng bán s tính bằng kg, đều nguyên với 0 ≤ k ≤ n và s ≥ 0. Thiếu một nhóm trả None. Nếu đủ, tính bước đầu bằng tỷ lệ dùng ở nhóm được mời trừ nhóm còn lại, rồi lấy hiệu tương tự cho lượng bán trung bình mỗi người. Trả tuple bước đầu, hiệu lượng bán và tỷ số Wald kiểu float. Dùng None cho tỷ số nếu bước đầu ≤ 0. Nếu dương, chia hiệu lượng bán cho bước đầu.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import voucher; print(voucher((10,7,150), (10,2,120)))\"</code>. Kết quả cần thấy là <code>(0.5, 3.0, 6.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "voucher((10,7,150), (10,2,120))",
+          "output": "(0.5, 3.0, 6.0)"
+        },
+        {
+          "input": "voucher((8,4,80), (4,2,32))",
+          "output": "(0.0, 2.0, None)"
+        },
+        {
+          "input": "voucher((5,1,10), (10,6,30))",
+          "output": "(-0.4, -1.0, None)"
+        }
+      ],
+      "hintsJson": [
+        "The numerator uses all growers in each assigned group.|||Tử số dùng mọi người trong từng nhóm được chia.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def voucher(offered, plain):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def voucher(offered, plain):\n    n,k,s = offered\n    m,j,t = plain\n    if not n or not m:\n        return None\n    stage = (k*m-j*n)/(n*m)\n    gap = (s*m-t*n)/(n*m)\n    return stage, gap, gap/stage if stage > 0 else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The offer increases uptake by 50 points and average sales by 3 kg. Under the stated assumptions the manager can estimate a 6 kg gain for growers induced to use the service. A direct price discount would undermine that interpretation.</p>",
+      "solutionExplanationHtmlVi": "<p>Lời mời tăng tỷ lệ dùng dịch vụ 50 điểm phần trăm và lượng bán trung bình 3 kg. Theo giả định đã nêu, quản lý có thể ước lượng mức tăng 6 kg cho người dùng dịch vụ nhờ lời mời. Nếu phiếu còn giảm giá bán trực tiếp thì cách diễn giải ấy mất cơ sở.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "voucher((10,7,150), (10,2,120)) · The numerator uses all growers in each assigned group.",
+              "vi": "voucher((10,7,150), (10,2,120)) · Tử số dùng mọi người trong từng nhóm được chia."
+            },
+            "goi": "voucher((10,7,150), (10,2,120))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 3.0, 6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "voucher((8,4,80), (4,2,32)) · The numerator uses all growers in each assigned group.",
+              "vi": "voucher((8,4,80), (4,2,32)) · Tử số dùng mọi người trong từng nhóm được chia."
+            },
+            "goi": "voucher((8,4,80), (4,2,32))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 2.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "voucher((5,1,10), (10,6,30)) · The numerator uses all growers in each assigned group.",
+              "vi": "voucher((5,1,10), (10,6,30)) · Tử số dùng mọi người trong từng nhóm được chia."
+            },
+            "goi": "voucher((5,1,10), (10,6,30))",
+            "saiSo": 1e-8,
+            "mongDoi": "(-0.4, -1.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "voucher((0,0,0), (2,1,6)) · The numerator uses all growers in each assigned group.",
+              "vi": "voucher((0,0,0), (2,1,6)) · Tử số dùng mọi người trong từng nhóm được chia."
+            },
+            "goi": "voucher((0,0,0), (2,1,6))",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The offer effect needs scaling by uptake.|||Cần chia hiệu ứng lời mời cho thay đổi tỷ lệ dùng."
+        },
+        {
+          "loi": "Compare sales per grower.|||Bạn so lượng bán mỗi người."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-9-2-dag",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-9-2-dag"
+  },
+  "exercises": [
+    {
+      "title": "Only the flagged calls",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A call center reviews a call if it used a script or ended in a complaint. Each combination occurs once. The supervisor compares complaint rates before and after selecting records by this common effect, a collider.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>rate(calls,0)</code>, <code>rate(reviewed,0)</code>, <code>rate(reviewed,1)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tổng đài kiểm lại cuộc gọi nếu nhân viên dùng kịch bản hoặc khách khiếu nại. Mỗi tổ hợp xuất hiện 1 lần. Quản lý so tỷ lệ khiếu nại trước và sau khi lọc theo việc kiểm lại, một biến va chạm do cả hai yếu tố gây ra.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>rate(calls,0)</code>, <code>rate(reviewed,0)</code>, <code>rate(reviewed,1)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Cross out only the pair with neither trigger.|||Bạn chỉ gạch cặp thiếu cả hai điều kiện kiểm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "calls = [(0,0),(0,1),(1,0),(1,1)]\nreviewed = [(s,c) for s,c in calls if s or c]\ndef rate(data,script):\n    flags = [c for s,c in data if s == script]\n    return sum(flags)/len(flags)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "calls = [(0,0),(0,1),(1,0),(1,1)]\nreviewed = [(s,c) for s,c in calls if s or c]\ndef rate(data,script):\n    flags = [c for s,c in data if s == script]\n    return sum(flags)/len(flags)\n\ndef predict():\n    return (0.5, 1.0, 0.5)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rates start equal and differ by 50 points after selection. The supervisor should use the full call log for this comparison. A review-only report could make the script look protective.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai tỷ lệ ban đầu bằng nhau rồi lệch 50 điểm phần trăm sau khi lọc. Quản lý nên dùng toàn bộ nhật ký để so sánh. Báo cáo chỉ lấy cuộc gọi được kiểm có thể khiến kịch bản trông như giúp giảm khiếu nại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · rate(calls,0) · Cross out only the pair with neither trigger.",
+              "vi": "predict()[0] · rate(calls,0) · Bạn chỉ gạch cặp thiếu cả hai điều kiện kiểm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · rate(reviewed,0) · Cross out only the pair with neither trigger.",
+              "vi": "predict()[1] · rate(reviewed,0) · Bạn chỉ gạch cặp thiếu cả hai điều kiện kiểm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · rate(reviewed,1) · Cross out only the pair with neither trigger.",
+              "vi": "predict()[2] · rate(reviewed,1) · Bạn chỉ gạch cặp thiếu cả hai điều kiện kiểm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Cross out only the pair with neither trigger.",
+              "vi": "predict() · Bạn chỉ gạch cặp thiếu cả hai điều kiện kiểm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 1.0, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Without a script only a complaint triggers review.|||Khi thiếu kịch bản, chỉ khiếu nại mới khiến cuộc gọi được kiểm."
+        },
+        {
+          "loi": "Both scripted calls enter the review.|||Cả hai cuộc gọi có kịch bản đều được kiểm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which arrows enter the switch?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An engineer maps what determines a pump setting and water use. She wants a back-door adjustment set for the total effect of the setting.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>controls(graph, x, y)</code> in <code>main.py</code>. Graph maps each string node to a list of its direct children in a DAG. X and y are distinct node names. In this restricted family every parent of x also points to y, and these common causes are the only back-door paths. Other nodes can mediate the effect or receive arrows from both x and y. Return the sorted list of common parents of x and y, or [] for an empty graph.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import controls; print(controls({'heat':['mode','liters'],'mode':['flow','audit'],'flow':['liters'],'liters':['audit'],'audit':[]}, 'mode', 'liters'))\"</code>. Expect <code>['heat']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kỹ sư lập sơ đồ các yếu tố quyết định chế độ bơm và lượng nước dùng. Chị cần tập điều chỉnh cửa sau để đo hiệu ứng tổng của chế độ bơm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>controls(graph, x, y)</code> trong <code>main.py</code>. graph ánh xạ mỗi tên biến kiểu str sang danh sách con trực tiếp trong đồ thị có hướng không chu trình. x và y là hai tên khác nhau. Trong họ đồ thị này, mọi cha của x cũng trỏ tới y và các nguyên nhân chung ấy tạo nên toàn bộ đường cửa sau. Biến khác có thể làm trung gian hoặc nhận mũi tên từ cả x và y. Trả danh sách tên cha chung của x và y xếp tăng dần, hoặc [] khi đồ thị rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import controls; print(controls({'heat':['mode','liters'],'mode':['flow','audit'],'flow':['liters'],'liters':['audit'],'audit':[]}, 'mode', 'liters'))\"</code>. Kết quả cần thấy là <code>['heat']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "controls({'heat':['mode','liters'],'mode':['flow','audit'],'flow':['liters'],'liters':['audit'],'audit':[]}, 'mode', 'liters')",
+          "output": "['heat']"
+        },
+        {
+          "input": "controls({'z':['a','b'],'a':['b'],'b':[],'c':['a','b']}, 'a', 'b')",
+          "output": "['c', 'z']"
+        },
+        {
+          "input": "controls({'x':['y'],'y':[]}, 'x', 'y')",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Look for two outgoing arrows from the same node.|||Bạn tìm hai mũi tên cùng xuất phát từ một biến.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def controls(graph, x, y):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def controls(graph, x, y):\n    return sorted(node for node,children in graph.items() if x in children and y in children)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Heat is the only common parent in the first graph. The engineer can compare settings at equal heat under these assumptions. Holding flow fixed would remove part of the total effect.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhiệt độ là cha chung duy nhất trong đồ thị đầu. Theo giả định này, kỹ sư có thể so các chế độ ở cùng nhiệt độ. Giữ lưu lượng cố định sẽ loại một phần hiệu ứng tổng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "controls({'heat':['mode','liters'],'mode':['flow','audit'],'flow':['liters'],'liters':['audit'],'audit':[]}, 'mode', 'liters') · Look for two outgoing arrows from the same node.",
+              "vi": "controls({'heat':['mode','liters'],'mode':['flow','audit'],'flow':['liters'],'liters':['audit'],'audit':[]}, 'mode', 'liters') · Bạn tìm hai mũi tên cùng xuất phát từ một biến."
+            },
+            "goi": "controls({'heat':['mode','liters'],'mode':['flow','audit'],'flow':['liters'],'liters':['audit'],'audit':[]}, 'mode', 'liters')",
+            "saiSo": 1e-8,
+            "mongDoi": "['heat']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "controls({'z':['a','b'],'a':['b'],'b':[],'c':['a','b']}, 'a', 'b') · Look for two outgoing arrows from the same node.",
+              "vi": "controls({'z':['a','b'],'a':['b'],'b':[],'c':['a','b']}, 'a', 'b') · Bạn tìm hai mũi tên cùng xuất phát từ một biến."
+            },
+            "goi": "controls({'z':['a','b'],'a':['b'],'b':[],'c':['a','b']}, 'a', 'b')",
+            "saiSo": 1e-8,
+            "mongDoi": "['c', 'z']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "controls({'x':['y'],'y':[]}, 'x', 'y') · Look for two outgoing arrows from the same node.",
+              "vi": "controls({'x':['y'],'y':[]}, 'x', 'y') · Bạn tìm hai mũi tên cùng xuất phát từ một biến."
+            },
+            "goi": "controls({'x':['y'],'y':[]}, 'x', 'y')",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "controls({}, 'x', 'y') · Look for two outgoing arrows from the same node.",
+              "vi": "controls({}, 'x', 'y') · Bạn tìm hai mũi tên cùng xuất phát từ một biến."
+            },
+            "goi": "controls({}, 'x', 'y')",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A child of the setting can be a mediator.|||Con của chế độ bơm có thể là biến trung gian."
+        },
+        {
+          "loi": "A shared child is a collider.|||Con chung là biến va chạm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A missing comparison",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A florist tests a protective wrap. Distance and flower type both affect wrap choice and damage. The owner checks whether each background group has both options before adjusting.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>missing(rows)</code> in <code>main.py</code>. Rows lists (distance band, flower type, wrapped) with string labels and a 0/1 flag. For every observed pair of labels with only one wrap status, return (band, type, missing flag) in a lexicographically sorted list of tuples. Ignore repeats. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import missing; print(missing([('near','rose',0),('near','rose',1),('far','rose',1),('far','lily',0),('far','lily',0)]))\"</code>. Expect <code>[('far', 'lily', 1), ('far', 'rose', 0)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm hoa thử lớp bọc bảo vệ. Quãng đường và loại hoa đều ảnh hưởng đến việc chọn lớp bọc và mức hư hại. Chủ tiệm kiểm xem từng nhóm nền có đủ hai lựa chọn trước khi điều chỉnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>missing(rows)</code> trong <code>main.py</code>. rows gồm bộ ba nhóm quãng đường, loại hoa kiểu str và cờ bọc 0 hoặc 1. Với mỗi cặp nhãn đã gặp mà chỉ có một trạng thái bọc, trả tuple nhóm đường, loại hoa và cờ còn thiếu trong danh sách xếp theo thứ tự từ điển. Bỏ bản ghi lặp. Rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import missing; print(missing([('near','rose',0),('near','rose',1),('far','rose',1),('far','lily',0),('far','lily',0)]))\"</code>. Kết quả cần thấy là <code>[('far', 'lily', 1), ('far', 'rose', 0)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "missing([('near','rose',0),('near','rose',1),('far','rose',1),('far','lily',0),('far','lily',0)])",
+          "output": "[('far', 'lily', 1), ('far', 'rose', 0)]"
+        },
+        {
+          "input": "missing([('a','b',1)])",
+          "output": "[('a', 'b', 0)]"
+        },
+        {
+          "input": "missing([('a','b',0),('a','b',1)])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "A repeated flag does not supply the other option.|||Cờ lặp lại vẫn để thiếu lựa chọn kia.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def missing(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def missing(rows):\n    groups = {}\n    for band,kind,flag in rows:\n        groups.setdefault((band,kind),set()).add(flag)\n    return sorted((b,k,1-next(iter(flags))) for (b,k),flags in groups.items() if len(flags)==1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The long trips lack wrapped lilies and unwrapped roses. The owner should collect comparisons for both groups before estimating a full-population effect. Even complete observed cells cannot rule out unseen confounding.</p>",
+      "solutionExplanationHtmlVi": "<p>Chuyến xa thiếu hoa ly có bọc và hoa hồng không bọc. Chủ tiệm cần bổ sung phép so ở cả hai nhóm trước khi ước lượng hiệu ứng toàn bộ. Ngay cả khi đủ ô quan sát, vẫn có thể còn yếu tố gây nhiễu chưa đo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "missing([('near','rose',0),('near','rose',1),('far','rose',1),('far','lily',0),('far','lily',0)]) · A repeated flag does not supply the other option.",
+              "vi": "missing([('near','rose',0),('near','rose',1),('far','rose',1),('far','lily',0),('far','lily',0)]) · Cờ lặp lại vẫn để thiếu lựa chọn kia."
+            },
+            "goi": "missing([('near','rose',0),('near','rose',1),('far','rose',1),('far','lily',0),('far','lily',0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[('far', 'lily', 1), ('far', 'rose', 0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "missing([('a','b',1)]) · A repeated flag does not supply the other option.",
+              "vi": "missing([('a','b',1)]) · Cờ lặp lại vẫn để thiếu lựa chọn kia."
+            },
+            "goi": "missing([('a','b',1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[('a', 'b', 0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "missing([('a','b',0),('a','b',1)]) · A repeated flag does not supply the other option.",
+              "vi": "missing([('a','b',0),('a','b',1)]) · Cờ lặp lại vẫn để thiếu lựa chọn kia."
+            },
+            "goi": "missing([('a','b',0),('a','b',1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "missing([]) · A repeated flag does not supply the other option.",
+              "vi": "missing([]) · Cờ lặp lại vẫn để thiếu lựa chọn kia."
+            },
+            "goi": "missing([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check both background variables together.|||Bạn kiểm đồng thời cả hai biến nền."
+        },
+        {
+          "loi": "Report the missing choice.|||Bạn báo lựa chọn còn thiếu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

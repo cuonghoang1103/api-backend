@@ -24,6 +24,11 @@ import G04_2 from './kfk-04-2.mjs';
 import G04_3 from './kfk-04-3.mjs';
 import G04_4 from './kfk-04-4.mjs';
 import G04_5 from './kfk-04-5.mjs';
+import G05_1 from './kfk-05-1.mjs';
+import G05_2 from './kfk-05-2.mjs';
+import G05_3 from './kfk-05-3.mjs';
+import G05_4 from './kfk-05-4.mjs';
+import G05_5 from './kfk-05-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -51,4 +56,9 @@ export const GIANG = {
   'kafka-4-3-transaction': G04_3,
   'kafka-4-4-thu-tu-dlq': G04_4,
   'kafka-4-5-lab': G04_5,
+  'kafka-5-1-thiet-ke-su-kien': G05_1,
+  'kafka-5-2-so-partition': G05_2,
+  'kafka-5-3-schema': G05_3,
+  'kafka-5-4-retention-compaction': G05_4,
+  'kafka-5-5-lab': G05_5,
 };

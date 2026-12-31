@@ -74,6 +74,8 @@ export const NOTIFICATION_TYPES = [
   // chỉ là một sự kiện socket, người offline không bao giờ biết mình được mời.
   // payload: { maPhong, tro, tenTro, url: '/games/doi-khang?phong=MÃ' }.
   'GAME_INVITE',
+  // ─── Diễn đàn tìm nhóm (31/12/2026) ─── entityId = id bài; payload: { action, title, url }.
+  'FORUM',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
@@ -197,6 +199,7 @@ function chuThongBao(type: string, ten: string, payload: unknown): string {
     case 'WORK_MENTION': return `${ten} mentioned you in ${String(p.issueKey ?? 'an issue')}: ${String(p.excerpt ?? '')}`.trim();
     case 'WORK_ALERT': return `${String(p.issueKey ?? 'CT Work')}: ${String(p.message ?? 'needs your attention')}`;
     case 'GAME_INVITE': return `${ten} mời bạn chơi ${String(p.tenTro ?? 'đối kháng')} — phòng ${String(p.maPhong ?? '')}`.trim();
+    case 'FORUM': return `${ten} ${CAU_DIEN_DAN[p.action as ViecDienDan] ?? 'có cập nhật ở'} "${String(p.title ?? 'bài tìm nhóm')}"`;
     case 'NEW_POST':
     default: return `${ten} đã đăng bài viết mới`;
   }
@@ -417,6 +420,15 @@ export async function notifyGameInvite(
     entityId: senderId,
     payload: { ...phong, url: `/games/doi-khang?phong=${encodeURIComponent(phong.maPhong)}` },
   });
+}
+
+/** Diễn đàn tìm nhóm: có trả lời, có người ứng tuyển, đơn được nhận hay không. */
+export type ViecDienDan = 'reply' | 'apply' | 'accepted' | 'declined';
+const CAU_DIEN_DAN: Record<ViecDienDan, string> = {
+  reply: 'đã trả lời bài', apply: 'ứng tuyển vào nhóm của bạn:', accepted: 'đã nhận bạn vào nhóm:', declined: 'chưa nhận bạn lần này ở bài',
+};
+export async function notifyForum(recipientId: number, senderId: number, action: ViecDienDan, topic: { id: number; title: string }): Promise<void> {
+  await pushNotification({ receiverId: recipientId, senderId, type: 'FORUM', entityId: topic.id, payload: { action, title: topic.title, url: `/forum/tim-nhom/${topic.id}` } });
 }
 
 /** Someone started following the recipient. entityId = follower. */

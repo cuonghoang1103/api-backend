@@ -127,7 +127,7 @@ Scanning Files: 7/91`, "python"),
     [["How would you support analysts across sources?","Bạn hỗ trợ nhà phân tích qua nhiều nguồn thế nào?"],
       ["“I’d test Trino with the connectors they actually need. I’d start with a common join and see where the filters run. If the same remote data crosses the network on every refresh, I’d consider publishing a small local copy on a schedule.”","“Em thử Trino với đúng connector họ cần. Em bắt đầu bằng phép nối phổ biến rồi xem bộ lọc chạy ở đâu. Nếu cùng dữ liệu từ xa đi qua mạng mỗi lần làm mới, em cân nhắc công bố bản cục bộ nhỏ theo lịch.”"]],
   ],
-  tiep: link("data-engineering", "dataeng-10-1-khi-nao", "10.1 — Real time", "10.1 — Thời gian thực"),
+  tiep: link("data-engineering", "dataeng-6-1-dbt-co-ban", "6.1 — dbt basics: models, refs, sources", "6.1 — dbt cơ bản: model, ref, source"),
   lien: [
     link("data-engineering", "dataeng-1-4-duckdb", "DuckDB on your laptop", "DuckDB trên laptop"),
     link("python", "py-5-7-csv-excel", "Reading CSV in Python", "Đọc CSV bằng Python"),

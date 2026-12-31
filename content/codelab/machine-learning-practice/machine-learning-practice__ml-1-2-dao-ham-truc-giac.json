@@ -1,0 +1,384 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-1-2-dao-ham-truc-giac",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-1-2-dao-ham-truc-giac"
+  },
+  "exercises": [
+    {
+      "title": "The slope of a salty soup",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A noodle stall guesses how many spoons of salt a pot needs. The right amount is 8 and the loss is the squared error. The slope at a point compares the loss half a spoon to each side.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>slope(5)</code>, <code>slope(8)</code>, <code>slope(11)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quán mì đoán số thìa muối cho một nồi nước dùng. Lượng đúng là 8 thìa và độ sai là bình phương khoảng lệch. Độ dốc tại một điểm so độ sai ở hai bên, mỗi bên cách nửa thìa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>slope(5)</code>, <code>slope(8)</code>, <code>slope(11)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compute the loss on both sides before subtracting.|||Bạn tính độ sai ở hai bên rồi mới trừ.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def loss(t):\n    return (t - 8)**2\ndef slope(t, h=0.5):\n    return (loss(t + h) - loss(t - h))/(2*h)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def loss(t):\n    return (t - 8)**2\ndef slope(t, h=0.5):\n    return (loss(t + h) - loss(t - h))/(2*h)\n\ndef predict():\n    return (-6.0, 0.0, 6.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A negative slope tells the cook to add salt and a positive one tells her to use less. The slope does not say the recipe is right. It only follows the target, so a wrong target of 8 would still guide her there.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ dốc âm bảo người nấu thêm muối, độ dốc dương bảo bớt đi. Độ dốc không chứng minh công thức đúng. Nó chỉ đi theo mục tiêu, nên nếu con số 8 sai thì nó vẫn dẫn tới 8.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · slope(5) · Compute the loss on both sides before subtracting.",
+              "vi": "predict()[0] · slope(5) · Bạn tính độ sai ở hai bên rồi mới trừ."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "-6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · slope(8) · Compute the loss on both sides before subtracting.",
+              "vi": "predict()[1] · slope(8) · Bạn tính độ sai ở hai bên rồi mới trừ."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · slope(11) · Compute the loss on both sides before subtracting.",
+              "vi": "predict()[2] · slope(11) · Bạn tính độ sai ở hai bên rồi mới trừ."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compute the loss on both sides before subtracting.",
+              "vi": "predict() · Bạn tính độ sai ở hai bên rồi mới trừ."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(-6.0, 0.0, 6.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Below 8, more salt lowers the loss.|||Dưới 8 thìa, thêm muối làm độ sai giảm."
+        },
+        {
+          "loi": "Return the slope, not the loss.|||Bạn trả độ dốc, không trả độ sai."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two knobs on the roaster",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A coffee roaster predicts minutes from the weight of beans with a line. The programmer wants to know how the loss reacts to each of the two numbers in that line.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>slopes(rows, w, b)</code> in <code>main.py</code>. rows is a nonempty list of (x, y). The prediction is w*x + b. For each row, error = prediction - y.</li>\n  <li>The loss is the mean of error squared. Its slope for w is the mean of 2*error*x. Its slope for b is the mean of 2*error.</li>\n  <li>Return (slope for w, slope for b) as two floats, both computed at the same w and b.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import slopes; print(slopes([(1,5),(3,9)], 1, 2))\"</code>. Expect <code>(-14.0, -6.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng rang cà phê dự đoán số phút từ khối lượng hạt bằng một đường thẳng. Người viết chương trình muốn biết độ sai thay đổi ra sao theo từng con số của đường thẳng đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>slopes(rows, w, b)</code> trong <code>main.py</code>. rows là danh sách không rỗng gồm các cặp (x, y). Dự đoán là w*x + b. Ở mỗi dòng, error = dự đoán - y.</li>\n  <li>Độ sai chung là trung bình của error bình phương. Độ dốc theo w là trung bình của 2*error*x. Độ dốc theo b là trung bình của 2*error.</li>\n  <li>Trả tuple (độ dốc theo w, độ dốc theo b) gồm 2 float, cùng tính tại một cặp w và b.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import slopes; print(slopes([(1,5),(3,9)], 1, 2))\"</code>. Kết quả cần thấy là <code>(-14.0, -6.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "slopes([(1,5),(3,9)], 1, 2)",
+          "output": "(-14.0, -6.0)",
+          "explanation": null
+        },
+        {
+          "input": "slopes([(1,5),(3,9)], 2, 3)",
+          "output": "(0.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "slopes([(2,1)], 3, 0)",
+          "output": "(20.0, 10.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep one number still while you study the other.|||Bạn giữ yên một con số khi xem con số kia.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def slopes(rows, w, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def slopes(rows, w, b):\n    errors = [w*x + b - y for x, y in rows]\n    n = len(rows)\n    dw = sum(2*e*x for e, (x, y) in zip(errors, rows))/n\n    db = sum(2*e for e in errors)/n\n    return dw, db\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both slopes are negative at first, so raising w and b lowers the loss. When both are zero the line fits the two batches exactly. The roaster still needs new batches, because two points always allow a perfect line.</p>",
+      "solutionExplanationHtmlVi": "<p>Lúc đầu cả hai độ dốc đều âm nên tăng w và b sẽ giảm độ sai. Khi cả hai bằng 0, đường thẳng khớp trọn 2 mẻ. Xưởng vẫn cần mẻ mới, vì có 2 điểm thì lúc nào cũng vẽ được một đường khớp tuyệt đối.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slopes([(1,5),(3,9)], 1, 2) · Keep one number still while you study the other.",
+              "vi": "slopes([(1,5),(3,9)], 1, 2) · Bạn giữ yên một con số khi xem con số kia."
+            },
+            "goi": "slopes([(1,5),(3,9)], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-14.0, -6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slopes([(1,5),(3,9)], 2, 3) · Keep one number still while you study the other.",
+              "vi": "slopes([(1,5),(3,9)], 2, 3) · Bạn giữ yên một con số khi xem con số kia."
+            },
+            "goi": "slopes([(1,5),(3,9)], 2, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slopes([(2,1)], 3, 0) · Keep one number still while you study the other.",
+              "vi": "slopes([(2,1)], 3, 0) · Bạn giữ yên một con số khi xem con số kia."
+            },
+            "goi": "slopes([(2,1)], 3, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(20.0, 10.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slopes([(-1,4),(1,4)], 0, 0) · Keep one number still while you study the other.",
+              "vi": "slopes([(-1,4),(1,4)], 0, 0) · Bạn giữ yên một con số khi xem con số kia."
+            },
+            "goi": "slopes([(-1,4),(1,4)], 0, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, -8.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slopes([(0,2),(4,2),(2,5)], 1, 1) · Keep one number still while you study the other.",
+              "vi": "slopes([(0,2),(4,2),(2,5)], 1, 1) · Bạn giữ yên một con số khi xem con số kia."
+            },
+            "goi": "slopes([(0,2),(4,2),(2,5)], 1, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.333333333333333, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use prediction minus the true value.|||Bạn lấy dự đoán trừ giá trị thật."
+        },
+        {
+          "loi": "The slope for w also depends on x.|||Độ dốc theo w còn phụ thuộc x."
+        },
+        {
+          "loi": "Take the mean over all rows.|||Bạn lấy trung bình trên mọi dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Stopped at the top",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cable car team tunes rope tension and stops wherever the slope is zero. One night the program stopped at the worst setting. The team wants to know what kind of point each stop is.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>stops(losses)</code> in <code>main.py</code>. losses is a list of ints measured at equally spaced settings. Only a position with a neighbour on each side can be a stop.</li>\n  <li>Position i is a stop when losses[i-1] equals losses[i+1]. Call it 'valley' when both neighbours are larger than losses[i], 'peak' when both are smaller, and 'flat' when they are equal to it.</li>\n  <li>Return a list of (position, kind) in increasing position. Positions start at 0. Return [] when there is no stop.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import stops; print(stops([5,9,5,2,1,2]))\"</code>. Expect <code>[(1, 'peak'), (4, 'valley')]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội cáp treo chỉnh lực căng dây và dừng ở chỗ độ dốc bằng 0. Một đêm chương trình dừng đúng mức tệ nhất. Đội muốn biết mỗi chỗ dừng thuộc loại nào.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>stops(losses)</code> trong <code>main.py</code>. losses là danh sách số nguyên đo ở các mức chỉnh cách đều. Chỉ vị trí có hàng xóm ở cả hai bên mới có thể là chỗ dừng.</li>\n  <li>Vị trí i là chỗ dừng khi losses[i-1] bằng losses[i+1]. Gọi là 'valley' khi hai hàng xóm đều lớn hơn losses[i], 'peak' khi đều nhỏ hơn, 'flat' khi bằng nhau cả ba.</li>\n  <li>Trả danh sách các cặp (vị trí, loại) theo vị trí tăng dần. Vị trí đếm từ 0. Không có chỗ dừng nào thì trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import stops; print(stops([5,9,5,2,1,2]))\"</code>. Kết quả cần thấy là <code>[(1, 'peak'), (4, 'valley')]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "stops([5,9,5,2,1,2])",
+          "output": "[(1, 'peak'), (4, 'valley')]",
+          "explanation": null
+        },
+        {
+          "input": "stops([3,3,3,1])",
+          "output": "[(1, 'flat')]",
+          "explanation": null
+        },
+        {
+          "input": "stops([1,2,3,4])",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare both neighbours with the middle value.|||Bạn so cả hai hàng xóm với giá trị ở giữa.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def stops(losses):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def stops(losses):\n    found = []\n    for i in range(1, len(losses)-1):\n        if losses[i-1] == losses[i+1]:\n            side = losses[i-1]\n            kind = 'valley' if side > losses[i] else 'peak' if side < losses[i] else 'flat'\n            found.append((i, kind))\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first stop is a peak, so the program rested on the worst tension. A zero slope alone cannot approve a setting. Look at the loss on both sides, start from another point, and test the chosen tension on a new day.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỗ dừng đầu là đỉnh nên chương trình đã đứng ở mức căng tệ nhất. Riêng độ dốc bằng 0 chưa đủ để chốt cấu hình. Đội cần xem độ sai ở hai bên, thử bắt đầu từ chỗ khác và kiểm mức đã chọn vào một ngày mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops([5,9,5,2,1,2]) · Compare both neighbours with the middle value.",
+              "vi": "stops([5,9,5,2,1,2]) · Bạn so cả hai hàng xóm với giá trị ở giữa."
+            },
+            "goi": "stops([5,9,5,2,1,2])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 'peak'), (4, 'valley')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops([3,3,3,1]) · Compare both neighbours with the middle value.",
+              "vi": "stops([3,3,3,1]) · Bạn so cả hai hàng xóm với giá trị ở giữa."
+            },
+            "goi": "stops([3,3,3,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 'flat')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops([1,2,3,4]) · Compare both neighbours with the middle value.",
+              "vi": "stops([1,2,3,4]) · Bạn so cả hai hàng xóm với giá trị ở giữa."
+            },
+            "goi": "stops([1,2,3,4])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops([4,1,4,1,4]) · Compare both neighbours with the middle value.",
+              "vi": "stops([4,1,4,1,4]) · Bạn so cả hai hàng xóm với giá trị ở giữa."
+            },
+            "goi": "stops([4,1,4,1,4])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 'valley'), (2, 'peak'), (3, 'valley')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops([7,7]) · Compare both neighbours with the middle value.",
+              "vi": "stops([7,7]) · Bạn so cả hai hàng xóm với giá trị ở giữa."
+            },
+            "goi": "stops([7,7])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops([]) · Compare both neighbours with the middle value.",
+              "vi": "stops([]) · Bạn so cả hai hàng xóm với giá trị ở giữa."
+            },
+            "goi": "stops([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A zero slope can also mark a peak.|||Độ dốc bằng 0 cũng có thể nằm trên đỉnh."
+        },
+        {
+          "loi": "Positions start at 0.|||Vị trí đếm từ 0."
+        },
+        {
+          "loi": "Three equal losses are flat.|||Ba độ sai bằng nhau là đoạn phẳng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

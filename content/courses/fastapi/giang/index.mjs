@@ -1,0 +1,26 @@
+/** Bài nào có phần "học theo slide" (sinh bằng công cụ, chỉ thêm khi ảnh slide đã lên R2). */
+import G0_1 from './fa-00-1.mjs';
+import G0_2 from './fa-00-2.mjs';
+import G0_8 from './fa-00-8.mjs';
+import G0_9 from './fa-00-9.mjs';
+import G1_1 from './fa-01-1.mjs';
+import G1_2 from './fa-01-2.mjs';
+import G1_3 from './fa-01-3.mjs';
+import G1_4 from './fa-01-4.mjs';
+import G1_5 from './fa-01-5.mjs';
+import G1_6 from './fa-01-6.mjs';
+import G1_7 from './fa-01-7.mjs';
+
+export const GIANG = {
+  'fa-0-1-cai-dat': G0_1,
+  'fa-0-2-cau-truc-du-an': G0_2,
+  'fa-0-8-bat-dau-tai-day': G0_8,
+  'fa-0-9-bat-dau-khi-khong-co': G0_9,
+  'fa-1-1-path-query': G1_1,
+  'fa-1-2-pydantic-model': G1_2,
+  'fa-1-3-response-model': G1_3,
+  'fa-1-4-http-status': G1_4,
+  'fa-1-5-openapi-versioning': G1_5,
+  'fa-1-6-def-hay-async': G1_6,
+  'fa-1-7-lab': G1_7,
+};

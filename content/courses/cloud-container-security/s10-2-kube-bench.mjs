@@ -1,5 +1,4 @@
 import { bai, h, p, loi, soDo, chay, link, mau } from "./_chung.mjs";
-
 export default bai({
   lead: ["LabFlow’s last review left a logging exception open. This morning the operator has three reports, and the one with the most failures comes from a worker that handles only test jobs. You’ll work out which evidence deserves immediate attention, how to rerun the checks, and how to explain a change in the results without overstating what improved.",
       "Sau lần rà soát trước, LabFlow còn một ngoại lệ về ghi log. Sáng nay người trực có ba báo cáo, trong đó bản có nhiều mục trượt nhất lại đến từ node chỉ chạy việc thử. Bạn sẽ chọn việc cần xử lý trước, lập lịch kiểm lại và giải thích kết quả thay đổi mà không nói quá phần đã cải thiện."],
@@ -11,21 +10,25 @@ export default bai({
       "Lynis kiểm tra hệ điều hành, đưa ra cảnh báo và đề xuất về những phần như ghi log, xác thực và phần mềm đã cài. Có đề xuất dành cho máy đa dụng nhưng khó áp vào máy chuyên chạy một dịch vụ, nên bạn đọc quan sát rồi kiểm nhu cầu thực tế. Khi chuyển thành việc cho người trực, bạn giữ mã phép kiểm gốc."),
     p("Docker Bench for Security looks at the Docker host, daemon and containers against security recommendations. A report about an unrestricted socket becomes urgent if a build job under another team’s control can use it. Ask who can reach the daemon and under what identity before deciding how widely the finding applies.",
       "Docker Bench for Security xem máy chạy Docker, daemon và container theo các khuyến nghị bảo mật. Báo cáo về socket không giới hạn quyền trở nên cấp bách nếu một job build do đội khác điều khiển dùng được nó. Bạn hỏi ai tiếp cận được daemon và bằng danh tính nào để biết phạm vi ảnh hưởng."),
-    p("For the reminder cluster, kube-bench checks Kubernetes configuration against a matching CIS benchmark. A control plane check needs evidence from the control plane, while a worker check needs evidence from the relevant worker. Running a single check on a convenient node may leave you with an accurate report about just one part of the cluster.",
-      "Với cụm gửi lời nhắc, kube-bench kiểm cấu hình Kubernetes theo bộ CIS tương ứng. Phép kiểm control plane cần bằng chứng từ control plane, còn kiểm node xử lý thì cần dữ liệu ở node đó. Chạy một lượt trên node dễ vào nhất có thể cho báo cáo chính xác nhưng chỉ về một phần cụm."),
+    p("On the reminder cluster, kube-bench reads local configuration and compares it with a CIS benchmark. A worker report can tell you about the kubelet, but the API server configuration lives elsewhere. On a managed cluster you can inspect only the workers this way, so ask the provider for evidence about the control plane.",
+      "Trên cụm nhắc lịch, kube-bench đọc cấu hình cục bộ rồi so với bộ CIS. Báo cáo node xử lý cho bạn biết về kubelet, còn cấu hình API server nằm ở nơi khác. Với cụm được quản lý, bạn chỉ kiểm được node xử lý theo cách này, còn phần control plane cần xin bằng chứng từ nhà cung cấp."),
+    p("What if the cluster is newer than the scanner? As of December 31, 2026, kube-bench 0.17.0 maps up to Kubernetes 1.35 with CIS 2.0 and silently falls back to the nearest benchmark for newer clusters. Docker Bench still follows CIS Docker 1.6.0 even though CIS has published 1.9.1, so record the benchmark actually used next to each result.",
+      "Nếu cụm mới hơn máy quét thì sao? Tính đến 31/12/2026, kube-bench 0.17.0 ánh xạ tới Kubernetes 1.35 với CIS 2.0, gặp cụm mới hơn thì lặng lẽ lùi về bộ gần nhất. Docker Bench vẫn theo CIS Docker 1.6.0 dù CIS đã phát hành 1.9.1, nên bạn ghi bản chuẩn thực sự dùng cạnh từng kết quả."),
     h("Before you run an audit", "Trước khi chạy kiểm toán"),
     p("Use a disposable machine or cluster you own, with a known recovery path. These tools can require access to sensitive files and administrative interfaces, and even a read-only mount of a daemon socket can give the process considerable authority. Review the tool’s source and distribution, pin a trusted release and keep its reports somewhere only the review team can read.",
       "Bạn dùng máy hoặc cụm thử do mình sở hữu, có đường khôi phục đã biết. Các công cụ có thể cần truy cập tệp nhạy cảm và giao diện quản trị, ngay cả gắn socket daemon ở chế độ chỉ đọc cũng có thể trao quyền lớn cho tiến trình. Bạn xem nguồn phát hành, ghim bản đáng tin và giữ báo cáo ở nơi chỉ đội rà soát đọc được."),
-    p("The following commands are for reading only and haven’t been run here. They assume a compatible installation, an authorized local audit session and the reviewed Docker Bench checkout as the working directory for its script. Check the release instructions for the appropriate Kubernetes distribution, node role and permissions before scheduling a real run.",
-      "Các lệnh dưới đây dùng để đọc hiểu, chưa chạy. Ví dụ giả định đã cài bản tương thích, có phiên kiểm toán cục bộ được phép và đang đứng trong thư mục mã Docker Bench đã xem xét khi gọi script của nó. Trước khi lập lịch chạy thật, bạn tra hướng dẫn của bản phát hành về bản phân phối Kubernetes, vai trò node và quyền cần thiết."),
-    mau('bash', `lynis audit system
-sh docker-bench-security.sh
-kube-bench`),
-    p("The first line asks Lynis for a system audit. The second starts the Docker Bench shell script from the current directory, and the third invokes the installed kube-bench binary with its local configuration. Save the exit status and diagnostic messages alongside each report, since a missing configuration file can make a run end before the checks you care about.",
-      "Dòng đầu yêu cầu Lynis kiểm hệ thống. Dòng hai gọi script shell Docker Bench ở thư mục hiện tại, dòng ba gọi chương trình kube-bench đã cài với cấu hình cục bộ. Bạn lưu mã thoát và thông báo chẩn đoán bên cạnh báo cáo vì thiếu tệp cấu hình có thể khiến lượt chạy dừng trước phép kiểm cần xem."),
+    p("These commands are for reading only and have not been run here. Each uses sudo because an ordinary account may miss checks or fail to read protected files. On your own lab machine, check the source of the installed tools first and run the middle line from the reviewed Docker Bench directory.",
+      "Các lệnh dưới đây dùng để đọc hiểu, chưa chạy. Cả ba dùng sudo vì tài khoản thường có thể bỏ sót phép kiểm hoặc không đọc được tệp được bảo vệ. Trên máy lab riêng, bạn kiểm nguồn công cụ đã cài trước rồi chạy dòng giữa từ thư mục Docker Bench đã xem xét."),
+    mau('bash', `sudo lynis audit system
+sudo sh docker-bench-security.sh
+sudo kube-bench --exit-code 1`),
+    p("The first line asks Lynis to audit the system, so it belongs on the Ubuntu host. The second runs the Docker Bench script with sh on the machine running Docker. The last invokes kube-bench on a cluster node and asks it to exit with status 1 when checks fail, because its default is to return 0 even when the report contains FAIL.",
+      "Dòng đầu yêu cầu Lynis kiểm hệ thống nên bạn dùng trên máy Ubuntu. Dòng hai dùng sh gọi script Docker Bench ở máy chạy Docker. Dòng cuối gọi kube-bench trên node của cụm và yêu cầu trả mã 1 khi có mục trượt, vì mặc định công cụ trả 0 kể cả khi báo cáo có FAIL."),
     h("When a warning needs a person", "Khi cảnh báo cần người xem"),
-    p("A PASS means the observed condition met the test. A FAIL means the check found a mismatch, while a WARN may require a person to inspect the setting or interpret the result. Read the tool’s own legend because the three tools use different reporting conventions and a warning in Lynis deserves its own explanation.",
-      "PASS nghĩa là điều kiện quan sát được đạt phép kiểm. FAIL cho biết có chỗ lệch, còn WARN có thể cần người xem thiết lập hoặc diễn giải kết quả. Bạn đọc chú giải riêng của từng công cụ vì ba bên trình bày khác nhau và cảnh báo của Lynis có ý nghĩa riêng."),
+    p("Imagine the LabFlow operator sees WARN next to the Docker socket. Docker Bench prints PASS, WARN, INFO and NOTE, and a failed check appears as WARN because there is no FAIL label. In kube-bench a FAIL marks a mismatch and a WARN usually calls for manual review, while Lynis presents warnings and suggestions.",
+      "Giả sử người trực LabFlow thấy WARN cạnh mục socket Docker. Docker Bench in PASS, WARN, INFO và NOTE, trong đó mục trượt được ghi là WARN vì công cụ không có nhãn FAIL. Với kube-bench, FAIL báo chỗ lệch, WARN thường cần kiểm tay, còn Lynis đưa cảnh báo và đề xuất."),
+    p("How did the job turn green if there was a warning? Lynis defaults to <code>error-on-warnings=no</code>, so a successful run can still leave work for the operator. If you want CI to stop a release, configure the exit status or count failed checks in the report, and keep the diagnostic messages so a missing file cannot pass for a clean scan.",
+      "Vì sao job vẫn xanh khi có cảnh báo? Lynis mặc định đặt <code>error-on-warnings=no</code>, nên chạy xong vẫn có thể còn việc cho người trực. Muốn CI chặn phát hành, bạn đặt mã thoát hoặc đếm mục trượt trong báo cáo rồi giữ thông báo chẩn đoán để khi thiếu tệp còn nhận ra lượt quét chưa đủ."),
     soDo("R[Raw reports] --> S[Match host and rule]\n  S --> M[Manual review]\n  S --> F[Fix confirmed risk]\n  F --> T[Repeat the same check]",
       "R[Báo cáo gốc] --> S[Ghép máy và luật]\n  S --> M[Người kiểm lại]\n  S --> F[Sửa rủi ro đã xác nhận]\n  F --> T[Lặp phép kiểm cũ]"),
     p("Imagine one warning about who can administer Docker and six failures about unused services on a worker. You discover that the socket is reachable from an untrusted task, while the services are disabled and the scanner saw only their installed files. Contain the access first, then verify the service states and document the discrepancy for the next reviewer.",
@@ -62,10 +65,12 @@ for (const key of keys) {
       `api/socket FAIL -> PASS
 job/audit FAIL -> missing
 job/dns missing -> WARN`),
-    p("The set includes names from both reports, so the script can show a lost check as well as a newly observed one. The two fallback values make an absent row explicit, and the equality test hides the unchanged logging warning. Keep that warning on your work list even though it disappears from the differences.",
-      "Tập tên lấy từ cả hai báo cáo nên script hiện được cả mục mất đi lẫn mục vừa xuất hiện. Hai giá trị dự phòng làm rõ dòng nào vắng mặt, còn phép so bằng nhau ẩn cảnh báo log giữ nguyên. Bạn vẫn giữ cảnh báo đó trong danh sách việc dù nó biến mất khỏi phần chênh lệch."),
-    p("The socket result changed to PASS, whereas the audit record needs a coverage check. Restoring it as WARN shows a transition from FAIL to WARN that still needs a person. I’d ask which DNS requests the worker should make, then check the benchmark edition and profile before comparing either report with a later one.",
-      "Kết quả socket chuyển sang PASS, còn mục audit cần kiểm xem lượt chạy có bao phủ không. Thêm lại với WARN sẽ hiện chuyển từ FAIL sang WARN và vẫn cần người xem. Mình sẽ hỏi node cần gửi yêu cầu DNS nào, rồi kiểm bản chuẩn và profile trước khi so với báo cáo sau.")
+    p("The first two lines describe the earlier and later reports in LabFlow’s own vocabulary. A Docker Bench WARN for a failed socket check becomes FAIL in this sample, so the script can compare it with a later PASS. The set on line three merges the names from both reports, which keeps job/audit in the comparison even though its second result is missing.",
+      "Hai dòng đầu mô tả báo cáo trước và sau bằng cách ghi riêng của LabFlow. Mục socket trượt ghi WARN trong Docker Bench được quy thành FAIL trong mẫu để so với PASS về sau. Tập hợp ở dòng ba gom tên từ hai báo cáo nên job/audit vẫn được so dù thiếu kết quả lần sau."),
+    p("The loop substitutes missing on either side when a row is absent, then skips matching values and prints the rest. That leaves the unchanged logging warning out of the differences, so keep it on the work list. If job/dns came from kube-bench, ask the operator to review it manually.",
+      "Vòng lặp điền missing ở bên thiếu dòng rồi bỏ qua giá trị trùng nhau và in phần còn lại. Cảnh báo log giữ nguyên vì thế vắng mặt trong phần chênh lệch, bạn vẫn cần giữ nó trong danh sách việc. Nếu job/dns đến từ kube-bench, bạn nhờ người trực kiểm tay."),
+    p("The socket now passes, but what happened to the audit check? If you restore the missing record as WARN, the comparison shows FAIL changing to WARN. Find the original report before deciding what to do next, since a Docker Bench warning means the check still fails and a kube-bench warning usually means someone needs to inspect it.",
+      "Socket đã đạt, còn phép kiểm audit thì sao? Nếu thêm lại bản ghi thiếu với trạng thái WARN, bạn sẽ thấy FAIL chuyển thành WARN. Bạn tìm báo cáo gốc trước khi quyết định việc tiếp theo, vì WARN ở Docker Bench nghĩa là mục đó vẫn trượt, còn WARN ở kube-bench thường cần người kiểm tay.")
   ],
   tuKiem: [
     [["Which report would you start with for an Ubuntu login issue?",
@@ -82,8 +87,8 @@ job/dns missing -> WARN`),
       "Trạng thái quy đổi làm mất chi tiết công cụ quan sát được. Bản gốc cho người review mã phép kiểm và bối cảnh để làm lại."]],
     [["What deserves attention after a clean scan?",
       "Sau lượt quét sạch còn cần xem gì?"],
-     ["Check that all targets reported and the run finished successfully. Then test the service’s critical paths because the scanner cannot tell whether customers can still book a room.",
-      "Bạn kiểm xem mọi đích đã gửi báo cáo và lượt chạy hoàn tất chưa. Sau đó thử luồng chính vì máy quét không biết khách còn đặt phòng được không."]]
+     ["A green job can simply mean that the tool finished. Check the actual findings and missing targets, then try a booking to see whether the service survived the change.",
+      "Job xanh có thể chỉ cho biết công cụ đã chạy xong. Bạn xem các phát hiện và máy bị thiếu rồi thử đặt phòng để biết dịch vụ có còn chạy sau thay đổi không."]]
   ],
   phongVan: [
     [["How would you handle a high-risk warning?",

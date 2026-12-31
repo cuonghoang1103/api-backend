@@ -36,6 +36,17 @@ describe('Diễn đàn tìm nhóm (HTTP + DB thật)', { skip: !RUN }, () => {
   });
   after(async () => { server?.close(); if (prisma) { await prisma.userRole.deleteMany({ where: { userId: { in: userIds } } }).catch(() => {}); await prisma.user.deleteMany({ where: { id: { in: userIds } } }).catch(() => {}); await prisma.$disconnect(); } });
 
+  it('cột "Học môn này": môn có học kỳ dẫn sang /academy, bỏ buổi FLM và chương mở đầu', async () => {
+    const hk = await prisma.semester.create({ data: { name: tag, code: tag, ordinal: 900_000 + userIds[0]! } });
+    const k = await prisma.course.create({ data: { title: 'Khởi nghiệp', slug: `${tag}-kn`, courseCode: `${tag}K`, status: 'PUBLISHED', isPublished: true, semesterId: hk.id, sections: { create: [0, 1, 2, 3, 4, 5].map((i) => ({ title: `Mục ${i}`, sortOrder: i, lessons: { create: [{ title: 'Buổi FLM', slug: `${tag}-flm-b${i}`, isPublished: true, sortOrder: 0 }, { title: `Bài ${i}.1`, slug: `${tag}-${i}-1`, isPublished: true, sortOrder: 1 }] } })) } } });
+    try {
+      const r = await goi(chu, 'POST', '/topics', { ...BAI, subject: `${tag}k` }); assert.equal(r.ma, 201, JSON.stringify(r.d));
+      const x = (await goi(null, 'GET', `/topics/${r.d.data.id}`)).d.data.course; assert.deepEqual([x.href, x.total, x.lessons.map((l: any) => l.title)], [`/academy/courses/${tag}-kn`, 6, ['Bài 1.1', 'Bài 2.1', 'Bài 3.1', 'Bài 4.1']]);
+      await prisma.course.update({ where: { id: k.id }, data: { semesterId: null } }); assert.equal((await goi(null, 'GET', `/topics/${r.d.data.id}`)).d.data.course.href, `/courses/${tag}-kn`);
+      await goi(chu, 'DELETE', `/topics/${r.d.data.id}`);
+    } finally { await prisma.course.delete({ where: { id: k.id } }); await prisma.semester.delete({ where: { id: hk.id } }); }
+  });
+
   it('đăng bài: khách 401, chưa xác thực email 403, dữ liệu thiếu 400, đủ thì 201', async () => {
     assert.equal((await goi(null, 'POST', '/topics', BAI)).ma, 401); assert.equal((await goi(la, 'POST', '/topics', BAI)).d.code ?? '', 'FORUM_VERIFY_EMAIL');
     assert.equal((await goi(chu, 'POST', '/topics', { ...BAI, roles: [] })).ma, 400); assert.equal((await goi(chu, 'POST', '/topics', { ...BAI, deadline: '2020-01-01' })).ma, 400);

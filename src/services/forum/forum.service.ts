@@ -62,13 +62,14 @@ export async function danhSach(q: { can?: ViTri; mon?: string; tim?: string; cua
 /** Khoá Academy/Courses đúng mã môn của bài, để cột phải dẫn thẳng tới bài học. */
 async function khoaCuaMon(mon: string) {
   const k = await prisma.course.findFirst({
-    where: { courseCode: { equals: mon, mode: 'insensitive' }, status: 'PUBLISHED', isPublished: true }, select: { slug: true, title: true, totalLessons: true,
-      sections: { orderBy: { sortOrder: 'asc' }, select: { lessons: { where: { isPublished: true }, orderBy: { sortOrder: 'asc' }, select: { slug: true, title: true } } } } },
+    where: { courseCode: { equals: mon, mode: 'insensitive' }, status: 'PUBLISHED', isPublished: true }, select: { slug: true, title: true, semesterId: true,
+      sections: { orderBy: { sortOrder: 'asc' }, select: { lessons: { where: { isPublished: true, NOT: { slug: { contains: '-flm-' } } }, orderBy: { sortOrder: 'asc' }, select: { slug: true, title: true } } } } },
   });
   if (!k) return null;
   const bai = k.sections.map((s) => s.lessons[0]).filter(Boolean);
   // Chương mở đầu thường chỉ nói về cách tính điểm ⇒ lấy bài đầu của 4 chương kế tiếp.
-  return { slug: k.slug, title: k.title, total: k.sections.reduce((t, s) => t + s.lessons.length, 0), lessons: (bai.length > 4 ? bai.slice(1, 5) : bai).map((b) => ({ slug: b.slug, title: b.title })) };
+  // Môn của trường (có học kỳ) nằm ở /academy/courses, khoá thường ở /courses: cùng luật với course.routes.
+  return { href: `${k.semesterId ? '/academy' : ''}/courses/${k.slug}`, title: k.title, total: k.sections.reduce((t, s) => t + s.lessons.length, 0), lessons: (bai.length > 4 ? bai.slice(1, 5) : bai).map((b) => ({ slug: b.slug, title: b.title })) };
 }
 
 export async function chiTiet(id: number, ai: NguoiXem) {

@@ -18,7 +18,7 @@ export interface Don { id: number; roleId: number; message: string; status: Tran
 export interface BaiDay extends BaiGon {
   authorId: number; meet: string | null; intro: string; teamInfo: string | null; workInfo: string | null; goal: string | null; applyInfo: string | null; hiddenReason: string | null; authorPosts: number;
   thanks: number; thanked: boolean; follow: boolean; saved: boolean; mine: boolean; canManage: boolean; replies: TraLoi[]; applications: Don[] | null; myApplication: Omit<Don, 'user'> | null;
-  course: { slug: string; title: string; total: number; lessons: { slug: string; title: string }[] } | null; others: BaiGon[];
+  course: { href: string; title: string; total: number; lessons: { slug: string; title: string }[] } | null; others: BaiGon[];
 }
 export interface TrangBai { items: BaiGon[]; total: number; page: number; pages: number }
 export interface ViTriSoan { id?: number; code: ViTri; name: string; slots: number; priority: boolean; needs: string }

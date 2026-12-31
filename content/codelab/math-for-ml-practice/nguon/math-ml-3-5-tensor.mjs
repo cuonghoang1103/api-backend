@@ -5,7 +5,7 @@ export default modun('math-ml-3-5-tensor',
     ten: 'Same numbers, scrambled picture¦Vẫn các con số đó mà hình rối tung', goi: np,
     mo: `A bee camera stores a tiny picture as a table with 2 rows and 3 columns. Another program wants 3 rows and 2 columns. Two calls give that shape, and only one of them is right.
 \`T\` (transpose) turns columns into rows: each number keeps its neighbours. \`reshape(3, 2)\` reads all numbers row by row and pours them into the new boxes. No error appears, but the picture is scrambled.¦Máy quay tổ ong lưu một bức hình bé xíu thành bảng 2 hàng 3 cột. Chương trình khác lại cần 3 hàng 2 cột. Có hai lệnh cho ra đúng shape đó, và chỉ một lệnh là đúng ý.
-\`T\` (chuyển vị) đổi cột thành hàng: con số nào vẫn giữ hàng xóm của mình. \`reshape(3, 2)\` thì đọc hết các số theo từng hàng rồi đổ vào những ô mới. Không có lỗi nào hiện ra, còn bức hình thì rối tung.`,
+\`T\` (chuyển vị) đổi cột thành hàng: con số nào cũng vẫn giữ hàng xóm của mình. \`reshape(3, 2)\` thì đọc hết các số theo từng hàng rồi đổ vào những ô mới. Không có lỗi nào hiện ra, còn bức hình thì rối tung.`,
     setup: `
 import numpy as np
 

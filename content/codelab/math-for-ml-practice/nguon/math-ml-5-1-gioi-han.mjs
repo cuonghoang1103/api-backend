@@ -2,7 +2,7 @@ import { modun, doc, viet } from './_mml.mjs';
 
 export default modun('math-ml-5-1-gioi-han',
   doc({
-    ten: 'The parking fee jumps at noon¦Giá giữ hộ hành lý nhảy bậc lúc trưa',
+    ten: 'The luggage fee jumps at hour three¦Giá giữ hành lý nhảy bậc ở giờ thứ ba',
     mo: `A luggage room charges 2 per hour, and from hour 3 on it adds a fixed fee of 4. What happens right at hour 3? The limit from the left asks: which value do you get closer and closer to when you come from below 3? The limit from the right asks the same from above.
 If both agree with the value at the point, the function is continuous there: no jump. ReLU, the function \`max(0, x)\`, has a corner at 0, but no jump.¦Phòng giữ hành lý tính 2 đồng một giờ, và từ giờ thứ 3 trở đi thì cộng thêm khoản cố định 4 đồng. Ngay tại giờ thứ 3 chuyện gì xảy ra? Giới hạn trái hỏi: đi từ phía dưới 3 lên thì giá trị tiến sát về đâu? Giới hạn phải hỏi y như vậy khi đi từ phía trên xuống.
 Nếu cả hai trùng với giá trị tại điểm đó thì hàm liên tục ở đấy, tức không có bước nhảy. ReLU, hàm \`max(0, x)\`, có một góc gãy ở 0 nhưng không có bước nhảy.`,

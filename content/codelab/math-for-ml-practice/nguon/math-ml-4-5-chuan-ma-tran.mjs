@@ -27,13 +27,22 @@ stretches = np.linalg.svd(gears)[1]`,
   }),
   viet({
     ten: 'Two thermometers in one oven¦Hai nhiệt kế trong một lò bánh', goi: np,
-    mo: `A baker has two thermometers in the same oven, and they show almost the same number. A plain regression answers with weights like 900 and -899: the predictions look fine, yet one tiny wobble throws the weights somewhere else. The cure is ridge: next to the squared misses, also pay for large weights. The best weights then solve \`(XᵀX + λI)·w = Xᵀy\`.
-Here Xᵀ is X flipped, I is the identity matrix (1 on the diagonal, 0 elsewhere), and λ ("lambda") is how much you charge for large weights.¦Chủ lò bánh cắm hai nhiệt kế vào cùng một lò, và hai cây luôn hiện con số gần như bằng nhau. Hồi quy kiểu thông thường trả về trọng số kiểu 900 và -899: dự báo trông vẫn ổn, vậy mà chỉ rung nhẹ là trọng số nhảy đi nơi khác. Cách chữa là ridge: ngoài các độ lệch bình phương, phải trả giá cho cả trọng số lớn. Bộ trọng số tốt nhất khi đó là nghiệm của \`(XᵀX + λI)·w = Xᵀy\`.
-Ở đây Xᵀ là X đã lật, I là ma trận đơn vị (đường chéo toàn 1, chỗ khác toàn 0), còn λ (đọc là "lam-đa") là mức phạt cho trọng số lớn.`,
-    spec: ['`X` is a list of rows of numbers, `y` a list with one number per row, `lam` a number greater than 0. There is no extra b in this exercise and nothing has to be centred.¦`X` là danh sách các hàng số, `y` là danh sách mỗi hàng một con số, `lam` là số lớn hơn 0. Đề này không có phần b cộng thêm và không cần trừ trung bình.',
-      'Return `(w, size)`. `w` solves (XᵀX + lam·I)·w = Xᵀy, as a list of floats. `size` is the length of w, the root of the sum of its squares, a float.¦Bạn trả `(w, size)`. `w` là nghiệm của (XᵀX + lam·I)·w = Xᵀy, dạng danh sách số thực. `size` là độ dài của w, tức căn của tổng các bình phương, kiểu số thực.',
-      'Hint for the tool: `np.linalg.solve(M, r)` finds the w with M @ w = r.¦Công cụ dùng được: `np.linalg.solve(M, r)` tìm w thoả M @ w = r.',
-      'By hand: X = [[1], [1]], y = [3, 5], lam = 2: (2 + 2)·w = 8, so w = [2].¦Tính tay: X = [[1], [1]], y = [3, 5], lam = 2: (2 + 2)·w = 8, vậy w = [2].'],
+    mo: `A baker has two thermometers in the same oven, and they always show almost the same number. From them he guesses how brown the bread will be: \`guess = w[0] × first + w[1] × second\`. The numbers in w are the weights, and finding them from past days is called regression.
+Here is the trouble. Both thermometers say the same thing, so the weights 900 and -899 guess as well as 1 and 0. One tiny wobble and the weights jump somewhere else.
+The cure is called ridge: charge a fee for large weights. You do not have to prove anything, just follow 3 steps.
+Step 1. Flip the table X, so that its rows become columns. The flipped table is written Xᵀ. Multiply: Xᵀ @ X and Xᵀ @ y.
+Step 2. Add the fee \`lam\` to every number on the diagonal of Xᵀ @ X, from the top left to the bottom right. Leave the other numbers alone. Call the result M.
+Step 3. Find the list w for which M @ w = Xᵀ @ y.¦
+Chủ lò bánh cắm hai nhiệt kế vào cùng một lò, và hai cây luôn hiện con số gần như bằng nhau. Từ đó ông đoán bánh sẽ vàng tới đâu: \`guess = w[0] × nhiệt kế 1 + w[1] × nhiệt kế 2\`. Các số trong w gọi là trọng số, và việc tìm ra chúng từ những ngày đã qua gọi là hồi quy.
+Rắc rối nằm ở đây. Hai nhiệt kế nói cùng một điều nên bộ trọng số 900 và -899 đoán cũng tốt như 1 và 0. Chỉ cần rung nhẹ là trọng số nhảy đi nơi khác.
+Cách chữa có tên là ridge: thu một khoản phí với trọng số lớn. Bạn không phải chứng minh gì, chỉ làm theo 3 bước.
+Bước 1. Lật bảng X để hàng thành cột. Bảng đã lật viết là Xᵀ. Bạn nhân ra Xᵀ @ X và Xᵀ @ y.
+Bước 2. Cộng khoản phí \`lam\` vào từng số trên đường chéo của Xᵀ @ X, từ góc trên trái xuống góc dưới phải. Các số khác giữ nguyên. Gọi kết quả là M.
+Bước 3. Tìm danh sách w sao cho M @ w = Xᵀ @ y.`,
+    spec: ['`X` is a list of rows of numbers, one row per day. `y` is a list with one number per day. `lam` is a number greater than 0. Use the numbers as they are: no extra column, no averages taken away.¦`X` là danh sách các hàng số, mỗi ngày một hàng. `y` là danh sách mỗi ngày một con số. `lam` là số lớn hơn 0. Bạn dùng nguyên các con số: không thêm cột, không trừ trung bình.',
+      'Tools: `np.eye(d)` is a d × d table with 1 on the diagonal and 0 elsewhere. `np.linalg.solve(M, r)` finds the w with M @ w = r.¦Công cụ: `np.eye(d)` là bảng d × d có số 1 trên đường chéo và số 0 ở chỗ khác. `np.linalg.solve(M, r)` tìm w thoả M @ w = r.',
+      'Return `(w, size)`. `w` is the list from step 3, as floats. `size` is its length: square every weight, add, take the square root. It is a float.¦Bạn trả `(w, size)`. `w` là danh sách ở bước 3, kiểu số thực. `size` là độ dài của nó: bình phương từng trọng số, cộng lại, lấy căn bậc hai. Kết quả là số thực.',
+      'By hand, with one thermometer and two days: X = [[1], [1]], y = [3, 5], lam = 2. Step 1 gives 1 + 1 = 2 and 3 + 5 = 8. Step 2 gives 2 + 2 = 4. Step 3 asks 4 × w = 8, so w = [2] and size = 2.¦Tính tay với một nhiệt kế và hai ngày: X = [[1], [1]], y = [3, 5], lam = 2. Bước 1 ra 1 + 1 = 2 và 3 + 5 = 8. Bước 2 ra 2 + 2 = 4. Bước 3 hỏi 4 × w = 8, vậy w = [2] và size = 2.'],
     ham: 'calm_weights(X, y, lam)',
     giai: `
 import numpy as np
@@ -98,14 +107,18 @@ return a, b, verdict`,
   }),
   viet({
     ten: 'Health check for a new table¦Khám sức khoẻ cho một bảng mới', goi: np,
-    mo: `Every Monday a new sensor table arrives from the wind farm. Before anybody trains on it, you run the checks from this chapter and report three things: how many columns say something new, how nervous the table is, and how many directions are enough to describe it.
-All of this comes from one list, the strengths σ of the centred table: \`np.linalg.svd(C, compute_uv=False)\`, where C is the table after each column has lost its own average.¦Sáng thứ hai nào cũng có một bảng cảm biến mới từ trại điện gió. Trước khi ai đó đem huấn luyện, bạn chạy các phép kiểm của chương này rồi báo ba điều: có mấy cột mang tin mới, bảng nhạy cảm tới mức nào, và cần mấy hướng là đủ để mô tả nó.
-Tất cả đều rút ra từ một danh sách, các độ mạnh σ của bảng đã trừ trung bình: \`np.linalg.svd(C, compute_uv=False)\`, trong đó C là bảng sau khi từng cột đã trừ trung bình của chính nó.`,
+    mo: `Every Monday a new sensor table arrives from the wind farm. Before anybody trains on it, you answer three questions. How many columns say something new? How far apart are the strongest and the weakest direction? How many directions are enough to describe the table?
+Start by centring: take away from every column its own average. Call the result C.
+Picture the rows of C as a cloud of dots. The cloud is wide in one direction and narrow in another. \`np.linalg.svd(C, compute_uv=False)\` measures these widths and returns them as a list, largest first. Each number is a strength, written σ ("sigma"). A strength of almost 0 means the cloud is flat in that direction, so some column only repeats the others.
+Example: the rows [5, 0], [1, 0], [3, 1], [3, -1]. The averages are 3 and 0, so C has the columns 2, -2, 0, 0 and 0, 0, 1, -1. Here each σ is the root of a sum of squares: √8 ≈ 2.83 and √2 ≈ 1.41.¦
+Sáng thứ hai nào cũng có một bảng cảm biến mới từ trại điện gió. Trước khi ai đó đem huấn luyện, bạn trả lời ba câu hỏi. Có mấy cột mang tin mới? Hướng mạnh nhất và hướng yếu nhất chênh nhau bao nhiêu lần? Cần mấy hướng là đủ để mô tả bảng?
+Việc đầu tiên là trừ trung bình: mỗi cột trừ đi trung bình của chính nó. Gọi kết quả là C.
+Bạn hình dung các hàng của C là một đám chấm. Đám chấm ấy rộng theo hướng này và hẹp theo hướng khác. \`np.linalg.svd(C, compute_uv=False)\` đo các bề rộng đó rồi trả về một danh sách, số lớn đứng trước. Mỗi con số là một độ mạnh, viết là σ (đọc là "xích-ma"). Độ mạnh gần bằng 0 nghĩa là đám chấm bẹp dí theo hướng ấy, tức có cột chỉ lặp lại các cột khác.
+Ví dụ: các hàng [5, 0], [1, 0], [3, 1], [3, -1]. Trung bình là 3 và 0, nên C có hai cột 2, -2, 0, 0 và 0, 0, 1, -1. Ở đây mỗi σ là căn của một tổng bình phương: √8 ≈ 2,83 và √2 ≈ 1,41.`,
     spec: ['`X` is a list of rows of numbers, with more rows than columns. At least one column changes from row to row.¦`X` là danh sách các hàng số, số hàng nhiều hơn số cột. Có ít nhất một cột thay đổi giữa các hàng.',
-      '`rank` (int): how many σ are larger than 0.000001 times the largest σ.¦`rank` (số nguyên): có bao nhiêu σ lớn hơn 0,000001 lần σ lớn nhất.',
-      '`cond` (float): largest σ divided by smallest σ. When rank is smaller than the number of columns, use `None` instead.¦`cond` (số thực): σ lớn nhất chia cho σ nhỏ nhất. Khi rank nhỏ hơn số cột thì ghi `None`.',
-      '`k` (int): the smallest number of leading directions whose share of the total variance is at least 0.9. The share of direction i is σᵢ² / (sum of all σ²). No test sits on the limit.¦`k` (số nguyên): số hướng đầu ít nhất sao cho tổng tỷ lệ phương sai của chúng đạt ít nhất 0,9. Tỷ lệ của hướng thứ i là σᵢ² / (tổng mọi σ²). Không ca nào nằm đúng ngay mức này.',
-      'Return `(rank, cond, k)`.¦Bạn trả `(rank, cond, k)`.'],
+      '`rank` (int) counts the directions that really carry something: the σ that are larger than 0.000001 times the largest σ. In the example both are, so rank = 2.¦`rank` (số nguyên) đếm những hướng thật sự có tin: các σ lớn hơn 0,000001 lần σ lớn nhất. Trong ví dụ, cả hai đều đạt nên rank = 2.',
+      '`cond` (float) is the largest σ divided by the smallest σ, in the example 2.83 / 1.41 = 2. When rank is smaller than the number of columns, the smallest σ is only noise, so give `None`.¦`cond` (số thực) là σ lớn nhất chia cho σ nhỏ nhất, trong ví dụ là 2,83 / 1,41 = 2. Khi rank nhỏ hơn số cột thì σ nhỏ nhất chỉ là nhiễu, nên bạn ghi `None`.',
+      '`k` (int): square every σ and divide by the sum of all squares. This is the share of each direction, in the example 8/10 = 0.8 and 2/10 = 0.2. Add the shares from the first one on. k is how many you need until the sum is at least 0.9, here 2. No test sits exactly on 0.9. Return `(rank, cond, k)`.¦`k` (số nguyên): bình phương từng σ rồi chia cho tổng mọi bình phương. Đó là phần của mỗi hướng, trong ví dụ là 8/10 = 0,8 và 2/10 = 0,2. Bạn cộng các phần từ hướng đầu tiên trở đi. k là số hướng cần cộng tới khi tổng đạt ít nhất 0,9, ở đây là 2. Không ca nào nằm đúng ngay mức 0,9. Bạn trả `(rank, cond, k)`.'],
     ham: 'table_check(X)', dai: true,
     giai: `
 import numpy as np

@@ -95,13 +95,20 @@ return [rest(v) for v in photos]`,
   }),
   viet({
     ten: 'Which fabric is this scrap from?¦Mảnh vải vụn này từ cây nào?',
-    mo: `A tailor finds a scrap of cloth and measures it: thread count, warmth, shine. She wants the closest roll in her shop. Two rulers can disagree. The first is the straight distance, small means close. The second is the cosine, \`(a · b) / (‖a‖ × ‖b‖)\`, close to 1 means the same direction whatever the size; the double bars are the L2 length, the square root of the sum of squares.
-To judge the second winner, she projects the scrap on it and looks at the part that is left: \`r = q - t·a\` with \`t = (q · a) / (a · a)\`.¦Chị thợ may nhặt được một mảnh vải vụn rồi đo: mật độ sợi, độ ấm, độ bóng. Chị muốn tìm cây vải gần nhất trong tiệm. Hai cây thước có thể cho hai câu trả lời. Thước thứ nhất là khoảng cách thẳng, càng nhỏ càng gần. Thước thứ hai là cosine, \`(a · b) / (‖a‖ × ‖b‖)\`, càng gần 1 thì càng cùng hướng, không kể to nhỏ; hai gạch đứng là độ dài L2, tức căn bậc hai của tổng các bình phương.
-Để đánh giá món thắng ở thước thứ hai, chị chiếu mảnh vải lên nó rồi xem phần còn thừa: \`r = q - t·a\` với \`t = (q · a) / (a · a)\`.`,
-    spec: ['`scrap` is a list of numbers. `rolls` is a non-empty dict from a name to a vector of the same length. Nothing is all zeros, and there are no ties in the tests.¦`scrap` là danh sách số. `rolls` là dict không rỗng từ tên cây vải tới vector dài bằng `scrap`. Không có vector nào toàn số 0, và bộ chấm không có trường hợp bằng nhau.',
-      '`near` is the roll with the smallest straight distance √Σ(qᵢ - aᵢ)² to the scrap. Σ means "add over all positions".¦`near` là cây vải có khoảng cách thẳng √Σ(qᵢ - aᵢ)² tới mảnh vụn nhỏ nhất. Σ nghĩa là "cộng dồn qua mọi vị trí".',
-      '`same_way` is the roll with the largest cosine.¦`same_way` là cây vải có cosine lớn nhất.',
-      '`left` is the L2 length of r, where r is the scrap minus its projection on `same_way`. Return `(near, same_way, left)`; `left` is a float.¦`left` là độ dài L2 của r, với r là mảnh vụn trừ đi hình chiếu của nó lên `same_way`. Bạn trả `(near, same_way, left)`, trong đó `left` là số thực.'],
+    mo: `A tailor finds a scrap of cloth and measures it: thread count, warmth, shine. She asks three things about the rolls in her shop.
+1. Which roll is nearest? Subtract position by position, square, add, take the square root. From [3, 4] to [4, 3] that is √(1 + 1) ≈ 1.41. Small means near.
+2. Which roll has the most similar proportions, thick or thin? Multiply the numbers in the same positions and add: this is the dot product, written \`q · a\`. Then divide by the length of q and by the length of a. The length is the root of the sum of squares: [3, 4] has length 5. The result is the cosine, and 1 is the best value.
+3. How much of the scrap does the winner of question 2 fail to explain? Compute \`t = (q · a) / (a · a)\`, the best multiple of the roll. What is left is \`r = q - t × a\`, position by position.
+Example with the scrap q = [3, 4] and the roll a = [6, 8]: q · a = 18 + 32 = 50, the cosine is 50 / (5 × 10) = 1, t = 50 / 100 = 0.5, and r = [3 - 3, 4 - 4] = [0, 0].¦
+Chị thợ may nhặt được một mảnh vải vụn rồi đo: mật độ sợi, độ ấm, độ bóng. Chị muốn hỏi ba điều về các cây vải trong tiệm.
+1. Cây nào gần nhất? Bạn trừ từng vị trí, bình phương, cộng lại, lấy căn bậc hai. Từ [3, 4] tới [4, 3] là √(1 + 1) ≈ 1,41. Càng nhỏ càng gần.
+2. Cây nào có tỷ lệ giống nhất, bất kể dày mỏng? Bạn nhân các số cùng vị trí rồi cộng lại: đó là tích vô hướng, viết là \`q · a\`. Sau đó chia cho độ dài của q và độ dài của a. Độ dài là căn của tổng các bình phương: [3, 4] dài 5. Kết quả gọi là cosine, tốt nhất là 1.
+3. Cây thắng ở câu 2 còn chưa giải thích được bao nhiêu của mảnh vụn? Bạn tính \`t = (q · a) / (a · a)\`, tức nhân cây vải lên mấy lần thì khớp nhất. Phần còn thừa là \`r = q - t × a\`, trừ theo từng vị trí.
+Ví dụ với mảnh vụn q = [3, 4] và cây vải a = [6, 8]: q · a = 18 + 32 = 50, cosine là 50 / (5 × 10) = 1, t = 50 / 100 = 0,5 và r = [3 - 3, 4 - 4] = [0, 0].`,
+    spec: ['`scrap` is a list of numbers, the q above. `rolls` is a non-empty dict from a name to a list of the same length. No list is all zeros, and there are no ties in the tests.¦`scrap` là danh sách số, chính là q ở trên. `rolls` là dict không rỗng từ tên cây vải tới một danh sách dài bằng `scrap`. Không có danh sách nào toàn số 0, và bộ chấm không có trường hợp bằng nhau.',
+      '`near` is the name that answers question 1, the smallest distance.¦`near` là tên trả lời câu 1, tức khoảng cách nhỏ nhất.',
+      '`same_way` is the name that answers question 2, the largest cosine.¦`same_way` là tên trả lời câu 2, tức cosine lớn nhất.',
+      '`left` answers question 3: the length of r for the roll `same_way`, a float. Return `(near, same_way, left)`.¦`left` trả lời câu 3: độ dài của r tính với cây vải `same_way`, kiểu số thực. Bạn trả `(near, same_way, left)`.'],
     ham: 'match_scrap(scrap, rolls)', dai: true,
     giai: `
 from math import sqrt

@@ -82,13 +82,16 @@ export function viet({ ten, mo, spec, ham: chuKy, giai, ca, sai, khac, goiY, tip
   const cmd = `python3 -c "from main import ${name}; print(${lenh})"`;
   if (/"/.test(lenh)) throw Error('Lệnh mẫu có nháy kép: ' + lenh);
   const gan = ra.startsWith('~');
+  const mayTron = spec.some(s => /`check\(/.test(s)); // máy chấm gọi check(...) và tự làm tròn ở đó
+  const daTron = spec.some(s => /`round\(/.test(s)); // lời đề đã bắt làm tròn thì không in thêm câu "đừng làm tròn"
   const coLe = cac.some(c => /\d\.\d|~/.test(c.mong));
   const yeu = [
     [`Write \`${chuKy}\` in \`main.py\`.`, `Bạn viết \`${chuKy}\` trong \`main.py\`.`],
     ...spec.map(hai),
     ...(goi ? [[`Already installed: ${goi.map(g => PHIEN_BAN[g]).join(', ')}.`, `Đã cài sẵn ${goi.map(g => PHIEN_BAN[g]).join(', ')}.`]] : []),
-    ...(tron ? [hai(tron)] : coLe ? [['Do not round. A float passes when it is within 0.00000001 of the expected value.',
-      'Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.']] : []),
+    ...(tron ? [hai(tron)] : mayTron ? [['Do not round inside your own function. `check` does the rounding.',
+      'Trong hàm của mình, bạn đừng làm tròn. `check` lo việc đó.']] : coLe ? [[`${daTron ? '' : 'Do not round. '}A float passes when it is within 0.00000001 of the expected value.`,
+      `${daTron ? '' : 'Bạn đừng làm tròn. '}Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.`]] : []),
     [`On your machine, save \`main.py\` and run \`${cmd}\`. You should see ${gan ? 'about ' : ''}\`${ra.replace('~', '')}\`.`,
       `Trên máy mình, bạn lưu \`main.py\` rồi chạy \`${cmd}\`. Màn hình phải hiện ${gan ? 'xấp xỉ ' : ''}\`${ra.replace('~', '')}\`.`],
   ];

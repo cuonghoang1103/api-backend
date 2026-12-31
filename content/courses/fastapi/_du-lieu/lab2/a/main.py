@@ -57,12 +57,12 @@ def digits_only(value: object) -> object:
     return int(re.sub(r"[. ]", "", text)) if re.fullmatch(amount, text) else value
 
 
-def text(low: int, high: int) -> StringConstraints:
+def text(low: int = 0, high: int | None = None) -> StringConstraints:
     return StringConstraints(strip_whitespace=True, min_length=low, max_length=high)
 
 
 Name = Annotated[str, text(1, 80)]
-Phone = Annotated[str, text(0, 100), AfterValidator(one_way)]
+Phone = Annotated[str, text(), AfterValidator(one_way)]
 Amount = Field(ge=0, le=SETTINGS.cod_max)
 Cod = Annotated[StrictInt, BeforeValidator(digits_only), Amount]
 Note = Annotated[str, text(0, 200), AfterValidator(lambda note: note or None)]

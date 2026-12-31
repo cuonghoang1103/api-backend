@@ -57,8 +57,8 @@ def new_slip(db: Session, person: str, scope: str, family: str = "") -> str:
     return slip
 
 
-def exchange(db: Session, slip: str) -> tuple[Slip, str]:
-    """⟦the old slip and the new one; the caller commits|||phiếu cũ và phiếu mới; bên gọi tự commit⟧"""
+def spend(db: Session, slip: str) -> Slip:
+    """⟦the slip, now used; the caller writes the next one and commits|||tờ phiếu, giờ đã dùng; bên gọi viết tờ kế tiếp rồi commit⟧"""
     old = db.get(Slip, fingerprint(slip), with_for_update=True)
     if old is None or old.until < datetime.now(UTC):
         raise Refused
@@ -67,7 +67,7 @@ def exchange(db: Session, slip: str) -> tuple[Slip, str]:
         db.commit()  # ⟦before the exception|||trước ngoại lệ⟧
         raise Refused
     old.used = True
-    return old, new_slip(db, old.person, old.scope, old.family)
+    return old
 
 
 def end(db: Session, slip: str) -> None:

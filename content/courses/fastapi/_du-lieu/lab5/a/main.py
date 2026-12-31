@@ -76,7 +76,7 @@ def log_in(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: Db):
 @app.post("/v1/token/refresh")
 def refresh(form: Refresh, db: Db):
     try:
-        old, slip = keys.exchange(db, form.refresh_token)
+        old = keys.spend(db, form.refresh_token)
     except keys.Refused:
         raise stop("please log in") from None
     if db.get(Account, old.person) is None:
@@ -84,6 +84,7 @@ def refresh(form: Refresh, db: Db):
     role = db.get(Person, old.person).role
     person = old.person
     scope = " ".join(sorted(set(old.scope.split()) & ROLES[role]))
+    slip = keys.new_slip(db, person, scope, old.family)
     db.commit()
     return tickets(person, scope, slip)
 

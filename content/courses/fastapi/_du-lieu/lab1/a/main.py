@@ -1,5 +1,6 @@
 """⟦One file, every function with def, a model for every answer.|||Một tệp, mọi hàm viết bằng def, câu trả lời nào cũng có model.⟧"""
 
+from datetime import date, timedelta
 from http import HTTPStatus
 from itertools import count
 from typing import Annotated, Any, Literal
@@ -11,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as AnyHTTPException
 
 from label import make_label
-from world import events, parcels
+from world import TODAY, events, parcels
 
 PARCELS = parcels()
 EVENTS = {code: events(code) for code in PARCELS}
@@ -142,12 +143,13 @@ def find(filters: Annotated[Filters, Query()]) -> Any:
 
 @app.post("/v1/parcels", status_code=201, response_model=PublicParcel)
 def send(new: NewParcel, response: Response) -> Any:
+    promised = date.fromisoformat(TODAY) + timedelta(days=3)
     code = f"SM-{next(NUMBERS)}"
     PARCELS[code] = new.model_dump() | {
         "code": code,
         "fee": 15000 + 3000 * int(new.weight_kg),
         "status": "waiting",
-        "promised": "2026-12-27",
+        "promised": promised.isoformat(),
     }
     EVENTS[code] = []
     response.headers["location"] = f"/v1/parcels/{code}"

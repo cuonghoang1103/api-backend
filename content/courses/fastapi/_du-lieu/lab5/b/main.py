@@ -120,7 +120,9 @@ async def refresh(body: Slip, c: Line):
     row = (await c.execute(select(sessions.c.scope, people.c.role).join(people).join(accounts, accounts.c.person == people.c.id).where(sessions.c.id == session))).first()
     if row is None:
         raise Problem(401, "log in again")
-    out = await pair(c, session, " ".join(s for s in SCOPES[row.role].split() if s in row.scope.split()))
+    left = " ".join(s for s in SCOPES[row.role].split() if s in row.scope.split())
+    await c.execute(update(sessions).where(sessions.c.id == session).values(scope=left))
+    out = await pair(c, session, left)
     await c.commit()
     return out
 

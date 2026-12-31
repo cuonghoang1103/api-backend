@@ -10,6 +10,12 @@ import G01_3 from './agt-01-3.mjs';
 import G01_4 from './agt-01-4.mjs';
 import G01_5 from './agt-01-5.mjs';
 import G01_6 from './agt-01-6.mjs';
+import G02_1 from './agt-02-1.mjs';
+import G02_2 from './agt-02-2.mjs';
+import G02_3 from './agt-02-3.mjs';
+import G02_4 from './agt-02-4.mjs';
+import G02_5 from './agt-02-5.mjs';
+import G02_6 from './agt-02-6.mjs';
 
 export const GIANG = {
   'agt-0-1-vong-lap-agent': G00_1,
@@ -23,4 +29,10 @@ export const GIANG = {
   'agt-1-4-framework-vs-tu-viet': G01_4,
   'agt-1-5-langchain-llamaindex-sdk': G01_5,
   'agt-1-6-lab': G01_6,
+  'agt-2-1-nguyen-tac-tool': G02_1,
+  'agt-2-2-tool-composability': G02_2,
+  'agt-2-3-loi-tool': G02_3,
+  'agt-2-4-thu-nghiem-tool': G02_4,
+  'agt-2-5-qua-nhieu-tool': G02_5,
+  'agt-2-6-lab': G02_6,
 };

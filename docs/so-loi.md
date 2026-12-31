@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Kafka: bài 1.1 và 1.3 sai chỗ lag, thiếu ELR (WEB-106)
+- **Triệu chứng:** bài 1.1 nói lag đo tới cuối log nên lộ được độ trễ nhân bản. Bài 1.3 nói mặc định `acks=all` không đúng với KafkaJS, và không nhắc Eligible Leader Replicas (ELR) đã bật sẵn trên cụm mới từ Kafka 4.1.
+- **Nguyên nhân:** lấy công thức LEO trừ committed ở tài liệu cũ, trong khi công cụ nhận high watermark; gộp hai mặc định `acks` và idempotence của client Java làm một.
+- **Cách sửa:** ghi lại lag đo tới high watermark (theo `Partition.scala` 4.4.0); KafkaJS mặc định `acks: -1` nhưng tắt idempotence; thêm hộp ELR kèm luật high watermark đứng yên khi thiếu `min.insync.replicas`, có link tài liệu 4.4 (commit cùng mục này).
+- **Ảnh hưởng:** người học nhìn lag bằng không mà tưởng bản sao cũng theo kịp, và trả lời phỏng vấn theo kiến thức trước bản 4.1.
+- **Bài học:** mặc định thì ghi rõ của thư viện nào, và mỗi khái niệm nhân bản phải đối chiếu lại khi Kafka lên bản lớn.
+
 ### 31/12/2026 — Web — Khoá Kafka: lệnh và khẳng định lỗi thời ở Mục 0 (WEB-105)
 - **Triệu chứng:** bài 0.2 và 0.3 dùng `--property` cho console producer/consumer và `kafka-broker-api-versions.sh` cho healthcheck, trong khi Kafka 4.4 đã thay bằng cờ và công cụ mới. Bài 0.3 còn nói đổi `CLUSTER_ID` mà giữ volume cũ thì mất dữ liệu.
 - **Nguyên nhân:** bài soạn theo thói quen của Kafka 2.x và 3.x, chưa đối chiếu trang nâng cấp của bản đang dùng; chuyện `CLUSTER_ID` suy ra chứ chưa đọc mã.

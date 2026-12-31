@@ -1,0 +1,90 @@
+import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+
+export default bai({
+  lead: ["At two in the morning LabFlow bookings fail across several accounts. You can see checkout in production, but the inventory team owns another account and the audit trail lives elsewhere. You need to investigate without switching identities for every query. You’ll design a shared view for the duty team and a separate archive that survives a compromised workload account.","Hai giờ sáng, đặt chỗ LabFlow lỗi qua nhiều tài khoản. Bạn xem được thanh toán ở tài khoản sản xuất, nhưng đội kho sở hữu tài khoản khác và dấu vết kiểm toán nằm nơi khác nữa. Bạn cần điều tra mà khỏi đổi danh tính mỗi lần truy vấn. Bạn sẽ thiết kế màn hình chung cho đội trực và kho lưu riêng vẫn an toàn khi tài khoản ứng dụng bị chiếm."],
+  noiDung: [
+    h("Move the recorder out of the shop",
+      "Đưa đầu ghi ra khỏi cửa hàng"),
+    p("Imagine a jewellery shop with cameras and a recorder behind the counter. A burglar who takes the recorder can take the evidence too. A separate Log Archive account in AWS Organizations puts the stored evidence beyond the ordinary reach of the application team. Give the workloads a way to deliver records and reserve administrative access for a separate group.",
+      "Hình dung tiệm vàng có camera và đầu ghi sau quầy. Kẻ trộm lấy đầu ghi có thể lấy luôn bằng chứng. Tài khoản lưu nhật ký (Log Archive) riêng trong AWS Organizations đưa bằng chứng đã lưu ra ngoài tầm truy cập thông thường của đội ứng dụng. Cho hệ thống đường gửi bản ghi và dành quyền quản trị cho nhóm riêng."),
+    p("Start with the purpose of each record. CloudTrail records API activity such as a change to a security group. Network flow logs describe traffic at the network interface level. Application logs in CloudWatch Logs explain why a booking failed. An investigation may need all three, but the retention periods and readers can differ.",
+      "Bắt đầu từ mục đích từng bản ghi. CloudTrail ghi hoạt động API như thay đổi nhóm bảo mật. Nhật ký luồng mạng mô tả lưu lượng ở cấp giao diện mạng. Log ứng dụng trong CloudWatch Logs giải thích vì sao đặt chỗ thất bại. Một cuộc điều tra có thể cần cả ba, nhưng hạn giữ và người đọc có thể khác nhau."),
+    p("If an auditor asks who opened SSH last month, an organisation trail can deliver the CloudTrail records to a central S3 bucket. CloudTrail Lake closed to new customers on 31 May 2026, but you can still use trails for this job. For LabFlow’s application logs, send only the groups that need a separate copy and check that each account’s records arrive under the expected prefix.",
+      "Nếu kiểm toán viên hỏi tháng trước ai mở SSH, bạn có thể dùng trail cấp tổ chức để đưa bản ghi CloudTrail tới bucket S3 trung tâm. CloudTrail Lake đã ngừng nhận khách mới từ 31/05/2026, còn trail vẫn dùng được cho việc này. Với log ứng dụng LabFlow, bạn chỉ chuyển những nhóm cần bản sao riêng rồi kiểm tra bản ghi từng tài khoản có đến đúng tiền tố trong bucket không."),
+    h("Two permissions for an encrypted delivery",
+      "Hai lớp quyền khi gửi dữ liệu mã hoá"),
+    p("Suppose fifty accounts need to deliver records and more will join next month. A bucket policy can restrict a request by principal, action and resource. For eligible requests by principals in the organisation, a condition on aws:PrincipalOrgID can avoid maintaining individual account lists. Keep the allowed write path narrow and grant reading through a different role.",
+      "Giả sử năm mươi tài khoản cần gửi bản ghi và tháng sau còn thêm. Chính sách bucket có thể giới hạn yêu cầu theo chủ thể, hành động và tài nguyên. Khi các vai trò của LabFlow tự gửi log, điều kiện aws:PrincipalOrgID giúp bạn khỏi duy trì danh sách từng tài khoản. Bạn chỉ cho các vai trò ấy ghi vào tiền tố dành cho đội mình, còn quyền đọc thì cấp qua vai trò khác."),
+    p("Read the policy in order. Principal identifies who can ask, Action specifies the operation and Resource identifies the objects it can affect. Condition adds checks such as organisation membership. A service delivering on your behalf may use a service principal, so follow its delivery policy and source restrictions instead of assuming the same condition works everywhere.",
+      "Đọc chính sách theo thứ tự. Principal chỉ ai được yêu cầu, Action nêu thao tác và Resource xác định đối tượng chịu tác động. Condition thêm kiểm tra như tư cách thành viên tổ chức. Dịch vụ giao thay bạn có thể dùng chủ thể dịch vụ nên cần theo chính sách giao và giới hạn nguồn của dịch vụ ấy, vì cùng một điều kiện chưa chắc áp dụng được mọi nơi."),
+    p("A write can pass the bucket policy and still fail at the encryption step. If LabFlow uses a customer managed KMS key, check whether the key policy allows the delivery service to use it and whether the auditor can decrypt the result. For Application Load Balancer access logs, choose SSE-S3 instead because that delivery supports only S3-managed encryption keys.",
+      "Lượt ghi có thể qua chính sách bucket rồi thất bại ở bước mã hoá. Nếu LabFlow dùng khoá KMS tự quản lý, bạn xem chính sách khoá có cho dịch vụ giao dữ liệu dùng khoá và cho kiểm toán viên giải mã kết quả không. Riêng log truy cập của Application Load Balancer, bạn chọn SSE-S3 vì đường giao ấy chỉ hỗ trợ khoá mã hoá do S3 quản lý."),
+    h("A shared view for the duty team",
+      "Màn hình chung cho đội trực"),
+    p("How can the duty engineer see checkout and inventory side by side without copying every log? CloudWatch uses <strong>Observability Access Manager</strong> (OAM) to give the monitoring account a view into selected data in the source accounts. Think of the monitoring account as a control room. It creates a receiving point called a sink, and each source connects to it through a link.",
+      "Làm sao người trực xem thanh toán và kho cạnh nhau mà khỏi chép hết log? CloudWatch dùng <strong>Observability Access Manager</strong> (OAM) để cho tài khoản giám sát xem dữ liệu đã chọn ở các tài khoản nguồn. Bạn hình dung tài khoản giám sát như phòng điều khiển. Nó tạo điểm nhận gọi là sink, còn từng nguồn nối vào đó bằng một liên kết (link)."),
+    soDo("A[Production] --> B[OAM link] --> C[Monitoring]\n  A --> D[Delivery] --> E[Archive S3]",
+      "A[Sản xuất] --> B[Kết nối OAM] --> C[Giám sát]\n  A --> D[Gửi bản ghi] --> E[Kho S3]"),
+    p("In the monitoring account, create the sink and copy its identifier, the ARN. Its policy grants <code>oam:CreateLink</code> and <code>oam:UpdateLink</code>, with <code>aws:PrincipalOrgID</code> restricting the organisation and <code>oam:ResourceTypes</code> restricting what may be shared. The source uses that ARN to create its link. If it requests more types than the monitoring side accepts, creation fails. This AWS procedure is for reading only and has not been run.",
+      "Trong tài khoản giám sát, bạn tạo sink rồi chép mã định danh ARN của nó. Chính sách sink cấp <code>oam:CreateLink</code> và <code>oam:UpdateLink</code>, dùng <code>aws:PrincipalOrgID</code> để giới hạn tổ chức và <code>oam:ResourceTypes</code> để giới hạn loại dữ liệu được chia sẻ. Nguồn dùng ARN ấy để tạo liên kết. Nếu nguồn chọn nhiều loại hơn bên giám sát nhận thì tạo link thất bại. Trình tự AWS này để đọc hiểu, chưa chạy."),
+    p("The two ends must be in the same Region, with one sink per account per Region. A monitoring account can receive up to 100,000 sources, while each source can link to five monitoring accounts. Sharing logs and metrics adds no charge, and the first trace copy is free. For LabFlow, the practical test is whether the duty engineer can find the same booking in both services.",
+      "Hai đầu phải ở cùng vùng, mỗi tài khoản có một sink trong mỗi vùng. Một tài khoản giám sát nhận được tới 100.000 nguồn, còn mỗi nguồn nối được tới năm tài khoản giám sát. Chia sẻ log và chỉ số không phát sinh thêm phí, bản sao dấu vết đầu tiên miễn phí. Với LabFlow, cách thử thực tế là xem người trực có tìm được cùng lượt đặt chỗ ở cả hai dịch vụ không."),
+    p("What if the audit team needs its own copy in another Region? CloudWatch Logs centralization can copy new logs across accounts and Regions in AWS Organizations. The first copy is free to make, additional copies cost USD 0.05 per GB and storage is charged for every copy. If the team only needs to search live records, the OAM link avoids that extra storage.",
+      "Nếu đội kiểm toán cần bản riêng ở vùng khác thì sao? Tính năng gom log tập trung (log centralization) của CloudWatch Logs có thể chép log mới giữa tài khoản và vùng trong AWS Organizations. Bản đầu miễn phí sao chép, mỗi bản thêm tính 0,05 USD mỗi GB và mọi bản đều tính phí lưu. Nếu đội chỉ cần tìm trong bản ghi đang có, dùng link OAM sẽ tránh được khoản lưu thêm ấy."),
+    p("When the duty engineer searches for a trace, the first result may come from staging. Use a label that includes the environment and check the source account before comparing timestamps. If checkout appears but inventory is missing, inspect the selected resource types on both ends of the connection. Then check whether the inventory process actually sent the trace during that interval.",
+      "Khi người trực tìm dấu vết, kết quả đầu có thể đến từ môi trường kiểm thử. Dùng nhãn có tên môi trường rồi kiểm tra tài khoản nguồn trước khi so thời gian. Nếu thấy thanh toán mà thiếu kho, xem loại tài nguyên đã chọn ở hai đầu kết nối. Sau đó kiểm tra tiến trình kho có thật sự gửi dấu vết trong khoảng ấy không."),
+    loi("An engineer assumes a monitoring link makes a backup because the central dashboard shows the logs. When the source deletes a group or its retention expires, the team can lose access to the evidence. Verify a separate archive delivery and rehearse reading it independently.",
+      "Kỹ sư tưởng kết nối giám sát tạo bản sao vì bảng trung tâm hiện log. Khi nguồn xoá nhóm hoặc hết hạn giữ, đội có thể mất quyền xem bằng chứng. Xác nhận đường gửi kho riêng và diễn tập đọc độc lập."),
+    h("Keeping evidence intact",
+      "Giữ bằng chứng nguyên vẹn"),
+    p("To protect an S3 object with <strong>Object Lock</strong>, enable versioning so the lock can apply to a specific version. In Governance mode someone with <code>s3:BypassGovernanceRetention</code> can bypass retention. In Compliance mode even root cannot shorten the period or delete the protected version early. Record the version you examined because a later upload can create another one.",
+      "Muốn bảo vệ đối tượng S3 bằng <strong>Object Lock</strong>, bạn bật quản lý phiên bản (versioning) để khoá áp vào đúng phiên bản cần giữ. Trong chế độ Governance, người có quyền <code>s3:BypassGovernanceRetention</code> có thể vượt qua hạn giữ. Với Compliance, kể cả root cũng không rút ngắn hạn hay xoá sớm phiên bản đã khoá được. Bạn ghi lại phiên bản đã xem vì lượt tải lên sau có thể tạo bản mới."),
+    p("How do you tell whether someone removed a file before it reached the archive? With CloudTrail validation enabled, each hour brings a digest containing SHA-256 hashes of log files and the previous digest’s signature. CloudTrail signs the digest using RSA, so you can check the chain for changes or gaps. A service control policy can restrict attempts to stop logging in member accounts, and a missing delivery alert tells you when to investigate.",
+      "Làm sao biết có ai đã gỡ một tệp trước khi nó tới kho? Khi bật xác thực CloudTrail, mỗi giờ có một tệp tổng hợp (digest) chứa mã băm SHA-256 của tệp log cùng chữ ký của digest trước. CloudTrail ký digest bằng RSA để bạn kiểm tra cả chuỗi xem có chỗ nào bị sửa hay bị thiếu. Chính sách kiểm soát dịch vụ (SCP) có thể hạn chế việc dừng ghi ở tài khoản thành viên, còn cảnh báo thiếu lượt giao giúp bạn biết lúc nào phải điều tra."),
+    p("For a month with 2,000 GB of audit logs in us-east-1, ingestion at USD 0.50 per GB costs USD 1,000 in Standard. Essentials, called Infrequent Access in the video, costs USD 0.25 per GB, giving USD 500 for the same volume. Storage and Insights rates are identical, and storage uses the compressed size, roughly 15 percent of the original in this estimate. The saving is on ingestion, so check whether the team needs a subscription filter before choosing Essentials.",
+      "Với tháng có 2.000 GB log kiểm toán ở us-east-1, phí nạp Standard là 0,50 USD mỗi GB, tổng cộng 1.000 USD. Essentials, tên cũ trong video là Infrequent Access, tính 0,25 USD mỗi GB nên cùng lượng ấy hết 500 USD. Hai lớp có cùng đơn giá lưu và truy vấn Insights, còn phí lưu tính theo dung lượng nén, ước khoảng 15% ban đầu trong ví dụ này. Phần tiết kiệm nằm ở phí nạp, nên trước khi chọn Essentials bạn cần xem đội có dùng bộ lọc đăng ký không."),
+  ],
+  may: true,
+  phut: 30,
+  viec: [
+    ["Draw three accounts and label who can write, search and administer each. In a local Node file, model two production accounts and one test account with different sharing and archive choices.","Vẽ ba tài khoản và ghi ai được ghi, tìm và quản trị từng nơi. Trong tệp Node cục bộ, mô phỏng hai tài khoản sản xuất và một tài khoản thử có lựa chọn chia sẻ và lưu khác nhau."],
+    ["Calculate visible volume and copied volume separately. Simulate a lost source and decide which evidence survives. Add a case where a link exists but the archive delivery has failed.","Tính riêng lượng xem được và lượng sao chép. Mô phỏng mất nguồn rồi xác định bằng chứng nào còn. Thêm trường hợp có link nhưng gửi kho thất bại."],
+    ["Use fictional units for two ingestion rates and compare costs for two thousand units of volume. Explain why the calculation cannot serve as an AWS quote.","Dùng đơn vị giả định cho hai mức phí nạp rồi so chi phí với hai nghìn đơn vị dung lượng. Giải thích vì sao phép tính không dùng làm báo giá AWS."],
+  ],
+  giai: [
+    chay(`const rows = [
+  { name: "checkout", size: 1200, linked: true, copied: true },
+  { name: "inventory", size: 800, linked: true, copied: false },
+  { name: "test", size: 100, linked: false, copied: false }
+]
+const total = key => rows.filter(r => r[key]).reduce((sum, r) => sum + r.size, 0)
+console.log("Visible", total("linked"), "Archived", total("copied"))
+console.log("Missing", rows.filter(r => r.linked && !r.copied).map(r => r.name).join(","))
+console.log("Example costs", 2000 * 0.4, 2000 * 0.25)`, `Visible 2000 Archived 1200
+Missing inventory
+Example costs 800 500`),
+    p("Read each row as a service name, a volume and two answers about access and copying. The total function keeps only rows with the requested flag and adds their sizes, so the link covers 2,000 units but only 1,200 reached the archive. The next line names inventory as the missing copy. The final line uses invented rates to illustrate the arithmetic separately from the AWS price example above.",
+      "Mỗi hàng ghi tên dịch vụ, dung lượng và hai câu trả lời về quyền xem và bản sao. Hàm total giữ những hàng có cờ cần tìm rồi cộng dung lượng, nên liên kết cho xem 2.000 đơn vị mà kho chỉ nhận 1.200. Dòng kế chỉ ra phần thiếu là dịch vụ kho. Dòng cuối dùng giá giả định để minh hoạ phép tính riêng với ví dụ giá AWS ở trên."),
+    p("If inventory disappears, its 800 units are no longer visible through the link and have no archive copy. Checkout still has a copy. I would alert on a missing delivery marker and investigate permissions before relying on the archive.",
+      "Nếu kho biến mất, 800 đơn vị của nó không còn xem qua liên kết và không có bản lưu. Thanh toán vẫn có bản sao. Mình sẽ báo khi thiếu dấu hiệu giao thành công rồi điều tra quyền trước khi dựa vào kho lưu."),
+  ],
+  tuKiem: [
+    [["Can a link preserve expired logs?","Link giữ được log hết hạn không?"],
+      ["The link shares access to source data. Preserving evidence requires an independent copy with its own retention.","Link chia sẻ quyền xem dữ liệu nguồn. Giữ bằng chứng cần bản sao độc lập với hạn giữ riêng."]],
+    [["Why test reading after writing?","Sao thử đọc sau khi ghi?"],
+      ["Writers and readers can have different permissions. A reader may lack the necessary key access even when delivery succeeds.","Bên ghi và bên đọc có thể có quyền khác nhau. Bên đọc có thể thiếu quyền khoá dù giao thành công."]],
+    [["What happens when a source changes Region?","Nguồn đổi vùng thì sao?"],
+      ["Review links in the destination Region. The former connection does not automatically cover the new workload.","Rà liên kết tại vùng đích. Kết nối cũ không tự bao phủ ứng dụng mới."]],
+    [["Can Object Lock detect missing deliveries?","Object Lock phát hiện giao thiếu không?"],
+      ["It protects versions already stored. Monitor expected arrivals separately to detect a gap.","Nó bảo vệ phiên bản đã lưu. Theo dõi lượt đến dự kiến riêng để phát hiện khoảng trống."]],
+  ],
+  phongVan: [
+    [["How would you separate operations and audit?","Em tách vận hành và kiểm toán thế nào?"],
+      ["“I’d give operations a shared view through OAM. I’d send required evidence to a separate archive and test recovery without the source. That lets me prove the archive works independently.”","“Em cấp màn hình chung qua OAM cho đội vận hành. Em gửi bằng chứng cần thiết tới kho riêng rồi thử khôi phục khi thiếu nguồn. Như vậy em chứng minh kho hoạt động độc lập.”"]],
+    [["Why choose Compliance carefully?","Vì sao phải cân nhắc chế độ Compliance?"],
+      ["“I’d confirm the required retention with the owner first. Once protected, the version must stay until expiry. I’d test the delivery and reading process with disposable data before committing production records.”","“Em xác nhận hạn giữ với chủ dữ liệu trước. Phiên bản đã bảo vệ phải tồn tại tới khi hết hạn. Em thử gửi và đọc bằng dữ liệu thử trước khi ghi bản thật.”"]],
+  ],
+  tiep: link("aws-devops-pro", "adp-6-1-eventbridge-van-hanh", "Turn operational events into targeted responses.", "Biến sự kiện vận hành thành phản ứng có đích."),
+  lien: [link("incident-response", "ir-8-5-bat-bien", "Immutable backups", "Bản sao bất biến"),
+    link("observability-monitoring", "obs-2-5-luu-tru", "Log storage", "Lưu trữ log")],
+});

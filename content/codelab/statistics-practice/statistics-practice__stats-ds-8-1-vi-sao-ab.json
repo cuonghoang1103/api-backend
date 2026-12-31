@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-8-1-vi-sao-ab",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-8-1-vi-sao-ab"
+  },
+  "exercises": [
+    {
+      "title": "A change of season",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An ice cream stand tests a new menu while the weather warms. Both versions run on the same days with random assignment. The owner compares sales per visitor with last week’s rate.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round(100*(new-last_week), 1)</code>, <code>round(100*(new-control), 1)</code>, <code>round(100*(control-last_week), 1)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy kem thử bảng món mới đúng lúc trời ấm lên. Hai phiên bản chạy cùng ngày và khách được chia ngẫu nhiên. Chủ quầy so tỷ lệ mua của khách với tuần trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round(100*(new-last_week), 1)</code>, <code>round(100*(new-control), 1)</code>, <code>round(100*(control-last_week), 1)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "All three differences are in percentage points.|||Cả 3 hiệu đều tính theo điểm phần trăm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "last_week = 0.2\ncontrol, new = 0.3, 0.32\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "last_week = 0.2\ncontrol, new = 0.3, 0.32\n\ndef predict():\n    return (12.0, 2.0, 10.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The concurrent gap is two points. The owner should use this estimate when judging the menu. The ten-point rise under the old menu suggests that the week itself matters.</p>",
+      "solutionExplanationHtmlVi": "<p>Chênh lệch cùng thời điểm là 2 điểm phần trăm. Chủ quầy nên dùng ước lượng này khi đánh giá bảng món. Mức tăng 10 điểm ở bảng cũ cho thấy thời điểm cũng có thể ảnh hưởng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(100*(new-last_week), 1) · All three differences are in percentage points.",
+              "vi": "predict()[0] · round(100*(new-last_week), 1) · Cả 3 hiệu đều tính theo điểm phần trăm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "12.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(100*(new-control), 1) · All three differences are in percentage points.",
+              "vi": "predict()[1] · round(100*(new-control), 1) · Cả 3 hiệu đều tính theo điểm phần trăm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(100*(control-last_week), 1) · All three differences are in percentage points.",
+              "vi": "predict()[2] · round(100*(control-last_week), 1) · Cả 3 hiệu đều tính theo điểm phần trăm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · All three differences are in percentage points.",
+              "vi": "predict() · Cả 3 hiệu đều tính theo điểm phần trăm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(12.0, 2.0, 10.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use concurrent controls for the test.|||Bạn dùng nhóm đối chứng cùng thời điểm cho phép thử."
+        },
+        {
+          "loi": "The old menu also gained sales.|||Bảng món cũ cũng tăng tỷ lệ mua."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Count the quiet visitors",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A music app randomly shows one of two search boxes per listener. A director prefers the new box and wants to count only listeners who played a track.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>minutes(old, new)</code> in <code>main.py</code>. The lists old and new contain minutes played per assigned listener, including zeros. Return (old mean, new mean, new minus old) as floats in minutes. Return None if either group is empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import minutes; print(minutes([0, 10], [0, 0, 18]))\"</code>. Expect <code>(5.0, 6.0, 1.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng nghe nhạc chia ngẫu nhiên mỗi người nghe vào một trong hai ô tìm kiếm. Giám đốc thích ô mới và muốn chỉ tính những người đã phát nhạc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>minutes(old, new)</code> trong <code>main.py</code>. Hai danh sách old và new chứa số phút nghe trên mỗi người được chia nhóm, kể cả 0 phút. Trả tuple float gồm trung bình cũ, trung bình mới và hiệu mới trừ cũ theo phút. Thiếu một nhóm trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import minutes; print(minutes([0, 10], [0, 0, 18]))\"</code>. Kết quả cần thấy là <code>(5.0, 6.0, 1.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "minutes([0, 10], [0, 0, 18])",
+          "output": "(5.0, 6.0, 1.0)"
+        },
+        {
+          "input": "minutes([2], [0])",
+          "output": "(2.0, 0.0, -2.0)"
+        },
+        {
+          "input": "minutes([], [3])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Keep everyone in the assigned group.|||Bạn giữ mọi người trong nhóm được chia.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def minutes(old, new):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def minutes(old, new):\n    if not old or not new:\n        return None\n    a = sum(old)/len(old)\n    b = sum(new)/len(new)\n    return a, b, b-a\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The new box gains one minute per listener in the sample. The director can compare versions on the same basis. Restricting the report to active listeners would change the question.</p>",
+      "solutionExplanationHtmlVi": "<p>Ô mới tăng 1 phút mỗi người nghe trong mẫu. Giám đốc có thể so hai phiên bản trên cùng cơ sở. Nếu chỉ tính người đã phát nhạc, báo cáo sẽ trả lời một câu hỏi khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "minutes([0, 10], [0, 0, 18]) · Keep everyone in the assigned group.",
+              "vi": "minutes([0, 10], [0, 0, 18]) · Bạn giữ mọi người trong nhóm được chia."
+            },
+            "goi": "minutes([0, 10], [0, 0, 18])",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 6.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "minutes([2], [0]) · Keep everyone in the assigned group.",
+              "vi": "minutes([2], [0]) · Bạn giữ mọi người trong nhóm được chia."
+            },
+            "goi": "minutes([2], [0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 0.0, -2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "minutes([], [3]) · Keep everyone in the assigned group.",
+              "vi": "minutes([], [3]) · Bạn giữ mọi người trong nhóm được chia."
+            },
+            "goi": "minutes([], [3])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Zero minutes still count in the denominator.|||Người nghe 0 phút vẫn thuộc mẫu số."
+        },
+        {
+          "loi": "Use the new version first in the difference.|||Bạn đặt phiên bản mới trước trong phép trừ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Should we run a test?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A photo service reviews proposed changes. The team has a rule for privacy bugs, shared albums and features with too few users.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>review(plans)</code> in <code>main.py</code>. Each proposal is (privacy leak, users affect each other, enough independent units), all bool. Return a list of strings. In priority order choose 'fix' for a leak, 'observe' for too few units, 'cluster' for interference and 'ab' otherwise. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import review; print(review([(True,True,False),(False,True,False),(False,True,True),(False,False,True)]))\"</code>. Expect <code>['fix', 'observe', 'cluster', 'ab']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ ảnh duyệt các thay đổi đề xuất. Nhóm có quy tắc riêng cho lỗi riêng tư, album dùng chung và tính năng có quá ít người dùng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>review(plans)</code> trong <code>main.py</code>. Mỗi đề xuất trong plans gồm 3 cờ bool theo thứ tự lộ dữ liệu riêng tư, người dùng ảnh hưởng lẫn nhau và đủ đơn vị độc lập. Trả danh sách chuỗi. Theo thứ tự ưu tiên, chọn 'fix' khi lộ dữ liệu, 'observe' khi thiếu đơn vị, 'cluster' khi có ảnh hưởng qua lại và 'ab' cho các ca còn lại. Rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import review; print(review([(True,True,False),(False,True,False),(False,True,True),(False,False,True)]))\"</code>. Kết quả cần thấy là <code>['fix', 'observe', 'cluster', 'ab']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "review([(True,True,False),(False,True,False),(False,True,True),(False,False,True)])",
+          "output": "['fix', 'observe', 'cluster', 'ab']"
+        },
+        {
+          "input": "review([(True,False,True)])",
+          "output": "['fix']"
+        },
+        {
+          "input": "review([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Check the priority when several flags are set.|||Bạn kiểm thứ tự ưu tiên khi nhiều cờ cùng bật.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def review(plans):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def review(plans):\n    results = []\n    for leak, shared, enough in plans:\n        if leak:\n            results.append('fix')\n        elif not enough:\n            results.append('observe')\n        elif shared:\n            results.append('cluster')\n        else:\n            results.append('ab')\n    return results\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first proposal calls for an immediate fix. The team can observe a small group to learn how people use shared albums. With enough independent albums, assigning whole albums can limit spillovers.</p>",
+      "solutionExplanationHtmlVi": "<p>Đề xuất đầu cần sửa ngay. Nhóm có thể quan sát một nhóm nhỏ để hiểu cách khách dùng album chung. Khi có đủ album độc lập, chia nhóm theo cả album có thể hạn chế tác động lan truyền.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "review([(True,True,False),(False,True,False),(False,True,True),(False,False,True)]) · Check the priority when several flags are set.",
+              "vi": "review([(True,True,False),(False,True,False),(False,True,True),(False,False,True)]) · Bạn kiểm thứ tự ưu tiên khi nhiều cờ cùng bật."
+            },
+            "goi": "review([(True,True,False),(False,True,False),(False,True,True),(False,False,True)])",
+            "saiSo": 1e-8,
+            "mongDoi": "['fix', 'observe', 'cluster', 'ab']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "review([(True,False,True)]) · Check the priority when several flags are set.",
+              "vi": "review([(True,False,True)]) · Bạn kiểm thứ tự ưu tiên khi nhiều cờ cùng bật."
+            },
+            "goi": "review([(True,False,True)])",
+            "saiSo": 1e-8,
+            "mongDoi": "['fix']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "review([]) · Check the priority when several flags are set.",
+              "vi": "review([]) · Bạn kiểm thứ tự ưu tiên khi nhiều cờ cùng bật."
+            },
+            "goi": "review([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Privacy fixes come first.|||Sửa lỗi riêng tư được ưu tiên."
+        },
+        {
+          "loi": "Shared albums can create spillovers.|||Album chung có thể tạo tác động lan truyền."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

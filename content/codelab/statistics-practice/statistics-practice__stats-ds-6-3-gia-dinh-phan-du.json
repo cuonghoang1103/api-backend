@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-6-3-gia-dinh-phan-du",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-6-3-gia-dinh-phan-du"
+  },
+  "exercises": [
+    {
+      "title": "A widening gap",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A mill predicts flour output in kg. At higher fitted output, the operator sees a wider spread of errors around zero.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>residuals</code>, <code>sum(residuals)</code>, <code>max(residuals[2:]) - min(residuals[2:])</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà máy xay dự báo sản lượng bột theo kg. Khi sản lượng khớp tăng, người vận hành thấy sai lệch phân tán rộng hơn quanh 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>residuals</code>, <code>sum(residuals)</code>, <code>max(residuals[2:]) - min(residuals[2:])</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the spread at each fitted level.|||Bạn so độ phân tán ở mỗi mức khớp.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fitted = [10, 10, 30, 30]\nactual = [9, 11, 25, 35]\nresiduals = [a-f for a, f in zip(actual, fitted)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fitted = [10, 10, 30, 30]\nactual = [9, 11, 25, 35]\nresiduals = [a-f for a, f in zip(actual, fitted)]\n\ndef predict():\n    return ([-1, 1, -5, 5], 0, 10)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The spread grows from 2 to 10 kg even with a zero sum. The operator can check for unequal variance on more runs. The sum alone would hide this pattern. A curve in average residuals would suggest a problem with the linear form instead.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ rộng tăng từ 2 lên 10 kg dù tổng bằng 0. Người vận hành có thể kiểm tra phương sai thay đổi trên nhiều mẻ hơn. Riêng tổng sẽ che mất dấu hiệu này. Nếu trung bình phần dư đi theo đường cong thì người vận hành cần xem lại giả định tuyến tính.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · residuals · Compare the spread at each fitted level.",
+              "vi": "predict()[0] · residuals · Bạn so độ phân tán ở mỗi mức khớp."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[-1, 1, -5, 5]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(residuals) · Compare the spread at each fitted level.",
+              "vi": "predict()[1] · sum(residuals) · Bạn so độ phân tán ở mỗi mức khớp."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · max(residuals[2:]) - min(residuals[2:]) · Compare the spread at each fitted level.",
+              "vi": "predict()[2] · max(residuals[2:]) - min(residuals[2:]) · Bạn so độ phân tán ở mỗi mức khớp."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare the spread at each fitted level.",
+              "vi": "predict() · Bạn so độ phân tán ở mỗi mức khớp."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([-1, 1, -5, 5], 0, 10)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Residuals use observed minus fitted.|||Phần dư lấy quan sát trừ giá trị khớp."
+        },
+        {
+          "loi": "The range spans both signs.|||Khoảng biến thiên trải qua cả hai dấu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Robust uncertainty",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A shipyard technician estimates a slope for weld temperature against duration. She has the weights that turn each observation into a contribution to the slope and wants an HC3 standard error.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>robust(rows)</code> in <code>main.py</code>. Independent rows contain (residual e in degrees Celsius, leverage h in [0,1), slope weight w per minute). Return the HC3 standard error in degrees per minute as a float, √Σ(w·e/(1−h))², with the square applied to each term before summing. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import robust; print(robust([(3, 0.5, 0.5), (-4, 0.5, 0.5)]))\"</code>. Expect <code>5.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kỹ thuật viên xưởng đóng tàu ước lượng hệ số dốc của nhiệt độ mối hàn theo thời gian. Chị có trọng số đóng góp của từng quan sát vào hệ số và muốn tính sai số chuẩn HC3.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>robust(rows)</code> trong <code>main.py</code>. Mỗi dòng độc lập trong rows gồm phần dư e theo độ C, đòn bẩy h trong [0,1) và trọng số w theo nghịch đảo phút. Trả sai số chuẩn HC3 kiểu float theo độ C mỗi phút, lấy căn của Σ(w·e/(1−h))², bình phương từng số hạng trước khi cộng. Rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import robust; print(robust([(3, 0.5, 0.5), (-4, 0.5, 0.5)]))\"</code>. Kết quả cần thấy là <code>5.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "robust([(3, 0.5, 0.5), (-4, 0.5, 0.5)])",
+          "output": "5.0"
+        },
+        {
+          "input": "robust([(2, 0.75, -1)])",
+          "output": "8.0"
+        },
+        {
+          "input": "robust([(0, 0, 1)])",
+          "output": "0.0"
+        }
+      ],
+      "hintsJson": [
+        "Check the denominator for the high-leverage row.|||Bạn kiểm mẫu số ở dòng có đòn bẩy cao.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def robust(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def robust(rows):\n    if not rows:\n        return None\n    variance = sum((w*e/(1-h))**2 for e, h, w in rows)\n    return variance**0.5\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The adjusted contributions are 3 and −4, giving an SE of 5. The technician can use this uncertainty with the original slope. Repeated measurements on the same batch would need a check of dependence.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai phần đóng góp sau hiệu chỉnh là 3 và −4, cho SE bằng 5. Kỹ thuật viên có thể dùng sai số này với hệ số dốc ban đầu. Nếu đo nhiều lần cùng mẻ, chị cần kiểm tra sự phụ thuộc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "robust([(3, 0.5, 0.5), (-4, 0.5, 0.5)]) · Check the denominator for the high-leverage row.",
+              "vi": "robust([(3, 0.5, 0.5), (-4, 0.5, 0.5)]) · Bạn kiểm mẫu số ở dòng có đòn bẩy cao."
+            },
+            "goi": "robust([(3, 0.5, 0.5), (-4, 0.5, 0.5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "robust([(2, 0.75, -1)]) · Check the denominator for the high-leverage row.",
+              "vi": "robust([(2, 0.75, -1)]) · Bạn kiểm mẫu số ở dòng có đòn bẩy cao."
+            },
+            "goi": "robust([(2, 0.75, -1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "robust([(0, 0, 1)]) · Check the denominator for the high-leverage row.",
+              "vi": "robust([(0, 0, 1)]) · Bạn kiểm mẫu số ở dòng có đòn bẩy cao."
+            },
+            "goi": "robust([(0, 0, 1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "robust([]) · Check the denominator for the high-leverage row.",
+              "vi": "robust([]) · Bạn kiểm mẫu số ở dòng có đòn bẩy cao."
+            },
+            "goi": "robust([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leverage changes the contribution.|||Đòn bẩy làm đổi phần đóng góp."
+        },
+        {
+          "loi": "Square the full term.|||Bạn bình phương cả số hạng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which reading moves the line?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A surveying team plans to delete the largest residual. The reviewer asks for Cook’s distance to identify which record deserves a closer look.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>influence(rows, mse, k)</code> in <code>main.py</code>. Given rows of (residual e in metres, leverage h in [0,1)), positive residual mean square mse in square metres and integer parameter count k including the intercept, return (first zero-based index with largest Cook distance, distance as float). Use D = e²·h/(k·mse·(1−h)²). Empty gives None.</li>\n  <li>Use round(D, 4) only on the selected distance.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import influence; print(influence([(3, 0.1), (1, 0.8)], 2, 2))\"</code>. Expect <code>(1, 5.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội trắc địa định xoá số đo có phần dư lớn nhất. Người duyệt yêu cầu tính khoảng cách Cook để tìm hồ sơ cần kiểm tra kỹ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>influence(rows, mse, k)</code> trong <code>main.py</code>. Với rows gồm các cặp phần dư e theo mét và đòn bẩy h trong [0,1), bình phương trung bình phần dư mse dương theo mét vuông và số tham số nguyên k kể cả hệ số chặn, trả tuple chỉ số nguyên đầu tiên tính từ 0 có khoảng cách Cook lớn nhất và khoảng cách kiểu float. Dùng D = e²·h/(k·mse·(1−h)²). Rỗng trả None.</li>\n  <li>Bạn chỉ dùng round(D, 4) cho khoảng cách đã chọn.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import influence; print(influence([(3, 0.1), (1, 0.8)], 2, 2))\"</code>. Kết quả cần thấy là <code>(1, 5.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "influence([(3, 0.1), (1, 0.8)], 2, 2)",
+          "output": "(1, 5.0)"
+        },
+        {
+          "input": "influence([(-2, 0.5), (2, 0.5)], 1, 2)",
+          "output": "(0, 4.0)"
+        },
+        {
+          "input": "influence([], 1, 2)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Compare distances before rounding or picking a tie.|||Bạn so khoảng cách trước khi làm tròn hay xử lý đồng hạng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def influence(rows, mse, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def influence(rows, mse, k):\n    if not rows:\n        return None\n    distances = [e**2*h/(k*mse*(1-h)**2) for e, h in rows]\n    largest = max(distances)\n    return distances.index(largest), round(largest, 4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The smaller residual has distance 5 because its leverage is high. The reviewer can verify that record and refit without it as a sensitivity check. A valid unusual observation may still belong in the report.</p>",
+      "solutionExplanationHtmlVi": "<p>Phần dư nhỏ hơn có khoảng cách 5 vì đòn bẩy cao. Người duyệt có thể xác minh hồ sơ ấy rồi thử khớp lại khi bỏ riêng dòng đó để kiểm độ nhạy. Một quan sát khác thường nhưng hợp lệ vẫn có thể cần giữ trong báo cáo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "influence([(3, 0.1), (1, 0.8)], 2, 2) · Compare distances before rounding or picking a tie.",
+              "vi": "influence([(3, 0.1), (1, 0.8)], 2, 2) · Bạn so khoảng cách trước khi làm tròn hay xử lý đồng hạng."
+            },
+            "goi": "influence([(3, 0.1), (1, 0.8)], 2, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 5.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "influence([(-2, 0.5), (2, 0.5)], 1, 2) · Compare distances before rounding or picking a tie.",
+              "vi": "influence([(-2, 0.5), (2, 0.5)], 1, 2) · Bạn so khoảng cách trước khi làm tròn hay xử lý đồng hạng."
+            },
+            "goi": "influence([(-2, 0.5), (2, 0.5)], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "influence([], 1, 2) · Compare distances before rounding or picking a tie.",
+              "vi": "influence([], 1, 2) · Bạn so khoảng cách trước khi làm tròn hay xử lý đồng hạng."
+            },
+            "goi": "influence([], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Residual size alone misses leverage.|||Chỉ xét độ lớn phần dư sẽ bỏ qua đòn bẩy."
+        },
+        {
+          "loi": "The leverage correction is squared.|||Hệ số hiệu chỉnh đòn bẩy cần bình phương."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

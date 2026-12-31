@@ -1,0 +1,448 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-5-6-phi-tham-so",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-5-6-phi-tham-so"
+  },
+  "exercises": [
+    {
+      "title": "A late delivery",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>Two independent routes have delivery times in hours. To compare route A with B, each longer A time scores one win and each tie scores half.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(scores)</code>, <code>round(sum(scores) / len(scores), 3)</code>, <code>sum(x &gt; y for x in [2, 3, 300] for y in b)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai tuyến độc lập có thời gian giao hàng tính bằng giờ. Khi so tuyến A với B, mỗi lần A lâu hơn được 1 điểm, còn bằng nhau được 0,5 điểm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(scores)</code>, <code>round(sum(scores) / len(scores), 3)</code>, <code>sum(x &gt; y for x in [2, 3, 300] for y in b)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count wins before changing the longest time.|||Bạn đếm số lần thắng trước khi đổi thời gian dài nhất.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a, b = [2, 3, 30], [2, 4]\nscores = [int(x > y) + 0.5 * (x == y) for x in a for y in b]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a, b = [2, 3, 30], [2, 4]\nscores = [int(x > y) + 0.5 * (x == y) for x in a for y in b]\n\ndef predict():\n    return (3.5, 0.583, 3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The Mann–Whitney U score is 3.5 out of 6. The dispatcher can report that A tends to take longer in this sample. A larger delay on the last trip changes the mean while leaving the ranks intact.</p>",
+      "solutionExplanationHtmlVi": "<p>Thống kê U Mann–Whitney là 3,5 trên 6. Điều phối viên có thể báo tuyến A có xu hướng lâu hơn trong mẫu này. Chuyến cuối trễ thêm sẽ đổi trung bình mà vẫn giữ nguyên thứ hạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(scores) · Count wins before changing the longest time.",
+              "vi": "predict()[0] · sum(scores) · Bạn đếm số lần thắng trước khi đổi thời gian dài nhất."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "3.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(sum(scores) / len(scores), 3) · Count wins before changing the longest time.",
+              "vi": "predict()[1] · round(sum(scores) / len(scores), 3) · Bạn đếm số lần thắng trước khi đổi thời gian dài nhất."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.583"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(x > y for x in [2, 3, 300] for y in b) · Count wins before changing the longest time.",
+              "vi": "predict()[2] · sum(x > y for x in [2, 3, 300] for y in b) · Bạn đếm số lần thắng trước khi đổi thời gian dài nhất."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count wins before changing the longest time.",
+              "vi": "predict() · Bạn đếm số lần thắng trước khi đổi thời gian dài nhất."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.5, 0.583, 3)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Ties earn half a point.|||Đồng hạng được nửa điểm."
+        },
+        {
+          "loi": "Use all cross-route pairs.|||Bạn tính mọi cặp giữa hai tuyến."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Signed ranks",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A typing tutor measures each learner’s change in words per minute. She wants a Wilcoxon signed-rank summary before testing symmetry around zero.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>signed(changes)</code> in <code>main.py</code>. Given a list of signed changes, drop zeros and rank absolute values from 1 upwards, averaging occupied ranks for ties. Return (positive rank sum, negative rank sum as a positive magnitude, smaller sum) as floats. Empty or all zeros gives three 0.0 values.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import signed; print(signed([0, -2, 2, 5]))\"</code>. Expect <code>(4.5, 1.5, 1.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Gia sư đánh máy đo mức đổi số từ mỗi phút của từng học viên. Chị cần tóm tắt hạng có dấu Wilcoxon trước khi kiểm định tính đối xứng quanh 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>signed(changes)</code> trong <code>main.py</code>. Danh sách changes chứa các mức đổi có dấu. Bỏ số 0 rồi xếp trị tuyệt đối tăng dần từ hạng 1, lấy trung bình các hạng bị chiếm khi bằng nhau. Trả tuple float gồm tổng hạng dương, độ lớn tổng hạng âm và tổng nhỏ hơn. Rỗng hoặc toàn 0 trả 3 giá trị 0,0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import signed; print(signed([0, -2, 2, 5]))\"</code>. Kết quả cần thấy là <code>(4.5, 1.5, 1.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "signed([0, -2, 2, 5])",
+          "output": "(4.5, 1.5, 1.5)"
+        },
+        {
+          "input": "signed([-1, -3])",
+          "output": "(0.0, 3.0, 0.0)"
+        },
+        {
+          "input": "signed([])",
+          "output": "(0.0, 0.0, 0.0)"
+        }
+      ],
+      "hintsJson": [
+        "The two changes of size 2 share ranks 1 and 2.|||Hai mức đổi có độ lớn 2 cùng chia hạng 1 và 2.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def signed(changes):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def signed(changes):\n    sizes = sorted(abs(x) for x in changes if x)\n    pos = neg = 0.0\n    for x in changes:\n        if x == 0:\n            continue\n        size = abs(x)\n        rank = sizes.index(size) + (sizes.count(size) + 1) / 2\n        if x > 0:\n            pos += rank\n        else:\n            neg += rank\n    return pos, neg, min(pos, neg)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The positive ranks total 4.5 against 1.5. The tutor can see which direction dominates the sample. She needs a reference distribution before claiming a systematic change.</p>",
+      "solutionExplanationHtmlVi": "<p>Tổng hạng dương là 4,5 so với 1,5. Gia sư thấy chiều nào nổi trội trong mẫu. Chị cần phân phối tham chiếu trước khi kết luận có thay đổi hệ thống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signed([0, -2, 2, 5]) · The two changes of size 2 share ranks 1 and 2.",
+              "vi": "signed([0, -2, 2, 5]) · Hai mức đổi có độ lớn 2 cùng chia hạng 1 và 2."
+            },
+            "goi": "signed([0, -2, 2, 5])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.5, 1.5, 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signed([-1, -3]) · The two changes of size 2 share ranks 1 and 2.",
+              "vi": "signed([-1, -3]) · Hai mức đổi có độ lớn 2 cùng chia hạng 1 và 2."
+            },
+            "goi": "signed([-1, -3])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 3.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signed([]) · The two changes of size 2 share ranks 1 and 2.",
+              "vi": "signed([]) · Hai mức đổi có độ lớn 2 cùng chia hạng 1 và 2."
+            },
+            "goi": "signed([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Zeros must leave before ranking.|||Cần bỏ số 0 trước khi xếp hạng."
+        },
+        {
+          "loi": "Ties share their ranks.|||Các giá trị bằng nhau chia đều hạng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Three repair teams",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An elevator firm compares independent teams by repair duration. A report ranks each team separately, hiding differences across teams.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>ranks(groups)</code> in <code>main.py</code>. Groups is a list of lists of distinct times in minutes across all teams. Return None if fewer than two groups or any group is empty. Rank all N times together from 1, shortest first. Return (list of integer rank sums, Kruskal–Wallis H as float), with H = 12·Σ(R²/n)/(N·(N+1)) − 3·(N+1), using each group’s rank sum R and size n.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import ranks; print(ranks([[1, 2], [3, 4], [5, 6]]))\"</code>. Expect <code>([3, 7, 11], 4.571428571428571)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đơn vị bảo trì thang máy so thời gian sửa của các đội độc lập. Báo cáo xếp hạng riêng từng đội nên che mất khác biệt giữa các đội.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>ranks(groups)</code> trong <code>main.py</code>. groups là danh sách các danh sách thời gian theo phút, mọi giá trị đều khác nhau. Dưới 2 nhóm hoặc có nhóm rỗng trả None. Xếp chung N thời gian từ hạng 1, ngắn nhất trước. Trả tuple gồm danh sách tổng hạng nguyên theo thứ tự nhóm và H Kruskal–Wallis kiểu float. Dùng H = 12·Σ(R²/n)/(N·(N+1)) − 3·(N+1) với tổng hạng R và cỡ n từng nhóm.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import ranks; print(ranks([[1, 2], [3, 4], [5, 6]]))\"</code>. Kết quả cần thấy là <code>([3, 7, 11], 4.571428571428571)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "ranks([[1, 2], [3, 4], [5, 6]])",
+          "output": "([3, 7, 11], 4.571428571428571)"
+        },
+        {
+          "input": "ranks([[1, 4], [2, 3]])",
+          "output": "([5, 5], 0.0)"
+        },
+        {
+          "input": "ranks([[1], []])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Check that the ranks sum to N·(N+1)/2.|||Bạn kiểm tổng hạng có bằng N·(N+1)/2.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ranks(groups):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ranks(groups):\n    if len(groups) < 2 or any(not g for g in groups):\n        return None\n    times = sorted(t for g in groups for t in g)\n    N = len(times)\n    sums = [sum(times.index(t)+1 for t in g) for g in groups]\n    total = sum(r*r/len(g) for r, g in zip(sums, groups))\n    return sums, (12*total - 3*N*(N+1)**2)/(N*(N+1))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The teams occupy separate parts of the ranking, giving H near 4.57. The firm can check whether the teams handle jobs of similar difficulty. The statistic alone gives no estimate of minutes saved.</p>",
+      "solutionExplanationHtmlVi": "<p>Các đội chiếm những đoạn riêng trong bảng hạng nên H gần 4,57. Đơn vị bảo trì có thể kiểm tra độ khó công việc giữa các đội. Riêng thống kê này chưa cho biết số phút tiết kiệm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ranks([[1, 2], [3, 4], [5, 6]]) · Check that the ranks sum to N·(N+1)/2.",
+              "vi": "ranks([[1, 2], [3, 4], [5, 6]]) · Bạn kiểm tổng hạng có bằng N·(N+1)/2."
+            },
+            "goi": "ranks([[1, 2], [3, 4], [5, 6]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3, 7, 11], 4.571428571428571)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ranks([[1, 4], [2, 3]]) · Check that the ranks sum to N·(N+1)/2.",
+              "vi": "ranks([[1, 4], [2, 3]]) · Bạn kiểm tổng hạng có bằng N·(N+1)/2."
+            },
+            "goi": "ranks([[1, 4], [2, 3]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([5, 5], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ranks([[1], []]) · Check that the ranks sum to N·(N+1)/2.",
+              "vi": "ranks([[1], []]) · Bạn kiểm tổng hạng có bằng N·(N+1)/2."
+            },
+            "goi": "ranks([[1], []])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ranks([]) · Check that the ranks sum to N·(N+1)/2.",
+              "vi": "ranks([]) · Bạn kiểm tổng hạng có bằng N·(N+1)/2."
+            },
+            "goi": "ranks([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Ranks must be pooled.|||Cần xếp hạng chung."
+        },
+        {
+          "loi": "Use each group size.|||Dùng cỡ từng nhóm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A trial at the recycling yard",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A recycling yard randomly assigns small batches to two sorting methods. One batch took unusually long, so the supervisor wants both a mean comparison and a rank summary before changing the schedule.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>trial(a, b)</code> in <code>main.py</code>. Lists a and b contain integer minutes, at most 12 batches in total. Return None if either group is empty. Return (mean A minus B in minutes, A win fraction, exact two-sided permutation p, reject, meets target) as three floats and two bools. Count A taking longer as a win and ties as half over all cross-group pairs. Under no effect on any batch enumerate all choices of len(a) positions for A, including the observed one. Use the fraction of absolute mean gaps at least as large as observed. The yard also checks a second outcome. Use Bonferroni for the two planned tests at family level 0.05, rejecting here at p ≤ 0.025. The target is A saving at least 2 minutes on average.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import trial; print(trial([1, 1, 1, 1], [4, 4, 4, 4]))\"</code>. Expect <code>(-3.0, 0.0, 0.02857142857142857, False, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bãi tái chế chia ngẫu nhiên các lô nhỏ cho hai cách phân loại. Một lô mất nhiều thời gian bất thường nên quản đốc muốn xem cả hiệu trung bình lẫn tóm tắt hạng trước khi đổi lịch.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>trial(a, b)</code> trong <code>main.py</code>. Hai danh sách a, b chứa số phút nguyên, tổng cộng tối đa 12 lô. Thiếu một nhóm trả None. Trả tuple gồm hiệu trung bình A trừ B theo phút, tỷ lệ thắng của A, p hoán vị chính xác hai phía, cờ bác bỏ và cờ đạt mục tiêu, lần lượt là 3 float và 2 bool. Tính A lâu hơn là thắng, bằng nhau được nửa điểm trên mọi cặp khác nhóm. Dưới giả thuyết cách phân loại giữ nguyên thời gian từng lô, liệt kê mọi cách chọn len(a) vị trí cho A, kể cả cách quan sát. Tính tỷ lệ hiệu trung bình có trị tuyệt đối từ mức quan sát trở lên. Bãi còn kiểm thêm một kết quả khác. Dùng Bonferroni cho 2 phép kiểm đã định trước ở mức 0,05 cả họ, bác bỏ ở đây khi p ≤ 0,025. Mục tiêu là A tiết kiệm trung bình ít nhất 2 phút.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import trial; print(trial([1, 1, 1, 1], [4, 4, 4, 4]))\"</code>. Kết quả cần thấy là <code>(-3.0, 0.0, 0.02857142857142857, False, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "trial([1, 1, 1, 1], [4, 4, 4, 4])",
+          "output": "(-3.0, 0.0, 0.02857142857142857, False, True)"
+        },
+        {
+          "input": "trial([1, 3], [3, 5])",
+          "output": "(-2.0, 0.125, 0.6666666666666666, False, True)"
+        },
+        {
+          "input": "trial([8], [1, 2])",
+          "output": "(6.5, 1.0, 0.3333333333333333, False, False)"
+        }
+      ],
+      "hintsJson": [
+        "Multiply the gap by both group sizes to compare integers without rounding.|||Bạn nhân hiệu với tích hai cỡ nhóm để so số nguyên mà không cần làm tròn.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def trial(a, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def trial(a, b):\n    from itertools import combinations\n    if not a or not b:\n        return None\n    n, m = len(a), len(b)\n    all_times = a + b\n    total = sum(all_times)\n    def score(s):\n        return s*m - (total-s)*n\n    observed = score(sum(a))\n    scores = [score(sum(group)) for group in combinations(all_times, n)]\n    p = sum(abs(x) >= abs(observed) for x in scores) / len(scores)\n    wins = sum((x > y) + 0.5*(x == y) for x in a for y in b)\n    return observed/(n*m), wins/(n*m), p, p <= 0.025, observed <= -2*n*m\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two of 70 assignments reach the first gap in magnitude. The supervisor sees a three-minute saving but p exceeds 0.025. The yard needs more evidence before changing the schedule.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 trong 70 cách chia đạt độ lớn của hiệu đầu. Quản đốc thấy mức tiết kiệm 3 phút nhưng p vượt 0,025. Bãi cần thêm bằng chứng trước khi đổi lịch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trial([1, 1, 1, 1], [4, 4, 4, 4]) · Multiply the gap by both group sizes to compare integers without rounding.",
+              "vi": "trial([1, 1, 1, 1], [4, 4, 4, 4]) · Bạn nhân hiệu với tích hai cỡ nhóm để so số nguyên mà không cần làm tròn."
+            },
+            "goi": "trial([1, 1, 1, 1], [4, 4, 4, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-3.0, 0.0, 0.02857142857142857, False, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trial([1, 3], [3, 5]) · Multiply the gap by both group sizes to compare integers without rounding.",
+              "vi": "trial([1, 3], [3, 5]) · Bạn nhân hiệu với tích hai cỡ nhóm để so số nguyên mà không cần làm tròn."
+            },
+            "goi": "trial([1, 3], [3, 5])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-2.0, 0.125, 0.6666666666666666, False, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trial([8], [1, 2]) · Multiply the gap by both group sizes to compare integers without rounding.",
+              "vi": "trial([8], [1, 2]) · Bạn nhân hiệu với tích hai cỡ nhóm để so số nguyên mà không cần làm tròn."
+            },
+            "goi": "trial([8], [1, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(6.5, 1.0, 0.3333333333333333, False, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trial([], [1]) · Multiply the gap by both group sizes to compare integers without rounding.",
+              "vi": "trial([], [1]) · Bạn nhân hiệu với tích hai cỡ nhóm để so số nguyên mà không cần làm tròn."
+            },
+            "goi": "trial([], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The family has two tests.|||Cả họ có 2 phép kiểm."
+        },
+        {
+          "loi": "One tail misses changes in the opposite direction.|||Một phía bỏ sót thay đổi ngược chiều."
+        },
+        {
+          "loi": "Ties affect the win rate.|||Đồng hạng ảnh hưởng tỷ lệ thắng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

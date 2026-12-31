@@ -60,6 +60,9 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 2() { return dich('Phân tích khám phá dữ liệu (EDA)', 'Exploratory data analysis (EDA)'); },
     get 3() { return dich('Trực quan hoá không nói dối', 'Visualization that does not lie'); },
     get 4() { return dich('Lấy mẫu, bootstrap và khoảng tin cậy', 'Sampling, the bootstrap and confidence intervals'); },
+    get 5() { return dich('Kiểm định giả thuyết cho đúng', 'Hypothesis testing done right'); },
+    get 6() { return dich('Hồi quy để giải thích', 'Regression for explanation'); },
+    get 8() { return dich('A/B test và thí nghiệm trực tuyến', 'A/B testing and online experiments'); },
   },
   'fastapi-practice': {
     get 0() { return dich('Vì sao FastAPI', 'Why FastAPI'); },

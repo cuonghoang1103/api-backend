@@ -1,0 +1,345 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-8-4-nang-cao",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-8-4-nang-cao"
+  },
+  "exercises": [
+    {
+      "title": "Three review dates",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A news app sets three review dates for its paywall. The team splits a 5% false alarm budget across two-sided tests of equal conversion rates and stops at the first crossing. A separate sequential design tracks an e-process with a stop threshold of 20 at any time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>max(e) &gt;= 20</code>, <code>p[0] &lt;= limits[0]</code>, <code>next(i for i, (v, a) in enumerate(zip(p, limits), 1) if v &lt;= a)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng đọc tin đặt 3 ngày xét kết quả cho trang thu phí. Nhóm chia ngân sách báo động giả 5 % cho các phép kiểm hai phía về tỷ lệ mua bằng nhau và dừng ở lần đầu chạm ngưỡng. Một thiết kế tuần tự riêng theo dõi quá trình e, cho phép dừng bất cứ khi nào chỉ số đạt 20.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>max(e) &gt;= 20</code>, <code>p[0] &lt;= limits[0]</code>, <code>next(i for i, (v, a) in enumerate(zip(p, limits), 1) if v &lt;= a)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use each date’s own cutoff and check the whole e-process path.|||Bạn dùng ngưỡng riêng của từng ngày xét và kiểm cả chuỗi giá trị e.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "limits = [0.005, 0.015, 0.03]\np = [0.04, 0.014, 0.02]\ne = [3, 12, 21, 9]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "limits = [0.005, 0.015, 0.03]\np = [0.04, 0.014, 0.02]\ne = [3, 12, 21, 9]\n\ndef predict():\n    return (True, False, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The e-process reaches 21 before falling back. The second planned look crosses its own cutoff. The team can stop there under this plan. The first p-value would have triggered a premature decision under the full 5% cutoff.</p>",
+      "solutionExplanationHtmlVi": "<p>Quá trình e đạt 21 rồi giảm trở lại. Lần xem thứ 2 theo lịch vượt ngưỡng được cấp. Nhóm có thể dừng ở đó theo kế hoạch. Nếu dùng cả mức 5 % ngay lần đầu, nhóm sẽ quyết định quá sớm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · max(e) >= 20 · Use each date’s own cutoff and check the whole e-process path.",
+              "vi": "predict()[0] · max(e) >= 20 · Bạn dùng ngưỡng riêng của từng ngày xét và kiểm cả chuỗi giá trị e."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · p[0] <= limits[0] · Use each date’s own cutoff and check the whole e-process path.",
+              "vi": "predict()[1] · p[0] <= limits[0] · Bạn dùng ngưỡng riêng của từng ngày xét và kiểm cả chuỗi giá trị e."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · next(i for i, (v, a) in enumerate(zip(p, limits), 1) if v <= a) · Use each date’s own cutoff and check the whole e-process path.",
+              "vi": "predict()[2] · next(i for i, (v, a) in enumerate(zip(p, limits), 1) if v <= a) · Bạn dùng ngưỡng riêng của từng ngày xét và kiểm cả chuỗi giá trị e."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use each date’s own cutoff and check the whole e-process path.",
+              "vi": "predict() · Bạn dùng ngưỡng riêng của từng ngày xét và kiểm cả chuỗi giá trị e."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, False, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An earlier crossing still counts.|||Lần chạm ngưỡng trước đó vẫn được tính."
+        },
+        {
+          "loi": "The first look gets only part of the budget.|||Lần xem đầu chỉ nhận một phần ngân sách."
+        },
+        {
+          "loi": "Dates start at one.|||Các ngày xét được đánh số từ 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Use last month’s cooking time",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A recipe app measures minutes spent cooking with its guide. The analyst uses each cook’s pre-test time to reduce noise in the outcome.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cuped(rows)</code> in <code>main.py</code>. Rows are pairs (pre-test minutes x, post-test minutes y). Return (theta as float, list of adjusted minutes as floats in input order). With pooled means X and Y use theta = Σ((x−X)·(y−Y))/Σ((x−X)²) and adjusted y = y−theta·(x−X). If all x coincide use theta = 0. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cuped; print(cuped([(1, 3), (3, 7)]))\"</code>. Expect <code>(2.0, [5.0, 5.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng công thức đo số phút nấu ăn theo hướng dẫn. Người phân tích dùng thời gian trước thử nghiệm của từng người để giảm nhiễu trong kết quả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cuped(rows)</code> trong <code>main.py</code>. Mỗi dòng rows là cặp số phút x trước thử nghiệm và y sau thử nghiệm. Trả tuple theta kiểu float và danh sách số phút đã hiệu chỉnh kiểu float theo thứ tự gốc. Dùng trung bình gộp X, Y để tính theta = Σ((x−X)·(y−Y))/Σ((x−X)²) và y hiệu chỉnh = y−theta·(x−X). Nếu mọi x bằng nhau dùng theta = 0. Rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cuped; print(cuped([(1, 3), (3, 7)]))\"</code>. Kết quả cần thấy là <code>(2.0, [5.0, 5.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cuped([(1, 3), (3, 7)])",
+          "output": "(2.0, [5.0, 5.0])"
+        },
+        {
+          "input": "cuped([(4, 1), (4, 3)])",
+          "output": "(0.0, [1.0, 3.0])"
+        },
+        {
+          "input": "cuped([(0, 2), (1, 6), (2, 4)])",
+          "output": "(1.0, [3.0, 6.0, 3.0])"
+        }
+      ],
+      "hintsJson": [
+        "The adjustment should preserve the pooled mean.|||Hiệu chỉnh cần giữ nguyên trung bình gộp.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cuped(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cuped(rows):\n    if not rows:\n        return None\n    X = sum(x for x, y in rows)/len(rows)\n    Y = sum(y for x, y in rows)/len(rows)\n    ss = sum((x-X)**2 for x, y in rows)\n    theta = sum((x-X)*(y-Y) for x, y in rows)/ss if ss else 0.0\n    return theta, [y-theta*(x-X) for x, y in rows]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both adjusted values are five minutes in the first sample. The analyst can see how pre-test history explains the original spread. A feature measured after assignment could remove part of the effect itself.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai giá trị hiệu chỉnh ở mẫu đầu đều bằng 5 phút. Người phân tích thấy lịch sử trước thử nghiệm giải thích độ phân tán ban đầu thế nào. Dùng biến đo sau khi chia nhóm có thể loại mất một phần hiệu ứng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cuped([(1, 3), (3, 7)]) · The adjustment should preserve the pooled mean.",
+              "vi": "cuped([(1, 3), (3, 7)]) · Hiệu chỉnh cần giữ nguyên trung bình gộp."
+            },
+            "goi": "cuped([(1, 3), (3, 7)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, [5.0, 5.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cuped([(4, 1), (4, 3)]) · The adjustment should preserve the pooled mean.",
+              "vi": "cuped([(4, 1), (4, 3)]) · Hiệu chỉnh cần giữ nguyên trung bình gộp."
+            },
+            "goi": "cuped([(4, 1), (4, 3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, [1.0, 3.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cuped([(0, 2), (1, 6), (2, 4)]) · The adjustment should preserve the pooled mean.",
+              "vi": "cuped([(0, 2), (1, 6), (2, 4)]) · Hiệu chỉnh cần giữ nguyên trung bình gộp."
+            },
+            "goi": "cuped([(0, 2), (1, 6), (2, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, [3.0, 6.0, 3.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cuped([]) · The adjustment should preserve the pooled mean.",
+              "vi": "cuped([]) · Hiệu chỉnh cần giữ nguyên trung bình gộp."
+            },
+            "goi": "cuped([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Center the pre-test values.|||Bạn đưa giá trị trước thử nghiệm về quanh tâm."
+        },
+        {
+          "loi": "Use pre-test variance in the denominator.|||Mẫu số dùng phương sai trước thử nghiệm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Exploration at the kiosk",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A snack kiosk wants more sales today and uses a bandit to favour the best offer so far. The manager wants to know how often each offer will appear.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>allocation(scores, epsilon)</code> in <code>main.py</code>. Scores is a list of estimated sales rates, epsilon a probability from 0 to 1. Return a list of float selection probabilities in order. With probability epsilon explore uniformly among all offers, including the leader. Otherwise choose the first maximum. Empty gives [].</li>\n  <li>Round final probabilities with round(x, 4).</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import allocation; print(allocation([0.1, 0.4, 0.3], 0.3))\"</code>. Expect <code>[0.1, 0.8, 0.1]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy bán đồ ăn nhẹ muốn tăng doanh số trong ngày nên dùng bandit ưu tiên ưu đãi đang dẫn đầu. Quản lý muốn biết mỗi ưu đãi sẽ xuất hiện thường xuyên đến đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>allocation(scores, epsilon)</code> trong <code>main.py</code>. scores là danh sách tỷ lệ bán ước tính, epsilon là xác suất từ 0 đến 1. Trả danh sách xác suất chọn kiểu float theo thứ tự. Với xác suất epsilon, khám phá bằng cách chọn đều trong mọi ưu đãi, kể cả phương án dẫn đầu. Trường hợp còn lại chọn vị trí đầu tiên đạt mức cao nhất. Rỗng trả [].</li>\n  <li>Bạn làm tròn xác suất cuối bằng round(x, 4).</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import allocation; print(allocation([0.1, 0.4, 0.3], 0.3))\"</code>. Kết quả cần thấy là <code>[0.1, 0.8, 0.1]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "allocation([0.1, 0.4, 0.3], 0.3)",
+          "output": "[0.1, 0.8, 0.1]"
+        },
+        {
+          "input": "allocation([0.5, 0.5], 0.5)",
+          "output": "[0.75, 0.25]"
+        },
+        {
+          "input": "allocation([0.5], 0.5)",
+          "output": "[1.0]"
+        }
+      ],
+      "hintsJson": [
+        "Check that the probabilities sum to one.|||Bạn kiểm tổng xác suất bằng 1.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def allocation(scores, epsilon):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def allocation(scores, epsilon):\n    if not scores:\n        return []\n    leader = scores.index(max(scores))\n    share = epsilon / len(scores)\n    return [round(share + (1-epsilon if i == leader else 0), 4) for i in range(len(scores))]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The leader gets 80% of traffic in the first case. The kiosk can favour a promising offer while still learning about others. A fixed randomized split would simplify estimating a long-term effect.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ca đầu, phương án dẫn đầu nhận 80 % lượt khách. Máy có thể ưu tiên ưu đãi triển vọng mà vẫn tìm hiểu các phương án khác. Chia ngẫu nhiên theo tỷ lệ cố định sẽ giúp ước lượng hiệu ứng dài hạn dễ hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "allocation([0.1, 0.4, 0.3], 0.3) · Check that the probabilities sum to one.",
+              "vi": "allocation([0.1, 0.4, 0.3], 0.3) · Bạn kiểm tổng xác suất bằng 1."
+            },
+            "goi": "allocation([0.1, 0.4, 0.3], 0.3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.1, 0.8, 0.1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "allocation([0.5, 0.5], 0.5) · Check that the probabilities sum to one.",
+              "vi": "allocation([0.5, 0.5], 0.5) · Bạn kiểm tổng xác suất bằng 1."
+            },
+            "goi": "allocation([0.5, 0.5], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.75, 0.25]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "allocation([0.5], 0.5) · Check that the probabilities sum to one.",
+              "vi": "allocation([0.5], 0.5) · Bạn kiểm tổng xác suất bằng 1."
+            },
+            "goi": "allocation([0.5], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "allocation([], 0.2) · Check that the probabilities sum to one.",
+              "vi": "allocation([], 0.2) · Bạn kiểm tổng xác suất bằng 1."
+            },
+            "goi": "allocation([], 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The leader also gets exploration traffic.|||Phương án dẫn đầu cũng nhận lượt khám phá."
+        },
+        {
+          "loi": "Ties go to the first maximum.|||Đồng hạng chọn vị trí đầu tiên."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

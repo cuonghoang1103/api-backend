@@ -1,0 +1,448 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-8-5-tu-dung",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-8-5-tu-dung"
+  },
+  "exercises": [
+    {
+      "title": "An account comes back",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A museum app assigns an audio guide by account. The service uses the first byte of SHA-256 on the UTF-8 string experiment:account, assigning A below 128 and B otherwise.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>group(\"audio\", 2)</code>, <code>group(\"audio\", 2) == group(\"audio\", 3)</code>, <code>group(\"guide\", 2)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng bảo tàng chia phiên bản thuyết minh theo tài khoản. Dịch vụ lấy byte đầu của SHA-256 trên chuỗi UTF-8 tên thí nghiệm:mã tài khoản, gán A nếu dưới 128 và B trong trường hợp còn lại.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>group(\"audio\", 2)</code>, <code>group(\"audio\", 2) == group(\"audio\", 3)</code>, <code>group(\"guide\", 2)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check the name as well as the account number.|||Bạn kiểm cả tên thí nghiệm lẫn mã tài khoản.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from hashlib import sha256\ndef group(test, user):\n    value = sha256(f\"{test}:{user}\".encode()).digest()[0]\n    return \"A\" if value < 128 else \"B\"\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from hashlib import sha256\ndef group(test, user):\n    value = sha256(f\"{test}:{user}\".encode()).digest()[0]\n    return \"A\" if value < 128 else \"B\"\n\ndef predict():\n    return ('B', False, 'A')\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first byte is 173 for audio:2 and 54 for guide:2. The museum can keep the same guide on repeat visits within a trial. A new experiment can assign the same person differently.</p>",
+      "solutionExplanationHtmlVi": "<p>Byte đầu là 173 với audio:2 và 54 với guide:2. Bảo tàng có thể giữ nguyên bản thuyết minh khi khách quay lại trong cùng đợt thử. Đợt mới có thể chia người ấy sang nhóm khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · group(\"audio\", 2) · Check the name as well as the account number.",
+              "vi": "predict()[0] · group(\"audio\", 2) · Bạn kiểm cả tên thí nghiệm lẫn mã tài khoản."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "'B'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · group(\"audio\", 2) == group(\"audio\", 3) · Check the name as well as the account number.",
+              "vi": "predict()[1] · group(\"audio\", 2) == group(\"audio\", 3) · Bạn kiểm cả tên thí nghiệm lẫn mã tài khoản."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · group(\"guide\", 2) · Check the name as well as the account number.",
+              "vi": "predict()[2] · group(\"guide\", 2) · Bạn kiểm cả tên thí nghiệm lẫn mã tài khoản."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "'A'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the name as well as the account number.",
+              "vi": "predict() · Bạn kiểm cả tên thí nghiệm lẫn mã tài khoản."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "('B', False, 'A')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The byte for audio:2 is above the midpoint.|||Byte của audio:2 nằm trên điểm giữa."
+        },
+        {
+          "loi": "Different accounts can get different guides.|||Hai tài khoản có thể nhận bản thuyết minh khác nhau."
+        },
+        {
+          "loi": "The experiment name is part of the key.|||Tên thí nghiệm là một phần của khoá."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One row per reader",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An ebook store sees six joined rows for a reader with two views and three purchases. The analyst prepares a table for a left join from assignments.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>readers(assigned, views, buys)</code> in <code>main.py</code>. Assigned is a list of distinct integer reader IDs. Views and buys are lists of IDs with repeats from complete logs for the same window. Return a list in assignment order of tuples (ID as int, viewed as bool, bought as bool). Ignore unknown IDs and keep readers with no events. Empty assignments gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import readers; print(readers([3, 2, 1], [2, 2, 4], [2, 2, 2, 1]))\"</code>. Expect <code>[(3, False, False), (2, True, True), (1, False, True)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cửa hàng sách điện tử thấy 6 dòng sau khi nối dữ liệu của độc giả có 2 lượt xem và 3 lượt mua. Người phân tích chuẩn bị bảng để nối trái từ danh sách chia nhóm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>readers(assigned, views, buys)</code> trong <code>main.py</code>. assigned là danh sách mã độc giả nguyên riêng biệt. views và buys là danh sách mã có thể lặp từ nhật ký đầy đủ trong cùng cửa sổ. Trả danh sách theo thứ tự chia nhóm gồm tuple mã int, cờ đã xem và cờ đã mua kiểu bool. Bỏ mã lạ và giữ độc giả không có sự kiện. assigned rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import readers; print(readers([3, 2, 1], [2, 2, 4], [2, 2, 2, 1]))\"</code>. Kết quả cần thấy là <code>[(3, False, False), (2, True, True), (1, False, True)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "readers([3, 2, 1], [2, 2, 4], [2, 2, 2, 1])",
+          "output": "[(3, False, False), (2, True, True), (1, False, True)]"
+        },
+        {
+          "input": "readers([5], [], [])",
+          "output": "[(5, False, False)]"
+        },
+        {
+          "input": "readers([], [1], [1])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Collapse repeated events separately before joining.|||Bạn gộp sự kiện lặp riêng từng bảng trước khi nối.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def readers(assigned, views, buys):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def readers(assigned, views, buys):\n    seen = set(views)\n    paid = set(buys)\n    return [(i, i in seen, i in paid) for i in assigned]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first report keeps three readers, with one viewer and two buyers. The store can report two buyers out of three assigned readers. The purchase without a view deserves a check of other paths to checkout.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo đầu giữ 3 độc giả, trong đó có 1 người xem và 2 người mua. Cửa hàng có thể báo 2 người mua trên 3 người đã chia nhóm. Ca mua mà chưa xem gợi ý kiểm tra các đường thanh toán khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readers([3, 2, 1], [2, 2, 4], [2, 2, 2, 1]) · Collapse repeated events separately before joining.",
+              "vi": "readers([3, 2, 1], [2, 2, 4], [2, 2, 2, 1]) · Bạn gộp sự kiện lặp riêng từng bảng trước khi nối."
+            },
+            "goi": "readers([3, 2, 1], [2, 2, 4], [2, 2, 2, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(3, False, False), (2, True, True), (1, False, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readers([5], [], []) · Collapse repeated events separately before joining.",
+              "vi": "readers([5], [], []) · Bạn gộp sự kiện lặp riêng từng bảng trước khi nối."
+            },
+            "goi": "readers([5], [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(5, False, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readers([], [1], [1]) · Collapse repeated events separately before joining.",
+              "vi": "readers([], [1], [1]) · Bạn gộp sự kiện lặp riêng từng bảng trước khi nối."
+            },
+            "goi": "readers([], [1], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A left join keeps all assigned readers.|||Nối trái giữ mọi độc giả đã chia nhóm."
+        },
+        {
+          "loi": "A purchase can occur without a view.|||Có thể mua dù chưa xem."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Is the log complete?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A fairground ticket kiosk repeats some scan events when offline. The analyst needs a count of confirmed entries and a separate count of unknown outcomes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>coverage(tickets, events, complete)</code> in <code>main.py</code>. Tickets lists distinct integer IDs. Events lists (event ID, ticket ID) integer pairs, with repeats always identical. Complete is a bool for full log coverage. Return three int counts of assigned tickets with an entry, confirmed no entry, and unknown status. Ignore unassigned IDs. With incomplete coverage, tickets with no scan are unknown. Empty tickets gives three zeros.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import coverage; print(coverage([1,2,3], [(9,1),(9,1),(10,1),(11,8)], False))\"</code>. Expect <code>(1, 0, 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy quét vé ở hội chợ ghi lặp vài sự kiện khi mất mạng. Người phân tích cần đếm lượt vào đã xác nhận và đếm riêng kết quả chưa biết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>coverage(tickets, events, complete)</code> trong <code>main.py</code>. tickets liệt kê mã vé nguyên riêng biệt. events chứa các cặp số nguyên mã sự kiện và mã vé, các lần lặp luôn giống hệt nhau. complete là cờ bool cho biết nhật ký đầy đủ. Trả tuple 3 số nguyên đếm vé đã chia có lượt vào, xác nhận chưa vào và chưa rõ trạng thái. Bỏ mã chưa chia. Khi nhật ký thiếu, vé chưa thấy quét có trạng thái chưa rõ. tickets rỗng trả 3 số 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import coverage; print(coverage([1,2,3], [(9,1),(9,1),(10,1),(11,8)], False))\"</code>. Kết quả cần thấy là <code>(1, 0, 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "coverage([1,2,3], [(9,1),(9,1),(10,1),(11,8)], False)",
+          "output": "(1, 0, 2)"
+        },
+        {
+          "input": "coverage([1,2], [(8,2)], True)",
+          "output": "(1, 1, 0)"
+        },
+        {
+          "input": "coverage([], [(9,1)], False)",
+          "output": "(0, 0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Check coverage before classifying silent tickets.|||Bạn kiểm độ phủ trước khi phân loại vé chưa thấy quét.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def coverage(tickets, events, complete):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def coverage(tickets, events, complete):\n    entered = {ticket for event, ticket in events}\n    count = sum(t in entered for t in tickets)\n    missing = len(tickets)-count\n    return count, missing if complete else 0, 0 if complete else missing\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first log confirms one entry and leaves two unknown. The operator needs the missing records before reporting a final rate. Counting every scan would inflate attendance.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhật ký đầu xác nhận 1 vé đã vào và còn 2 vé chưa rõ. Người vận hành cần bổ sung bản ghi thiếu trước khi báo tỷ lệ cuối. Đếm mọi lượt quét sẽ làm số khách tăng giả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coverage([1,2,3], [(9,1),(9,1),(10,1),(11,8)], False) · Check coverage before classifying silent tickets.",
+              "vi": "coverage([1,2,3], [(9,1),(9,1),(10,1),(11,8)], False) · Bạn kiểm độ phủ trước khi phân loại vé chưa thấy quét."
+            },
+            "goi": "coverage([1,2,3], [(9,1),(9,1),(10,1),(11,8)], False)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coverage([1,2], [(8,2)], True) · Check coverage before classifying silent tickets.",
+              "vi": "coverage([1,2], [(8,2)], True) · Bạn kiểm độ phủ trước khi phân loại vé chưa thấy quét."
+            },
+            "goi": "coverage([1,2], [(8,2)], True)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coverage([], [(9,1)], False) · Check coverage before classifying silent tickets.",
+              "vi": "coverage([], [(9,1)], False) · Bạn kiểm độ phủ trước khi phân loại vé chưa thấy quét."
+            },
+            "goi": "coverage([], [(9,1)], False)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count tickets rather than scans.|||Bạn đếm vé thay vì lượt quét."
+        },
+        {
+          "loi": "Missing events can mean missing data.|||Vắng sự kiện có thể do thiếu dữ liệu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The launch review",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A meal planner tests a new shopping list on randomly assigned accounts. The last accounts have now completed their observation windows, and the team wants to check the split, repeated views and purchases before deciding.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>launch(assigned, views, orders)</code> in <code>main.py</code>. Assigned maps integer account IDs to 'A' control or 'B' new. Views and orders are complete lists of account IDs in the same seven-day window per account. Ignore unknown IDs. Count each assigned account at most once per metric, including purchases without a view. Return None if either arm is empty. Otherwise return (A counts, B counts, SRM flag, gain, two-sided p, launch flag). Gain and p are floats. Each count tuple holds integers (assigned, viewed, bought). For sizes n, m and rates a, b of buyers per assigned account, flag SRM if (n−m)²/(n+m) ≥ 6.635, the 1% chi-square cutoff for equal allocation. Gain is 100·(b−a) points. For equal rates use pooled r = total buyers/(n+m), SE = √(r·(1−r)·(1/n+1/m)) and p = math.erfc(abs(b−a)/(SE·√2)). Use p = 1 if SE is zero. Launch only if no SRM, both arms have at least 10 accounts, gain ≥ 5 and p ≤ 0.05. Use this normal approximation as a classroom rule even on small data.</li>\n  <li>Round gain with round(x, 2) and p with round(x, 4) only after deciding.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import launch; print(launch({1:'A',2:'B'}, [2,2,9], [2,2]))\"</code>. Expect <code>((1, 0, 0), (1, 1, 1), False, 100.0, 0.1573, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng lên thực đơn thử danh sách mua sắm mới trên các tài khoản chia ngẫu nhiên. Những tài khoản cuối đã đủ thời gian theo dõi, nhóm muốn kiểm cách chia, lượt xem lặp và lượt mua trước khi quyết định.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>launch(assigned, views, orders)</code> trong <code>main.py</code>. assigned ánh xạ mã tài khoản nguyên sang 'A' đối chứng hoặc 'B' mới. views và orders là danh sách mã đầy đủ trong cửa sổ 7 ngày của từng tài khoản. Bỏ mã lạ. Mỗi tài khoản đã chia được tính tối đa 1 lần mỗi chỉ số, kể cả mua mà chưa xem. Thiếu một nhóm trả None. Nếu đủ, trả tuple gồm bộ số đếm A, bộ số đếm B, cờ bool lệch tỷ lệ mẫu SRM, mức tăng, p hai phía và cờ bool triển khai. Mức tăng và p kiểu float. Mỗi bộ đếm gồm 3 số nguyên đã chia, đã xem, đã mua. Với cỡ n, m và tỷ lệ người mua trên người đã chia a, b, bật cờ SRM khi (n−m)²/(n+m) ≥ 6,635, ngưỡng chi bình phương 1 % cho chia đều. Mức tăng là 100·(b−a) điểm phần trăm. Kiểm giả thuyết tỷ lệ bằng nhau với r = tổng người mua/(n+m), SE = √(r·(1−r)·(1/n+1/m)) và p = math.erfc(abs(b−a)/(SE·√2)). Nếu SE bằng 0 dùng p = 1. Chỉ triển khai khi không có SRM, mỗi nhóm có ít nhất 10 tài khoản, mức tăng ≥ 5 và p ≤ 0,05. Bài tập dùng xấp xỉ chuẩn này cả trên dữ liệu nhỏ.</li>\n  <li>Bạn dùng round(x, 2) cho mức tăng và round(x, 4) cho p sau khi quyết định.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import launch; print(launch({1:'A',2:'B'}, [2,2,9], [2,2]))\"</code>. Kết quả cần thấy là <code>((1, 0, 0), (1, 1, 1), False, 100.0, 0.1573, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "launch({1:'A',2:'B'}, [2,2,9], [2,2])",
+          "output": "((1, 0, 0), (1, 1, 1), False, 100.0, 0.1573, False)"
+        },
+        {
+          "input": "launch({i:'AB'[i//10] for i in range(20)}, [0,10,10], list(range(10,20)))",
+          "output": "((10, 1, 0), (10, 1, 10), False, 100.0, 0.0, True)"
+        },
+        {
+          "input": "launch({i:'A' if i<10 else 'B' for i in range(40)}, [], list(range(10,40)))",
+          "output": "((10, 0, 0), (30, 0, 30), True, 100.0, 0.0, False)"
+        }
+      ],
+      "hintsJson": [
+        "Start from assigned IDs and reduce each event list to unique accounts.|||Bạn bắt đầu từ mã đã chia nhóm rồi rút mỗi danh sách sự kiện về các tài khoản riêng biệt.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def launch(assigned, views, orders):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def launch(assigned, views, orders):\n    from math import erfc, sqrt\n    seen, paid = set(views), set(orders)\n    def counts(group):\n        ids = [u for u, g in assigned.items() if g == group]\n        return len(ids), sum(u in seen for u in ids), sum(u in paid for u in ids)\n    A, B = counts('A'), counts('B')\n    n, m = A[0], B[0]\n    if not n or not m:\n        return None\n    srm = (n-m)**2/(n+m) >= 6.635\n    gap = (B[2]*n-A[2]*m)/(n*m)\n    r = (A[2]+B[2])/(n+m)\n    se = sqrt(r*(1-r)*(1/n+1/m))\n    p = erfc(abs(gap)/(se*sqrt(2))) if se else 1.0\n    ship = not srm and min(n, m) >= 10 and gap >= 0.05 and p <= 0.05\n    return A, B, srm, round(100*gap, 2), round(p, 4), ship\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first report counts one buyer in B and none in A, with p near 0.1573. The normal approximation is especially rough here because the counts are tiny. The team should wait for more data under this rule. In the third case the split fails the audit even with a large gain.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo đầu ghi 1 người mua ở B và 0 người ở A, p gần 0,1573. Xấp xỉ chuẩn ở đây rất thô vì số đếm quá nhỏ. Theo quy tắc này, nhóm cần thêm dữ liệu. Ở ca thứ ba, cách chia trượt kiểm tra dù mức tăng lớn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "launch({1:'A',2:'B'}, [2,2,9], [2,2]) · Start from assigned IDs and reduce each event list to unique accounts.",
+              "vi": "launch({1:'A',2:'B'}, [2,2,9], [2,2]) · Bạn bắt đầu từ mã đã chia nhóm rồi rút mỗi danh sách sự kiện về các tài khoản riêng biệt."
+            },
+            "goi": "launch({1:'A',2:'B'}, [2,2,9], [2,2])",
+            "saiSo": 1e-8,
+            "mongDoi": "((1, 0, 0), (1, 1, 1), False, 100.0, 0.1573, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "launch({i:'AB'[i//10] for i in range(20)}, [0,10,10], list(range(10,20))) · Start from assigned IDs and reduce each event list to unique accounts.",
+              "vi": "launch({i:'AB'[i//10] for i in range(20)}, [0,10,10], list(range(10,20))) · Bạn bắt đầu từ mã đã chia nhóm rồi rút mỗi danh sách sự kiện về các tài khoản riêng biệt."
+            },
+            "goi": "launch({i:'AB'[i//10] for i in range(20)}, [0,10,10], list(range(10,20)))",
+            "saiSo": 1e-8,
+            "mongDoi": "((10, 1, 0), (10, 1, 10), False, 100.0, 0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "launch({i:'A' if i<10 else 'B' for i in range(40)}, [], list(range(10,40))) · Start from assigned IDs and reduce each event list to unique accounts.",
+              "vi": "launch({i:'A' if i<10 else 'B' for i in range(40)}, [], list(range(10,40))) · Bạn bắt đầu từ mã đã chia nhóm rồi rút mỗi danh sách sự kiện về các tài khoản riêng biệt."
+            },
+            "goi": "launch({i:'A' if i<10 else 'B' for i in range(40)}, [], list(range(10,40)))",
+            "saiSo": 1e-8,
+            "mongDoi": "((10, 0, 0), (30, 0, 30), True, 100.0, 0.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "launch({1:'A',2:'B'}, [], []) · Start from assigned IDs and reduce each event list to unique accounts.",
+              "vi": "launch({1:'A',2:'B'}, [], []) · Bạn bắt đầu từ mã đã chia nhóm rồi rút mỗi danh sách sự kiện về các tài khoản riêng biệt."
+            },
+            "goi": "launch({1:'A',2:'B'}, [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "((1, 0, 0), (1, 0, 0), False, 0.0, 1.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "launch({}, [], []) · Start from assigned IDs and reduce each event list to unique accounts.",
+              "vi": "launch({}, [], []) · Bạn bắt đầu từ mã đã chia nhóm rồi rút mỗi danh sách sự kiện về các tài khoản riêng biệt."
+            },
+            "goi": "launch({}, [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repeated views belong to a single account.|||Lượt xem lặp thuộc cùng tài khoản."
+        },
+        {
+          "loi": "A mismatch blocks launch.|||Lệch tỷ lệ mẫu chặn triển khai."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

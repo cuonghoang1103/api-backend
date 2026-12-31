@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-6-2-ols-statsmodels",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-6-2-ols-statsmodels"
+  },
+  "exercises": [
+    {
+      "title": "A seat on the shuttle",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A shuttle operator fits travel time in minutes as 8 plus 2 per stop and 3 for rain. The dispatcher compares two routes in the same weather. The fit uses ordinary least squares, which minimizes the sum of squared residuals.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>fitted(4, 1)</code>, <code>fitted(6, 1) - fitted(4, 1)</code>, <code>fitted(4, 1) - fitted(4, 0)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội xe đưa đón khớp thời gian đi theo phút với hệ số chặn 8, mỗi điểm dừng thêm 2 và trời mưa thêm 3. Điều phối viên so hai tuyến trong cùng điều kiện thời tiết. Phép khớp bình phương tối thiểu OLS chọn hệ số để tổng bình phương phần dư nhỏ nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>fitted(4, 1)</code>, <code>fitted(6, 1) - fitted(4, 1)</code>, <code>fitted(4, 1) - fitted(4, 0)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Change just one input at a time.|||Mỗi lần bạn chỉ đổi một đầu vào.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fitted(stops, rain):\n    return 8 + 2*stops + 3*rain\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fitted(stops, rain):\n    return 8 + 2*stops + 3*rain\n\ndef predict():\n    return (19, 4, 3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two extra stops add four fitted minutes. The dispatcher can allow for that difference on rainy days. Individual trips can still vary around the fitted times.</p>",
+      "solutionExplanationHtmlVi": "<p>Thêm 2 điểm dừng làm thời gian khớp tăng 4 phút. Điều phối viên có thể tính đến chênh lệch này khi trời mưa. Thời gian từng chuyến vẫn có thể dao động quanh mức khớp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · fitted(4, 1) · Change just one input at a time.",
+              "vi": "predict()[0] · fitted(4, 1) · Mỗi lần bạn chỉ đổi một đầu vào."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "19"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · fitted(6, 1) - fitted(4, 1) · Change just one input at a time.",
+              "vi": "predict()[1] · fitted(6, 1) - fitted(4, 1) · Mỗi lần bạn chỉ đổi một đầu vào."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · fitted(4, 1) - fitted(4, 0) · Change just one input at a time.",
+              "vi": "predict()[2] · fitted(4, 1) - fitted(4, 0) · Mỗi lần bạn chỉ đổi một đầu vào."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Change just one input at a time.",
+              "vi": "predict() · Mỗi lần bạn chỉ đổi một đầu vào."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(19, 4, 3)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The intercept still counts.|||Vẫn cần tính hệ số chặn."
+        },
+        {
+          "loi": "The rain term cancels.|||Thành phần mưa triệt tiêu khi lấy hiệu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A row of coefficients",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A packaging plant models mass in grams against machine speed in turns per minute. The analyst checks a coefficient row against the reported standard error.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>coefficient(row)</code> in <code>main.py</code>. The row is (slope b, positive standard error s, positive critical t for a two-sided 95% interval). Return (t for zero slope, lower, upper, reject at 5%) as three floats and a bool. Use t = b/s and b ± critical·s in grams per extra turn per minute. Reject when abs(t) ≥ critical. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import coefficient; print(coefficient([-3, 1, 2]))\"</code>. Expect <code>(-3.0, -5.0, -1.0, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng đóng gói hồi quy khối lượng theo gam trên tốc độ máy tính bằng vòng mỗi phút. Người phân tích đối chiếu dòng hệ số với sai số chuẩn trong báo cáo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>coefficient(row)</code> trong <code>main.py</code>. row gồm hệ số dốc b, sai số chuẩn dương s và mốc t dương cho khoảng hai phía 95 %. Trả tuple t khi kiểm hệ số bằng 0, cận dưới, cận trên và cờ bác bỏ ở mức 5 %, gồm 3 float và 1 bool. Dùng t = b/s và b ± mốc·s theo gam ứng với mỗi vòng/phút tăng thêm. Bác bỏ khi abs(t) ≥ mốc. Rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import coefficient; print(coefficient([-3, 1, 2]))\"</code>. Kết quả cần thấy là <code>(-3.0, -5.0, -1.0, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "coefficient([-3, 1, 2])",
+          "output": "(-3.0, -5.0, -1.0, True)"
+        },
+        {
+          "input": "coefficient([0.5, 0.25, 2])",
+          "output": "(2.0, 0.0, 1.0, True)"
+        },
+        {
+          "input": "coefficient([0, 0.5, 2])",
+          "output": "(0.0, -1.0, 1.0, False)"
+        }
+      ],
+      "hintsJson": [
+        "The sign matters for the estimate but the test uses magnitude.|||Bạn giữ dấu khi ước lượng, còn phép kiểm dùng độ lớn.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def coefficient(row):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def coefficient(row):\n    if not row:\n        return None\n    b, s, critical = row\n    t = b / s\n    width = critical * s\n    return t, float(b - width), float(b + width), abs(t) >= critical\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first interval runs from −5 to −1 grams per extra turn per minute. The plant can flag a negative association at this level. The interval describes a slope and cannot set a tolerance for individual packs.</p>",
+      "solutionExplanationHtmlVi": "<p>Khoảng đầu trải từ −5 đến −1 g ứng với mỗi vòng/phút tăng thêm. Xưởng có thể báo mối liên hệ âm ở mức này. Khoảng mô tả hệ số dốc nên chưa đủ để đặt dung sai cho từng gói.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coefficient([-3, 1, 2]) · The sign matters for the estimate but the test uses magnitude.",
+              "vi": "coefficient([-3, 1, 2]) · Bạn giữ dấu khi ước lượng, còn phép kiểm dùng độ lớn."
+            },
+            "goi": "coefficient([-3, 1, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-3.0, -5.0, -1.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coefficient([0.5, 0.25, 2]) · The sign matters for the estimate but the test uses magnitude.",
+              "vi": "coefficient([0.5, 0.25, 2]) · Bạn giữ dấu khi ước lượng, còn phép kiểm dùng độ lớn."
+            },
+            "goi": "coefficient([0.5, 0.25, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 0.0, 1.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coefficient([0, 0.5, 2]) · The sign matters for the estimate but the test uses magnitude.",
+              "vi": "coefficient([0, 0.5, 2]) · Bạn giữ dấu khi ước lượng, còn phép kiểm dùng độ lớn."
+            },
+            "goi": "coefficient([0, 0.5, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, -1.0, 1.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "coefficient([]) · The sign matters for the estimate but the test uses magnitude.",
+              "vi": "coefficient([]) · Bạn giữ dấu khi ước lượng, còn phép kiểm dùng độ lớn."
+            },
+            "goi": "coefficient([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Negative slopes can be significant.|||Hệ số âm vẫn có thể có ý nghĩa."
+        },
+        {
+          "loi": "The critical value multiplies the SE.|||Mốc tới hạn nhân với SE."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One extra column",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A music studio models mixing time. An assistant added a predictor and claimed an improvement because the residual sum of squares fell.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fit(n, total, models)</code> in <code>main.py</code>. For the same n sessions and positive total sum of squares total, models lists (number k of predictors excluding the intercept, residual sum of squares s). Assume 0 ≤ k &lt; n−1 and 0 ≤ s ≤ total, both sums in hours squared. Return a list of float pairs (R², adjusted R²) in order. Use R² = 1−s/total and adjusted R² = 1−(s/total)·(n−1)/(n−k−1). Empty models gives [].</li>\n  <li>Round both scores at the end with round(x, 3).</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fit; print(fit(10, 100, [(1, 40), (2, 39)]))\"</code>. Expect <code>[(0.6, 0.55), (0.61, 0.499)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng thu dự tính thời gian phối âm. Trợ lý thêm một biến rồi cho rằng mô hình tốt hơn vì tổng bình phương phần dư giảm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fit(n, total, models)</code> trong <code>main.py</code>. Trên cùng n buổi với tổng bình phương toàn phần total dương, models liệt kê các cặp số biến k chưa tính hệ số chặn và tổng bình phương phần dư s. Biết 0 ≤ k &lt; n−1 và 0 ≤ s ≤ total, hai tổng tính theo giờ bình phương. Trả danh sách cặp float R² và R² hiệu chỉnh theo thứ tự. Dùng R² = 1−s/total và R² hiệu chỉnh = 1−(s/total)·(n−1)/(n−k−1). models rỗng trả [].</li>\n  <li>Bạn làm tròn cả hai chỉ số ở cuối bằng round(x, 3).</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fit; print(fit(10, 100, [(1, 40), (2, 39)]))\"</code>. Kết quả cần thấy là <code>[(0.6, 0.55), (0.61, 0.499)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fit(10, 100, [(1, 40), (2, 39)])",
+          "output": "[(0.6, 0.55), (0.61, 0.499)]"
+        },
+        {
+          "input": "fit(5, 20, [(0, 20), (2, 15)])",
+          "output": "[(0.0, 0.0), (0.25, -0.5)]"
+        },
+        {
+          "input": "fit(5, 1, [])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Compare the residual and total mean squares.|||Bạn so bình phương trung bình phần dư với bình phương trung bình toàn phần.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fit(n, total, models):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fit(n, total, models):\n    out = []\n    for k, s in models:\n        r = 1 - s/total\n        adj = 1 - (s/total)*(n-1)/(n-k-1)\n        out.append((round(r, 3), round(adj, 3)))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Raw fit rises from 0.60 to 0.61 while adjusted fit falls. The studio has little reason to add the predictor on this criterion. Forecast quality needs a separate check on new sessions.</p>",
+      "solutionExplanationHtmlVi": "<p>R² tăng từ 0,60 lên 0,61 trong khi R² hiệu chỉnh giảm. Theo tiêu chí này, phòng thu có ít lý do để thêm biến. Chất lượng dự báo cần được kiểm tra riêng trên các buổi mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit(10, 100, [(1, 40), (2, 39)]) · Compare the residual and total mean squares.",
+              "vi": "fit(10, 100, [(1, 40), (2, 39)]) · Bạn so bình phương trung bình phần dư với bình phương trung bình toàn phần."
+            },
+            "goi": "fit(10, 100, [(1, 40), (2, 39)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.6, 0.55), (0.61, 0.499)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit(5, 20, [(0, 20), (2, 15)]) · Compare the residual and total mean squares.",
+              "vi": "fit(5, 20, [(0, 20), (2, 15)]) · Bạn so bình phương trung bình phần dư với bình phương trung bình toàn phần."
+            },
+            "goi": "fit(5, 20, [(0, 20), (2, 15)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.0, 0.0), (0.25, -0.5)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit(5, 1, []) · Compare the residual and total mean squares.",
+              "vi": "fit(5, 1, []) · Bạn so bình phương trung bình phần dư với bình phương trung bình toàn phần."
+            },
+            "goi": "fit(5, 1, [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count the intercept in the residual degrees of freedom.|||Bạn tính cả hệ số chặn khi tìm bậc tự do phần dư."
+        },
+        {
+          "loi": "Adjusted fit can fall below zero.|||R² hiệu chỉnh có thể âm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

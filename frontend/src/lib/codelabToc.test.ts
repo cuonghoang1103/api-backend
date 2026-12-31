@@ -40,6 +40,9 @@ describe('soChuongCuaModule', () => {
       mod(4, 'stats-ds-2-1-thong-ke-mo-ta', '2.1 Descriptive statistics'),
       mod(5, 'stats-ds-3-1-ngu-phap-do-hoa', '3.1 The grammar of graphics'),
       mod(6, 'stats-ds-4-1-phan-phoi-mau', '4.1 Sampling distributions'),
+      mod(7, 'stats-ds-5-1-logic-kiem-dinh', '5.1 Hypothesis testing done right'),
+      mod(8, 'stats-ds-6-1-neu-da-hoc-ml', '6.1 Regression for explanation'),
+      mod(9, 'stats-ds-8-1-vi-sao-ab', '8.1 A/B testing and online experiments'),
     ]);
     assert.equal(soChuongTuSlug('stats-ds-4-0-slides'), 4);
     assert.equal(duongBaiHoc(track, 'stats-ds-0-8-bat-dau-tai-day'),
@@ -48,10 +51,16 @@ describe('soChuongCuaModule', () => {
       'Mục 0 — Khoa học dữ liệu là gì, và vì sao thống kê đi trước',
       'Chương 1 — Dữ liệu và câu hỏi', 'Chương 2 — Phân tích khám phá dữ liệu (EDA)',
       'Chương 3 — Trực quan hoá không nói dối', 'Chương 4 — Lấy mẫu, bootstrap và khoảng tin cậy',
+      'Chương 5 — Kiểm định giả thuyết cho đúng',
+      'Chương 6 — Hồi quy để giải thích',
+      'Chương 8 — A/B test và thí nghiệm trực tuyến',
     ]);
     datNgonDich('en');
     try {
       assert.equal(tenChuong(track, 4), 'Chapter 4 — Sampling, the bootstrap and confidence intervals');
+      assert.equal(tenChuong(track, 5), 'Chapter 5 — Hypothesis testing done right');
+      assert.equal(tenChuong(track, 6), 'Chapter 6 — Regression for explanation');
+      assert.equal(tenChuong(track, 8), 'Chapter 8 — A/B testing and online experiments');
     } finally {
       datNgonDich('vi');
     }

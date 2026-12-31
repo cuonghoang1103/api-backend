@@ -419,7 +419,7 @@ const c7q = quiz('ita203c-quiz-7', 'Quiz 7 — Building systems|||Quiz 7 — Xâ
 ]);
 
 const c8 = doc('ita203c-8-1-security-ethics-governance', '8.1 — Security, ethics & IT governance|||8.1 — Bảo mật, đạo đức & quản trị CNTT',
-  'Vì sao HTTT dễ tổn thương; bộ ba CIA và kiểm soát; đạo đức HTTT (riêng tư, sở hữu, trách nhiệm); quản trị CNTT và tuân thủ (COBIT, GDPR, NĐ13).',
+  'Vì sao HTTT dễ tổn thương; bộ ba CIA và kiểm soát; đạo đức HTTT (riêng tư, sở hữu, trách nhiệm); quản trị CNTT và tuân thủ (COBIT, GDPR, Luật 91/2025).',
   [[
     `<span class="eyebrow">ITA203c · Chapter 8 · Lesson 8.1</span>
 <h2>Security, ethics &amp; IT governance</h2>
@@ -433,7 +433,8 @@ Availability     -> systems are up when needed
 <h3>Ethics of information systems</h3>
 <p>Managers face ethical questions on <strong>privacy</strong> (what data may we collect?), <strong>property</strong> (who owns data and software?), and <strong>accountability</strong> (who answers when a system harms someone?).</p>
 <h3>IT governance &amp; compliance</h3>
-<p><strong>IT governance</strong> (frameworks like COBIT) ensures IT investment serves strategy and manages risk. Firms must also comply with laws — <strong>GDPR</strong> in the EU, <strong>Decree 13/2023/NĐ-CP</strong> for personal data in Vietnam.</p>
+<p><strong>IT governance</strong> (frameworks like COBIT) ensures IT investment serves strategy and manages risk. Firms must also comply with laws — <strong>GDPR</strong> in the EU, <strong>Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> for personal data in Vietnam.</p>
+<p>For a CRM, start by listing which teams need each customer field and why. Ask legal counsel to check the rules for your project.</p>
 <div class="callout"><span class="badge">Real example</span> The 2017 Equifax breach exposed data of ~147 million people through one unpatched component — a governance and control failure, not just a technical bug, and a lasting lesson in accountability.</div>`,
     `<span class="eyebrow">ITA203c · Chương 8 · Bài 8.1</span>
 <h2>Bảo mật, đạo đức &amp; quản trị CNTT</h2>
@@ -447,13 +448,14 @@ Availability (sẵn sàng)    -> hệ thống lên khi cần
 <h3>Đạo đức của HTTT</h3>
 <p>Nhà quản lý đối mặt câu hỏi đạo đức về <strong>quyền riêng tư</strong> (được thu dữ liệu gì?), <strong>sở hữu</strong> (ai sở hữu dữ liệu và phần mềm?), và <strong>trách nhiệm</strong> (ai chịu khi hệ thống gây hại?).</p>
 <h3>Quản trị CNTT &amp; tuân thủ</h3>
-<p><strong>Quản trị CNTT</strong> (khung như COBIT) bảo đảm đầu tư CNTT phục vụ chiến lược và kiểm soát rủi ro. Doanh nghiệp còn phải tuân thủ luật — <strong>GDPR</strong> ở EU, <strong>Nghị định 13/2023/NĐ-CP</strong> về dữ liệu cá nhân ở Việt Nam.</p>
+<p><strong>Quản trị CNTT</strong> (khung như COBIT) bảo đảm đầu tư CNTT phục vụ chiến lược và kiểm soát rủi ro. Doanh nghiệp còn phải tuân thủ luật — <strong>GDPR</strong> ở EU, <strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> về dữ liệu cá nhân ở Việt Nam.</p>
+<p>Với hệ thống CRM, hãy liệt kê từng trường dữ liệu khách hàng, nhóm nào cần dùng và lý do. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <div class="callout"><span class="badge">Ví dụ thật</span> Vụ rò rỉ Equifax 2017 lộ dữ liệu của khoảng 147 triệu người qua một thành phần chưa vá — thất bại về quản trị và kiểm soát, không chỉ là lỗi kỹ thuật, và là bài học lâu dài về trách nhiệm giải trình.</div>`,
   ]]);
 
 const c8q = quiz('ita203c-quiz-8', 'Quiz 8 — Security, ethics & governance|||Quiz 8 — Bảo mật, đạo đức & quản trị', [
   { id: 'q1', question: 'Bộ ba CIA trong an ninh thông tin gồm?', options: ['Cost, Interest, Asset', 'Confidentiality, Integrity, Availability', 'Control, Input, Access', 'Cloud, Internet, API'], correctIndex: 1, explanation: 'CIA = Confidentiality (bảo mật), Integrity (toàn vẹn), Availability (sẵn sàng).' },
-  { id: 'q2', question: 'Ở Việt Nam, văn bản nào quản việc bảo vệ dữ liệu cá nhân?', options: ['GDPR', 'Nghị định 13/2023/NĐ-CP', 'ISO 27001', 'Luật giao thông'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP là quy định bảo vệ dữ liệu cá nhân của Việt Nam; GDPR áp dụng ở EU.' },
+  { id: 'q2', question: 'Ở Việt Nam, luật nào quy định về bảo vệ dữ liệu cá nhân trong hệ thống CRM?', options: ['Luật Doanh nghiệp', 'Luật 91/2025/QH15', 'Luật Quảng cáo', 'Luật Sở hữu trí tuệ'], correctIndex: 1, explanation: 'Luật 91/2025/QH15 điều chỉnh việc bảo vệ dữ liệu cá nhân. Nghị định 356/2025/NĐ-CP hướng dẫn thi hành.' },
   { id: 'q3', question: 'Quản trị CNTT (IT governance) như COBIT nhằm?', options: ['Viết mã nhanh hơn', 'Bảo đảm đầu tư CNTT phục vụ chiến lược và kiểm soát rủi ro', 'Xoá bỏ mọi kiểm soát', 'Chỉ mua phần cứng rẻ'], correctIndex: 1, explanation: 'IT governance gắn đầu tư CNTT với mục tiêu doanh nghiệp, quản lý rủi ro và tuân thủ.' },
 ]);
 
@@ -471,7 +473,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/ITA203c.webp',
     shortDescription: 'Managing information systems in the enterprise — MIS roles, IS & competitive advantage (Porter, value chain), IT infrastructure & cloud, data & BI, enterprise systems (ERP/SCM/CRM), e-commerce, SDLC, security & IT governance. Bilingual, with quizzes.|||Quản lý hệ thống thông tin trong doanh nghiệp — vai trò MIS, HTTT & lợi thế cạnh tranh (Porter, chuỗi giá trị), hạ tầng & cloud, dữ liệu & BI, hệ thống doanh nghiệp (ERP/SCM/CRM), TMĐT, SDLC, bảo mật & quản trị CNTT. Song ngữ, có quiz.',
     description: 'Môn <strong>ITA203c — Management Information Systems</strong> (ngành Hệ thống thông tin, kỳ 3) dạy cách <strong>quản lý HTTT trong doanh nghiệp</strong> — dùng hệ thống để cạnh tranh, ra quyết định và vận hành, không phải viết mã. Từ <strong>vai trò của HTTT</strong> (tổ chức–quản lý–công nghệ, TPS/MIS/DSS/ESS) → <strong>HTTT &amp; lợi thế cạnh tranh</strong> (Porter, chuỗi giá trị) → <strong>hạ tầng &amp; nền tảng số</strong> (cloud, di động) → <strong>dữ liệu &amp; tri thức</strong> (BI, data warehouse) → <strong>hệ thống doanh nghiệp</strong> (ERP/SCM/CRM) → <strong>TMĐT &amp; doanh nghiệp số</strong> → <strong>xây dựng &amp; quản lý hệ thống</strong> (SDLC) → <strong>bảo mật, đạo đức &amp; quản trị CNTT</strong>. Bám giáo trình chuẩn (Laudon &amp; Laudon; O’Brien &amp; Marakas), song ngữ, có ví dụ doanh nghiệp thật và quiz mỗi chương. Phân biệt với ISD201: môn này nghiêng quản lý &amp; chiến lược HTTT.',
-    whatYouLearn: 'HTTT là hệ thống xã hội - kỹ thuật (tổ chức/quản lý/công nghệ) & các loại hệ thống theo cấp (TPS/MIS/DSS/ESS); năm lực lượng & chuỗi giá trị Porter, ba chiến lược chung; hạ tầng CNTT, cloud (IaaS/PaaS/SaaS), TCO; CSDL, data warehouse/lake, ETL, BI & quản trị tri thức; hệ thống doanh nghiệp ERP, SCM, CRM & tích hợp quy trình; TMĐT (B2C/B2B/C2C), m-commerce, mô hình doanh thu, hiệu ứng mạng; SDLC, waterfall vs Agile, quản lý dự án & thay đổi tổ chức; an ninh (CIA), đạo đức HTTT, quản trị CNTT & tuân thủ (COBIT, GDPR, NĐ13).',
+    whatYouLearn: 'HTTT là hệ thống xã hội - kỹ thuật (tổ chức/quản lý/công nghệ) & các loại hệ thống theo cấp (TPS/MIS/DSS/ESS); năm lực lượng & chuỗi giá trị Porter, ba chiến lược chung; hạ tầng CNTT, cloud (IaaS/PaaS/SaaS), TCO; CSDL, data warehouse/lake, ETL, BI & quản trị tri thức; hệ thống doanh nghiệp ERP, SCM, CRM & tích hợp quy trình; TMĐT (B2C/B2B/C2C), m-commerce, mô hình doanh thu, hiệu ứng mạng; SDLC, waterfall vs Agile, quản lý dự án & thay đổi tổ chức; an ninh (CIA), đạo đức HTTT, quản trị CNTT & tuân thủ (COBIT, GDPR, Luật 91/2025).',
     requirements: 'Không cần biết lập trình sâu. Nên hiểu cơ bản về kinh doanh và quy trình nghiệp vụ. Xem điều kiện tiên quyết của ngành Hệ thống thông tin trên FLM.',
   },
   sections: [
@@ -484,6 +486,6 @@ export default {
     { title: 'Chapter 5 — Enterprise systems|||Chương 5 — Hệ thống doanh nghiệp', description: 'ERP, SCM, CRM — tích hợp quy trình.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — E-commerce|||Chương 6 — TMĐT & doanh nghiệp số', description: 'B2C/B2B/C2C, m-commerce, mô hình doanh thu, hiệu ứng mạng.', lessons: [c6, c6q] },
     { title: 'Chapter 7 — Building systems|||Chương 7 — Xây dựng & quản lý hệ thống', description: 'SDLC, waterfall vs Agile, quản lý dự án & thay đổi.', lessons: [c7, c7q] },
-    { title: 'Chapter 8 — Security & governance|||Chương 8 — Bảo mật, đạo đức & quản trị', description: 'CIA, đạo đức HTTT, IT governance, GDPR/NĐ13.', lessons: [c8, c8q] },
+    { title: 'Chapter 8 — Security & governance|||Chương 8 — Bảo mật, đạo đức & quản trị', description: 'CIA, đạo đức HTTT, IT governance, GDPR/Luật 91/2025.', lessons: [c8, c8q] },
   ],
 };

@@ -408,7 +408,7 @@ const c7q = quiz('dme201c-quiz-7', 'Quiz 7 — Experience & retention|||Quiz 7 �
 ]);
 
 const c8 = doc('dme201c-8-1-analytics', '8.1 — Analytics & optimization|||8.1 — Phân tích & tối ưu',
-  'Web analytics (GA4); KPI TMĐT (conversion rate, AOV, CLV); A/B testing; đạo đức dữ liệu & quyền riêng tư (GDPR/Nghị định 13).',
+  'Web analytics (GA4); KPI TMĐT (conversion rate, AOV, CLV); A/B testing; đạo đức dữ liệu & quyền riêng tư (GDPR/Luật 91/2025).',
   [[
     `<span class="eyebrow">DME201c · Chapter 8 · Lesson 8.1</span>
 <h2>Analytics &amp; optimization</h2>
@@ -422,7 +422,7 @@ Also: traffic, CTR, CAC (cost to acquire a customer), ROAS</code></pre>
 <h3>A/B testing</h3>
 <p>Show version A to half your visitors and version B to the other half; keep the one that converts better. Test one thing at a time (a headline, a button, a price display) and decide by data, not opinion.</p>
 <h3>Data ethics &amp; privacy</h3>
-<p>Collecting behavior data brings responsibility: get consent (cookie banners), be transparent, and follow privacy law — <strong>GDPR</strong> in the EU and Vietnam's <strong>Decree 13/2023 (PDPD)</strong> on personal data protection.</p>
+<p>Before adding a tracking pixel, map what it sends and who receives it. Check the GDPR for EU projects and Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP for Vietnam. If consent is needed, a banner that merely announces tracking does not record a choice. Ask legal counsel to review the setup.</p>
 <div class="callout"><span class="badge">Close the loop</span> Analytics feeds back into RACE: measure each stage, A/B-test the weak step, and optimize — that is the whole job of a digital marketer.</div>`,
     `<span class="eyebrow">DME201c · Chương 8 · Bài 8.1</span>
 <h2>Phân tích &amp; tối ưu</h2>
@@ -436,14 +436,14 @@ Kèm: lưu lượng, CTR, CAC (chi phí có được một khách), ROAS</code><
 <h3>A/B testing</h3>
 <p>Cho một nửa khách thấy phiên bản A, nửa kia thấy phiên bản B; giữ bản chuyển đổi tốt hơn. Mỗi lần chỉ thử một thứ (một tiêu đề, một nút, cách hiện giá) và quyết định bằng dữ liệu, không phải ý kiến.</p>
 <h3>Đạo đức dữ liệu &amp; quyền riêng tư</h3>
-<p>Thu thập dữ liệu hành vi đi kèm trách nhiệm: xin đồng ý (banner cookie), minh bạch, và tuân thủ luật riêng tư — <strong>GDPR</strong> ở EU và <strong>Nghị định 13/2023 (PDPD)</strong> của Việt Nam về bảo vệ dữ liệu cá nhân.</p>
+<p>Trước khi gắn pixel theo dõi, hãy liệt kê dữ liệu gửi đi và bên nhận. Với dự án ở EU, tra GDPR, còn ở Việt Nam, tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Khi cần sự đồng ý, banner chỉ thông báo việc theo dõi chưa ghi nhận được lựa chọn của khách. Hãy nhờ pháp chế kiểm tra cấu hình.</p>
 <div class="callout"><span class="badge">Khép vòng lặp</span> Phân tích phản hồi ngược vào RACE: đo từng bước, A/B-test bước yếu, và tối ưu — đó chính là toàn bộ công việc của một nhà marketing số.</div>`,
   ]]);
 
 const c8q = quiz('dme201c-quiz-8', 'Quiz 8 — Analytics & optimization|||Quiz 8 — Phân tích & tối ưu', [
   { id: 'q1', question: 'AOV (average order value) is calculated as?|||AOV (average order value) được tính bằng?', options: ['Số đơn / số khách', 'Revenue / number of orders|||Doanh thu / số đơn', 'Chi phí quảng cáo / doanh thu', 'Số khách / số đơn'], correctIndex: 1, explanation: 'AOV = doanh thu chia cho số đơn hàng.' },
   { id: 'q2', question: 'A core principle of A/B testing is?|||Nguyên tắc cốt lõi khi làm A/B testing là?', options: ['Đổi nhiều thứ cùng lúc cho nhanh', 'Test one change at a time and decide by data|||Chỉ thử một thay đổi mỗi lần và quyết định bằng dữ liệu', 'Luôn chọn bản đẹp hơn', 'Không cần đo lường'], correctIndex: 1, explanation: 'Thử một biến mỗi lần thì mới biết yếu tố nào gây khác biệt.' },
-  { id: 'q3', question: 'In Vietnam, which regulation governs personal data protection?|||Ở Việt Nam, luật nào điều chỉnh bảo vệ dữ liệu cá nhân?', options: ['GDPR', 'Decree 13/2023 (PDPD)|||Nghị định 13/2023 (PDPD)', 'Luật quảng cáo Google', 'Tiêu chuẩn PCI'], correctIndex: 1, explanation: 'Nghị định 13/2023 (PDPD) là khung bảo vệ dữ liệu cá nhân của VN; GDPR áp dụng ở EU.' },
+  { id: 'q3', question: 'Which law should a Vietnamese shop consult on personal data?|||Cửa hàng ở Việt Nam cần tra luật nào về dữ liệu cá nhân?', options: ['GDPR (EU)', 'Law 91/2025|||Luật 91/2025', 'Law 116/2025|||Luật 116/2025', 'PCI DSS'], correctIndex: 1, explanation: 'Luật 91/2025/QH15 quy định về bảo vệ dữ liệu cá nhân, còn Luật 116/2025 là Luật An ninh mạng.' },
 ]);
 
 export default {

@@ -3,8 +3,8 @@
  * Pháp lý trong Truyền thông marketing tích hợp — ngành Công nghệ Truyền thông
  * FPTU). Môn KHÔNG có FLM → khung dựng theo chuẩn quốc tế (FTC advertising
  * guides, ICC Advertising & Marketing Code, GDPR, PRSA/AAF ethics) + luật VN
- * (Luật Quảng cáo 2012 + Nghị định 38/2021, Nghị định 13/2023 về bảo vệ dữ
- * liệu cá nhân, Luật An ninh mạng 2018, Luật SHTT). 8 chương, song ngữ VI+EN,
+ * (Luật Quảng cáo 2012 + Nghị định 38/2021, Luật 91/2025 về bảo vệ dữ
+ * liệu cá nhân, Luật An ninh mạng 116/2025, Luật SHTT). 8 chương, song ngữ VI+EN,
  * mỗi chương 1 DOCUMENT outline + 1 QUIZ 3 câu.
  * Giữ NGUYÊN slug/semester/courseCode/thumb. ⚠️ KHÔNG backtick/${ trong HTML;
  * "&"→&amp; chỉ trong content; shortDescription dùng "&" thường.
@@ -14,7 +14,7 @@ const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', desc
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
 const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references|||📚 Tài liệu tham khảo môn học',
-  'Trung tâm tài liệu: quy tắc quốc tế (FTC, ICC, GDPR), luật VN (Luật Quảng cáo, Nghị định 13/2023, An ninh mạng), quy tắc đạo đức nghề (PRSA/AAF), lộ trình 4 bước.',
+  'Trung tâm tài liệu: quy tắc quốc tế (FTC, ICC, GDPR), luật VN (Luật Quảng cáo, Luật 91/2025, An ninh mạng), quy tắc đạo đức nghề (PRSA/AAF), lộ trình 4 bước.',
   [[
     `<span class="eyebrow">EPL201 · Materials</span>
 <h2>Course materials &amp; resource hub</h2>
@@ -28,8 +28,8 @@ const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🇻🇳 Vietnamese law</h3>
 <ul>
 <li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Advertising 2012 (Law on Advertising) &amp; Decree 38/2021 (penalties)</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Decree 13/2023/NĐ-CP — personal data protection</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Cybersecurity 2018 (Luật An ninh mạng); Law on Intellectual Property (Luật Sở hữu trí tuệ, amended 2022)</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law 91/2025 and Decree 356/2025 — personal data protection</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Cybersecurity 116/2025 (Luật An ninh mạng); Law on Intellectual Property (Luật Sở hữu trí tuệ, amended 2022)</a></li>
 </ul>
 <h3>🎓 Professional ethics</h3>
 <ul>
@@ -40,7 +40,7 @@ const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references||
 <ol>
 <li><strong>Frame it</strong> — learn the ethical lenses (utilitarian, deontology, virtue) and how they clash.</li>
 <li><strong>Know the rules</strong> — truthful advertising, privacy/consent, IP, vulnerable audiences, disclosure.</li>
-<li><strong>Apply the law</strong> — map a campaign to FTC/ICC + the Law on Advertising + Decree 13/2023.</li>
+<li><strong>Apply the law</strong> — map a campaign to FTC/ICC + the Law on Advertising + Law 91/2025.</li>
 <li><strong>Job-ready</strong> — audit real ads &amp; data flows; write a compliance checklist for a live campaign.</li>
 </ol></div>`,
     `<span class="eyebrow">EPL201 · Tài liệu</span>
@@ -55,8 +55,8 @@ const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🇻🇳 Luật Việt Nam</h3>
 <ul>
 <li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật Quảng cáo 2012 &amp; Nghị định 38/2021 (xử phạt)</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Nghị định 13/2023/NĐ-CP — bảo vệ dữ liệu cá nhân</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật An ninh mạng 2018; Luật Sở hữu trí tuệ (sửa đổi 2022)</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật 91/2025 và Nghị định 356/2025 — bảo vệ dữ liệu cá nhân</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật An ninh mạng 116/2025; Luật Sở hữu trí tuệ (sửa đổi 2022)</a></li>
 </ul>
 <h3>🎓 Đạo đức nghề nghiệp</h3>
 <ul>
@@ -67,7 +67,7 @@ const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references||
 <ol>
 <li><strong>Đặt khung</strong> — nắm các lăng kính đạo đức (vị lợi, nghĩa vụ luận, đức hạnh) và chỗ chúng mâu thuẫn.</li>
 <li><strong>Biết luật chơi</strong> — quảng cáo trung thực, riêng tư/đồng thuận, SHTT, nhóm dễ tổn thương, disclosure.</li>
-<li><strong>Áp luật</strong> — chiếu một chiến dịch vào FTC/ICC + Luật Quảng cáo + Nghị định 13/2023.</li>
+<li><strong>Áp luật</strong> — chiếu một chiến dịch vào FTC/ICC + Luật Quảng cáo + Luật 91/2025.</li>
 <li><strong>Sẵn sàng đi làm</strong> — rà quảng cáo &amp; luồng dữ liệu thật; viết checklist tuân thủ cho một chiến dịch đang chạy.</li>
 </ol></div>`,
   ]]);
@@ -80,24 +80,24 @@ const intro = doc('epl201-0-1-overview', 'Course overview: ethics, privacy & law
 <p class="lead">Integrated Marketing Communication (IMC) coordinates advertising, PR, digital, social and promotion into one voice. This course asks the harder question: <strong>not can we say it, but should we — and is it legal?</strong> You'll learn to weigh an idea against ethics, privacy rights and the law before it ships.</p>
 <h3>Three layers of constraint</h3>
 <ul>
-<li><strong>Hard law</strong> — statutes and decrees you must obey (Law on Advertising, GDPR, Decree 13/2023). Breaking them = fines, bans, liability.</li>
+<li><strong>Hard law</strong> — statutes and decrees you must obey (Law on Advertising, GDPR, Law 91/2025). Breaking them = fines, bans, liability.</li>
 <li><strong>Self-regulation</strong> — industry codes (ICC, FTC guides, AAF/PRSA). Not statutes, but enforced by regulators and platforms.</li>
 <li><strong>Ethics</strong> — what is right even when it is legal. Reputation and trust live here.</li>
 </ul>
 <h3>Roadmap — 8 chapters</h3>
-<p>Ethical frameworks → truthful vs misleading advertising → privacy &amp; data (GDPR, Nghị định 13/2023) → intellectual property → sensitive content &amp; vulnerable audiences → influencers &amp; disclosure → Vietnamese &amp; international ad law → digital &amp; AI responsibility. Every chapter pairs a principle with a real law and a real case.</p>
+<p>Ethical frameworks → truthful vs misleading advertising → privacy &amp; data (GDPR, Law 91/2025) → intellectual property → sensitive content &amp; vulnerable audiences → influencers &amp; disclosure → Vietnamese &amp; international ad law → digital &amp; AI responsibility. Every chapter pairs a principle with a real law and a real case.</p>
 <div class="callout"><span class="badge">Why it matters</span> A single non-compliant campaign can trigger a regulator fine, a platform takedown and a public boycott at once — legal, financial and reputational damage from one decision.</div>`,
     `<span class="eyebrow">EPL201 · Bài 0.1 · Tổng quan</span>
 <h2>Đạo đức, riêng tư &amp; pháp lý trong IMC</h2>
 <p class="lead">Truyền thông marketing tích hợp (IMC) phối hợp quảng cáo, PR, digital, mạng xã hội và khuyến mãi thành một tiếng nói. Môn này đặt câu hỏi khó hơn: <strong>không phải "có được nói không", mà "có nên nói không — và có hợp pháp không?"</strong> Bạn học cách cân một ý tưởng với đạo đức, quyền riêng tư và luật trước khi phát hành.</p>
 <h3>Ba lớp ràng buộc</h3>
 <ul>
-<li><strong>Luật cứng</strong> — luật, nghị định bắt buộc tuân theo (Luật Quảng cáo, GDPR, Nghị định 13/2023). Vi phạm = phạt, cấm, chịu trách nhiệm.</li>
+<li><strong>Luật cứng</strong> — luật, nghị định bắt buộc tuân theo (Luật Quảng cáo, GDPR, Luật 91/2025). Vi phạm = phạt, cấm, chịu trách nhiệm.</li>
 <li><strong>Tự quản</strong> — bộ quy tắc ngành (ICC, hướng dẫn FTC, AAF/PRSA). Không là luật, nhưng bị cơ quan quản lý và nền tảng thực thi.</li>
 <li><strong>Đạo đức</strong> — điều đúng ngay cả khi hợp pháp. Uy tín và niềm tin nằm ở đây.</li>
 </ul>
 <h3>Lộ trình — 8 chương</h3>
-<p>Khung đạo đức → quảng cáo trung thực vs gây hiểu lầm → quyền riêng tư &amp; dữ liệu (GDPR, Nghị định 13/2023) → sở hữu trí tuệ → nội dung nhạy cảm &amp; nhóm dễ tổn thương → influencer &amp; disclosure → luật quảng cáo VN &amp; quốc tế → trách nhiệm số &amp; AI. Mỗi chương ghép một nguyên tắc với một điều luật thật và một vụ việc thật.</p>
+<p>Khung đạo đức → quảng cáo trung thực vs gây hiểu lầm → quyền riêng tư &amp; dữ liệu (GDPR, Luật 91/2025) → sở hữu trí tuệ → nội dung nhạy cảm &amp; nhóm dễ tổn thương → influencer &amp; disclosure → luật quảng cáo VN &amp; quốc tế → trách nhiệm số &amp; AI. Mỗi chương ghép một nguyên tắc với một điều luật thật và một vụ việc thật.</p>
 <div class="callout"><span class="badge">Vì sao quan trọng</span> Một chiến dịch vi phạm có thể cùng lúc kích hoạt án phạt của cơ quan quản lý, gỡ bỏ trên nền tảng và tẩy chay công khai — thiệt hại pháp lý, tài chính và uy tín từ một quyết định.</div>`,
   ]]);
 
@@ -184,11 +184,11 @@ const c2q = quiz('epl201-quiz-2', 'Quiz 2 — Truthful advertising|||Quiz 2 — 
 ]);
 
 const c3 = doc('epl201-3-1-privacy-data', '3.1 — Privacy & personal data|||3.1 — Quyền riêng tư & dữ liệu cá nhân',
-  'Dữ liệu cá nhân, đồng thuận (consent), cookie & tracking, nguyên tắc GDPR, Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân VN.',
+  'Dữ liệu cá nhân, đồng thuận (consent), cookie & tracking, nguyên tắc GDPR, Luật 91/2025 về bảo vệ dữ liệu cá nhân VN.',
   [[
     `<span class="eyebrow">EPL201 · Chapter 3 · Lesson 3.1</span>
 <h2>Privacy &amp; personal data</h2>
-<p class="lead">Modern marketing runs on data — but personal data belongs to the person, not the marketer. Two regimes set the rules: the EU's <strong>GDPR</strong> and Vietnam's <strong>Decree 13/2023/NĐ-CP</strong> (PDPD).</p>
+<p class="lead">A customer gives a shop an email address for a receipt. Can the shop also use it for a campaign? Compare the EU’s <strong>GDPR</strong> with the rules in Vietnam.</p>
 <h3>GDPR core principles</h3>
 <ul>
 <li><strong>Lawful basis</strong> — you need a legal reason to process data; the strongest for marketing is <strong>consent</strong>.</li>
@@ -196,14 +196,14 @@ const c3 = doc('epl201-3-1-privacy-data', '3.1 — Privacy & personal data|||3.1
 <li><strong>Purpose limitation &amp; data minimisation</strong> — collect only what you need, for the stated purpose.</li>
 <li><strong>Data-subject rights</strong> — access, rectification, erasure ("right to be forgotten"), objection.</li>
 </ul>
-<h3>Vietnam — Decree 13/2023</h3>
-<p>In force from 1 July 2023, it defines <strong>personal data</strong> and stricter <strong>sensitive personal data</strong>, requires <strong>consent</strong> for processing, gives data subjects rights (access, delete, withdraw consent), and mandates an <strong>impact assessment dossier (hồ sơ đánh giá tác động)</strong> for processing and cross-border transfers.</p>
+<h3>Vietnam — customer choices in advertising</h3>
+<p>Since 1 January 2026, Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP have replaced Decree 13/2023. Under Article 28 of the Law, advertising services need customer consent to process personal data for advertising. Explain the content, channel, format and frequency, then provide a way to stop the ads. Ask legal counsel to review the campaign.</p>
 <h3>Cookies &amp; tracking</h3>
-<p>Cookies, pixels and device IDs are personal data when they identify a person. Non-essential tracking needs prior consent — hence the cookie banner (which must let users refuse as easily as accept).</p>
+<p>A pixel can link visits to a person. Map its destinations and check the applicable requirements before enabling it. For example, if a foreign cloud provider stores personal data collected in Vietnam, Article 17 of Decree 356 treats this as a cross-border transfer.</p>
 <div class="callout"><span class="badge">Real case</span> <strong>CNIL v. Google (2019)</strong> fined Google €50M under GDPR: consent for ad personalisation was neither properly informed (buried in layers) nor specific. Consent must be clear, granular and easy to find.</div>`,
     `<span class="eyebrow">EPL201 · Chương 3 · Bài 3.1</span>
 <h2>Quyền riêng tư &amp; dữ liệu cá nhân</h2>
-<p class="lead">Marketing hiện đại chạy bằng dữ liệu — nhưng dữ liệu cá nhân thuộc về người đó, không phải người làm marketing. Hai khung đặt luật chơi: <strong>GDPR</strong> của EU và <strong>Nghị định 13/2023/NĐ-CP</strong> (bảo vệ dữ liệu cá nhân) của VN.</p>
+<p class="lead">Khách đưa email cho cửa hàng để nhận hoá đơn. Cửa hàng có thể dùng địa chỉ ấy cho một chiến dịch quảng cáo không? Hãy so sánh <strong>GDPR</strong> của EU với quy định tại Việt Nam.</p>
 <h3>Nguyên tắc lõi GDPR</h3>
 <ul>
 <li><strong>Cơ sở pháp lý</strong> — phải có lý do hợp pháp để xử lý dữ liệu; mạnh nhất cho marketing là <strong>đồng thuận</strong>.</li>
@@ -211,16 +211,16 @@ const c3 = doc('epl201-3-1-privacy-data', '3.1 — Privacy & personal data|||3.1
 <li><strong>Giới hạn mục đích &amp; tối thiểu dữ liệu</strong> — chỉ thu đúng thứ cần, cho mục đích đã nêu.</li>
 <li><strong>Quyền của chủ thể</strong> — truy cập, chỉnh sửa, xoá ("quyền được lãng quên"), phản đối.</li>
 </ul>
-<h3>Việt Nam — Nghị định 13/2023</h3>
-<p>Hiệu lực từ 01/7/2023, định nghĩa <strong>dữ liệu cá nhân</strong> và <strong>dữ liệu cá nhân nhạy cảm</strong> chặt hơn, yêu cầu <strong>sự đồng ý</strong> khi xử lý, trao quyền cho chủ thể (truy cập, xoá, rút đồng ý), và bắt buộc lập <strong>hồ sơ đánh giá tác động</strong> khi xử lý và khi chuyển dữ liệu ra nước ngoài.</p>
+<h3>Việt Nam — lựa chọn của khách hàng khi nhận quảng cáo</h3>
+<p>Từ 01/01/2026, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023. Theo Điều 28 của Luật, đơn vị kinh doanh dịch vụ quảng cáo phải được khách đồng ý khi xử lý dữ liệu cá nhân để quảng cáo. Hãy nêu rõ nội dung, cách thức, hình thức và tần suất giới thiệu sản phẩm, rồi cho khách cách yêu cầu ngừng nhận quảng cáo. Trước khi chạy chiến dịch, hãy nhờ pháp chế rà soát.</p>
 <h3>Cookie &amp; theo dõi</h3>
-<p>Cookie, pixel, mã thiết bị là dữ liệu cá nhân khi nhận diện được một người. Theo dõi không thiết yếu cần đồng thuận trước — nên có banner cookie (phải cho từ chối dễ như chấp nhận).</p>
+<p>Pixel có thể nối các lượt truy cập với một người. Trước khi bật, hãy kiểm tra dữ liệu đi đâu và quy định nào áp dụng. Chẳng hạn, lưu dữ liệu cá nhân thu thập tại Việt Nam trên cloud của nhà cung cấp nước ngoài là chuyển xuyên biên giới theo Điều 17 Nghị định 356.</p>
 <div class="callout"><span class="badge">Vụ việc thật</span> <strong>CNIL phạt Google (2019)</strong> 50 triệu € theo GDPR: đồng thuận cho cá nhân hoá quảng cáo vừa không được thông báo đúng (chôn qua nhiều lớp) vừa không cụ thể. Đồng thuận phải rõ ràng, chi tiết và dễ tìm.</div>`,
   ]]);
 
 const c3q = quiz('epl201-quiz-3', 'Quiz 3 — Privacy & data|||Quiz 3 — Riêng tư & dữ liệu', [
   { id: 'q1', question: 'Theo GDPR, cách lấy đồng thuận nào là KHÔNG hợp lệ cho marketing?', options: ['Ô tick trống người dùng tự tick', 'Nút "Đồng ý" tách khỏi "Từ chối" rõ ràng', 'Ô đã tick sẵn / "dùng trang tức là đồng ý"', 'Lựa chọn chi tiết từng mục đích'], correctIndex: 2, explanation: 'Đồng thuận phải tự nguyện, cụ thể, rõ ràng; ô tick sẵn hay đồng ý ngầm không hợp lệ.' },
-  { id: 'q2', question: 'Văn bản nào là luật lõi bảo vệ dữ liệu cá nhân ở Việt Nam (hiệu lực 01/7/2023)?', options: ['Luật Quảng cáo 2012', 'Nghị định 13/2023/NĐ-CP', 'Luật An ninh mạng 2018', 'GDPR'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, hiệu lực 01/7/2023.' },
+  { id: 'q2', question: 'Theo Điều 28 Luật 91/2025, khi khách yêu cầu ngừng nhận quảng cáo, đơn vị cung cấp dịch vụ quảng cáo phải làm gì?', options: ['Đổi kênh gửi', 'Ngừng gửi quảng cáo', 'Giảm tần suất gửi', 'Gửi thêm ưu đãi'], correctIndex: 1, explanation: 'Đơn vị phải có cơ chế để khách yêu cầu ngừng nhận thông tin và phải ngừng quảng cáo theo yêu cầu đó.' },
   { id: 'q3', question: 'Nguyên tắc "data minimisation" (tối thiểu dữ liệu) nghĩa là?', options: ['Thu càng nhiều dữ liệu càng tốt', 'Chỉ thu đúng dữ liệu cần cho mục đích đã nêu', 'Xoá toàn bộ dữ liệu sau 1 ngày', 'Không cần đồng thuận'], correctIndex: 1, explanation: 'Chỉ thu thập dữ liệu cần thiết cho mục đích đã công bố.' },
 ]);
 
@@ -355,7 +355,7 @@ const c7 = doc('epl201-7-1-vn-international-ad-law', '7.1 — Vietnamese & inter
 <ul>
 <li><strong>Law on Advertising 2012 (Law on Advertising)</strong> — the master law: Article 8 lists prohibited acts (false, misleading, denigrating competitors); Article 7 lists <strong>products banned from advertising</strong> (tobacco, alcohol ≥15°, banned goods, prescription drugs, breast-milk substitutes for under-24-months, and more).</li>
 <li><strong>Decree 38/2021/NĐ-CP</strong> — administrative penalties for advertising violations (fines, forced removal, correction).</li>
-<li><strong>Law on Cybersecurity 2018 (Luật An ninh mạng)</strong> — governs online content, data localisation and takedown of unlawful information; relevant to any digital campaign served in Vietnam.</li>
+<li>For a campaign using a local platform, consult the Cybersecurity Law 116/2025 and check Articles 19–20 of Decree 333/2026 for domestic storage. Ask legal counsel which duties apply.</li>
 </ul>
 <h3>International self-regulation</h3>
 <p>The <strong>ICC Code</strong> is the global baseline most national bodies (and platforms) build on; the US <strong>FTC</strong> enforces truth-in-advertising and endorsement rules; the EU adds GDPR and unfair-commercial-practices directives. A cross-border campaign must clear the strictest rule that applies.</p>
@@ -367,7 +367,7 @@ const c7 = doc('epl201-7-1-vn-international-ad-law', '7.1 — Vietnamese & inter
 <ul>
 <li><strong>Luật Quảng cáo 2012</strong> — luật gốc: Điều 8 liệt kê hành vi cấm (sai sự thật, gây hiểu lầm, nói xấu đối thủ); Điều 7 liệt kê <strong>sản phẩm cấm quảng cáo</strong> (thuốc lá, rượu từ 15 độ, hàng cấm, thuốc kê đơn, sản phẩm thay thế sữa mẹ cho trẻ dưới 24 tháng, và nhiều loại khác).</li>
 <li><strong>Nghị định 38/2021/NĐ-CP</strong> — xử phạt hành chính vi phạm quảng cáo (phạt tiền, buộc gỡ bỏ, cải chính).</li>
-<li><strong>Luật An ninh mạng 2018</strong> — điều chỉnh nội dung trực tuyến, nội địa hoá dữ liệu và gỡ bỏ thông tin trái luật; liên quan tới mọi chiến dịch số phục vụ tại VN.</li>
+<li>Khi chạy chiến dịch trên nền tảng trong nước, hãy tra Luật An ninh mạng 116/2025 và Điều 19, 20 Nghị định 333/2026 về lưu dữ liệu trong nước. Nhờ pháp chế xác định nghĩa vụ áp dụng.</li>
 </ul>
 <h3>Tự quản quốc tế</h3>
 <p><strong>Bộ quy tắc ICC</strong> là nền chung toàn cầu mà hầu hết cơ quan quốc gia (và nền tảng) dựa vào; <strong>FTC</strong> (Mỹ) thực thi trung thực trong quảng cáo và quy tắc endorsement; EU thêm GDPR và chỉ thị chống thực hành thương mại không lành mạnh. Chiến dịch xuyên biên giới phải vượt qua quy tắc chặt nhất áp dụng.</p>
@@ -429,9 +429,9 @@ export default {
     syncOrder: true,
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/EPL201.webp',
-    shortDescription: 'Ethics, privacy & law in marketing communication (IMC): ethical frameworks, truthful vs misleading ads, data privacy (GDPR, VN Decree 13/2023), IP, vulnerable audiences, influencer disclosure, ad law & AI responsibility. Bilingual, real cases & quizzes.|||Đạo đức, quyền riêng tư & pháp lý trong truyền thông marketing (IMC): khung đạo đức, quảng cáo trung thực/gây hiểu lầm, dữ liệu cá nhân (GDPR, NĐ 13/2023), SHTT, nhóm dễ tổn thương, disclosure influencer, luật QC & AI. Song ngữ, vụ việc thật.',
-    description: 'Môn <strong>EPL201 — Ethics, Privacy &amp; Legal Issues in IMC</strong> (kỳ 3, ngành Công nghệ Truyền thông) dạy cách cân một ý tưởng truyền thông với <strong>đạo đức, quyền riêng tư và pháp luật</strong> trước khi phát hành. Từ <strong>khung đạo đức</strong> (vị lợi/nghĩa vụ luận/đức hạnh) → <strong>quảng cáo trung thực vs gây hiểu lầm</strong> (puffery, substantiation) → <strong>dữ liệu cá nhân</strong> (GDPR, Nghị định 13/2023) → <strong>sở hữu trí tuệ</strong> → <strong>nhóm dễ tổn thương</strong> → <strong>influencer &amp; disclosure</strong> → <strong>luật quảng cáo VN &amp; quốc tế</strong> → <strong>trách nhiệm số &amp; AI</strong> (deepfake, dark patterns). Môn không có FLM: khung dựng theo FTC/ICC/GDPR + Luật Quảng cáo 2012, Nghị định 38/2021 &amp; 13/2023, Luật An ninh mạng. Song ngữ, mỗi chương có vụ việc thật và quiz.',
-    whatYouLearn: 'Ba khung đạo đức (utilitarian/deontology/virtue) &amp; mâu thuẫn lợi ích; phân biệt quảng cáo trung thực–gây hiểu lầm, puffery, substantiation, so sánh; nguyên tắc GDPR &amp; Nghị định 13/2023 (đồng thuận, cookie, quyền chủ thể); bản quyền/nhãn hiệu/quyền hình ảnh &amp; fair use; quảng cáo tới trẻ em, rượu/thuốc lá, chống stereotyping; quy tắc disclosure của influencer &amp; native ads; Luật Quảng cáo Điều 7/8, Nghị định 38/2021, Luật An ninh mạng; deepfake, dark patterns, đạo đức dữ liệu/AI.',
+    shortDescription: 'Ethics, privacy & law in marketing communication (IMC): ethical frameworks, truthful vs misleading ads, data privacy (GDPR, Law 91/2025), IP, vulnerable audiences, influencer disclosure, ad law & AI responsibility. Bilingual, real cases & quizzes.|||Đạo đức, quyền riêng tư & pháp lý trong truyền thông marketing (IMC): khung đạo đức, quảng cáo trung thực/gây hiểu lầm, dữ liệu cá nhân (GDPR, Luật 91/2025), SHTT, nhóm dễ tổn thương, disclosure influencer, luật QC & AI. Song ngữ, vụ việc thật.',
+    description: 'Môn <strong>EPL201 — Ethics, Privacy &amp; Legal Issues in IMC</strong> (kỳ 3, ngành Công nghệ Truyền thông) dạy cách cân một ý tưởng truyền thông với <strong>đạo đức, quyền riêng tư và pháp luật</strong> trước khi phát hành. Từ <strong>khung đạo đức</strong> (vị lợi/nghĩa vụ luận/đức hạnh) → <strong>quảng cáo trung thực vs gây hiểu lầm</strong> (puffery, substantiation) → <strong>dữ liệu cá nhân</strong> (GDPR, Luật 91/2025) → <strong>sở hữu trí tuệ</strong> → <strong>nhóm dễ tổn thương</strong> → <strong>influencer &amp; disclosure</strong> → <strong>luật quảng cáo VN &amp; quốc tế</strong> → <strong>trách nhiệm số &amp; AI</strong> (deepfake, dark patterns). Môn không có FLM: khung dựng theo FTC/ICC/GDPR + Luật Quảng cáo 2012, Nghị định 38/2021, Luật 91/2025, Luật An ninh mạng. Song ngữ, mỗi chương có vụ việc thật và quiz.',
+    whatYouLearn: 'Ba khung đạo đức (utilitarian/deontology/virtue) &amp; mâu thuẫn lợi ích; phân biệt quảng cáo trung thực–gây hiểu lầm, puffery, substantiation, so sánh; nguyên tắc GDPR &amp; Luật 91/2025 (đồng thuận, cookie, quyền chủ thể); bản quyền/nhãn hiệu/quyền hình ảnh &amp; fair use; quảng cáo tới trẻ em, rượu/thuốc lá, chống stereotyping; quy tắc disclosure của influencer &amp; native ads; Luật Quảng cáo Điều 7/8, Nghị định 38/2021, Luật An ninh mạng; deepfake, dark patterns, đạo đức dữ liệu/AI.',
     requirements: 'Không cần kiến thức pháp lý trước. Nên có hiểu biết marketing/IMC cơ bản. Sẵn sàng đọc điều luật và phân tích tình huống thực tế.',
   },
   sections: [
@@ -439,7 +439,7 @@ export default {
     { title: 'Course introduction|||Giới thiệu môn học', description: 'IMC, ba lớp ràng buộc, lộ trình 8 chương.', lessons: [intro] },
     { title: 'Chapter 1 — Ethics|||Chương 1 — Đạo đức trong truyền thông', description: 'Utilitarian/deontology/virtue, mâu thuẫn lợi ích.', lessons: [c1, c1q] },
     { title: 'Chapter 2 — Truthful advertising|||Chương 2 — Quảng cáo trung thực', description: 'Misleading, puffery, substantiation, so sánh.', lessons: [c2, c2q] },
-    { title: 'Chapter 3 — Privacy & data|||Chương 3 — Quyền riêng tư & dữ liệu', description: 'Consent, cookie, GDPR, Nghị định 13/2023.', lessons: [c3, c3q] },
+    { title: 'Chapter 3 — Privacy & data|||Chương 3 — Quyền riêng tư & dữ liệu', description: 'Consent, cookie, GDPR, Luật 91/2025.', lessons: [c3, c3q] },
     { title: 'Chapter 4 — Intellectual property|||Chương 4 — Sở hữu trí tuệ', description: 'Bản quyền, nhãn hiệu, ảnh/nhạc, fair use.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Sensitive content|||Chương 5 — Nội dung nhạy cảm', description: 'Trẻ em, rượu/thuốc lá, stereotyping.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Influencers & disclosure|||Chương 6 — Influencer & disclosure', description: 'Tài trợ minh bạch, FTC, native ads.', lessons: [c6, c6q] },

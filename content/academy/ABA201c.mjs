@@ -41,7 +41,7 @@ const taiLieu = doc('aba201c-0-0-tai-lieu', '📚 Course materials & references|
 <li><strong>Foundations</strong> — what AI &amp; big data can do for communications, the 4Vs, where data comes from.</li>
 <li><strong>Analyze</strong> — clean &amp; visualize communication data; build a dashboard and read the insight.</li>
 <li><strong>Apply AI</strong> — segmentation, churn prediction, NLP sentiment &amp; social listening, generative AI, recommenders.</li>
-<li><strong>Do it responsibly</strong> — check for bias, respect privacy (GDPR / NĐ13), keep humans accountable.</li>
+<li><strong>Do it responsibly</strong> — check for bias, respect privacy (GDPR / Law 91/2025), keep humans accountable.</li>
 </ol></div>`,
     `<span class="eyebrow">ABA201c · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
@@ -70,7 +70,7 @@ const taiLieu = doc('aba201c-0-0-tai-lieu', '📚 Course materials & references|
 <li><strong>Nền tảng</strong> — AI &amp; big data làm được gì cho truyền thông, 4V, dữ liệu đến từ đâu.</li>
 <li><strong>Phân tích</strong> — làm sạch &amp; trực quan hoá dữ liệu truyền thông; dựng dashboard và đọc ra insight.</li>
 <li><strong>Ứng dụng AI</strong> — phân khúc, dự đoán churn, NLP sentiment &amp; social listening, AI tạo sinh, hệ khuyến nghị.</li>
-<li><strong>Làm có trách nhiệm</strong> — soi thiên kiến, tôn trọng quyền riêng tư (GDPR / NĐ13), giữ con người chịu trách nhiệm.</li>
+<li><strong>Làm có trách nhiệm</strong> — soi thiên kiến, tôn trọng quyền riêng tư (GDPR / Luật 91/2025), giữ con người chịu trách nhiệm.</li>
 </ol></div>`,
   ]]);
 
@@ -449,7 +449,7 @@ const c7q = quiz('aba201c-quiz-7', 'Quiz 7 — Personalization|||Quiz 7 — Cá 
 ]);
 
 const c8 = doc('aba201c-8-1-ethics', '8.1 — Ethics, bias & data governance|||8.1 — Đạo đức, thiên kiến & quản trị dữ liệu',
-  'Thiên kiến (bias) từ dữ liệu; quyền riêng tư & tuân thủ (GDPR, Nghị định 13/2023 của Việt Nam); AI giải thích được (explainability); minh bạch & trách nhiệm.',
+  'Thiên kiến (bias) từ dữ liệu; quyền riêng tư & tuân thủ (GDPR, Luật 91/2025 của Việt Nam); AI giải thích được (explainability); minh bạch & trách nhiệm.',
   [[
     `<span class="eyebrow">ABA201c · Chapter 8 · Lesson 8.1</span>
 <h2>Ethics, bias &amp; data governance</h2>
@@ -458,8 +458,9 @@ const c8 = doc('aba201c-8-1-ethics', '8.1 — Ethics, bias & data governance|||8
 <h3>Privacy &amp; the law</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — consent, right to access &amp; be forgotten, purpose limitation.</li>
-<li><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam's Personal Data Protection Decree) — Vietnam's rules on collecting &amp; processing personal data: get consent, state the purpose, protect and don't over-collect.</li>
+<li><strong>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> cover personal data in marketing. If you rely on consent, explain each purpose separately and record the choice.</li>
 </ul>
+<p>Before reusing a survey for ad targeting, check whether the original purpose covers that use. Ask legal counsel to check the rules for your project.</p>
 <h3>Explainable &amp; accountable AI</h3>
 <pre><code>Ask of any model in production:
   Can we EXPLAIN why it made this decision?
@@ -474,8 +475,9 @@ const c8 = doc('aba201c-8-1-ethics', '8.1 — Ethics, bias & data governance|||8
 <h3>Quyền riêng tư &amp; luật</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — cần đồng ý, quyền truy cập &amp; được quên, giới hạn mục đích.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> (Bảo vệ dữ liệu cá nhân của Việt Nam) — quy định về thu thập &amp; xử lý dữ liệu cá nhân: xin đồng ý, nêu rõ mục đích, bảo vệ và không thu thập quá mức.</li>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> điều chỉnh việc xử lý dữ liệu cá nhân trong marketing. Khi dựa vào sự đồng ý, hãy giải thích từng mục đích và lưu lựa chọn của người dùng.</li>
 </ul>
+<p>Trước khi dùng kết quả khảo sát để nhắm quảng cáo, hãy kiểm tra mục đích ban đầu có bao gồm việc này không. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <h3>AI giải thích được &amp; có trách nhiệm</h3>
 <pre><code>Với bất kỳ mô hình nào lên production, hãy hỏi:
   Có GIẢI THÍCH được vì sao nó ra quyết định này?
@@ -487,7 +489,7 @@ const c8 = doc('aba201c-8-1-ethics', '8.1 — Ethics, bias & data governance|||8
 
 const c8q = quiz('aba201c-quiz-8', 'Quiz 8 — Ethics & governance|||Quiz 8 — Đạo đức & quản trị', [
   { id: 'q1', question: '"Bias in, bias out" cảnh báo điều gì?', options: ['Mô hình chạy chậm', 'Mô hình học lại sự bất công có sẵn trong dữ liệu quá khứ', 'Dữ liệu luôn sạch', 'AI không thiên kiến'], correctIndex: 1, explanation: 'Dữ liệu lịch sử mang định kiến → mô hình lặp lại định kiến đó.' },
-  { id: 'q2', question: 'Ở Việt Nam, văn bản pháp lý nào quản việc thu thập & xử lý dữ liệu cá nhân?', options: ['GDPR', 'Nghị định 13/2023/NĐ-CP', 'ISO 9001', 'Luật giao thông'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP là quy định bảo vệ dữ liệu cá nhân của Việt Nam.' },
+  { id: 'q2', question: 'Khi dùng dữ liệu khảo sát để nhắm quảng cáo ở Việt Nam, bạn cần tra luật nào về dữ liệu cá nhân?', options: ['Luật Doanh nghiệp', 'Luật 91/2025/QH15', 'Luật Quảng cáo', 'Luật Sở hữu trí tuệ'], correctIndex: 1, explanation: 'Luật 91/2025/QH15 quy định về mục đích xử lý và sự đồng ý. Hãy kiểm tra riêng mục đích quảng cáo.' },
   { id: 'q3', question: 'Nguyên tắc cốt lõi khi AI ra quyết định ảnh hưởng người dùng?', options: ['"Thuật toán làm" là đủ lý do', 'Giải thích được + có con người chịu trách nhiệm + cho khiếu nại', 'Không cần đồng ý', 'Thu càng nhiều dữ liệu càng tốt'], correctIndex: 1, explanation: 'AI có trách nhiệm: explainable, accountable, cho phép khiếu nại; thu tối thiểu và xin đồng ý.' },
 ]);
 
@@ -503,9 +505,9 @@ export default {
     syncOrder: true,
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/ABA201c.webp',
-    shortDescription: 'Apply AI & big data to communications & marketing — the 4Vs, data pipelines, analytics & dashboards, ML for segmentation & churn, NLP & social listening, generative AI, recommenders, and data ethics (bias, GDPR/NĐ13). Bilingual, real cases & quizzes.|||Ứng dụng AI & dữ liệu lớn vào truyền thông & marketing — 4V, data pipeline, phân tích & dashboard, ML phân khúc & churn, NLP & social listening, AI tạo sinh, hệ khuyến nghị, đạo đức dữ liệu (bias, GDPR/NĐ13). Song ngữ, có case thật & quiz.',
-    description: 'Môn <strong>ABA201c — AI and Big Data Analytics for Communications</strong> (khối Công nghệ Truyền thông, kỳ 3) dạy cách <strong>ứng dụng AI &amp; dữ liệu lớn</strong> vào truyền thông và marketing. Từ <strong>khái niệm &amp; 4V</strong> → <strong>nguồn &amp; hạ tầng dữ liệu</strong> (pipeline, data lake/warehouse, ETL) → <strong>phân tích mô tả &amp; dashboard</strong> → <strong>học máy cho marketing</strong> (phân khúc, dự đoán churn) → <strong>NLP</strong> (sentiment, social listening, tiếng Việt) → <strong>AI tạo sinh</strong> → <strong>cá nhân hoá &amp; hệ khuyến nghị</strong> → <strong>đạo đức, thiên kiến &amp; quản trị dữ liệu</strong> (bias, GDPR/NĐ13). Bám giáo trình chuẩn quốc tế (Provost &amp; Fawcett, Sterne, Marr), song ngữ, có ví dụ ứng dụng thật và quiz mỗi chương.',
-    whatYouLearn: 'AI/big data/analytics là gì & 4V; nguồn dữ liệu truyền thông (API, GA4, CRM) & ETL, data lake vs warehouse; KPI (reach, engagement, CTR, conversion), chọn biểu đồ, dashboard & insight; ML cho marketing (phân loại/hồi quy/phân cụm, churn, CLV, segmentation); NLP (sentiment, topic modeling, social listening, tiếng Việt); AI tạo sinh & prompt; hệ khuyến nghị, targeting, A/B test; đạo đức, bias, quyền riêng tư (GDPR, NĐ13/2023) & AI giải thích được.',
+    shortDescription: 'Apply AI & big data to communications & marketing — the 4Vs, data pipelines, analytics & dashboards, ML for segmentation & churn, NLP & social listening, generative AI, recommenders, and data ethics (bias, GDPR/Law 91/2025). Bilingual, cases & quizzes.|||Ứng dụng AI & dữ liệu lớn vào truyền thông & marketing — 4V, data pipeline, phân tích & dashboard, ML phân khúc & churn, NLP & social listening, AI tạo sinh, hệ khuyến nghị, đạo đức dữ liệu (bias, GDPR/Luật 91/2025). Song ngữ, có bài tập.',
+    description: 'Môn <strong>ABA201c — AI and Big Data Analytics for Communications</strong> (khối Công nghệ Truyền thông, kỳ 3) dạy cách <strong>ứng dụng AI &amp; dữ liệu lớn</strong> vào truyền thông và marketing. Từ <strong>khái niệm &amp; 4V</strong> → <strong>nguồn &amp; hạ tầng dữ liệu</strong> (pipeline, data lake/warehouse, ETL) → <strong>phân tích mô tả &amp; dashboard</strong> → <strong>học máy cho marketing</strong> (phân khúc, dự đoán churn) → <strong>NLP</strong> (sentiment, social listening, tiếng Việt) → <strong>AI tạo sinh</strong> → <strong>cá nhân hoá &amp; hệ khuyến nghị</strong> → <strong>đạo đức, thiên kiến &amp; quản trị dữ liệu</strong> (bias, GDPR/Luật 91/2025). Bám giáo trình chuẩn quốc tế (Provost &amp; Fawcett, Sterne, Marr), song ngữ, có ví dụ ứng dụng thật và quiz mỗi chương.',
+    whatYouLearn: 'AI/big data/analytics là gì & 4V; nguồn dữ liệu truyền thông (API, GA4, CRM) & ETL, data lake vs warehouse; KPI (reach, engagement, CTR, conversion), chọn biểu đồ, dashboard & insight; ML cho marketing (phân loại/hồi quy/phân cụm, churn, CLV, segmentation); NLP (sentiment, topic modeling, social listening, tiếng Việt); AI tạo sinh & prompt; hệ khuyến nghị, targeting, A/B test; đạo đức, bias, quyền riêng tư (GDPR, Luật 91/2025) & AI giải thích được.',
     requirements: 'Không cần biết lập trình sâu. Nên quen dùng máy tính, bảng tính và tài khoản Google (Colab, Looker Studio). Xem điều kiện tiên quyết của khối Công nghệ Truyền thông trên FLM.',
   },
   sections: [
@@ -518,6 +520,6 @@ export default {
     { title: 'Chapter 5 — NLP|||Chương 5 — Xử lý ngôn ngữ tự nhiên', description: 'Sentiment, topic modeling, social listening, tiếng Việt.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Generative AI|||Chương 6 — AI tạo sinh', description: 'Viết nội dung, ảnh/video, prompt, human-in-the-loop.', lessons: [c6, c6q] },
     { title: 'Chapter 7 — Personalization|||Chương 7 — Cá nhân hoá & khuyến nghị', description: 'Recommender, targeting, real-time, A/B test.', lessons: [c7, c7q] },
-    { title: 'Chapter 8 — Ethics & governance|||Chương 8 — Đạo đức & quản trị dữ liệu', description: 'Bias, GDPR/NĐ13, explainability, trách nhiệm.', lessons: [c8, c8q] },
+    { title: 'Chapter 8 — Ethics & governance|||Chương 8 — Đạo đức & quản trị dữ liệu', description: 'Bias, GDPR/Luật 91/2025, explainability, trách nhiệm.', lessons: [c8, c8q] },
   ],
 };

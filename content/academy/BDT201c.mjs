@@ -254,7 +254,8 @@ Predictive   -> What will happen?   (forecasts, churn models)
 Prescriptive -> What should we do?  (recommendations, optimization)
 </code></pre>
 <h3>Data-driven decisions</h3>
-<p>A <strong>data-driven</strong> culture replaces "HiPPO" (the Highest-Paid Person's Opinion) with evidence: A/B tests, cohort analysis and metrics. But data has duties — <strong>governance</strong> (quality, ownership, single source of truth), <strong>privacy</strong> (GDPR, Vietnam's PDPD) and <strong>ethics</strong> (bias, consent). Bad data confidently used is worse than no data.</p>
+<p>A <strong>data-driven</strong> culture replaces "HiPPO" (the Highest-Paid Person's Opinion) with evidence: A/B tests, cohort analysis and metrics. But data has duties — <strong>governance</strong> (quality, ownership, single source of truth), <strong>privacy</strong> (GDPR, Vietnam’s Law 91/2025) and <strong>ethics</strong> (bias, consent). Bad data confidently used is worse than no data.</p>
+<p>A team comparing two versions of a page can start with aggregate counts. Under Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP (amended by Chapter VII of Decree 392/2026), check the purpose and whether consent is required. Ask legal counsel to check the rules for your project.</p>
 <div class="callout"><span class="badge">Case — Amazon</span> Amazon turns data into a flywheel: purchase and browsing data power <em>recommendations</em> ("customers also bought"), demand forecasts stock warehouses, and dynamic pricing adjusts millions of prices a day. The data advantage compounds — more customers → more data → better recommendations → more customers.</div>`,
     `<span class="eyebrow">BDT201c · Chương 4 · Bài 4.1</span>
 <h2>Dữ liệu như tài sản chiến lược</h2>
@@ -267,7 +268,8 @@ Dự báo (predictive)   -> Sẽ xảy ra gì?      (dự báo, mô hình rời 
 Đề xuất (prescriptive)-> Nên làm gì?        (gợi ý, tối ưu)
 </code></pre>
 <h3>Ra quyết định dựa trên dữ liệu</h3>
-<p>Văn hoá <strong>data-driven</strong> thay "ý của sếp lương cao nhất" (HiPPO) bằng bằng chứng: A/B test, phân tích cohort và chỉ số. Nhưng dữ liệu có bổn phận — <strong>quản trị</strong> (chất lượng, quyền sở hữu, một nguồn sự thật), <strong>quyền riêng tư</strong> (GDPR, Nghị định 13 của Việt Nam) và <strong>đạo đức</strong> (thiên lệch, sự đồng ý). Dữ liệu xấu mà tin chắc còn tệ hơn không có dữ liệu.</p>
+<p>Văn hoá <strong>data-driven</strong> thay "ý của sếp lương cao nhất" (HiPPO) bằng bằng chứng: A/B test, phân tích cohort và chỉ số. Nhưng dữ liệu có bổn phận — <strong>quản trị</strong> (chất lượng, quyền sở hữu, một nguồn sự thật), <strong>quyền riêng tư</strong> (GDPR, Luật 91/2025 của Việt Nam) và <strong>đạo đức</strong> (thiên lệch, sự đồng ý). Dữ liệu xấu mà tin chắc còn tệ hơn không có dữ liệu.</p>
+<p>Nhóm so sánh hai phiên bản trang web có thể bắt đầu bằng số liệu tổng hợp. Theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (được sửa đổi tại Chương VII Nghị định 392/2026), hãy kiểm tra mục đích và trường hợp cần xin đồng ý. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <div class="callout"><span class="badge">Ví dụ — Amazon</span> Amazon biến dữ liệu thành bánh đà: dữ liệu mua và duyệt tạo <em>gợi ý</em> ("khách cũng mua"), dự báo nhu cầu để nhập kho, và giá động chỉnh hàng triệu mức giá mỗi ngày. Lợi thế dữ liệu cộng dồn — nhiều khách → nhiều dữ liệu → gợi ý tốt hơn → nhiều khách hơn.</div>`,
   ]]);
 

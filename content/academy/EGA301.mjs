@@ -333,7 +333,7 @@ const c6q = quiz('ega301-quiz-6', 'Quiz 6 — Open data|||Quiz 6 — Dữ liệu
 ]);
 
 const c7 = doc('ega301-7-1-security-law-privacy', '7.1 — Security, law & privacy|||7.1 — An ninh, pháp lý & quyền riêng tư',
-  'An toàn thông tin (CIA), khung pháp lý CPĐT, bảo vệ dữ liệu cá nhân (Nghị định 13/2023 của VN): đồng ý, quyền chủ thể, dữ liệu nhạy cảm.',
+  'An toàn thông tin (CIA), khung pháp lý CPĐT, bảo vệ dữ liệu cá nhân (Luật 91/2025 của VN): đồng ý, quyền chủ thể, dữ liệu nhạy cảm.',
   [[
     `<span class="eyebrow">EGA301 · Chapter 7 · Lesson 7.1</span>
 <h2>Security, law &amp; privacy</h2>
@@ -346,13 +346,13 @@ const c7 = doc('ega301-7-1-security-law-privacy', '7.1 — Security, law & priva
 <h3>Why the state is a bigger target</h3>
 <p>Government holds the most sensitive data about everyone — health, criminal, tax, biometric. A breach is not a lost password; it can expose a whole population. So e-government needs strong access control, encryption, audit logs and incident response.</p>
 <h3>Personal data protection in Vietnam</h3>
-<p>Vietnam's <strong>Decree 13/2023/ND-CP (Nghị định 13)</strong> is the first comprehensive personal-data-protection rule. Core ideas:</p>
+<p>For digital public services, consult Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP. Before sharing a record between agencies, check the legal basis with counsel. Article 19 of the Law lists cases where consent is unnecessary.</p>
 <ul>
-<li><strong>Consent</strong> — data is processed with the person's informed consent, for a stated purpose.</li>
+<li><strong>Consent</strong> — when required, explain the data and purpose so the person can make an informed choice.</li>
 <li><strong>Data-subject rights</strong> — the right to know, access, correct, delete and object.</li>
 <li><strong>Sensitive data</strong> — health, biometrics, political views get stricter protection.</li>
 </ul>
-<div class="callout"><span class="badge">Tension</span> E-government wants to <em>share</em> data for once-only services; privacy law wants to <em>limit</em> sharing. Good design reconciles them: share for a lawful purpose, with consent, logged and minimised.</div>`,
+<div class="callout"><span class="badge">Tension</span> E-government wants to <em>share</em> data for once-only services; privacy law wants to <em>limit</em> sharing. Good design reconciles them: identify a lawful purpose, check whether consent is required, log the transfer and limit the fields.</div>`,
     `<span class="eyebrow">EGA301 · Chương 7 · Bài 7.1</span>
 <h2>An ninh, pháp lý &amp; quyền riêng tư</h2>
 <h3>An toàn thông tin (bộ ba CIA)</h3>
@@ -364,18 +364,18 @@ const c7 = doc('ega301-7-1-security-law-privacy', '7.1 — Security, law & priva
 <h3>Vì sao nhà nước là mục tiêu lớn hơn</h3>
 <p>Nhà nước giữ dữ liệu nhạy cảm nhất về mọi người — y tế, hình sự, thuế, sinh trắc. Một vụ lộ không chỉ là mất mật khẩu; nó có thể phơi bày cả một dân số. Vì thế CPĐT cần kiểm soát truy cập chặt, mã hoá, nhật ký kiểm toán và ứng phó sự cố.</p>
 <h3>Bảo vệ dữ liệu cá nhân ở Việt Nam</h3>
-<p><strong>Nghị định 13/2023/NĐ-CP</strong> là quy định toàn diện đầu tiên của Việt Nam về bảo vệ dữ liệu cá nhân. Ý chính:</p>
+<p>Với dịch vụ công trực tuyến, hãy tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Trước khi chia sẻ hồ sơ giữa các cơ quan, hãy cùng pháp chế kiểm tra căn cứ xử lý. Điều 19 của Luật nêu các trường hợp không cần sự đồng ý.</p>
 <ul>
-<li><strong>Đồng ý (consent)</strong> — xử lý dữ liệu khi có sự đồng ý được thông báo, cho một mục đích rõ ràng.</li>
+<li><strong>Đồng ý</strong> — khi cần xin ý kiến, hãy giải thích loại dữ liệu và mục đích để người dân có đủ thông tin lựa chọn.</li>
 <li><strong>Quyền của chủ thể dữ liệu</strong> — quyền được biết, truy cập, chỉnh sửa, xoá và phản đối.</li>
 <li><strong>Dữ liệu nhạy cảm</strong> — sức khoẻ, sinh trắc, quan điểm chính trị được bảo vệ chặt hơn.</li>
 </ul>
-<div class="callout"><span class="badge">Mâu thuẫn</span> CPĐT muốn <em>chia sẻ</em> dữ liệu để phục vụ một lần khai; luật riêng tư muốn <em>giới hạn</em> chia sẻ. Thiết kế tốt dung hoà: chia sẻ vì mục đích hợp pháp, có đồng ý, ghi log và tối thiểu hoá.</div>`,
+<div class="callout"><span class="badge">Mâu thuẫn</span> CPĐT muốn <em>chia sẻ</em> dữ liệu để phục vụ một lần khai; luật riêng tư muốn <em>giới hạn</em> chia sẻ. Thiết kế tốt dung hoà: xác định mục đích hợp pháp, kiểm tra khi nào cần xin đồng ý, ghi nhật ký và chỉ chuyển các trường cần thiết.</div>`,
   ]]);
 
 const c7q = quiz('ega301-quiz-7', 'Quiz 7 — Security & privacy|||Quiz 7 — An ninh & riêng tư', [
   { id: 'q1', question: 'The CIA triad in information security?|||Bộ ba CIA trong an toàn thông tin gồm?', options: ['Cost, speed, interface|||Chi phí, tốc độ, giao diện', 'Confidentiality, Integrity, Availability|||Bảo mật, Toàn vẹn, Sẵn sàng', 'Licence, law, contract|||Giấy phép, luật, hợp đồng', 'Camera, alarm, lock|||Camera, còi, khoá'], correctIndex: 1, explanation: 'CIA = Confidentiality, Integrity, Availability.' },
-  { id: 'q2', question: 'Vietnam Decree 13/2023 governs what?|||Nghị định 13/2023 (NĐ13) của Việt Nam điều chỉnh về?', options: ['E-invoicing|||Hoá đơn điện tử', 'Personal data protection (consent, data-subject rights, sensitive data)|||Bảo vệ dữ liệu cá nhân (đồng ý, quyền chủ thể, dữ liệu nhạy cảm)', 'Income tax|||Thuế thu nhập', 'Company registration|||Đăng ký doanh nghiệp'], correctIndex: 1, explanation: 'NĐ13 là quy định toàn diện đầu tiên về bảo vệ dữ liệu cá nhân.' },
+  { id: 'q2', question: 'What does Vietnam’s Law 91/2025/QH15 cover?|||Luật 91/2025/QH15 của Việt Nam điều chỉnh lĩnh vực nào?', options: ['E-invoicing|||Hoá đơn điện tử', 'Personal data protection|||Bảo vệ dữ liệu cá nhân', 'Income tax|||Thuế thu nhập', 'Company registration|||Đăng ký doanh nghiệp'], correctIndex: 1, explanation: 'Luật 91/2025/QH15 quy định quyền của chủ thể dữ liệu và trách nhiệm của các bên xử lý dữ liệu cá nhân.' },
   { id: 'q3', question: 'Why is government data a more sensitive target?|||Vì sao dữ liệu chính phủ là mục tiêu nhạy cảm hơn?', options: ['Because it holds little data|||Vì nó ít dữ liệu', 'Because it holds the most sensitive data about everyone (health, biometric, criminal)|||Vì nó chứa dữ liệu nhạy cảm nhất về mọi người (y tế, sinh trắc, hình sự)', 'Because it is never encrypted|||Vì nó không được mã hoá bao giờ', 'Because it is always public|||Vì nó luôn công khai'], correctIndex: 1, explanation: 'Một vụ lộ dữ liệu nhà nước có thể phơi bày cả một dân số.' },
 ]);
 
@@ -437,8 +437,8 @@ export default {
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/EGA301.webp',
     shortDescription: 'E-government & public administration — maturity models, online public services (G2C/G2B/G2G, levels 1-4), national databases, digital ID (VNeID), process digitisation, open data, data privacy & digital government. Bilingual, real VN & world cases.|||Chính phủ điện tử & hành chính công — mức trưởng thành, dịch vụ công trực tuyến (G2C/G2B/G2G, mức 1-4), CSDL quốc gia, định danh số (VNeID), số hoá thủ tục, dữ liệu mở, riêng tư & chính phủ số. Song ngữ, ví dụ VN & quốc tế.',
-    description: 'Môn <strong>EGA301 — E-Government and Public Administration</strong> (ngành Chuyển đổi số, kỳ 5) giúp hiểu <strong>cách nhà nước cung cấp dịch vụ và quản trị trong thời đại số</strong>. Từ <strong>khái niệm &amp; mức trưởng thành</strong> (e-government, e-governance, digital government, EGDI) → <strong>mô hình dịch vụ</strong> (G2C/G2B/G2G, mức 1-4) → <strong>hạ tầng &amp; định danh số</strong> (CSDL quốc gia, VNeID, chia sẻ dữ liệu) → <strong>số hoá quy trình</strong> (BPR, một cửa điện tử) → <strong>dữ liệu mở &amp; minh bạch</strong> → <strong>an ninh, pháp lý &amp; riêng tư</strong> (NĐ13) → <strong>chính phủ số &amp; xu hướng</strong> (AI, đô thị thông minh, Đề án 06). Bám chuẩn quốc tế (UN, OECD, World Bank) và thực tiễn Việt Nam, song ngữ, quiz mỗi chương.',
-    whatYouLearn: 'Phân biệt e-government / e-governance / digital government &amp; mức trưởng thành (EGDI); mô hình G2C/G2B/G2G/G2E và bốn mức dịch vụ công trực tuyến; cơ sở dữ liệu quốc gia, cổng DVC, nền tảng chia sẻ dữ liệu &amp; nguyên tắc một lần khai; định danh số, VNeID, chữ ký số, eKYC; tái thiết kế quy trình (BPR) &amp; một cửa điện tử; dữ liệu mở, chính phủ mở &amp; e-participation; an toàn thông tin (CIA) &amp; bảo vệ dữ liệu cá nhân (NĐ13); AI trong hành chính, đô thị thông minh &amp; Đề án 06.',
+    description: 'Môn <strong>EGA301 — E-Government and Public Administration</strong> (ngành Chuyển đổi số, kỳ 5) giúp hiểu <strong>cách nhà nước cung cấp dịch vụ và quản trị trong thời đại số</strong>. Từ <strong>khái niệm &amp; mức trưởng thành</strong> (e-government, e-governance, digital government, EGDI) → <strong>mô hình dịch vụ</strong> (G2C/G2B/G2G, mức 1-4) → <strong>hạ tầng &amp; định danh số</strong> (CSDL quốc gia, VNeID, chia sẻ dữ liệu) → <strong>số hoá quy trình</strong> (BPR, một cửa điện tử) → <strong>dữ liệu mở &amp; minh bạch</strong> → <strong>an ninh, pháp lý &amp; riêng tư</strong> (Luật 91/2025) → <strong>chính phủ số &amp; xu hướng</strong> (AI, đô thị thông minh, Đề án 06). Bám chuẩn quốc tế (UN, OECD, World Bank) và thực tiễn Việt Nam, song ngữ, quiz mỗi chương.',
+    whatYouLearn: 'Phân biệt e-government / e-governance / digital government &amp; mức trưởng thành (EGDI); mô hình G2C/G2B/G2G/G2E và bốn mức dịch vụ công trực tuyến; cơ sở dữ liệu quốc gia, cổng DVC, nền tảng chia sẻ dữ liệu &amp; nguyên tắc một lần khai; định danh số, VNeID, chữ ký số, eKYC; tái thiết kế quy trình (BPR) &amp; một cửa điện tử; dữ liệu mở, chính phủ mở &amp; e-participation; an toàn thông tin (CIA) &amp; bảo vệ dữ liệu cá nhân (Luật 91/2025); AI trong hành chính, đô thị thông minh &amp; Đề án 06.',
     requirements: 'Không cần tiên quyết kỹ thuật. Nên có tài khoản để xem thử Cổng Dịch vụ công Quốc gia (dichvucong.gov.vn) và tham khảo UN E-Government Survey.',
   },
   sections: [
@@ -450,7 +450,7 @@ export default {
     { title: 'Chapter 4 — Digital identity|||Chương 4 — Định danh & xác thực số', description: 'Digital ID, VNeID, chữ ký số, eKYC.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Process digitisation|||Chương 5 — Số hoá quy trình', description: 'BPR, số hoá thủ tục, một cửa điện tử.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Open data|||Chương 6 — Dữ liệu mở & minh bạch', description: 'Open data, open government, e-participation.', lessons: [c6, c6q] },
-    { title: 'Chapter 7 — Security & privacy|||Chương 7 — An ninh, pháp lý & riêng tư', description: 'CIA, khung pháp lý, bảo vệ dữ liệu cá nhân (NĐ13).', lessons: [c7, c7q] },
+    { title: 'Chapter 7 — Security & privacy|||Chương 7 — An ninh, pháp lý & riêng tư', description: 'CIA, khung pháp lý, bảo vệ dữ liệu cá nhân (Luật 91/2025).', lessons: [c7, c7q] },
     { title: 'Chapter 8 — Digital government|||Chương 8 — Chính phủ số & xu hướng', description: 'AI, đô thị thông minh, Đề án 06, thách thức.', lessons: [c8, c8q] },
   ],
 };

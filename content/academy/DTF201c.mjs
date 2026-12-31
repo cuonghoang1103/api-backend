@@ -329,7 +329,7 @@ const c7 = doc('dtf201c-7-1-an-ninh-regtech-tuan-thu', '7.1 — Security, RegTec
 <ul>
 <li><strong>Basel framework</strong> — international standards for bank capital &amp; risk management, increasingly including operational/technology risk.</li>
 <li><strong>AML/CFT</strong> (anti-money-laundering / countering the financing of terrorism) — rules requiring banks to know their customer and report suspicious activity.</li>
-<li><strong>Data-protection law</strong> — e.g. the EU's GDPR, or Vietnam's Decree 13/2023 on personal data protection — governs how customer data collected through digital channels may be stored, used, and shared.</li>
+<li><strong>Data protection</strong> — when a bank shares customer data through an API, check what the recipient needs and why. For Vietnam, consult Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP and ask counsel to review the proposed transfer.</li>
 </ul>
 <div class="callout"><span class="badge">Governance, not just tools</span> Buying a monitoring tool is not the same as having a risk culture. Technology risk governance means someone senior owns the risk, incidents are reported honestly, and controls are tested — not just installed.</div>`,
     `<span class="eyebrow">DTF201c · Chương 7 · Bài 7.1</span>
@@ -347,7 +347,7 @@ const c7 = doc('dtf201c-7-1-an-ninh-regtech-tuan-thu', '7.1 — Security, RegTec
 <ul>
 <li><strong>Khung Basel</strong> — chuẩn quốc tế về vốn &amp; quản trị rủi ro ngân hàng, ngày càng bao gồm cả rủi ro vận hành/công nghệ.</li>
 <li><strong>AML/CFT</strong> (chống rửa tiền / chống tài trợ khủng bố) — quy định buộc ngân hàng phải hiểu khách hàng &amp; báo cáo hoạt động đáng ngờ.</li>
-<li><strong>Luật bảo vệ dữ liệu</strong> — vd GDPR của EU, hoặc Nghị định 13/2023 của Việt Nam về bảo vệ dữ liệu cá nhân — điều chỉnh việc dữ liệu khách hàng thu qua kênh số được lưu, dùng, chia sẻ ra sao.</li>
+<li><strong>Bảo vệ dữ liệu</strong> — khi ngân hàng chia sẻ dữ liệu khách qua API, hãy hỏi bên nhận cần trường nào và để làm gì. Với dự án ở Việt Nam, tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP rồi nhờ pháp chế rà soát việc chuyển dữ liệu.</li>
 </ul>
 <div class="callout"><span class="badge">Quản trị, không chỉ là công cụ</span> Mua một công cụ giám sát không đồng nghĩa có văn hoá rủi ro. Quản trị rủi ro công nghệ nghĩa là có người cấp cao chịu trách nhiệm, sự cố được báo cáo trung thực, và kiểm soát được kiểm thử — không chỉ được cài đặt.</div>`,
   ]]);
@@ -355,7 +355,7 @@ const c7 = doc('dtf201c-7-1-an-ninh-regtech-tuan-thu', '7.1 — Security, RegTec
 const c7q = quiz('dtf201c-quiz-7', 'Quiz 7 — Security, RegTech & compliance|||Quiz 7 — An ninh, RegTech & tuân thủ', [
   { id: 'q1', question: 'Phishing là gì?', options: ['Mã độc khoá hệ thống đòi tiền chuộc', 'Tin nhắn/email giả lừa người dùng để lộ thông tin đăng nhập', 'Một loại chấm điểm tín dụng', 'Một dạng smart contract'], correctIndex: 1, explanation: 'Phishing đánh vào con người để lấy thông tin đăng nhập, khác ransomware (mã độc khoá hệ thống).' },
   { id: 'q2', question: 'RegTech giúp ngân hàng làm gì?', options: ['Thay thế hoàn toàn yêu cầu pháp luật', 'Tự động hoá việc đáp ứng nghĩa vụ tuân thủ (AML/KYC, giám sát giao dịch, báo cáo) nhanh & rẻ hơn', 'Chỉ dùng để marketing sản phẩm mới', 'Không liên quan gì đến an ninh dữ liệu'], correctIndex: 1, explanation: 'RegTech = công nghệ hỗ trợ tuân thủ, không thay thế luật mà giúp đáp ứng luật hiệu quả hơn.' },
-  { id: 'q3', question: 'Nghị định 13/2023 của Việt Nam liên quan đến điều gì?', options: ['Quy định về vốn ngân hàng (giống Basel)', 'Bảo vệ dữ liệu cá nhân', 'Tiêu chuẩn kỹ thuật blockchain', 'Chính sách lãi suất'], correctIndex: 1, explanation: 'Nghị định 13/2023 là luật bảo vệ dữ liệu cá nhân của Việt Nam, tương tự vai trò GDPR ở EU.' },
+  { id: 'q3', question: 'Luật 91/2025/QH15 của Việt Nam tập trung vào lĩnh vực nào?', options: ['Quy định về vốn ngân hàng', 'Bảo vệ dữ liệu cá nhân', 'Tiêu chuẩn kỹ thuật blockchain', 'Chính sách lãi suất'], correctIndex: 1, explanation: 'Luật 91/2025/QH15 điều chỉnh việc bảo vệ dữ liệu cá nhân, kể cả khi dữ liệu được xử lý qua kênh số.' },
 ]);
 
 const c8 = doc('dtf201c-8-1-chien-luoc-cds-quan-tri-thay-doi', '8.1 — DX strategy, change management & the future|||8.1 — Chiến lược CĐS, quản trị thay đổi & tương lai',

@@ -1171,7 +1171,7 @@
  },
  "Vận hành An ninh (SecOps) › DLP": {
   "ten": "DLP",
-  "moTa": "A system that prevents leaks of sensitive data by monitoring, detecting, and blocking data sent out by email, USB, or cloud. It protects intellectual property and supports compliance with personal data regulations (GDPR, Vietnam's PDPD)."
+  "moTa": "A system that prevents leaks of sensitive data by monitoring, detecting, and blocking data sent out by email, USB, or cloud. For a Vietnamese project, ask counsel to review the controls against Law 91/2025 and Decree 356/2025. For example, Article 4 of the decree classifies health status as sensitive personal data."
  },
  "Vận hành An ninh (SecOps) › Identification (Nhận diện sự cố)": {
   "ten": "Identification",

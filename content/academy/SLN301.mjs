@@ -481,7 +481,7 @@ const c7q = quiz('sln301-quiz-7', 'Quiz 7 — Competitor & category|||Quiz 7 —
 
 /* ── Ch8 ───────────────────────────────────────────────────────────────────*/
 const c8 = doc('sln301-8-1-reporting-action', '8.1 — Reporting, KPIs & ethics|||8.1 — Báo cáo, KPI & đạo đức',
-  'Dashboard & KPI; biến listening thành chiến lược; đạo đức & quyền riêng tư dữ liệu (Nghị định 13/2023, GDPR).',
+  'Dashboard & KPI; biến listening thành chiến lược; đạo đức & quyền riêng tư dữ liệu (Luật 91/2025, GDPR).',
   [[
     `<span class="eyebrow">SLN301 · Chapter 8 · Lesson 8.1</span>
 <h2>Reporting, KPIs &amp; ethics</h2>
@@ -500,7 +500,7 @@ neg spike on delivery time -> add SLA + apology template -> Ops
 <h3>Ethics &amp; privacy</h3>
 <ul>
 <li><strong>Public ≠ free-for-all.</strong> Analyse aggregate patterns; don't build creepy profiles of named individuals.</li>
-<li><strong>Personal data law</strong> — Vietnam's <strong>Decree 13/2023/NĐ-CP (PDPD)</strong> and the EU <strong>GDPR</strong> govern how personal data is collected and used.</li>
+<li><strong>Personal data</strong> — check the GDPR for EU projects and Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP for Vietnam. A public post can still identify its author. Ask legal counsel to review how the team collects and shares posts.</li>
 <li><strong>Platform terms</strong> — respect each network's terms of service and rate limits.</li>
 <li><strong>No manipulation</strong> — listen to understand, not to astroturf or harass.</li>
 </ul>
@@ -522,7 +522,7 @@ white space "tiện học/làm" -> chiến dịch góc học bài  -> Marketing
 <h3>Đạo đức &amp; quyền riêng tư</h3>
 <ul>
 <li><strong>Công khai ≠ muốn làm gì thì làm.</strong> Phân tích quy luật tổng hợp; đừng dựng hồ sơ soi mói từng cá nhân có tên.</li>
-<li><strong>Luật dữ liệu cá nhân</strong> — <strong>Nghị định 13/2023/NĐ-CP (PDPD)</strong> của Việt Nam và <strong>GDPR</strong> của EU chi phối cách thu thập, dùng dữ liệu cá nhân.</li>
+<li><strong>Dữ liệu cá nhân</strong> — với dự án ở EU, tra GDPR, còn ở Việt Nam, tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Bài đăng công khai vẫn có thể giúp nhận diện người viết. Hãy nhờ pháp chế xem lại cách nhóm thu thập và chia sẻ bài đăng.</li>
 <li><strong>Điều khoản nền tảng</strong> — tôn trọng ToS và giới hạn tần suất của từng mạng.</li>
 <li><strong>Không thao túng</strong> — nghe để hiểu, không để tạo dư luận giả hay quấy rối.</li>
 </ul>
@@ -530,7 +530,7 @@ white space "tiện học/làm" -> chiến dịch góc học bài  -> Marketing
   ]]);
 const c8q = quiz('sln301-quiz-8', 'Quiz 8 — Reporting & ethics|||Quiz 8 — Báo cáo & đạo đức', [
   { id: 'q1', question: 'What makes a listening report actually useful?|||Điều làm một báo cáo listening thực sự hữu ích?', options: ['Càng nhiều biểu đồ càng tốt', 'Mỗi insight đi kèm một khuyến nghị hành động cụ thể', 'Chỉ hiển thị volume', 'Dùng nhiều màu'], correctIndex: 1, explanation: 'Chỉ số không kèm khuyến nghị là báo cáo hụt; phải có "so what → now what".' },
-  { id: 'q2', question: 'Which Vietnamese law governs personal data?|||Văn bản luật nào ở Việt Nam chi phối dữ liệu cá nhân?', options: ['Luật Giao thông', 'Nghị định 13/2023/NĐ-CP (PDPD)', 'Luật Doanh nghiệp', 'Không có luật nào'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP (PDPD) điều chỉnh bảo vệ dữ liệu cá nhân ở VN.' },
+  { id: 'q2', question: 'Which Vietnamese law covers personal data?|||Luật nào của Việt Nam điều chỉnh việc bảo vệ dữ liệu cá nhân?', options: ['Traffic law|||Luật giao thông', 'Law 91/2025|||Luật 91/2025', 'Enterprise law|||Luật Doanh nghiệp', 'Advertising law|||Luật Quảng cáo'], correctIndex: 1, explanation: 'Luật 91/2025/QH15 là căn cứ về bảo vệ dữ liệu cá nhân. Khi phân tích bài đăng, cần xem dữ liệu có nhận diện được cá nhân hay không.' },
   { id: 'q3', question: 'A correct ethics principle for social listening?|||Nguyên tắc đạo đức đúng khi làm social listening?', options: ['Dựng hồ sơ soi mói từng cá nhân', 'Phân tích quy luật tổng hợp, tôn trọng ToS & luật, không thao túng dư luận', 'Tạo tài khoản giả để tăng buzz', 'Bỏ qua quyền riêng tư vì dữ liệu công khai'], correctIndex: 1, explanation: 'Phân tích tổng hợp, đúng luật/ToS, không astroturf — đó là listening có đạo đức.' },
 ]);
 
@@ -548,7 +548,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/SLN301.webp',
     shortDescription: 'Social listening A–Z: vs monitoring, the social-data ecosystem, boolean queries & Vietnamese filters, sentiment & topics, share of voice, brand health & crisis alerts, consumer insight, competitor benchmarking, listening → strategy & data ethics. Real tools.|||Social listening A–Z: khác monitoring, hệ dữ liệu xã hội, truy vấn boolean & lọc tiếng Việt, sentiment & chủ đề, share of voice, sức khỏe thương hiệu & khủng hoảng, insight, so kè đối thủ, listening → chiến lược & đạo đức dữ liệu.',
     description: 'Môn <strong>SLN301 — Social Listening</strong> (khối Công nghệ Truyền thông, kỳ 4) dạy bạn <strong>lắng nghe mạng xã hội</strong> và biến hội thoại của hàng triệu người thành quyết định. Đi từ <strong>listening khác monitoring</strong> &amp; hệ sinh thái dữ liệu → <strong>truy vấn boolean &amp; lọc tiếng Việt</strong> → <strong>sentiment, chủ đề &amp; share of voice</strong> → <strong>sức khỏe thương hiệu &amp; phát hiện khủng hoảng</strong> → <strong>insight người dùng &amp; xu hướng</strong> → <strong>so kè đối thủ &amp; nghe cả ngành</strong> → <strong>báo cáo, KPI &amp; đạo đức dữ liệu</strong>. Song ngữ, có công cụ thật (Brandwatch, Sprout, Talkwalker, YouNet, Buzzmetrics) và ví dụ chiến dịch/khủng hoảng thật, quiz mỗi chương.',
-    whatYouLearn: 'Phân biệt listening &amp; monitoring; hệ sinh thái nguồn dữ liệu, mention &amp; buzz, API vs crawl; dựng truy vấn boolean (AND/OR/NOT) &amp; loại nhiễu, bẫy tiếng Việt; sentiment analysis, topic/theme, share of voice; brand health &amp; phát hiện khủng hoảng bằng cảnh báo spike; consumer insight, trend spotting, nhận diện influencer; competitive benchmarking &amp; category listening; dashboard, KPI, biến insight thành chiến lược; đạo đức &amp; luật dữ liệu (Nghị định 13/2023, GDPR).',
+    whatYouLearn: 'Phân biệt listening &amp; monitoring; hệ sinh thái nguồn dữ liệu, mention &amp; buzz, API vs crawl; dựng truy vấn boolean (AND/OR/NOT) &amp; loại nhiễu, bẫy tiếng Việt; sentiment analysis, topic/theme, share of voice; brand health &amp; phát hiện khủng hoảng bằng cảnh báo spike; consumer insight, trend spotting, nhận diện influencer; competitive benchmarking &amp; category listening; dashboard, KPI, biến insight thành chiến lược; đạo đức &amp; luật dữ liệu (Luật 91/2025, GDPR).',
     requirements: 'Không cần nền kỹ thuật. Nên có tài khoản mạng xã hội để quan sát thực tế và, nếu có thể, bản dùng thử của một công cụ listening (Brandwatch/Sprout/Talkwalker) hoặc tham khảo báo cáo của YouNet Media/Buzzmetrics.',
   },
   sections: [

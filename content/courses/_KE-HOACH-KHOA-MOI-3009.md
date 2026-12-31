@@ -25,7 +25,7 @@ web cuongthai.com (Cloudflare + nginx + VPS Ubuntu + Docker + PostgreSQL + R2; m
   linux-bash, testing, background-jobs, redis, postgresql, kafka, interview-prep. Chỗ chạm nhau: một bài ngắn "Nếu đã học <khoá>"
   nhắc lại cốt lõi + link `/courses/<slug>` rồi ĐI SÂU hơn.
 - **An toàn & pháp lý (bảo mật tấn công):** mọi lab tấn công chỉ trên hệ thống của chính mình trong lab tách biệt hoặc nền tảng cho
-  phép (TryHackMe, HackTheBox, PortSwigger Academy, OWASP Juice Shop/DVWA/WebGoat); có bài pháp lý (Luật An ninh mạng 2018, BLHS
+  phép (TryHackMe, HackTheBox, PortSwigger Academy, OWASP Juice Shop/DVWA/WebGoat); có bài pháp lý (Luật An ninh mạng 116/2025, BLHS
   điều 285–289 về tội phạm công nghệ cao — ghi trung tính, người soạn chi tiết sẽ kiểm văn bản); không hướng dẫn tấn công mục tiêu thật.
 - Tiêu đề bài ≤ 255 ký tự; ý bài tách bằng " · ".
 
@@ -53,7 +53,7 @@ web cuongthai.com (Cloudflare + nginx + VPS Ubuntu + Docker + PostgreSQL + R2; m
 9. `blue-team-siem` · Blue Team: phát hiện xâm nhập, SIEM & điều tra số · security · ADVANCED · elastic
 10. `devsecops` · DevSecOps: bảo mật trong CI/CD · security · INTERMEDIATE · githubactions
 11. `reverse-engineering` · Reverse Engineering & phân tích mã độc nhập môn · security · ADVANCED · ghidra
-12. `privacy-data-law` · Quyền riêng tư & pháp lý dữ liệu (GDPR, Nghị định 13/2023) · security · BEGINNER · gdpr (không có thì dùng 'letsencrypt' khác màu)
+12. `privacy-data-law` · Quyền riêng tư & pháp lý dữ liệu (GDPR, Luật 91/2025 và Nghị định 356/2025) · security · BEGINNER · gdpr (không có thì dùng 'letsencrypt' khác màu)
 13. `infrastructure-as-code` · Infrastructure as Code: Terraform & Ansible · devops · INTERMEDIATE · terraform
 14. `email-infrastructure` · Hạ tầng email: SMTP, SPF/DKIM/DMARC & gửi thư không vào spam · devops · INTERMEDIATE · maildotru? → dùng 'gmail'
 15. `performance-load-testing` · Hiệu năng & load testing (k6, profiling, capacity) · devops · INTERMEDIATE · k6

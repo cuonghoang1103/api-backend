@@ -36,8 +36,8 @@ const taiLieu = doc('ite303c-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>🇻🇳 Vietnam legal texts</h3>
 <ul>
-<li>Law on Cybersecurity 2018 (Luật An ninh mạng) · Law on Cyberinformation Security 2015 (Luật An toàn thông tin mạng)</li>
-<li>Decree 13/2023 on personal data protection · Law on Intellectual Property (Luật Sở hữu trí tuệ)</li>
+<li>Cybersecurity Law 116/2025 and Decree 333/2026 on domestic storage (Articles 19 and 20)</li>
+<li>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP · Law on Intellectual Property</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -70,8 +70,8 @@ const taiLieu = doc('ite303c-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>🇻🇳 Văn bản pháp luật Việt Nam</h3>
 <ul>
-<li>Luật An ninh mạng 2018 · Luật An toàn thông tin mạng 2015</li>
-<li>Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân · Luật Sở hữu trí tuệ</li>
+<li>Luật An ninh mạng 116/2025 và Điều 19, 20 Nghị định 333/2026 về lưu dữ liệu trong nước</li>
+<li>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP · Luật Sở hữu trí tuệ</li>
 </ul>
 <div class="callout"><span class="badge">Lộ trình tự học</span>
 <ol>
@@ -216,7 +216,7 @@ const c2q = quiz('ite303c-quiz-2', 'Quiz 2 — Professional codes|||Quiz 2 — Q
 ]);
 
 const c3 = doc('ite303c-3-1-privacy', '3.1 — Privacy & personal data protection|||3.1 — Quyền riêng tư & bảo vệ dữ liệu cá nhân',
-  'Quyền riêng tư là gì và vì sao đáng bảo vệ; thu thập, tổng hợp và giám sát dữ liệu; nguyên tắc bảo vệ dữ liệu (đồng thuận, tối thiểu hoá, mục đích); GDPR và Nghị định 13/2023 của Việt Nam.',
+  'Quyền riêng tư là gì và vì sao đáng bảo vệ; thu thập, tổng hợp và giám sát dữ liệu; nguyên tắc bảo vệ dữ liệu (đồng thuận, tối thiểu hoá, mục đích); GDPR và Luật 91/2025 của Việt Nam.',
   [[
     `<span class="eyebrow">ITE303c · Chapter 3 · Lesson 3.1</span>
 <h2>Privacy &amp; personal data protection</h2>
@@ -232,10 +232,11 @@ const c3 = doc('ite303c-3-1-privacy', '3.1 — Privacy & personal data protectio
 <h3>Two legal anchors</h3>
 <pre><code>GDPR (EU, 2018)      - consent, subject rights, breach notice,
                        fines up to 4% of global revenue.
-NĐ 13/2023 (Vietnam) - defines personal &amp; sensitive data,
-                       requires consent, an impact assessment,
-                       and breach reporting.
+Vietnam              - Law 91/2025 covers consent and rights.
+                       Decree 356/2025 lists sensitive data.
+                       Check Article 23 of the Law for notification.
 </code></pre>
+<p>For example, if a form asks for health information, review access permissions under Article 4 of Decree 356. Ask legal counsel to check the rules for your project.</p>
 <div class="callout"><span class="badge">Privacy by design</span> Build protection in from the start — minimise, encrypt, and default to the most private setting — rather than bolting it on after a breach makes the news.</div>`,
     `<span class="eyebrow">ITE303c · Chương 3 · Bài 3.1</span>
 <h2>Quyền riêng tư &amp; bảo vệ dữ liệu cá nhân</h2>
@@ -251,17 +252,18 @@ NĐ 13/2023 (Vietnam) - defines personal &amp; sensitive data,
 <h3>Hai trụ cột pháp lý</h3>
 <pre><code>GDPR (EU, 2018)      - đồng thuận, quyền chủ thể, báo rò rỉ,
                        phạt tới 4% doanh thu toàn cầu.
-NĐ 13/2023 (Việt Nam)- định nghĩa dữ liệu cá nhân &amp; nhạy cảm,
-                       buộc có đồng thuận, đánh giá tác động,
-                       và báo cáo khi có vi phạm.
+Việt Nam             - Luật 91/2025 quy định về đồng ý và quyền.
+                       Nghị định 356/2025 liệt kê dữ liệu nhạy cảm.
+                       Tra Điều 23 của Luật về thông báo vi phạm.
 </code></pre>
+<p>Ví dụ, nếu biểu mẫu hỏi về tình trạng sức khoẻ, hãy rà soát quyền truy cập theo Điều 4 Nghị định 356. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <div class="callout"><span class="badge">Riêng tư từ thiết kế</span> Đưa bảo vệ vào ngay từ đầu — tối thiểu hoá, mã hoá, và đặt mặc định ở mức riêng tư nhất — thay vì gắn thêm sau khi một vụ rò rỉ lên báo.</div>`,
   ]]);
 
 const c3q = quiz('ite303c-quiz-3', 'Quiz 3 — Privacy|||Quiz 3 — Quyền riêng tư', [
   { id: 'q1', question: 'Nguyên tắc "tối thiểu hoá dữ liệu" (data minimisation) nghĩa là?', options: ['Thu thập càng nhiều càng tốt để dự phòng', 'Chỉ thu thập lượng dữ liệu ít nhất cần cho mục đích', 'Nén dữ liệu để tiết kiệm ổ đĩa', 'Xoá toàn bộ nhật ký hệ thống'], correctIndex: 1, explanation: 'Tối thiểu hoá: chỉ thu đúng và đủ dữ liệu cần thiết, không tích trữ dư thừa.' },
   { id: 'q2', question: 'Mối đe doạ riêng tư đặc trưng của CNTT thường đến từ?', options: ['Một lần rò rỉ duy nhất', 'Tổng hợp (aggregation) nhiều mẩu dữ liệu tưởng vô hại thành hồ sơ lộ liễu', 'Máy chủ quá nóng', 'Mật khẩu quá dài'], correctIndex: 1, explanation: 'Aggregation ghép các dữ liệu nhỏ lại thành chân dung chi tiết về một người.' },
-  { id: 'q3', question: 'Văn bản nào của Việt Nam quy định về bảo vệ dữ liệu cá nhân?', options: ['Nghị định 13/2023/NĐ-CP', 'Luật Giao thông đường bộ', 'GDPR', 'Luật Doanh nghiệp'], correctIndex: 0, explanation: 'Nghị định 13/2023/NĐ-CP quy định bảo vệ dữ liệu cá nhân, đồng thuận và báo cáo vi phạm ở Việt Nam.' },
+  { id: 'q3', question: 'Văn bản nào của Việt Nam quy định về bảo vệ dữ liệu cá nhân?', options: ['Luật 91/2025/QH15', 'Luật Giao thông', 'Luật Quảng cáo', 'Luật Sở hữu trí tuệ'], correctIndex: 0, explanation: 'Luật 91/2025/QH15 quy định quyền của chủ thể và trách nhiệm khi xử lý dữ liệu cá nhân.' },
 ]);
 
 const c4 = doc('ite303c-4-1-intellectual-property', '4.1 — Intellectual property & open source|||4.1 — Sở hữu trí tuệ & mã nguồn mở',
@@ -496,7 +498,7 @@ const c8 = doc('ite303c-8-1-professional-responsibility', '8.1 — Professional 
 6. Reflect         - what would prevent this next time?
 </code></pre>
 <h3>The Vietnam legal context</h3>
-<p>Key laws frame IT work in Vietnam: <strong>Law on Cyberinformation Security (2015)</strong>, <strong>Law on Cybersecurity (2018)</strong>, <strong>Decree 13/2023</strong> on personal data, and the <strong>Law on Intellectual Property</strong>. Ethics and law overlap but are not identical — aim to satisfy both.</p>
+<p>When documenting a decision about personal data, consult Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP, including the changes in Chapter VII of Decree 392/2026. For cybersecurity, use Law 116/2025, which replaced Law 24/2018 on 1 July 2026. Ask legal counsel to review the scope of these rules and the Intellectual Property Law.</p>
 <div class="callout"><span class="badge">Document your reasoning</span> The best protection — professionally and legally — is a clear, dated record of the facts you saw, the options you weighed and why you chose as you did.</div>`,
     `<span class="eyebrow">ITE303c · Chương 8 · Bài 8.1</span>
 <h2>Trách nhiệm nghề nghiệp, tố giác &amp; bối cảnh pháp lý Việt Nam</h2>
@@ -517,14 +519,14 @@ const c8 = doc('ite303c-8-1-professional-responsibility', '8.1 — Professional 
 6. Nhìn lại     - điều gì ngăn được việc này lần sau?
 </code></pre>
 <h3>Bối cảnh pháp lý Việt Nam</h3>
-<p>Các luật then chốt định khung công việc CNTT ở Việt Nam: <strong>Luật An toàn thông tin mạng (2015)</strong>, <strong>Luật An ninh mạng (2018)</strong>, <strong>Nghị định 13/2023</strong> về dữ liệu cá nhân, và <strong>Luật Sở hữu trí tuệ</strong>. Đạo đức và luật chồng lấn nhưng không đồng nhất — hãy hướng tới thoả mãn cả hai.</p>
+<p>Khi ghi lại quyết định về dữ liệu cá nhân, hãy tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP, kể cả phần sửa đổi tại Chương VII Nghị định 392/2026. Về an ninh mạng, Luật 116/2025 thay Luật 24/2018 từ 01/07/2026. Nhờ pháp chế rà soát phạm vi áp dụng của các văn bản này và Luật Sở hữu trí tuệ.</p>
 <div class="callout"><span class="badge">Ghi lại lập luận</span> Sự bảo vệ tốt nhất — cả về nghề lẫn pháp lý — là một hồ sơ rõ ràng, có ngày tháng về sự việc bạn thấy, các phương án bạn cân nhắc và vì sao bạn chọn như vậy.</div>`,
   ]]);
 
 const c8q = quiz('ite303c-quiz-8', 'Quiz 8 — Responsibility & law|||Quiz 8 — Trách nhiệm & pháp lý', [
   { id: 'q1', question: 'Tố giác (whistleblowing) có đạo đức nên được coi là?', options: ['Bước đầu tiên, làm ngay khi thấy sai', 'Biện pháp cuối cùng, sau khi các kênh nội bộ đã thất bại', 'Việc không bao giờ nên làm', 'Cách trả thù cấp trên'], correctIndex: 1, explanation: 'Whistleblowing là biện pháp cuối: nêu nội bộ trước, có bằng chứng, chỉ ra ngoài khi mọi cách khác thất bại.' },
   { id: 'q2', question: 'Trong khung ra quyết định đạo đức, bước đầu tiên nên là?', options: ['Quyết định ngay theo cảm tính', 'Nắm rõ sự việc — chuyện gì đang thực sự diễn ra', 'Công bố ra công chúng', 'Từ chức'], correctIndex: 1, explanation: 'Nắm sự việc trước, rồi mới xác định bên liên quan, liệt kê phương án và kiểm qua các lăng kính đạo đức.' },
-  { id: 'q3', question: 'Văn bản nào KHÔNG thuộc khung pháp lý CNTT của Việt Nam nêu trong bài?', options: ['Luật An ninh mạng 2018', 'Luật An toàn thông tin mạng 2015', 'Nghị định 13/2023 về dữ liệu cá nhân', 'GDPR của Liên minh châu Âu'], correctIndex: 3, explanation: 'GDPR là luật của EU; khung pháp lý CNTT Việt Nam gồm Luật An ninh mạng, An toàn thông tin mạng, NĐ 13/2023 và Luật SHTT.' },
+  { id: 'q3', question: 'Văn bản nào trong bài thuộc pháp luật của EU?', options: ['Luật 116/2025/QH15', 'Luật 91/2025/QH15', 'Nghị định 356/2025', 'GDPR của EU'], correctIndex: 3, explanation: 'GDPR là quy định của EU. Ba văn bản còn lại thuộc pháp luật Việt Nam.' },
 ]);
 
 export default {
@@ -541,7 +543,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/ITE303c.webp',
     shortDescription: 'Ethics in IT — moral theories (utilitarian, deontology, virtue), ACM/IEEE codes, privacy, IP & open source, cybercrime, free speech, AI ethics & bias, professional responsibility in Vietnam. Bilingual, with case frameworks & quizzes.|||Đạo đức trong CNTT — lý thuyết đạo đức, quy tắc ACM/IEEE, quyền riêng tư, sở hữu trí tuệ & mã nguồn mở, tội phạm mạng, tự do ngôn luận, đạo đức AI & thiên lệch, trách nhiệm nghề nghiệp ở Việt Nam. Song ngữ, có khung tình huống & quiz.',
     description: 'Môn <strong>ITE303c — Ethics in IT</strong> (Đạo đức trong CNTT, kỳ 6, ngành Khoa học Máy tính) dạy cách <strong>nhận diện, phân tích và bảo vệ</strong> các quyết định đạo đức trong công nghệ. Từ <strong>lý thuyết đạo đức</strong> (vị lợi, nghĩa vụ luận, đức hạnh) → <strong>quy tắc nghề nghiệp ACM/IEEE</strong> → <strong>quyền riêng tư &amp; bảo vệ dữ liệu</strong> → <strong>sở hữu trí tuệ &amp; mã nguồn mở</strong> → <strong>an ninh mạng &amp; tội phạm máy tính</strong> → <strong>tự do ngôn luận &amp; kiểm duyệt</strong> → <strong>đạo đức AI &amp; thuật toán thiên lệch</strong> → <strong>trách nhiệm nghề nghiệp, tố giác &amp; pháp lý Việt Nam</strong>. Bám giáo trình (Quinn, Tavani, Reynolds, ACM Code), song ngữ, có khung phân tích tình huống và quiz mỗi chương.',
-    whatYouLearn: 'Ba trường phái đạo đức (vị lợi/nghĩa vụ luận/đức hạnh) và cách lập luận một tình huống; Bộ Quy tắc ACM &amp; tám nguyên tắc IEEE/ACM; nguyên tắc bảo vệ dữ liệu (đồng thuận, tối thiểu hoá, giới hạn mục đích), GDPR &amp; NĐ 13/2023; bản quyền/sáng chế/bí mật thương mại &amp; giấy phép mã nguồn mở (GPL vs MIT); tam giác CIA, tội phạm máy tính &amp; tiết lộ có trách nhiệm; tự do ngôn luận, kiểm duyệt &amp; khuếch đại thuật toán; thiên lệch AI, minh bạch, giải trình &amp; tự động hoá việc làm; whistleblowing, khung ra quyết định đạo đức &amp; pháp luật CNTT Việt Nam.',
+    whatYouLearn: 'Ba trường phái đạo đức (vị lợi/nghĩa vụ luận/đức hạnh) và cách lập luận một tình huống; Bộ Quy tắc ACM &amp; tám nguyên tắc IEEE/ACM; nguyên tắc bảo vệ dữ liệu (đồng thuận, tối thiểu hoá, giới hạn mục đích), GDPR &amp; Luật 91/2025; bản quyền/sáng chế/bí mật thương mại &amp; giấy phép mã nguồn mở (GPL vs MIT); tam giác CIA, tội phạm máy tính &amp; tiết lộ có trách nhiệm; tự do ngôn luận, kiểm duyệt &amp; khuếch đại thuật toán; thiên lệch AI, minh bạch, giải trình &amp; tự động hoá việc làm; whistleblowing, khung ra quyết định đạo đức &amp; pháp luật CNTT Việt Nam.',
     requirements: 'Không cần nền kỹ thuật sâu. Nên có hiểu biết cơ bản về cách hệ thống phần mềm và dữ liệu vận hành để soi các tình huống thực tế.',
   },
   sections: [
@@ -549,7 +551,7 @@ export default {
     { title: 'Course introduction|||Giới thiệu môn học', description: 'Đạo đức CNTT là gì, khác luật ra sao, lộ trình 8 chương.', lessons: [intro] },
     { title: 'Chapter 1 — Moral theories|||Chương 1 — Lý thuyết đạo đức', description: 'Vị lợi, nghĩa vụ luận, đức hạnh; soi một tình huống.', lessons: [c1, c1q] },
     { title: 'Chapter 2 — Professional codes|||Chương 2 — Quy tắc nghề nghiệp', description: 'Bộ Quy tắc ACM & tám nguyên tắc IEEE/ACM.', lessons: [c2, c2q] },
-    { title: 'Chapter 3 — Privacy & data|||Chương 3 — Quyền riêng tư & dữ liệu', description: 'Nguyên tắc bảo vệ dữ liệu, GDPR, NĐ 13/2023.', lessons: [c3, c3q] },
+    { title: 'Chapter 3 — Privacy & data|||Chương 3 — Quyền riêng tư & dữ liệu', description: 'Nguyên tắc bảo vệ dữ liệu, GDPR, Luật 91/2025.', lessons: [c3, c3q] },
     { title: 'Chapter 4 — Intellectual property|||Chương 4 — Sở hữu trí tuệ', description: 'Bản quyền, sáng chế, giấy phép mã nguồn mở.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Security & crime|||Chương 5 — An ninh & tội phạm', description: 'Tam giác CIA, tội phạm máy tính, tiết lộ có trách nhiệm.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Speech & moderation|||Chương 6 — Ngôn luận & kiểm duyệt', description: 'Tự do ngôn luận, kiểm duyệt, thuật toán khuếch đại.', lessons: [c6, c6q] },

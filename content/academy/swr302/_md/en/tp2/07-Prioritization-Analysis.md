@@ -48,7 +48,7 @@ scored)* sheet):
 | **FE-1** Multi-channel order ingestion | Nothing else in OMFS can run without an order record |
 | **CO-1** Corporate identity provider | Corporate security policy |
 | **CO-5** No storage of payment card data | Keeps OMFS out of PCI scope |
-| **OR-1** Personal data retention and erasure | Decree 13/2023/ND-CP |
+| **OR-1** Personal data retention and erasure | Law 91/2025/QH15 and Decree 356/2025/ND-CP |
 
 Thirteen features remain and were scored in a single pass, which matters because every
 percentage in the sheet is a share of the column total.

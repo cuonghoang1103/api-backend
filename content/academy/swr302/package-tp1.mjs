@@ -6350,7 +6350,7 @@ opinion, not a requirement.</p>
 <tbody>
 <tr>
 <td>OR-1</td>
-<td>The system shall retain and erase personal data in accordance with Decree 13/2023/ND-CP and the university records retention schedule (DA-4 to DA-6).</td>
+<td>The system shall apply the university’s retention schedule (DA-4 to DA-6) subject to Law 91/2025/QH15 and Decree 356/2025/ND-CP. It shall track the response and completion deadlines for deletion requests separately under Article 5 of the decree.</td>
 </tr>
 <tr>
 <td>OR-2</td>
@@ -6370,6 +6370,7 @@ opinion, not a requirement.</p>
 </tr>
 </tbody>
 </table>
+<p>The periods in DA-4 to DA-6 are project policy. Before implementation, ask counsel to check the basis for retention and the exceptions to deletion under Article 14 of Law 91/2025.</p>
 <hr />
 <h2>Appendix A: Glossary</h2>
 <table>
@@ -8001,7 +8002,7 @@ kiến, không phải một yêu cầu.</p>
 <tbody>
 <tr>
 <td>OR-1</td>
-<td>Hệ thống phải lưu giữ và xoá dữ liệu cá nhân theo đúng Nghị định 13/2023/NĐ-CP và lịch lưu trữ hồ sơ của trường (DA-4 tới DA-6).</td>
+<td>Hệ thống phải áp dụng lịch lưu trữ hồ sơ của trường (DA-4 tới DA-6) phù hợp với Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Với yêu cầu xoá, hệ thống phải theo dõi riêng hạn phản hồi và hạn thực hiện theo Điều 5 của nghị định.</td>
 </tr>
 <tr>
 <td>OR-2</td>
@@ -8021,6 +8022,7 @@ kiến, không phải một yêu cầu.</p>
 </tr>
 </tbody>
 </table>
+<p>Các mốc DA-4 đến DA-6 là chính sách của dự án mẫu. Khi triển khai, hãy nhờ pháp chế kiểm tra căn cứ lưu giữ và các ngoại lệ khi xoá theo Điều 14 Luật 91/2025.</p>
 <hr />
 <h2>Phụ lục A: Bảng thuật ngữ</h2>
 <table>
@@ -10274,7 +10276,7 @@ registration window can open at all — benefit 7, penalty 9.</p>
 </tr>
 <tr>
 <td><strong>OR-1</strong> Personal data retention</td>
-<td>Decree 13/2023/ND-CP</td>
+<td>Law 91/2025/QH15 and Decree 356/2025/ND-CP</td>
 </tr>
 </tbody>
 </table>
@@ -10549,7 +10551,7 @@ nào — benefit 7, penalty 9.</p>
 </tr>
 <tr>
 <td><strong>OR-1</strong> Lưu trữ dữ liệu cá nhân</td>
-<td>Nghị định 13/2023/NĐ-CP</td>
+<td>Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</td>
 </tr>
 </tbody>
 </table>

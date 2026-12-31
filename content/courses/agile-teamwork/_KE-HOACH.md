@@ -43,7 +43,7 @@ daily report, NDA/ISMS. **Chuẩn:** liên tưởng đời thường, tình hu�
 | `agl-9-7` | agile ch6 (`agl-6-3-bao-cao`) | Báo cáo chung; ở đây mẫu daily report outsourcing + hourensou |
 | `agl-10-5` | `authentication` ch7 | Góc người XÂY hệ thống xác thực |
 | `agl-10-1` | `interview-prep` 9.3 | NDA trong offer |
-| `agl-10-3` | `privacy-data-law` | Nghị định 13/2023 chuyên sâu |
+| `agl-10-3` | `privacy-data-law` | Luật 91/2025 và Nghị định 356/2025 chuyên sâu |
 | `agl-10-5` | `ide-va-do-nghe-dev` 6.3, `git` 8.3 | SSH key, gỡ bí mật khỏi lịch sử |
 | `agl-9-5`, `agl-11-4` | `tieng-anh-ky-thuat-di-lam` ch4–6 | Bản tiếng Anh của cùng tình huống |
 | `agl-11-1` | Academy JPD113/JPD123 | Tiếng Nhật |
@@ -51,7 +51,7 @@ daily report, NDA/ISMS. **Chuẩn:** liên tưởng đời thường, tình hu�
 ## 3. Nguồn chính thống
 
 ISO/IEC 27001:2022 và 27002:2022 (tóm tắt chính thức trên iso.org) • NIST SP 800-50 (security awareness) • NIST SP 800-63B (mật khẩu, 2FA) •
-Nghị định 13/2023/NĐ-CP • CMMI Institute (mô tả mức trưởng thành) • GitHub Docs — 2FA, fine-grained PAT, secret scanning • OWASP Top 10 (phần nhận thức) •
+Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP và Chương VII Nghị định 392/2026 • CMMI Institute (mô tả mức trưởng thành) • GitHub Docs — 2FA, fine-grained PAT, secret scanning • OWASP Top 10 (phần nhận thức) •
 Sự cố: Uber 2016 (FTC complaint 2017/2018), Toyota T-Connect 10/2022 (thông cáo Toyota), Samsung 04/2023 (Bloomberg/The Economist Korea) •
 Văn hoá: Erin Meyer "The Culture Map" (trục giao tiếp ngữ cảnh cao/thấp), tài liệu hourensou/nemawashi của JETRO.
 

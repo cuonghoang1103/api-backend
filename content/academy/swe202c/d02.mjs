@@ -9097,7 +9097,7 @@ web -&gt; (2 apps) -&gt; (2 dbs)             : 99.8998%</div>
 <thead><tr><th>Kind</th><th>Example</th><th>Who imposes it</th></tr></thead>
 <tbody>
 <tr><td>Technology</td><td>"Must use PostgreSQL and run in Docker"</td><td>Customer, organisation, an existing system</td></tr>
-<tr><td>Legal</td><td>Personal data must be handled under Decree 13/2023/ND-CP on personal data protection (Vietnam)</td><td>The law</td></tr>
+<tr><td>Legal</td><td>Personal data must be handled under Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</td><td>The law</td></tr>
 <tr><td>Standard / compatibility</td><td>The interface meets a WCAG level named in the contract; supports the browsers the customer names</td><td>Customer, industry standard</td></tr>
 <tr><td>Time</td><td>"Done before the Fall term, in time for the SWP391 defence"</td><td>School calendar, contract</td></tr>
 <tr><td>Budget / resources</td><td>"Runs on one low-cost VPS", a team of 5</td><td>Finance, staffing</td></tr>
@@ -9105,6 +9105,7 @@ web -&gt; (2 apps) -&gt; (2 dbs)             : 99.8998%</div>
 </tbody>
 </table>
 <p>A real example: the learner's own website cuongthai.com runs a Next.js frontend, a Node.js + Express + TypeScript backend, a PostgreSQL database through Prisma, file storage on Cloudflare R2, packaged in Docker on a VPS behind nginx. For a NEW feature of that site these choices become constraints: the feature must run in Docker on the current VPS and pass through nginx; you cannot "propose" moving the whole system to another platform.</p>
+<p>An exam may still cite Decree 13/2023, which the law and decree in the table replaced on 1 January 2026. Ask legal counsel to check the rules for your project.</p>
 <p><strong>Three questions to tell the three kinds apart:</strong></p>
 <ol>
 <li>"Is it negotiable?" Yes ⇒ almost surely an NFR or a design decision. No ⇒ a constraint.</li>
@@ -9747,7 +9748,7 @@ web -&gt; (2 apps) -&gt; (2 dbs)             : 99.8998%</div>
 <thead><tr><th>Loại</th><th>Ví dụ</th><th>Ai áp</th></tr></thead>
 <tbody>
 <tr><td>Công nghệ</td><td>"Phải dùng PostgreSQL và chạy trong Docker"</td><td>Khách hàng, tổ chức, hệ thống có sẵn</td></tr>
-<tr><td>Pháp lý</td><td>Dữ liệu cá nhân phải xử lý theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân</td><td>Pháp luật</td></tr>
+<tr><td>Pháp lý</td><td>Dữ liệu cá nhân phải xử lý theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</td><td>Pháp luật</td></tr>
 <tr><td>Chuẩn / tương thích</td><td>Giao diện đạt mức WCAG theo hợp đồng; hỗ trợ trình duyệt do khách chỉ định</td><td>Khách hàng, chuẩn ngành</td></tr>
 <tr><td>Thời gian</td><td>"Xong trước kỳ Fall, kịp bảo vệ SWP391"</td><td>Lịch trường, hợp đồng</td></tr>
 <tr><td>Ngân sách / nguồn lực</td><td>"Chạy trên một VPS giá thấp", nhóm 5 người</td><td>Tài chính, nhân lực</td></tr>
@@ -9755,6 +9756,7 @@ web -&gt; (2 apps) -&gt; (2 dbs)             : 99.8998%</div>
 </tbody>
 </table>
 <p>Ví dụ có thật: web cuongthai.com của người học chạy frontend Next.js, backend Node.js + Express + TypeScript, cơ sở dữ liệu PostgreSQL qua Prisma, lưu tệp ở Cloudflare R2, đóng gói Docker trên một VPS sau nginx. Với một tính năng MỚI của web đó, các lựa chọn này trở thành ràng buộc: tính năng phải chạy được trong Docker trên VPS hiện tại và đi qua nginx, không thể "đề xuất" chuyển cả hệ thống sang nền tảng khác.</p>
+<p>Đề thi có thể vẫn dẫn Nghị định 13/2023, nhưng hai văn bản trong bảng đã thay nghị định này từ 01/01/2026. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <p><strong>Ba câu hỏi để tách ba loại:</strong></p>
 <ol>
 <li>"Có thương lượng được không?" Được ⇒ gần như là NFR hoặc quyết định thiết kế. Không ⇒ ràng buộc.</li>

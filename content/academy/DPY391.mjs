@@ -2,9 +2,9 @@
  * DPY391 — Data Security and Privacy. Ngành Khoa học Máy tính FPTU (Kỳ 5).
  * Khung 8 chương: bảo mật vs quyền riêng tư, vòng đời & phân loại dữ liệu,
  * mã hoá, kiểm soát truy cập, nguyên tắc quyền riêng tư, Privacy by Design,
- * tuân thủ & pháp lý (GDPR/NĐ 13/2023/ISO 27701), sự cố & quản trị.
+ * tuân thủ & pháp lý (GDPR/Luật 91/2025/ISO 27701), sự cố & quản trị.
  * Nguồn chuẩn: GDPR, NIST Privacy Framework, ISO/IEC 27701, "The Privacy
- * Engineer's Manifesto", NĐ 13/2023 VN. Song ngữ + kỹ thuật + điều luật + ví dụ.
+ * Engineer's Manifesto", Luật 91/2025 VN. Song ngữ + kỹ thuật + điều luật + ví dụ.
  * Giữ NGUYÊN slug/semester/thumb(v3). ⚠️ KHÔNG backtick/${; "&"→&amp; trong HTML.
  */
 const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
@@ -12,7 +12,7 @@ const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', desc
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
 const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references|||📚 Tài liệu tham khảo môn học',
-  'Trung tâm tài liệu: giáo trình & slide (FLM), luật & khung chuẩn (GDPR, NIST Privacy Framework, ISO 27701, NĐ 13/2023), sách, YouTube, công cụ, lộ trình 4 bước.',
+  'Trung tâm tài liệu: giáo trình & slide (FLM), luật & khung chuẩn (GDPR, NIST Privacy Framework, ISO 27701, Luật 91/2025), sách, YouTube, công cụ, lộ trình 4 bước.',
   [[
     `<span class="eyebrow">DPY391 · Materials</span>
 <h2>Course materials &amp; resource hub</h2>
@@ -29,7 +29,7 @@ const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">GDPR — full text (EU Regulation 2016/679)</a></li>
 <li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a> — Identify, Govern, Control, Communicate, Protect.</li>
 <li><a href="https://www.iso.org/standard/71670.html" target="_blank" rel="noopener">ISO/IEC 27701</a> — Privacy Information Management System (PIMS).</li>
-<li>Decree 13/2023/NĐ-CP — Personal Data Protection (Vietnam).</li>
+<li>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP (as amended by Chapter VII of Decree 392/2026). For sanctions, consult Decree 330/2026.</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>
@@ -46,7 +46,7 @@ const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references||
 <li><strong>Foundation</strong> — security vs privacy, CIA triad, PII, data lifecycle &amp; classification.</li>
 <li><strong>Protect</strong> — encryption (at rest / in transit), key management, hashing, access control (RBAC/ABAC, least privilege).</li>
 <li><strong>Privacy engineering</strong> — privacy principles, consent, data minimization, Privacy by Design, anonymization &amp; differential privacy.</li>
-<li><strong>Compliance &amp; response</strong> — GDPR/CCPA, NĐ 13/2023, ISO 27701, DPIA, data-subject rights, breach response &amp; data ethics.</li>
+<li><strong>Compliance &amp; response</strong> — GDPR/CCPA, Law 91/2025, ISO 27701, DPIA, data-subject rights, breach response &amp; data ethics.</li>
 </ol></div>`,
     `<span class="eyebrow">DPY391 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
@@ -63,7 +63,7 @@ const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">GDPR — toàn văn (Quy định EU 2016/679)</a></li>
 <li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a> — Identify, Govern, Control, Communicate, Protect.</li>
 <li><a href="https://www.iso.org/standard/71670.html" target="_blank" rel="noopener">ISO/IEC 27701</a> — Hệ quản lý thông tin quyền riêng tư (PIMS).</li>
-<li>Nghị định 13/2023/NĐ-CP — Bảo vệ dữ liệu cá nhân (Việt Nam).</li>
+<li>Tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (sửa đổi tại Chương VII Nghị định 392/2026). Về xử phạt, xem Nghị định 330/2026.</li>
 </ul>
 <h3>▶️ Kênh YouTube</h3>
 <ul>
@@ -80,7 +80,7 @@ const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references||
 <li><strong>Nền tảng</strong> — bảo mật vs quyền riêng tư, bộ ba CIA, PII, vòng đời &amp; phân loại dữ liệu.</li>
 <li><strong>Bảo vệ</strong> — mã hoá (khi lưu / khi truyền), quản lý khoá, băm, kiểm soát truy cập (RBAC/ABAC, quyền tối thiểu).</li>
 <li><strong>Kỹ thuật quyền riêng tư</strong> — nguyên tắc, đồng thuận, tối thiểu hoá dữ liệu, Privacy by Design, ẩn danh &amp; riêng tư vi phân.</li>
-<li><strong>Tuân thủ &amp; xử lý sự cố</strong> — GDPR/CCPA, NĐ 13/2023, ISO 27701, DPIA, quyền chủ thể dữ liệu, ứng phó rò rỉ &amp; đạo đức dữ liệu.</li>
+<li><strong>Tuân thủ &amp; xử lý sự cố</strong> — GDPR/CCPA, Luật 91/2025, ISO 27701, DPIA, quyền chủ thể dữ liệu, ứng phó rò rỉ &amp; đạo đức dữ liệu.</li>
 </ol></div>`,
   ]]);
 
@@ -93,7 +93,7 @@ const intro = doc('dpy391-0-1-overview', 'Course overview: Data Security & Priva
 <h3>Why it matters</h3>
 <ul>
 <li>Every app handles <strong>personal data (PII)</strong> — names, emails, locations, health, payments.</li>
-<li>A single breach can cost millions and destroy trust; laws like <strong>GDPR</strong> and <strong>NĐ 13/2023</strong> now carry real penalties.</li>
+<li>A leak can expose patients and undermine trust in a clinic. In Vietnam, Decree 330/2026 covers administrative penalties from 19 August 2026.</li>
 <li>Engineers who understand privacy build systems that are safe <em>by design</em>, not patched after an incident.</li>
 </ul>
 <h3>Roadmap (8 chapters)</h3>
@@ -104,7 +104,7 @@ const intro = doc('dpy391-0-1-overview', 'Course overview: Data Security & Priva
 <h3>Vì sao quan trọng</h3>
 <ul>
 <li>Mọi ứng dụng đều xử lý <strong>dữ liệu cá nhân (PII)</strong> — tên, email, vị trí, sức khoẻ, thanh toán.</li>
-<li>Một lần rò rỉ có thể tốn hàng triệu đô và huỷ hoại niềm tin; luật như <strong>GDPR</strong> và <strong>NĐ 13/2023</strong> nay có chế tài thật.</li>
+<li>Một vụ rò rỉ có thể làm lộ thông tin bệnh nhân và khiến họ mất niềm tin vào phòng khám. Tại Việt Nam, Nghị định 330/2026 quy định xử phạt hành chính từ 19/08/2026.</li>
 <li>Kỹ sư hiểu quyền riêng tư sẽ dựng hệ thống an toàn <em>ngay từ thiết kế</em>, không phải vá sau sự cố.</li>
 </ul>
 <h3>Lộ trình (8 chương)</h3>
@@ -129,7 +129,7 @@ const c1 = doc('dpy391-1-1-security-vs-privacy', '1.1 — Security & privacy of 
 <li><strong>Availability</strong> — data &amp; services are reachable when needed (backups, redundancy).</li>
 </ul>
 <h3>PII — personal data</h3>
-<p><strong>PII (Personally Identifiable Information)</strong> is any data that identifies a person: name, email, phone, national ID, location, biometrics. Some is <em>sensitive</em> (health, religion, ethnicity) and needs stronger protection. Under NĐ 13/2023, "dữ liệu cá nhân nhạy cảm" is a defined, higher-risk category.</p>
+<p><strong>PII</strong> is information that identifies a person. In Vietnam, Articles 3 and 4 of Decree 356/2025 distinguish basic from sensitive personal data. A patient’s phone number is basic data, while their health status is sensitive. A record containing both needs controls for the sensitive fields. Ask counsel to check the classification in your project.</p>
 <div class="callout"><span class="badge">Key idea</span> Security is a means; privacy is a goal. A privacy engineer secures data <em>and</em> asks whether it should exist.</div>`,
     `<span class="eyebrow">DPY391 · Chương 1 · Bài 1.1</span>
 <h2>Bảo mật &amp; quyền riêng tư dữ liệu</h2>
@@ -146,7 +146,7 @@ const c1 = doc('dpy391-1-1-security-vs-privacy', '1.1 — Security & privacy of 
 <li><strong>Sẵn sàng (Availability)</strong> — dữ liệu &amp; dịch vụ truy cập được khi cần (sao lưu, dự phòng).</li>
 </ul>
 <h3>PII — dữ liệu cá nhân</h3>
-<p><strong>PII (thông tin định danh cá nhân)</strong> là mọi dữ liệu nhận diện một người: tên, email, số điện thoại, CCCD, vị trí, sinh trắc học. Một số là <em>nhạy cảm</em> (sức khoẻ, tôn giáo, dân tộc) và cần bảo vệ mạnh hơn. Theo NĐ 13/2023, "dữ liệu cá nhân nhạy cảm" là một nhóm có định nghĩa riêng, rủi ro cao hơn.</p>
+<p><strong>PII</strong> là thông tin giúp nhận diện một người. Điều 3 và 4 Nghị định 356/2025 phân biệt dữ liệu cá nhân cơ bản và nhạy cảm. Số điện thoại bệnh nhân là dữ liệu cơ bản, còn tình trạng sức khoẻ là dữ liệu nhạy cảm. Nếu một hồ sơ có cả hai, hãy kiểm soát quyền truy cập vào trường nhạy cảm và nhờ pháp chế kiểm tra cách phân loại trong dự án.</p>
 <div class="callout"><span class="badge">Ý chính</span> Bảo mật là phương tiện; quyền riêng tư là mục tiêu. Kỹ sư quyền riêng tư vừa bảo vệ dữ liệu vừa hỏi liệu nó có nên tồn tại.</div>`,
   ]]);
 
@@ -350,7 +350,7 @@ const c5 = doc('dpy391-5-1-privacy-principles', '5.1 — Privacy principles & GD
   Sign-up form asks: email, password        (needed)
   NOT: date of birth, gender, phone         (not needed -> do not collect)
 </code></pre>
-<div class="callout"><span class="badge">Vietnam</span> Decree 13/2023 mirrors these ideas: it requires consent (sự đồng ý) for most processing and defines the rights of the data subject (chủ thể dữ liệu).</div>`,
+<div class="callout"><span class="badge">Vietnam</span> Article 9 of Law 91/2025 requires a clear, voluntary choice for each purpose. Silence does not count. Check Article 19 with legal counsel for cases where consent is unnecessary.</div>`,
     `<span class="eyebrow">DPY391 · Chương 5 · Bài 5.1</span>
 <h2>Nguyên tắc quyền riêng tư &amp; GDPR</h2>
 <h3>Nguyên tắc cốt lõi (GDPR Điều 5)</h3>
@@ -369,7 +369,7 @@ const c5 = doc('dpy391-5-1-privacy-principles', '5.1 — Privacy principles & GD
   Form đăng ký hỏi: email, mật khẩu        (cần)
   KHÔNG: ngày sinh, giới tính, số điện thoại (không cần -> đừng thu thập)
 </code></pre>
-<div class="callout"><span class="badge">Việt Nam</span> NĐ 13/2023 phản ánh các ý này: yêu cầu sự đồng ý cho hầu hết việc xử lý và quy định quyền của chủ thể dữ liệu.</div>`,
+<div class="callout"><span class="badge">Việt Nam</span> Điều 9 Luật 91/2025 yêu cầu người dùng tự nguyện lựa chọn rõ ràng cho từng mục đích. Im lặng không được tính là đồng ý. Hãy cùng pháp chế tra Điều 19 để biết khi nào không cần xin đồng ý.</div>`,
   ]]);
 
 const c5q = quiz('dpy391-quiz-5', 'Quiz 5 — Privacy principles|||Quiz 5 — Nguyên tắc quyền riêng tư', [
@@ -424,7 +424,7 @@ const c6q = quiz('dpy391-quiz-6', 'Quiz 6 — Privacy by Design|||Quiz 6 — Pri
 ]);
 
 const c7 = doc('dpy391-7-1-compliance-law', '7.1 — Compliance & law|||7.1 — Tuân thủ & pháp lý',
-  'GDPR & CCPA; NĐ 13/2023 VN; ISO/IEC 27701 (PIMS); DPIA (đánh giá tác động); quyền của chủ thể dữ liệu.',
+  'GDPR & CCPA; Luật 91/2025 VN; ISO/IEC 27701 (PIMS); DPIA (đánh giá tác động); quyền của chủ thể dữ liệu.',
   [[
     `<span class="eyebrow">DPY391 · Chapter 7 · Lesson 7.1</span>
 <h2>Compliance &amp; law</h2>
@@ -432,8 +432,9 @@ const c7 = doc('dpy391-7-1-compliance-law', '7.1 — Compliance & law|||7.1 — 
 <ul>
 <li><strong>GDPR</strong> (EU) — the global benchmark; fines up to 4% of worldwide turnover.</li>
 <li><strong>CCPA/CPRA</strong> (California) — rights to know, delete and opt out of sale.</li>
-<li><strong>NĐ 13/2023/NĐ-CP</strong> (Vietnam) — the Personal Data Protection Decree: requires consent, defines sensitive personal data, data-subject rights, and cross-border transfer rules (an impact assessment file for sending data abroad).</li>
+<li><strong>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> took effect on 1 January 2026. Read the decree with the amendments in Chapter VII of Decree 392/2026. Article 5 of Decree 356 gives separate deadlines for replying to a request and carrying it out.</li>
 </ul>
+<p>Uploading personal data collected in Vietnam to a foreign provider’s cloud counts as a cross-border transfer under Article 17 of Decree 356. Where filing is required, the controller has 60 days from first processing to submit the processing assessment. The transferring party has 60 days from the first transfer for the transfer assessment (Law 91, Articles 21 and 20(2)). Ask legal counsel to check the rules for your project.</p>
 <h3>Data-subject rights</h3>
 <p>Modern laws give people rights over their data: <strong>access</strong> (see it), <strong>rectification</strong> (fix it), <strong>erasure</strong> ("right to be forgotten"), <strong>portability</strong> (take it elsewhere), and <strong>objection</strong>. Your system must be able to find and act on one person's data on request.</p>
 <h3>ISO/IEC 27701 &amp; DPIA</h3>
@@ -448,8 +449,9 @@ const c7 = doc('dpy391-7-1-compliance-law', '7.1 — Compliance & law|||7.1 — 
 <ul>
 <li><strong>GDPR</strong> (EU) — chuẩn mực toàn cầu; phạt tới 4% doanh thu toàn cầu.</li>
 <li><strong>CCPA/CPRA</strong> (California) — quyền được biết, xoá và từ chối bán dữ liệu.</li>
-<li><strong>NĐ 13/2023/NĐ-CP</strong> (Việt Nam) — Nghị định Bảo vệ dữ liệu cá nhân: yêu cầu đồng ý, định nghĩa dữ liệu cá nhân nhạy cảm, quyền chủ thể dữ liệu, và quy tắc chuyển dữ liệu xuyên biên giới (hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài).</li>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> có hiệu lực từ 01/01/2026. Khi đọc nghị định, hãy đối chiếu phần sửa đổi tại Chương VII Nghị định 392/2026. Điều 5 Nghị định 356 quy định riêng hạn phản hồi và hạn thực hiện yêu cầu.</li>
 </ul>
+<p>Đưa dữ liệu cá nhân thu thập tại Việt Nam lên cloud của nhà cung cấp nước ngoài là chuyển xuyên biên giới theo Điều 17 Nghị định 356. Khi phải nộp hồ sơ, bên kiểm soát có 60 ngày từ lần xử lý đầu tiên để nộp đánh giá tác động xử lý. Bên chuyển có 60 ngày từ lần chuyển đầu tiên để nộp đánh giá tác động chuyển dữ liệu (Điều 21 và khoản 2 Điều 20 Luật 91). Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <h3>Quyền của chủ thể dữ liệu</h3>
 <p>Luật hiện đại trao cho người dân quyền với dữ liệu của mình: <strong>truy cập</strong> (xem), <strong>chỉnh sửa</strong> (sửa), <strong>xoá</strong> ("quyền được lãng quên"), <strong>di chuyển dữ liệu</strong> (mang đi nơi khác), và <strong>phản đối</strong>. Hệ thống của bạn phải tìm và xử lý được dữ liệu của một cá nhân khi có yêu cầu.</p>
 <h3>ISO/IEC 27701 &amp; DPIA</h3>
@@ -461,8 +463,8 @@ const c7 = doc('dpy391-7-1-compliance-law', '7.1 — Compliance & law|||7.1 — 
   ]]);
 
 const c7q = quiz('dpy391-quiz-7', 'Quiz 7 — Compliance & law|||Quiz 7 — Tuân thủ & pháp lý', [
-  { id: 'q1', question: 'Which Vietnamese decree governs personal data protection?|||Nghị định nào của Việt Nam về bảo vệ dữ liệu cá nhân?', options: ['NĐ 13/2023/NĐ-CP|||NĐ 13/2023/NĐ-CP', 'GDPR (EU)|||GDPR (EU)', 'CCPA (California)|||CCPA (California)', 'ISO 9001|||ISO 9001'], correctIndex: 0, explanation: 'NĐ 13/2023/NĐ-CP là Nghị định Bảo vệ dữ liệu cá nhân của Việt Nam.' },
-  { id: 'q2', question: 'When is a DPIA used?|||DPIA (Đánh giá tác động bảo vệ dữ liệu) dùng khi nào?', options: ['After a breach has happened|||Sau khi rò rỉ đã xảy ra', 'Before high-risk data processing (GDPR Art. 35)|||Trước khi thực hiện việc xử lý dữ liệu rủi ro cao (GDPR Điều 35)', 'Only during financial audits|||Chỉ khi kiểm toán tài chính', 'Never required|||Không bao giờ bắt buộc'], correctIndex: 1, explanation: 'DPIA làm TRƯỚC hoạt động xử lý rủi ro cao để đánh giá và giảm thiểu rủi ro.' },
+  { id: 'q1', question: 'Which Vietnamese law covers personal data protection?|||Luật nào của Việt Nam điều chỉnh việc bảo vệ dữ liệu cá nhân?', options: ['Law 91/2025/QH15|||Luật 91/2025/QH15', 'GDPR (EU)', 'CCPA (California)', 'ISO 27001'], correctIndex: 0, explanation: 'Luật 91/2025/QH15 quy định về bảo vệ dữ liệu cá nhân. Nghị định 356/2025/NĐ-CP hướng dẫn thi hành.' },
+  { id: 'q2', question: 'When does the GDPR require a DPIA?|||Theo GDPR, khi nào cần đánh giá tác động bảo vệ dữ liệu?', options: ['After investigating a breach|||Sau khi điều tra vụ rò rỉ', 'Before high-risk processing|||Trước khi xử lý có rủi ro cao', 'Only during financial audits|||Chỉ khi kiểm toán tài chính', 'Never required|||Không bao giờ bắt buộc'], correctIndex: 1, explanation: 'Câu hỏi xét GDPR. Với hồ sơ tại Việt Nam, hãy phân biệt ngày bắt đầu xử lý và ngày chuyển dữ liệu lần đầu.' },
   { id: 'q3', question: 'The right to be forgotten is which data-subject right?|||Quyền được lãng quên là quyền nào của chủ thể dữ liệu?', options: ['Right to access|||Quyền truy cập', 'Right to erasure|||Quyền xoá (erasure)', 'Right to portability|||Quyền di chuyển dữ liệu', 'Right to object|||Quyền phản đối'], correctIndex: 1, explanation: 'Right to be forgotten = quyền yêu cầu xoá dữ liệu cá nhân.' },
 ]);
 
@@ -479,7 +481,8 @@ const c8 = doc('dpy391-8-1-incident-governance', '8.1 — Incident response & go
 5 Recover  -> restore, patch the root cause
 6 Learn    -> post-mortem, update controls
 </code></pre>
-<p>Under <strong>GDPR Art. 33</strong>, a controller must notify the supervisory authority of a breach <strong>within 72 hours</strong> of becoming aware, unless it is unlikely to risk people's rights. NĐ 13/2023 has its own notification duties.</p>
+<p>Under <strong>GDPR Art. 33</strong>, a controller must notify the supervisory authority of a breach <strong>within 72 hours</strong> of becoming aware, unless it is unlikely to risk people's rights.</p>
+<p>Suppose a controller discovers a violation that could harm someone’s health. Under Article 23(1) of Law 91/2025, the controller must notify the specialised personal data protection authority within 72 hours of discovery. If the processor discovers the violation, it must promptly alert the controller or the party that both controls and processes the data. Ask legal counsel to check the rules for your project.</p>
 <h3>DLP &amp; auditing</h3>
 <ul>
 <li><strong>DLP (Data Loss Prevention)</strong> — tools that detect and block sensitive data leaving the organization (e.g. an email with card numbers).</li>
@@ -498,7 +501,8 @@ const c8 = doc('dpy391-8-1-incident-governance', '8.1 — Incident response & go
 5 Khoi phuc -> phuc hoi, va nguyen nhan goc
 6 Rut kinh nghiem -> hop mo xe, cap nhat kiem soat
 </code></pre>
-<p>Theo <strong>GDPR Điều 33</strong>, bên kiểm soát phải thông báo cho cơ quan giám sát về vụ rò rỉ <strong>trong 72 giờ</strong> kể từ khi biết, trừ khi khó gây rủi ro cho quyền của người dân. NĐ 13/2023 có nghĩa vụ thông báo riêng của mình.</p>
+<p>Theo <strong>GDPR Điều 33</strong>, bên kiểm soát phải thông báo cho cơ quan giám sát về vụ rò rỉ <strong>trong 72 giờ</strong> kể từ khi biết, trừ khi khó gây rủi ro cho quyền của người dân.</p>
+<p>Giả sử bên kiểm soát phát hiện vi phạm có thể gây hại đến sức khoẻ của một người. Theo khoản 1 Điều 23 Luật 91/2025, bên này phải báo cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong 72 giờ kể từ khi phát hiện. Nếu bên xử lý phát hiện vi phạm, họ phải báo kịp thời cho bên kiểm soát hoặc bên vừa kiểm soát vừa xử lý. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <h3>DLP &amp; kiểm toán</h3>
 <ul>
 <li><strong>DLP (Ngăn thất thoát dữ liệu)</strong> — công cụ phát hiện và chặn dữ liệu nhạy cảm rời khỏi tổ chức (vd email chứa số thẻ).</li>
@@ -510,7 +514,7 @@ const c8 = doc('dpy391-8-1-incident-governance', '8.1 — Incident response & go
   ]]);
 
 const c8q = quiz('dpy391-quiz-8', 'Quiz 8 — Incident & governance|||Quiz 8 — Sự cố & quản trị', [
-  { id: 'q1', question: 'Under GDPR Art. 33, how soon must a breach be reported to the authority?|||Theo GDPR Điều 33, phải thông báo cơ quan giám sát về vụ rò rỉ trong bao lâu?', options: ['Within 72 hours of becoming aware|||Trong 72 giờ kể từ khi biết', 'Within 1 year|||Trong 1 năm', 'No notification needed|||Không cần thông báo', 'Only if sued|||Chỉ khi bị kiện'], correctIndex: 0, explanation: 'GDPR yêu cầu thông báo trong vòng 72 giờ khi bên kiểm soát biết về vụ rò rỉ.' },
+  { id: 'q1', question: 'When does the 72-hour clock in Article 23(1) of Law 91/2025 start?|||Hạn 72 giờ theo khoản 1 Điều 23 Luật 91/2025 tính từ lúc nào?', options: ['Discovery of the violation|||Phát hiện vi phạm', 'The first data transfer|||Chuyển dữ liệu lần đầu', 'Completion of the audit|||Hoàn tất kiểm toán', 'The next working day|||Ngày làm việc kế tiếp'], correctIndex: 0, explanation: 'Hạn tính từ khi phát hiện hành vi vi phạm thuộc khoản 1. Đội cần ghi lại thời điểm đó ngay khi tiếp nhận sự cố.' },
   { id: 'q2', question: 'What does DLP (Data Loss Prevention) do?|||DLP (Data Loss Prevention) làm gì?', options: ['Encrypt disks|||Mã hoá ổ đĩa', 'Detect and block sensitive data leaving the organization|||Phát hiện và chặn dữ liệu nhạy cảm rời khỏi tổ chức', 'Create passwords|||Tạo mật khẩu', 'Compress backup files|||Nén file backup'], correctIndex: 1, explanation: 'DLP ngăn dữ liệu nhạy cảm thất thoát ra ngoài (vd email chứa số thẻ).' },
   { id: 'q3', question: 'Why does data ethics matter beyond legal compliance?|||Vì sao đạo đức dữ liệu quan trọng ngoài việc tuân thủ luật?', options: ['Because laws do not exist|||Vì luật không tồn tại', 'Because compliance is the floor — doing right (avoiding dark patterns, bias, surveillance) goes beyond the letter of the law|||Vì tuân thủ là mức sàn — đúng đắn (tránh dark pattern, thiên lệch, giám sát) vượt ngoài câu chữ luật', 'Because ethics replaces encryption|||Vì đạo đức thay cho mã hoá', 'Because ethics makes systems faster|||Vì đạo đức làm hệ thống nhanh hơn'], correctIndex: 1, explanation: 'Hợp pháp là tối thiểu; đạo đức hỏi việc dùng dữ liệu có đúng đắn không.' },
 ]);
@@ -527,13 +531,13 @@ export default {
     syncOrder: true,
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/DPY391.webp',
-    shortDescription: 'Protecting data & privacy: CIA & PII, data lifecycle, encryption & key management, access control (RBAC/ABAC), GDPR, Privacy by Design, anonymization, compliance (NĐ 13/2023, ISO 27701, DPIA) & breach response. Bilingual.|||Bảo mật & quyền riêng tư dữ liệu: CIA & PII, vòng đời dữ liệu, mã hoá & quản lý khoá, kiểm soát truy cập (RBAC/ABAC), GDPR, Privacy by Design, ẩn danh, tuân thủ (NĐ 13/2023, ISO 27701, DPIA) & xử lý sự cố. Song ngữ.',
-    description: 'Môn <strong>DPY391 — Data Security and Privacy</strong> (Khoa học Máy tính, kỳ 5) dạy cách <strong>bảo vệ dữ liệu</strong> và <strong>tôn trọng quyền riêng tư</strong>. Từ <strong>nền tảng</strong> (bảo mật vs quyền riêng tư, CIA, PII) → <strong>vòng đời &amp; phân loại dữ liệu</strong> → <strong>mã hoá &amp; quản lý khoá</strong> → <strong>kiểm soát truy cập</strong> (RBAC/ABAC, quyền tối thiểu) → <strong>nguyên tắc quyền riêng tư &amp; GDPR</strong> → <strong>Privacy by Design</strong> → <strong>tuân thủ &amp; pháp lý</strong> (GDPR, NĐ 13/2023, ISO 27701, DPIA) → <strong>sự cố &amp; quản trị</strong>. Song ngữ, bám chuẩn quốc tế và luật VN, có kỹ thuật, điều luật, ví dụ và quiz mỗi chương.',
-    whatYouLearn: 'Bảo mật vs quyền riêng tư, bộ ba CIA, PII &amp; dữ liệu nhạy cảm; vòng đời &amp; phân loại dữ liệu, data governance; mã hoá at rest/in transit, đối xứng/bất đối xứng, quản lý khoá, băm, tokenization; IAM, quyền tối thiểu, RBAC/ABAC, MFA; nguyên tắc GDPR, đồng thuận, tối thiểu hoá, giới hạn mục đích; Privacy by Design, ẩn danh/bút danh, riêng tư vi phân; GDPR/CCPA/NĐ 13/2023, ISO 27701, DPIA, quyền chủ thể dữ liệu; ứng phó rò rỉ, DLP, kiểm toán, đạo đức dữ liệu.',
+    shortDescription: 'Protecting data & privacy: CIA & PII, data lifecycle, encryption & key management, access control (RBAC/ABAC), GDPR, Privacy by Design, anonymization, compliance (Law 91/2025, ISO 27701, DPIA) & breach response. Bilingual.|||Bảo mật & quyền riêng tư dữ liệu: CIA & PII, vòng đời dữ liệu, mã hoá & quản lý khoá, kiểm soát truy cập (RBAC/ABAC), GDPR, Privacy by Design, ẩn danh, tuân thủ (Luật 91/2025, ISO 27701, DPIA) & xử lý sự cố. Song ngữ.',
+    description: 'Môn <strong>DPY391 — Data Security and Privacy</strong> (Khoa học Máy tính, kỳ 5) dạy cách <strong>bảo vệ dữ liệu</strong> và <strong>tôn trọng quyền riêng tư</strong>. Từ <strong>nền tảng</strong> (bảo mật vs quyền riêng tư, CIA, PII) → <strong>vòng đời &amp; phân loại dữ liệu</strong> → <strong>mã hoá &amp; quản lý khoá</strong> → <strong>kiểm soát truy cập</strong> (RBAC/ABAC, quyền tối thiểu) → <strong>nguyên tắc quyền riêng tư &amp; GDPR</strong> → <strong>Privacy by Design</strong> → <strong>tuân thủ &amp; pháp lý</strong> (GDPR, Luật 91/2025, ISO 27701, DPIA) → <strong>sự cố &amp; quản trị</strong>. Song ngữ, bám chuẩn quốc tế và luật VN, có kỹ thuật, điều luật, ví dụ và quiz mỗi chương.',
+    whatYouLearn: 'Bảo mật vs quyền riêng tư, bộ ba CIA, PII &amp; dữ liệu nhạy cảm; vòng đời &amp; phân loại dữ liệu, data governance; mã hoá at rest/in transit, đối xứng/bất đối xứng, quản lý khoá, băm, tokenization; IAM, quyền tối thiểu, RBAC/ABAC, MFA; nguyên tắc GDPR, đồng thuận, tối thiểu hoá, giới hạn mục đích; Privacy by Design, ẩn danh/bút danh, riêng tư vi phân; GDPR/CCPA/Luật 91/2025, ISO 27701, DPIA, quyền chủ thể dữ liệu; ứng phó rò rỉ, DLP, kiểm toán, đạo đức dữ liệu.',
     requirements: 'Kiến thức lập trình &amp; hệ thống thông tin cơ bản. Không bắt buộc nền mật mã học sâu — các khái niệm mã hoá được giải thích từ đầu.',
   },
   sections: [
-    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, luật & chuẩn (GDPR, NIST, ISO 27701, NĐ 13/2023), sách, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, luật & chuẩn (GDPR, NIST, ISO 27701, Luật 91/2025), sách, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
     { title: 'Course introduction|||Giới thiệu môn học', description: 'Bảo mật vs quyền riêng tư, vì sao quan trọng, lộ trình 8 chương.', lessons: [intro] },
     { title: 'Chapter 1 — Security & privacy|||Chương 1 — Bảo mật & quyền riêng tư', description: 'Security vs privacy, CIA, PII.', lessons: [c1, c1q] },
     { title: 'Chapter 2 — Lifecycle & classification|||Chương 2 — Vòng đời & phân loại', description: 'Data lifecycle, classification, governance.', lessons: [c2, c2q] },
@@ -541,7 +545,7 @@ export default {
     { title: 'Chapter 4 — Access control|||Chương 4 — Kiểm soát truy cập', description: 'IAM, least privilege, RBAC/ABAC, MFA.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Privacy principles|||Chương 5 — Nguyên tắc quyền riêng tư', description: 'GDPR, consent, tối thiểu hoá, giới hạn mục đích.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Privacy by Design|||Chương 6 — Privacy by Design', description: 'PbD, ẩn danh/bút danh, riêng tư vi phân.', lessons: [c6, c6q] },
-    { title: 'Chapter 7 — Compliance & law|||Chương 7 — Tuân thủ & pháp lý', description: 'GDPR/CCPA, NĐ 13/2023, ISO 27701, DPIA, quyền chủ thể.', lessons: [c7, c7q] },
+    { title: 'Chapter 7 — Compliance & law|||Chương 7 — Tuân thủ & pháp lý', description: 'GDPR/CCPA, Luật 91/2025, ISO 27701, DPIA, quyền chủ thể.', lessons: [c7, c7q] },
     { title: 'Chapter 8 — Incident & governance|||Chương 8 — Sự cố & quản trị', description: 'Breach response, DLP, audit, đạo đức dữ liệu.', lessons: [c8, c8q] },
   ],
 };

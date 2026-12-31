@@ -6523,7 +6523,7 @@ IL-1 and IL-2 obsolete rather than merely incomplete.</p>
 <tbody>
 <tr>
 <td>OR-1</td>
-<td>The system shall retain personal data in accordance with Decree 13/2023/ND-CP on personal data protection, and shall permit the erasure of a customer's personal data from archived orders on request (DA-6).</td>
+<td>The system shall retain personal data under Law 91/2025/QH15 and Decree 356/2025/ND-CP. For archived orders (DA-6), it shall support deletion on eligible requests and track the response and completion deadlines separately under Article 5 of the decree.</td>
 </tr>
 <tr>
 <td>OR-2</td>
@@ -6543,6 +6543,7 @@ IL-1 and IL-2 obsolete rather than merely incomplete.</p>
 </tr>
 </tbody>
 </table>
+<p>The periods in DA-4 to DA-6 are project policy. Before implementation, ask counsel to check the basis for retention and the exceptions to deletion under Article 14 of Law 91/2025.</p>
 <hr />
 <h2>Appendix A: Glossary</h2>
 <table>
@@ -8343,7 +8344,7 @@ làm IL-1 và IL-2 trở nên lỗi thời chứ không chỉ là thiếu sót.<
 <tbody>
 <tr>
 <td>OR-1</td>
-<td>Hệ thống phải lưu giữ dữ liệu cá nhân theo đúng Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, và phải cho phép xoá dữ liệu cá nhân của một khách khỏi các đơn đã lưu trữ lâu dài khi có yêu cầu (DA-6).</td>
+<td>Hệ thống phải lưu giữ dữ liệu cá nhân theo Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Với đơn hàng đã lưu trữ lâu dài (DA-6), hệ thống phải hỗ trợ xoá dữ liệu khi yêu cầu đủ điều kiện và theo dõi riêng hạn phản hồi, hạn thực hiện theo Điều 5 của nghị định.</td>
 </tr>
 <tr>
 <td>OR-2</td>
@@ -8363,6 +8364,7 @@ làm IL-1 và IL-2 trở nên lỗi thời chứ không chỉ là thiếu sót.<
 </tr>
 </tbody>
 </table>
+<p>Các mốc DA-4 đến DA-6 là chính sách của dự án mẫu. Khi triển khai, hãy nhờ pháp chế kiểm tra căn cứ lưu giữ và các ngoại lệ khi xoá theo Điều 14 Luật 91/2025.</p>
 <hr />
 <h2>Phụ lục A: Bảng thuật ngữ</h2>
 <table>
@@ -11000,7 +11002,7 @@ scored)</em> sheet):</p>
 </tr>
 <tr>
 <td><strong>OR-1</strong> Personal data retention and erasure</td>
-<td>Decree 13/2023/ND-CP</td>
+<td>Law 91/2025/QH15 and Decree 356/2025/ND-CP</td>
 </tr>
 </tbody>
 </table>
@@ -11261,7 +11263,7 @@ số vô nghĩa. Các mục bị loại (xem sheet <em>Must-do (not scored)</em>
 </tr>
 <tr>
 <td><strong>OR-1</strong> Lưu trữ và xoá dữ liệu cá nhân</td>
-<td>Nghị định 13/2023/NĐ-CP</td>
+<td>Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</td>
 </tr>
 </tbody>
 </table>

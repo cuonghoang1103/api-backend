@@ -40,7 +40,7 @@ nào — benefit 7, penalty 9.
 | **FE-3** Giao dịch ghi danh | Hệ thống sinh ra để làm cho đúng một giao dịch này chạy được |
 | **CO-1** SSO của trường | Chính sách an ninh của tổ chức |
 | **CO-6** Phiên bản hoá luật theo năm quy chế | Quy chế học vụ §9.1 |
-| **OR-1** Lưu trữ dữ liệu cá nhân | Nghị định 13/2023/NĐ-CP |
+| **OR-1** Lưu trữ dữ liệu cá nhân | Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP |
 
 Mười ba tính năng được chấm trong một lượt duy nhất, vì mọi phần trăm trong bảng tính
 đều là tỉ lệ trên tổng của cột.

@@ -435,7 +435,7 @@ const c8 = doc('isd201-8-1-security-ethics-governance', '8.1 — Security, ethic
 </ul>
 <p>Threats include malware, phishing, ransomware and insider error; controls include access control, encryption, firewalls, backups and user training.</p>
 <h3>Privacy &amp; ethics</h3>
-<p>Systems collect huge personal data, raising <strong>privacy</strong> duties. Laws like the EU's <strong>GDPR</strong> and Vietnam's PDPD govern how data is used. Ethics goes beyond law — fairness, transparency, avoiding harm and algorithmic bias.</p>
+<p>A customer database can expose people if a report includes identifiers that managers do not need. Check the GDPR for EU projects and Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP for Vietnam. Ask counsel to review the purpose and access rules, then test whether the report can work with aggregate data.</p>
 <h3>IT governance</h3>
 <p><strong>IT governance</strong> aligns IT decisions with business goals — who decides investments, how risk is managed, how value is measured (frameworks like COBIT/ITIL).</p>
 <h3>Managing IS projects</h3>
@@ -451,7 +451,7 @@ const c8 = doc('isd201-8-1-security-ethics-governance', '8.1 — Security, ethic
 </ul>
 <p>Mối đe doạ gồm mã độc, lừa đảo (phishing), ransomware và sai sót nội bộ; biện pháp kiểm soát gồm kiểm soát truy cập, mã hoá, tường lửa, sao lưu và đào tạo người dùng.</p>
 <h3>Quyền riêng tư &amp; đạo đức</h3>
-<p>Hệ thống thu thập lượng lớn dữ liệu cá nhân, làm nảy sinh bổn phận về <strong>quyền riêng tư</strong>. Các luật như <strong>GDPR</strong> của EU và Nghị định bảo vệ dữ liệu cá nhân (PDPD) của Việt Nam điều chỉnh cách dùng dữ liệu. Đạo đức vượt trên luật — công bằng, minh bạch, tránh gây hại và thiên lệch thuật toán.</p>
+<p>Cơ sở dữ liệu khách hàng có thể làm lộ thông tin cá nhân khi báo cáo chứa cả mã định danh mà quản lý không cần. Với dự án ở EU, hãy tra GDPR, còn ở Việt Nam, tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Nhờ pháp chế rà soát mục đích và quyền truy cập, rồi thử lập báo cáo chỉ với số liệu tổng hợp.</p>
 <h3>Quản trị CNTT</h3>
 <p><strong>Quản trị CNTT (IT governance)</strong> gắn quyết định CNTT với mục tiêu kinh doanh — ai quyết đầu tư, quản rủi ro thế nào, đo giá trị ra sao (khung như COBIT/ITIL).</p>
 <h3>Quản lý dự án HTTT</h3>
@@ -461,7 +461,7 @@ const c8 = doc('isd201-8-1-security-ethics-governance', '8.1 — Security, ethic
 
 const c8q = quiz('isd201-quiz-8', 'Quiz 8 — Security & governance|||Quiz 8 — An ninh & quản trị', [
   { id: 'q1', question: 'Bộ ba CIA trong an ninh thông tin gồm?', options: ['Cost, Interest, Access', 'Confidentiality, Integrity, Availability', 'Client, Internet, Application', 'Control, Input, Analysis'], correctIndex: 1, explanation: 'CIA = Bảo mật (Confidentiality), Toàn vẹn (Integrity), Sẵn sàng (Availability).' },
-  { id: 'q2', question: 'GDPR (EU) và Nghị định bảo vệ dữ liệu cá nhân (VN) chủ yếu điều chỉnh điều gì?', options: ['Tốc độ mạng', 'Cách tổ chức thu thập & sử dụng dữ liệu cá nhân (quyền riêng tư)', 'Giá phần mềm', 'Kích thước máy chủ'], correctIndex: 1, explanation: 'Đây là luật/quy định về bảo vệ dữ liệu cá nhân và quyền riêng tư.' },
+  { id: 'q2', question: 'GDPR của EU và Luật 91/2025 của Việt Nam cùng đề cập lĩnh vực nào?', options: ['Tốc độ mạng', 'Bảo vệ dữ liệu cá nhân', 'Giá phần mềm', 'Kích thước máy chủ'], correctIndex: 1, explanation: 'Cả hai đều đề cập cách tổ chức thu thập và sử dụng dữ liệu cá nhân. Khi áp dụng ở Việt Nam, hãy tra thêm Nghị định 356/2025.' },
   { id: 'q3', question: '"Quản trị CNTT" (IT governance) nhằm mục đích chính là?', options: ['Viết mã nhanh hơn', 'Gắn quyết định CNTT với mục tiêu kinh doanh, quản rủi ro & đo giá trị', 'Thay toàn bộ nhân viên bằng máy', 'Tắt hết tường lửa'], correctIndex: 1, explanation: 'IT governance bảo đảm đầu tư/rủi ro CNTT phục vụ mục tiêu tổ chức (COBIT/ITIL).' },
 ]);
 

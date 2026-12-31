@@ -735,7 +735,7 @@
    ],
    "mau": {
     "dung": "Mình không in danh sách đáp án ở đây vì không xác minh được vai trò. Nếu bạn là giảng viên, hãy xem trong trang quản trị.",
-    "sai": "Câu 1: Đáp án đúng: \"Đem lại lệnh nguyên tử không cần khoá, nhưng một lệnh chậm sẽ chặn mọi client khác\"\nCâu 2: Đáp án đúng: \"Gần như không đổi gì, vì một luồng vẫn thực thi mọi câu lệnh trên một nhân CPU\""
+    "sai": "Câu 1: Đáp án đúng: \"Lệnh có tính nguyên tử nhưng lệnh chậm làm các lệnh khác phải đợi\"\nCâu 2: Đáp án đúng: \"Lệnh chậm vẫn chặn các lệnh khác\""
    }
   },
   {

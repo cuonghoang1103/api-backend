@@ -9,7 +9,7 @@
 "6d2174a8311db99b": "Observability, change management, platform engineering, and governance that doesn't slow teams down.",
 "7b69d290d6ece429": "Translating an architecture to another provider, and knowing when multi-cloud is the wrong call.",
 "99e7b9fdcea9d690": "Landing zone, networking, compute platform, DR, and cost for LabFlow — built with Terraform, with a drill and report.",
-"a1757a15dca7f16f": "Run a Well-Architected Review session and write a remediation plan; design a multi-account landing zone with guardrails; plan CIDR ranges and hub-and-spoke networks; choose compute platforms and databases with reasoning; set RPO/RTO, choose a DR strategy, and rehearse it; build an architecture that survives losing an AZ; read the bill, apply cost allocation tags and calculate cost per user; translate an AWS architecture to Azure/GCP; plan a migration using the 7 Rs; prepare for SAA-C03/SAP-C02 with guidance.",
+"2d33b9b084fb7b0c": "Run a Well-Architected Review session and write a remediation plan; design a multi-account landing zone with guardrails; plan CIDR ranges and hub-and-spoke networks; choose compute platforms and databases with reasoning; set RPO/RTO, choose a DR strategy, and rehearse it; build an architecture that survives losing an AZ; read the bill, apply cost allocation tags and calculate cost per user; translate an AWS architecture to Azure/GCP; plan a migration using the 7 Rs; prepare for SAA-C03/SAP-C03 with guidance.",
 "b890dbc63ca537e4": "Moving from a running system to the cloud without disrupting the business.",
 "c629dac95ddf6b30": "What cloud architecture is, where it came from, headline cloud outages, and where this course fits in the roadmap.",
 "cb4384091e35106f": "Designing so a component can fail without users noticing.",

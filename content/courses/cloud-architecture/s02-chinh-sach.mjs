@@ -2,11 +2,11 @@ import { bai, p, h, soDo, loi, link, mau, chay } from './_chung.mjs';
 
 const policies = [
   {
-    Effect: 'Deny', NotAction: ['iam:*', 'sts:*', 'cloudfront:*', 'route53:*', 'organizations:*'],
+    Effect: 'Deny', NotAction: ['iam:*', 'sts:*', 'cloudfront:*', 'route53:*', 'organizations:*', 'support:*', 'budgets:*'],
     Resource: '*', Condition: { StringNotEquals: { 'aws:RequestedRegion': 'ap-southeast-1' } },
   },
-  { Effect: 'Deny', Action: ['cloudtrail:StopLogging', 'cloudtrail:DeleteTrail', 'cloudtrail:UpdateTrail'], Resource: '*' },
-  { Effect: 'Deny', Principal: '*', Action: 's3:*', Resource: '*', Condition: { Bool: { 'aws:SecureTransport': 'false' } } },
+  { Effect: 'Deny', Action: ['cloudtrail:StopLogging', 'cloudtrail:DeleteTrail', 'cloudtrail:UpdateTrail', 'cloudtrail:PutEventSelectors'], Resource: '*' },
+  { Effect: 'Deny', Principal: '*', Action: 's3:*', Resource: '*', Condition: { BoolIfExists: { 'aws:SecureTransport': 'false' } } },
 ].map(statement => mau('json', JSON.stringify({ Version: '2012-10-17', Statement: [statement] }, null, 2)));
 
 export const toChuc = bai({
@@ -14,37 +14,39 @@ export const toChuc = bai({
     'Mười đội vận hành ba mươi tài khoản AWS. Kế toán muốn xem chi phí chung, bảo mật cần nhật ký ở mọi nơi, còn một bạn vừa bật máy GPU ở vùng ngoài dự kiến. Cứ sáng thứ Hai đăng nhập từng tài khoản thì khó theo kịp. Bạn sẽ tổ chức tài khoản theo chính sách và xác định sáu yêu cầu được phép hay bị chặn.'],
   noiDung: [
     h('A tree for rules', 'Cây để áp luật'),
-    p('AWS Organizations brings accounts together for governance and consolidated billing. Think of a group of companies. The management account keeps the consolidated books and sets common rules. Each subsidiary decides who gets a badge. A rule against purchases outside an approved area gives nobody permission to buy anything.',
-      'AWS Organizations gom tài khoản để quản trị và thanh toán tập trung. Hãy hình dung một tập đoàn. Tài khoản quản lý giữ sổ chung và ban hành nội quy. Mỗi công ty con quyết định ai được cấp thẻ. Nội quy cấm mua ngoài khu vực đã duyệt không tự cấp quyền mua cho ai cả.'),
-    p('This is part of Cloud Foundations, the organizational foundation for workloads. The root of the organization is the top of the policy tree. An organizational unit (OU) groups accounts with common needs. Organize by the controls you want to inherit, since reporting lines can change without changing the risks.',
-      'Đây là phần nền tảng tổ chức Cloud Foundations. Gốc (root) của tổ chức đứng trên cùng cây chính sách. Đơn vị tổ chức (OU) gom tài khoản có nhu cầu chung. Hãy chia theo kiểm soát cần kế thừa vì sơ đồ phòng ban có thể đổi dù rủi ro vẫn vậy.'),
+    p('If you are on the AWS Free plan, joining AWS Organizations automatically switches the account to the Paid plan. You can work through this entire example on paper.',
+      'Nếu đang dùng gói AWS Free, việc tham gia AWS Organizations sẽ tự chuyển tài khoản sang gói trả phí. Bạn có thể làm trọn ví dụ này trên giấy.'),
+    p('LabFlow now has separate accounts for development, production and backups. As more teams join, who makes sure each account follows the same rules? AWS Organizations gives the management account a consolidated bill and a way to apply common policies. Think of a parent company that sets purchasing limits while each subsidiary decides which employees can place orders.',
+      'LabFlow đã tách tài khoản phát triển, sản xuất và sao lưu. Khi thêm đội mới, ai đảm bảo các tài khoản đều tuân theo nội quy chung? AWS Organizations cho phép tài khoản quản lý gộp hoá đơn và áp chính sách chung. Bạn có thể hình dung công ty mẹ đặt hạn mức mua sắm, còn từng công ty con quyết định nhân viên nào được đặt hàng.'),
+    p('In Cloud Foundations, this is one of the decisions you make before deploying a workload. The root is the top of the organization tree. An organizational unit (OU) groups accounts that need the same policies. If the booking and payment teams share production restrictions, both accounts can sit under Production even when the teams report to different managers.',
+      'Việc tổ chức tài khoản thuộc phần Cloud Foundations, nơi bạn quyết định cách quản trị trước khi triển khai ứng dụng. Gốc (root) đứng đầu cây tổ chức, còn đơn vị tổ chức (OU) gom các tài khoản cần chung chính sách. Nếu đặt phòng và thanh toán chịu cùng giới hạn sản xuất, hai tài khoản có thể nằm dưới Production dù hai đội có quản lý khác nhau.'),
     soDo('A[Root] --> B[Security]\n  A --> C[Infrastructure]\n  A --> D[Workloads]\n  A --> E[Sandbox]\n  D --> F[Production]\n  D --> G[Non-production]',
       'A[Gốc] --> B[Bảo mật]\n  A --> C[Hạ tầng]\n  A --> D[Ứng dụng]\n  A --> E[Thử nghiệm]\n  D --> F[Sản xuất]\n  D --> G[Ngoài sản xuất]'),
-    p('Put the log archive and security tools under Security. Infrastructure holds networking and shared services. Workloads separates production from development and staging. Sandbox contains isolated experiments with spending alerts. Some organizations also use a suspended branch for accounts awaiting closure. Keep application workloads out of the management account.',
-      'Đưa kho nhật ký và công cụ bảo mật vào Security. Infrastructure chứa mạng và dịch vụ chung. Workloads tách sản xuất khỏi phát triển và thử trước phát hành. Sandbox dành cho thử nghiệm cách ly có cảnh báo chi phí. Một số tổ chức thêm nhánh cho tài khoản chờ đóng. Hãy để ứng dụng ngoài tài khoản quản lý.'),
+    p('In the diagram, Security holds the log archive and the security tools. Infrastructure provides networking and other shared services. Workloads contains the applications, with separate branches for production and testing. Sandbox has its own spending alerts, and a suspended branch can hold accounts awaiting closure. The management account stays dedicated to organization duties.',
+      'Trong sơ đồ, Security chứa kho nhật ký và công cụ bảo mật, còn Infrastructure lo mạng và dịch vụ chung. Ứng dụng nằm trong Workloads, chia thành nhánh sản xuất và thử nghiệm. Sandbox có cảnh báo chi phí riêng, tài khoản chờ đóng có thể chuyển sang nhánh tạm ngưng. Tài khoản quản lý dành cho công việc điều hành tổ chức.'),
     h('A ceiling on permissions', 'Trần quyền truy cập'),
-    p('A service control policy (SCP) limits the permissions available to identities in member accounts. In a simple identity-based example, the action must be allowed along the path from root through each OU to the account. IAM must grant it as well. An explicit denial wins. This makes an SCP a guardrail, a rule that limits the choices a team can make.',
-      'Chính sách kiểm soát dịch vụ (SCP) giới hạn quyền của danh tính trong tài khoản thành viên. Với ví dụ cấp quyền theo danh tính, hành động phải được phép dọc đường từ gốc qua từng OU tới tài khoản. IAM cũng phải cấp quyền. Lệnh từ chối rõ ràng thắng. Vì vậy SCP là hàng rào (guardrail) giới hạn lựa chọn của đội.'),
-    p('An SCP can restrict the root user of a member account. It does not restrict the management account or service-linked roles. It also does not govern an outside identity simply because that identity calls a resource you own. Distinguish the root user, a login, from the organization root, a place in the tree.',
-      'SCP có thể giới hạn người dùng root của tài khoản thành viên. Nó không áp lên tài khoản quản lý hay vai trò liên kết dịch vụ (service-linked role). Danh tính ngoài tổ chức cũng không chịu SCP của bạn chỉ vì gọi tài nguyên của bạn. Hãy phân biệt người dùng root để đăng nhập với gốc của cây tổ chức.'),
-    p('For a deny list, retain FullAWSAccess and add explicit restrictions. For an allow list, replace broad permission with specific allowed services at the relevant levels. The second approach takes more maintenance. If a team forgets an action required by a new release, the pipeline can fail even with an administrator role.',
-      'Với danh sách cấm (deny list), bạn giữ FullAWSAccess rồi thêm giới hạn rõ ràng. Với danh sách cho phép (allow list), bạn thay quyền rộng bằng dịch vụ đã duyệt ở các cấp liên quan. Cách thứ hai tốn công bảo trì hơn. Quên một hành động cần cho bản mới thì đường ống có thể lỗi dù dùng vai trò quản trị.'),
-    loi('An administrator removes FullAWSAccess at the root before preparing a replacement, expecting child policies to fill the gap. Member accounts can lose access to operations across the tree. Test a change on a pilot OU and verify essential workflows before extending it.',
-      'Quản trị viên gỡ FullAWSAccess ở gốc trước khi chuẩn bị bản thay thế vì nghĩ chính sách bên dưới sẽ bù vào. Các tài khoản thành viên có thể mất quyền thao tác trên cả cây. Hãy thử ở OU thí điểm và kiểm tra luồng thiết yếu trước khi mở rộng.'),
+    p('Suppose a developer can launch a VM in the LabFlow sandbox. If the organization wants to restrict the regions that role may use, it can apply a service control policy (SCP). This guardrail sets a ceiling on permissions. The action needs an allowance at each level from the root through the OUs to the member account, and the role needs an IAM grant. An explicit denial takes precedence.',
+      'Giả sử lập trình viên được tạo máy ảo trong sandbox của LabFlow. Nếu muốn giới hạn vùng mà vai trò ấy được dùng, tổ chức có thể áp chính sách kiểm soát dịch vụ (SCP). Hàng rào này (guardrail) đặt trần quyền. Hành động phải được phép ở từng cấp từ gốc qua các OU tới tài khoản thành viên, đồng thời vai trò phải có quyền IAM. Lệnh từ chối rõ ràng luôn được ưu tiên.'),
+    p('The word root can cause confusion here. The root user is a login for an individual account, and the SCP can restrict that user in a member account. The organization root is the top of the tree. SCPs do not restrict the management account, service-linked roles or an external caller acting under its own identity.',
+      'Chữ root dễ gây nhầm ở đây. Người dùng root là danh tính đăng nhập của một tài khoản và vẫn chịu SCP nếu đó là tài khoản thành viên. Còn root của tổ chức là gốc cây chính sách. SCP không giới hạn tài khoản quản lý, vai trò liên kết dịch vụ (service-linked role) hay bên ngoài đang dùng danh tính của chính họ.'),
+    p('FullAWSAccess is the broad SCP allowance that leaves all actions available for IAM to grant. LabFlow can keep it and add a deny list for actions such as stopping audit logs. With an allow list, the team replaces the broad allowance with approved actions at the relevant levels. A new feature may then need a policy change before it can deploy.',
+      'FullAWSAccess là SCP cho phép mọi hành động ở tầng tổ chức để IAM có thể cấp quyền bên dưới. LabFlow có thể giữ chính sách này rồi thêm danh sách cấm (deny list), chẳng hạn cấm dừng nhật ký. Với danh sách cho phép (allow list), đội thay quyền rộng bằng các hành động đã duyệt ở từng cấp liên quan. Khi thêm tính năng, có thể phải cập nhật danh sách trước khi triển khai.'),
+    loi('Suppose the root has two SCPs, FullAWSAccess and a regional deny. An administrator detaches FullAWSAccess expecting Production to fill the gap. AWS blocks removal of the last SCP, but here the regional policy remains. It only denies actions, so the root no longer allows any of them. The team can avoid blocking member accounts by testing an allow list in a pilot OU and attaching the replacement before removing FullAWSAccess.',
+      'Giả sử gốc đang gắn hai SCP là FullAWSAccess và luật chặn vùng. Quản trị viên gỡ FullAWSAccess vì nghĩ quyền ở Production sẽ bù vào. AWS ngăn gỡ SCP cuối cùng, nhưng ở đây vẫn còn luật vùng. Luật ấy chỉ có lệnh từ chối nên ở gốc không còn hành động nào được phép. Để tránh chặn các tài khoản thành viên, đội nên thử danh sách cho phép ở OU thí điểm rồi gắn bản thay thế trước khi gỡ FullAWSAccess.'),
     h('Two SCPs and one resource policy', 'Hai SCP và một chính sách phía tài nguyên'),
-    p('The first SCP denies requests outside Singapore except for the listed actions. Read NotAction with Deny as “deny everything except these actions” when the condition matches. The exception list is illustrative. Check global endpoints, regional dependencies and the difference between the requested region and the location of the affected resource before using it.',
-      'SCP đầu từ chối yêu cầu ngoài Singapore, trừ nhóm hành động liệt kê. Khi điều kiện khớp, NotAction đi với Deny nghĩa là “cấm mọi thứ trừ các hành động này”. Danh sách ngoại lệ chỉ để minh hoạ. Hãy kiểm tra điểm cuối toàn cầu, phụ thuộc theo vùng và sự khác nhau giữa vùng nhận yêu cầu với nơi đặt tài nguyên.'),
+    p('The first SCP denies requests outside Singapore except for the actions in NotAction. That is why the IAM lookup in the exercise can pass. The short list also exempts Support and Budgets so the team can request help and manage alerts. It still needs review before deployment. For example, a CloudFront certificate may require an ACM call in us-east-1. The AWS Region-controls example lists 42 exceptions and exempts a privileged role. Use it as a starting point, then keep only what your team needs.',
+      'SCP đầu từ chối yêu cầu ngoài Singapore, trừ các hành động trong NotAction. Vì vậy lượt tra IAM trong bài tập có thể qua được. Mẫu ngắn này cũng miễn trừ Support và Budgets để đội còn gửi yêu cầu hỗ trợ và quản lý cảnh báo. Trước khi dùng thật, đội cần rà lại vì chứng chỉ cho CloudFront có thể cần gọi ACM ở us-east-1. Mẫu Region-controls của AWS có 42 ngoại lệ và miễn trừ một vai trò đặc quyền. Bạn có thể lấy mẫu đó làm điểm xuất phát rồi giữ lại những mục đội cần.'),
     policies[0],
-    p('The second SCP protects CloudTrail by denying three operations. It has no maintenance exception. A real team would need a reviewed procedure for legitimate changes, with any exception tied to a narrowly controlled role. Otherwise the same protection can block the security team’s own work.',
-      'SCP thứ hai bảo vệ CloudTrail bằng cách từ chối ba thao tác. Mẫu này chưa có ngoại lệ bảo trì. Đội thật cần quy trình duyệt thay đổi hợp lệ, gắn ngoại lệ với vai trò được kiểm soát chặt. Nếu không, chính hàng rào đó có thể cản đội bảo mật.'),
+    p('The second SCP denies four CloudTrail operations. Stopping logging is easy to notice. Changing the event selectors with PutEventSelectors can leave the trail running while the events you need go unrecorded. This rule would also block a legitimate update to the LabFlow archive, so any maintenance exception needs a controlled role and an approval process.',
+      'SCP thứ hai từ chối bốn thao tác trên CloudTrail. Dừng ghi nhật ký thì dễ nhận ra, nhưng sửa bộ chọn sự kiện bằng PutEventSelectors có thể khiến trail vẫn chạy mà bỏ qua sự kiện đội cần. Luật này cũng chặn lần cập nhật hợp lệ cho kho LabFlow, nên ngoại lệ bảo trì cần gắn với vai trò được kiểm soát chặt và có quy trình duyệt.'),
     policies[1],
-    p('Now imagine an outside account has a grant to read an object. A resource control policy (RCP) limits access on the resource side for supported services in member accounts. The following example denies insecure S3 requests even for an outside caller. It contains a Principal because the policy is concerned with access to the resource.',
-      'Giả sử tài khoản ngoài được cấp quyền đọc đối tượng. Chính sách kiểm soát tài nguyên (RCP) giới hạn truy cập ở phía tài nguyên với dịch vụ được hỗ trợ trong tài khoản thành viên. Mẫu dưới từ chối yêu cầu S3 không an toàn kể cả từ bên ngoài. Chính sách có Principal vì xét ai truy cập tài nguyên.'),
+    p('Suppose the LabFlow bucket grants a partner permission to read a report. The partner’s identity sits outside your SCP. A resource control policy (RCP) puts a limit on access to the resource itself, for supported services in member accounts. Here Principal covers callers from inside and outside, so the rule can deny the partner’s request when it uses an insecure connection.',
+      'Giả sử kho LabFlow cấp cho đối tác quyền đọc báo cáo. Danh tính của đối tác nằm ngoài phạm vi SCP của bạn. Chính sách kiểm soát tài nguyên (RCP) đặt giới hạn ngay phía tài nguyên đối với dịch vụ được hỗ trợ trong tài khoản thành viên. Ở đây Principal bao gồm cả người trong và ngoài tổ chức, nên luật có thể chặn đối tác khi họ dùng kết nối không an toàn.'),
     policies[2],
-    p('A separate data perimeter rule could restrict access by organization ID. Review service integrations carefully, including whether a request comes directly from an AWS service. A transport rule alone still permits an authorized outside reader over HTTPS. A region restriction alone cannot prevent misuse in an approved region.',
-      'Quy tắc vành đai dữ liệu riêng có thể giới hạn truy cập theo mã tổ chức. Hãy rà tích hợp dịch vụ, kể cả trường hợp dịch vụ AWS trực tiếp gửi yêu cầu. Luật đường truyền vẫn cho người ngoài đã có quyền đọc qua HTTPS. Luật vùng cũng không ngăn được lạm dụng trong vùng đã duyệt.'),
-    p('If credentials leak, these layers can preserve logs and limit where resources are launched. Check for unexpected spending and revoke the exposed access. The guardrails buy time while the team investigates the identity and the affected resources.',
-      'Khi lộ thông tin truy cập, các lớp này có thể giữ nhật ký và giới hạn nơi bật máy. Đội cần kiểm tra chi phí bất thường và thu hồi quyền đã lộ. Hàng rào giúp đội có thêm thời gian điều tra danh tính và tài nguyên bị ảnh hưởng.'),
+    p('With BoolIfExists, this denial matches when SecureTransport is false or the key is missing. If the partner uses HTTPS and the key is true, this condition no longer matches. A separate rule based on organization ID can restrict who may read the data. That rule needs to account for legitimate service requests such as delivery of audit records.',
+      'Với BoolIfExists, lệnh từ chối khớp khi SecureTransport là false hoặc khi thiếu khoá này. Nếu đối tác dùng HTTPS và giá trị là true, điều kiện không còn khớp. Muốn giới hạn ai được đọc dữ liệu, đội cần luật riêng dựa trên mã tổ chức và phải tính cả yêu cầu hợp lệ như việc chuyển nhật ký kiểm toán.'),
+    p('When a credential leaks, the region restriction may limit where someone can launch machines and the logging rule may preserve evidence. Neither stops every action in an approved region. The team still needs to revoke the exposed access and check the affected resources and spending.',
+      'Khi lộ thông tin truy cập, luật vùng có thể giới hạn nơi người khác bật máy, còn luật nhật ký giúp giữ bằng chứng. Trong vùng đã duyệt vẫn có thao tác được phép. Đội cần thu hồi quyền bị lộ rồi kiểm tra tài nguyên và chi phí phát sinh.'),
   ],
   may: true, phut: 35,
   viec: [
@@ -59,16 +61,17 @@ export const toChuc = bai({
       'Tổng là 1 + 2 + 2 + 3 + 3 + 1 = 12. Đặt tài khoản quản lý ngay dưới gốc. Chương trình bọc mỗi điều khoản trong tài liệu JSON và chỉ xét ba luật trên. Đây là mô hình học với đầu vào cố định, chạy cục bộ.'),
     chay(`const region = {
   Effect: "Deny", NotAction: ["iam:*", "sts:*", "cloudfront:*",
-    "route53:*", "organizations:*"], Resource: "*",
+    "route53:*", "organizations:*", "support:*", "budgets:*"], Resource: "*",
   Condition: { StringNotEquals: { "aws:RequestedRegion": "ap-southeast-1" } }
 };
 const trail = {
   Effect: "Deny", Action: ["cloudtrail:StopLogging",
-    "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail"], Resource: "*"
+    "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail",
+    "cloudtrail:PutEventSelectors"], Resource: "*"
 };
 const transport = {
   Effect: "Deny", Principal: "*", Action: "s3:*", Resource: "*",
-  Condition: { Bool: { "aws:SecureTransport": "false" } }
+  Condition: { BoolIfExists: { "aws:SecureTransport": "false" } }
 };
 const policies = [region, trail, transport].map(statement =>
   JSON.parse(JSON.stringify({ Version: "2012-10-17", Statement: [statement] })));
@@ -80,7 +83,8 @@ function decide(action, area, granted, secure, member) {
       area !== r.Condition.StringNotEquals["aws:RequestedRegion"]) return "SCP region";
   if (member && t.Action.includes(action)) return "SCP trail";
   if (action.startsWith("s3:") &&
-      String(secure) === s.Condition.Bool["aws:SecureTransport"]) return "RCP";
+      (secure === undefined ||
+       String(secure) === s.Condition.BoolIfExists["aws:SecureTransport"])) return "RCP";
   return granted ? "ALLOW" : "NO GRANT";
 }
 
@@ -99,18 +103,18 @@ iam:GetRole ALLOW
 cloudtrail:StopLogging SCP trail
 s3:GetObject RCP
 s3:GetObject ALLOW`),
-    p('The first request has no grant. The last has one and meets all three rules. The regional SCP catches the VM request but exempts IAM. CloudTrail is protected by the second SCP. The fifth request reaches the resource over an insecure connection, so the RCP denies it.',
-      'Lượt đầu chưa được cấp quyền, lượt cuối có quyền và qua cả ba luật. SCP vùng chặn yêu cầu máy ảo nhưng miễn trừ IAM. SCP thứ hai bảo vệ CloudTrail. Lượt thứ năm tới tài nguyên qua kết nối không an toàn nên bị RCP từ chối.'),
+    p('The two S3 reads at the ends differ only in the grant. The first fails and the last passes. The region rule blocks the VM request but exempts IAM, while the second SCP blocks the attempt to stop logging. The outside caller in the fifth row uses HTTP, so the RCP on the bucket side blocks the request.',
+      'Hai lượt đọc S3 đầu và cuối chỉ khác nhau ở quyền đã cấp. Lượt đầu bị từ chối, lượt cuối được phép. Luật vùng chặn tạo máy nhưng miễn trừ IAM, còn SCP thứ hai chặn dừng ghi nhật ký. Ở dòng năm, bên ngoài dùng HTTP nên RCP phía kho từ chối yêu cầu.'),
   ],
   tuKiem: [
-    [['Does FullAWSAccess grant a user access?', 'FullAWSAccess có cấp quyền cho người dùng không?'], ['It leaves room for a grant. The user still needs authorization.', 'Chính sách để ngỏ khả năng cấp quyền. Người dùng vẫn cần được cấp quyền.']],
-    [['Can a member root user bypass the SCP?', 'Root tài khoản thành viên có vượt SCP được không?'], ['The SCP applies to that user. The management account is a separate case.', 'SCP áp lên người dùng ấy. Tài khoản quản lý là trường hợp riêng.']],
-    [['Can an RCP grant a read?', 'RCP có cấp quyền đọc được không?'], ['It limits access to a resource. A grant must come from another policy.', 'RCP giới hạn truy cập tài nguyên. Quyền phải đến từ chính sách khác.']],
-    [['Why start in a pilot OU?', 'Vì sao thử ở OU thí điểm?'], ['A missing exception can stop a shared workflow across every descendant.', 'Thiếu một ngoại lệ có thể làm dừng luồng chung ở mọi nhánh con.']],
+    [['Does FullAWSAccess grant a user access?', 'FullAWSAccess có cấp quyền cho người dùng không?'], ['FullAWSAccess leaves the organization’s ceiling open. If the LabFlow role has no grant to read a report, it still cannot read it.', 'FullAWSAccess để ngỏ quyền ở tầng tổ chức. Nếu vai trò LabFlow chưa được cấp quyền đọc báo cáo thì vẫn không đọc được.']],
+    [['Can a member root user bypass the SCP?', 'Root tài khoản thành viên có vượt SCP được không?'], ['The root user of a member account is subject to the SCP. A denial of StopLogging applies even to that user, whereas the management account falls outside the SCP.', 'Người dùng root của tài khoản thành viên vẫn chịu SCP. Nếu SCP cấm StopLogging thì người này cũng không dừng được nhật ký. Tài khoản quản lý nằm ngoài phạm vi ấy.']],
+    [['Can an RCP grant a read?', 'RCP có cấp quyền đọc được không?'], ['An RCP can stop an otherwise authorized request. To read the report, the caller still needs a grant from an applicable access policy.', 'RCP có thể chặn yêu cầu vốn đã có quyền. Muốn đọc báo cáo, bên gọi vẫn cần được cấp quyền qua chính sách truy cập phù hợp.']],
+    [['Why start in a pilot OU?', 'Vì sao thử ở OU thí điểm?'], ['A region rule can accidentally block a dependency used by every deployment. A pilot lets the team find that dependency before all the other accounts inherit the restriction.', 'Luật vùng có thể vô tình chặn một dịch vụ mọi đợt triển khai đều cần. Thử ở một nhánh giúp đội phát hiện trước khi các tài khoản khác kế thừa giới hạn.']],
   ],
   phongVan: [
-    [['When would you use an allow list?', 'Khi nào em dùng danh sách cho phép?'], ['“If every service needs approval, I’d list the approved ones and test the complete deployment path. I’d assign someone to maintain the list.”', '“Nếu dịch vụ nào cũng cần duyệt, em sẽ liệt kê dịch vụ đã duyệt rồi thử cả đường triển khai. Em sẽ giao người bảo trì danh sách.”']],
-    [['Why can an outsider still read S3?', 'Vì sao người ngoài vẫn đọc được S3?'], ['“I’d inspect the bucket grant first. Our SCP governs our identities. For an outside reader I’d also check the resource policy and the applicable RCP.”', '“Em sẽ xem quyền trên kho trước. SCP của mình giới hạn danh tính nội bộ. Với người đọc bên ngoài, em còn kiểm tra chính sách tài nguyên và RCP áp dụng.”']],
+    [['When would you use an allow list?', 'Khi nào em dùng danh sách cho phép?'], ['“I’d use an allow list when every service needs approval. I’d test a complete release with it because a deployment may call services the application never uses directly. Someone has to maintain that list as the system changes.”', '“Em dùng danh sách cho phép khi từng dịch vụ đều cần duyệt. Em sẽ thử cả đợt phát hành vì đường ống có thể gọi dịch vụ mà ứng dụng không dùng trực tiếp. Khi hệ thống đổi, phải có người cập nhật danh sách.”']],
+    [['Why can an outsider still read S3?', 'Vì sao người ngoài vẫn đọc được S3?'], ['“I’d check whether the bucket grants the partner access. Our SCP governs our own identities, so I’d look at the resource policy and RCP as well. The HTTPS rule alone won’t distinguish a partner from an employee.”', '“Em sẽ xem kho có cấp quyền cho đối tác không. SCP giới hạn danh tính bên mình nên em còn xem chính sách tài nguyên và RCP. Chỉ kiểm tra HTTPS thì không phân biệt được đối tác với nhân viên.”']],
   ],
   tiep: link('cloud-architecture','cloudarch-2-3-control-tower','Provision accounts with a consistent baseline.','Cấp tài khoản với cấu hình nền thống nhất.'),
   lien: [link('cloud-aws','aws-1-2-doc-policy','Cloud AWS · Policy reading','Cloud AWS · Đọc chính sách')],

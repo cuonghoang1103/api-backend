@@ -870,65 +870,65 @@ ${lienKet('/courses/interview-prep/learn?lessonSlug=pv-2-2-star', '⭐', en ? 'I
 
 /* ═════════════ 6.6 — Quiz ═════════════ */
 const QUIZ6 = [
-  Q('tak6-1', 'Which stand-up sentence is best?|||Câu standup nào tốt nhất?', [
-    'Yesterday I fix the login bug, it is almost done.|||Yesterday I fix the login bug, it is almost done.',
-    'Yesterday I finished LAB-309, the login bug; the PR is merged.|||Yesterday I finished LAB-309, the login bug; the PR is merged.',
-    'I did many things yesterday, same as before.|||I did many things yesterday, same as before.',
-    'Login is 90% now.|||Login is 90% now.',
+  Q('tak6-1', 'Which stand-up update uses the past simple correctly for a completed task yesterday?|||Cập nhật stand-up nào dùng đúng quá khứ đơn cho việc đã xong hôm qua?', [
+    'I fix LAB-309 yesterday. The PR is merged.|||I fix LAB-309 yesterday. The PR is merged.',
+    'I fixed LAB-309 yesterday. The PR is merged.|||I fixed LAB-309 yesterday. The PR is merged.',
+    'I have fixed LAB-309 yesterday. The PR is merged.|||I have fixed LAB-309 yesterday. The PR is merged.',
+    'I was fix LAB-309 yesterday. The PR is merged.|||I was fix LAB-309 yesterday. The PR is merged.',
   ], 1, 'Past simple for finished work, ticket number + a few words, a clear state. Lesson 6.1.|||Quá khứ đơn cho việc đã xong, mã ticket + vài chữ, trạng thái rõ ràng. Bài 6.1.'),
-  Q('tak6-2', 'You are waiting for the client’s answer to Q-011. What is the best blocker sentence?|||Bạn đang chờ khách trả lời Q-011. Câu nào nói vướng mắc tốt nhất?', [
-    'I have some problems.|||I have some problems.',
-    'I will try to finish ASAP.|||I will try to finish ASAP.',
-    'I’m blocked by Q-011, the status colours. Minh, could you ask the client today?|||I’m blocked by Q-011, the status colours. Minh, could you ask the client today?',
-    'Maybe there is a blocker, I am not sure.|||Maybe there is a blocker, I am not sure.',
+  Q('tak6-2', 'Which stand-up update names the blocker and asks a specific person to act today?|||Cập nhật stand-up nào nêu vướng mắc và nhờ một người cụ thể xử lý hôm nay?', [
+    'Q-011 still blocks the colours. Could we talk about it sometime?|||Q-011 still blocks the colours. Could we talk about it sometime?',
+    'Q-011 is still open. Can we discuss it in a future meeting?|||Q-011 is still open. Can we discuss it in a future meeting?',
+    'Q-011 blocks the colours. Could the lead ask the client today?|||Q-011 blocks the colours. Could the lead ask the client today?',
+    'Q-011 needs a reply. Could this cause a problem later?|||Q-011 needs a reply. Could this cause a problem later?',
   ], 2, 'A blocker has a cause and a who. Lesson 6.1.|||Vướng mắc phải có nguyên nhân và có người. Bài 6.1.'),
-  Q('tak6-3', 'How should you say the ticket LAB-315 in a call?|||Nên đọc mã ticket LAB-315 thế nào trong cuộc gọi?', [
-    '"lab three hundred fifteen"|||"lab three hundred fifteen"',
-    '"lab three-one-five", and add what it is: "the no-show release"|||"lab three-one-five", kèm nó là gì: "the no-show release"',
-    'Just "the ticket" — numbers are confusing|||Chỉ nói "the ticket" — số dễ gây rối',
-    '"lab thirty-one five"|||"lab thirty-one five"',
+  Q('tak6-3', 'How should you read LAB-315, the no-show release, digit by digit and include the topic?|||Nên đọc LAB-315, tính năng huỷ giữ chỗ khi khách vắng mặt, theo từng chữ số kèm chủ đề thế nào?', [
+    'Lab three hundred fifteen, the no-show release|||Lab three hundred fifteen, the no-show release',
+    'Lab three-one-five, the no-show release|||Lab three-one-five, the no-show release',
+    'Lab thirty-one five, the no-show release|||Lab thirty-one five, the no-show release',
+    'Lab three-one-five, the login timeout|||Lab three-one-five, the login timeout',
   ], 1, 'Digit by digit, plus a few words. In the real test Whisper heard a badly stressed "fifteen" as 50. Lessons 6.1, 6.4.|||Đọc từng chữ số, kèm vài chữ mô tả. Trong thử nghiệm thật Whisper nghe "fifteen" nhấn sai thành 50. Bài 6.1, 6.4.'),
-  Q('tak6-4', 'A client asks during your demo: "Can you also add Excel export?" It is not in scope. What do you say?|||Đang demo, khách hỏi: "Can you also add Excel export?" Việc này ngoài phạm vi. Bạn nói gì?', [
-    'No problem, we will add it next sprint.|||No problem, we will add it next sprint.',
-    'No, it’s impossible.|||No, it’s impossible.',
-    'Thank you, that makes sense. It’s not in the current scope, so let me check the effort and get back to you by Friday.|||Thank you, that makes sense. It’s not in the current scope, so let me check the effort and get back to you by Friday.',
-    '(say nothing and continue the demo)|||(im lặng và demo tiếp)',
+  Q('tak6-4', 'A client requests an out-of-scope export during a demo. Which reply acknowledges the request, flags scope and dates the follow-up?|||Khách xin thêm chức năng xuất ngoài phạm vi khi demo. Câu nào ghi nhận, nêu phạm vi và hẹn ngày phản hồi?', [
+    'Thanks. I’ll add it to the next sprint and confirm the date on Friday.|||Thanks. I’ll add it to the next sprint and confirm the date on Friday.',
+    'Thanks. I’ll ask the team to build it before we discuss the scope.|||Thanks. I’ll ask the team to build it before we discuss the scope.',
+    'Thanks. That’s out of scope. I’ll check the effort by Friday.|||Thanks. That’s out of scope. I’ll check the effort by Friday.',
+    'Thanks. I’ll include it in this release without changing the plan.|||Thanks. I’ll include it in this release without changing the plan.',
   ], 2, 'Thank, say it is out of scope, promise a time — not the feature. Lessons 6.2, 5.3.|||Cảm ơn, nói là ngoài phạm vi, hẹn thời điểm — không hứa tính năng. Bài 6.2, 5.3.'),
   Q('tak6-5', 'The demo shows an error on screen. Which reaction is best?|||Màn hình demo báo lỗi. Phản ứng nào tốt nhất?', [
-    'Apologise many times and debug it live until it works.|||Xin lỗi nhiều lần và sửa trực tiếp tới khi chạy.',
-    'Say "That’s not what should happen", switch to the backup recording, and promise an update with a time.|||Nói "That’s not what should happen", chuyển sang video dự phòng, và hẹn giờ gửi cập nhật.',
-    'Say the backend team broke it.|||Nói đội backend làm hỏng.',
-    'End the call.|||Kết thúc cuộc gọi.',
+    'Pause the demo and debug live until the error disappears|||Dừng demo rồi debug trực tiếp đến khi hết lỗi',
+    'Acknowledge the error, show the backup and set an update time|||Báo lỗi, chiếu bản dự phòng và hẹn giờ cập nhật',
+    'Continue with the next screen without mentioning the error|||Chuyển sang màn hình kế mà không nhắc lỗi',
+    'End the call and wait for the customer to ask for details|||Kết thúc cuộc gọi rồi chờ khách hỏi thêm',
   ], 1, 'Name it, move on, follow up. Lesson 6.2.|||Gọi tên, chuyển hướng, phản hồi sau. Bài 6.2.'),
-  Q('tak6-6', 'You did not hear the numbers the client said. What do you say?|||Bạn không nghe được các con số khách vừa nói. Bạn nói gì?', [
-    'What?|||What?',
-    'Can you repeat again?|||Can you repeat again?',
-    'I don’t understand what you say.|||I don’t understand what you say.',
-    'Sorry, I didn’t catch the numbers. Could you say them again?|||Sorry, I didn’t catch the numbers. Could you say them again?',
+  Q('tak6-6', 'Which request politely asks the client to repeat the numbers you missed?|||Câu nào lịch sự nhờ khách nhắc lại các con số bạn nghe chưa rõ?', [
+    'I heard the numbers. Could you confirm my guess?|||I heard the numbers. Could you confirm my guess?',
+    'I missed the numbers. Could you repeat again?|||I missed the numbers. Could you repeat again?',
+    'I missed the numbers. What do you mean by them?|||I missed the numbers. What do you mean by them?',
+    'I missed the numbers. Could you repeat them?|||I missed the numbers. Could you repeat them?',
   ], 3, 'Blame the hearing, not the speaker, and say what to repeat. Lesson 6.3.|||Đổ cho việc nghe, không đổ cho người nói, và nói rõ cần nhắc phần nào. Bài 6.3.'),
-  Q('tak6-7', 'Which sentence disagrees politely?|||Câu nào phản đối một cách lịch sự?', [
-    'You are wrong, the spec says three days.|||You are wrong, the spec says three days.',
-    'I see your point. My concern is the UAT schedule. Could we do it as a change request?|||I see your point. My concern is the UAT schedule. Could we do it as a change request?',
-    'OK, we will do it.|||OK, we will do it.',
-    'It’s impossible.|||It’s impossible.',
+  Q('tak6-7', 'Which reply raises a schedule concern and proposes a change request without blaming the client?|||Câu nào nêu lo ngại về lịch và đề xuất change request mà không đổ lỗi cho khách?', [
+    'I see your point. Can we include it in UAT without any changes?|||I see your point. Can we include it in UAT without any changes?',
+    'I see your point. Could we use a change request to protect UAT?|||I see your point. Could we use a change request to protect UAT?',
+    'I see your point. Why didn’t you ask for this much earlier?|||I see your point. Why didn’t you ask for this much earlier?',
+    'I see your point. Can we drop the idea to keep the schedule?|||I see your point. Can we drop the idea to keep the schedule?',
   ], 1, 'Acknowledge + concern + reason + proposal. Lesson 6.3.|||Ghi nhận + mối lo + lý do + đề xuất. Bài 6.3.'),
-  Q('tak6-8', 'A Japanese client says: "That may be a little difficult. We will consider it." What should you do?|||Khách Nhật nói: "That may be a little difficult. We will consider it." Bạn nên làm gì?', [
-    'Treat it as yes and start the work.|||Coi là đồng ý và bắt tay làm.',
-    'Ask "Is that a yes or a no?" loudly.|||Hỏi to "Is that a yes or a no?"',
-    'Restate it neutrally ("So for now it is not in phase 1…"), ask "Did I get that right?", and put it in the minutes.|||Nói lại trung tính ("So for now it is not in phase 1…"), hỏi "Did I get that right?", và ghi vào biên bản.',
-    'Ignore it.|||Bỏ qua.',
+  Q('tak6-8', 'A client says "That may be a little difficult. We will consider it." How should you handle the uncertainty?|||Khách nói "That may be a little difficult. We will consider it." Nên xử lý sự chưa rõ ràng này thế nào?', [
+    'Treat the comment as approval and start the work|||Coi ý kiến là đồng ý rồi bắt đầu công việc',
+    'Treat the comment as a final rejection and close the request|||Coi ý kiến là từ chối dứt khoát rồi đóng yêu cầu',
+    'Restate your understanding, confirm it and record it|||Nói lại cách hiểu, xác nhận rồi ghi vào biên bản',
+    'Record the change as agreed without asking for confirmation|||Ghi thay đổi đã thống nhất mà không hỏi xác nhận',
   ], 2, 'It may be a polite no: confirm neutrally and in writing. Lessons 6.3, 6.4.|||Có thể là lời từ chối lịch sự: xác nhận trung tính và bằng văn bản. Bài 6.3, 6.4.'),
-  Q('tak6-9', 'Which action item is written correctly?|||Action item nào viết đúng?', [
-    '- Deploy to test server Friday 6pm|||- Deploy to test server Friday 6pm',
-    '- An check the email thing|||- An check the email thing',
-    '- @An: deploy build 6.2 to the client test server, by 27 Nov 2026 18:00 ICT|||- @An: deploy build 6.2 to the client test server, by 27 Nov 2026 18:00 ICT',
-    '- Update spec|||- Update spec',
+  Q('tak6-9', 'Which action item includes an owner, a task and a deadline with a time zone?|||Action item nào có người phụ trách, công việc và hạn chót kèm múi giờ?', [
+    'QA lead: test build 6.2 by 27 Nov 2026, 18:00|||QA lead: test build 6.2 by 27 Nov 2026, 18:00',
+    'Test build 6.2 on the test server by 27 Nov 2026, 18:00 ICT|||Test build 6.2 on the test server by 27 Nov 2026, 18:00 ICT',
+    'QA lead: test build 6.2 by 27 Nov 2026, 18:00 ICT|||QA lead: test build 6.2 by 27 Nov 2026, 18:00 ICT',
+    'QA lead: check the build on the test server by Friday evening|||QA lead: check the build on the test server by Friday evening',
   ], 2, 'Owner, what, date, time with time zone. Lesson 6.3 (kiem-noi.mjs --mode=minutes).|||Người nhận, việc gì, ngày, giờ kèm múi giờ. Bài 6.3 (kiem-noi.mjs --mode=minutes).'),
   Q('tak6-10', 'Whisper wrote your sentence "The test suite takes ten minutes" correctly. What does it prove?|||Whisper ghi đúng câu "The test suite takes ten minutes" của bạn. Điều đó chứng minh gì?', [
-    'That your pronunciation is perfect.|||Phát âm của bạn hoàn hảo.',
-    'Only the minimum: Whisper also guesses from context. Listen yourself and ask a person.|||Chỉ là ngưỡng tối thiểu: Whisper cũng đoán theo ngữ cảnh. Tự nghe lại và nhờ người thật.',
-    'Nothing; Whisper is always wrong.|||Không gì cả; Whisper luôn sai.',
-    'That you can skip lesson 7.2.|||Bạn được bỏ qua bài 7.2.',
+    'Every word was pronounced with the correct stress|||Mọi từ đều được phát âm đúng trọng âm',
+    'The tool recognised the sentence in context|||Công cụ nhận diện được câu trong ngữ cảnh',
+    'The listener would understand every word in isolation|||Người nghe sẽ hiểu từng từ khi nghe riêng lẻ',
+    'The tool verified each sound against a native speaker|||Công cụ đã đối chiếu từng âm với người bản ngữ',
   ], 1, 'In the real test Whisper wrote "cache", "width" and "height" correctly even when they were mispronounced. Lesson 6.5.|||Trong thử nghiệm thật Whisper vẫn ghi đúng "cache", "width", "height" dù đọc sai. Bài 6.5.'),
 ];
 

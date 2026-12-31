@@ -832,66 +832,66 @@ ${lienKet('/courses/interview-prep/learn?lessonSlug=pv-2-2-star', '🎤', en ? '
 
 /* ═════════════ 4.7 — Quiz chương 4 ═════════════ */
 const QUIZ4 = [
-  Q('tak4-1', 'Which subject line is best for asking the client where the department master data is?|||Tiêu đề nào tốt nhất khi hỏi khách master data khoa nằm ở đâu?', [
-    'Question|||Question',
-    'URGENT!!! Please help|||URGENT!!! Please help',
+  Q('tak4-1', 'Which subject line states both the ticket and the request for the location of department master data?|||Tiêu đề nào nêu cả mã ticket lẫn yêu cầu tìm vị trí dữ liệu danh mục phòng ban?', [
+    'LAB-240: quick question about the project|||LAB-240: quick question about the project',
+    'LAB-240: please advise on the data issue|||LAB-240: please advise on the data issue',
     'LAB-240: where is the department master data?|||LAB-240: where is the department master data?',
-    'Hello from the FPT Software team|||Hello from the FPT Software team',
+    'LAB-240: update from the development team|||LAB-240: update from the development team',
   ], 2, 'Ticket + what you need, readable on a phone. Lesson 4.1.|||Ticket + cần gì, đọc được trên điện thoại. Bài 4.1.'),
-  Q('tak4-2', 'Where should the request go in a work email?|||Đề nghị nên nằm ở đâu trong email công việc?', [
-    'In the last paragraph, after the context|||Ở đoạn cuối, sau bối cảnh',
-    'In the first sentence after the greeting (BLUF)|||Ở câu đầu tiên sau lời chào (BLUF)',
-    'In the subject only|||Chỉ ở tiêu đề',
-    'In an attachment|||Trong tệp đính kèm',
+  Q('tak4-2', 'Where should the main request appear in a BLUF work email?|||Trong email công việc theo BLUF, đề nghị chính nên ở đâu?', [
+    'In the final paragraph after the background|||Ở đoạn cuối sau phần bối cảnh',
+    'In the first sentence after the greeting|||Ở câu đầu sau lời chào',
+    'In the subject without repeating it in the body|||Ở tiêu đề mà không nhắc trong nội dung',
+    'In a separate attachment with the supporting details|||Trong file đính kèm riêng cùng chi tiết bổ sung',
   ], 1, 'Bottom Line Up Front. Lesson 4.1.|||Bottom Line Up Front — ý chính lên đầu. Bài 4.1.'),
-  Q('tak4-3', 'The client signs "Tanaka Yui". How do you greet her in a reply?|||Khách ký "Tanaka Yui". Bạn chào thế nào khi trả lời?', [
-    'Dear Sir/Madam,|||Dear Sir/Madam,',
-    'Hi Mr Yui,|||Hi Mr Yui,',
+  Q('tak4-3', 'A fictional client signs "Tanaka Yui" with family name first. Which greeting uses the family name and -san?|||Khách giả định ký "Tanaka Yui" với họ đứng trước. Lời chào nào dùng họ và hậu tố -san?', [
+    'Hi Yui-san,|||Hi Yui-san,',
+    'Dear Mr Tanaka,|||Dear Mr Tanaka,',
     'Hi Tanaka-san,|||Hi Tanaka-san,',
-    'Hey Yui!|||Hey Yui!',
+    'Dear Ms Yui,|||Dear Ms Yui,',
   ], 2, 'Family name first; "-san" after the family name; copy the signature. Lesson 4.1.|||Họ đứng trước; "-san" sau họ; chép theo chữ ký. Bài 4.1.'),
-  Q('tak4-4', 'Which clarification question will get the fastest useful answer?|||Câu hỏi làm rõ nào nhận được câu trả lời hữu ích nhanh nhất?', [
-    'What do you mean by recent loans?|||What do you mean by recent loans?',
-    'Please explain more detail about recent loans.|||Please explain more detail about recent loans.',
-    'Section 4: how many "recent loans" should the home page show? (Our proposal: the 10 newest.)|||Section 4: how many "recent loans" should the home page show? (Our proposal: the 10 newest.)',
-    'I don’t understand the spec.|||I don’t understand the spec.',
+  Q('tak4-4', 'Which clarification lets the client confirm a proposed number of recent loans with yes or no?|||Câu hỏi nào cho phép khách xác nhận số lượt mượn gần đây được đề xuất bằng có hoặc không?', [
+    'Section 4: what exactly do you mean by recent loans?|||Section 4: what exactly do you mean by recent loans?',
+    'Section 4: could you explain all the rules for loans?|||Section 4: could you explain all the rules for loans?',
+    'Section 4: should we show the 10 most recent loans?|||Section 4: should we show the 10 most recent loans?',
+    'Section 4: is the wording about recent loans correct?|||Section 4: is the wording about recent loans correct?',
   ], 2, 'Locate, quote, options, proposal. Lesson 4.2.|||Chỉ chỗ, trích, phương án, đề xuất. Bài 4.2.'),
   Q('tak4-5', 'The client replies "We will consider it." What should you do?|||Khách trả lời "We will consider it." Bạn nên làm gì?', [
-    'Treat it as a yes and start the work|||Coi là đồng ý và bắt đầu làm',
-    'Confirm with a closed question, e.g. "So for this sprint we keep the current behaviour. Is that correct?"|||Xác nhận bằng câu hỏi đóng, ví dụ "So for this sprint we keep the current behaviour. Is that correct?"',
-    'Ignore the topic|||Bỏ qua chủ đề',
-    'Ask again in capital letters|||Hỏi lại bằng chữ in hoa',
+    'Treat the answer as approval and start the new work|||Coi câu trả lời là đồng ý rồi bắt đầu việc mới',
+    'Confirm whether the current behaviour stays for this sprint|||Xác nhận sprint này có giữ hành vi hiện tại không',
+    'Remove the item from the plan without asking again|||Bỏ mục này khỏi kế hoạch mà không hỏi lại',
+    'Treat the answer as a permanent rejection of the proposal|||Coi câu trả lời là từ chối đề xuất vĩnh viễn',
   ], 1, 'It may be an indirect "no" or "not now". Lesson 4.2.|||Có thể là "không" hoặc "chưa" nói gián tiếp. Bài 4.2.'),
-  Q('tak4-6', 'What is the right order in a delay email?|||Thứ tự đúng trong email báo trễ là gì?', [
-    'Apologies → reason → maybe a date|||Xin lỗi → lý do → có thể có ngày',
-    'Reason → blame → apology|||Lý do → đổ lỗi → xin lỗi',
-    'News (new date) → reason without blame → impact → dated plan → what you need|||Tin (ngày mới) → lý do không đổ lỗi → ảnh hưởng → kế hoạch có ngày → cần gì',
-    'Plan → news → nothing else|||Kế hoạch → tin → không gì thêm',
+  Q('tak4-6', 'Which order follows the lesson’s delay email template?|||Thứ tự nào theo mẫu email báo trễ của bài?', [
+    'Reason → impact → plan → request → new date|||Lý do → ảnh hưởng → kế hoạch → đề nghị → ngày mới',
+    'Plan → reason → request → impact → new date|||Kế hoạch → lý do → đề nghị → ảnh hưởng → ngày mới',
+    'New date → reason → impact → plan → request|||Ngày mới → lý do → ảnh hưởng → kế hoạch → đề nghị',
+    'Request → impact → new date → reason → plan|||Đề nghị → ảnh hưởng → ngày mới → lý do → kế hoạch',
   ], 2, 'Unfortunately… / As a result… / New plan… / Could you confirm…? Lesson 4.3.|||Unfortunately… / As a result… / New plan… / Could you confirm…? Bài 4.3.'),
   Q('tak4-7', 'Your first incident notice must NOT contain which of these?|||Thông báo sự cố đầu tiên KHÔNG nên có điều nào?', [
-    'What is broken and since when|||Cái gì hỏng và từ khi nào',
-    'Who is affected|||Ai bị ảnh hưởng',
-    'A promise that "it will be fixed soon" before you know the cause|||Lời hứa "it will be fixed soon" khi chưa biết nguyên nhân',
-    'The time of the next update|||Giờ cập nhật tiếp theo',
+    'A description of the symptoms and start time|||Mô tả triệu chứng và thời điểm bắt đầu',
+    'A list of the affected users and services|||Danh sách người dùng và dịch vụ bị ảnh hưởng',
+    'A promised fix time before the cause is known|||Giờ hứa sửa xong khi chưa biết nguyên nhân',
+    'A scheduled time for the next status update|||Giờ dự kiến gửi cập nhật trạng thái tiếp theo',
   ], 2, 'Promise the update time, not the fix time. Lesson 4.4.|||Hứa giờ cập nhật, không hứa giờ sửa xong. Bài 4.4.'),
-  Q('tak4-8', 'What made Atlassian’s April 2022 outage communication fail, according to its own review?|||Theo chính bản review của Atlassian, vì sao truyền thông trong sự cố tháng 4/2022 thất bại?', [
-    'They had no status page product|||Họ không có sản phẩm trang trạng thái',
-    'The deleted data included customer contact details, so they could not reach customers|||Dữ liệu bị xoá gồm cả thông tin liên hệ của khách, nên họ không liên lạc được',
-    'Customers did not speak English|||Khách không nói tiếng Anh',
-    'The outage lasted only five minutes|||Sự cố chỉ kéo dài năm phút',
+  Q('tak4-8', 'A fictional outage makes the customer database unavailable. How can the incident team still notify customers directly?|||Sự cố giả định làm mất kết nối database khách hàng. Nhóm xử lý vẫn có thể báo trực tiếp cho khách bằng cách nào?', [
+    'Store all contact details in the affected application|||Lưu mọi thông tin liên hệ trong app gặp sự cố',
+    'Keep a separate emergency contact list|||Giữ danh sách liên hệ khẩn cấp riêng',
+    'Wait for customers to open support tickets|||Chờ khách mở ticket hỗ trợ',
+    'Use the same database for the backup contact list|||Dùng cùng database cho danh sách liên hệ dự phòng',
   ], 1, 'Know before an incident how to reach the client. Lesson 4.4.|||Phải biết trước khi có sự cố cách liên lạc với khách. Bài 4.4.'),
-  Q('tak4-9', 'Which chat message follows async etiquette?|||Tin chat nào đúng phép lịch sự bất đồng bộ?', [
-    'Hi Minh|||Hi Minh',
-    'are you there?|||are you there?',
-    'Hi Minh, quick question on LAB-252: UTC or the user’s time zone for "borrowed at"? I’m going with UTC for now. Not urgent.|||Hi Minh, quick question on LAB-252: UTC or the user’s time zone for "borrowed at"? I’m going with UTC for now. Not urgent.',
-    '@channel HELP!!!|||@channel HELP!!!',
+  Q('tak4-9', 'Which async chat message states the question and a default that lets work continue?|||Tin chat bất đồng bộ nào nêu câu hỏi và phương án mặc định để tiếp tục làm việc?', [
+    'LAB-252: are you online? I need to discuss a time zone issue.|||LAB-252: are you online? I need to discuss a time zone issue.',
+    'LAB-252: please call me when you get a chance to talk.|||LAB-252: please call me when you get a chance to talk.',
+    'LAB-252: should we use UTC? I’ll assume UTC unless you object.|||LAB-252: should we use UTC? I’ll assume UTC unless you object.',
+    'LAB-252: can you check the ticket and tell me what to do?|||LAB-252: can you check the ticket and tell me what to do?',
   ], 2, 'Greeting + question + context + default + urgency in one message. Lesson 4.5.|||Chào + câu hỏi + bối cảnh + mặc định + mức gấp trong một tin. Bài 4.5.'),
-  Q('tak4-10', 'A weekly call is fixed at 09:00 Berlin time. What happens to it in Hanoi time after the last Sunday of March?|||Cuộc gọi hằng tuần cố định 09:00 giờ Berlin. Sau Chủ nhật cuối tháng Ba, giờ Hà Nội của nó thế nào?', [
-    'Stays at 15:00 ICT|||Vẫn 15:00 ICT',
-    'Moves to 14:00 ICT, because Berlin switches to UTC+2 and Vietnam has no DST|||Thành 14:00 ICT, vì Berlin chuyển sang UTC+2 còn Việt Nam không đổi giờ',
-    'Moves to 16:00 ICT|||Thành 16:00 ICT',
-    'Is cancelled automatically|||Tự động bị huỷ',
-  ], 1, 'Real output of mui-gio.mjs for 30 Mar 2027. Lesson 4.5.|||Output thật của mui-gio.mjs cho 30/3/2027. Bài 4.5.'),
+  Q('tak4-10', 'A meeting is at 09:00 in Berlin when Berlin is UTC+2 and Hanoi is UTC+7. What is the Hanoi time?|||Họp lúc 09:00 ở Berlin khi Berlin dùng UTC+2 và Hà Nội dùng UTC+7. Giờ Hà Nội là mấy giờ?', [
+    '15:00 ICT|||15:00 ICT',
+    '14:00 ICT|||14:00 ICT',
+    '16:00 ICT|||16:00 ICT',
+    '13:00 ICT|||13:00 ICT',
+  ], 1, 'Hanoi is five hours ahead, so 09:00 becomes 14:00.|||Hà Nội nhanh hơn năm giờ nên 09:00 thành 14:00.'),
 ];
 
 export default {

@@ -864,66 +864,66 @@ ${lienKet('/courses/interview-prep/learn?lessonSlug=pv-8-2-du-an', '🎤', en ? 
 
 /* ═════════════ 2.5 — Quiz chương 2 ═════════════ */
 const QUIZ2 = [
-  Q('tak2-1', 'Which ticket title is best?|||Tiêu đề ticket nào tốt nhất?', [
-    'Export function|||Export function',
-    'Do function export loan history|||Do function export loan history',
+  Q('tak2-1', 'Which ticket title names the action, format and affected page for a new loan history export?|||Tiêu đề ticket nào nêu thao tác, định dạng và trang cần sửa để xuất lịch sử mượn?', [
+    'Improve the export feature for all users|||Improve the export feature for all users',
+    'Add a new function to the loan history page|||Add a new function to the loan history page',
     'Add CSV export to the loan history page|||Add CSV export to the loan history page',
-    'Export ASAP please|||Export ASAP please',
+    'Handle the CSV request from last week|||Handle the CSV request from last week',
   ], 2, 'Verb first (base form) + object + place. Lesson 2.1.|||Động từ nguyên mẫu đứng đầu + đối tượng + chỗ. Bài 2.1.'),
   Q('tak2-2', 'Which sentence is grammatically correct?|||Câu nào đúng ngữ pháp?', [
-    'We need to add 2 new equipments.|||We need to add 2 new equipments.',
-    'Please send me more informations.|||Please send me more informations.',
+    'We received two feedbacks from the client.|||We received two feedbacks from the client.',
+    'We received an information from the client.|||We received an information from the client.',
     'We received some feedback from the client.|||We received some feedback from the client.',
-    'The datas are wrong.|||The datas are wrong.',
+    'We received new equipments from the client.|||We received new equipments from the client.',
   ], 2, 'equipment, information, feedback, data (in this use) are uncountable — no -s. Lesson 2.1.|||equipment, information, feedback, data (theo nghĩa này) không đếm được — không thêm -s. Bài 2.1.'),
-  Q('tak2-3', 'Which is a good "Then" in an acceptance criterion?|||Câu "Then" nào tốt trong tiêu chí chấp nhận?', [
-    'Then it works correctly|||Then it works correctly',
-    'Then the system rejects it with "You can borrow at most 3 items."|||Then the system rejects it with "You can borrow at most 3 items."',
-    'Then the user is happy|||Then the user is happy',
-    'Then the system should be fast|||Then the system should be fast',
-  ], 1, 'A Then must be observable and checkable; exact message text in quotes. Lesson 2.1.|||Then phải nhìn thấy và kiểm được; ghi nguyên văn thông báo. Bài 2.1.'),
+  Q('tak2-3', 'A user already has three items and tries to borrow a fourth. Which Then clause gives an observable result?|||Người dùng đang mượn ba món và thử mượn món thứ tư. Mệnh đề Then nào nêu kết quả quan sát được?', [
+    'Then the system handles the fourth item correctly.|||Then the system handles the fourth item correctly.',
+    'Then the system rejects the fourth item.|||Then the system rejects the fourth item.',
+    'Then the user understands the borrowing limit.|||Then the user understands the borrowing limit.',
+    'Then the system responds quickly to the request.|||Then the system responds quickly to the request.',
+  ], 1, 'A tester can verify rejection. If a specific error message is required, quote it in the criterion.|||Người kiểm thử có thể xác minh hệ thống từ chối. Nếu cần thông báo lỗi cụ thể, hãy trích nguyên văn trong tiêu chí.'),
   Q('tak2-4', 'In a bug report, how should "Steps to reproduce" be written?|||Trong bug report, "Steps to reproduce" nên viết thế nào?', [
-    'A paragraph in the past tense: "I opened the page and then I clicked…"|||Một đoạn văn thì quá khứ: "I opened the page and then I clicked…"',
-    'Numbered imperative steps, one action each: "1. Open… 2. Click…"|||Các bước đánh số dạng mệnh lệnh, mỗi bước một thao tác: "1. Open… 2. Click…"',
-    'Only the error message|||Chỉ thông báo lỗi',
-    'A guess about the cause|||Một phỏng đoán về nguyên nhân',
+    'A paragraph describing what you did in the past tense|||Đoạn văn kể lại việc đã làm ở thì quá khứ',
+    'Numbered commands with one action per step|||Lệnh đánh số, mỗi bước một thao tác',
+    'A list of error messages in chronological order|||Danh sách thông báo lỗi theo thứ tự thời gian',
+    'A list of possible causes ranked by likelihood|||Danh sách nguyên nhân dự đoán theo khả năng xảy ra',
   ], 1, 'Lesson 2.2.|||Bài 2.2.'),
   Q('tak2-5', 'A typo in the client’s company name on the login page, demo tomorrow. Which rating fits best?|||Sai chính tả tên công ty khách ở trang đăng nhập, mai demo. Cách xếp nào hợp nhất?', [
-    'Critical severity, low priority|||Severity critical, priority thấp',
-    'Trivial severity, high priority|||Severity trivial, priority cao',
-    'Major severity, P4|||Severity major, P4',
-    'It is not a bug|||Không phải bug',
+    'Critical severity, low priority|||Severity nghiêm trọng, priority thấp',
+    'Trivial severity, high priority|||Severity rất thấp, priority cao',
+    'Major severity, high priority|||Severity cao, priority cao',
+    'Trivial severity, low priority|||Severity rất thấp, priority thấp',
   ], 1, 'Severity = impact on the system (cosmetic); priority = business urgency (demo). Lesson 2.2.|||Severity = ảnh hưởng hệ thống (hình thức); priority = độ gấp nghiệp vụ (demo). Bài 2.2.'),
   Q('tak2-6', 'Support asks you for a HAR file to reproduce a login bug. What must you do first?|||Đội hỗ trợ xin tệp HAR để tái hiện lỗi đăng nhập. Bạn phải làm gì trước?', [
-    'Send it immediately — they asked for it|||Gửi ngay — họ đã xin mà',
-    'Remove cookies, session tokens and Authorization headers, then say so in the report|||Xoá cookie, session token và header Authorization, rồi ghi rõ trong báo cáo',
-    'Zip it with a password and post the password in the same ticket|||Nén có mật khẩu và ghi mật khẩu ngay trong ticket đó',
-    'Take a phone photo of it instead|||Chụp bằng điện thoại thay vào',
-  ], 1, 'Okta 2023: HAR files uploaded to support contained session tokens that were used to hijack sessions. Lesson 2.2.|||Okta 2023: tệp HAR tải lên hệ thống hỗ trợ chứa session token và bị dùng để chiếm phiên. Bài 2.2.'),
+    'Send the original file through a private ticket|||Gửi file gốc qua ticket riêng tư',
+    'Remove credentials and other sensitive data|||Loại thông tin xác thực và dữ liệu nhạy cảm',
+    'Compress the file and attach it to the report|||Nén file rồi đính kèm báo cáo',
+    'Remove only the login page’s response body|||Chỉ xoá body phản hồi của trang đăng nhập',
+  ], 1, 'Inspect headers, URLs and bodies for cookies, tokens and passwords. Tell support what you removed.|||Kiểm tra header, URL và body để tìm cookie, token và mật khẩu. Báo cho bên hỗ trợ biết đã xoá gì.'),
   Q('tak2-7', 'Which comment is correct English?|||Bình luận nào đúng tiếng Anh?', [
     'I have fixed it yesterday.|||I have fixed it yesterday.',
     'I fixed it yesterday.|||I fixed it yesterday.',
     'I was fix it yesterday.|||I was fix it yesterday.',
     'I have fix it yesterday.|||I have fix it yesterday.',
   ], 1, 'A finished time (yesterday) takes the past simple. Lesson 2.3.|||Mốc đã qua (yesterday) đi với quá khứ đơn. Bài 2.3.'),
-  Q('tak2-8', 'Which status update is the most useful?|||Cập nhật trạng thái nào có ích nhất?', [
-    'Done.|||Done.',
-    'I will try my best to finish soon.|||I will try my best to finish soon.',
-    'PR #45 is ready for review. Tested: page 2 → [6,7,8,9,10]. ETA for merge: Thu 12:00 ICT.|||PR #45 is ready for review. Tested: page 2 → [6,7,8,9,10]. ETA for merge: Thu 12:00 ICT.',
-    'Waiting.|||Waiting.',
+  Q('tak2-8', 'Which update gives the current status, a test result and an estimated merge time with a time zone?|||Cập nhật nào nêu trạng thái, kết quả test và giờ dự kiến merge kèm múi giờ?', [
+    'PR #45 is ready for review. I hope to get it merged very soon.|||PR #45 is ready for review. I hope to get it merged very soon.',
+    'PR #45 is nearly finished. I will test it when I have some time.|||PR #45 is nearly finished. I will test it when I have some time.',
+    'PR #45 is ready for review. Page 2 passed. Merge ETA is noon ICT.|||PR #45 is ready for review. Page 2 passed. Merge ETA is noon ICT.',
+    'PR #45 is still in progress. I will let you know when it is done.|||PR #45 is still in progress. I will let you know when it is done.',
   ], 2, 'Done + evidence + next + time with zone. Lesson 2.3.|||Đã xong + bằng chứng + bước tiếp + giờ có múi giờ. Bài 2.3.'),
-  Q('tak2-9', 'You want a date nobody can misread in a team with Japanese and American members. Which is best?|||Bạn cần ghi ngày không ai đọc nhầm trong nhóm có người Nhật và người Mỹ. Cách nào tốt nhất?', [
-    '11/12|||11/12',
-    '12/11|||12/11',
-    'Thu 12 Nov (or 2026-11-12)|||Thu 12 Nov (hoặc 2026-11-12)',
-    'next Thursday|||next Thursday',
+  Q('tak2-9', 'Which date unambiguously means 12 November 2026 across teams using different date formats?|||Cách ghi nào chỉ rõ ngày 12 tháng 11 năm 2026 khi các nhóm dùng định dạng ngày khác nhau?', [
+    '11/12/2026|||11/12/2026',
+    '12/11/2026|||12/11/2026',
+    '2026-11-12|||2026-11-12',
+    'Next Thursday|||Next Thursday',
   ], 2, '11/12 is 11 December in Vietnam but 12 November in the US. Lesson 2.3.|||11/12 là 11 tháng 12 ở Việt Nam nhưng là 12 tháng 11 ở Mỹ. Bài 2.3.'),
-  Q('tak2-10', 'A teammate writes: "Tên 17 chữ mà báo quá 20 ký tự." The name without diacritics is accepted. What is the best English title?|||Đồng đội viết: "Tên 17 chữ mà báo quá 20 ký tự." Tên không dấu thì được nhận. Tiêu đề tiếng Anh nào tốt nhất?', [
-    'Name bug, please fix|||Name bug, please fix',
-    'Loan form: names with Vietnamese diacritics are rejected as "more than 20 characters"|||Loan form: names with Vietnamese diacritics are rejected as "more than 20 characters"',
-    'The system counts bytes instead of characters|||The system counts bytes instead of characters',
-    'Vietnamese names not work|||Vietnamese names not work',
-  ], 1, 'Area + symptom + condition. C is a guessed cause, not a symptom — put it under "Possible cause". Lab 2.4.|||Khu vực + triệu chứng + điều kiện. C là nguyên nhân phỏng đoán, không phải triệu chứng — để ở "Possible cause". Lab 2.4.'),
+  Q('tak2-10', 'A loan form rejects a 17-character name with diacritics as too long but accepts the unaccented version. Which title reports the observed bug without guessing its cause?|||Form mượn báo tên có dấu dài 17 ký tự là quá dài nhưng nhận bản không dấu. Tiêu đề nào nêu lỗi quan sát được mà không đoán nguyên nhân?', [
+    'Loan form counts bytes instead of characters in names|||Loan form counts bytes instead of characters in names',
+    'Loan form rejects 17-character names with diacritics|||Loan form rejects 17-character names with diacritics',
+    'Loan form needs a fix for the name validation problem|||Loan form needs a fix for the name validation problem',
+    'Loan form rejects names longer than 20 characters|||Loan form rejects names longer than 20 characters',
+  ], 1, 'State the affected screen, the symptom and the condition. Byte counting is a hypothesis to test.|||Nêu màn hình bị ảnh hưởng, triệu chứng và điều kiện xảy ra. Đếm theo byte là giả thuyết cần kiểm tra.'),
 ];
 
 export default {

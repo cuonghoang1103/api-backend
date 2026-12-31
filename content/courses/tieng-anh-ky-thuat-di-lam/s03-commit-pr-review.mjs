@@ -862,34 +862,34 @@ ${lienKet('/courses/interview-prep/learn?lessonSlug=pv-5-1-git', '🎤', en ? 'I
 /* ═════════════ 3.5 — Quiz chương 3 ═════════════ */
 const QUIZ3 = [
   Q('tak3-1', 'Which commit subject follows the imperative rule?|||Tiêu đề commit nào đúng thể mệnh lệnh?', [
-    'Fixed the pagination of the loan list|||Fixed the pagination of the loan list',
-    'Fixing pagination|||Fixing pagination',
+    'Fixed the requested page in GET /api/loans|||Fixed the requested page in GET /api/loans',
+    'Returning the requested page in GET /api/loans|||Returning the requested page in GET /api/loans',
     'Return the requested page in GET /api/loans|||Return the requested page in GET /api/loans',
-    'Pagination fix.|||Pagination fix.',
+    'Pagination fix for the loan history endpoint|||Pagination fix for the loan history endpoint',
   ], 2, '"If applied, this commit will return the requested page…" Lesson 3.1.|||"If applied, this commit will return the requested page…" Bài 3.1.'),
   Q('tak3-2', 'What separates the subject from the body of a commit message?|||Cái gì ngăn cách tiêu đề và thân commit message?', [
-    'A period|||Một dấu chấm',
+    'A single space|||Một dấu cách',
     'A blank line|||Một dòng trống',
-    'A colon|||Dấu hai chấm',
-    'Nothing — write one long line|||Không gì — viết một dòng dài',
+    'A colon and a space|||Dấu hai chấm và dấu cách',
+    'A period and a newline|||Dấu chấm và một lần xuống dòng',
   ], 1, 'git-commit(1) DISCUSSION and rule 1. Lesson 3.1.|||git-commit(1) mục DISCUSSION và luật 1. Bài 3.1.'),
-  Q('tak3-3', 'Under Conventional Commits and SemVer, which commit leads to a MAJOR version?|||Theo Conventional Commits và SemVer, commit nào dẫn tới bản MAJOR?', [
-    'fix(loans): allow 7 days|||fix(loans): allow 7 days',
-    'feat(loans): add CSV export|||feat(loans): add CSV export',
-    'feat(api)!: rename the days field to periodDays|||feat(api)!: rename the days field to periodDays',
-    'docs: update the README|||docs: update the README',
+  Q('tak3-3', 'Under Conventional Commits and SemVer for a stable API, which subject explicitly signals a MAJOR change?|||Theo Conventional Commits và SemVer cho API ổn định, subject nào báo rõ thay đổi MAJOR?', [
+    'fix(loans): allow loans of up to seven days|||fix(loans): allow loans of up to seven days',
+    'feat(loans): add CSV export to loan history|||feat(loans): add CSV export to loan history',
+    'feat(api)!: rename days to periodDays|||feat(api)!: rename days to periodDays',
+    'docs(api): document the new request fields|||docs(api): document the new request fields',
   ], 2, '"!" or a BREAKING CHANGE footer ⇒ MAJOR; feat ⇒ MINOR; fix ⇒ PATCH. Lesson 3.1.|||"!" hoặc footer BREAKING CHANGE ⇒ MAJOR; feat ⇒ MINOR; fix ⇒ PATCH. Bài 3.1.'),
-  Q('tak3-4', 'You committed a .env file with a database password, then deleted it in the next commit. Is the password safe?|||Bạn lỡ commit tệp .env chứa mật khẩu DB, rồi xoá ở commit sau. Mật khẩu đã an toàn chưa?', [
-    'Yes, the file is deleted|||Rồi, tệp đã bị xoá',
-    'No — it stays in history; rotate the password first, then clean the history|||Chưa — nó vẫn nằm trong lịch sử; đổi mật khẩu trước, rồi dọn lịch sử',
-    'Yes, if the repository is private|||Rồi, nếu repo riêng tư',
-    'Yes, if you amend the commit message|||Rồi, nếu sửa commit message',
-  ], 1, 'Uber 2016: credentials found in a private GitHub repository. Lesson 3.1, Git course 8.3.|||Uber 2016: thông tin đăng nhập tìm thấy trong repo GitHub riêng tư. Bài 3.1, khoá Git 8.3.'),
-  Q('tak3-5', 'Which PR section is the one most people forget, and builds the most trust?|||Phần nào của PR hay bị quên nhất mà lại tạo lòng tin nhất?', [
-    'The title|||Tiêu đề',
-    'Risks / not included — known problems you did not fix|||Rủi ro / chưa làm — vấn đề đã biết mà bạn chưa sửa',
-    'The list of files|||Danh sách tệp',
-    'A thank-you message|||Lời cảm ơn',
+  Q('tak3-4', 'A database password was committed and the file was deleted in the next commit. What is true?|||Mật khẩu DB đã được commit, rồi file bị xoá ở commit sau. Điều gì đúng?', [
+    'The password disappears once the file is deleted|||Mật khẩu biến mất khi xoá file',
+    'The password remains in history and needs rotation|||Mật khẩu còn trong lịch sử và cần đổi',
+    'The password is safe if the repository is private|||Mật khẩu an toàn nếu repo riêng tư',
+    'The password disappears after editing the commit message|||Mật khẩu biến mất sau khi sửa commit message',
+  ], 1, 'A later deletion leaves the earlier revision accessible. Rotate the secret before cleaning the history.|||Xoá ở commit sau vẫn để bản cũ truy cập được. Đổi bí mật trước khi dọn lịch sử.'),
+  Q('tak3-5', 'Which PR section should mention an unresolved edge case that the reviewer needs to know about?|||Phần nào của PR nên nêu trường hợp biên chưa xử lý mà reviewer cần biết?', [
+    'The summary of implemented changes|||Tóm tắt thay đổi đã thực hiện',
+    'Risks and out-of-scope items|||Rủi ro và phần ngoài phạm vi',
+    'The list of files changed in the PR|||Danh sách file đã sửa trong PR',
+    'The steps for running the test suite|||Các bước chạy bộ test',
   ], 1, 'Example: page=-1 returns loans 3–7, declared as LAB-238. Lesson 3.2.|||Ví dụ: page=-1 trả phiếu 3–7, khai báo thành LAB-238. Bài 3.2.'),
   Q('tak3-6', 'On GitHub, which line in a PR description closes issue #12 automatically when the PR is merged into the default branch?|||Trên GitHub, dòng nào trong mô tả PR tự đóng issue #12 khi PR được merge vào nhánh mặc định?', [
     'Refs #12|||Refs #12',
@@ -897,30 +897,30 @@ const QUIZ3 = [
     'Fixes #12|||Fixes #12',
     'About #12|||About #12',
   ], 2, 'close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved. Lesson 3.2.|||close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved. Bài 3.2.'),
-  Q('tak3-7', 'Which review comment is the best?|||Bình luận review nào tốt nhất?', [
-    'Wrong.|||Wrong.',
-    'Why you do this?|||Why you do this?',
-    'issue: page=-1 returns loans 3–7. Should we return 400 for page < 1?|||issue: page=-1 returns loans 3–7. Should we return 400 for page < 1?',
-    'You forgot validation again.|||You forgot validation again.',
+  Q('tak3-7', 'Which review comment gives a reproducible input, an observation and a proposed fix?|||Bình luận review nào có đầu vào tái hiện được, kết quả quan sát và đề xuất sửa?', [
+    'issue: the pagination code looks wrong. Can you fix it?|||issue: the pagination code looks wrong. Can you fix it?',
+    'issue: the response is unexpected. Can you check it?|||issue: the response is unexpected. Can you check it?',
+    'issue: page=-1 returns data. Should we return 400?|||issue: page=-1 returns data. Should we return 400?',
+    'issue: you missed validation again. Can you redo it?|||issue: you missed validation again. Can you redo it?',
   ], 2, 'Label + what + evidence + proposal, about the code not the person. Lesson 3.3.|||Nhãn + cái gì + bằng chứng + đề xuất, nói về mã không nói về người. Bài 3.3.'),
-  Q('tak3-8', 'A reviewer writes "nit: extra blank line". What does "nit" tell you?|||Người review viết "nit: extra blank line". "nit" cho bạn biết gì?', [
-    'The PR is blocked until you fix it|||PR bị chặn tới khi sửa',
-    'It is a very small, non-blocking comment|||Góp ý rất nhỏ, không chặn',
-    'The code has a security bug|||Mã có lỗi bảo mật',
-    'The reviewer approved|||Người review đã duyệt',
+  Q('tak3-8', 'In the course’s review convention, what does "nit: extra blank line" mean?|||Theo quy ước review của khoá, "nit: extra blank line" nghĩa là gì?', [
+    'A required change before the PR can be merged|||Thay đổi bắt buộc trước khi merge PR',
+    'A minor suggestion that does not block merging|||Gợi ý nhỏ không chặn merge',
+    'A security issue requiring a separate review|||Lỗi bảo mật cần review riêng',
+    'An approval of all changes in the PR|||Chấp thuận mọi thay đổi trong PR',
   ], 1, 'Google eng-practices: label severity (Nit, Optional, FYI). Lesson 3.3.|||Google eng-practices: gắn mức độ (Nit, Optional, FYI). Bài 3.3.'),
-  Q('tak3-9', 'You disagree with a suggestion. Which reply is best?|||Bạn không đồng ý với một gợi ý. Câu trả lời nào tốt nhất?', [
-    'No.|||No.',
-    'OK I will change (but you don’t change it)|||OK I will change (nhưng không sửa)',
-    'I’d prefer to keep it because the endpoint takes 40 ms today. Happy to revisit after the load test — what do you think?|||I’d prefer to keep it because the endpoint takes 40 ms today. Happy to revisit after the load test — what do you think?',
-    'Sorry sorry, my code is bad|||Sorry sorry, my code is bad',
+  Q('tak3-9', 'A reviewer suggests optimisation. Which reply cites evidence and leaves room for another decision?|||Reviewer đề xuất tối ưu. Phản hồi nào nêu bằng chứng và để ngỏ quyết định sau?', [
+    'It works on my laptop. Can we close this discussion now?|||It works on my laptop. Can we close this discussion now?',
+    'I prefer the current code. Can you approve it as it is?|||I prefer the current code. Can you approve it as it is?',
+    'It takes 40 ms today. Could we decide after the load test?|||It takes 40 ms today. Could we decide after the load test?',
+    'I can make the change. Can we skip the load test this time?|||I can make the change. Can we skip the load test this time?',
   ], 2, 'Reason + number + open door. Lesson 3.3.|||Lý do + con số + lối mở. Bài 3.3.'),
-  Q('tak3-10', 'What is the main lesson of the xz-utils backdoor (2024) for reviewers?|||Bài học chính của cửa hậu xz-utils (2024) cho người review là gì?', [
-    'Only review code written by strangers|||Chỉ review mã của người lạ',
-    'A commit message and polite English are claims, not proof — read the actual diff and what is shipped|||Commit message và tiếng Anh lịch sự là lời khẳng định, không phải bằng chứng — đọc diff thật và thứ được phát hành',
-    'Never use compression libraries|||Đừng bao giờ dùng thư viện nén',
-    'Merge faster when maintainers are slow|||Merge nhanh hơn khi người bảo trì chậm',
-  ], 1, 'The payload hid in "test files" and in release tarballs; social pressure pushed for a new maintainer. Lesson 3.3.|||Mã độc giấu trong "tệp test" và trong tarball phát hành; áp lực xã hội đẩy việc thêm người bảo trì. Bài 3.3.'),
+  Q('tak3-10', 'A release contains changes absent from its summary. How should a reviewer verify what ships?|||Bản phát hành có thay đổi không ghi trong tóm tắt. Reviewer nên xác minh nội dung phát hành thế nào?', [
+    'Trust the commit message if the contributor is familiar|||Tin commit message nếu đã quen người đóng góp',
+    'Compare the diff and release artefacts with the stated change|||So diff và bản phát hành với thay đổi được mô tả',
+    'Review the source but skip files used only in the build|||Xem mã nguồn nhưng bỏ file chỉ dùng khi build',
+    'Check the release notes instead of the actual patch|||Xem release note thay cho bản vá thực tế',
+  ], 1, 'The description is a claim. Check the actual diff and the files included in the release.|||Mô tả chỉ là lời trình bày. Cần xem diff thực tế và các file có trong bản phát hành.'),
 ];
 
 export default {

@@ -620,23 +620,23 @@ ${lienKet('/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-3-spec', '�
 
 /* ═════════════ 5.5 — Quiz chương 5 ═════════════ */
 const QUIZ5 = [
-  Q('tak5-1', 'Which question is best for a Q&A list?|||Câu nào tốt nhất cho Q&A list?', [
-    'Please explain the no-show rule.|||Please explain the no-show rule.',
-    'Is a reservation released 30 minutes after the start of the slot when the item is not picked up?|||Is a reservation released 30 minutes after the start of the slot when the item is not picked up?',
-    'What about no-show and cancel? And how many days blocked?|||What about no-show and cancel? And how many days blocked?',
-    'No-show rule is how many minutes|||No-show rule is how many minutes',
+  Q('tak5-1', 'Which Q&A entry asks one closed question with a proposed release interval?|||Mục Q&A nào đặt một câu hỏi đóng có đề xuất khoảng chờ trước khi huỷ giữ chỗ?', [
+    'How do we handle unclaimed bookings and cancellations?|||How do we handle unclaimed bookings and cancellations?',
+    'Do we release unclaimed bookings after 30 minutes?|||Do we release unclaimed bookings after 30 minutes?',
+    'Which rules apply when a booking is not claimed?|||Which rules apply when a booking is not claimed?',
+    'How long should we wait before releasing a booking?|||How long should we wait before releasing a booking?',
   ], 1, 'Closed, one question, contains the value. Lessons 5.1–5.2.|||Câu đóng, một câu hỏi, có giá trị cụ thể. Bài 5.1–5.2.'),
-  Q('tak5-2', 'The client replied to Q-004: "Mandatory. We will update the SRS." What status should Q-004 have now?|||Khách trả lời Q-004: "Mandatory. We will update the SRS." Q-004 nên ở trạng thái nào?', [
-    'Closed|||Closed',
-    'Answered, until the SRS really contains it|||Answered, tới khi SRS thật sự có nội dung đó',
-    'Delete the row|||Xoá dòng',
-    'Done|||Done',
+  Q('tak5-2', 'The client answered Q-004 but the SRS has not yet been updated. Which status fits the course workflow?|||Khách đã trả lời Q-004 nhưng chưa cập nhật SRS. Trạng thái nào hợp quy trình của khoá?', [
+    'Closed, because the client replied|||Closed, vì khách đã trả lời',
+    'Answered, pending the SRS update|||Answered, chờ cập nhật SRS',
+    'Open, until the client answers again|||Open, đến khi khách trả lời lần nữa',
+    'Deleted, because the rule is mandatory|||Đã xoá, vì quy tắc bắt buộc',
   ], 1, 'Answered ≠ Closed; close only when the answer is reflected in the spec or a ticket. Lesson 5.1.|||Answered ≠ Closed; chỉ đóng khi câu trả lời đã vào spec hoặc ticket. Bài 5.1.'),
   Q('tak5-3', 'Q-012 is no longer needed because screen RS-04 was removed. What do you do?|||Q-012 không còn cần vì màn hình RS-04 bị bỏ. Bạn làm gì?', [
-    'Delete the row and renumber the rest|||Xoá dòng và đánh số lại',
-    'Reuse Q-012 for the next new question|||Dùng lại Q-012 cho câu hỏi mới kế tiếp',
-    'Close it with the answer "Not needed: RS-04 removed (SRS v0.5)"|||Đóng nó với câu trả lời "Not needed: RS-04 removed (SRS v0.5)"',
-    'Leave it Open|||Để Open',
+    'Delete Q-012 and renumber the remaining questions|||Xoá Q-012 rồi đánh số lại các câu còn lại',
+    'Reuse Q-012 for the next question about the screen|||Dùng lại Q-012 cho câu hỏi tiếp theo về màn hình',
+    'Close Q-012 and record the removal of RS-04|||Đóng Q-012 và ghi lý do RS-04 đã bị bỏ',
+    'Keep Q-012 open until the next version of the SRS|||Giữ Q-012 mở đến bản SRS tiếp theo',
   ], 2, 'Never delete or reuse numbers: people refer to "Q-012" in emails. Lesson 5.1.|||Không xoá, không dùng lại số: email đã nhắc tới "Q-012". Bài 5.1.'),
   Q('tak5-4', 'Which is the correct English yes/no question?|||Câu hỏi có/không nào đúng?', [
     'The report includes cancelled items?|||The report includes cancelled items?',
@@ -644,41 +644,41 @@ const QUIZ5 = [
     'Is the report include cancelled items?|||Is the report include cancelled items?',
     'Report include cancelled items or not?|||Report include cancelled items or not?',
   ], 1, 'Ordinary verb ⇒ add do/does before the subject; the main verb goes back to its base form. Lesson 5.2.|||Động từ thường ⇒ thêm do/does trước chủ ngữ; động từ chính về dạng nguyên mẫu. Bài 5.2.'),
-  Q('tak5-5', 'Why avoid "Is approval not required for teachers?" with a Japanese client?|||Vì sao tránh hỏi khách Nhật "Is approval not required for teachers?"?', [
-    'It is too long|||Vì quá dài',
-    '"Yes" can mean "required" in English but "not required" in Japanese-style answers|||"Yes" có thể nghĩa "cần" theo kiểu Anh nhưng "không cần" theo kiểu trả lời Nhật',
-    'Japanese clients do not answer questions|||Khách Nhật không trả lời câu hỏi',
-    'The word "approval" is rude|||Từ "approval" là bất lịch sự',
+  Q('tak5-5', 'Why might a bare "yes" to "Is approval not required for teachers?" be ambiguous across languages?|||Vì sao câu trả lời chỉ có "yes" cho "Is approval not required for teachers?" có thể mơ hồ giữa các ngôn ngữ?', [
+    'Yes always means approval is unnecessary|||Yes luôn có nghĩa không cần phê duyệt',
+    'Yes can agree with either interpretation|||Yes có thể đồng ý với một trong hai cách hiểu',
+    'Yes always means the teacher needs approval|||Yes luôn có nghĩa giáo viên cần phê duyệt',
+    'Yes answers only the question of who approves|||Yes chỉ trả lời câu hỏi ai phê duyệt',
   ], 1, 'Ask the positive form: "Do teachers’ reservations also need approval?" Lesson 5.2.|||Hỏi dạng khẳng định: "Do teachers’ reservations also need approval?" Bài 5.2.'),
-  Q('tak5-6', 'When is an open question acceptable?|||Khi nào câu hỏi mở chấp nhận được?', [
-    'Never|||Không bao giờ',
-    'When you have no basis for a guess — and then ask narrowly, e.g. for an example|||Khi bạn không có cơ sở để đoán — và khi đó hỏi hẹp, ví dụ xin một mẫu',
-    'When the client is senior|||Khi khách là cấp cao',
-    'When you are in a hurry|||Khi bạn đang vội',
+  Q('tak5-6', 'When would a focused open question be preferable to a yes/no question with a proposed value?|||Khi nào câu hỏi mở có trọng tâm phù hợp hơn câu hỏi có/không kèm giá trị đề xuất?', [
+    'When you want to combine several unrelated issues|||Khi muốn gộp nhiều vấn đề không liên quan',
+    'When you lack a basis for a specific proposal|||Khi chưa có cơ sở để đề xuất cụ thể',
+    'When you already have a value to confirm|||Khi đã có giá trị cần xác nhận',
+    'When the answer is already in the specification|||Khi câu trả lời đã có trong đặc tả',
   ], 1, '"Could you share one example of the monthly report you use today?" Lesson 5.2.|||"Could you share one example of the monthly report you use today?" Bài 5.2.'),
   Q('tak5-7', 'SRS v0.4 changes "Excel or a similar format" to "Excel (.xlsx) and PDF". This is…|||SRS v0.4 đổi "Excel or a similar format" thành "Excel (.xlsx) and PDF". Đây là…', [
-    'a typo fix|||sửa lỗi chính tả',
-    'a clarification, no impact|||làm rõ, không ảnh hưởng',
-    'new scope: a second export format ⇒ change request|||phạm vi mới: thêm một kiểu xuất ⇒ change request',
-    'none of our business|||không liên quan tới đội',
+    'A spelling correction to the existing format|||Sửa lỗi chính tả ở định dạng hiện có',
+    'A clarification that still requires just one format|||Làm rõ yêu cầu vẫn chỉ cần một định dạng',
+    'A change request for a second export format|||Change request thêm định dạng xuất thứ hai',
+    'A change to the file name without changing the output|||Đổi tên file mà giữ nguyên đầu ra',
   ], 2, '"or" became "and": two exports instead of one. Lesson 5.3.|||"or" thành "and": hai kiểu xuất thay vì một. Bài 5.3.'),
   Q('tak5-8', 'The client sends v0.4: "A small update reflecting the Q&A. Please continue." Best first step?|||Khách gửi v0.4: "A small update reflecting the Q&A. Please continue." Bước đầu tốt nhất?', [
-    'Reply "No problem, we will follow SRS v0.4."|||Trả lời "No problem, we will follow SRS v0.4."',
-    'Compare v0.4 with v0.3 line by line and classify every change|||So v0.4 với v0.3 từng dòng và phân loại mọi thay đổi',
-    'Start coding the new sections|||Bắt tay code các mục mới',
-    'Ask the client what changed|||Hỏi khách đã đổi gì',
+    'Accept the update and continue with the old plan|||Nhận bản mới rồi tiếp tục theo kế hoạch cũ',
+    'Compare the versions and classify the changes|||So hai phiên bản rồi phân loại thay đổi',
+    'Start implementing the new sections immediately|||Bắt đầu code ngay các phần mới',
+    'Ask the client to summarise all of the changes|||Nhờ khách tóm tắt mọi thay đổi',
   ], 1, 'A diff shows additions, removals — and answers that are missing. Lesson 5.3.|||Diff cho thấy phần thêm, phần bỏ — và câu trả lời bị thiếu. Bài 5.3.'),
-  Q('tak5-9', 'A client asks you directly in Teams to "quickly add" Google Calendar export. You are a developer. Best reply?|||Khách nhắn thẳng bạn trên Teams "thêm nhanh" xuất ra Google Calendar. Bạn là lập trình viên. Trả lời nào tốt nhất?', [
-    'Sure, I will add it tonight.|||Sure, I will add it tonight.',
-    'We cannot do it.|||We cannot do it.',
-    'It is difficult.|||It is difficult.',
-    'Let me check the impact with my team lead and come back to you by tomorrow 12:00 JST.|||Let me check the impact with my team lead and come back to you by tomorrow 12:00 JST.',
+  Q('tak5-9', 'A client asks for a new export. Which reply promises a dated follow-up without committing to delivery?|||Khách xin thêm chức năng xuất dữ liệu. Câu nào hẹn phản hồi có thời điểm cụ thể mà chưa cam kết giao tính năng?', [
+    'I’ll add the export today and let you know when the build is ready.|||I’ll add the export today and let you know when the build is ready.',
+    'I’ll put it in the next sprint and send a schedule by noon tomorrow.|||I’ll put it in the next sprint and send a schedule by noon tomorrow.',
+    'I’ll ask the team to start now and confirm the scope after delivery.|||I’ll ask the team to start now and confirm the scope after delivery.',
+    'I’ll check the impact with our lead and reply by noon JST tomorrow.|||I’ll check the impact with our lead and reply by noon JST tomorrow.',
   ], 3, 'Developers notice and report; the PM decides scope. Buy time with a date. Lesson 5.3.|||Lập trình viên nhận ra và báo; PM quyết phạm vi. Xin thời gian kèm hạn. Bài 5.3.'),
   Q('tak5-10', 'What does a good confirmation email after a meeting contain?|||Email xác nhận sau họp tốt có gì?', [
-    '"Thanks for the meeting, see you next week."|||"Thanks for the meeting, see you next week."',
-    'Numbered decisions with Q&A numbers and values, what is still open, and a deadline for corrections|||Các quyết định đánh số kèm mã Q&A và giá trị, việc còn mở, và hạn để sửa',
-    'The full transcript of the call|||Toàn văn cuộc gọi',
-    'Only the action items for the client|||Chỉ việc của khách',
+    'A thank-you note and the next meeting’s date|||Lời cảm ơn và ngày họp tiếp theo',
+    'Decisions, open questions and a correction deadline|||Quyết định, câu hỏi còn mở và hạn đính chính',
+    'A full transcript without a decision summary|||Bản chép toàn bộ cuộc họp không tóm tắt quyết định',
+    'A list of tasks assigned only to the client|||Danh sách công việc chỉ giao cho khách',
   ], 1, '"As discussed in today’s meeting: 1. Q-003 … Please reply by 27 Nov if anything is wrong." Lesson 5.3.|||"As discussed in today’s meeting: 1. Q-003 … Please reply by 27 Nov if anything is wrong." Bài 5.3.'),
 ];
 

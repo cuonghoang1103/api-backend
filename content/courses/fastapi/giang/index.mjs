@@ -20,6 +20,12 @@ import G3_2 from './fa-03-2.mjs';
 import G3_3 from './fa-03-3.mjs';
 import G3_4 from './fa-03-4.mjs';
 import G3_5 from './fa-03-5.mjs';
+import G4_1 from './fa-04-1.mjs';
+import G4_2 from './fa-04-2.mjs';
+import G4_3 from './fa-04-3.mjs';
+import G4_4 from './fa-04-4.mjs';
+import G4_5 from './fa-04-5.mjs';
+import G4_6 from './fa-04-6.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -43,4 +49,10 @@ export const GIANG = {
   'fa-3-3-auth-dep': G3_3,
   'fa-3-4-dep-nang-cao': G3_4,
   'fa-3-5-lab': G3_5,
+  'fa-4-1-sqlmodel-co-ban': G4_1,
+  'fa-4-2-sqlalchemy-async': G4_2,
+  'fa-4-3-quan-he': G4_3,
+  'fa-4-4-alembic': G4_4,
+  'fa-4-5-hai-nguoi-cung-bam': G4_5,
+  'fa-4-6-lab': G4_6,
 };

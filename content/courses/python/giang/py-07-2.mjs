@@ -27,6 +27,6 @@ export default walk('py-07-2', 'Fixtures', 'Fixture', [
     '<p>Short tests are the proof that the factory is good.</p>',
     '<p>Test ngắn là bằng chứng rằng hàm tạo làm tốt.</p>'],
   [9, 'Summary', 'Tóm tắt',
-    '<p>Next: one rule, twenty cases, no copying.</p>',
-    '<p>Bài sau: một luật, hai mươi ca, không chép qua chép lại.</p>'],
+    '<p>Next: one rule, 20 cases, no copying.</p>',
+    '<p>Bài sau: một luật, 20 ca, không chép qua chép lại.</p>'],
 ]);

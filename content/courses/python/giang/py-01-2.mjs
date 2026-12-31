@@ -33,6 +33,6 @@ export default walk('py-01-2', 'Working with strings', 'Làm việc với chuỗ
     '<p>The number 849123456 is the trap: Excel dropped the first zero, and 84 here belongs to the number. Work out the rule on paper with these six examples before you type.</p>',
     '<p>Số 849123456 là cái bẫy: Excel làm rơi số 0 đầu, và 84 ở đây thuộc về chính số đó. Hãy nghĩ ra quy tắc trên giấy với sáu ví dụ này rồi mới gõ.</p>'],
   [11, 'Summary', 'Tóm tắt',
-    '<p>Four rules that clean most office data. Next: conditions, and why a discount of 0 percent gets lost.</p>',
-    '<p>Bốn quy tắc làm sạch được phần lớn dữ liệu văn phòng. Bài sau: điều kiện, và vì sao mức giảm giá 0 phần trăm bị bỏ rơi.</p>'],
+    '<p>Four rules that clean most office data. Next: conditions, and why a discount of 0% gets lost.</p>',
+    '<p>Bốn quy tắc làm sạch được phần lớn dữ liệu văn phòng. Bài sau: điều kiện, và vì sao mức giảm giá 0% bị bỏ rơi.</p>'],
 ]);

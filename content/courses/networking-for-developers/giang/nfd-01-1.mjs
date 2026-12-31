@@ -4,7 +4,7 @@ import { walk } from '../_slides.mjs';
 export default walk('nfd-01-1', 'Bits, bytes, hex and signals', 'Bit, byte, hex và tín hiệu', [
   [1, 'Bits, bytes, hex and signals',
     `<p>Chapter 1 opens up a packet. Before we can read one, we need its alphabet: bits, bytes and hexadecimal. If you already know them, this lesson is quick — but it also covers two traps that catch working developers: counting characters instead of bytes, and byte order.</p>`,
-    `<p>Chương 1 mở một gói tin ra xem. Trước khi đọc được nó, ta cần bảng chữ cái của nó: bit, byte và hệ mười sáu (hex). Nếu bạn đã biết rồi, bài này đi nhanh — nhưng nó còn có hai cái bẫy mà cả lập trình viên đi làm cũng vấp: đếm ký tự thay vì đếm byte, và thứ tự byte.</p>`],
+    `<p>Chương 1 mở một gói tin ra xem. Trước khi đọc được nó, ta cần bảng chữ cái của nó: bit, byte và hệ 16 (hex). Nếu bạn đã biết rồi, bài này đi nhanh — nhưng nó còn có hai cái bẫy mà cả lập trình viên đi làm cũng vấp: đếm ký tự thay vì đếm byte, và thứ tự byte.</p>`],
   [2, 'What you will get from this lesson',
     `<p>What a bit physically is; why every packet tool prints pairs of hex digits; why "Xin chào" is eight characters but nine bytes; why port 80 is written 00 50 in a packet; and the difference between bits per second and bytes per second.</p>`,
     `<p>Một bit về mặt vật lý là gì; vì sao công cụ bắt gói nào cũng in các cặp chữ số hex; vì sao "Xin chào" là tám ký tự mà chín byte; vì sao cổng 80 được viết là 00 50 trong gói tin; và khác biệt giữa bit mỗi giây với byte mỗi giây.</p>`],

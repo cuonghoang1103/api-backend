@@ -9,7 +9,7 @@ export default walkAic('aic-07-4', "When the agent follows old docs", "Khi agent
     "<p>Three sources of old answers: the model was trained earlier, the documents are old, or the session is too long. Today we fix the documents.</p>",
     "<p>Câu trả lời cũ đến từ ba chỗ. Mô hình học xong từ trước, không biết bản mới. Đưa nó phiên bản và tài liệu. Tài liệu trong repo đã cũ. Bạn nắm được phần này, nên hôm nay mình lo nó. Phiên quá dài: bảo nó đọc lại tệp, hoặc mở phiên mới.</p>"],
   [3, "20 docs. Which ones are old?",
-    "<p>You do not need to read twenty files. Git knows which files a document mentions and how often they changed since the document was edited.</p>",
+    "<p>You do not need to read 20 files. Git knows which files a document mentions and how often they changed since the document was edited.</p>",
     "<p>Nhóm có hai chục tệp tài liệu. Làm sao biết tệp nào có thể đã cũ, mà không phải đọc hết? Câu một, hỏi Git. Tài liệu nhắc tới tệp nào, và tệp đó đã đổi mấy lần sau lần sửa tài liệu gần nhất. Git biết cả hai.</p>"],
   [4, "Suspicious, fine, missing",
     "<p>Three labels: suspect, fine, and missing for a file that no longer exists. Suspect does not mean wrong; it shows where to read again.</p>",

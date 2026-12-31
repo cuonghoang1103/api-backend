@@ -34,7 +34,7 @@ export default walkAuth('auth-00-2', 'Three problems hiding in the word "login"'
     `<p>Biết, có, là. Hai mật khẩu vẫn chỉ là một yếu tố. Địa chỉ IP và thiết bị được ghi nhớ là tín hiệu rủi ro, không phải bằng chứng. NIST cấm câu hỏi bảo mật: đáp án ít, công khai và không đổi được.</p>`],
   [11, 'Practice: the whole matrix in one loop',
     `<p>Predict twelve cells, then run one loop. No token gives 401 everywhere; students see only themselves; the manager sees all. Bình changing her own role is still 403, because the rule is about the action.</p>`,
-    `<p>Đoán trước mười hai ô, rồi chạy một vòng lặp. Không token thì 401 khắp nơi; sinh viên chỉ thấy chính mình; quản lý thấy tất cả. Bình đổi vai trò của chính mình vẫn 403, vì quy tắc tính theo hành động.</p>`],
+    `<p>Đoán trước 12 ô, rồi chạy một vòng lặp. Không token thì 401 khắp nơi; sinh viên chỉ thấy chính mình; quản lý thấy tất cả. Bình đổi vai trò của chính mình vẫn 403, vì quy tắc tính theo hành động.</p>`],
   [12, 'Summary',
     `<p>Claim, proof, permission: three gates, checked separately. Put the permission inside the lookup and choose the status code deliberately. Next, a complete login that works and is still wrong in six ways.</p>`,
     `<p>Tự xưng, bằng chứng, quyền: ba cổng, kiểm riêng từng cổng. Đặt phép kiểm quyền trong phép tra và chọn mã trạng thái có chủ đích. Tiếp theo: một hệ đăng nhập chạy được mà vẫn sai sáu chỗ.</p>`],

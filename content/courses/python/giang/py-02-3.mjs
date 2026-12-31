@@ -30,9 +30,9 @@ export default walk('py-02-3', 'Modules and the import system', 'Module và hệ
     '<p>The same rule that hid the library two slides ago is a door for an attacker. Harmless when you did it yourself by accident, serious when somebody else does it on purpose.</p>',
     '<p>Chính cái luật che mất thư viện mấy slide trước là một cánh cửa cho kẻ tấn công. Tự mình lỡ tay thì vô hại, người khác cố ý thì nghiêm trọng.</p>'],
   [10, 'Practice: split the lab program', 'Thực hành: tách chương trình của lab',
-    '<p>Thirty minutes. Nothing new is calculated: the report must look exactly like in Lab 1.5. That is what a good split feels like.</p>',
-    '<p>Ba mươi phút. Không tính gì mới: bản báo cáo phải y hệt Lab 1.5. Tách khéo là như vậy đó.</p>'],
+    '<p>30 minutes. Nothing new is calculated: the report must look exactly like in Lab 1.5. That is what a good split feels like.</p>',
+    '<p>30 phút. Không tính gì mới: bản báo cáo phải y hệt Lab 1.5. Tách khéo là như vậy đó.</p>'],
   [11, 'Summary', 'Tóm tắt',
     '<p>Two files are easy. With ten you want a folder, a name for the whole thing and one command that starts it. That is Lesson 2.4.</p>',
-    '<p>Hai tệp thì dễ. Tới mười tệp, bạn sẽ muốn có một thư mục, một cái tên chung, và một lệnh để chạy. Đó là Bài 2.4.</p>'],
+    '<p>Hai tệp thì dễ. Tới 10 tệp, bạn sẽ muốn có một thư mục, một cái tên chung, và một lệnh để chạy. Đó là Bài 2.4.</p>'],
 ]);

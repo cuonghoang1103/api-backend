@@ -16,7 +16,7 @@ export default walk('fde-06-1', 'How much may it do alone?', 'Nó được tự 
     '<p>Câu trả lời cho khách dừng ở mức 3, lời hứa đền tiền dừng ở mức 1, kể cả khi câu nháp hoàn hảo. Bác sĩ mổ vẫn đếm lại bông gạc đấy thôi.</p>'],
   [5, 'Twenty good answers are a good day', 'Hai mươi câu đúng là một ngày tốt',
     '<p>The lines say: 10, 22, 100, 300 answers without a mistake, and how high the real rate of mistakes may still be. With 22 good drafts on one day it may still be 12.7 per cent.</p>',
-    '<p>22 câu đúng trong một ngày, cảm giác như đã chứng minh xong. Vậy mà tỷ lệ sai thật vẫn có thể tới 12,7 phần trăm.</p>'],
+    '<p>22 câu đúng trong một ngày, cảm giác như đã chứng minh xong. Vậy mà tỷ lệ sai thật vẫn có thể tới 12,7%.</p>'],
   [6, 'Going up, and going down', 'Lên mức, và xuống mức',
     '<p>In English to the customer: anybody may switch it down, only Hanh may switch it up.</p>',
     '<p>Câu nói gọn cho cả nhóm: ai cũng được hạ mức, chỉ chị Hạnh được nâng.</p>'],

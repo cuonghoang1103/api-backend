@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-02-2', "children & composition", "children & ghép", [
   [1, "children &amp; composition",
-    "<p>Lesson two point two: children and composition. A component that owns the frame and lets the caller fill the content is the most useful pattern in React, and it is exactly how Next.js layouts work.</p>",
+    "<p>Lesson 2.2: children and composition. A component that owns the frame and lets the caller fill the content is the most useful pattern in React, and it is exactly how Next.js layouts work.</p>",
     "<p>Bài 2.2: children và cách ghép component.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Six takeaways: nested JSX arrives as children; you already use it in the root layout; what children really is, measured in five cases; two silent traps and the TypeScript errors that catch them; composition over configuration, with named slots; and a bonus — children passed in do not re-render when the wrapper's own state changes.</p>",

@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-09-3', "The boundary: how the two kinds compose", "Ranh giới: hai loại ghép với nhau ra sao", [
   [1, "The boundary: how the two kinds compose",
-    "<p>Lesson nine point three: the boundary — how Server and Client Components compose. Imports carry the boundary down; children and props let server output pass through it. We measure both, including the errors you get.</p>",
+    "<p>Lesson 9.3: the boundary — how Server and Client Components compose. Imports carry the boundary down; children and props let server output pass through it. We measure both, including the errors you get.</p>",
     "<p>Bài 9.3: ranh giới, hai loại component ghép với nhau ra sao. Import kéo ranh giới xuống, còn children và props cho kết quả máy chủ lọt qua.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: a component imported by a client file becomes client code; importing a server-only component into a client file breaks the build, and server-only makes the error readable; the slot pattern with children or any prop; toggling the client shell never calls the server; and two pitfalls.</p>",

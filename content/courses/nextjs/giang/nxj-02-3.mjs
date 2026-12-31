@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-02-3', "Props patterns: defaults, spread, callbacks & types", "Khuôn props: mặc định, spread, callback & kiểu", [
   [1, "Props patterns: defaults, spread, callbacks &amp; types",
-    "<p>Lesson two point three: props patterns. Props are just an object, so everything you know about JavaScript objects applies. Four patterns cover most real components: defaults, spread, callbacks and types. Each has one trap worth measuring.</p>",
+    "<p>Lesson 2.3: props patterns. Props are just an object, so everything you know about JavaScript objects applies. Four patterns cover most real components: defaults, spread, callbacks and types. Each has one trap worth measuring.</p>",
     "<p>Bài 2.3: khuôn props, gồm mặc định, spread, callback và kiểu.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Six takeaways: default values and the one value that does not trigger them; spreading rest props and two ways it bites; callback props, data down and events up, in a real browser; typing props with TypeScript; a myth corrected about React FC and children; and any versus unknown.</p>",
@@ -24,7 +24,7 @@ export default walkNxj('nxj-02-3', "Props patterns: defaults, spread, callbacks 
     "<p>Four: type the props with TypeScript. Label is optional with a question mark and has a default; tone is required and can only be info or warn. Measured with tsc: Badge with no tone is TS2741, a missing required property; tone equals danger is TS2322, a value not allowed. Both are caught before the app ever runs.</p>",
     "<p>Khuôn bốn: gõ kiểu props bằng TypeScript. Label có dấu hỏi là tuỳ chọn. Tone bắt buộc, và chỉ được info hoặc warn. Đo bằng tsc: Badge thiếu tone là lỗi TS2741. Tone bằng danger là lỗi TS2322. Cả hai bị bắt trước khi ứng dụng kịp chạy.</p>"],
   [8, "Myth corrected: React.FC does not add children",
-    "<p>A myth corrected. A lot of advice, including the old text of this lesson, says React FC silently adds a children prop. That was true for the React seventeen type definitions. Measured today with the React nineteen types: FC of title has no children, and nesting content is error TS2322. Still, annotating the parameter directly is simpler.</p>",
+    "<p>A myth corrected. A lot of advice, including the old text of this lesson, says React FC silently adds a children prop. That was true for the React 17 type definitions. Measured today with the React 19 types: FC of title has no children, and nesting content is error TS2322. Still, annotating the parameter directly is simpler.</p>",
     "<p>Một lời khuyên rất phổ biến, kể cả bài viết cũ của khoá: tránh React.FC vì nó ngầm thêm prop children. Điều đó đúng với bộ kiểu React 17. Đo hôm nay với bộ kiểu React 19: FC không có children, lồng nội dung vào là lỗi TS2322. Dù vậy, chú thích thẳng cho tham số vẫn gọn hơn, và hợp với generic lẫn giá trị mặc định.</p>"],
   [9, "any compiles — then crashes",
     "<p>Any compiles, then crashes. Typing a prop as any makes the red squiggle disappear: tsc says nothing about data dot points dot map, and passing an empty object compiles. At runtime: TypeError, cannot read properties of undefined, reading map. Unknown is the honest choice: tsc reports TS18046 and forces a check exactly where you use it.</p>",

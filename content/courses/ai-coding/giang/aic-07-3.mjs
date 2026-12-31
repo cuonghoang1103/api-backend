@@ -19,7 +19,7 @@ export default walkAic('aic-07-3', "Ask about the project, get real quotes", "H�
     "<p>Giờ cho script đọc câu trả lời và mở từng tệp ra so. Ý một khớp. Ý hai lệch dòng: mã có thật, chỉ sai số, lỗi nhẹ. Ý ba sai chữ: nó viết trùng lịch, mã thật là trùng giờ. Bạn viết giao diện theo câu đó thì thông báo lỗi không bao giờ hiện. Ý bốn: tệp không tồn tại. Ý năm khớp.</p>"],
   [6, "Claim 5: “returns 409.” True?",
     "<p>Claim five has a real line, copied exactly, that talks about something else. The machine checks that the line exists; you check that it proves the claim.</p>",
-    "<p>Ý năm nói: chỗ này trả mã bốn trăm lẻ chín khi trùng giờ. Script báo khớp. Dòng thật đây. Vậy ý năm đúng chưa? Câu hai, vẫn sai. Dòng này có thật, chép đúng từng chữ, nhưng nó nói chuyện khác: không có đường dẫn. Máy trả lời được: dòng này có thật không. Còn nó có chứng minh được gì không, là việc của bạn.</p>"],
+    "<p>Ý năm nói: chỗ này trả mã 409 khi trùng giờ. Script báo khớp. Dòng thật đây. Vậy ý năm đúng chưa? Câu hai, vẫn sai. Dòng này có thật, chép đúng từng chữ, nhưng nó nói chuyện khác: không có đường dẫn. Máy trả lời được: dòng này có thật không. Còn nó có chứng minh được gì không, là việc của bạn.</p>"],
   [7, "Send it back",
     "<p>Send it back with the script's own output, and add: do not replace it with another place unless you opened that file.</p>",
     "<p>Có ý hỏng thì trả lại bằng chính kết quả của script. Ý ba và bốn không khớp với mã. Mở lại tệp, sửa hoặc bỏ. Và câu này rất đáng thêm: đừng thay bằng chỗ khác nếu bạn chưa mở nó ra. Không dặn là nó đoán tiếp cho bạn vui.</p>"],

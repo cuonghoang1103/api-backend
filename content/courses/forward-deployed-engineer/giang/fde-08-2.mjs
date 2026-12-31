@@ -6,7 +6,7 @@ export default walk('fde-08-2', 'Installing where there is no internet', 'Cài �
     '<p>Khoa installs it from a USB stick, on a machine without internet. No git clone, no pip install, no “let me quickly fix that”.</p>',
     '<p>Anh Khoa sẽ cài, từ một cái USB, trên một máy không ra được internet. Không git clone, không pip install, không có chuyện “để em vào sửa nhanh cái”.</p>'],
   [2, 'Three days in the forest', 'Đi rừng ba ngày',
-    '<p>34 files, 524 KB, and a code to read on the phone. Pack twice, or on another machine: the same sixteen characters. Your code differs if one character in one file differs.</p>',
+    '<p>34 files, 524 KB, and a code to read on the phone. Pack twice, or on another machine: the same 16 characters. Your code differs if one character in one file differs.</p>',
     '<p>Đóng gói hai lần, hoặc trên máy khác, thì mã không đổi. Mã của bạn sẽ khác nếu có một tệp khác dù chỉ một chữ.</p>'],
   [3, 'File and code travel on two roads', 'Tệp và mã đi bằng hai đường',
     '<p>⏸ Why is a list of checksums inside the file worth nothing? Whoever changes the file changes the list, too. The output says: not installed, the code does not match, do not try again, call the sender.</p>',

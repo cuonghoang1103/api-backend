@@ -27,9 +27,9 @@ export default walk('py-09-6', 'Measure before you optimize: timeit, cProfile an
     '<p>So measuring with a bad input is a security test, too.</p>',
     '<p>Vì vậy đo với một đầu vào xấu cũng là một phép thử bảo mật.</p>'],
   [9, 'Practice, 30 minutes: ten times the data', 'Thực hành, 30 phút: dữ liệu gấp mười',
-    '<p>The slow one needs more than sixty times the time for ten times the data.</p>',
-    '<p>Bản chậm thì dữ liệu gấp mười tốn hơn sáu mươi lần thời gian.</p>'],
+    '<p>The slow one needs more than 60 times the time for ten times the data.</p>',
+    '<p>Bản chậm thì dữ liệu gấp mười tốn hơn 60 lần thời gian.</p>'],
   [10, 'Summary', 'Tóm tắt',
-    '<p>Next, the lab: two hundred calls, ten at a time.</p>',
-    '<p>Bài tiếp là Lab: hai trăm lời gọi, mỗi lúc mười cái.</p>'],
+    '<p>Next, the lab: 200 calls, ten at a time.</p>',
+    '<p>Bài tiếp là Lab: 200 lời gọi, mỗi lúc mười cái.</p>'],
 ]);

@@ -10,7 +10,7 @@ export default walkNgx('ngx-05-2', "What gets cached, and the leak when somethin
     "<p>Năm điều: ba phản hồi Nginx từ chối lưu, các phương thức GET, HEAD, POST, và vụ rò rỉ. Rồi vì sao header Authorization không bảo vệ bạn, và ba cách làm cho an toàn.</p>"],
   [3, "Three responses that never enter the cache",
     "<p>Three responses never entered the cache: one with Set-Cookie, one with Cache-Control private, and a 500, because proxy cache valid listed only 200. Each was a MISS twice.</p>",
-    "<p>Ba phản hồi không bao giờ vào bộ đệm: có Set-Cookie, có Cache-Control private, và một lỗi năm trăm. Lỗi năm trăm không được lưu vì proxy_cache_valid chỉ khai mã hai trăm. Cả ba đều MISS hai lần liền.</p>"],
+    "<p>Ba phản hồi không bao giờ vào bộ đệm: có Set-Cookie, có Cache-Control private, và một lỗi 500. Lỗi 500 không được lưu vì proxy_cache_valid chỉ khai mã 200. Cả ba đều MISS hai lần liền.</p>"],
   [4, "Methods: GET and HEAD share, POST is never cached",
     "<p>Methods. GET was MISS then HIT. HEAD hit the same entry. POST is not cached at all: the cache status variable was not even set.</p>",
     "<p>Phương thức: GET là MISS rồi HIT. HEAD trúng đúng mục của GET. POST không được cache, biến trạng thái còn không được đặt.</p>"],

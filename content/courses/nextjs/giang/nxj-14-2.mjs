@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-14-2', "Client global state with Zustand", "State client toàn cục với Zustand", [
   [1, "Client global state with Zustand",
-    "<p>Lesson fourteen point two: client global state with Zustand. A store without a Provider; selectors measured in render counts; the selector that loops forever; a store shared by every request on the server; and the persist flag that never flips.</p>",
+    "<p>Lesson 14.2: client global state with Zustand. A store without a Provider; selectors measured in render counts; the selector that loops forever; a store shared by every request on the server; and the persist flag that never flips.</p>",
     "<p>Bài 14.2: state client toàn cục với Zustand. Đếm số lần render thật, một selector lặp vô hạn, một store rò giữa các request, và một cờ không bao giờ bật.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: a typed store, where the lesson's untyped one gives two TS seven zero zero six errors; selectors, three renders instead of six, measured against Context; two selector traps; a module store on the server shared by every request; and persist, including why an isHydrated flag can stay false forever.</p>",
@@ -24,7 +24,7 @@ export default walkNxj('nxj-14-2', "Client global state with Zustand", "State cl
     "<p>Trap two, in zustand five: a selector that returns a new object every call. React reports getServerSnapshot should be cached, then Maximum update depth exceeded, and the page never renders. Wrap the selector in useShallow, which compares key by key: zero errors.</p>",
     "<p>Bẫy thứ hai, ở zustand 5: selector trả về một object mới mỗi lần gọi. React báo getServerSnapshot nên được cache, rồi Maximum update depth exceeded. Trang không bao giờ hiện. Bọc selector trong useShallow, so từng khoá: không còn lỗi.</p>"],
   [8, "Next.js: a module store on the server is shared by every request",
-    "<p>Specific to Next.js: a module store on the server is shared by every request. KhoiTao wrote An's name into the store while rendering her page; the guest who came next read An with getState. Then Binh, and the next guest saw Binh. Same in zustand four point five, the version cuongthai.com runs. The fix: create one store per request inside a component, and hand it down through Context.</p>",
+    "<p>Specific to Next.js: a module store on the server is shared by every request. KhoiTao wrote An's name into the store while rendering her page; the guest who came next read An with getState. Then Binh, and the next guest saw Binh. Same in zustand 4.5, the version cuongthai.com runs. The fix: create one store per request inside a component, and hand it down through Context.</p>",
     "<p>Slide gom lại: hook đọc trạng thái ban đầu nên nhìn như an toàn, nhưng getState thì rò. Sửa bằng store theo từng request.</p>"],
   [9, "persist: when the stored value really arrives",
     "<p>persist: when the stored value really arrives. The server has no localStorage, so its HTML says zero. In the browser the page shows three with no hydration error, in both versions, because the hook renders the initial state while hydrating, then the stored one. And with localStorage, persist reads it inside create, at import, before anything mounts.</p>",
@@ -33,8 +33,8 @@ export default walkNxj('nxj-14-2', "Client global state with Zustand", "State cl
     "<p>The isHydrated flag that never flips. The callback runs while create is still executing, so the store variable does not exist yet: a ReferenceError, swallowed. The user is restored but isHydrated stays false. A replica of cuongthai.com's authStore pattern: false, with or without a stored user. The fix: call an action on the state the callback receives.</p>",
     "<p>Chính vì đọc bên trong create, callback onRehydrateStorage chạy khi biến store chưa tồn tại. Gọi setState trên biến đó là ReferenceError, bị nuốt im lặng. Người dùng đã được khôi phục, nhưng isHydrated mãi là false. Sửa: gọi action trên chính state mà callback nhận được.</p>"],
   [11, "cuongthai.com: which tool holds what",
-    "<p>cuongthai.com: thirty-two files use Zustand stores, and useAuthStore, persisted as auth-storage, is used in one hundred forty-nine files. Context holds only theme and locale. And the isHydrated trap is in authStore, lines one seventy-nine to one ninety-nine; two places already work around it.</p>",
-    "<p>Trên cuongthai.com, ba mươi hai tệp dùng Zustand. Đăng nhập là một store persist tên auth-storage, dùng ở một trăm bốn mươi chín tệp. Context chỉ giữ theme và ngôn ngữ. Và cái bẫy isHydrated nằm đúng trong authStore, hai chỗ khác đã phải đi vòng.</p>"],
+    "<p>cuongthai.com: 32 files use Zustand stores, and useAuthStore, persisted as auth-storage, is used in 149 files. Context holds only theme and locale. And the isHydrated trap is in authStore, lines 179 to 199; two places already work around it.</p>",
+    "<p>Trên cuongthai.com, 32 tệp dùng Zustand. Đăng nhập là một store persist tên auth-storage, dùng ở 149 tệp. Context chỉ giữ theme và ngôn ngữ. Và cái bẫy isHydrated nằm đúng trong authStore, hai chỗ khác đã phải đi vòng.</p>"],
   [12, "Key terms of this lesson",
     "<p>Key terms: store; create of T with two pairs of parentheses; selector; useShallow; getState and subscribe; the per-request store; persist; and onRehydrateStorage, which runs inside create.</p>",
     "<p>Thuật ngữ: store, create có kiểu, selector, useShallow, getState và subscribe, store theo request, persist, và onRehydrateStorage.</p>"],

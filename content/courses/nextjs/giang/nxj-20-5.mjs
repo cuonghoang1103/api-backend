@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-20-5', "After deploy: migrations, rollback, and a safe flow", "Sau deploy: migration, rollback, và một quy trình an toàn", [
   [1, "After deploy: migrations, rollback, and a safe flow",
-    "<p>Lesson twenty point five, the course finale: after deploy, migrations, rollback, and a safe flow. A deploy ships code, not data. A rollback that brings back a crash, an image swap in seconds, and the deploy that ships the wrong files.</p>",
+    "<p>Lesson 20.5, the course finale: after deploy, migrations, rollback, and a safe flow. A deploy ships code, not data. A rollback that brings back a crash, an image swap in seconds, and the deploy that ships the wrong files.</p>",
     "<p>Bài 20.5: sau deploy. Deploy đẩy mã, không đẩy dữ liệu. Một lần quay lui mang sự cố trở lại, một lần tráo ảnh trong vài giây, và một lần deploy gửi nhầm tệp.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways. A deploy ships code, not data. Migrate, then roll the code back, and the old code crashes. Keep the previous image and a rollback takes about 2.6 seconds. An uncommitted edit is not what ships. And one script with the checks inside it.</p>",
@@ -19,7 +19,7 @@ export default walkNxj('nxj-20-5', "After deploy: migrations, rollback, and a sa
     "<p>Quay lui mã không quay lui migration. Mỗi bước của mở rộng rồi thu hẹp đều có thể quay lui an toàn.</p>"],
   [6, "Keep the previous image: rollback in 2.6 s",
     "<p>Keep the previous image. Release two answered on the new route; swap back to the previous image: 2.6 seconds until it answers, the new route is gone, the old pages are back. Rebuilding took about two minutes. This course’s deploy keeps old images on the server for exactly this.</p>",
-    "<p>Deploy của trang này giữ ảnh cũ trên máy chủ. Tài liệu của kho ghi cách gắn lại nhãn cho ảnh cũ và bật nó: khoảng bốn mươi giây thay vì mười lăm phút build lại.</p>"],
+    "<p>Deploy của trang này giữ ảnh cũ trên máy chủ. Tài liệu của kho ghi cách gắn lại nhãn cho ảnh cũ và bật nó: khoảng 40 giây thay vì 15 phút build lại.</p>"],
   [7, "Deploy from a commit, not from your working tree",
     "<p>Deploy from a commit, not from your working tree. Edit a file without committing: the working tree says hotfix, the commit says v1. Which one ships depends on the deploy mechanism. This course’s deploy builds the exact commit and warns when the tree is dirty.</p>",
     "<p>Sửa một tệp mà không commit: cây làm việc ghi hotfix, commit vẫn ghi v1. Thứ được gửi đi tuỳ vào cách deploy. Script của khoá build đúng commit, và hỏi lại nếu cây còn thay đổi.</p>"],

@@ -34,7 +34,7 @@ export default walk('fde-05-5', 'A bill you can explain to Mr Dung', 'Hoá đơn
     '<p>Mai giá có tăng gấp đôi thì với anh cũng chẳng khác gì. Câu đó đáng giá hơn cả cái bảng.</p>'],
   [11, 'Practice: a hundred times bigger', 'Thực hành: lớn gấp trăm',
     '<p>And measure the quality first: at that size, one per cent more mistakes means 54 more wrong tickets every day.</p>',
-    '<p>Và phải đo chất lượng trước: ở cỡ đó, sai thêm một phần trăm là mỗi ngày thêm 54 phiếu sai.</p>'],
+    '<p>Và phải đo chất lượng trước: ở cỡ đó, sai thêm 1% là mỗi ngày thêm 54 phiếu sai.</p>'],
   [12, 'Summary', 'Tóm tắt',
     '<p>Next, lesson 5.6: when the provider is down or changes something.</p>',
     '<p>Bài 5.6: khi nhà cung cấp sập hoặc thay đổi.</p>'],

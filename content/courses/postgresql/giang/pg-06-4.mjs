@@ -46,7 +46,7 @@ export default walkPg('pg-06-4', 'Aggregating over joins: taming fan-out', 'Tổ
     `<p>count(DISTINCT n.id) cạnh sum(n.views) trong một câu cho notes = 3, đúng, nhưng views của Cuong là 450, sai (120×3 + 90 + 0). Một cột đúng, một cột sai, và không gì đánh dấu cột sai.</p><p>count(DISTINCT) là miếng vá, không phải cách sửa.</p>`],
   [15, 'The honest version: pre-aggregate, then join',
     `<p>Pre-aggregating comments per note, then LEFT JOIN with coalesce, makes every column right: Cuong 3 notes, 210 views, 3 comments; Ngoc present with zeros.</p><p>Treat a needed DISTINCT as a signal that the grain is wrong, and fix the grain.</p>`,
-    `<p>Gộp bình luận theo note trước, rồi LEFT JOIN với coalesce, làm mọi cột đều đúng: Cuong 3 note, 210 views, 3 bình luận; Ngoc có mặt với các số không.</p><p>Coi việc phải dùng DISTINCT là tín hiệu rằng độ mịn sai, và hãy sửa độ mịn.</p>`],
+    `<p>Gộp bình luận theo note trước, rồi LEFT JOIN với coalesce, làm mọi cột đều đúng: Cuong 3 note, 210 views, 3 bình luận; Ngoc có mặt với các số 0.</p><p>Coi việc phải dùng DISTINCT là tín hiệu rằng độ mịn sai, và hãy sửa độ mịn.</p>`],
   [16, 'The tell: count(*) beside your sum()',
     `<p>Add count(*) beside every sum over a join and compare with the parent rows you expect. Here 4 rows but only 2 distinct notes: 4 ≠ 2, so the grain is wrong and every aggregate in the query is suspect.</p>`,
     `<p>Thêm count(*) cạnh mọi phép sum trên JOIN và so với số dòng cha bạn mong đợi. Ở đây có 4 dòng nhưng chỉ 2 note khác nhau: 4 ≠ 2, nên độ mịn sai và mọi hàm tổng hợp trong truy vấn đều đáng ngờ.</p>`],

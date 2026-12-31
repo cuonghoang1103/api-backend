@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-15-4', "Reading the current user on the server", "Đọc người dùng hiện tại trên server", [
   [1, "Reading the current user on the server",
-    "<p>Lesson fifteen point four: reading the current user on the server. One helper, verified, once per request. We measure cache, a module-scope leak, a tampered form, and what crosses to the browser.</p>",
+    "<p>Lesson 15.4: reading the current user on the server. One helper, verified, once per request. We measure cache, a module-scope leak, a tampered form, and what crosses to the browser.</p>",
     "<p>Bài 15.4: đọc người dùng hiện tại trên server. Một hàm, có xác minh, chạy một lần mỗi request.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: one helper reads the cookie, verifies it, loads the user; the page enforces access with a redirect; cache turns 5 verifications into 1 per request without leaking between requests; module scope is the whole server, so Binh saw An's email; and never take the user id from the client.</p>",
@@ -12,7 +12,7 @@ export default walkNxj('nxj-15-4', "Reading the current user on the server", "Đ
     "<p>One helper, used everywhere on the server: read the cookie, verify the signature and expiry, load the row, return the user or null. Call it from a Server Component, a Server Action or a Route Handler. Verify, do not just read: a cookie can be forged.</p>",
     "<p>Một hàm duy nhất: đọc cookie, xác minh chữ ký và hạn, tải người dùng, trả về người dùng hoặc null. Gọi nó trong Server Component, Server Action, Route Handler. Và phải xác minh, không chỉ đọc, vì cookie có thể bị làm giả.</p>"],
   [4, "The lesson's helper on Next.js 16.4.6",
-    "<p>The lesson's helper on Next.js sixteen. Pasted as is: verifyJwt and db are not defined. With the imports: payload is a Promise, because verify is async. With await: sub is a string, the database id is a number. Convert it, and tsc reports zero errors.</p>",
+    "<p>The lesson's helper on Next.js 16. Pasted as is: verifyJwt and db are not defined. With the imports: payload is a Promise, because verify is async. With await: sub is a string, the database id is a number. Convert it, and tsc reports zero errors.</p>",
     "<p>Chép mã của bài vào dự án. Chưa có hàm xác minh và chưa có db: hai lỗi. Thêm import thì lỗi mới: payload là một Promise, vì hàm xác minh chạy bất đồng bộ. Thiếu await thì payload luôn có giá trị, câu kiểm null không bao giờ chặn được ai. Thêm await, lại lỗi: sub trong JWT là chuỗi, còn id là số. Đổi sang số là sạch.</p>"],
   [5, "The helper, and a page that enforces access",
     "<p>The finished helper: server only, verify, then load the user by a numeric id, wrapped in cache. The page calls it and redirects to login when it is null. Measured: no cookie, a 307 to login with from equals trang; An's token, Hello, An.</p>",

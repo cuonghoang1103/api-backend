@@ -3,14 +3,14 @@ import { walk } from '../_slides.mjs';
 
 export default walk('fde-08-6', 'Know it before the customer calls', 'Biết trước khi khách gọi', [
   [1, 'Know it before the customer calls', 'Biết trước khi khách gọi',
-    '<p>In lesson 7.6 the depot East was wrong from Wednesday to Saturday, and you found it in the report. How would you have known on Wednesday at eleven?</p>',
-    '<p>Ở bài 7.6, kho Đông sai từ thứ Tư tới thứ Bảy, và bạn tìm ra nhờ báo cáo. Làm sao để biết ngay mười một giờ sáng thứ Tư?</p>'],
+    '<p>In lesson 7.6 the depot East was wrong from Wednesday to Saturday, and you found it in the report. How would you have known on Wednesday at 11?</p>',
+    '<p>Ở bài 7.6, kho Đông sai từ thứ Tư tới thứ Bảy, và bạn tìm ra nhờ báo cáo. Làm sao để biết ngay 11 giờ sáng thứ Tư?</p>'],
   [2, 'The bird in the mine', 'Con chim trong hầm mỏ',
     '<p>Silent when all is well, and each signal has a name and a job. The page itself is not in the list: if it goes down, Linh knows before any program.</p>',
     '<p>Ổn thì im lặng, và cái nào cũng có tên người và việc phải làm. Riêng trang web thì không có dòng nào: nó mà sập thì Linh biết trước mọi chương trình.</p>'],
   [3, 'The limit comes from your own data', 'Ngưỡng lấy từ chính dữ liệu của mình',
-    '<p>We looked every fifteen minutes, in working hours, depot by depot.</p>',
-    '<p>Bọn mình nhìn cứ mười lăm phút một lần trong giờ làm, từng kho.</p>'],
+    '<p>We looked every 15 minutes, in working hours, depot by depot.</p>',
+    '<p>Bọn mình nhìn cứ 15 phút một lần trong giờ làm, từng kho.</p>'],
   [4, 'A normal day, and the phones of the East', 'Ngày bình thường, và mấy cái điện thoại kho Đông',
     '<p>The words: ổn is fine, BÁO is alarm. Last line of the second block: nothing new from the East for 317 minutes, Khoa: phone or network at that depot. All situations are 14:06 on 24 November.</p>',
     '<p>Tất cả tình huống đều là 14:06 ngày 24/11, với CSDL đúng như phút đó. Ba tình huống sau thì bọn mình cố ý làm hỏng một thứ.</p>'],

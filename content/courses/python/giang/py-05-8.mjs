@@ -30,9 +30,9 @@ export default walk('py-05-8', 'Dirty data: a checklist', 'Dữ liệu bừa b�
     '<p>Humans decide about the bad pile, in minutes. That is not a weakness of your program. It is the honest part of it.</p>',
     '<p>Người thật quyết chồng hỏng, mất vài phút. Đó không phải điểm yếu của chương trình. Đó là phần trung thực của nó.</p>'],
   [10, 'Practice: read_sheet', 'Thực hành: read_sheet',
-    '<p>Forty-five minutes. A row with a date but without a code is a real order that somebody forgot to finish: bad pile, not skipped.</p>',
-    '<p>Bốn mươi lăm phút. Dòng có ngày mà thiếu mã là đơn thật bị ghi thiếu: vào chồng hỏng, không phải bỏ qua.</p>'],
+    '<p>45 minutes. A row with a date but without a code is a real order that somebody forgot to finish: bad pile, not skipped.</p>',
+    '<p>45 phút. Dòng có ngày mà thiếu mã là đơn thật bị ghi thiếu: vào chồng hỏng, không phải bỏ qua.</p>'],
   [11, 'Summary', 'Tóm tắt',
     '<p>Next, the lab: twelve branch files become one table that you can trust.</p>',
-    '<p>Tiếp theo là lab: mười hai tệp chi nhánh thành một bảng tin được.</p>'],
+    '<p>Tiếp theo là lab: 12 tệp chi nhánh thành một bảng tin được.</p>'],
 ]);

@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-11-4', 'Testing the tool and course wrap-up', 'Test công cụ và tổng kết khoá', [
   [1, 'Testing the tool and course wrap-up', 'Test công cụ và tổng kết khoá',
-    '<p>The table with the six cases of lesson 11.1 now becomes code. Then you close the project properly and look back at eleven chapters.</p>',
-    '<p>Bảng sáu ca của Bài 11.1 giờ biến thành mã. Sau đó bạn khép dự án lại cho đàng hoàng, và nhìn lại mười một chương.</p>'],
+    '<p>The table with the six cases of lesson 11.1 now becomes code. Then you close the project properly and look back at 11 chapters.</p>',
+    '<p>Bảng sáu ca của Bài 11.1 giờ biến thành mã. Sau đó bạn khép dự án lại cho đàng hoàng, và nhìn lại 11 chương.</p>'],
   [2, 'Every test is a bad day of the service', 'Mỗi test là một ngày xấu của dịch vụ',
     '<p>The last test is different: its text is copied from a real answer. If the service changes its format, tests with invented answers stay green for ever. So ask the real service once a month.</p>',
     '<p>Test cuối thì khác: nội dung chép từ một câu trả lời thật. Nếu dịch vụ đổi định dạng, test dùng câu trả lời bịa sẽ xanh mãi mãi. Vì vậy mỗi tháng hãy thử dịch vụ thật một lần.</p>'],
@@ -21,9 +21,9 @@ export default walk('py-11-4', 'Testing the tool and course wrap-up', 'Test côn
     '<p>⏸ Go through it honestly. Then put the project on GitHub. In an interview three sentences are enough: what was the question, which decision was hard, what would I do differently today.</p>',
     '<p>⏸ Hãy đi qua danh sách này một cách thật thà. Rồi đưa dự án lên GitHub. Phỏng vấn thì ba câu là đủ: câu hỏi ban đầu là gì, quyết định nào khó, và nếu làm lại hôm nay thì làm khác chỗ nào.</p>'],
   [7, 'Trap, 🔐 and practice', 'Bẫy, 🔐 và thực hành',
-    '<p>⏸ Ninety minutes, and one hour of a friend.</p>',
-    '<p>⏸ Chín mươi phút, và một giờ của một người bạn.</p>'],
+    '<p>⏸ 90 minutes, and one hour of a friend.</p>',
+    '<p>⏸ 90 phút, và một giờ của một người bạn.</p>'],
   [8, 'Summary', 'Tóm tắt',
-    '<p>Chapter 12: a real job of an office, from forty minutes by hand to a program that runs at half past six.</p>',
-    '<p>Chương 12: một việc thật của văn phòng, từ bốn mươi phút làm tay tới một chương trình chạy lúc sáu rưỡi.</p>'],
+    '<p>Chapter 12: a real job of an office, from 40 minutes by hand to a program that runs at half past six.</p>',
+    '<p>Chương 12: một việc thật của văn phòng, từ 40 phút làm tay tới một chương trình chạy lúc sáu rưỡi.</p>'],
 ]);

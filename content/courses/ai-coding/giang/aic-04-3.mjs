@@ -4,7 +4,7 @@ import { walkAic } from '../_slides.mjs';
 export default walkAic('aic-04-3', "Ask for output a machine can check", "Đòi kết quả mà máy kiểm được", [
   [1, "One lost bracket",
     "<p>Copying code from a chat window often loses one bracket. Ask for something a command can check first, then read what is left.</p>",
-    "<p>Chào bạn. Bạn chép một đoạn mã từ khung chat, dán vào tệp, rồi thiếu đúng một dấu ngoặc. Quen không? Câu trả lời bằng văn xuôi thì phải dò bằng mắt. Mà mắt mình lúc mười một giờ đêm thì khỏi nói rồi. Hôm nay mình đòi thứ mà một lệnh kiểm được trước, rồi mình chỉ đọc phần còn lại.</p>"],
+    "<p>Chào bạn. Bạn chép một đoạn mã từ khung chat, dán vào tệp, rồi thiếu đúng một dấu ngoặc. Quen không? Câu trả lời bằng văn xuôi thì phải dò bằng mắt. Mà mắt mình lúc 11 giờ đêm thì khỏi nói rồi. Hôm nay mình đòi thứ mà một lệnh kiểm được trước, rồi mình chỉ đọc phần còn lại.</p>"],
   [2, "Three shapes to ask for",
     "<p>Three useful shapes: a patch for code changes, JSON for findings, a checklist with commands for people. If the agent edits files itself, git diff is already the patch.</p>",
     "<p>Có ba hình dạng nên đòi. Cần sửa mã, thì đòi một bản vá, tức là một diff. Cần danh sách phát hiện cho script, thì đòi JSON có trường cố định. Cần người đánh dấu, thì đòi checklist, mỗi dòng kèm một lệnh. Còn nếu agent tự sửa tệp trong repo rồi, thì git diff chính là bản vá, khỏi đòi.</p>"],
@@ -31,7 +31,7 @@ export default walkAic('aic-04-3', "Ask for output a machine can check", "Đòi 
     "<p>Báo cáo này đúng hình dạng trăm phần trăm. Cho script soi lời trích xem. Phát hiện một, có thật. Phát hiện hai, có thật nhưng lệch dòng. Phát hiện ba, bịa: nó chê đoạn mã không hề tồn tại. Và có lỗi mức cao mà kết luận lại là nhận.</p>"],
   [10, "The quote is real. Now what?",
     "<p>Try it before you believe it. Send one request that is not JSON and look at the answer: 500, not 400. Now you have evidence.</p>",
-    "<p>Phát hiện một nói: gửi thứ không phải JSON thì máy chủ trả năm trăm, đáng lẽ bốn trăm. Lời trích có thật. Bạn làm gì? Câu hai, thử đã. Gửi đúng một yêu cầu như thế, và nó trả năm trăm thật. Giờ bạn có bằng chứng, chứ không chỉ một câu nói.</p>"],
+    "<p>Phát hiện một nói: gửi thứ không phải JSON thì máy chủ trả 500, đáng lẽ 400. Lời trích có thật. Bạn làm gì? Câu hai, thử đã. Gửi đúng một yêu cầu như thế, và nó trả 500 thật. Giờ bạn có bằng chứng, chứ không chỉ một câu nói.</p>"],
   [11, "Every line has a command",
     "<p>Every checklist line needs a command. A line such as “the code is clean” goes back with a question: how do we check that?</p>",
     "<p>Hình dạng thứ ba là checklist. Mỗi dòng đi kèm một lệnh: mọi test xanh, thì npm test. Không thêm gói nào, thì xem diff của package.json. Dòng nào không có lệnh, như câu mã sạch sẽ, thì trả lại, và hỏi: kiểm điều này bằng cách nào?</p>"],
@@ -40,5 +40,5 @@ export default walkAic('aic-04-3', "Ask for output a machine can check", "Đòi 
     "<p>Tới lượt bạn. Một, viết test với giờ bắt đầu là chữ, xem nó đỏ trên mã cũ, rồi mới áp bản vá đầu tiên. Hai, thêm một cửa: từ chối bản vá đụng vào thư mục test. Ba, soát một pull request của nhóm bằng JSON có lời trích. Đếm xem bao nhiêu lời trích có thật.</p>"],
   [13, "Machine first, then you",
     "<p>Ask for a patch, JSON or a checklist. Machines remove what does not fit. Quotes can be checked. The right shape is not always the truth.</p>",
-    "<p>Gói lại nhé. Đòi bản vá, JSON, hoặc checklist. Máy loại thứ không khớp, bạn đọc phần còn lại. Có lời trích mới kiểm được. Đúng hình chưa chắc đúng thật. Bài sau: mười một giờ đêm, hết hạn mức, làm sao đây? Hẹn gặp bạn.</p>"],
+    "<p>Gói lại nhé. Đòi bản vá, JSON, hoặc checklist. Máy loại thứ không khớp, bạn đọc phần còn lại. Có lời trích mới kiểm được. Đúng hình chưa chắc đúng thật. Bài sau: 11 giờ đêm, hết hạn mức, làm sao đây? Hẹn gặp bạn.</p>"],
 ]);

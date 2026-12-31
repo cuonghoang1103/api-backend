@@ -33,7 +33,7 @@ export default walkTs('ts-03-3', 'Overloads & the void-return subtlety', 'Overlo
     `<p>A function type ending in void is the caller’s promise not to use your result, so log push and a string-returning arrow are accepted. A function declared void is its own promise to return nothing, so returning a value there is TS2322.</p>`,
     `<p>Kiểu hàm kết thúc bằng void là lời hứa của người gọi rằng sẽ không dùng kết quả, nên log push và một arrow trả chuỗi đều được nhận. Hàm khai báo void là lời hứa của chính nó là không trả gì, nên trả giá trị ở đó là TS2322.</p>`],
   [11, 'Trap: an async function in a void slot',
-    `<p>An async function returns a promise, and void accepts anything, so tsc is silent. The response is already sent, the save fails ten milliseconds later, nobody awaits it, and Node exits with code one. forEach with async waits for nothing for the same reason.</p>`,
+    `<p>An async function returns a promise, and void accepts anything, so tsc is silent. The response is already sent, the save fails 10 milliseconds later, nobody awaits it, and Node exits with code one. forEach with async waits for nothing for the same reason.</p>`,
     `<p>Hàm async trả về promise, mà void nhận mọi thứ, nên tsc im lặng. Phản hồi đã gửi, mười mili giây sau việc lưu hỏng, không ai await nó, và Node thoát với mã một. forEach với async không chờ gì cũng vì lý do đó.</p>`],
   [12, 'The fix — and how to type the slot',
     `<p>Await async work in a for-of loop inside try and catch: the failure becomes a 503, and the server keeps running. Type your own slots by what you do with the result: void, the real return type, or a promise you await. A lint rule catches the rest.</p>`,

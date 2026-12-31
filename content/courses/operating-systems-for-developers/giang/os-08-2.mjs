@@ -43,5 +43,5 @@ export default walk('os-08-2', 'Swap, swappiness and thrashing', 'Swap, swappine
     `<p>Giữ một chút swap hoặc zram để hứng bộ nhớ cấp một lần rồi không bao giờ dùng lại. Cảnh báo theo PSI thay vì theo "swap đã dùng". Và đừng bao giờ tính RAM bằng cách trông vào swap: nếu tập nóng không vừa, swap chỉ biến một cú sập thành một cơn bò.</p>`],
   [14, 'Key takeaways',
     `<p>File pages can always be dropped, anonymous pages need swap. swappiness prices anon against file. A working set bigger than RAM costs over a thousand times more per page. Swap helps with idle memory, PSI measures the damage.</p>`,
-    `<p>Trang file luôn bỏ được, trang ẩn danh cần swap. swappiness định giá trang ẩn danh so với trang file. Working set lớn hơn RAM khiến mỗi trang đắt hơn một nghìn lần. Swap giúp với bộ nhớ rảnh, PSI đo mức thiệt hại.</p>`],
+    `<p>Trang file luôn bỏ được, trang ẩn danh cần swap. swappiness định giá trang ẩn danh so với trang file. Working set lớn hơn RAM khiến mỗi trang đắt hơn 1.000 lần. Swap giúp với bộ nhớ rảnh, PSI đo mức thiệt hại.</p>`],
 ]);

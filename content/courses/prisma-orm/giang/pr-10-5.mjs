@@ -10,7 +10,7 @@ export default walkPr('pr-10-5', "$extends: soft delete, and what it actually co
     "<p>Năm điều mang về. Một extension xoá mềm, đúng như người ta thường viết. Nó ẩn bài đã xoá khỏi những thao tác nào, và năm chỗ nó bỏ sót. Ràng buộc unique với hàng đã xoá. Và $use đã bị gỡ, thay bằng gì.</p>"],
   [3, "The usual soft-delete extension",
     "<p>delete becomes an update that sets deletedAt, and $allOperations adds deletedAt: null to findMany, findFirst, count and aggregate. Deleting post 1001 logged a single UPDATE: the row stays, deleted_at is set.</p>",
-    "<p>delete đổi thành update đặt deletedAt. $allOperations thêm deletedAt bằng null cho findMany, findFirst, count, aggregate. Xoá bài một nghìn lẻ một: log cho thấy một câu UPDATE. Hàng vẫn còn, deletedAt được đặt.</p>"],
+    "<p>delete đổi thành update đặt deletedAt. $allOperations thêm deletedAt bằng null cho findMany, findFirst, count, aggregate. Xoá bài 1.001: log cho thấy một câu UPDATE. Hàng vẫn còn, deletedAt được đặt.</p>"],
   [4, "What it hides — and what it does not",
     "<p>Reading the deleted post eight ways: findMany, findFirst and count hid it. findUnique, findUniqueOrThrow and groupBy still saw it because they were not in the list; an include from User and $queryRaw saw it because they never pass through the post hooks.</p>",
     "<p>Đọc bài đã xoá theo tám cách. findMany, findFirst, count: ẩn. findUnique, findUniqueOrThrow, groupBy: vẫn thấy, vì không có trong danh sách. include bài từ phía người dùng và $queryRaw: vẫn thấy, vì chúng không đi qua hook của bài.</p>"],

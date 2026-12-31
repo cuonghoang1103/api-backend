@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('os-17-5', 'Stretch: a mini container runtime in C', 'Mở rộng: mini container runtime bằng C', [
   [1, 'Stretch: a mini container runtime in C',
-    `<p>In Chapter 12 you built a container with forty lines of shell. This stretch project rebuilds it as a program in C — the kind of program Docker calls runc — so that every isolation a container has is a line of code you wrote and can point at.</p>`,
-    `<p>Ở Chương 12 bạn dựng một container bằng bốn mươi dòng shell. Dự án mở rộng này dựng lại nó thành một chương trình C — đúng loại chương trình mà Docker gọi là runc — để mọi lớp cách ly của một container là một dòng mã bạn viết và chỉ tay vào được.</p>`],
+    `<p>In Chapter 12 you built a container with 40 lines of shell. This stretch project rebuilds it as a program in C — the kind of program Docker calls runc — so that every isolation a container has is a line of code you wrote and can point at.</p>`,
+    `<p>Ở Chương 12 bạn dựng một container bằng 40 dòng shell. Dự án mở rộng này dựng lại nó thành một chương trình C — đúng loại chương trình mà Docker gọi là runc — để mọi lớp cách ly của một container là một dòng mã bạn viết và chỉ tay vào được.</p>`],
   [2, 'What you will get from this lesson',
     `<p>The steps a runtime performs and why their order matters, ten acceptance tests, the box seen from inside and from the host, and a pitfall that really happened while building this lesson.</p>`,
     `<p>Các bước một runtime thực hiện và vì sao thứ tự của chúng quan trọng, mười phép kiểm nghiệm thu, chiếc hộp nhìn từ bên trong và từ máy chủ, và một cái bẫy đã thật sự xảy ra khi dựng bài này.</p>`],

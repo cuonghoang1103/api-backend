@@ -3,8 +3,8 @@ import { walkMgo } from '../_slides.mjs';
 
 export default walkMgo('mgo-05-5', 'Optimizing pipelines, the 100 MB limit, $merge and $out', 'Tối ưu pipeline, giới hạn 100 MB, $merge và $out', [
   [1, 'Optimizing pipelines, the 100 MB limit, $merge and $out',
-    `<p>Lesson 5.5 brings aggregation pipelines to production scale. Every pipeline we ran earlier finished in milliseconds on 2,000 orders; here we test on one million orders in MongoDB 8.0 to see how plans, memory limits, materialized views and security hold up under real load.</p>`,
-    `<p>Bài 5.5 đưa các aggregation pipeline lên quy mô production. Những pipeline ta chạy trước giờ chỉ mất vài mili giây trên 2.000 đơn; ở bài này ta thử trên một triệu đơn với MongoDB 8.0 để xem kế hoạch truy vấn, giới hạn bộ nhớ, view vật chất hoá và bảo mật vận hành ra sao dưới tải thật.</p>`],
+    `<p>Lesson 5.5 brings aggregation pipelines to production scale. Every pipeline we ran earlier finished in milliseconds on 2,000 orders; here we test on 1 million orders in MongoDB 8.0 to see how plans, memory limits, materialized views and security hold up under real load.</p>`,
+    `<p>Bài 5.5 đưa các aggregation pipeline lên quy mô production. Những pipeline ta chạy trước giờ chỉ mất vài mili giây trên 2.000 đơn; ở bài này ta thử trên 1 triệu đơn với MongoDB 8.0 để xem kế hoạch truy vấn, giới hạn bộ nhớ, view vật chất hoá và bảo mật vận hành ra sao dưới tải thật.</p>`],
 
   [2, 'What you will get from this lesson',
     `<p>Four pillars for the whole lesson: reading execution plans with <code>explain('executionStats')</code>, understanding what the optimizer rewrites for you, respecting the 100 MB stage and 16 MB BSON document limits, and materializing plus securing pipelines in production.</p>`,
@@ -28,7 +28,7 @@ export default walkMgo('mgo-05-5', 'Optimizing pipelines, the 100 MB limit, $mer
 
   [7, 'Optimizer (2/2): $match after $group & $sort + $limit',
     `<p>A <code>$match</code> after <code>$group</code> on the grouping key <code>_id</code> is pushed down to the index (7 ms, 0 docs), whereas filtering on an accumulated sum <code>n &lt; 20000</code> must count all million rows first (328 ms). Meanwhile, <code>$sort</code> followed by <code>$limit</code> coalesces into a top-k scan — reading only 5 keys and 5 documents in 0 ms when indexed. Still, write <code>$match</code> early yourself and verify every plan.</p>`,
-    `<p>Một <code>$match</code> đứng sau <code>$group</code> mà lọc theo khoá nhóm <code>_id</code> sẽ được đẩy xuống dùng index (7 ms, 0 tài liệu), còn lọc theo giá trị tích luỹ <code>n &lt; 20000</code> buộc phải đếm hết một triệu dòng trước (328 ms). Trong khi đó, <code>$sort</code> nối tiếp bởi <code>$limit</code> được gộp thành truy vấn top-k — chỉ đọc 5 khoá và 5 tài liệu trong 0 ms khi có index. Dù vậy, hãy tự đặt <code>$match</code> lên đầu và kiểm tra bằng explain.</p>`],
+    `<p>Một <code>$match</code> đứng sau <code>$group</code> mà lọc theo khoá nhóm <code>_id</code> sẽ được đẩy xuống dùng index (7 ms, 0 tài liệu), còn lọc theo giá trị tích luỹ <code>n &lt; 20000</code> buộc phải đếm hết 1 triệu dòng trước (328 ms). Trong khi đó, <code>$sort</code> nối tiếp bởi <code>$limit</code> được gộp thành truy vấn top-k — chỉ đọc 5 khoá và 5 tài liệu trong 0 ms khi có index. Dù vậy, hãy tự đặt <code>$match</code> lên đầu và kiểm tra bằng explain.</p>`],
 
   [8, 'Four-step pipeline optimization rule',
     `<p>Keep this four-step checklist whenever you write a pipeline: filter first on stored indexed fields, shrink documents and row counts early with <code>$project</code> or <code>$group</code>, join late with <code>$lookup</code> after <code>$limit</code> on an indexed <code>foreignField</code>, and verify every hot-path pipeline with <code>explain('executionStats')</code>.</p>`,

@@ -3,7 +3,7 @@ import { walkSio } from '../_slides.mjs';
 
 export default walkSio('sio-03-1', "Rooms: the abstraction you actually need", "Room: abstraction bạn THẬT SỰ cần", [
   [1, "Rooms: the abstraction you actually need",
-    "<p>Lesson three point one: rooms, the abstraction you actually need. A room is a string tag on the server, and we measure it with four sockets and a real browser.</p>",
+    "<p>Lesson 3.1: rooms, the abstraction you actually need. A room is a string tag on the server, and we measure it with four sockets and a real browser.</p>",
     "<p>Bài 3.1: room, thứ bạn thật sự cần.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: a room is a string tag kept on the server; every socket is already in the room of its own sid; chaining to with two rooms is a union, each socket exactly once; there is no intersection operator; and the four room key patterns of this repo.</p>",

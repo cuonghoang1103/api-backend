@@ -3,8 +3,8 @@ import { walkAuth } from '../_slides.mjs';
 
 export default walkAuth('auth-07-2', 'TOTP from the inside, in thirty lines', 'TOTP nhìn từ bên trong, trong ba mươi dòng', [
   [1, 'TOTP from the inside, in thirty lines',
-    `<p>The six digits in your authenticator app are not magic and not a network call. They are HMAC(secret, the current 30-second window), truncated to six digits — RFC 6238 over RFC 4226, and about thirty lines.</p>`,
-    `<p>Sáu chữ số trong app xác thực của bạn không phải phép màu và không phải một lời gọi mạng. Chúng là HMAC(bí mật, cửa sổ 30 giây hiện tại), cắt còn sáu chữ số — RFC 6238 trên RFC 4226, và chừng ba mươi dòng.</p>`],
+    `<p>The six digits in your authenticator app are not magic and not a network call. They are HMAC(secret, the current 30-second window), truncated to six digits — RFC 6238 over RFC 4226, and about 30 lines.</p>`,
+    `<p>Sáu chữ số trong app xác thực của bạn không phải phép màu và không phải một lời gọi mạng. Chúng là HMAC(bí mật, cửa sổ 30 giây hiện tại), cắt còn sáu chữ số — RFC 6238 trên RFC 4226, và chừng 30 dòng.</p>`],
   [2, 'What you will take away from this lesson',
     `<p>Write HOTP (HMAC + dynamic truncation) and TOTP (counter = time ÷ 30) from scratch; check them against the RFC test vectors and otplib; and verify a code with a skew window.</p>`,
     `<p>Viết HOTP (HMAC + cắt động) và TOTP (counter = time ÷ 30) từ gốc; kiểm chúng với vector thử của RFC và otplib; và xác minh một mã với cửa sổ lệch.</p>`],

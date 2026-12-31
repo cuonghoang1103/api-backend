@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-06-8', 'Lab: turn a script into a tool', 'Lab: biến script thành công cụ', [
   [1, 'Lab: turn a script into a tool', 'Lab: biến script thành công cụ',
-    '<p>A colleague wrote it in ten minutes, and the office has used it for two years. On Friday he leaves. Two hours.</p>',
-    '<p>Một đồng nghiệp viết nó trong mười phút, và văn phòng đã dùng hai năm. Thứ Sáu anh ấy nghỉ việc. Bạn có hai tiếng.</p>'],
+    '<p>A colleague wrote it in 10 minutes, and the office has used it for two years. On Friday he leaves. Two hours.</p>',
+    '<p>Một đồng nghiệp viết nó trong 10 phút, và văn phòng đã dùng hai năm. Thứ Sáu anh ấy nghỉ việc. Bạn có hai tiếng.</p>'],
   [2, '⏸ What is wrong with it?', '⏸ Nó sai ở đâu?',
     '<p>Take a sheet of paper. Naming the mistakes of the old program is half of the new one.</p>',
     '<p>Lấy một tờ giấy. Gọi tên được lỗi của chương trình cũ là xong một nửa chương trình mới.</p>'],

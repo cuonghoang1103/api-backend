@@ -40,7 +40,7 @@ export default walkPg('pg-13-3', 'Full-text search: tsvector, tsquery and rankin
     `<p><code>ts_headline</code> đánh dấu mọi từ khớp — kể cả dạng khác của từ — bằng thẻ StartSel/StopSel của bạn và chọn được đoạn trích (MaxWords, MinWords, MaxFragments). Nó phân tích lại văn bản gốc, nên chỉ gọi trên các dòng bạn hiển thị.</p>`],
   [13, '200,000 articles, no index: Seq Scan',
     `<p>The table grows to 200,003 articles (40 MB); ten of them mention “wraparound”. Without an index PostgreSQL tests every stored tsvector: Seq Scan, 15.1 ms.</p>`,
-    `<p>Bảng nuôi lên 200.003 bài (40 MB); mười bài nhắc tới “wraparound”. Chưa có chỉ mục, PostgreSQL thử từng tsvector đã lưu: Seq Scan, 15,1 ms.</p>`],
+    `<p>Bảng nuôi lên 200.003 bài (40 MB); 10 bài nhắc tới “wraparound”. Chưa có chỉ mục, PostgreSQL thử từng tsvector đã lưu: Seq Scan, 15,1 ms.</p>`],
   [14, 'GIN on the tsvector: 15.1 ms → 0.057 ms',
     `<p>A GIN on <code>tsv</code> (built in 0.65 s, 13 MB) turns it into a Bitmap Index Scan reading 10 heap pages: 0.057 ms, about 265× faster. Same inverted index as 13.2, with lexemes as entries.</p>`,
     `<p>Một GIN trên <code>tsv</code> (dựng 0,65 giây, 13 MB) biến nó thành Bitmap Index Scan đọc 10 trang bảng: 0,057 ms, nhanh khoảng 265 lần. Vẫn là chỉ mục ngược của bài 13.2, mỗi mục là một lexeme.</p>`],

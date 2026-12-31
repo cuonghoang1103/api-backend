@@ -3,8 +3,8 @@ import { walkAic } from '../_slides.mjs';
 
 export default walkAic('aic-11-4', "One hour is enough", "Cursor, Copilot, OpenCode và các bạn: một giờ là đủ biết", [
   [1, "Cursor, Copilot, OpenCode …",
-    "<p>This week four friends recommended four different tools to me. Each one said that theirs is the best. Trying them all takes a month. Ignoring them all feels a bit sad. This lesson gives you a method: ten minutes to say no, one hour to know.</p>",
-    "<p>Tuần này bốn người bạn khuyên mình bốn công cụ khác nhau. Ai cũng bảo cái của mình là hay nhất. Thử hết thì mất cả tháng. Mà bỏ qua hết thì cũng hơi tiếc. Bài này cho bạn một cách: mười phút để loại, một giờ để biết.</p>"],
+    "<p>This week four friends recommended four different tools to me. Each one said that theirs is the best. Trying them all takes a month. Ignoring them all feels a bit sad. This lesson gives you a method: 10 minutes to say no, one hour to know.</p>",
+    "<p>Tuần này bốn người bạn khuyên mình bốn công cụ khác nhau. Ai cũng bảo cái của mình là hay nhất. Thử hết thì mất cả tháng. Mà bỏ qua hết thì cũng hơi tiếc. Bài này cho bạn một cách: 10 phút để loại, một giờ để biết.</p>"],
   [2, "Read on 30 December 2026",
     "<p>First: here I only read the official pages, I did not run any of these tools. And reading alone showed two things. The page of Cursor says that it is now Grok Build. And Gemini in the terminal no longer works with private accounts, since June. Two old guides just broke. So learn how to look it up, do not learn the names by heart.</p>",
     "<p>Nói trước: bài này mình chỉ đọc trang gốc, chưa chạy công cụ nào. Mà mới đọc thôi đã thấy hai chuyện. Trang của Cursor treo biển: giờ là Grok Build. Còn Gemini bản dòng lệnh thì tài khoản cá nhân không dùng được nữa, từ tháng sáu. Hai bài hướng dẫn cũ vừa hỏng. Nên học cách tra, đừng học thuộc tên.</p>"],
@@ -21,8 +21,8 @@ export default walkAic('aic-11-4', "One hour is enough", "Cursor, Copilot, OpenC
     "<p>Nobody has changed a line of this tool for seven months. The tutorial is full of praise. What do you think? Pause and guess. Be careful. A math library may be quiet for seven months. A tool that lives from models and stands still does not know the new models.</p>",
     "<p>Một công cụ đã bảy tháng không ai sửa dòng mã nào. Bài hướng dẫn thì khen hết lời. Bạn nghĩ gì? Coi chừng. Thư viện toán thì im bảy tháng cũng được. Công cụ sống nhờ mô hình mà đứng yên thì không biết mô hình mới.</p>"],
   [7, "One hour",
-    "<p>It passed the three questions? Give it one hour. Ten minutes to install, in a copy without real keys. Twenty-five minutes for a task you have already finished. Read the change, write down where it is better and where it is worse. Then decide: keep or remove. \"Maybe later\" means remove.</p>",
-    "<p>Qua được ba câu thì cho nó một giờ. Mười phút cài, trong một bản sao không có khoá thật. Hai mươi lăm phút làm một việc bạn đã làm xong rồi. Đọc bản sửa, ghi hơn chỗ nào, kém chỗ nào. Hết giờ thì quyết: giữ hay gỡ. Để xem đã, nghĩa là gỡ.</p>"],
+    "<p>It passed the three questions? Give it one hour. 10 minutes to install, in a copy without real keys. 25 minutes for a task you have already finished. Read the change, write down where it is better and where it is worse. Then decide: keep or remove. \"Maybe later\" means remove.</p>",
+    "<p>Qua được ba câu thì cho nó một giờ. 10 phút cài, trong một bản sao không có khoá thật. 25 phút làm một việc bạn đã làm xong rồi. Đọc bản sửa, ghi hơn chỗ nào, kém chỗ nào. Hết giờ thì quyết: giữ hay gỡ. Để xem đã, nghĩa là gỡ.</p>"],
   [8, "Which task do you test with?",
     "<p>Which task is best for the test? Pause and guess. One you have already done. You know the right answer and how long it takes. With a brand new task, everything it makes looks great.</p>",
     "<p>Thử bằng việc nào là hay nhất? Việc bạn đã làm rồi. Bạn biết đáp án đúng, biết nó mất bao lâu. Còn việc mới tinh thì cái gì nó làm ra bạn cũng thấy ghê.</p>"],

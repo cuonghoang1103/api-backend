@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-09-4', "Across the boundary: props must serialize", "Qua ranh giới: props phải serialize được", [
   [1, "Across the boundary: props must serialize",
-    "<p>Lesson nine point four: across the boundary, props must serialize. Props from a Server Component to a Client Component travel as data in the RSC payload. We measure what survives, the exact errors for what does not, and what quietly leaks.</p>",
+    "<p>Lesson 9.4: across the boundary, props must serialize. Props from a Server Component to a Client Component travel as data in the RSC payload. We measure what survives, the exact errors for what does not, and what quietly leaks.</p>",
     "<p>Bài 9.4: qua ranh giới, props phải serialize được. Mình đo thứ gì sống sót, lỗi chính xác cho thứ không qua, và thứ lặng lẽ bị lộ.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: why server-to-client props become data on the wire; measured — what survives, including Date, Map, Set, BigInt and JSX; the exact errors for a function, a class instance and a Symbol; two fixes for needing a function; and the quiet one — a whole database row ships every column.</p>",

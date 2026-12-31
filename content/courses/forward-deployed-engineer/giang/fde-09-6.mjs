@@ -25,7 +25,7 @@ export default walk('fde-09-6', 'The person who does not want to change', 'Ngư�
     '<p>Dòng thứ ba mới hay: đó là một lời xin cho nhanh hơn, và câu trả lời đúng là không, kèm lý do. Chị sẽ nể điều đó hơn ba lần gật đầu.</p>'],
   [8, 'Trap: the list of those who do not use it', 'Bẫy: danh sách ai chưa chịu dùng',
     '<p>One good answer: he signs ten reminders after changing them. Perhaps he adds a line, “please come with your daughter”, and this line is worth the whole project.</p>',
-    '<p>Một đáp án tốt: ông sửa mười tin tới khi dám ký tên. Có khi ông thêm một dòng, “nhớ đi cùng con gái”, và dòng đó đáng giá cả dự án.</p>'],
+    '<p>Một đáp án tốt: ông sửa 10 tin tới khi dám ký tên. Có khi ông thêm một dòng, “nhớ đi cùng con gái”, và dòng đó đáng giá cả dự án.</p>'],
   [9, 'Summary', 'Tóm tắt',
     '<p>Next: Lab 9.</p>',
     '<p>Bài tiếp: Lab 9.</p>'],

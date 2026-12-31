@@ -16,7 +16,7 @@ export default walkNgx('ngx-02-3', "Choosing a block also chooses which directiv
     "<p>Chỉ thị vô hướng như root, client_max_body_size: con không nói gì thì lấy của cha, con nói thì đè cho riêng nó. Chỉ thị mảng như add_header, proxy_set_header: con im lặng thì nhận cả danh sách, con có một mục là thay cả danh sách. Không trộn một nửa, và không có cảnh báo nào.</p>"],
   [5, "Trap: losing security headers on exactly one path",
     "<p>This is how sites lose security headers on exactly one path: four headers at the server level, then one Cache-Control line in the static location, and every static file loses all four. Nginx -t is happy and the response is 200.</p>",
-    "<p>Đây là cách các site mất header bảo mật. Bốn header ở tầng server, rồi ai đó thêm một dòng Cache-Control vào location static. Mọi tệp tĩnh mất cả bốn header bảo mật. nginx -t vui vẻ, phản hồi vẫn hai trăm. Chỉ kiểm bằng curl -I từng location mới thấy.</p>"],
+    "<p>Đây là cách các site mất header bảo mật. Bốn header ở tầng server, rồi ai đó thêm một dòng Cache-Control vào location static. Mọi tệp tĩnh mất cả bốn header bảo mật. nginx -t vui vẻ, phản hồi vẫn 200. Chỉ kiểm bằng curl -I từng location mới thấy.</p>"],
   [6, "The fix: one snippet, included everywhere",
     "<p>The fix: put the security headers in one snippet file and include it in every block that has its own add_header. /static/ includes it and gets all three plus Cache-Control; /quen/ forgot the include and gets only Cache-Control.</p>",
     "<p>Cách chữa: gom header bảo mật vào một tệp snippet, rồi include ở mọi khối có add_header của riêng nó. Đo thật: /static/ có include thì nhận đủ ba header cộng Cache-Control. /quen/ quên include thì chỉ còn Cache-Control.</p>"],

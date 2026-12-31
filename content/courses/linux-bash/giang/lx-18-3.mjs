@@ -36,6 +36,6 @@ export default walk('lx-18-3', 'Take a long command apart', 'Mổ một lệnh d
     '<p>One sentence for each line, and beside it "reads" or "writes". Do not run them. Done when you find the deleting line before you open the solution in the lesson.</p>',
     '<p>Mỗi dòng chốt bằng một câu, và ghi bên cạnh "đọc" hay "ghi". Đừng chạy chúng. Đạt khi bạn tự tìm ra dòng nào xoá mà chưa cần mở lời giải trong bài.</p>'],
   [12, 'Summary', 'Tóm tắt',
-    '<p>Reading takes time, and an AI asks thirty times a day. Lesson 18.4 gives you five questions for ten seconds.</p>',
-    '<p>Đọc thì tốn thời gian, mà AI hỏi ba mươi lần một ngày. Bài 18.4 cho bạn năm câu hỏi, mất mười giây.</p>'],
+    '<p>Reading takes time, and an AI asks 30 times a day. Lesson 18.4 gives you five questions for 10 seconds.</p>',
+    '<p>Đọc thì tốn thời gian, mà AI hỏi 30 lần một ngày. Bài 18.4 cho bạn năm câu hỏi, mất 10 giây.</p>'],
 ]);

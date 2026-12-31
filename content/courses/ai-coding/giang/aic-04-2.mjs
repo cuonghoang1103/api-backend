@@ -40,7 +40,7 @@ export default walkAic('aic-04-2', "Running an agent with nobody watching", "Ch�
     "<p>Vài lỗi hay gặp. Không đặt hạn giờ: một lượt bị treo có thể ngốn hết số phút của cả tháng. Lần đầu hỏng vì thiếu quyền, thế là mở hết quyền ra. Thêm đúng một quyền nó báo thiếu thôi. Chạy ở mỗi lần đẩy mã. Bắt đầu bằng bấm tay, xem tốn bao nhiêu, rồi hãy tự động.</p>"],
   [13, "Your turn",
     "<p>Exercises: a fifth gate for diffs over 200 lines; a gate that catches disabled lint; a manual, read-only workflow checked with actionlint.</p>",
-    "<p>Tới lượt bạn. Một, thêm cửa thứ năm: từ chối nếu bản sửa dài hơn hai trăm dòng. Hai, cho agent giả lén tắt lint, rồi viết cửa bắt được nó. Ba, viết một workflow chỉ bấm tay mới chạy, chỉ có quyền đọc. Kiểm bằng actionlint trước khi đẩy.</p>"],
+    "<p>Tới lượt bạn. Một, thêm cửa thứ năm: từ chối nếu bản sửa dài hơn 200 dòng. Hai, cho agent giả lén tắt lint, rồi viết cửa bắt được nó. Ba, viết một workflow chỉ bấm tay mới chạy, chỉ có quyền đọc. Kiểm bằng actionlint trước khi đẩy.</p>"],
   [14, "The gates never sleep",
     "<p>Collect full lines. Four gates. Your script runs the tests. The smallest rights in CI.</p>",
     "<p>Gói lại nhé. Gom đủ một dòng rồi mới đọc. Bốn cửa: thời gian, trạng thái, tệp, test. Test do script của bạn chạy. Trong CI, quyền nhỏ nhất. Bài sau, mình đòi kết quả mà máy kiểm được. Hẹn gặp bạn.</p>"],

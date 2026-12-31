@@ -19,7 +19,7 @@ export default walkAuth('auth-03-3', 'New session on every privilege change', 'P
     `<p>Phiên bản 0.3 huỷ mọi phiên mà request mang theo và tạo token mới ở mỗi lần đăng nhập. Hai dòng, và một id bị cài trở nên vô giá trị dù nó vào trình duyệt bằng đường nào.</p>`],
   [6, 'The same attack against v0.3',
     `<p>Against version 0.3 the planted id answers four hundred one after An signs in, and her tab shows her own account. Notice that before signing in she was looking at Bình's account: that is login CSRF.</p>`,
-    `<p>Với phiên bản 0.3, id bị cài trả bốn trăm lẻ một sau khi An đăng nhập, và tab của cô hiện đúng tài khoản của cô. Để ý trước khi đăng nhập cô đang xem tài khoản của Bình: đó là login CSRF.</p>`],
+    `<p>Với phiên bản 0.3, id bị cài trả 401 sau khi An đăng nhập, và tab của cô hiện đúng tài khoản của cô. Để ý trước khi đăng nhập cô đang xem tài khoản của Bình: đó là login CSRF.</p>`],
   [7, 'How a session gets planted',
     `<p>Sessions get planted through sibling subdomains, ids accepted from URLs, an XSS on another app, or a shared computer. The host prefix closes the first; regenerating the session defeats all of them.</p>`,
     `<p>Phiên bị cài qua subdomain anh em, id nhận từ URL, một XSS ở ứng dụng khác, hay một máy tính dùng chung. Tiền tố host chặn đường thứ nhất; tái sinh phiên đánh bại tất cả.</p>`],

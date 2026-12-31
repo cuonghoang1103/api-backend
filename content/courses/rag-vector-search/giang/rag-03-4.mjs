@@ -4,7 +4,7 @@ import { walk } from '../_slides.mjs';
 export default walk('rag-03-4', 'Sizing and maintaining a vector index', 'Định cỡ và bảo trì index vector', [
   [1, 'Sizing and maintaining a vector index', 'Định cỡ và bảo trì index vector',
     '<p>“Will it still work with a million passages?” Every meeting asks that. You can answer with a pencil, because here everything grows in a straight line. Only two things have to be tried: how much precision you can leave out, and how fast your computer is.</p>',
-    '<p>“Một triệu đoạn thì còn chạy nổi không?” là câu cuộc họp nào cũng hỏi. Bạn trả lời được bằng bút chì, vì mọi thứ ở đây tăng đều theo đường thẳng. Chỉ hai điều phải thử: bỏ bớt được bao nhiêu độ chính xác, và máy của bạn nhanh tới đâu.</p>'],
+    '<p>“1 triệu đoạn thì còn chạy nổi không?” là câu cuộc họp nào cũng hỏi. Bạn trả lời được bằng bút chì, vì mọi thứ ở đây tăng đều theo đường thẳng. Chỉ hai điều phải thử: bỏ bớt được bao nhiêu độ chính xác, và máy của bạn nhanh tới đâu.</p>'],
   [2, 'Space: with a pencil', 'Chỗ chứa: tính bằng bút chì',
     '<p>Rows times numbers times four bytes, and the index once more.</p>',
     '<p>Số dòng nhân số chiều nhân bốn byte, rồi cộng thêm index.</p>'],

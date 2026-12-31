@@ -28,5 +28,5 @@ export default walkAuth('auth-lab-5', 'LabFlow ID’s refresh-token layer', 'L�
     `<p>Đánh dấu token được trình đã dùng và ghi lại cái thay nó. Trên một token đã dùng, kiểm cửa sổ ân hạn trước khi hô trộm. Thu hồi cả họ khi tái dùng. Gộp query thiết bị theo họ, không theo token.</p>`],
   [9, 'Checklist before you submit',
     `<p>Score at least seven out of ten twice in a row; a reused token revokes the family; the race within grace returns one shared token; tokens are stored as digests; and you can explain T3 and T4 in your own words.</p>`,
-    `<p>Đạt ít nhất bảy trên mười hai lần liên tiếp; một token tái dùng thu hồi họ; cuộc đua trong ân hạn trả một token chung; token lưu dạng digest; và bạn giải thích được T3 và T4 bằng lời của mình.</p>`],
+    `<p>Đạt ít nhất 7 trên 12 lần liên tiếp; một token tái dùng thu hồi họ; cuộc đua trong ân hạn trả một token chung; token lưu dạng digest; và bạn giải thích được T3 và T4 bằng lời của mình.</p>`],
 ]);

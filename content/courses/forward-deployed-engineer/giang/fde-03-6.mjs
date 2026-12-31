@@ -6,7 +6,7 @@ export default walk('fde-03-6', 'Personal data in your hands', 'Dữ liệu cá 
     '<p>On your laptop there are names, phone numbers, districts and what people paid. None of it is yours. Today the practical half. The law comes in Chapter 11.</p>',
     '<p>Trong máy bạn có tên người, số điện thoại, quận huyện, số tiền họ trả. Không có gì là của bạn. Hôm nay là nửa thực hành. Phần luật ở Chương 11.</p>'],
   [2, 'The cloakroom', 'Quầy gửi đồ',
-    '<p>Good test data works like this ticket. Keep the picture, we build it in ten minutes.</p>',
+    '<p>Good test data works like this ticket. Keep the picture, we build it in 10 minutes.</p>',
     '<p>Dữ liệu thử tốt cũng như tấm thẻ này. Nhớ hình đó nhé, lát nữa mình tự làm một cái.</p>'],
   [3, 'First question: do I need it at all?', 'Câu hỏi đầu tiên: có cần không đã?',
     '<p>The receiver’s name is free to take and "might be useful one day". That is exactly how companies end up in the news.</p>',

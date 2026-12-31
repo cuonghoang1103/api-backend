@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-11-5', "Intercepting routes: the modal pattern", "Intercepting route: mẫu modal", [
   [1, "Intercepting routes: the modal pattern",
-    "<p>Lesson eleven point five: intercepting routes, the modal pattern. Click a photo in a feed and it opens in a modal, while the address bar shows the photo's own URL; load that URL directly and you get the full page. We measure the lesson's folder tree, which fails to build on Next.js sixteen, the tree that works, and how to close the modal correctly.</p>",
+    "<p>Lesson 11.5: intercepting routes, the modal pattern. Click a photo in a feed and it opens in a modal, while the address bar shows the photo's own URL; load that URL directly and you get the full page. We measure the lesson's folder tree, which fails to build on Next.js 16, the tree that works, and how to close the modal correctly.</p>",
     "<p>Bài 11.5: intercepting route, tức route chặn, mẫu modal. Có một bất ngờ: cây thư mục của bài không build được trên Next.js 16.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: one URL, two presentations; the lesson's folder tree does not build, because the dot marker is relative; the tree that works, with a modal slot, a double-dot interceptor and the real page; closing — local state leaves the URL behind, router dot back does not; and how cuongthai dot com does its comment modal today.</p>",
@@ -12,7 +12,7 @@ export default walkNxj('nxj-11-5', "Intercepting routes: the modal pattern", "In
     "<p>One URL, two presentations. A soft navigation — clicking a link inside the app — is intercepted: the photo renders over the feed, and the address bar shows slash photo slash one. A hard load — a refresh or a shared link — is not intercepted: Next serves the real, full page.</p>",
     "<p>Điều hướng mềm, tức bấm Link bên trong ứng dụng, thì bị chặn thành modal. Điều hướng cứng thì không, Next.js trả trang thật.</p>"],
   [4, "The lesson's tree, built: Next.js 16 says no",
-    "<p>The lesson's tree, built on Next.js sixteen: the build fails — interception routes must have a canonical route, expected slash feed2 slash photo slash id. A dot in parentheses means the same level as this folder, so inside feed it intercepts slash feed slash photo, which does not exist. To reach slash photo from feed, go one level up with two dots.</p>",
+    "<p>The lesson's tree, built on Next.js 16: the build fails — interception routes must have a canonical route, expected slash feed2 slash photo slash id. A dot in parentheses means the same level as this folder, so inside feed it intercepts slash feed slash photo, which does not exist. To reach slash photo from feed, go one level up with two dots.</p>",
     "<p>Luật mà lỗi này ép: route chặn nào cũng phải có một trang thật ở đúng URL nó chặn, để tải cứng và liên kết chia sẻ còn chỗ đến.</p>"],
   [5, "The tree that works — measured",
     "<p>The tree that works. The feed layout renders children and a modal slot; the slot has a default returning null; the interceptor lives at feed slash at-modal slash double-dot photo; and the real photo page stays where it is. The build lists the interceptor as its own dynamic route.</p>",

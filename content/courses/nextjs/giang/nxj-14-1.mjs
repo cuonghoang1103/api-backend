@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-14-1', "Two kinds of state (and the mistake of mixing them)", "Hai loại state (và cái sai khi trộn lẫn)", [
   [1, "Two kinds of state (and the mistake of mixing them)",
-    "<p>Lesson fourteen point one: two kinds of state, and the mistake of mixing them. State you own on the client, and server state you only hold a copy of — measured on a real page where two copies of the same list disagree.</p>",
+    "<p>Lesson 14.1: two kinds of state, and the mistake of mixing them. State you own on the client, and server state you only hold a copy of — measured on a real page where two copies of the same list disagree.</p>",
     "<p>Bài 14.1: hai loại state, và cái sai khi trộn lẫn. Mọi con số trong bài đo trên một trang thật, chạy bằng next start và Chromium.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: client state, owned by the browser; server state, a copy that can be stale; the classic mistake of server data in useState, with two copies that disagree, measured; what a client-fetched page sends in its HTML; and the toolbox for this chapter.</p>",
@@ -30,8 +30,8 @@ export default walkNxj('nxj-14-1', "Two kinds of state (and the mistake of mixin
     "<p>The toolbox for this chapter: Server Components for initial page data; TanStack Query for server data fetched on the client; Zustand for global client UI state; Context for slow app-wide values and the URL for shareable view state. The skill is matching the kind of state to the tool.</p>",
     "<p>Bộ công cụ của chương. Server Component cho dữ liệu ban đầu. TanStack Query khi trình duyệt buộc phải tự lấy dữ liệu máy chủ. Zustand cho state giao diện dùng chung. Context cho giá trị đổi chậm, và URL cho bộ lọc muốn chia sẻ được. Kỹ năng là ghép đúng loại với đúng công cụ.</p>"],
   [10, "cuongthai.com: both kinds, and one store holding the wrong kind",
-    "<p>cuongthai.com uses both: thirty-two files use Zustand stores and three hundred twenty-three use TanStack Query. And one store holds the wrong kind: productStore keeps the product list, which is server data, in a Zustand store, starts from mock data and persists it to localStorage, so each visitor carries a copy until fetchProducts replaces it.</p>",
-    "<p>Trên cuongthai.com, ba mươi hai tệp dùng Zustand, ba trăm hai mươi ba tệp dùng TanStack Query. Và có một store giữ nhầm loại: productStore giữ danh sách sản phẩm, bắt đầu từ dữ liệu giả, lưu vào localStorage. Mỗi người xem mang một bản sao riêng.</p>"],
+    "<p>cuongthai.com uses both: 32 files use Zustand stores and 323 use TanStack Query. And one store holds the wrong kind: productStore keeps the product list, which is server data, in a Zustand store, starts from mock data and persists it to localStorage, so each visitor carries a copy until fetchProducts replaces it.</p>",
+    "<p>Trên cuongthai.com, 32 tệp dùng Zustand, 323 tệp dùng TanStack Query. Và có một store giữ nhầm loại: productStore giữ danh sách sản phẩm, bắt đầu từ dữ liệu giả, lưu vào localStorage. Mỗi người xem mang một bản sao riêng.</p>"],
   [11, "Key terms of this lesson",
     "<p>Key terms: client state; server state; source of truth; staleness; ownership; the mixing mistake; never array, from useState with an empty array; and the cache problem.</p>",
     "<p>Thuật ngữ: state client, state máy chủ, nguồn sự thật, độ cũ, quyền sở hữu, lỗi trộn lẫn, mảng never, và bài toán cache.</p>"],

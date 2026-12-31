@@ -19,7 +19,7 @@ export default walk('rag-03-5', 'Dedicated vector databases: Qdrant, Milvus, Wea
     '<p>Một ngày thử bằng câu hỏi của mình đáng giá hơn mọi biểu đồ.</p>'],
   [6, 'Practice, 40 minutes: three places ask you', 'Thực hành, 40 phút: ba nơi hỏi ý bạn',
     '<p>What would make you change your mind? A hundred times as many questions; the result of the trial; a second person who wants to write.</p>',
-    '<p>Điều gì làm bạn đổi ý? Số câu hỏi gấp một trăm lần; kết quả của phép thử; có người thứ hai muốn ghi vào đó.</p>'],
+    '<p>Điều gì làm bạn đổi ý? Số câu hỏi gấp 100 lần; kết quả của phép thử; có người thứ hai muốn ghi vào đó.</p>'],
   [7, 'Summary', 'Tóm tắt',
     '<p>Next, the lab: a search that proves itself.</p>',
     '<p>Tiếp theo là lab: một cách tìm tự chứng minh được.</p>'],

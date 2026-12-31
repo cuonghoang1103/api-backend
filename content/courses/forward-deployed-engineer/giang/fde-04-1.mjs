@@ -7,7 +7,7 @@ export default walk('fde-04-1', 'An API with an old manual', 'Một API có tài
     '<p>Mỗi ngày chị Tâm gõ tay chừng 151 phiếu thu. Anh Dũng hỏi: chương trình của em nhập luôn được không? Anh Khoa gửi tài liệu, kèm đúng câu anh nói lúc phỏng vấn: nó cũ lắm.</p>'],
   [2, 'The address on an old card', 'Địa chỉ trên tấm thiệp cũ',
     '<p>Nobody lied when they wrote the card. It is only ten years old.</p>',
-    '<p>Lúc viết tấm thiệp không ai nói dối cả. Chỉ là nó đã mười năm tuổi.</p>'],
+    '<p>Lúc viết tấm thiệp không ai nói dối cả. Chỉ là nó đã 10 năm tuổi.</p>'],
   [3, 'What the manual promises', 'Tài liệu hứa những gì',
     '<p>The fields mean: order code, amount, date, note. A stand-in for this accounting program is in the customer folder, so you can break it as often as you like.</p>',
     '<p>Trong bộ hồ sơ khách có một phần mềm kế toán đóng thế, bạn làm hỏng bao nhiêu lần tuỳ thích.</p>'],

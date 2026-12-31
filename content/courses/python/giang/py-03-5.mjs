@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-03-5', 'Lab: reconcile two exports that disagree', 'Lab: đối chiếu hai bản xuất không khớp nhau', [
   [1, 'Lab: two exports that disagree', 'Lab: hai bản xuất không khớp nhau',
-    '<p>Every company compares lists, and most of them still do it by eye in Excel. You need a dict, a set, a comprehension and one grouping. Sixty minutes.</p>',
-    '<p>Đối chiếu là việc cơm bữa ở mọi công ty, và phần lớn vẫn đang được dò bằng mắt trong Excel. Bạn sẽ cần dict, set, comprehension và một phép gom nhóm. Sáu mươi phút.</p>'],
+    '<p>Every company compares lists, and most of them still do it by eye in Excel. You need a dict, a set, a comprehension and one grouping. 60 minutes.</p>',
+    '<p>Đối chiếu là việc cơm bữa ở mọi công ty, và phần lớn vẫn đang được dò bằng mắt trong Excel. Bạn sẽ cần dict, set, comprehension và một phép gom nhóm. 60 phút.</p>'],
   [2, 'The two lists', 'Hai danh sách',
     '<p>Both sides are honest people who typed quickly. Take two minutes and look for the differences with your own eyes. After that you know what the program has to forgive, and what it must not.</p>',
     '<p>Hai bên đều là người thật thà gõ vội. Hãy dành hai phút tìm chỗ khác nhau bằng mắt. Sau đó bạn sẽ biết chương trình phải bỏ qua điều gì, và không được bỏ qua điều gì.</p>'],

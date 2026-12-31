@@ -3,8 +3,8 @@ import { walkAic } from '../_slides.mjs';
 
 export default walkAic('aic-09-3', "Capstone: the bug that 28 green tests missed", "Dự án cuối: lỗi mà 28 test xanh không thấy", [
   [1, "Front door locked. Window wide open.",
-    "<p>The front door is locked twice and the back window is open. Twenty-eight green tests can give the same feeling.</p>",
-    "<p>Chào bạn. Đi chơi xa: khoá cửa chính hai lần, giật thử ba lần. Yên tâm lên đường. Cửa sổ sau nhà thì mở toang. Hai mươi tám test xanh cũng dễ cho mình cảm giác đó. Hôm nay dựng một cổng kiểm tự động, rồi đi vòng quanh nhà tìm cái cửa sổ.</p>"],
+    "<p>The front door is locked twice and the back window is open. 28 green tests can give the same feeling.</p>",
+    "<p>Chào bạn. Đi chơi xa: khoá cửa chính hai lần, giật thử ba lần. Yên tâm lên đường. Cửa sổ sau nhà thì mở toang. 28 test xanh cũng dễ cho mình cảm giác đó. Hôm nay dựng một cổng kiểm tự động, rồi đi vòng quanh nhà tìm cái cửa sổ.</p>"],
   [2, "One command, four checks",
     "<p>The gate is one command with four checks: acceptance tests untouched, no new packages, tests in three time zones, no secrets in the history.</p>",
     "<p>Cổng là một lệnh, dừng ở bước hỏng đầu tiên. Test nghiệm thu còn nguyên không. Có thêm gói không. Test ở ba múi giờ. Có lộ khoá không. Mỗi bước chặn đúng một chuyện mình đã gặp trong khoá. Chạy trên máy được, trên máy tự động cũng đúng lệnh đó.</p>"],
@@ -13,7 +13,7 @@ export default walkAic('aic-09-3', "Capstone: the bug that 28 green tests missed
     "<p>Cổng chưa bao giờ báo hỏng thì chưa đáng tin. Thử lén bỏ một trường hợp khỏi test nghiệm thu: cổng dừng ngay bước một, chỉ đúng tên tệp. Nhớ thử từng bước một lần. Chuông báo cháy cũng vậy, phải bấm thử, chứ đợi cháy mới biết hết pin thì muộn.</p>"],
   [4, "No start, no end. The answer?",
     "<p>We send a booking without hours. Neither the spec nor the tests mention it. The answer is 201: a booking with no time was saved.</p>",
-    "<p>Giờ thử phá. Gửi yêu cầu đặt phòng mà quên không ghi giờ. Đặc tả không nhắc, hai mươi tám test cũng không. Máy trả gì? Câu ba, đặt thành công! Lưu hẳn một lịch không có giờ. Đấy, cửa sổ đấy.</p>"],
+    "<p>Giờ thử phá. Gửi yêu cầu đặt phòng mà quên không ghi giờ. Đặc tả không nhắc, 28 test cũng không. Máy trả gì? Câu ba, đặt thành công! Lưu hẳn một lịch không có giờ. Đấy, cửa sổ đấy.</p>"],
   [5, "Why the check stayed silent",
     "<p>Comparing missing values gives false, and so does comparing NaN. A check written as “if wrong, complain” stays silent. The bug was there before the agent.</p>",
     "<p>Vì sao phép kiểm giờ không kêu? So sánh với thứ không có thì luôn ra sai. Trừ hai thứ không có thì ra không phải số, so tiếp vẫn ra sai. Phép kiểm viết kiểu: nếu sai thì báo, gặp vậy là im luôn. Lỗi này có từ trước khi agent đụng vào. Ai cũng mặc định là: giờ thì phải có chứ.</p>"],
@@ -31,7 +31,7 @@ export default walkAic('aic-09-3', "Capstone: the bug that 28 green tests missed
     "<p>Rà bảo mật thì trả lời bằng bằng chứng. Ai gọi được? Người đã đăng nhập, có test. Đặt hộ tên người khác? Không, tên lấy từ phiên. Một lần gọi tạo tối đa mấy lịch? Mười. Báo vướng thì có lộ ai đang giữ phòng không? Không, chỉ có ngày.</p>"],
   [10, "Count your minutes too",
     "<p>Example numbers from the lesson: 59 minutes for the agent, 44 for you, not counting the spec. Ask what you will change in the next ticket.</p>",
-    "<p>Cuối cùng, đo. Số ví dụ trong bài: máy làm năm mươi chín phút, bạn đọc và kiểm bốn mươi bốn phút, chưa kể viết đặc tả. Khoe agent viết xong trong một giờ là bỏ quên gần nửa công việc. Hỏi câu này thôi: lần tới mình đổi gì trong phiếu?</p>"],
+    "<p>Cuối cùng, đo. Số ví dụ trong bài: máy làm 59 phút, bạn đọc và kiểm 44 phút, chưa kể viết đặc tả. Khoe agent viết xong trong một giờ là bỏ quên gần nửa công việc. Hỏi câu này thôi: lần tới mình đổi gì trong phiếu?</p>"],
   [11, "Your turn",
     "<p>Another window is open: a booking without a room. Exercises: a red test and a fix; four more breaks, one in the old path; a gate step that rejects skipped tests.</p>",
     "<p>Tới lượt bạn. Vẫn còn một cửa sổ nữa: gửi thiếu tên phòng, vẫn đặt được. Một, viết test đỏ trước, rồi sửa. Gợi ý: chuỗi rỗng, hay chuỗi toàn dấu cách, thì sao? Hai, thêm bốn chỗ làm hỏng, trong đó có một chỗ ở đường cũ. Ba, thêm một bước vào cổng: báo hỏng nếu có test bị bỏ qua.</p>"],

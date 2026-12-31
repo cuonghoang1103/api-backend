@@ -4,7 +4,7 @@ import { walk } from '../_slides.mjs';
 export default walk('rag-03-6', 'Lab: the collection in PostgreSQL, with tests', 'Lab: kho nằm trong PostgreSQL, có test', [
   [1, 'Lab: the collection in PostgreSQL, with tests', 'Lab: kho nằm trong PostgreSQL, có test',
     '<p>The search is now ten lines of SQL. Ten lines are changed quickly, by you in March or by a colleague in May. In this lab you write down what must always be true, so that a machine checks it and not somebody’s memory.</p>',
-    '<p>Cách tìm giờ nằm trong mười dòng SQL. Mười dòng thì sửa nhanh lắm, bạn sửa vào tháng Ba hay đồng nghiệp sửa vào tháng Năm. Lab này viết ra những điều phải luôn đúng, để máy kiểm chứ không phải trí nhớ của ai đó.</p>'],
+    '<p>Cách tìm giờ nằm trong 10 dòng SQL. 10 dòng thì sửa nhanh lắm, bạn sửa vào tháng Ba hay đồng nghiệp sửa vào tháng Năm. Lab này viết ra những điều phải luôn đúng, để máy kiểm chứ không phải trí nhớ của ai đó.</p>'],
   [2, 'What must always be true', 'Những điều phải luôn đúng',
     '<p>Two independent ways to the same result are the best test of a search.</p>',
     '<p>Hai cách độc lập ra cùng một kết quả là phép thử tốt nhất cho việc tìm.</p>'],

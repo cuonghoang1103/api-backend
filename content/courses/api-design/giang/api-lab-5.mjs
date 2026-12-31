@@ -19,5 +19,5 @@ export default walkApi('api-lab-5', "Lab 5 — Reporting that survives the basem
     `<p>Lần đầu hỏng vì lỗi mạng, lần thử lại nhận iss_1 dưới dạng phát lại, và danh sách có một báo hỏng. Ba báo hỏng nữa cho hai lần 201 và một 429, vì báo hỏng đầu đã dùng một token còn lần phát lại thì miễn phí. Xử lý với v1 thành công, lần nữa với v1 nhận 412, và If-None-Match v2 nhận 304.</p>`],
   [6, "Rubric",
     `<p>Ten points, pass at seven: three for exactly one issue, two for the limit and headers, two for ETag and 412, one for 304, one for the client and one for an honest transcript. Stretch goals: shared storage for keys and buckets, and a client that reads RateLimit.</p>`,
-    `<p>Mười điểm, đạt ở bảy: ba cho đúng một báo hỏng, hai cho giới hạn và header, hai cho ETag và 412, một cho 304, một cho client và một cho transcript trung thực. Nâng cao: nơi lưu dùng chung cho khoá và xô, và client đọc RateLimit.</p>`],
+    `<p>10 điểm, đạt ở bảy: ba cho đúng một báo hỏng, hai cho giới hạn và header, hai cho ETag và 412, một cho 304, một cho client và một cho transcript trung thực. Nâng cao: nơi lưu dùng chung cho khoá và xô, và client đọc RateLimit.</p>`],
 ]);

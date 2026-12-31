@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-08-3', "Nested layouts: shared UI that survives navigation", "Layout lồng: UI dùng chung, giữ nguyên khi chuyển trang", [
   [1, "Nested layouts",
-    "<p>Lesson eight point three: nested layouts — shared UI that wraps a part of the app and survives navigation. We measure exactly what stays, what resets, and what the server renders again.</p>",
+    "<p>Lesson 8.3: nested layouts — shared UI that wraps a part of the app and survives navigation. We measure exactly what stays, what resets, and what the server renders again.</p>",
     "<p>Bài 8.3: layout lồng, giao diện dùng chung đứng yên khi chuyển trang. Mình đo xem cái gì giữ, cái gì mất, và máy chủ render lại những gì.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: the shape of a layout; nested layouts follow folders; the key behaviour, measured — a layout does not remount on Link navigation; template, the sibling that does remount; and two pitfalls: route params in a layout, and a comment that appears on the page.</p>",
@@ -24,8 +24,8 @@ export default walkNxj('nxj-08-3', "Nested layouts: shared UI that survives navi
     "<p>The contrast: a plain anchor tag to the same URL. The browser loads a new document, the whole app restarts and every layout mounts again. The layout counter went from three back to zero and its mount count rose to two. That is why internal links go through Link — the next lesson — and plain anchors are for external sites.</p>",
     "<p>Thẻ a thường thì trình duyệt tải hẳn một tài liệu mới. Cả ứng dụng khởi động lại, mọi layout gắn lại, state trong bộ nhớ mất hết. Vì thế bên trong ứng dụng, liên kết nội bộ đi qua Link, học ở bài sau. Thẻ a thường để dành cho trang web bên ngoài.</p>"],
   [8, "layout vs template",
-    "<p>Layout versus template. A template looks exactly like a layout — it receives children — but it remounts on every navigation. Measured: the template counter went from two to zero and its mount count rose by one each time. Use it only when you really want a fresh instance per page, such as replaying an enter animation. Ninety-nine times in a hundred you want a layout.</p>",
-    "<p>Template trông y như layout, cũng nhận children, nhưng gắn lại ở mỗi lần chuyển trang. Đo thật: bộ đếm template từ hai về không. Chỉ dùng template khi bạn thật sự muốn một bản mới mỗi lần, như chạy lại hiệu ứng vào trang. Chín mươi chín trên một trăm lần, bạn cần layout.</p>"],
+    "<p>Layout versus template. A template looks exactly like a layout — it receives children — but it remounts on every navigation. Measured: the template counter went from two to zero and its mount count rose by one each time. Use it only when you really want a fresh instance per page, such as replaying an enter animation. 99 times in a hundred you want a layout.</p>",
+    "<p>Template trông y như layout, cũng nhận children, nhưng gắn lại ở mỗi lần chuyển trang. Đo thật: bộ đếm template từ hai về 0. Chỉ dùng template khi bạn thật sự muốn một bản mới mỗi lần, như chạy lại hiệu ứng vào trang. 99 trên 100 lần, bạn cần layout.</p>"],
   [9, "Measured: on navigation the server renders only the page",
     "<p>What does the server do on navigation? The layout and page both log when they render. Load slash sp slash one: both render. Click a Link to sp two: the server log gains only the page line. On screen the layout's render time is unchanged, the page's time is new — and a small client component using usePathname did update to slash sp slash two.</p>",
     "<p>Tóm lại: khi chuyển trang trong cùng một layout, máy chủ chỉ render đoạn đã đổi. Layout không chạy lại.</p>"],

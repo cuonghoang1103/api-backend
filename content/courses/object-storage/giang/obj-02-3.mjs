@@ -3,7 +3,7 @@ import { walkObj } from '../_slides.mjs';
 
 export default walkObj('obj-02-3', "2.3 — Access keys and rotation", "2.3 — Access key và rotation", [
   [1, "Access keys and rotation",
-    "<p>Lesson two point three: access keys and rotation. One token per workload, a rotation with overlap, and where a key must never land, run on MinIO and checked in this repo.</p>",
+    "<p>Lesson 2.3: access keys and rotation. One token per workload, a rotation with overlap, and where a key must never land, run on MinIO and checked in this repo.</p>",
     "<p>Bài 2.3: access key và việc xoay khoá. Chạy thật trên MinIO, và kiểm ngay trong kho này.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Takeaways: what an R2 API token is; one token per workload, measured as a matrix; rotation with overlap; the rotation this repo can really do; and four places a key must never land.</p>",
@@ -15,7 +15,7 @@ export default walkObj('obj-02-3', "2.3 — Access keys and rotation", "2.3 — 
     "<p>One token per workload, measured. The backend token writes and reads only the media bucket; the worker token only reads analytics. Every other cell is AccessDenied. A leaked worker key exposes analytics logs and nothing else.</p>",
     "<p>Mình tạo hai token. Token của backend chỉ được ghi và đọc bucket media. Token của worker chỉ được đọc bucket analytics. Thử bốn việc với mỗi token. Ngoài đúng phạm vi của nó, ô nào cũng là access denied.</p>"],
   [5, "Rotation with overlap — measured",
-    "<p>Rotation with overlap, measured. A new token with the same policy; during the overlap both keys can PUT. Then the old one is revoked: it gets four oh three, InvalidAccessKeyId, and the new one keeps working.</p>",
+    "<p>Rotation with overlap, measured. A new token with the same policy; during the overlap both keys can PUT. Then the old one is revoked: it gets 403, InvalidAccessKeyId, and the new one keeps working.</p>",
     "<p>Bốn bước: tạo khoá mới, triển khai, kiểm, rồi mới thu hồi khoá cũ. Giữa bước hai và bước bốn, hai khoá cùng hợp lệ, nên không request nào đang chạy bị rớt.</p>"],
   [6, "The rotation this repo can really do",
     "<p>The rotation this repo can really do. It reads exactly one key pair, so: create the new token, replace the two values in the server env file, recreate the backend so it reads them, verify, then revoke the old token. The old text's underscore-NEW variables are read by nothing.</p>",
@@ -24,12 +24,12 @@ export default walkObj('obj-02-3', "2.3 — Access keys and rotation", "2.3 — 
     "<p>Four places a key must never land, audited in the repo: the env file is git-ignored and never tracked; the frontend reads no R2 key; the Dockerfiles do not copy the env file; and the access log redacts token query values.</p>",
     "<p>Bốn chỗ khoá không bao giờ được nằm: lịch sử git, gói mã frontend, ảnh Docker, và log. Kiểm kho này: tệp môi trường bị gitignore chặn, git không theo dõi tệp nào. Frontend không đọc khoá R2. Dockerfile không chép tệp môi trường. Còn log truy cập thì che giá trị token trong URL trước khi ghi.</p>"],
   [8, "Two findings while auditing — fixed the same day",
-    "<p>Two findings while auditing, both fixed the same day. A batch delete returned two hundred although one key was denied and is still there: S3 reports it only in the Errors list, which the repo now reads. And the frontend no longer falls back to the API endpoint.</p>",
-    "<p>Trong lúc kiểm, mình tìm ra hai điều. Một token chỉ được xoá thư mục ảnh, xoá một lượt hai key. Kết quả hai trăm, nhưng một key bị từ chối và vẫn còn đó. S3 chỉ báo trong danh sách lỗi, và kho đã sửa ngay trong ngày để đọc nó. Thứ hai, frontend từng lùi về API endpoint khi thiếu biến URL công khai, đúng cái bẫy bài 1.1. Cũng đã sửa sang tên miền CDN.</p>"],
+    "<p>Two findings while auditing, both fixed the same day. A batch delete returned 200 although one key was denied and is still there: S3 reports it only in the Errors list, which the repo now reads. And the frontend no longer falls back to the API endpoint.</p>",
+    "<p>Trong lúc kiểm, mình tìm ra hai điều. Một token chỉ được xoá thư mục ảnh, xoá một lượt hai key. Kết quả 200, nhưng một key bị từ chối và vẫn còn đó. S3 chỉ báo trong danh sách lỗi, và kho đã sửa ngay trong ngày để đọc nó. Thứ hai, frontend từng lùi về API endpoint khi thiếu biến URL công khai, đúng cái bẫy bài 1.1. Cũng đã sửa sang tên miền CDN.</p>"],
   [9, "Key terms of this lesson",
     "<p>Key terms: R2 API token, scope, per-workload token, blast radius, rotation, overlap window, InvalidAccessKeyId, and redaction.</p>",
     "<p>Thuật ngữ: API token của R2, phạm vi, mỗi việc một token, và blast radius. Xoay khoá, cửa sổ chồng lấn, lỗi invalid access key ID, và che bí mật trong log.</p>"],
   [10, "Your turn — and what to keep",
     "<p>Your turn: build the permission matrix on MinIO, rotate a key with overlap, write a runbook with the real variable names, and audit the four places.</p>",
-    "<p>Tới lượt bạn: trên MinIO tạo hai user với hai chính sách hẹp, điền bảng quyền. Rồi xoay khoá có chồng lấn và đọc lỗi bốn trăm lẻ ba. Viết quy trình xoay cho dự án của bạn với đúng tên biến mà mã đọc, và kiểm bốn chỗ khoá không được nằm. Tóm lại: token không tự hết hạn, mỗi việc một token hẹp nhất, xoay theo bốn bước có chồng lấn, và khoá không vào git, gói mã, ảnh hay log. Bạn mở Code Lab Object Storage, mô đun bảo mật và phân quyền, luyện cho chắc. Hết Chương 2, chương sau là ba loại URL.</p>"],
+    "<p>Tới lượt bạn: trên MinIO tạo hai user với hai chính sách hẹp, điền bảng quyền. Rồi xoay khoá có chồng lấn và đọc lỗi 403. Viết quy trình xoay cho dự án của bạn với đúng tên biến mà mã đọc, và kiểm bốn chỗ khoá không được nằm. Tóm lại: token không tự hết hạn, mỗi việc một token hẹp nhất, xoay theo bốn bước có chồng lấn, và khoá không vào git, gói mã, ảnh hay log. Bạn mở Code Lab Object Storage, mô đun bảo mật và phân quyền, luyện cho chắc. Hết Chương 2, chương sau là ba loại URL.</p>"],
 ]);

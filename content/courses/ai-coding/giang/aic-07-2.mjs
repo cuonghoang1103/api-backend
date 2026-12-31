@@ -10,7 +10,7 @@ export default walkAic('aic-07-2', "The right context, just enough", "Đưa đú
     "<p>Câu yếu: thêm giới hạn hai lịch mỗi ngày. Nó phải mở cả repo mà đoán. Câu tốt có bốn điểm bám. Sửa ở đâu. Lấy dữ liệu ở đâu. Làm theo mẫu nào. Test đặt ở đâu. Điểm thứ ba hay bị quên nhất, mà lại đáng giá nhất.</p>"],
   [3, "Follow the imports",
     "<p>Start from the file and follow its imports. The small script collects the file, everything it uses and the tests that mention it: 722 of 3,800 bytes, less than a fifth.</p>",
-    "<p>Không biết tệp nào liên quan? Đi theo import. Script nhỏ trong bài lấy tệp cần sửa, mọi tệp nó dùng tới, và test có nhắc tới nó. Kết quả: bảy trăm hai mươi hai trên ba nghìn tám trăm byte. Chưa tới một phần năm.</p>"],
+    "<p>Không biết tệp nào liên quan? Đi theo import. Script nhỏ trong bài lấy tệp cần sửa, mọi tệp nó dùng tới, và test có nhắc tới nó. Kết quả: 722 trên 3.800 byte. Chưa tới một phần năm.</p>"],
   [4, "You change the parameters. Missing?",
     "<p>Before changing a parameter you also need the callers. Imports lead down, not up. Search for the function name in the whole repository.</p>",
     "<p>Bạn sắp đổi tham số của một hàm. Script đã gom hết những tệp mà hàm đó dùng tới. Còn thiếu gì? Câu một, những nơi gọi nó. Import dẫn bạn đi xuống, chứ không dẫn lên. Tìm tên hàm trong cả repo là ra ngay.</p>"],

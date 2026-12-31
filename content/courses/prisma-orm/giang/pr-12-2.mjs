@@ -13,7 +13,7 @@ export default walkPr('pr-12-2', "Seven failure shapes, told apart by their code
     "<p>Sai mật khẩu, sai cổng, cơ sở dữ liệu không tồn tại. Cả ba đều là lỗi khởi tạo. Bất ngờ thứ nhất: mã P1000, P1001, P1003 chỉ có khi gọi $connect. Cùng lỗi đó ở truy vấn đầu tiên thì không có mã. Nên hãy khớp theo lớp lỗi và thông báo, đừng chỉ dựa vào mã.</p>"],
   [4, "Shapes 2 and 3 — the data said no, the row was not there",
     "<p>A duplicate email is P2002; a missing author, or deleting a user who still has posts, is P2003. Updating or connecting a missing id is P2025. findUnique returning null and updateMany returning count 0 are not errors at all — which is the danger.</p>",
-    "<p>Email trùng: P2002. authorId không tồn tại, hay xoá người dùng còn bài: P2003. Update hay connect một id không có: P2025. Còn findUnique trả null, updateMany trả count bằng không. Hai cái cuối không phải lỗi, và đó mới là chỗ nguy. Dùng findUniqueOrThrow, và kiểm count.</p>"],
+    "<p>Email trùng: P2002. authorId không tồn tại, hay xoá người dùng còn bài: P2003. Update hay connect một id không có: P2025. Còn findUnique trả null, updateMany trả count bằng 0. Hai cái cuối không phải lỗi, và đó mới là chỗ nguy. Dùng findUniqueOrThrow, và kiểm count.</p>"],
   [5, "Shape 4 — the pool ran out",
     "<p>With two connections, a two-second pool_timeout and four three-second queries at once, two ran and two failed with P2024. P2024 is a symptom: something holds connections. Raising pool_timeout only makes the failure slower.</p>",
     "<p>Pool hai kết nối, pool_timeout hai giây, bốn truy vấn mỗi cái ba giây cùng lúc. Hai cái đầu chạy. Hai cái sau chờ quá hai giây: P2024. P2024 là triệu chứng. Có thứ gì đó đang giữ kết nối. Tăng pool_timeout chỉ làm lỗi chậm hơn.</p>"],

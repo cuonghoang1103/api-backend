@@ -4,7 +4,7 @@ import { walk } from '../_slides.mjs';
 export default walk('py-05-9', 'Lab: one trustworthy table from twelve files', 'Lab: từ mười hai tệp thành một bảng tin được', [
   [1, 'Lab: one trustworthy table from twelve files', 'Lab: từ mười hai tệp thành một bảng tin được',
     '<p>This is the most frequent automation in real offices, and often the first job that customers give to a new engineer. It uses everything of the chapter. Time: two hours. Seven tables stand for the twelve, and each of them has a disease that you will meet again.</p>',
-    '<p>Đây là việc tự động hoá hay gặp nhất ở văn phòng thật, và nhiều khi là việc đầu tiên khách hàng giao cho kỹ sư mới. Nó dùng tới mọi thứ trong chương. Thời gian: hai giờ. Bảy bảng đại diện cho mười hai tệp, mỗi tệp mang một căn bệnh mà bạn sẽ còn gặp lại.</p>'],
+    '<p>Đây là việc tự động hoá hay gặp nhất ở văn phòng thật, và nhiều khi là việc đầu tiên khách hàng giao cho kỹ sư mới. Nó dùng tới mọi thứ trong chương. Thời gian: hai giờ. Bảy bảng đại diện cho 12 tệp, mỗi tệp mang một căn bệnh mà bạn sẽ còn gặp lại.</p>'],
   [2, 'What you build', 'Bạn dựng cái gì',
     '<p>Make the folder first, with <code>make_inbox.py</code> from the lesson. Then print the rows of every file before you write any rule.</p>',
     '<p>Tạo thư mục trước, bằng <code>make_inbox.py</code> trong bài đọc. Rồi in các dòng của từng tệp trước khi viết bất cứ luật nào.</p>'],
@@ -22,7 +22,7 @@ export default walk('py-05-9', 'Lab: one trustworthy table from twelve files', '
     '<p>Đọc to các dòng bị loại. Tên tệp, số dòng, lý do, nguyên văn: người ở văn phòng sửa mỗi dòng mất một phút, khỏi phải gọi bạn.</p>'],
   [7, 'One row in, one answer out', 'Một dòng vào, một câu trả lời ra',
     '<p>Such a function is easy to test: ten small dicts in, ten answers out, and no file is needed.</p>',
-    '<p>Hàm như vậy rất dễ thử: đưa vào mười dict nhỏ, ra mười câu trả lời, không cần tệp nào.</p>'],
+    '<p>Hàm như vậy rất dễ thử: đưa vào mười dict nhỏ, ra 10 câu trả lời, không cần tệp nào.</p>'],
   [8, 'The loop with the three piles', 'Vòng lặp với ba chồng',
     '<p>The original text of a bad row is kept as it came. Whoever corrects it must see what was really typed.</p>',
     '<p>Dòng hỏng giữ nguyên văn như lúc nhận. Người sửa phải thấy đúng thứ đã được gõ.</p>'],

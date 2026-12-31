@@ -93,7 +93,7 @@ export default walkSb(
     [
       15,
       'Practice (20 minutes): wire and verify both chains',
-      `<p>Spend twenty minutes wiring this in your own project. Add the <code>@Order(1)</code> admin chain with its <code>securityMatcher</code> while keeping your JWT chain intact, test both form login and a JWT API request with <code>curl</code>, and finally replay an admin <code>POST</code> without <code>_csrf</code> to confirm the <code>403</code> response.</p>`,
+      `<p>Spend 20 minutes wiring this in your own project. Add the <code>@Order(1)</code> admin chain with its <code>securityMatcher</code> while keeping your JWT chain intact, test both form login and a JWT API request with <code>curl</code>, and finally replay an admin <code>POST</code> without <code>_csrf</code> to confirm the <code>403</code> response.</p>`,
       `<p>Dành khoảng 20 phút tự nối hai chuỗi này vào dự án của bạn. Thêm chuỗi <code>admin</code> với <code>@Order(1)</code> và <code>securityMatcher</code> nhưng giữ nguyên chuỗi JWT, kiểm tra đăng nhập form lẫn gọi API bằng JWT qua <code>curl</code>, rồi gửi lại một lệnh <code>POST</code> của trang quản trị không kèm <code>_csrf</code> để xác nhận mã <code>403</code>.</p>`,
     ],
     [

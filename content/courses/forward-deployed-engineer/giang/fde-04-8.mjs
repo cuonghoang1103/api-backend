@@ -4,7 +4,7 @@ import { walk } from '../_slides.mjs';
 export default walk('fde-04-8', 'How accounting and HR really work', 'Kế toán và nhân sự thật ra làm việc thế nào', [
   [1, 'How accounting and HR really work', 'Kế toán và nhân sự thật ra làm việc thế nào',
     '<p>On the second of the month you proudly switch on a new version. Tam does not even say hello. She is closing November, the numbers must stand still, and yours are moving.</p>',
-    '<p>Ngày mùng hai, bạn hào hứng bật bản mới. Chị Tâm không buồn chào. Chị đang chốt sổ tháng Mười Một, con số phải đứng yên, mà số của bạn thì đang chạy.</p>'],
+    '<p>Ngày mùng hai, bạn hào hứng bật bản mới. Chị Tâm không buồn chào. Chị đang chốt sổ tháng 11, con số phải đứng yên, mà số của bạn thì đang chạy.</p>'],
   [2, 'The road of one amount of money', 'Đường đi của một đồng tiền',
     '<p>Only the fee is theirs. The 350,000 belongs to the shop, and Co Trang merely carries it for a few days.</p>',
     '<p>Chỉ phần phí là của họ. 350.000 đồng là của shop, Cò Trắng chỉ cầm hộ vài ngày.</p>'],

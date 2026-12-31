@@ -54,6 +54,6 @@ export default walk('nfd-03-1', 'Resolution: stub, recursive resolver, root, TLD
     `<p>On Ubuntu, resolv.conf points to systemd-resolved, a local cache that forwards to the real server. The second query was answered from that local cache. Docker does the same with 127.0.0.11. So "flush the DNS" can mean several different caches.</p>`,
     `<p>Trên Ubuntu, resolv.conf trỏ về systemd-resolved, một bộ đệm cục bộ chuyển câu hỏi lên máy chủ thật. Lần hỏi thứ hai được trả lời từ bộ đệm cục bộ đó. Docker làm y như vậy với 127.0.0.11. Nên "xoá cache DNS" có thể là vài bộ đệm khác nhau.</p>`],
   [18, 'Summary',
-    `<p>A lookup goes stub, resolver, root, TLD, authoritative. Only the authoritative answer has aa. The resolver's cache makes the second lookup free. Thirteen root names are thousands of machines. And applications see what getaddrinfo returns, so check with getent.</p>`,
-    `<p>Một lần tra tên đi stub, resolver, gốc, TLD, authoritative. Chỉ câu trả lời authoritative có aa. Cache của resolver làm lần tra thứ hai gần như miễn phí. Mười ba tên máy chủ gốc là hàng nghìn cái máy. Và ứng dụng thấy thứ getaddrinfo trả về, nên hãy kiểm bằng getent.</p>`],
+    `<p>A lookup goes stub, resolver, root, TLD, authoritative. Only the authoritative answer has aa. The resolver's cache makes the second lookup free. 13 root names are thousands of machines. And applications see what getaddrinfo returns, so check with getent.</p>`,
+    `<p>Một lần tra tên đi stub, resolver, gốc, TLD, authoritative. Chỉ câu trả lời authoritative có aa. Cache của resolver làm lần tra thứ hai gần như miễn phí. 13 tên máy chủ gốc là hàng nghìn cái máy. Và ứng dụng thấy thứ getaddrinfo trả về, nên hãy kiểm bằng getent.</p>`],
 ]);

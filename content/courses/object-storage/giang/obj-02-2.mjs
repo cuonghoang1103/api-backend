@@ -3,7 +3,7 @@ import { walkObj } from '../_slides.mjs';
 
 export default walkObj('obj-02-2', "2.2 — R2 quirks: region auto, path style, headers", "2.2 — R2 quirks: region auto, path style, header", [
   [1, "R2 quirks: region auto, path style, headers",
-    "<p>Lesson two point two: R2 quirks — region auto, path style and headers. Checked against Cloudflare's compatibility table, signed offline, and run on MinIO.</p>",
+    "<p>Lesson 2.2: R2 quirks — region auto, path style and headers. Checked against Cloudflare's compatibility table, signed offline, and run on MinIO.</p>",
     "<p>Bài 2.2: những điểm lạ của R2, region auto, path style và header. Ký URL không cần mạng, và chạy thật trên MinIO.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Takeaways: what region auto really means; two URL shapes for one R2 object; why the custom domain is unrelated to forcePathStyle; which S3 headers R2 supports today; and why MinIO cannot vouch for R2.</p>",

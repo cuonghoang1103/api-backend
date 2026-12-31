@@ -19,5 +19,5 @@ export default walkApi('api-lab-6', "Lab 6 — Security review", "Lab 6 — Revi
     `<p>Bản ghi thật: chín lần trượt và vụ tự nâng quyền trên bản lỗi; không ô sai nào, bộ kiểm sạch và mười trên mười test trên bản đã vá; năm test bảo mật đỏ khi bật lại lỗ. Chạy ma trận trước bộ kiểm, vì bộ kiểm cố ý khoá đăng nhập của Bình.</p>`],
   [6, "Rubric",
     `<p>Ten points: findings and the chain, BOLA, tokens and login limit, mass assignment, SSRF and CORS, tests green and red, and an honest transcript. Pass at seven.</p>`,
-    `<p>Mười điểm: phát hiện và chuỗi lỗi, BOLA, token và giới hạn đăng nhập, gán hàng loạt, SSRF và CORS, test xanh và đỏ, và bản ghi trung thực. Đạt từ bảy điểm.</p>`],
+    `<p>10 điểm: phát hiện và chuỗi lỗi, BOLA, token và giới hạn đăng nhập, gán hàng loạt, SSRF và CORS, test xanh và đỏ, và bản ghi trung thực. Đạt từ bảy điểm.</p>`],
 ]);

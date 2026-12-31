@@ -21,7 +21,7 @@ export default walk('py-12-4', 'Run it every morning: schedules, locks and safe 
     '<p>The Windows commands follow the documentation of Microsoft; the course was written on a Mac. Start the task once by hand and look at LastTaskResult before you rely on it.</p>',
     '<p>Các lệnh Windows viết theo tài liệu của Microsoft, còn khoá học soạn trên máy Mac. Hãy chạy thử một lần bằng tay và xem LastTaskResult trước khi trông cậy vào nó.</p>'],
   [7, 'Trap, and 🔐', 'Bẫy, và 🔐',
-    '<p>Half past six in Hanoi is half past eleven at night in UTC, on the day before.</p>',
+    '<p>Half past six in Hanoi is half past 11 at night in UTC, on the day before.</p>',
     '<p>Sáu rưỡi sáng ở Hà Nội là mười một rưỡi đêm hôm trước theo giờ UTC.</p>'],
   [8, 'Practice, 75 minutes', 'Thực hành, 75 phút',
     '<p>Stopping only uv is not enough: Python goes on and keeps the lock. Done when the log shows a run that you did not start yourself, and the child did not go on.</p>',

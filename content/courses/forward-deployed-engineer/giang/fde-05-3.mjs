@@ -7,7 +7,7 @@ export default walk('fde-05-3', 'One tool, one order', 'Một công cụ, một 
     '<p>Mô hình viết hay, và không biết gì về đơn CT120750. Cách thường gặp là giao cho nó công cụ tra đơn rồi để nó tự chọn. Với bàn chăm sóc khách, vậy là quá tay.</p>'],
   [2, 'The bank clerk’s screen', 'Màn hình của giao dịch viên',
     '<p>⏸ Which of the two gets tired after the hundredth polite request?</p>',
-    '<p>⏸ Cái nào trong hai cái sẽ mệt sau lời nhờ lịch sự thứ một trăm?</p>'],
+    '<p>⏸ Cái nào trong hai cái sẽ mệt sau lời nhờ lịch sự thứ 100?</p>'],
   [3, 'The order must belong to the shop that writes', 'Đơn phải thuộc shop đang nhắn',
     '<p>The shop is known by its phone number, cleaned as in lesson 3.2. If "not yours" sounded different, a stranger could find out which codes are real by trying.</p>',
     '<p>Nhận ra shop bằng số điện thoại đã làm sạch như bài 3.2. Nếu "không phải của bạn" nghe khác đi, người lạ thử dần là biết mã nào có thật.</p>'],

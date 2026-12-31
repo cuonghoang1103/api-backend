@@ -21,7 +21,7 @@ export default walkTst('tst-04-1', 'Why a real database beats a mocked one', 'V�
     `<p>With the constraint, one booking wins and the other is refused by the database: in five runs the cause was 23P01 every time. One line in <code>bookLab</code> lets that OVERLAP through instead of turning it into STORAGE_DOWN.</p>`,
     `<p>Có ràng buộc, một lượt thắng và lượt kia bị chính cơ sở dữ liệu từ chối: năm lần chạy, nguyên nhân đều là 23P01. Một dòng trong <code>bookLab</code> cho OVERLAP đó đi qua thay vì biến nó thành STORAGE_DOWN.</p>`],
   [7, 'SQLite is not PostgreSQL',
-    `<p>SQLite stores the text “thirty” in an INTEGER column; PostgreSQL rejects it with 22P02. Tests on another engine can be green while production fails. Test on the engine and version you deploy.</p>`,
+    `<p>SQLite stores the text “30” in an INTEGER column; PostgreSQL rejects it with 22P02. Tests on another engine can be green while production fails. Test on the engine and version you deploy.</p>`,
     `<p>SQLite lưu chữ “thirty” vào cột INTEGER; PostgreSQL từ chối với 22P02. Test trên một engine khác có thể xanh trong khi production hỏng. Hãy test trên đúng engine và phiên bản bạn triển khai.</p>`],
   [8, 'Bugs only a real database shows',
     `<p>Concurrency, SQL mistakes, types, constraints and boundaries written in SQL — a fake repository runs its own JavaScript, never your query, so it can show none of these.</p>`,

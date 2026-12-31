@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('fde-06-6', 'The decision log', 'Nhật ký quyết định', [
   [1, 'The decision log', 'Nhật ký quyết định',
-    '<p>One week later Mr Dung calls you: “Why did the AI say that?” You have about ten minutes before somebody decides that it was the AI, or Linh.</p>',
-    '<p>Một tuần sau, anh Dũng gọi bạn: “Sao con AI nói vậy?” Bạn có chừng mười phút, trước khi có người kết luận là lỗi của AI, hoặc lỗi của Linh.</p>'],
+    '<p>One week later Mr Dung calls you: “Why did the AI say that?” You have about 10 minutes before somebody decides that it was the AI, or Linh.</p>',
+    '<p>Một tuần sau, anh Dũng gọi bạn: “Sao con AI nói vậy?” Bạn có chừng 10 phút, trước khi có người kết luận là lỗi của AI, hoặc lỗi của Linh.</p>'],
   [2, 'A captain’s log', 'Sổ hải trình',
     '<p>⏸ Your last wrong decision at work: could you still say what you knew at that moment?</p>',
     '<p>⏸ Quyết định sai gần nhất của bạn: giờ bạn còn nói được lúc đó mình biết những gì không?</p>'],

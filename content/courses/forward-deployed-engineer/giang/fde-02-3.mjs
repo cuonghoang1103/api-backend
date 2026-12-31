@@ -12,7 +12,7 @@ export default walk('fde-02-3', 'Is it worth the money?', 'Có đáng tiền kh�
     '<p>Four boxes are measured in Chapter 1, two dashed ones are guesses. Always show which is which, on the slide, in the code and in the report.</p>',
     '<p>Bốn ô là số đo ở Chương 1, hai ô nét đứt là phỏng đoán. Luôn cho thấy ô nào là ô nào, trên slide, trong code và trong báo cáo.</p>'],
   [4, '0.7 million a month', '0,7 triệu một tháng',
-    '<p>Half an hour a day, less than one million a month. It is an uncomfortable number, and finding it now costs you nothing. Finding it in March costs the trust of the customer.</p>',
+    '<p>Half an hour a day, less than 1 million a month. It is an uncomfortable number, and finding it now costs you nothing. Finding it in March costs the trust of the customer.</p>',
     '<p>Nửa giờ mỗi ngày, chưa tới một triệu một tháng. Con số này khó chịu, và tìm ra nó lúc này không tốn gì. Tới tháng Ba mới tìm ra thì mất lòng tin của khách.</p>'],
   [5, 'Find the other half', 'Tìm nửa còn lại',
     '<p>Go back to the interviews: what hurts them that is not working time? Then check whether the big shop exists, because your whole argument stands on it. It does, and Vy’s shop is second.</p>',

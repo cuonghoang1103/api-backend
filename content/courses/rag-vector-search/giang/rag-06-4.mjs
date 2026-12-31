@@ -13,7 +13,7 @@ export default walk('rag-06-4', 'Putting it in the pipeline: retrieve then reran
     '<p>Bài 1.3 đã cho thấy không mức cosine nào làm được chuyện này. Giờ có một giám khảo được phép nói không.</p>'],
   [4, '⏸ Two passages instead of five: does that save money?', '⏸ Hai đoạn thay vì năm: có tiết kiệm không?',
     '<p>Prices of 24 December 2026, dollars for a million tokens read: Haiku 5.5 ten cents, Sonnet 5.6 two dollars.</p>',
-    '<p>Bảng giá ngày 24/12/2026, đô la cho một triệu token đọc vào: Haiku 5.5 mười xu, Sonnet 5.6 hai đô.</p>'],
+    '<p>Bảng giá ngày 24/12/2026, đô la cho 1 triệu token đọc vào: Haiku 5.5 mười xu, Sonnet 5.6 hai đô.</p>'],
   [5, 'Trap, and 🔐', 'Bẫy, và 🔐',
     '<p>For the answer people wait a minute if they have to. For a nicer order nobody waits longer than three seconds.</p>',
     '<p>Câu trả lời thì người ta chờ một phút cũng được. Để có thứ tự hay hơn thì không ai chờ quá ba giây.</p>'],

@@ -4,7 +4,7 @@ import { walk } from '../_slides.mjs';
 export default walk('fde-08-3', 'Secrets, and rights that end', 'Bí mật và quyền, hết việc là hết', [
   [1, 'Secrets, and rights that end when the work ends', 'Bí mật và quyền, hết việc là hết',
     '<p>Your laptop knows the database password of Co Trang, a key that spends Mr Dung’s money, and a copy of November with thousands of phone numbers.</p>',
-    '<p>Máy bạn đang biết mật khẩu CSDL của Cò Trắng, một cái khoá tiêu tiền của anh Dũng, và một bản sao tháng Mười Một có hàng nghìn số điện thoại.</p>'],
+    '<p>Máy bạn đang biết mật khẩu CSDL của Cò Trắng, một cái khoá tiêu tiền của anh Dũng, và một bản sao tháng 11 có hàng nghìn số điện thoại.</p>'],
   [2, 'The plumber’s key', 'Chìa khoá của anh thợ nước',
     '<p>At Co Trang: read orders, ask the model, write receipts. Three jobs, three keys.</p>',
     '<p>Ở Cò Trắng: đọc đơn, hỏi mô hình, ghi phiếu thu. Ba việc, ba khoá.</p>'],

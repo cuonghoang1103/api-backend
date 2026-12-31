@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('rag-03-1', 'Installing the pgvector extension', 'Cài extension pgvector', [
   [1, 'Installing the pgvector extension', 'Cài extension pgvector',
-    '<p>So far the vectors lie in a file and Python compares with all of them. Fast and right. But two programs cannot change a file at the same time, a deleted rule stays in it, and the sieve for dates and rights exists only if every programmer remembers it. Databases solved these things forty years ago. Ours only has to learn what a vector is.</p>',
-    '<p>Tới giờ các vector nằm trong một tệp, và Python so với tất cả. Vừa nhanh vừa đúng. Nhưng hai chương trình không sửa tệp cùng lúc được, quy định đã xoá vẫn nằm đó, và cái sàng về ngày với quyền chỉ có nếu lập trình viên nào cũng nhớ. Cơ sở dữ liệu giải xong mấy chuyện này từ bốn mươi năm trước. Nó chỉ cần học thêm vector là gì.</p>'],
+    '<p>So far the vectors lie in a file and Python compares with all of them. Fast and right. But two programs cannot change a file at the same time, a deleted rule stays in it, and the sieve for dates and rights exists only if every programmer remembers it. Databases solved these things 40 years ago. Ours only has to learn what a vector is.</p>',
+    '<p>Tới giờ các vector nằm trong một tệp, và Python so với tất cả. Vừa nhanh vừa đúng. Nhưng hai chương trình không sửa tệp cùng lúc được, quy định đã xoá vẫn nằm đó, và cái sàng về ngày với quyền chỉ có nếu lập trình viên nào cũng nhớ. Cơ sở dữ liệu giải xong mấy chuyện này từ 40 năm trước. Nó chỉ cần học thêm vector là gì.</p>'],
   [2, 'A database with pgvector', 'Một cơ sở dữ liệu có pgvector',
     '<p>pgvector is an extension, an extra package for PostgreSQL.</p>',
     '<p>pgvector là một extension: gói cài thêm vào PostgreSQL.</p>'],

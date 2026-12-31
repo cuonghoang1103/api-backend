@@ -3,7 +3,7 @@ import { walkAuth } from '../_slides.mjs';
 export default walkAuth('auth-12-5', 'What to build first, and what actually changed', 'Nên dựng cái gì trước, và điều gì đã thật sự thay đổi', [
   [1, 'What to build first, and what actually changed',
     `<p>Twelve chapters built an identity service from a password to production. The last lesson steps back: if you start a new system tomorrow, what do you build first, in what order, and what has actually changed about authentication that matters.</p>`,
-    `<p>Mười hai chương dựng một dịch vụ danh tính từ một mật khẩu tới production. Bài cuối lùi lại: nếu bạn bắt đầu một hệ mới ngày mai, bạn dựng cái gì trước, theo thứ tự nào, và điều gì đã thật sự thay đổi về xác thực mà quan trọng.</p>`],
+    `<p>12 chương dựng một dịch vụ danh tính từ một mật khẩu tới production. Bài cuối lùi lại: nếu bạn bắt đầu một hệ mới ngày mai, bạn dựng cái gì trước, theo thứ tự nào, và điều gì đã thật sự thay đổi về xác thực mà quan trọng.</p>`],
   [2, 'Do not build it from scratch',
     `<p>The first real answer: for most systems, do not hand-roll auth — use a vetted library or provider. This course taught you how it works so you can CHOOSE, CONFIGURE and DEBUG one correctly, not so you ship your own crypto. Understanding is the goal; reimplementation rarely is.</p>`,
     `<p>Câu trả lời thật đầu tiên: với phần lớn hệ thống, đừng tự cuộn xác thực — dùng một thư viện hay provider đã được kiểm. Khoá này dạy bạn cách nó chạy để bạn CHỌN, CẤU HÌNH và DEBUG một cái đúng, không phải để bạn ship mật mã của mình. Hiểu là mục tiêu; viết lại hiếm khi là.</p>`],

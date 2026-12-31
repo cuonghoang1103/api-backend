@@ -19,7 +19,7 @@ export default walkNgx('ngx-02-2', "The URI that is matched is NOT the one that 
     "<p>Nửa còn lại: /cong-khai/../quan-tri bị rút gọn thành /quan-tri trước khi khớp. Nên khối viết ra để chỉ phục vụ /cong-khai thậm chí không được hỏi tới. Request đi thẳng vào khối quản trị. Bảo vệ phải đặt ở chính khối phục vụ đường dẫn nhạy cảm, không đặt ở khối hàng xóm.</p>"],
   [6, "Two spellings behave differently, one is rejected",
     "<p>/x.PHP and /x.pHp escape the case-sensitive .php regex and land on the catch-all. /x.php followed by more path still matches the unanchored regex. And a NUL byte, %00, gets 400 from Nginx before any block runs.</p>",
-    "<p>/x.PHP và /x.pHp thoát khỏi regex .php phân biệt hoa thường, rơi xuống location /. Khi đuôi tệp quyết định ai xử lý, dùng ngã sao. /x.php kèm thêm đường dẫn vẫn khớp regex chưa neo đuôi. Còn byte rỗng phần trăm không không thì Nginx tự trả bốn trăm.</p>"],
+    "<p>/x.PHP và /x.pHp thoát khỏi regex .php phân biệt hoa thường, rơi xuống location /. Khi đuôi tệp quyết định ai xử lý, dùng ngã sao. /x.php kèm thêm đường dẫn vẫn khớp regex chưa neo đuôi. Còn byte rỗng phần trăm không không thì Nginx tự trả 400.</p>"],
   [7, "Where each form lives",
     "<p>Measured: one request; $uri is /cong-khai/x/A, normalised, while the access log and $request_uri keep the raw //x/%41?trang=2. $args holds the query, which never takes part in matching. $request_filename comes after root or alias.</p>",
     "<p>Một request, hai biến. $uri là /cong-khai/x/A, đã chuẩn hoá. $request_uri và access log giữ nguyên chuỗi thô, cả phần query. $uri dùng để khớp, và đổi khi có chuyển hướng nội bộ. $request_uri là đầu vào của kẻ tấn công, dùng để ghi log.</p>"],

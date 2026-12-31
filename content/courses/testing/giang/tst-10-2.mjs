@@ -21,7 +21,7 @@ export default walkTst('tst-10-2', 'Adding tests to legacy code', 'Thêm test ch
     `<p>The deliberately wrong expectation makes the failure print the real report. Pasted back, it becomes a characterization test: it records behaviour, it does not judge it.</p>`,
     `<p>Giá trị mong đợi cố ý sai làm lỗi in ra báo cáo thật. Dán lại, nó thành characterization test: ghi lại hành vi, không phán xét.</p>`],
   [7, 'Pinned — but how strong?',
-    `<p>One example covered 96 percent of lines yet caught three of ten real changes. Branch coverage, 67 percent, told the truth.</p>`,
+    `<p>One example covered 96% of lines yet caught three of ten real changes. Branch coverage, 67%, told the truth.</p>`,
     `<p>Một ví dụ phủ 96% dòng mà chỉ bắt ba trên mười thay đổi thật. Độ phủ nhánh, 67%, mới nói thật.</p>`],
   [8, 'A golden master: inputs for every branch',
     `<p>Rows chosen for every branch, the whole output in one approved file: all ten changes caught. Review that file in the pull request like code.</p>`,

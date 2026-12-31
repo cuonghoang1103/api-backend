@@ -3,7 +3,7 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-07-5', 'Lab: a safety net for an old script', 'Lab: lưới an toàn cho script cũ', [
   [1, 'Lab: a safety net for an old script', 'Lab: lưới an toàn cho script cũ',
-    '<p>This script has written the drivers’ invoices for three years. On 15 December a driver complains: 3.5 km were paid like 3 km, although every started kilometre counts. Ninety minutes.</p>',
+    '<p>This script has written the drivers’ invoices for three years. On 15 December a driver complains: 3.5 km were paid like 3 km, although every started kilometre counts. 90 minutes.</p>',
     '<p>Script này đã viết hoá đơn cho tài xế ba năm nay. Ngày 15/12 một tài xế than phiền: 3,5 km chỉ được trả như 3 km, dù km nào đã bắt đầu thì phải tính. Bạn có 90 phút.</p>'],
   [2, '⏸ Where does the half kilometre get lost?', '⏸ Nửa cây số rơi mất ở đâu?',
     '<p>You see the place at once, don’t you? Keep your hands still. Repairing comes last.</p>',

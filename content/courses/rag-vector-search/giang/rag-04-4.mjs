@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('rag-04-4', 'Filtering by metadata before vector search', 'Lọc theo metadata trước khi tìm kiếm vector', [
   [1, 'Filtering by metadata before vector search', 'Lọc theo metadata trước khi tìm kiếm vector',
-    '<p>Suppose Sao Mai sells its assistant. After a year two hundred companies lie in these two tables, five hundred pieces each. Every question belongs to one company. The other 99,500 vectors must not take part, because of the speed, and because of the lawyers.</p>',
-    '<p>Giả sử Sao Mai đem bán trợ lý của mình. Sau một năm có hai trăm công ty nằm chung trong hai bảng này, mỗi công ty năm trăm mẩu. Câu hỏi nào cũng chỉ thuộc về một công ty. 99.500 vector còn lại không được đem ra tìm, vì tốc độ, và vì luật sư.</p>'],
+    '<p>Suppose Sao Mai sells its assistant. After a year 200 companies lie in these two tables, 500 pieces each. Every question belongs to one company. The other 99,500 vectors must not take part, because of the speed, and because of the lawyers.</p>',
+    '<p>Giả sử Sao Mai đem bán trợ lý của mình. Sau một năm có 200 công ty nằm chung trong hai bảng này, mỗi công ty 500 mẩu. Câu hỏi nào cũng chỉ thuộc về một công ty. 99.500 vector còn lại không được đem ra tìm, vì tốc độ, và vì luật sư.</p>'],
   [2, '⏸ How many vectors are really compared?', '⏸ Thật sự phải so bao nhiêu vector?',
     '<p>The order is decided by PostgreSQL itself. You can read it in the plan, and influence it with ordinary indexes. The number that counts is “rows=333”.</p>',
     '<p>Thứ tự làm do PostgreSQL tự quyết. Bạn nhìn thấy được trong kế hoạch, và tác động được bằng index thường. Con số quyết định là “rows=333”.</p>'],

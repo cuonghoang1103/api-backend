@@ -4,7 +4,7 @@ import { walkAuth } from '../_slides.mjs';
 export default walkAuth('auth-lab-4', 'LabFlow ID’s JWT verifier', 'Bộ xác minh JWT của LabFlow ID', [
   [1, 'LabFlow ID’s JWT verifier',
     `<p>You write the function that decides whether a token is trusted. A grader mints a battery of twenty-plus hostile tokens — none, confusion, strange kid, wrong claims — and asks your verifier to accept the one good token and reject every bad one.</p>`,
-    `<p>Bạn viết hàm quyết định một token có đáng tin không. Một máy chấm đúc cả một rổ hơn hai mươi token thù địch — none, nhầm lẫn, kid lạ, claim sai — và yêu cầu bộ xác minh của bạn chấp nhận một token tốt và từ chối mọi token xấu.</p>`],
+    `<p>Bạn viết hàm quyết định một token có đáng tin không. Một máy chấm đúc cả một rổ hơn 20 token thù địch — none, nhầm lẫn, kid lạ, claim sai — và yêu cầu bộ xác minh của bạn chấp nhận một token tốt và từ chối mọi token xấu.</p>`],
   [2, 'Your task — makeVerifier',
     `<p>Export makeVerifier(config): given a keyring, an issuer and an audience, return a verify(token) that returns the payload or throws. The rule from 4.2: take the algorithm from the key you look up by kid, never from the header.</p>`,
     `<p>Xuất makeVerifier(config): cho một keyring, một issuer và một audience, trả về một verify(token) trả payload hoặc ném lỗi. Luật của bài 4.2: lấy thuật toán từ khoá bạn tra theo kid, không bao giờ từ header.</p>`],
@@ -28,5 +28,5 @@ export default walkAuth('auth-lab-4', 'LabFlow ID’s JWT verifier', 'Bộ xác 
     `<p>Mỗi phép chấm gọi tên bài của nó — chạy lại demo đó. Tra kid trong keyring; so alg trong header với alg của khoá. Xác minh chữ ký trước khi đọc claim nào. Kiểm exp với dung sai, và jti với denylist.</p>`],
   [9, 'Checklist before you submit',
     `<p>Score at least seven out of ten twice in a row; the signature is checked before any claim; the algorithm comes from the key, not the header; and you can explain the none and confusion checks in your own words.</p>`,
-    `<p>Đạt ít nhất bảy trên mười hai lần liên tiếp; chữ ký được kiểm trước claim nào; thuật toán đến từ khoá, không từ header; và bạn giải thích được phép chấm none và nhầm lẫn bằng lời của mình.</p>`],
+    `<p>Đạt ít nhất 7 trên 12 lần liên tiếp; chữ ký được kiểm trước claim nào; thuật toán đến từ khoá, không từ header; và bạn giải thích được phép chấm none và nhầm lẫn bằng lời của mình.</p>`],
 ]);

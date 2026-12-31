@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-08-3', 'Keys and tokens', 'Khoá và token', [
   [1, 'Keys and tokens', 'Khoá và token',
-    '<p>The key goes into a header. That is one line. This lesson is about the other twenty: where the key comes from, what happens when it expires at midnight, and six ways to lose it.</p>',
-    '<p>Khoá nằm trong header. Việc đó là một dòng. Bài này nói về hai mươi dòng còn lại: khoá lấy ở đâu, nửa đêm nó hết hạn thì sao, và sáu cách làm lộ nó.</p>'],
+    '<p>The key goes into a header. That is one line. This lesson is about the other 20: where the key comes from, what happens when it expires at midnight, and six ways to lose it.</p>',
+    '<p>Khoá nằm trong header. Việc đó là một dòng. Bài này nói về 20 dòng còn lại: khoá lấy ở đâu, nửa đêm nó hết hạn thì sao, và sáu cách làm lộ nó.</p>'],
   [2, 'Once, in the client', 'Một lần, ở client',
     '<p>Some partners want <code>X-API-Key</code> or a name with a password. The place is the same: the client.</p>',
     '<p>Đối tác khác đòi <code>X-API-Key</code> hoặc tên kèm mật khẩu. Vẫn đặt ở đúng chỗ đó: client.</p>'],
@@ -21,8 +21,8 @@ export default walk('py-08-3', 'Keys and tokens', 'Khoá và token', [
     '<p>Write down how to replace a key: create the new one, switch, watch for a day, delete the old one. Practise it once before you must.</p>',
     '<p>Viết sẵn cách thay khoá: tạo khoá mới, chuyển sang, theo dõi một ngày, xoá khoá cũ. Tập một lần trước khi phải làm thật.</p>'],
   [7, 'Practice: connect, or a clear sentence', 'Thực hành: kết nối được, hoặc một câu rõ ràng',
-    '<p>Thirty minutes. The fourth key ends with a line break, and it must work.</p>',
-    '<p>Ba mươi phút. Khoá thứ tư có ký tự xuống dòng ở cuối, và nó phải chạy được.</p>'],
+    '<p>30 minutes. The fourth key ends with a line break, and it must work.</p>',
+    '<p>30 phút. Khoá thứ tư có ký tự xuống dòng ở cuối, và nó phải chạy được.</p>'],
   [8, 'Summary', 'Tóm tắt',
     '<p>Next: ten calls in the time of one.</p>',
     '<p>Bài sau: mười lời gọi trong thời gian của một.</p>'],

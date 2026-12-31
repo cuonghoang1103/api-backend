@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('rag-04-2', 'Raw SQL for vector search inside Prisma', 'SQL thô cho tìm kiếm vector trong Prisma', [
   [1, 'Raw SQL for vector search inside Prisma', 'SQL thô cho tìm kiếm vector trong Prisma',
-    '<p>The web site has the question, Python has the model, PostgreSQL has the vectors. Three programs, two connections, forty lines of TypeScript.</p>',
-    '<p>Trang web có câu hỏi, Python có mô hình, PostgreSQL có vector. Ba chương trình, hai kết nối, bốn mươi dòng TypeScript.</p>'],
+    '<p>The web site has the question, Python has the model, PostgreSQL has the vectors. Three programs, two connections, 40 lines of TypeScript.</p>',
+    '<p>Trang web có câu hỏi, Python có mô hình, PostgreSQL có vector. Ba chương trình, hai kết nối, 40 dòng TypeScript.</p>'],
   [2, 'Who does what', 'Ai làm việc gì',
     '<p>The numbers are those of lesson 3.3, 0.883 and 0.889. If a second program gives other numbers for the same question, look at the prefix first.</p>',
     '<p>Đúng các con số của Bài 3.3, 0,883 và 0,889. Chương trình thứ hai mà cho số khác với cùng câu hỏi thì xem cái tiền tố trước tiên.</p>'],

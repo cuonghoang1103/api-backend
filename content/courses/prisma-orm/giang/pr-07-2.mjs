@@ -16,7 +16,7 @@ export default walkPr('pr-07-2', "Isolation levels, demonstrated", "Mức cô l�
     "<p>Hỏi PostgreSQL mức nó đang thật sự chạy, bằng SHOW transaction_isolation, trong ba kiểu gọi. Mảng chỉ một câu: vẫn read committed, dù bạn xin Serializable. Không có BEGIN nào, nên không có mức cô lập nào. Mảng hai câu, hoặc dạng callback, thì mức cô lập là thật.</p>"],
   [5, "Two sessions: what each level lets through",
     "<p>Two sessions for real: at READ COMMITTED, reading a balance again inside one transaction returns the value another session just committed — 1000 then 2000 — and counting new orders goes from 0 to 1. REPEATABLE READ keeps both stable. Dirty reads never happen on PostgreSQL.</p>",
-    "<p>Chạy thật: READ COMMITTED đọc lại ra hai nghìn, đó là đọc không lặp lại. Đếm đơn mới lần một ra không, lần hai ra một: đọc bóng ma. REPEATABLE READ giữ nguyên cả hai. Còn đọc bẩn thì PostgreSQL không bao giờ cho, ở mức nào cũng vậy.</p>"],
+    "<p>Chạy thật: READ COMMITTED đọc lại ra 2.000, đó là đọc không lặp lại. Đếm đơn mới lần một ra không, lần hai ra một: đọc bóng ma. REPEATABLE READ giữ nguyên cả hai. Còn đọc bẩn thì PostgreSQL không bao giờ cho, ở mức nào cũng vậy.</p>"],
   [6, "Write skew: \"at most 2 admins\"",
     "<p>Rule: at most two admins, one existing. Two requests promote two different users at once, each counting first. At the default level and at REPEATABLE READ alike, the result is three admins: both counted one and both wrote.</p>",
     "<p>Luật: tối đa hai admin, hiện có một. Hai yêu cầu cùng lúc thăng chức hai người khác nhau, mỗi bên đếm trước rồi mới ghi. Ở mức mặc định: ba admin. Ở REPEATABLE READ: vẫn ba. Cả hai bên đều đếm ra một, đều thấy còn chỗ, đều ghi.</p>"],

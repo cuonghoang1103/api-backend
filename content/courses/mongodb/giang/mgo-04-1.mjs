@@ -9,8 +9,8 @@ export default walkMgo(
     [
       1,
       'How an index works: COLLSCAN vs IXSCAN, measured',
-      `<p>Lesson 4.1 opens Chapter 4 on indexes and query plans. Chapter 3 focused on shaping documents; now we measure how fast MongoDB finds them across one million real orders. Every command and timing shown ran on MongoDB 8.0 with WiredTiger.</p>`,
-      `<p>Bài 4.1 mở đầu Chương 4 về index (chỉ mục) và kế hoạch truy vấn. Chương 3 quyết định hình dạng tài liệu; giờ ta đo xem MongoDB tìm chúng nhanh tới đâu trên một triệu đơn hàng thật. Mọi lệnh và con số đều chạy trực tiếp trên MongoDB 8.0 với bộ máy lưu trữ WiredTiger.</p>`,
+      `<p>Lesson 4.1 opens Chapter 4 on indexes and query plans. Chapter 3 focused on shaping documents; now we measure how fast MongoDB finds them across 1 million real orders. Every command and timing shown ran on MongoDB 8.0 with WiredTiger.</p>`,
+      `<p>Bài 4.1 mở đầu Chương 4 về index (chỉ mục) và kế hoạch truy vấn. Chương 3 quyết định hình dạng tài liệu; giờ ta đo xem MongoDB tìm chúng nhanh tới đâu trên 1 triệu đơn hàng thật. Mọi lệnh và con số đều chạy trực tiếp trên MongoDB 8.0 với bộ máy lưu trữ WiredTiger.</p>`,
     ],
     [
       2,
@@ -34,12 +34,12 @@ export default walkMgo(
       5,
       'Without an index: COLLSCAN',
       `<p>We ask for one customer’s order history — <code>khach: 'KH01234'</code> — and inspect five numbers from <code>explain("executionStats")</code>. The winning stage is <strong>COLLSCAN</strong> (collection scan): MongoDB examined 0 index keys and all 1,000,000 documents to return just 23 orders in 269 ms.</p><p>Because nothing tells the server where <code>KH01234</code> lives, it has to inspect every single document. At 10 million orders this query becomes ten times slower while the customer still only has 23 orders.</p>`,
-      `<p>Ta truy vấn lịch sử đơn hàng của một khách — <code>khach: 'KH01234'</code> — rồi xem năm con số từ <code>explain("executionStats")</code>. Kế hoạch là <strong>COLLSCAN</strong> (collection scan — quét toàn bộ collection): MongoDB xét 0 khoá index và đọc đủ 1.000.000 tài liệu chỉ để trả về 23 đơn trong 269 ms.</p><p>Không có gì chỉ đường xem đơn của <code>KH01234</code> nằm ở đâu nên máy chủ buộc phải nhìn từng tài liệu một. Lên 10 triệu đơn thì truy vấn tệ gấp mười lần dù câu trả lời vẫn chỉ là 23 đơn.</p>`,
+      `<p>Ta truy vấn lịch sử đơn hàng của một khách — <code>khach: 'KH01234'</code> — rồi xem năm con số từ <code>explain("executionStats")</code>. Kế hoạch là <strong>COLLSCAN</strong> (collection scan — quét toàn bộ collection): MongoDB xét 0 khoá index và đọc đủ 1.000.000 tài liệu chỉ để trả về 23 đơn trong 269 ms.</p><p>Không có gì chỉ đường xem đơn của <code>KH01234</code> nằm ở đâu nên máy chủ buộc phải nhìn từng tài liệu một. Lên 10 triệu đơn thì truy vấn tệ gấp 10 lần dù câu trả lời vẫn chỉ là 23 đơn.</p>`,
     ],
     [
       6,
       'With an index: IXSCAN + FETCH',
-      `<p>Creating <code>{ khach: 1 }</code> takes 1,226 ms — a one-time cost for a million documents. Re-running the exact same query changes the plan to <code>FETCH ← IXSCAN</code> on index <code>khach_1</code> within tight bounds <code>["KH01234", "KH01234"]</code>.</p><p><strong>IXSCAN</strong> walks only the 23 matching index keys, and <strong>FETCH</strong> reads exactly those 23 documents by their internal address. Twenty-three keys, twenty-three docs, twenty-three returned in 3 ms — the ideal 1 : 1 : 1 ratio.</p>`,
+      `<p>Creating <code>{ khach: 1 }</code> takes 1,226 ms — a one-time cost for a million documents. Re-running the exact same query changes the plan to <code>FETCH ← IXSCAN</code> on index <code>khach_1</code> within tight bounds <code>["KH01234", "KH01234"]</code>.</p><p><strong>IXSCAN</strong> walks only the 23 matching index keys, and <strong>FETCH</strong> reads exactly those 23 documents by their internal address. 23 keys, 23 docs, 23 returned in 3 ms — the ideal 1 : 1 : 1 ratio.</p>`,
       `<p>Tạo index <code>{ khach: 1 }</code> mất 1.226 ms — chi phí trả một lần cho cả triệu tài liệu. Chạy lại đúng truy vấn cũ thì kế hoạch đổi thành <code>FETCH ← IXSCAN</code> trên index <code>khach_1</code> trong khoảng hẹp <code>["KH01234", "KH01234"]</code>.</p><p><strong>IXSCAN</strong> (index scan — quét index) chỉ đi qua đúng 23 khoá khớp, còn <strong>FETCH</strong> dùng địa chỉ lưu kèm để lấy đúng 23 tài liệu đó. 23 khoá, 23 tài liệu, trả về 23 trong 3 ms — tỉ lệ lý tưởng 1 : 1 : 1.</p>`,
     ],
     [
@@ -58,7 +58,7 @@ export default walkMgo(
       9,
       'Inside WiredTiger: a B-tree of sorted keys',
       `<p>Under the hood, a MongoDB index in WiredTiger is a <strong>B-tree</strong> — a balanced tree of pages. Upper pages store separator keys that route you to the right branch; leaf pages store every key in sorted order alongside its <strong>RecordId</strong> (the document’s address in the collection file).</p><p>Because each page holds hundreds of keys and you read only one page per level, finding any key among a million entries takes just three or four hops, followed by <code>FETCH</code> reading only the 23 matched documents.</p>`,
-      `<p>Bên dưới, index của MongoDB trong WiredTiger là một <strong>B-tree</strong> (cây cân bằng gồm các trang dữ liệu). Các trang trên chỉ giữ vạch phân cách để rẽ đúng nhánh; trang lá giữ mọi khoá theo thứ tự đã sắp, mỗi khoá kèm một <strong>RecordId</strong> (địa chỉ nội bộ của tài liệu trong tệp collection).</p><p>Vì mỗi trang chứa hàng trăm khoá và bạn chỉ cần đọc mỗi tầng một trang, tìm một khoá trong một triệu mục chỉ tốn ba bốn bước, sau đó <code>FETCH</code> lấy đúng 23 tài liệu khớp.</p>`,
+      `<p>Bên dưới, index của MongoDB trong WiredTiger là một <strong>B-tree</strong> (cây cân bằng gồm các trang dữ liệu). Các trang trên chỉ giữ vạch phân cách để rẽ đúng nhánh; trang lá giữ mọi khoá theo thứ tự đã sắp, mỗi khoá kèm một <strong>RecordId</strong> (địa chỉ nội bộ của tài liệu trong tệp collection).</p><p>Vì mỗi trang chứa hàng trăm khoá và bạn chỉ cần đọc mỗi tầng một trang, tìm một khoá trong 1 triệu mục chỉ tốn ba bốn bước, sau đó <code>FETCH</code> lấy đúng 23 tài liệu khớp.</p>`,
     ],
     [
       10,
@@ -69,8 +69,8 @@ export default walkMgo(
     [
       11,
       'Index size & WiredTiger prefix compression',
-      `<p>After flushing with <code>fsync</code>, <code>_id_</code> takes 28.9 MB while <code>khach_1</code> takes only 10.7 MB — almost three times smaller even though both contain one million entries.</p><p>The reason is WiredTiger’s <strong>prefix compression</strong>: consecutive sorted keys that share a common beginning like <code>"KH0123"</code> store that prefix once and record only the differing suffixes. Customer codes repeat roughly 20 times each and share prefixes, whereas every integer <code>_id</code> is unique. Always remember that index size depends on the values, not just document count.</p>`,
-      `<p>Sau khi gọi <code>fsync</code> để ghi xuống đĩa, <code>_id_</code> chiếm 28,9 MB còn <code>khach_1</code> chỉ 10,7 MB — nhỏ hơn gần ba lần dù cả hai đều chứa đúng một triệu mục.</p><p>Lý do là kỹ thuật <strong>prefix compression</strong> (nén tiền tố) của WiredTiger: các khoá đứng liền nhau có chung phần đầu như <code>"KH0123"</code> chỉ lưu phần chung một lần rồi ghi phần đuôi khác nhau. Mã khách lặp lại chừng 20 lần mỗi mã và chung tiền tố dài, trong khi các <code>_id</code> số nguyên thì cái nào cũng khác. Nên cỡ index phụ thuộc mạnh vào giá trị và độ lặp, không chỉ vào số dòng.</p>`,
+      `<p>After flushing with <code>fsync</code>, <code>_id_</code> takes 28.9 MB while <code>khach_1</code> takes only 10.7 MB — almost three times smaller even though both contain 1 million entries.</p><p>The reason is WiredTiger’s <strong>prefix compression</strong>: consecutive sorted keys that share a common beginning like <code>"KH0123"</code> store that prefix once and record only the differing suffixes. Customer codes repeat roughly 20 times each and share prefixes, whereas every integer <code>_id</code> is unique. Always remember that index size depends on the values, not just document count.</p>`,
+      `<p>Sau khi gọi <code>fsync</code> để ghi xuống đĩa, <code>_id_</code> chiếm 28,9 MB còn <code>khach_1</code> chỉ 10,7 MB — nhỏ hơn gần ba lần dù cả hai đều chứa đúng 1 triệu mục.</p><p>Lý do là kỹ thuật <strong>prefix compression</strong> (nén tiền tố) của WiredTiger: các khoá đứng liền nhau có chung phần đầu như <code>"KH0123"</code> chỉ lưu phần chung một lần rồi ghi phần đuôi khác nhau. Mã khách lặp lại chừng 20 lần mỗi mã và chung tiền tố dài, trong khi các <code>_id</code> số nguyên thì cái nào cũng khác. Nên cỡ index phụ thuộc mạnh vào giá trị và độ lặp, không chỉ vào số dòng.</p>`,
     ],
     [
       12,
@@ -94,7 +94,7 @@ export default walkMgo(
       15,
       'Trap: judging an index by milliseconds',
       `<p>Never trust milliseconds on a tiny or warm-cache test database. On 2,000 orders, a <code>COLLSCAN</code> finishes in 1 ms and tricks you into shipping broken code that takes 300 ms at a million orders.</p><p>Always check the machine-independent ratio of <code>totalDocsExamined</code> and <code>totalKeysExamined</code> against <code>nReturned</code>. Examining 1,000,000 documents to return 23 (43,478 : 1) is broken at any speed; 1 : 1 is healthy.</p>`,
-      `<p>Đừng bao giờ đánh giá index bằng mili giây trên dữ liệu thử nhỏ hoặc cache đã nóng. Với 2.000 đơn, <code>COLLSCAN</code> chỉ mất 1 ms khiến bạn tưởng là “đủ nhanh”, để rồi lên một triệu đơn lại chậm tới 300 ms mỗi lượt gọi.</p><p>Hãy nhìn tỉ lệ không phụ thuộc vào máy: <code>totalDocsExamined</code> và <code>totalKeysExamined</code> so với <code>nReturned</code>. Xét 1.000.000 tài liệu để trả về 23 (tỉ lệ 43.478 : 1) là hỏng bất kể nhanh hay chậm; tỉ lệ 1 : 1 mới là khoẻ mạnh.</p>`,
+      `<p>Đừng bao giờ đánh giá index bằng mili giây trên dữ liệu thử nhỏ hoặc cache đã nóng. Với 2.000 đơn, <code>COLLSCAN</code> chỉ mất 1 ms khiến bạn tưởng là “đủ nhanh”, để rồi lên 1 triệu đơn lại chậm tới 300 ms mỗi lượt gọi.</p><p>Hãy nhìn tỉ lệ không phụ thuộc vào máy: <code>totalDocsExamined</code> và <code>totalKeysExamined</code> so với <code>nReturned</code>. Xét 1.000.000 tài liệu để trả về 23 (tỉ lệ 43.478 : 1) là hỏng bất kể nhanh hay chậm; tỉ lệ 1 : 1 mới là khoẻ mạnh.</p>`,
     ],
     [
       16,
@@ -112,7 +112,7 @@ export default walkMgo(
       18,
       'Exercise: default _id_ range & index size comparison',
       `<p>Two quick hands-on checks from the lab. First, querying <code>_id</code> between 500,000 and 500,100 automatically uses the built-in <code>_id_</code> index with bounds <code>[500000, 500100]</code>: 101 keys, 101 docs, 101 returned.</p><p>Second, creating <code>{ tong: 1 }</code> produces an index of only ~6 MB — smaller than <code>khach_1</code> (~11 MB) and far smaller than <code>_id_</code> (~29 MB), despite all three having 1,000,000 entries. Order totals have ~20,000 distinct small integers repeated ~50 times each, so they compress best. Remember to drop <code>tong_1</code> afterwards.</p>`,
-      `<p>Hai bài thực hành ngắn từ lab. Thứ nhất, tìm <code>_id</code> từ 500.000 tới 500.100 tự động dùng index <code>_id_</code> có sẵn với khoảng <code>[500000, 500100]</code>: đúng 101 khoá, 101 tài liệu, trả 101.</p><p>Thứ hai, tạo <code>{ tong: 1 }</code> chỉ tốn khoảng 6 MB — nhỏ hơn <code>khach_1</code> (~11 MB) và nhỏ hơn hẳn <code>_id_</code> (~29 MB) dù cả ba đều có một triệu mục. Tổng tiền là số nguyên nhỏ chỉ có ~20.000 giá trị khác nhau lặp ~50 lần mỗi giá trị nên nén tốt nhất. Làm xong nhớ xoá <code>tong_1</code>.</p>`,
+      `<p>Hai bài thực hành ngắn từ lab. Thứ nhất, tìm <code>_id</code> từ 500.000 tới 500.100 tự động dùng index <code>_id_</code> có sẵn với khoảng <code>[500000, 500100]</code>: đúng 101 khoá, 101 tài liệu, trả 101.</p><p>Thứ hai, tạo <code>{ tong: 1 }</code> chỉ tốn khoảng 6 MB — nhỏ hơn <code>khach_1</code> (~11 MB) và nhỏ hơn hẳn <code>_id_</code> (~29 MB) dù cả ba đều có 1 triệu mục. Tổng tiền là số nguyên nhỏ chỉ có ~20.000 giá trị khác nhau lặp ~50 lần mỗi giá trị nên nén tốt nhất. Làm xong nhớ xoá <code>tong_1</code>.</p>`,
     ],
     [
       19,

@@ -12,7 +12,7 @@ export default walkAuth('auth-lab-2', 'LabFlow ID’s password module', 'Module 
     `<p>Start PostgreSQL once, migrate and seed so the server from the lessons runs, copy the starter, and grade the empty starter to see zero out of ten. Work only in the my folder.</p>`,
     `<p>Bật PostgreSQL một lần, chạy migrate và seed để máy chủ trong các bài chạy được, chép bản khởi đầu, rồi chấm bản khởi đầu rỗng để thấy không trên mười. Chỉ làm trong thư mục my.</p>`],
   [4, 'Nine checks, and what a failure means for a user',
-    `<p>Each check maps to a lesson and to a real consequence: a dump that cracks, a legacy user who cannot sign in, a clock that lists your users, a symbol rule that still accepts one hundred twenty-three four five six.</p>`,
+    `<p>Each check maps to a lesson and to a real consequence: a dump that cracks, a legacy user who cannot sign in, a clock that lists your users, a symbol rule that still accepts 123 four five six.</p>`,
     `<p>Mỗi phép chấm gắn với một bài và một hậu quả thật: bản dump bị bẻ, người dùng cũ không đăng nhập được, chiếc đồng hồ liệt kê người dùng của bạn, luật ký hiệu vẫn nhận 123456.</p>`],
   [5, 'A first attempt that “works”: 3.5 / 10',
     `<p>The typical first attempt uses the library defaults and passes the hashing checks. Everything around the hash fails: no normalisation, no legacy support, an early return, two messages and the old symbol rules.</p>`,

@@ -10,7 +10,7 @@ export default walk('os-09-6', 'How the kernel says no', 'Nhân nói "không" th
     `<p>Thuật toán kiểm quyền và những bất ngờ của nó, umask, đọc, ghi và thực thi nghĩa là gì trên thư mục, ai được xoá file, bit sticky và setgid cho thư mục dùng chung, chương trình setuid, và root làm được gì, không làm được gì.</p>`],
   [3, 'Every process carries an identity',
     `<p>A user is a number plus groups. Every process carries the ids of whoever started it, inherited at fork and kept at exec. Each inode stores an owner, a group and twelve mode bits; 644 means read-write for the owner and read-only for everyone else.</p>`,
-    `<p>Người dùng là một con số cộng các nhóm. Mỗi tiến trình mang id của người khởi động nó, thừa hưởng khi fork và giữ nguyên khi exec. Mỗi inode lưu một chủ, một nhóm và mười hai bit mode; 644 nghĩa là chủ đọc-ghi, mọi người khác chỉ đọc.</p>`],
+    `<p>Người dùng là một con số cộng các nhóm. Mỗi tiến trình mang id của người khởi động nó, thừa hưởng khi fork và giữ nguyên khi exec. Mỗi inode lưu một chủ, một nhóm và 12 bit mode; 644 nghĩa là chủ đọc-ghi, mọi người khác chỉ đọc.</p>`],
   [4, 'Twelve mode bits',
     `<p>Three special bits — setuid, setgid and sticky — then read, write and execute for the owner, the group and everyone else. Each group of three adds up to one octal digit, which is why 644, 600, 2775, 1777 and 4755 describe whole permission sets.</p>`,
     `<p>Ba bit đặc biệt — setuid, setgid và sticky — rồi đọc, ghi, thực thi cho chủ, nhóm và mọi người khác. Mỗi cụm ba bit cộng lại thành một chữ số bát phân, vì vậy 644, 600, 2775, 1777 và 4755 mô tả trọn một bộ quyền.</p>`],

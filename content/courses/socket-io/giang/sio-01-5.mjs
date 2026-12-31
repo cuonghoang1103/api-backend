@@ -3,7 +3,7 @@ import { walkSio } from '../_slides.mjs';
 
 export default walkSio('sio-01-5', "State that survives a reconnect: three patterns", "Trạng thái sống sót qua reconnect: ba pattern", [
   [1, "State that survives a reconnect: three patterns",
-    "<p>Lesson one point five: state that survives a reconnect, in three patterns. Derive it, key it by user, or let the client replay a cursor.</p>",
+    "<p>Lesson 1.5: state that survives a reconnect, in three patterns. Derive it, key it by user, or let the client replay a cursor.</p>",
     "<p>Bài 1.5: trạng thái sống sót qua reconnect, ba pattern.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: what a reconnect wipes and what it sends again; the static auth trap; the three patterns; all three together, measured, with a forged resume refused; and why the server should say ready.</p>",
@@ -28,7 +28,7 @@ export default walkSio('sio-01-5', "State that survives a reconnect: three patte
     "<p>Đây là output thật của lần chạy đó: rooms dựng lại, bản nháp trả về, và tin ba, bốn, năm được bù. Dòng cuối: kẻ giả mạo nhận forbidden.</p>"],
   [9, "Measured: why the server says 'ready'",
     "<p>Measured: why the server should say ready. The server registers its handler, then awaits a fifty-millisecond query before joining the room. A client that talks at connect sends its message into a room it has not joined yet, and its own echo is lost. A client that waits for ready gets it.</p>",
-    "<p>Còn đây là lý do cho event ready. Server đăng ký handler, rồi await năm mươi mili giây truy vấn trước khi join room. Client nói ngay lúc connect: tin của chính nó vang vào một room nó chưa ở, và rơi vào hư không. Client chờ ready rồi mới nói: nhận được. Đã kết nối chưa có nghĩa là đã khôi phục xong.</p>"],
+    "<p>Còn đây là lý do cho event ready. Server đăng ký handler, rồi await 50 mili giây truy vấn trước khi join room. Client nói ngay lúc connect: tin của chính nó vang vào một room nó chưa ở, và rơi vào hư không. Client chờ ready rồi mới nói: nhận được. Đã kết nối chưa có nghĩa là đã khôi phục xong.</p>"],
   [10, "How to choose",
     "<p>How to choose. If it can be derived from durable data, derive it. If it is ephemeral but owned by the server, keep a session keyed by user id, in Redis with a TTL once you have more than one worker. If the client needs what it missed, let it replay a cursor and re-check permission. Most real apps use all three, and end with ready.</p>",
     "<p>Chọn thế nào? Suy ra được từ dữ liệu bền thì dùng pattern một. Phù du mà server sở hữu thì pattern hai, khoá theo userId, Redis và TTL khi có nhiều worker. Client cần thứ nó đã bỏ lỡ thì pattern ba, nhớ kiểm lại quyền. Hầu hết ứng dụng thật dùng cả ba, rồi kết thúc bằng ready.</p>"],

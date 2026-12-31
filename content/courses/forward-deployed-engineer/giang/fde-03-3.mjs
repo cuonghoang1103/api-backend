@@ -33,6 +33,6 @@ export default walk('fde-03-3', 'When the truth lives in a spreadsheet', 'Khi s�
     '<p>⏸ Do it now, while the code is still fresh. You learn more from three broken files than from one that works.</p>',
     '<p>⏸ Làm ngay đi, lúc code còn mới trong đầu. Ba tệp hỏng dạy bạn nhiều hơn một tệp chạy được.</p>'],
   [11, 'Summary', 'Tóm tắt',
-    '<p>Her book is in your hands, untouched. Next, lesson 3.4: the eighteen spellings in Khoa’s database.</p>',
-    '<p>Sổ của chị đã nằm trong tay bạn, còn nguyên. Bài 3.4: mười tám cách viết trong CSDL của anh Khoa.</p>'],
+    '<p>Her book is in your hands, untouched. Next, lesson 3.4: the 18 spellings in Khoa’s database.</p>',
+    '<p>Sổ của chị đã nằm trong tay bạn, còn nguyên. Bài 3.4: 18 cách viết trong CSDL của anh Khoa.</p>'],
 ]);

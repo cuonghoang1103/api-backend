@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('rag-09-1', 'Incremental indexing on document changes', 'Đánh index tăng dần khi tài liệu thay đổi', [
   [1, 'Incremental indexing on document changes', 'Đánh index tăng dần khi tài liệu thay đổi',
-    '<p>At ten in the morning the personnel office corrects a wrong number in the handbook. The sync program runs at half past two at night. For sixteen hours the assistant quotes the wrong number, with a source, and neatly marked.</p>',
-    '<p>Mười giờ sáng, phòng nhân sự sửa một con số sai trong sổ tay. sync.py chạy lúc hai rưỡi đêm. Suốt mười sáu tiếng, trợ lý trích con số sai, có nguồn, có tô sáng hẳn hoi.</p>'],
+    '<p>At ten in the morning the personnel office corrects a wrong number in the handbook. The sync program runs at half past two at night. For 16 hours the assistant quotes the wrong number, with a source, and neatly marked.</p>',
+    '<p>10 giờ sáng, phòng nhân sự sửa một con số sai trong sổ tay. sync.py chạy lúc hai rưỡi đêm. Suốt 16 tiếng, trợ lý trích con số sai, có nguồn, có tô sáng hẳn hoi.</p>'],
   [2, 'The list of jobs lies in PostgreSQL', 'Danh sách việc nằm ngay trong PostgreSQL',
     '<p>For some hundred changes a day PostgreSQL is enough as a queue. When you need more is the subject of the course on background jobs.</p>',
     '<p>Mỗi ngày vài trăm thay đổi thì PostgreSQL làm hàng đợi là đủ. Khi nào cần hơn là chuyện của khoá Background Jobs.</p>'],
@@ -18,8 +18,8 @@ export default walk('rag-09-1', 'Incremental indexing on document changes', 'Đ�
     '<p>The name of the model hangs on the column as a comment. An old worker that comes with vectors of the old model is refused.</p>',
     '<p>Tên mô hình gắn vào cột như một lời ghi chú. Người thợ cũ mang vector của mô hình cũ tới thì bị từ chối.</p>'],
   [6, 'Trap, 🔐 and practice', 'Bẫy, 🔐 và thực hành',
-    '<p>⏸ Forty-five minutes.</p>',
-    '<p>⏸ Bốn mươi lăm phút.</p>'],
+    '<p>⏸ 45 minutes.</p>',
+    '<p>⏸ 45 phút.</p>'],
   [7, 'Summary', 'Tóm tắt',
     '<p>Next: gone from the search is not yet gone.</p>',
     '<p>Bài tiếp: tìm không ra chưa phải là đã mất.</p>'],

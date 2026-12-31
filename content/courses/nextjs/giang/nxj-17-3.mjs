@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-17-3', "SEO: being found by search engines", "SEO: được máy tìm kiếm tìm thấy", [
   [1, "SEO: being found by search engines",
-    "<p>Lesson seventeen point three: SEO, being found by search engines. The crawler sees the HTML you send. We measure it with curl as Googlebot: server versus client pages, metadata, one query or two, and a robots file baked at build.</p>",
+    "<p>Lesson 17.3: SEO, being found by search engines. The crawler sees the HTML you send. We measure it with curl as Googlebot: server versus client pages, metadata, one query or two, and a robots file baked at build.</p>",
     "<p>Bài 17.3: SEO, được máy tìm kiếm tìm thấy. Ta đóng vai rô-bốt của Google bằng curl.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways. A crawler reads the HTML: server pages show the content, a client page shows loading. Metadata sets the title and description. generateMetadata plus the page made two queries; cache made it one. robots.ts is static, so the environment is read at build. And cuongthai.com's course page has 1 h1 in its HTML.</p>",
@@ -15,7 +15,7 @@ export default walkNxj('nxj-17-3', "SEO: being found by search engines", "SEO: �
     "<p>Dynamic titles with generateMetadata: the title comes from the record. It works, and an unknown slug returns 404. But the server log shows getCourse twice per request: once for the metadata, once for the page.</p>",
     "<p>Khi tiêu đề phụ thuộc dữ liệu, dùng generateMetadata. Mỗi khoá học có title và mô tả riêng, slug lạ trả về 404. Nhưng nhật ký máy chủ cho thấy getCourse chạy hai lần mỗi request: một cho metadata, một cho trang.</p>"],
   [5, "Fix: cache() — one query per request",
-    "<p>The fix: wrap getCourse in React cache. Now metadata and page share one result: one query per request, the same title. The same idea as lesson fifteen point four, and cuongthai.com does exactly this for its blog pages.</p>",
+    "<p>The fix: wrap getCourse in React cache. Now metadata and page share one result: one query per request, the same title. The same idea as lesson 15.4, and cuongthai.com does exactly this for its blog pages.</p>",
     "<p>Bọc getCourse trong cache của React. Metadata và trang dùng chung một kết quả: còn đúng một truy vấn. Cùng ý với bài 15.4.</p>"],
   [6, "Trap: metadata in a 'use client' page",
     "<p>Trap: exporting metadata from a use client page. The build fails: you are attempting to export metadata from a component marked with use client. Metadata is resolved on the server before the page renders, so keep the page a Server Component and move the interactive part into a client child.</p>",

@@ -3,8 +3,8 @@ import { walkAgt } from '../_slides.mjs';
 
 export default walkAgt('agt-10-2', "Building the loop, tools and guardrails", "Xây vòng lặp, tool và guardrail", [
   [1, "0 of 55 tonight. Four evenings.",
-    "<p>Tonight you have four zeros. Zero out of ten, and three times zero out of fifteen. After four evenings, all four lines are green, and they're green because you typed them. Make yourself some tea. Today is a bit different: you do the work, and I stand next to you.</p>",
-    "<p>Tối nay bạn có bốn con số không. Không trên mười, không trên mười lăm, không trên mười lăm, không trên mười lăm. Sau bốn buổi tối, cả bốn dòng đều xanh, và chúng xanh vì chính tay bạn gõ. Pha một ấm trà đi. Hôm nay hơi khác: bài này bạn làm, mình đứng cạnh.</p>"],
+    "<p>Tonight you have four zeros. Zero out of ten, and three times zero out of 15. After four evenings, all four lines are green, and they're green because you typed them. Make yourself some tea. Today is a bit different: you do the work, and I stand next to you.</p>",
+    "<p>Tối nay bạn có bốn con số 0. Không trên mười, 0 trên 15, 0 trên 15, 0 trên 15. Sau bốn buổi tối, cả bốn dòng đều xanh, và chúng xanh vì chính tay bạn gõ. Pha một ấm trà đi. Hôm nay hơi khác: bài này bạn làm, mình đứng cạnh.</p>"],
   [2, "Four evenings, in this order",
     "<p>Four evenings, in exactly this order. The first evening: three tools that only look. The second: six tools that change something. The third: the loop with its brakes. The fourth: the doors. When a line turns green, you're off for the day. You can skip a step, but then you won't know where a fault comes from.</p>",
     "<p>Bốn buổi, đúng thứ tự này. Tối một: ba tool chỉ xem. Tối hai: sáu tool thay đổi. Tối ba: vòng lặp có phanh. Tối bốn: các cánh cửa. Thấy dòng nào chuyển xanh thì hôm đó được nghỉ. Nhảy bước thì được, chỉ là sẽ không biết lỗi nằm ở đâu.</p>"],
@@ -51,8 +51,8 @@ export default walkAgt('agt-10-2', "Building the loop, tools and guardrails", "X
     "<p>Interview question: tell me about something you built yourself. What was the hardest part? Say it out loud first. A good answer: an agent for the counter of a library. The hardest part was the doors. A loan has an owner, so I look up the owner before I accept a return. The answer that loses points: I built an agent with a ready-made library, and it just worked.</p>",
     "<p>Câu hỏi: kể một thứ em tự xây. Phần nào khó nhất? Nói to thử nhé. Nên nói: agent cho quầy thư viện. Khó nhất là các cánh cửa: phiếu mượn có chủ, nên phải tra chủ trước khi cho trả. Câu mất điểm: em dựng một agent bằng thư viện có sẵn, chạy được luôn.</p>"],
   [17, "Milestones 2 to 5",
-    "<p>Eight hours, spread over four evenings. The goal is fifty-five out of fifty-five. Then run three jobs over the connection, and read everything they print. If you've been stuck for half an hour, open the checker and read it. It's just code, and you're allowed to.</p>",
-    "<p>Tám tiếng, chia bốn buổi tối. Mục tiêu: năm mươi lăm trên năm mươi lăm. Rồi chạy ba việc qua đường mạng, và đọc hết những gì nó in ra. Kẹt quá nửa tiếng thì mở máy chấm ra đọc. Nó chỉ là mã, và được phép đọc.</p>"],
+    "<p>Eight hours, spread over four evenings. The goal is 55 out of 55. Then run three jobs over the connection, and read everything they print. If you've been stuck for half an hour, open the checker and read it. It's just code, and you're allowed to.</p>",
+    "<p>Tám tiếng, chia bốn buổi tối. Mục tiêu: 55 trên 55. Rồi chạy ba việc qua đường mạng, và đọc hết những gì nó in ra. Kẹt quá nửa tiếng thì mở máy chấm ra đọc. Nó chỉ là mã, và được phép đọc.</p>"],
   [18, "What to keep",
     "<p>Let's wrap up. A rule that can be calculated lives inside the tool. Check first, then write. Brakes have to see the whole run. And a good door still lets normal work through. Next lesson: every line is green, and you still don't know how good your agent is. See you there.</p>",
     "<p>Gói lại nhé. Quy định tính ra được thì nằm trong tool. Kiểm trước, ghi sau. Phanh phải nhìn cả lượt chạy. Cửa tốt là cửa mà việc bình thường vẫn qua được. Bài sau: mọi dòng đều xanh, mà bạn vẫn chưa biết agent này tốt tới đâu. Hẹn gặp bạn.</p>"],

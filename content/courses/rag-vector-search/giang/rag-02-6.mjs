@@ -16,7 +16,7 @@ export default walk('rag-02-6', 'Lab: from the gazette to a collection that can 
     '<p>Dừng ở đây. Slide sau có con số của chúng tôi.</p>'],
   [5, 'The first look into the drawer', 'Lần đầu mở ngăn kéo',
     '<p>Change one thing at a time: the middle row tells us whose merit it is. And only four of the 28 locked questions could decide anything. Even four to nothing would happen by luck in 12 of 100 cases. “Not proven” here also means: too few questions.</p>',
-    '<p>Mỗi lần chỉ đổi một thứ: dòng giữa cho biết công của ai. Và chỉ bốn trên 28 câu khoá phân được hai bên. Dù thắng cả bốn, tình cờ cũng ra vậy 12 trên 100 lần. “Chưa chứng minh được” ở đây còn có nghĩa: bộ câu quá ngắn.</p>'],
+    '<p>Mỗi lần chỉ đổi một thứ: dòng giữa cho biết công của ai. Và chỉ 4 trên 28 câu khoá phân được hai bên. Dù thắng cả bốn, tình cờ cũng ra vậy 12 trên 100 lần. “Chưa chứng minh được” ở đây còn có nghĩa: bộ câu quá ngắn.</p>'],
   [6, 'Points: 10', 'Thang điểm: 10',
     '<p>Done with eight points or more.</p>',
     '<p>Đạt khi được từ tám điểm.</p>'],

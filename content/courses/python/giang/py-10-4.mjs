@@ -3,14 +3,14 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-10-4', 'Where this leads: FastAPI, RAG and ML/DL', 'Bước tiếp theo: FastAPI, RAG và ML/DL', [
   [1, 'Where this leads: FastAPI, RAG and ML/DL', 'Bước tiếp theo: FastAPI, RAG và ML/DL',
-    '<p>This lesson is a place to rest: a map of the courses that build on this one, a look under the bonnet of searching with AI in fifteen lines, and notebooks.</p>',
-    '<p>Bài này là trạm nghỉ: một tấm bản đồ các khoá dựng tiếp trên khoá này, một cái nhìn dưới nắp máy của tìm kiếm bằng AI trong mười lăm dòng, và notebook.</p>'],
+    '<p>This lesson is a place to rest: a map of the courses that build on this one, a look under the bonnet of searching with AI in 15 lines, and notebooks.</p>',
+    '<p>Bài này là trạm nghỉ: một tấm bản đồ các khoá dựng tiếp trên khoá này, một cái nhìn dưới nắp máy của tìm kiếm bằng AI trong 15 dòng, và notebook.</p>'],
   [2, 'The map', 'Tấm bản đồ',
     '<p>First the two final projects of this course, then a door.</p>',
     '<p>Làm xong hai dự án cuối của khoá này đã, rồi hãy chọn cửa.</p>'],
   [3, 'Searching by meaning is comparing arrows', 'Tìm theo nghĩa là so các mũi tên',
     '<p>These vectors are invented and have three numbers instead of a thousand, so that you can follow. The picture shows the first two.</p>',
-    '<p>Các vector này là bịa ra và chỉ có ba con số thay vì một nghìn, để bạn theo dõi được. Hình vẽ hai con số đầu.</p>'],
+    '<p>Các vector này là bịa ra và chỉ có ba con số thay vì 1.000, để bạn theo dõi được. Hình vẽ hai con số đầu.</p>'],
   [4, 'The heart of every RAG system', 'Trái tim của mọi hệ RAG',
     '<p>1 means: the same direction. ⏸ Which line of numpy from lesson 10.1 do you recognise? <code>axis=1</code>: one length per text.</p>',
     '<p>1 nghĩa là cùng hướng. ⏸ Bạn nhận ra dòng numpy nào của Bài 10.1? <code>axis=1</code>: mỗi đoạn chữ một độ dài.</p>'],

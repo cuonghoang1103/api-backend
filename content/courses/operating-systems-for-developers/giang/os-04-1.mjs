@@ -10,7 +10,7 @@ export default walk('os-04-1', 'Your first parallel program in C', 'Chương tr�
     `<p>Bài đếm số nguyên tố viết ba cách bằng C — tiến trình bằng fork, luồng chia khối cố định, luồng có hàng đợi việc — đường speedup của từng cách, và bài Mandelbrot bạn tự viết.</p>`],
   [3, 'The job: count the primes below 20 million',
     `<p>A pure CPU job: no file, no network. One thread needs about two seconds. And the work is uneven: checking a number near 20 million takes many more divisions than one near a million.</p>`,
-    `<p>Một việc thuần CPU: không file, không mạng. Một luồng mất khoảng hai giây. Và việc không đều: kiểm một số gần 20 triệu cần nhiều phép chia hơn hẳn một số gần một triệu.</p>`],
+    `<p>Một việc thuần CPU: không file, không mạng. Một luồng mất khoảng hai giây. Và việc không đều: kiểm một số gần 20 triệu cần nhiều phép chia hơn hẳn một số gần 1 triệu.</p>`],
   [4, 'Three ways to split the same job',
     `<p>Processes that report back through a pipe; threads that each get a quarter of the numbers; and threads that keep asking a shared queue for the next small piece.</p>`,
     `<p>Các tiến trình gửi kết quả về qua pipe; các luồng mỗi luồng nhận một phần tư dãy số; và các luồng cứ hỏi một hàng đợi chung để lấy mẩu việc nhỏ kế tiếp.</p>`],

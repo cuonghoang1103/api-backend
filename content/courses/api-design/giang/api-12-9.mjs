@@ -7,5 +7,5 @@ export default walkApi('api-12-9', 'Where to go next', 'Học tiếp gì', [
   [3, 'Three roads', `<p>Backend job, operations-minded, or interview season — each with an order.</p>`, `<p>Đi làm backend, thiên vận hành, hay mùa phỏng vấn — mỗi đường một thứ tự.</p>`],
   [4, 'Course map', `<p>Each part of LabFlow has a course that goes deeper.</p>`, `<p>Mỗi phần của LabFlow có một khoá đi sâu hơn.</p>`],
   [5, 'Extensions', `<p>Six ways to grow LabFlow: contract first, then code, then a measurement.</p>`, `<p>Sáu cách mở rộng LabFlow: hợp đồng trước, rồi mã, rồi một số đo.</p>`],
-  [6, 'Final exam', `<p>Twenty situations, thirty minutes, then read every explanation.</p>`, `<p>Hai mươi tình huống, ba mươi phút, rồi đọc mọi lời giải thích.</p>`],
+  [6, 'Final exam', `<p>20 situations, 30 minutes, then read every explanation.</p>`, `<p>20 tình huống, 30 phút, rồi đọc mọi lời giải thích.</p>`],
 ]);

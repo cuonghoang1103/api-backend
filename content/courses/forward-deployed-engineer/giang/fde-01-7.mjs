@@ -12,7 +12,7 @@ export default walk('fde-01-7', 'Lab 1: a discovery report for Co Trang', 'Lab 1
     '<p>Look for your own three first, then compare. "Not settled yet" is an honest answer; it becomes a line in the report under "what we do not know".</p>',
     '<p>Tự tìm ba chỗ của mình trước, rồi mới so. "Chưa phân xử" là một câu trả lời trung thực; nó thành một dòng trong báo cáo, ở phần "điều chưa biết".</p>'],
   [4, 'Job 2: label 50 tickets', 'Việc 2: gán nhãn 50 phiếu',
-    '<p>Twenty to thirty minutes of reading what customers really write. Agreement with the answer file on 42 to 46 tickets is good; two careful people never agree completely.</p>',
+    '<p>20 to 30 minutes of reading what customers really write. Agreement with the answer file on 42 to 46 tickets is good; two careful people never agree completely.</p>',
     '<p>Hai ba mươi phút đọc đúng những gì khách thật sự viết. Khớp với đáp án chừng 42 tới 46 phiếu là tốt; hai người cẩn thận cũng không bao giờ giống nhau hoàn toàn.</p>'],
   [5, 'How sure is a sample of 50?', 'Mẫu 50 phiếu chắc tới đâu?',
     '<p>Chance alone can move a sample of 50 by about 14 points to either side. That is wide, and it still excludes nine out of ten. You do not need a precise number to correct a wrong one.</p>',

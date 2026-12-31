@@ -3,7 +3,7 @@ import { walk } from '../_slides.mjs';
 
 export default walk('fde-09-3', 'Two departments that do not agree', 'Hai phòng không đồng ý với nhau', [
   [1, 'Two departments that do not agree', 'Hai phòng không đồng ý với nhau',
-    '<p>Mr Phong, depot East: “They call my drivers forty times a day. That is why we are late.” An hour later, Hanh: “If they scanned, nobody would have to call.”</p>',
+    '<p>Mr Phong, depot East: “They call my drivers 40 times a day. That is why we are late.” An hour later, Hanh: “If they scanned, nobody would have to call.”</p>',
     '<p>Anh Phong kho Đông: “Bên đó gọi tài xế anh một ngày bốn chục cuộc. Vậy nên mới trễ.” Một tiếng sau, chị Hạnh: “Họ chịu quét thì đâu ai phải gọi.”</p>'],
   [2, 'The neighbours and the pipe', 'Hàng xóm tầng trên',
     '<p>This lesson is about what you do before people sit down.</p>',
@@ -12,7 +12,7 @@ export default walk('fde-09-3', 'Two departments that do not agree', 'Hai phòng
     '<p>Each gives you a number that he or she expects to win with. Bring both. Who has chosen the question cannot call the answer unfair.</p>',
     '<p>Mỗi người vừa đưa bạn một con số mà họ tin là mình sẽ thắng. Hãy mang cả hai. Ai đã tự chọn câu hỏi thì không chê câu trả lời là thiên vị được.</p>'],
   [4, 'Two numbers, one table', 'Hai con số, một cái bảng',
-    '<p>⏸ Look at the three columns on the right before you read on. The third thing is a guess, so it goes onto the list as a question. And “forty calls a day”? The table cannot say: it counts tickets, not calls. Invite him to count together for two days.</p>',
+    '<p>⏸ Look at the three columns on the right before you read on. The third thing is a guess, so it goes onto the list as a question. And “40 calls a day”? The table cannot say: it counts tickets, not calls. Invite him to count together for two days.</p>',
     '<p>⏸ Nhìn ba cột bên phải trước đã. Điều thứ ba mới là phỏng đoán, nên nó vào danh sách dưới dạng câu hỏi. Còn “một ngày bốn chục cuộc”? Cái bảng không nói được: nó đếm phiếu, không đếm cuộc gọi. Hãy rủ anh cùng đếm thử hai ngày.</p>'],
   [5, 'The day before: each hears it alone', 'Hôm trước: nói riêng với từng người',
     '<p>If somebody asks for the names: say what you lose. People stop telling you the truth.</p>',

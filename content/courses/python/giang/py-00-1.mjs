@@ -25,7 +25,7 @@ export default walk('py-00-1', 'Installing Python and choosing an editor', 'Cài
     '<p>Dòng cuối làm người ta mất nhiều thời gian nhất. npm tự cho mỗi dự án một thư mục riêng. Python thì không: lần nào bạn cũng phải tự tạo.</p>'],
   [8, 'Editor and REPL', 'Trình soạn thảo và REPL',
     '<p>The editor also has to choose an interpreter, and it should be the one of your project. The REPL is for ten-second questions; the underscore keeps the last result, and <code>exit</code> leaves it.</p>',
-    '<p>Trình soạn thảo cũng phải chọn một bản Python, và nên là bản của dự án. REPL dành cho những câu hỏi mười giây; dấu gạch dưới giữ kết quả vừa rồi, gõ <code>exit</code> để thoát.</p>'],
+    '<p>Trình soạn thảo cũng phải chọn một bản Python, và nên là bản của dự án. REPL dành cho những câu hỏi 10 giây; dấu gạch dưới giữ kết quả vừa rồi, gõ <code>exit</code> để thoát.</p>'],
   [9, 'The attacker’s view', 'Góc kẻ xấu',
     '<p>Attackers count on the first evening of a beginner, because beginners paste commands. Three habits are enough to close the door.</p>',
     '<p>Kẻ xấu trông vào đúng buổi tối đầu tiên của người mới, vì người mới hay dán lệnh. Ba thói quen là đủ đóng cửa lại.</p>'],

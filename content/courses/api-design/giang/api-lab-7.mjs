@@ -19,5 +19,5 @@ export default walkApi('api-lab-7', "Lab 7 — Design-first waitlist", "Lab 7 �
     `<p>Bộ kiểm hợp đồng tăng lên 27 phép, đều đạt, và các test cũ vẫn xanh. Vị trí được tính, không lưu.</p>`],
   [6, "Rubric",
     `<p>Ten points across contract, gates, design reasons, the client, the implementation and an honest transcript; pass at seven.</p>`,
-    `<p>Mười điểm cho hợp đồng, các cổng, lý do thiết kế, client, phần cài đặt và transcript trung thực; đạt từ bảy.</p>`],
+    `<p>10 điểm cho hợp đồng, các cổng, lý do thiết kế, client, phần cài đặt và transcript trung thực; đạt từ bảy.</p>`],
 ]);

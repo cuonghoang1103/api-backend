@@ -7,8 +7,8 @@ export default walkSb(
   'Đường đi của request: DispatcherServlet, filter và interceptor',
   [
     [1, 'The request pipeline: DispatcherServlet, filters & interceptors',
-      `<p>Lesson 4.4 opens up the roughly fifty Java method calls sitting between a network socket and your <code>@GetMapping</code> method. We trace a real running Spring Boot 4 app to see where filters, interceptors and controller advice sit — and then use the exact same pipeline to forge a log line and defend against it.</p>`,
-      `<p>Bài 4.4 mở tung khoảng năm mươi lời gọi hàm Java nằm giữa socket mạng và hàm <code>@GetMapping</code> của bạn. Ta sẽ theo dõi một ứng dụng Spring Boot 4 chạy thật để thấy vị trí của filter, interceptor và controller advice — rồi dùng chính đường ống này để giả mạo dòng log và chặn nó lại.</p>`],
+      `<p>Lesson 4.4 opens up the roughly 50 Java method calls sitting between a network socket and your <code>@GetMapping</code> method. We trace a real running Spring Boot 4 app to see where filters, interceptors and controller advice sit — and then use the exact same pipeline to forge a log line and defend against it.</p>`,
+      `<p>Bài 4.4 mở tung khoảng 50 lời gọi hàm Java nằm giữa socket mạng và hàm <code>@GetMapping</code> của bạn. Ta sẽ theo dõi một ứng dụng Spring Boot 4 chạy thật để thấy vị trí của filter, interceptor và controller advice — rồi dùng chính đường ống này để giả mạo dòng log và chặn nó lại.</p>`],
 
     [2, 'What you will get from this lesson',
       `<p>Four big takeaways: reading the real call stack from Tomcat to your controller, telling Filter, HandlerInterceptor and <code>@ControllerAdvice</code> apart, watching four live requests (200, 409, 404 and 413), and stopping log injection attacks.</p><p>If you already know Express, keep the blue box in mind: Spring splits Express’s single middleware list into layers that each know a different amount about the request.</p>`,

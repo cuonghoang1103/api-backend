@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-16-3', "Validation with Zod: one schema, both sides", "Validation với Zod: một schema, cả hai phía", [
   [1, "Validation with Zod: one schema, both sides",
-    "<p>Lesson sixteen point three: validation with Zod, one schema for both sides. Measured on Zod four: the same rules in the browser and in the action, and the string that FormData always sends.</p>",
+    "<p>Lesson 16.3: validation with Zod, one schema for both sides. Measured on Zod four: the same rules in the browser and in the action, and the string that FormData always sends.</p>",
     "<p>Bài 16.3: validation với Zod, một schema cho cả hai phía. Đo trên Zod 4, và cái chuỗi mà FormData luôn gửi.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: a schema is a runtime value and z infer derives the type; on the client, zodResolver shows errors before any request; on the server, safeParse rejects what the browser let through; FormData sends strings; and the Zod four names, z email and z flattenError.</p>",
@@ -12,7 +12,7 @@ export default walkNxj('nxj-16-3', "Validation with Zod: one schema, both sides"
     "<p>One schema, imported twice: by the client form through zodResolver, and by the server action with safeParse. The TypeScript type is derived with z infer. A schema is a value, not just a type, so it survives into the running code.</p>",
     "<p>Một tệp schema, import hai lần: form phía client qua zodResolver, action phía server qua safeParse. Kiểu Signup suy ra bằng z.infer. Schema là giá trị, không chỉ là kiểu: kiểu biến mất lúc build, còn schema sống tới lúc chạy để kiểm dữ liệu từ bên ngoài.</p>"],
   [4, "The lesson's code on Zod 4.6.7",
-    "<p>The lesson's code on Zod four point six. The schema runs: bad input gives one message per field. The server half pasted into a TypeScript file needs a type for formData, and createUser does not exist. And Zod four spells it z email and z flattenError.</p>",
+    "<p>The lesson's code on Zod 4.6. The schema runs: bad input gives one message per field. The server half pasted into a TypeScript file needs a type for formData, and createUser does not exist. And Zod four spells it z email and z flattenError.</p>",
     "<p>Chạy schema của bài với dữ liệu sai: mỗi trường một thông báo, đúng như ta viết trong schema. Nửa phía server của bài thì thiếu kiểu cho formData, và hàm createUser không tồn tại. Zod 4 còn đổi tên: z.email và z.flattenError.</p>"],
   [5, "Client: zodResolver — errors before any request",
     "<p>Client: zodResolver. The form takes the schema, and a bad email with a short password shows both messages from the schema, with zero requests sent. Valid data goes to the action, which answers ok true.</p>",

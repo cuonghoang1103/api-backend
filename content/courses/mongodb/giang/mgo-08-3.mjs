@@ -4,7 +4,7 @@ import { walkMgo } from '../_slides.mjs';
 export default walkMgo('mgo-08-3', 'Mongoose in production: transactions, discriminators, indexes', 'Mongoose khi chạy thật: transaction, discriminator, index', [
   [1, 'Mongoose in production: transactions, discriminators, indexes',
     `<p>Lesson 8.3 wraps up Mongoose by focusing on what only breaks in production: half-committed transactions, deploys that wipe out indexes, ten-second hangs during database restarts, leaky 500 errors, and a real critical CVE reproduced right in the lab.</p>`,
-    `<p>Bài 8.3 khép lại phần Mongoose bằng những lỗi chỉ lộ ra khi chạy thật: transaction commit dở dang, lần triển khai xoá mất index, request treo mười giây lúc database khởi động lại, lỗi 500 làm lộ chi tiết nội bộ, và một lỗ hổng nghiêm trọng ngoài đời thật được tái hiện ngay trên lab.</p>`],
+    `<p>Bài 8.3 khép lại phần Mongoose bằng những lỗi chỉ lộ ra khi chạy thật: transaction commit dở dang, lần triển khai xoá mất index, request treo 10 giây lúc database khởi động lại, lỗi 500 làm lộ chi tiết nội bộ, và một lỗ hổng nghiêm trọng ngoài đời thật được tái hiện ngay trên lab.</p>`],
 
   [2, 'What you will get from this lesson',
     `<p>Six production topics on one map: carrying the session in transactions, discriminators for polymorphic collections, safe index management without <code>autoIndex</code> or <code>syncIndexes()</code>, centralised error mapping, optimistic concurrency and fast-failing buffering, plus defending against <code>CVE-2024-53900</code>.</p><p>Transaction theory and retries were covered in Lesson 6.2, and schema validation paths in Lesson 8.2; here we add the Mongoose-specific production traps.</p>`,

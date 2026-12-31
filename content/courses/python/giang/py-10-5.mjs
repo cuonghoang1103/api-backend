@@ -16,7 +16,7 @@ export default walk('py-10-5', 'SQL from Python: sqlite3, parameters and transac
     '<p>Không <code>try</code> nào trong Python làm được vậy. Hoa còn 70, An có 30, và không ai bịa ra 500 đồng.</p>'],
   [5, 'Run twice, happen once', 'Chạy hai lần, chỉ có một lần',
     '<p>Two changed, then none, then one. The nightly job may now be started as often as you like. And <code>executemany</code> sends 100,000 rows in one transaction: a tenth of a second. With one commit per row it would take about a minute.</p>',
-    '<p>Hai thay đổi, rồi không, rồi một. Việc chạy đêm giờ muốn khởi động bao nhiêu lần cũng được. Và <code>executemany</code> gửi 100.000 dòng trong một giao dịch: một phần mười giây. Mỗi dòng một lần commit thì mất khoảng một phút.</p>'],
+    '<p>Hai thay đổi, rồi không, rồi một. Việc chạy đêm giờ muốn khởi động bao nhiêu lần cũng được. Và <code>executemany</code> gửi 100.000 dòng trong một giao dịch: một phần 10 giây. Mỗi dòng một lần commit thì mất khoảng một phút.</p>'],
   [6, 'One question instead of a thousand', 'Một câu hỏi thay vì một nghìn',
     '<p>A SELECT inside a for loop is the third slow place of lesson 9.6.</p>',
     '<p>SELECT nằm trong vòng for chính là chỗ chậm số ba ở Bài 9.6.</p>'],

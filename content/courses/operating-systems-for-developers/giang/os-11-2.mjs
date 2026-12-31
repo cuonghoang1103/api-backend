@@ -22,7 +22,7 @@ export default walk('os-11-2', 'Write a raw system call yourself', 'Tự viết 
     `<p>Với nhân, hàm bọc của libc, hàm syscall chung và assembly của ta giống hệt nhau: cùng số hiệu, cùng thanh ghi, cùng kết quả. Cả ba lần ghi lỗi vào file descriptor 99 cũng trông y như nhau.</p>`],
   [7, 'The error path at three levels',
     `<p>Both libc paths return minus one and set errno to 9. Our raw call returns minus 9 and leaves errno at zero. The kernel always answers with a negative errno; only libc converts it. Code that checks for minus one would miss this error completely.</p>`,
-    `<p>Cả hai đường đi qua libc đều trả âm một và đặt errno bằng 9. Lời gọi trần của ta trả âm 9 và để errno nguyên bằng không. Nhân luôn trả lời bằng errno âm; chỉ libc mới đổi nó. Code kiểm bằng âm một sẽ bỏ lọt hoàn toàn lỗi này.</p>`],
+    `<p>Cả hai đường đi qua libc đều trả âm một và đặt errno bằng 9. Lời gọi trần của ta trả âm 9 và để errno nguyên bằng 0. Nhân luôn trả lời bằng errno âm; chỉ libc mới đổi nó. Code kiểm bằng âm một sẽ bỏ lọt hoàn toàn lỗi này.</p>`],
   [8, 'A whole program with no libc',
     `<p>No main, no printf: the kernel jumps straight to underscore start. Two system calls, write and exit_group with code 7. strace shows exactly three lines: execve, write, exit. The binary is 1632 bytes.</p>`,
     `<p>Không main, không printf: nhân nhảy thẳng tới _start. Hai lời gọi hệ thống, write và exit_group với mã 7. strace cho đúng ba dòng: execve, write, exit. Tệp chạy nặng 1632 byte.</p>`],

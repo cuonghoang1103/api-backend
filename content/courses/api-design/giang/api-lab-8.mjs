@@ -9,6 +9,6 @@ export default walkApi('api-lab-8', 'Lab 8 — Usage report', 'Lab 8 — Báo c�
   [5, 'One pass, then a cache', `<p>Same bytes, 180× faster, then 9× more.</p>`, `<p>Cùng từng byte, nhanh 180 lần, rồi thêm 9 lần.</p>`],
   [6, 'Side by side', `<p>Fix the algorithm before adding a cache; cache after auth.</p>`, `<p>Sửa thuật toán trước khi thêm cache; cache sau bước xác thực.</p>`],
   [7, 'Instances and contract', `<p>Per-instance limits double; write what is really promised.</p>`, `<p>Giới hạn riêng từng bản bị nhân đôi; viết đúng điều thật sự hứa.</p>`],
-  [8, 'Rubric', `<p>Ten points across six tasks.</p>`, `<p>Mười điểm cho sáu nhiệm vụ.</p>`],
+  [8, 'Rubric', `<p>Ten points across six tasks.</p>`, `<p>10 điểm cho sáu nhiệm vụ.</p>`],
   [9, 'What this lab shows', `<p>Next: Chapter 9, data at scale.</p>`, `<p>Tiếp theo: Chương 9, dữ liệu khi lớn lên.</p>`],
 ]);

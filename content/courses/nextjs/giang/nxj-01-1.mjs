@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-01-1', "What React actually does", "React thật sự làm gì", [
   [1, "What React actually does",
-    "<p>Lesson one point one: what React actually does. You describe the UI; React makes the screen match the description. We will measure exactly what React touches in a real browser.</p>",
+    "<p>Lesson 1.1: what React actually does. You describe the UI; React makes the screen match the description. We will measure exactly what React touches in a real browser.</p>",
     "<p>Bài 1.1: React thật sự làm gì.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Six takeaways: the imperative old way; the declarative React way; what React really changes, measured; the four-word loop; a React element is a plain object; and the trap of touching the DOM yourself.</p>",
@@ -25,7 +25,7 @@ export default walkNxj('nxj-01-1', "What React actually does", "React thật s�
     "<p>React element chỉ là một object thuần. Gọi createElement từ Node, nhận về một object có type là thẻ đoạn văn, và props chứa children. Tạo và vứt đi đều rẻ, chưa hề chạm vào DOM. React dựng cả một cây như vậy rồi so với cây trước. Cùng vị trí, cùng kiểu thì giữ nút DOM và chỉ cập nhật phần đổi. Khác kiểu thì phá đi dựng lại.</p>"],
   [8, "Trap: reaching into the DOM inside a component",
     "<p>The trap: reaching into the DOM yourself. Measured: the Sửa tay button wrote nine nine nine straight into the DOM, while the state still said one hundred. The next setState made React render one hundred and one and the manual edit vanished. If a value appears on screen, it belongs in state, not in a manual DOM edit.</p>",
-    "<p>Cái bẫy: với tay vào DOM bên trong component. Nút sửa tay ghi chín trăm chín mươi chín thẳng vào DOM, trong khi state vẫn là một trăm. Bấm cộng một bằng setState, React vẽ lại thành một trăm lẻ một, và số chín trăm chín mươi chín biến mất lặng lẽ. Giá trị nào hiện trên màn hình thì phải nằm trong state, đừng sửa DOM sau lưng React.</p>"],
+    "<p>Cái bẫy: với tay vào DOM bên trong component. Nút sửa tay ghi 999 thẳng vào DOM, trong khi state vẫn là 100. Bấm cộng một bằng setState, React vẽ lại thành 101, và số 999 biến mất lặng lẽ. Giá trị nào hiện trên màn hình thì phải nằm trong state, đừng sửa DOM sau lưng React.</p>"],
   [9, "Key terms of this lesson",
     "<p>Key terms: declarative and imperative; a React element; the virtual tree; render; and reconcile and commit.</p>",
     "<p>Thuật ngữ: declarative là khai báo, imperative là mệnh lệnh, React element, cây ảo, render, và reconcile cùng commit.</p>"],

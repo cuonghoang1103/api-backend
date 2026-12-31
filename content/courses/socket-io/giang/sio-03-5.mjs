@@ -3,7 +3,7 @@ import { walkSio } from '../_slides.mjs';
 
 export default walkSio('sio-03-5', "Event names: a convention that scales", "Tên event: convention scale được", [
   [1, "Event names: a convention that scales",
-    "<p>Lesson three point five: event names, a convention that scales. Nothing at runtime checks your event names, so a convention, types and the reserved list have to.</p>",
+    "<p>Lesson 3.5: event names, a convention that scales. Nothing at runtime checks your event names, so a convention, types and the reserved list have to.</p>",
     "<p>Bài 3.5: tên event, một quy ước scale được.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: the feature colon verb convention and what this repo really has; a shared name like update gives a type error on the other side; typed events let tsc catch a typo before a user does; only six reserved names throw; and socket on reconnect never fires for a real reconnect.</p>",
@@ -12,8 +12,8 @@ export default walkSio('sio-03-5', "Event names: a convention that scales", "Tê
     "<p>The convention: the feature, a colon, then a kebab case verb. Thread join, call offer, listen create, presence update. It pays three ways: grep finds a whole feature, logs group by prefix for free, and two teams cannot collide by accident. Event names share one flat string space, and nothing at runtime warns you.</p>",
     "<p>Trong Socket.IO: tên tính năng, dấu hai chấm, rồi động từ viết kiểu kebab. thread join, call offer, listen create, presence update. Lợi ích: grep một tiền tố là ra cả tính năng, log tự nhóm theo tiền tố, và hai đội không đụng nhau. Mọi event của một namespace dùng chung một không gian chuỗi phẳng. Không có gì báo khi hai tính năng chọn cùng một từ.</p>"],
   [4, "Measured: the event names of this repo",
-    "<p>Measured: the event names of this repo. The web text said fifteen and twenty one over five gateways. Counted today: twenty nine emitted and fifty seven listened names in eight files, every socket.io name with a prefix. The four names without one, upgrade, message, pong and close, are raw WebSocket and HTTP events.</p>",
-    "<p>Kho cuongthai.com thật sự có bao nhiêu tên? Bài web nói mười lăm tên phát và hai mươi mốt tên nghe trên năm gateway. Đếm hôm nay: hai mươi chín tên phát, năm mươi bảy tên nghe, trong tám tệp. Mọi tên của Socket.IO đều có tiền tố. Bốn tên không tiền tố là event của WebSocket thô và HTTP, ở Chương 8 và 9, không phải của Socket.IO.</p>"],
+    "<p>Measured: the event names of this repo. The web text said 15 and 21 over five gateways. Counted today: 29 emitted and 57 listened names in eight files, every socket.io name with a prefix. The four names without one, upgrade, message, pong and close, are raw WebSocket and HTTP events.</p>",
+    "<p>Kho cuongthai.com thật sự có bao nhiêu tên? Bài web nói 15 tên phát và 21 tên nghe trên năm gateway. Đếm hôm nay: 29 tên phát, 57 tên nghe, trong tám tệp. Mọi tên của Socket.IO đều có tiền tố. Bốn tên không tiền tố là event của WebSocket thô và HTTP, ở Chương 8 và 9, không phải của Socket.IO.</p>"],
   [5, "Measured: two features, one name “update”",
     "<p>Measured: two features, one name, update. Both handlers run for every update, and each time the other feature’s handler reads a field that is not there: a type error on every message. With post reacted and presence update, each handler only sees its own payload.</p>",
     "<p>Slide giữ lại kết quả đó. Cả hai handler chạy với mọi update, và handler bên kia đọc một trường không tồn tại.</p>"],

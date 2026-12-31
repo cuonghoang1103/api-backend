@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-06-4', "useContext: data without prop drilling", "useContext: dữ liệu không cần prop drilling", [
   [1, "useContext: data without prop drilling",
-    "<p>Lesson six point four: useContext. Lifting state up is right until the state has to travel through many components that do not use it, only to pass it down — prop drilling. useContext lets any component in a subtree read a value directly, however deep, without passing it as a prop at every level.</p>",
+    "<p>Lesson 6.4: useContext. Lifting state up is right until the state has to travel through many components that do not use it, only to pass it down — prop drilling. useContext lets any component in a subtree read a value directly, however deep, without passing it as a prop at every level.</p>",
     "<p>Bài 6.4: useContext, trao một giá trị cho cả một nhánh cây mà không xâu qua từng tầng.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: prop drilling and the three steps of context; a bug in this lesson's own snippet, measured; how context skips the middle and re-renders consumers, measured; creating context with undefined and a throwing hook; and two measured costs, plus the Next.js rule that context is client-only.</p>",
@@ -12,7 +12,7 @@ export default walkNxj('nxj-06-4', "useContext: data without prop drilling", "us
     "<p>Prop drilling: App owns the user, Layout and Sidebar receive a prop they never use, only to forward it to Avatar. Context is the shortcut: a provider makes the value available to its whole subtree, and Avatar reads the nearest provider above it directly; the layers in between know nothing about it.</p>",
     "<p>Prop drilling: component gốc giữ người dùng, Layout và Sidebar nhận một prop chúng không hề dùng, chỉ để chuyền xuống Avatar. Đổi tên một lần là sửa bốn tệp. Context là lối tắt: provider đặt giá trị cho cả nhánh cây, Avatar đọc thẳng provider gần nhất phía trên nó.</p>"],
   [4, "Three steps: create · provide · read",
-    "<p>Three steps. Create a context with a default. Provide it: everything inside the provider can read the value — in React nineteen you can write the context itself as the provider. Read it with useContext, however deep, with no props in between. A consumer reads the nearest provider above it, and re-renders when its value changes.</p>",
+    "<p>Three steps. Create a context with a default. Provide it: everything inside the provider can read the value — in React 19 you can write the context itself as the provider. Read it with useContext, however deep, with no props in between. A consumer reads the nearest provider above it, and re-renders when its value changes.</p>",
     "<p>Ba bước. Tạo context bằng createContext, kèm giá trị mặc định. Cung cấp: mọi thứ bên trong provider đều đọc được. Ở React 19, chính context dùng làm provider được, còn cách viết chấm Provider vẫn chạy. Đọc bằng useContext, sâu tới đâu cũng được. Chỗ đọc lấy provider gần nhất phía trên. Không có provider nào thì nhận giá trị mặc định. Giá trị đổi, mọi chỗ đọc render lại.</p>"],
   [5, "A bug in this lesson's snippet: // between JSX tags is TEXT",
     "<p>A bug in this lesson's own snippet, measured. Between JSX tags, double-slash is not a comment: it is text. Copied as written, the page shows the button and then the words \"slash slash Page and everything under it can read theme\". tsc and next build were green; only ESLint's jsx-no-comment-textnodes rule caught it. Inside JSX, write the comment in braces.</p>",

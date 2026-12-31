@@ -3,11 +3,11 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-01-4', "Lists and conditions", "Danh sách và điều kiện", [
   [1, "Lists and conditions",
-    "<p>Lesson one point four: lists and conditions. Two patterns cover almost every dynamic UI: turning an array into elements, and showing something only when a condition holds. Both are just JavaScript expressions inside curly braces.</p>",
+    "<p>Lesson 1.4: lists and conditions. Two patterns cover almost every dynamic UI: turning an array into elements, and showing something only when a condition holds. Both are just JavaScript expressions inside curly braces.</p>",
     "<p>Bài 1.4: danh sách và điều kiện.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Six takeaways: lists with map, never forEach; a stable key for every item and why the index bites; double ampersand to show or hide and the ternary to choose; the zero trap, measured; pulling logic above the return; and always handling the empty list.</p>",
-    "<p>Sáu điều: vẽ danh sách bằng map, không bao giờ bằng forEach. Mỗi phần tử cần một key ổn định, và vì sao dùng chỉ số thì cắn. Hai dấu và để hiện hoặc không, ba ngôi để chọn. Cái bẫy số không. Tách logic lên trên return. Và luôn xử lý danh sách rỗng.</p>"],
+    "<p>Sáu điều: vẽ danh sách bằng map, không bao giờ bằng forEach. Mỗi phần tử cần một key ổn định, và vì sao dùng chỉ số thì cắn. Hai dấu và để hiện hoặc không, ba ngôi để chọn. Cái bẫy số 0. Tách logic lên trên return. Và luôn xử lý danh sách rỗng.</p>"],
   [3, "Lists: .map() an array into elements",
     "<p>JSX has no loop syntax. To render a list you turn an array of data into an array of elements with map, and React knows how to render an array. Rendered for real: the unordered list with three list items a, b and c.</p>",
     "<p>JSX không có cú pháp vòng lặp. Bạn biến mảng dữ liệu thành mảng element bằng map, và React biết cách vẽ một mảng. Render thật bằng react-dom server: một thẻ ul với ba thẻ li a, b, c.</p>"],
@@ -34,8 +34,8 @@ export default walkNxj('nxj-01-4', "Lists and conditions", "Danh sách và đi�
     "<p>Bốn luật: map, không phải forEach. Nhớ trả về element. Mỗi phần tử một key ổn định lấy từ dữ liệu. Và xử lý trường hợp rỗng: một mảng rỗng chẳng vẽ ra gì, với người dùng nó trông như lỗi. Hãy hiện một thông điệp.</p>"],
   [11, "Key terms of this lesson",
     "<p>Key terms: map; key; the ternary; logical and; the zero trap; and the empty state.</p>",
-    "<p>Thuật ngữ: map, key, ba ngôi, hai dấu và, cái bẫy số không, và trạng thái rỗng.</p>"],
+    "<p>Thuật ngữ: map, key, ba ngôi, hai dấu và, cái bẫy số 0, và trạng thái rỗng.</p>"],
   [12, "Your turn — and what to keep",
     "<p>Your turn: map an array with a stable key and watch the warning disappear; show one of three states with a ternary and toggle a badge with and-and; break it with count and-and when count can be zero; then combine a mapped list with an empty message. Keep: map plus a stable key; and-and to show, ternary to choose; coerce the left side to a boolean; always handle the empty list.</p>",
-    "<p>Tới lượt bạn: vẽ một mảng bằng map với key ổn định, xem cảnh báo biến mất. Hiện một trong ba trạng thái bằng ba ngôi, ẩn hiện một huy hiệu bằng hai dấu và. Rồi cố ý làm hỏng với count hai dấu và khi count bằng không, và tìm số không lạc. Cuối cùng ghép danh sách với thông điệp khi rỗng. Tóm lại: danh sách là map cộng key ổn định. Hai dấu và để hiện, ba ngôi để chọn. Ép vế trái thành boolean. Luôn xử lý danh sách rỗng. Bạn mở Code Lab Next.js, module nền tảng và dựng dự án để luyện. Bài sau: luật của JSX và mô hình tư duy.</p>"],
+    "<p>Tới lượt bạn: vẽ một mảng bằng map với key ổn định, xem cảnh báo biến mất. Hiện một trong ba trạng thái bằng ba ngôi, ẩn hiện một huy hiệu bằng hai dấu và. Rồi cố ý làm hỏng với count hai dấu và khi count bằng 0, và tìm số không lạc. Cuối cùng ghép danh sách với thông điệp khi rỗng. Tóm lại: danh sách là map cộng key ổn định. Hai dấu và để hiện, ba ngôi để chọn. Ép vế trái thành boolean. Luôn xử lý danh sách rỗng. Bạn mở Code Lab Next.js, module nền tảng và dựng dự án để luyện. Bài sau: luật của JSX và mô hình tư duy.</p>"],
 ]);

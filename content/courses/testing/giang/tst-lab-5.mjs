@@ -16,7 +16,7 @@ export default walkTst('tst-lab-5', 'Lab 5 — API tests: kill 8 mutants', 'Lab 
     `<p>Bốn test xanh dùng khoảng mã trạng thái, chỉ chủ sở hữu đọc, và không có đồng hồ — không con bug nào bị phát hiện.</p>`],
   [5, 'The reference solution: 8 of 8',
     `<p>Twelve tests: exact statuses, Location and bodies, a table of roles, a role in the body, an expired token. The whole unit suite: 85 tests.</p>`,
-    `<p>Mười hai test: đúng mã trạng thái, Location và body, một bảng vai trò, vai trò trong body, một token hết hạn. Cả bộ unit: 85 test.</p>`],
+    `<p>12 test: đúng mã trạng thái, Location và body, một bảng vai trò, vai trò trong body, một token hết hạn. Cả bộ unit: 85 test.</p>`],
   [6, 'Rubric (10 points)',
     `<p>Four points for mutants; the rest for access control as a table, exact assertions, real tokens with a fixed clock, and a clean, fast suite.</p>`,
     `<p>Bốn điểm cho đột biến; phần còn lại cho phân quyền dạng bảng, khẳng định chính xác, token thật với đồng hồ cố định, và bộ test gọn, nhanh.</p>`],

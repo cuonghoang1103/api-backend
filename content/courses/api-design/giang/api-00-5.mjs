@@ -3,8 +3,8 @@ import { walkApi } from '../_slides.mjs';
 
 export default walkApi('api-00-5', 'Set up: the LabFlow API skeleton', 'Dựng khung LabFlow API', [
   [1, 'Cover',
-    `<p>Lesson 0.3 builds the project the rest of the course grows: a LabFlow API skeleton with Node 22 and Express 5 — three small files, three endpoints, running in about fifteen minutes.</p>`,
-    `<p>Bài 0.3 dựng dự án mà phần còn lại của khoá sẽ nuôi lớn dần: khung LabFlow API với Node 22 và Express 5 — ba tệp nhỏ, ba endpoint, chạy được trong khoảng mười lăm phút.</p>`],
+    `<p>Lesson 0.3 builds the project the rest of the course grows: a LabFlow API skeleton with Node 22 and Express 5 — three small files, three endpoints, running in about 15 minutes.</p>`,
+    `<p>Bài 0.3 dựng dự án mà phần còn lại của khoá sẽ nuôi lớn dần: khung LabFlow API với Node 22 và Express 5 — ba tệp nhỏ, ba endpoint, chạy được trong khoảng 15 phút.</p>`],
   [2, 'What you will get',
     `<p>By the end you will have Node 22 checked, a <code>labflow-api</code> project with Express 5, three endpoints, an API that answers JSON even when things go wrong, and automatic restarts while you edit. There is no database yet: data lives in a JavaScript array, because design comes first.</p>`,
     `<p>Cuối bài bạn sẽ có Node 22 đã kiểm, một dự án <code>labflow-api</code> dùng Express 5, ba endpoint, một API trả JSON kể cả khi có lỗi, và tự khởi động lại khi bạn sửa code. Chưa có cơ sở dữ liệu: dữ liệu nằm trong một mảng JavaScript, vì thiết kế phải đi trước.</p>`],

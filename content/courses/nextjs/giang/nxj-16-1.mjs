@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-16-1', "Two ways to build a form", "Hai cách dựng một form", [
   [1, "Two ways to build a form",
-    "<p>Chapter sixteen, lesson one: two ways to build a form. A Server Action form and a client form, measured with JavaScript on, off, and slow.</p>",
+    "<p>Chapter 16, lesson one: two ways to build a form. A Server Action form and a client form, measured with JavaScript on, off, and slow.</p>",
     "<p>Bài 16.1: hai cách dựng một form. Ta đo cả hai khi JavaScript bật, tắt, và chậm.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: way A, a form whose action is a Server Action; way B, a controlled client form with onSubmit and fetch; with JavaScript off or slow, A still works while B sends a GET with the data in the URL; the server check is mandatory; and the two combine.</p>",
@@ -30,8 +30,8 @@ export default walkNxj('nxj-16-1', "Two ways to build a form", "Hai cách dựng
     "<p>A rule of thumb. A simple submit that must work without JavaScript: a Server Action form. A rich, interactive form: a client library that submits to an action or a route handler. Either way: validate on the server, ideally with one shared schema.</p>",
     "<p>Quy tắc: gửi đơn giản, phải chạy không cần JavaScript thì dùng A. Form phức tạp thì dùng thư viện client gửi tới action. Cách nào cũng kiểm trên server.</p>"],
   [10, "cuongthai.com: 133 client forms, 0 Server Actions",
-    "<p>cuongthai.com: about one hundred thirty client forms and no Server Action at all; every form calls the Express backend, which checks again. react-hook-form and Zod are installed and used by six forms, such as login and register.</p>",
-    "<p>cuongthai.com: khoảng một trăm ba mươi tệp có onSubmit, và không có Server Action nào. Mọi form gọi backend Express, nơi kiểm lại tất cả. react-hook-form và Zod đã cài sẵn, dùng ở sáu tệp như đăng nhập, đăng ký. Bài sau ta học đúng thư viện đó.</p>"],
+    "<p>cuongthai.com: about 130 client forms and no Server Action at all; every form calls the Express backend, which checks again. react-hook-form and Zod are installed and used by six forms, such as login and register.</p>",
+    "<p>cuongthai.com: khoảng 130 tệp có onSubmit, và không có Server Action nào. Mọi form gọi backend Express, nơi kiểm lại tất cả. react-hook-form và Zod đã cài sẵn, dùng ở sáu tệp như đăng nhập, đăng ký. Bài sau ta học đúng thư viện đó.</p>"],
   [11, "Not learning in a vacuum: real life, what if, the attacker",
     "<p>Real life: you fill a sign-up form on your phone in the dorm, the network flickers, and you press submit before the page has finished loading. What if that is a sign-in form built the client way? The password lands in the address bar, in a shared computer's history and in the campus network logs. An attacker needs no browser: DevTools or curl skips every check that runs in the browser. Prevent it: give client forms method=\"post\", and always check again on the server.</p>",
     "<p>Đời thật: bạn điền form đăng ký trên điện thoại ở ký túc xá, mạng chập chờn, bấm gửi khi trang chưa tải xong. Nếu đó là form đăng nhập kiểu B thì sao? Mật khẩu lên thanh địa chỉ, nằm lại trong lịch sử máy dùng chung và nhật ký của mạng trường. Kẻ xấu không cần trình duyệt: mở DevTools hoặc gọi curl là bỏ qua mọi phép kiểm phía trình duyệt. Cách phòng: form client vẫn khai method bằng post, và luôn kiểm lại trên máy chủ.</p>"],

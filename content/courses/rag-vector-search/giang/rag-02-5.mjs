@@ -19,7 +19,7 @@ export default walk('rag-02-5', 'Dirty documents: PDF with and without text, hea
     '<p>Mô hình AI thứ hai thấy ra lỗi này, vì nó đọc các điều luật chứ không chỉ đếm.</p>'],
   [6, 'Trap, 🔐 and practice', 'Bẫy, 🔐 và thực hành',
     '<p>⏸ Fifty minutes. Then try it on the gazette: it finds “CÔNG BÁO” by itself.</p>',
-    '<p>⏸ Năm mươi phút. Rồi thử trên tờ Công báo: nó tự tìm ra dòng “CÔNG BÁO”.</p>'],
+    '<p>⏸ 50 phút. Rồi thử trên tờ Công báo: nó tự tìm ra dòng “CÔNG BÁO”.</p>'],
   [7, 'Summary', 'Tóm tắt',
     '<p>Next, the lab: your own collection, and the first look into the drawer.</p>',
     '<p>Tiếp theo là lab: kho của chính bạn, và lần đầu mở ngăn kéo.</p>'],

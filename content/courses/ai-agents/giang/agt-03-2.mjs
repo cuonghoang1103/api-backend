@@ -3,8 +3,8 @@ import { walkAgt } from '../_slides.mjs';
 
 export default walkAgt('agt-03-2', "Your first MCP server", "Máy chủ MCP đầu tiên của bạn", [
   [1, "Your first MCP server",
-    "<p>Building a server sounds like a week without sleep. The first one is just over twenty lines. The hard part was done in the last chapter: tools that check their input, and error messages one can read. Today we only screw the socket onto the wall. Turn off the power first. Sorry, I mean: write the test first.</p>",
-    "<p>Nghe dựng máy chủ, tưởng phải thức cả tuần. Thật ra cái đầu tiên chỉ hơn hai mươi dòng. Vì phần khó mình làm xong từ chương trước rồi: tool có kiểm tra, và lời báo lỗi đọc được. Hôm nay chỉ việc lắp cái ổ cắm lên tường. Nhớ cúp cầu dao trước, à nhầm, nhớ viết test trước.</p>"],
+    "<p>Building a server sounds like a week without sleep. The first one is just over 20 lines. The hard part was done in the last chapter: tools that check their input, and error messages one can read. Today we only screw the socket onto the wall. Turn off the power first. Sorry, I mean: write the test first.</p>",
+    "<p>Nghe dựng máy chủ, tưởng phải thức cả tuần. Thật ra cái đầu tiên chỉ hơn 20 dòng. Vì phần khó mình làm xong từ chương trước rồi: tool có kiểm tra, và lời báo lỗi đọc được. Hôm nay chỉ việc lắp cái ổ cắm lên tường. Nhớ cúp cầu dao trước, à nhầm, nhớ viết test trước.</p>"],
   [2, "A function becomes a tool",
     "<p>The official Python package turns a function into a tool. The name of the function becomes the name of the tool. The docstring becomes the description. The types become the schema. So the comment you usually write just to have one is now read by the model, word by word. Write it properly.</p>",
     "<p>Gói Python chính thức biến một hàm thành tool. Tên hàm thành tên tool. Câu chú thích đầu hàm thành mô tả. Kiểu dữ liệu thành khuôn tham số. Nghĩa là câu chú thích bạn hay viết cho có, giờ mô hình đọc từng chữ. Viết cho tử tế nhé.</p>"],
@@ -46,7 +46,7 @@ export default walkAgt('agt-03-2', "Your first MCP server", "Máy chủ MCP đ�
     "<p>Câu hỏi: em test một máy chủ MCP thế nào? Nói to thử nhé. Nên nói: em nối client thẳng vào đối tượng máy chủ trong bộ nhớ, kiểm danh sách tool, kiểm dữ liệu sau một lời gọi, và kiểm lời từ chối. Rồi mới bật thật một lần bằng stdio để chắc không ai in bậy lên đường dây. Câu mất điểm: em mở ứng dụng lên chat thử.</p>"],
   [15, "Build the “depots” server",
     "<p>Thirty-five minutes. First, write a new server with exactly one tool: a report on one depot, how many parcels are waiting, how many are lost. Second, refuse a depot that doesn't exist and list the three real ones. Third, run the check in the written lesson. Hà Nội must show thirty-two waiting and two lost.</p>",
-    "<p>Ba mươi lăm phút. Một, viết một máy chủ mới có đúng một tool: báo cáo một kho, bao nhiêu đơn chờ, bao nhiêu đơn lạc. Hai, kho không có thật thì từ chối, và kể ra ba kho có thật. Ba, chạy đoạn tự chấm ở bài chữ. Kho Hà Nội phải ra ba mươi hai đơn chờ, hai đơn lạc.</p>"],
+    "<p>35 phút. Một, viết một máy chủ mới có đúng một tool: báo cáo một kho, bao nhiêu đơn chờ, bao nhiêu đơn lạc. Hai, kho không có thật thì từ chối, và kể ra ba kho có thật. Ba, chạy đoạn tự chấm ở bài chữ. Kho Hà Nội phải ra 32 đơn chờ, hai đơn lạc.</p>"],
   [16, "What to keep",
     "<p>Let's wrap up. One list of tools, two exits. Errors on purpose are for the model, surprises go into the log. Test in memory. And never print on the wire. Next we look at the other side: we connect our agent to two servers at once, and the loop doesn't even notice. See you there.</p>",
     "<p>Gói lại nhé. Một danh sách tool, hai lối ra. Lỗi cố ý cho mô hình đọc, lỗi bất ngờ vào nhật ký. Test ngay trong bộ nhớ. Đừng bao giờ in lên đường dây. Bài sau, phía bên kia: cho agent của mình nối vào hai máy chủ một lúc, mà vòng lặp không hề hay biết. Hẹn gặp bạn.</p>"],

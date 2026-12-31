@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-04-4', "Controlled vs uncontrolled, and refs", "Có kiểm soát vs không, và ref", [
   [1, "Controlled vs uncontrolled, and refs",
-    "<p>Lesson four point four: controlled versus uncontrolled, and refs. Controlled inputs are the default and almost always right, but there is a second kind — uncontrolled — where the DOM holds the value and you read it when you need it. Knowing both, plus useRef, rounds off forms.</p>",
+    "<p>Lesson 4.4: controlled versus uncontrolled, and refs. Controlled inputs are the default and almost always right, but there is a second kind — uncontrolled — where the DOM holds the value and you read it when you need it. Knowing both, plus useRef, rounds off forms.</p>",
     "<p>Bài 4.4: có kiểm soát và không kiểm soát, và ref. Câu hỏi chỉ là: ai giữ giá trị.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: uncontrolled inputs read on submit with a ref or FormData; renders per keystroke measured; file inputs, always uncontrolled; useRef’s two jobs; and the trap of a controlled input fed by data that has not loaded yet, measured.</p>",
@@ -18,7 +18,7 @@ export default walkNxj('nxj-04-4', "Controlled vs uncontrolled, and refs", "Có 
     "<p>Which one, when. Controlled: React state holds the value, you can read it any time, it re-renders per keystroke, and live validation, formatting and dependent fields come naturally — almost every form. Uncontrolled: the DOM holds the value, you read it on demand, no re-render per key — good for a simple read-on-submit form, a non-React widget, and file inputs. When in doubt, choose controlled.</p>",
     "<p>Có kiểm soát là mặc định: kiểm tra trực tiếp, định dạng, bật nút, trường phụ thuộc. Gần như mọi form. Không kiểm soát hợp với form đơn giản chỉ đọc lúc gửi, một widget không phải React, và ô chọn tệp. Phân vân thì chọn có kiểm soát.</p>"],
   [6, "File inputs are always uncontrolled — measured",
-    "<p>File inputs are always uncontrolled, measured. You read the chosen file through a ref: picking a file gave its name, tep-thu dot txt. And if you try to control it with a value, React puts the attribute in the server HTML, but the browser ignores it: input dot value stays empty. Browsers only let the user pick a file; a script may only clear it. Chapter sixteen uploads it.</p>",
+    "<p>File inputs are always uncontrolled, measured. You read the chosen file through a ref: picking a file gave its name, tep-thu dot txt. And if you try to control it with a value, React puts the attribute in the server HTML, but the browser ignores it: input dot value stays empty. Browsers only let the user pick a file; a script may only clear it. Chapter 16 uploads it.</p>",
     "<p>Ô chọn tệp luôn không kiểm soát. Đọc tệp qua ref: chọn một tệp, đọc ra tên tep thu chấm txt. Cố gán value cho nó thì HTML máy chủ có thuộc tính value, nhưng trình duyệt lờ đi, value vẫn rỗng. Chỉ người dùng mới chọn được tệp.</p>"],
   [7, "useRef, job 1: reach a DOM node",
     "<p>useRef’s first job: reach a DOM node. React hands you the real node through the ref prop, so you can call DOM methods on it. Measured: clicking the focus button moved focus to the input. The same pattern scrolls an element into view, measures its size, or plays a video.</p>",

@@ -16,7 +16,7 @@ export default walk('os-03-5', 'Event loop vs thread pool', 'Event loop vs threa
     `<p>Tuyến /io chờ bằng bộ hẹn giờ, giống gọi cơ sở dữ liệu, nên trong lúc đó luồng rảnh. 100 request như vậy cùng lúc xong trong 277 ms trên một luồng JavaScript, và event loop chưa bao giờ trễ quá 5 ms. Chờ không phải là chạy.</p>`],
   [5, 'Blocking the event loop: one slow request stalls all',
     `<p>One 1.5-second CPU loop made /fast wait 1.39 s and blocked the loop for 1 491 ms. Ten 100 ms CPU requests ran strictly one after another, 1 037 ms in total. JS callbacks are never preempted: the event loop is FCFS, the convoy from lesson 3.2.</p>`,
-    `<p>Một vòng lặp CPU 1,5 giây bắt /fast chờ 1,39 s và chặn event loop 1 491 ms. Mười request CPU 100 ms chạy lần lượt từng cái một, tổng 1 037 ms. Callback JS không bao giờ bị giành CPU: event loop là FCFS, chính là đoàn xe ở bài 3.2.</p>`],
+    `<p>Một vòng lặp CPU 1,5 giây bắt /fast chờ 1,39 s và chặn event loop 1 491 ms. 10 request CPU 100 ms chạy lần lượt từng cái một, tổng 1 037 ms. Callback JS không bao giờ bị giành CPU: event loop là FCFS, chính là đoàn xe ở bài 3.2.</p>`],
   [6, '“I made it async, so it can’t block”',
     `<p>await only waits for work done somewhere else — the kernel, the libuv pool, another server. CPU work you await still runs on the JS thread and blocks everyone. Move it to worker_threads, a job queue, or split it into chunks.</p>`,
     `<p>await chỉ chờ những việc làm ở chỗ khác — nhân, pool libuv, một máy chủ khác. Việc CPU mà bạn await vẫn chạy trên luồng JS và chặn mọi người. Hãy dời nó sang worker_threads, một hàng đợi job, hoặc chia nhỏ.</p>`],

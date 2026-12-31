@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-02-4', "Thinking in components", "Tư duy theo component", [
   [1, "Thinking in components",
-    "<p>Lesson two point four: thinking in components. The hard part of React is not syntax, it is deciding where the boundaries go. A repeatable method, one guiding rule — one job per component — and why a render must be pure, with what React and Next.js actually do when it is not.</p>",
+    "<p>Lesson 2.4: thinking in components. The hard part of React is not syntax, it is deciding where the boundaries go. A repeatable method, one guiding rule — one job per component — and why a render must be pure, with what React and Next.js actually do when it is not.</p>",
     "<p>Bài 2.4: tư duy theo component.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Six takeaways: a method — find the nouns, draw boxes, nest them; naming by what a component is; one job per component, and when not to split; pure renders; measured — React renders twice in development to catch impurity; and measured — an impure value breaks hydration in Next.js.</p>",
@@ -24,7 +24,7 @@ export default walkNxj('nxj-02-4', "Thinking in components", "Tư duy theo compo
     "<p>Measured in a real browser. KhongThuan increments an outside counter while rendering. Under next dev it showed two on load and six after two clicks; under next start, one and three. In development, React Strict Mode calls your component twice per render on purpose: a pure component cannot tell the difference — Thuan showed four in both — but an impure one is exposed immediately.</p>",
     "<p>Đó là Strict Mode của React, mặc định bật trong App Router. Chỉ ở dev, mỗi lượt render gọi component hai lần. Production không làm vậy, nên đừng hoảng khi thấy số đếm ở dev gấp đôi. Hãy sửa component cho thuần.</p>"],
   [8, "Impure in Next.js: hydration breaks",
-    "<p>Impurity in Next.js breaks hydration. This client component calls Math random while rendering. The page is static, so next build froze one number into the HTML — the same number on every request. Then the browser renders again, gets a different number, and the two disagree: Hydration failed in development, and Minified React error four eighteen in production.</p>",
+    "<p>Impurity in Next.js breaks hydration. This client component calls Math random while rendering. The page is static, so next build froze one number into the HTML — the same number on every request. Then the browser renders again, gets a different number, and the two disagree: Hydration failed in development, and Minified React error 418 in production.</p>",
     "<p>Hydration là bước React ở trình duyệt nhận lại HTML máy chủ đã vẽ và gắn sự kiện vào. Hai bên phải vẽ ra y hệt nhau. Cách sửa: giá trị ngẫu nhiên hay thời gian hiện tại tạo trong hàm xử lý sự kiện hoặc effect, không phải lúc render.</p>"],
   [9, "Deciding where a component should end",
     "<p>Deciding where a component ends: start from the design, not the code; one component, one job; split when it repeats, not before — extract at the third appearance; and keep state as low as it can live. The trap: splitting by file length. Eight short files add eight interfaces to thread props through.</p>",

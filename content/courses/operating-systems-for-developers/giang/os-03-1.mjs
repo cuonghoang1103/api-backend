@@ -25,7 +25,7 @@ export default walk('os-03-1', 'Threads: what they share', 'Luồng: chia sẻ g
     `<p>Dùng chung: mã, biến toàn cục, heap, file đang mở, thư mục hiện tại, PID, trình xử lý tín hiệu, giới hạn bộ nhớ. Riêng: stack, thanh ghi, TID, mặt nạ tín hiệu, errno — và trạng thái lập lịch. Dòng cuối là lý do chương này nói về luồng: bộ lập lịch xếp hàng và giành CPU từng luồng một.</p>`],
   [8, 'Shared memory is both the feature and the bug',
     `<p>Because the heap is shared, two threads can update the same object at once; our demo used a mutex so the counter came out 3. Without it, a million updates lose some — a race condition, Chapter 5. And one bad thread can crash or OOM the whole process.</p>`,
-    `<p>Vì heap dùng chung, hai luồng có thể sửa cùng một đối tượng cùng lúc; demo của ta dùng mutex nên bộ đếm ra đúng 3. Không có nó, một triệu lần cập nhật sẽ mất vài lần — race condition, Chương 5. Và một luồng hỏng có thể làm sập hay OOM cả tiến trình.</p>`],
+    `<p>Vì heap dùng chung, hai luồng có thể sửa cùng một đối tượng cùng lúc; demo của ta dùng mutex nên bộ đếm ra đúng 3. Không có nó, 1 triệu lần cập nhật sẽ mất vài lần — race condition, Chương 5. Và một luồng hỏng có thể làm sập hay OOM cả tiến trình.</p>`],
   [9, 'Stacks are reserved, not used — VSZ vs RSS again',
     `<p>Measured: 1 000 sleeping threads give 8.26 GB of VSZ but only 9.8 MB of RSS. Each stack is reserved address space; only the few pages a thread touches become real RAM. Watch RSS, exactly as in lesson 1.1.</p>`,
     `<p>Đo thật: 1 000 luồng ngủ cho 8,26 GB VSZ nhưng chỉ 9,8 MB RSS. Mỗi stack là vùng địa chỉ đặt trước; chỉ vài trang luồng thật sự chạm mới thành RAM thật. Hãy nhìn RSS, đúng như bài 1.1.</p>`],

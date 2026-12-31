@@ -3,7 +3,7 @@ import { walkNxj } from '../_slides.mjs';
 
 export default walkNxj('nxj-15-1', "Auth foundations: sessions, JWTs, and where the token lives", "Nền tảng auth: session, JWT, và token nằm ở đâu", [
   [1, "Auth foundations: sessions, JWTs, and where the token lives",
-    "<p>Lesson fifteen point one: auth foundations — sessions, JWTs, and where the token lives. We decode a real JWT, replay a stolen copy after logout, and run one XSS attack against both places a token can live.</p>",
+    "<p>Lesson 15.1: auth foundations — sessions, JWTs, and where the token lives. We decode a real JWT, replay a stolen copy after logout, and run one XSS attack against both places a token can live.</p>",
     "<p>Bài 15.1: nền tảng auth. Ta giải mã một JWT thật, dùng lại một bản chép sau khi đăng xuất, và chạy một vụ tấn công XSS thật.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: authentication versus authorisation; the two models, a server session and a JWT; what a JWT really is, signed but not encrypted; what logout does to a stolen copy under each model; and where the token must live, tested under a real XSS, plus the route protected only by a hidden link.</p>",
@@ -15,7 +15,7 @@ export default walkNxj('nxj-15-1', "Auth foundations: sessions, JWTs, and where 
     "<p>The four steps of an authenticated request. One: identify once, at login; the server answers with a Set-Cookie. Two: the browser carries the cookie on every request by itself. Three: the server verifies it, every time. Four: authorise per resource, scoping the query to the caller. HTTP has no memory, so two to four repeat on every request.</p>",
     "<p>Bốn bước. Một: định danh một lần lúc đăng nhập, máy chủ trả về một Set-Cookie. Hai: cookie tự đi theo mọi request. Ba: máy chủ kiểm chữ ký, mọi lần. Bốn: phân quyền theo từng dòng dữ liệu. HTTP không có trí nhớ, nên bước hai tới bốn lặp lại ở mọi request. Giấu nút trên giao diện chỉ là phép lịch sự.</p>"],
   [5, "Measured: a JWT is signed, not encrypted",
-    "<p>Measured: a JWT is signed, not encrypted. Logging in sets an httpOnly cookie holding a hundred sixty-one character token. Decoding it needs no key: the header says HS256, the payload says An, role admin, subject one, and the expiry. Binh edits his own payload to role admin and keeps the signature: the server answers 401, signature verification failed.</p>",
+    "<p>Measured: a JWT is signed, not encrypted. Logging in sets an httpOnly cookie holding 161 character token. Decoding it needs no key: the header says HS256, the payload says An, role admin, subject one, and the expiry. Binh edits his own payload to role admin and keeps the signature: the server answers 401, signature verification failed.</p>",
     "<p>Gom lại: JWT là base64, không phải bí mật. Đừng bao giờ đặt mật khẩu hay thứ riêng tư vào payload. Chữ ký chỉ chống sửa.</p>"],
   [6, "Measured: log out, then use a stolen copy",
     "<p>Measured: log out, then use a stolen copy. With a JWT the browser's request after logout gets 401, because its cookie is gone; but a copy taken before logout still gets 200 — the server has nothing to strike it from. With a server session, the same stolen copy gets 401 at once, because logout deleted the row.</p>",
@@ -33,8 +33,8 @@ export default walkNxj('nxj-15-1', "Auth foundations: sessions, JWTs, and where 
     "<p>The trap: a route protected only by a hidden link. Nothing links to slash admin, but anyone can type it; curl gets 200 with the revenue, rendered on the server. Slash admin two checks the token itself and redirects to login with a 307 before reading any data. With An's token it answers 200.</p>",
     "<p>Cái bẫy cuối. Không menu nào dẫn tới trang admin, nhưng ai cũng gõ được. curl nhận 200, kèm luôn doanh thu, vẽ sẵn trên máy chủ. Trang admin2 tự kiểm token ngay trong trang. Không phải admin thì redirect sang trang đăng nhập, mã 307, trước khi đọc dữ liệu nào.</p>"],
   [11, "cuongthai.com: the token lives in an httpOnly cookie",
-    "<p>cuongthai.com keeps its token in an httpOnly cookie named backend token: httpOnly, secure in production, same site lax, thirty days. The persisted auth store keeps the user but not the token, and no file stores a token in localStorage. And there are two clocks: the JWT itself expires in twenty-four hours, which lesson fifteen point five comes back to.</p>",
-    "<p>Trên cuongthai.com, token tên backend_token nằm trong cookie httpOnly, secure khi chạy production, sameSite lax, sống ba mươi ngày. Kho lưu thông tin người dùng nhưng không lưu token, và không tệp nào cất token vào localStorage. Riêng JWT thì hết hạn sau hai mươi bốn giờ.</p>"],
+    "<p>cuongthai.com keeps its token in an httpOnly cookie named backend token: httpOnly, secure in production, same site lax, 30 days. The persisted auth store keeps the user but not the token, and no file stores a token in localStorage. And there are two clocks: the JWT itself expires in 24 hours, which lesson 15.5 comes back to.</p>",
+    "<p>Trên cuongthai.com, token tên backend_token nằm trong cookie httpOnly, secure khi chạy production, sameSite lax, sống 30 ngày. Kho lưu thông tin người dùng nhưng không lưu token, và không tệp nào cất token vào localStorage. Riêng JWT thì hết hạn sau 24 giờ.</p>"],
   [12, "Key terms of this lesson",
     "<p>Key terms: authentication; authorisation; session; JWT; claim or payload, readable by anyone; signature, which detects any change; httpOnly cookie; XSS; revocation; and bearer token, attached by your own code.</p>",
     "<p>Thuật ngữ: xác thực, phân quyền, session, JWT, payload, chữ ký, cookie httpOnly, XSS, thu hồi, và bearer token.</p>"],

@@ -3,7 +3,7 @@ import { walkTwc } from '../_slides.mjs';
 
 export default walkTwc('twc-00-3', "The four moving parts, and which one breaks", "Bốn bộ phận chuyển động, và cái nào hay hỏng", [
   [1, "The four moving parts, and which one breaks",
-    "<p>Lesson zero point three. Every Tailwind setup failure produces the same symptom: my class does nothing. We take the four moving parts, break each one for real, and learn the one grep that splits the problem in half.</p>",
+    "<p>Lesson 0.3. Every Tailwind setup failure produces the same symptom: my class does nothing. We take the four moving parts, break each one for real, and learn the one grep that splits the problem in half.</p>",
     "<p>Bài 0.3: bốn bộ phận chuyển động, và cái nào hay hỏng. Mọi lỗi cài đặt Tailwind đều cho cùng một triệu chứng: lớp của tôi không ăn.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: the four parts; what they look like in this repository and in Tailwind four; diagnosing by scope; three failures measured for real; and why an empty plugins list is a decision, plus the glob that slows every build.</p>",
@@ -22,7 +22,7 @@ export default walkTwc('twc-00-3', "The four moving parts, and which one breaks"
     "<p>Chẩn đoán theo phạm vi. Một lớp hỏng mà lớp khác cùng tệp vẫn chạy: không phải lỗi cài đặt, mà là gõ sai, tên ghép, hoặc thua xung đột. Mọi lớp trong một tệp hỏng: content. Mọi thứ ở mọi nơi: chỉ thị hoặc PostCSS. Luật có trong CSS mà phần tử lờ đi: cascade. Chạy ở dev, hỏng ở bản dựng thật: lại là content.</p>"],
   [7, "Measured: a content glob that matches nothing",
     "<p>Measured: a content glob that matches nothing. The page sits in pages, the glob points at src. Tailwind three warns that no utility classes were detected, and the output has zero utility rules. Point the glob at pages: six rules, including flex, p six and text four xl. One command, no browser.</p>",
-    "<p>Slide gom cú hỏng thứ nhất. Đầu ra gần rỗng là tín hiệu rõ nhất: không luật tiện ích nào. Bài đọc cũ ghi hai, bản ba chấm bốn chấm mười chín ra không. Một lệnh, không cần trình duyệt.</p>"],
+    "<p>Slide gom cú hỏng thứ nhất. Đầu ra gần rỗng là tín hiệu rõ nhất: không luật tiện ích nào. Bài đọc cũ ghi hai, bản 3.4.19 ra không. Một lệnh, không cần trình duyệt.</p>"],
   [8, "Measured: PostCSS never ran",
     "<p>Measured: PostCSS never ran. The page links the raw input file. The at-tailwind lines are not CSS, they are placeholders for the build step, so Chromium drops them: zero rules. The div is a plain block with sixteen-pixel text. Everything, everywhere, does nothing: that is part two or part four.</p>",
     "<p>Cú hỏng thứ hai: @tailwind không phải CSS, nó là chỗ giữ cho bước dựng. Không qua dựng thì trình duyệt bỏ qua. Mọi thứ ở mọi nơi không ăn: bộ phận hai hoặc bốn. Kiểm tab Network trước.</p>"],
@@ -36,8 +36,8 @@ export default walkTwc('twc-00-3', "The four moving parts, and which one breaks"
     "<p>plugins, empty, is a decision. The comment in globals dot css says why: the typography plugin ships its own prose colours, which would fight this site's dark theme, so the team wrote its own rules instead. The pattern worth copying is writing the reason next to the code.</p>",
     "<p>Mảng plugin rỗng của kho này là một quyết định. Chú thích trong globals.css giải thích: plugin typography mang theo màu riêng cho prose, sẽ đánh nhau với giao diện tối. Mẫu đáng chép: ghi lý do ngay cạnh mã.</p>"],
   [12, "Trap: a glob that matches node_modules",
-    "<p>A trap: widening the glob to be safe. Two stars over every js file also matches node modules: Tailwind three warns about it, and the build reads seven hundred extra files. On the course machine a build went from well under a second to four to six seconds. If you need classes from one package, add that package's path, never the whole folder.</p>",
-    "<p>Cái bẫy: nới glob cho chắc, hai sao trên mọi tệp js. Nó khớp cả node_modules, bảy trăm tệp thừa. Tailwind ba tự cảnh báo điều đó. Trên máy của khoá, mỗi lần dựng từ dưới một giây lên bốn tới sáu giây. Cần lớp từ một gói thì thêm đúng đường dẫn gói đó, đừng bao giờ thêm cả thư mục.</p>"],
+    "<p>A trap: widening the glob to be safe. Two stars over every js file also matches node modules: Tailwind three warns about it, and the build reads 700 extra files. On the course machine a build went from well under a second to four to six seconds. If you need classes from one package, add that package's path, never the whole folder.</p>",
+    "<p>Cái bẫy: nới glob cho chắc, hai sao trên mọi tệp js. Nó khớp cả node_modules, 700 tệp thừa. Tailwind ba tự cảnh báo điều đó. Trên máy của khoá, mỗi lần dựng từ dưới một giây lên bốn tới sáu giây. Cần lớp từ một gói thì thêm đúng đường dẫn gói đó, đừng bao giờ thêm cả thư mục.</p>"],
   [13, "Key terms of this lesson",
     "<p>Key terms: content globs; at-source; the at-tailwind directives and the import line; theme and at-theme; PostCSS; diagnosing by scope; the built-CSS grep; and specificity.</p>",
     "<p>Thuật ngữ: content, @source, chỉ thị @tailwind và dòng import, theme và @theme, PostCSS, chẩn đoán theo phạm vi, grep CSS đã dựng, và độ đặc hiệu.</p>"],

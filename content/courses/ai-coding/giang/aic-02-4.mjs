@@ -16,7 +16,7 @@ export default walkAic('aic-02-4', "Security review of AI code", "Rà soát bả
     "<p>Có hai câu hỏi. Xác thực: bạn là ai? Phân quyền: bạn có được đụng vào đúng cái này không? Bản mã chỉ hỏi câu đầu. Lỗi này tên là IDOR, đứng đầu danh sách lỗi API của tổ chức OWASP. Trong đồ án thì đầy: đơn hàng của tôi, bài nộp của tôi, lịch của tôi. Cứ có chữ của tôi là phải kiểm.</p>"],
   [5, "Write the table first",
     "<p>Write the table before the fix: owner 200, someone else 403, not logged in 401. Every cell becomes a test. Also check that the booking still exists after a 403.</p>",
-    "<p>Đừng sửa vội. Kẻ bảng quyền trước đã. Hàng là người gọi, cột là việc. Chủ lịch: được. Người khác: bốn trăm linh ba. Chưa đăng nhập: bốn trăm linh một. Bảng này viết được mà chẳng cần biết mã. Mỗi ô thành một test, tổng cộng sáu cái. Và nhớ kiểm lịch còn hay mất. Có máy chủ trả lời không được phép, mà đã lỡ xoá rồi.</p>"],
+    "<p>Đừng sửa vội. Kẻ bảng quyền trước đã. Hàng là người gọi, cột là việc. Chủ lịch: được. Người khác: 403. Chưa đăng nhập: 401. Bảng này viết được mà chẳng cần biết mã. Mỗi ô thành một test, tổng cộng sáu cái. Và nhớ kiểm lịch còn hay mất. Có máy chủ trả lời không được phép, mà đã lỡ xoá rồi.</p>"],
   [6, "One line, in the right place",
     "<p>Two tests are red. One line fixes them, placed above both GET and DELETE so new actions are covered too. Take the user name from the session, never from the request body.</p>",
     "<p>Chạy sáu test: hai cái đỏ, đúng chỗ của Bình. Sửa bằng một dòng: không phải chủ thì từ chối. Đặt nó trước cả xem lẫn huỷ, để ai thêm việc mới vào đây cũng được che. Tên người lấy từ phiên đăng nhập nhé. Lấy từ dữ liệu gửi lên là ai cũng tự xưng làm chủ được.</p>"],

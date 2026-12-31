@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('rag-01-4', 'Cost and re-embedding strategy', 'Chi phí và chiến lược nhúng lại', [
   [1, 'Cost and re-embedding strategy', 'Chi phí và chiến lược nhúng lại',
-    '<p>Every Monday the collection is loaded again, because somebody might have changed a file. The program takes all passages and calculates all vectors, while in truth one of 297 has changed. With our small collection that costs about ten seconds. With three million passages it is more than a day, every week.</p>',
-    '<p>Thứ Hai nào kho cũng được nạp lại, vì biết đâu có người sửa một tệp. Chương trình lấy mọi đoạn, tính mọi vector, trong khi thật ra trong 297 đoạn chỉ một đoạn đổi. Kho nhỏ như của ta thì mất chừng mười giây. Với ba triệu đoạn thì mất hơn một ngày, tuần nào cũng vậy.</p>'],
+    '<p>Every Monday the collection is loaded again, because somebody might have changed a file. The program takes all passages and calculates all vectors, while in truth one of 297 has changed. With our small collection that costs about 10 seconds. With 3 million passages it is more than a day, every week.</p>',
+    '<p>Thứ Hai nào kho cũng được nạp lại, vì biết đâu có người sửa một tệp. Chương trình lấy mọi đoạn, tính mọi vector, trong khi thật ra trong 297 đoạn chỉ một đoạn đổi. Kho nhỏ như của ta thì mất chừng 10 giây. Với 3 triệu đoạn thì mất hơn một ngày, tuần nào cũng vậy.</p>'],
   [2, '⏸ Guess first: three million passages cost …', '⏸ Đoán trước đã: ba triệu đoạn tốn …',
     '<p>The expensive part of RAG is the model that writes the answers. That is Chapter 9.</p>',
     '<p>Phần đắt của RAG là mô hình viết câu trả lời. Chuyện đó ở Chương 9.</p>'],

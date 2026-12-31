@@ -22,7 +22,7 @@ export default walkPr('pr-03-5', "Self-relations and multiple relations", "Tự 
     "<p>Đây là câu CTE đệ quy: phần neo lấy các gốc, phần đệ quy nối con vào cha, mỗi lần tăng depth một và nối thêm id vào path. Kết quả đủ bảy hàng, thụt lề theo depth. ORDER BY path trả hàng theo đúng thứ tự hiển thị, client không phải sắp xếp. Và dòng WHERE depth nhỏ hơn mười là điểm dừng cứng.</p>"],
   [7, "Why the stop is not optional",
     "<p>Why the stop is not optional: make two comments point at each other — a bug or a bad import is enough. Bounded at 10, the query returns 11 rows in 3 ms; bounded at 100,000, it returns 100,001 rows. With no bound it runs until the connection dies. Always bound a recursive CTE.</p>",
-    "<p>Tạo một vòng: x trỏ vào y, y trỏ lại x. Một lỗi phần mềm hay một lần nhập dữ liệu sai là đủ. Chặn ở mười: mười một hàng, ba mili giây. Chặn ở một trăm nghìn: một trăm nghìn lẻ một hàng. Không chặn thì nó chạy tới khi kết nối chết. Luôn đặt giới hạn cho CTE đệ quy.</p>"],
+    "<p>Tạo một vòng: x trỏ vào y, y trỏ lại x. Một lỗi phần mềm hay một lần nhập dữ liệu sai là đủ. Chặn ở mười: 11 hàng, ba mili giây. Chặn ở 100.000: 100.001 hàng. Không chặn thì nó chạy tới khi kết nối chết. Luôn đặt giới hạn cho CTE đệ quy.</p>"],
   [8, "onDelete: Cascade recurses",
     "<p>onDelete: Cascade recurses as well: deleting comment 1 makes PostgreSQL delete the whole four-level chain below it — seven rows become two. Usually what you want for replies; know the depth before you rely on it.</p>",
     "<p>onDelete Cascade cũng đệ quy. Xoá bình luận số một, PostgreSQL xoá luôn cả chuỗi bốn tầng bên dưới. Bảy hàng còn hai. Với trả lời thì thường đúng ý, nhưng hãy biết độ sâu trước khi dựa vào nó.</p>"],

@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('os-16-7', 'Interview track (2/2): files to incidents', 'Phỏng vấn (2/2): từ file tới sự cố', [
   [1, 'Interview track (2/2): files to incidents',
-    `<p>The second half of an OS interview moves from "how does it work" to "what goes wrong in production". Twenty more questions, from the open question about typing a URL to the incident story every interviewer asks for.</p>`,
-    `<p>Nửa sau của một buổi phỏng vấn OS chuyển từ "nó hoạt động thế nào" sang "điều gì hỏng ở production". Thêm hai mươi câu, từ câu hỏi mở về việc gõ một URL tới câu chuyện sự cố mà người phỏng vấn nào cũng muốn nghe.</p>`],
+    `<p>The second half of an OS interview moves from "how does it work" to "what goes wrong in production". 20 more questions, from the open question about typing a URL to the incident story every interviewer asks for.</p>`,
+    `<p>Nửa sau của một buổi phỏng vấn OS chuyển từ "nó hoạt động thế nào" sang "điều gì hỏng ở production". Thêm 20 câu, từ câu hỏi mở về việc gõ một URL tới câu chuyện sự cố mà người phỏng vấn nào cũng muốn nghe.</p>`],
   [2, 'What you will get from this lesson',
     `<p>The URL question from the operating system’s side, files and descriptors, durability, epoll and C10K, hung processes, containers and how they break, the security questions, graceful shutdown, and a STAR-shaped incident story.</p>`,
     `<p>Câu hỏi URL nhìn từ phía hệ điều hành, file và descriptor, độ bền, epoll và C10K, tiến trình treo, container và cách nó vỡ, các câu bảo mật, tắt êm, và một câu chuyện sự cố theo khung STAR.</p>`],
@@ -37,7 +37,7 @@ export default walk('os-16-7', 'Interview track (2/2): files to incidents', 'Ph�
     `<p>Một máy chủ Node không có handler SIGTERM, bị dừng bằng docker stop, kết thúc bằng SIGKILL và exit 137. Cách tắt đúng là thôi nhận việc, làm nốt việc đang dở, đóng lại và thoát 0 trước khi hết thời gian ân hạn — máy chủ mẫu ở 17.2 làm việc đó trong 1,4 giây.</p>`],
   [12, 'Q40 — tell me about an incident (STAR)',
     `<p>Situation with a number, the task, your action with the tool that cracked it, and a result with a number. From 17.3: timeouts at three seconds with an idle CPU, a jstack thread dump showing a Java deadlock, a lock-order fix, and a test of a hundred opposite transfers that all finished with the total intact.</p>`,
-    `<p>Tình huống kèm con số, nhiệm vụ, hành động của bạn cùng công cụ đã phá được nó, và kết quả kèm con số. Từ 17.3: quá hạn ở ba giây khi CPU rảnh, kết xuất luồng bằng jstack cho thấy deadlock Java, sửa bằng thứ tự khoá, và một phép kiểm một trăm lệnh chuyển ngược chiều đều xong với tổng tiền nguyên vẹn.</p>`],
+    `<p>Tình huống kèm con số, nhiệm vụ, hành động của bạn cùng công cụ đã phá được nó, và kết quả kèm con số. Từ 17.3: quá hạn ở ba giây khi CPU rảnh, kết xuất luồng bằng jstack cho thấy deadlock Java, sửa bằng thứ tự khoá, và một phép kiểm 100 lệnh chuyển ngược chiều đều xong với tổng tiền nguyên vẹn.</p>`],
   [13, 'Pitfall: a story without a number or an action',
     `<p>"We restarted it" says nothing about you. Say what you measured, what you concluded, what you changed and how you knew it worked. A lab incident told precisely beats a vague real one.</p>`,
     `<p>"Bọn em khởi động lại" chẳng nói gì về bạn. Hãy nói bạn đã đo gì, kết luận gì, đổi gì và làm sao biết nó hiệu quả. Một sự cố trong lab kể chính xác thắng một sự cố thật kể mơ hồ.</p>`],
@@ -45,6 +45,6 @@ export default walk('os-16-7', 'Interview track (2/2): files to incidents', 'Ph�
     `<p>Answer the URL question aloud in three minutes, naming at least five mechanisms in order. Record three more answers, prepare your STAR story from 17.3, and let a friend ask only the follow-ups.</p>`,
     `<p>Trả lời to câu hỏi URL trong ba phút, gọi tên ít nhất năm cơ chế theo thứ tự. Ghi âm thêm ba câu trả lời, chuẩn bị câu chuyện STAR từ 17.3, và nhờ một người bạn chỉ hỏi các câu nối tiếp.</p>`],
   [15, 'Key takeaways',
-    `<p>The URL question is a tour of sockets, queues and the page cache. EMFILE means a leak, deleted-open files fill disks, fsync makes data durable. epoll handles ten thousand connections on one thread. A container is namespaces plus a cgroup on a shared kernel. Drain on SIGTERM, and tell incidents with two numbers.</p>`,
-    `<p>Câu hỏi URL là một chuyến đi qua socket, hàng đợi và page cache. EMFILE nghĩa là rò rỉ, file đã xoá mà còn mở làm đầy đĩa, fsync làm dữ liệu bền. epoll xử lý mười nghìn kết nối trên một luồng. Container là namespace cộng cgroup trên một nhân dùng chung. Làm nốt việc khi SIGTERM, và kể sự cố bằng hai con số.</p>`],
+    `<p>The URL question is a tour of sockets, queues and the page cache. EMFILE means a leak, deleted-open files fill disks, fsync makes data durable. epoll handles 10,000 connections on one thread. A container is namespaces plus a cgroup on a shared kernel. Drain on SIGTERM, and tell incidents with two numbers.</p>`,
+    `<p>Câu hỏi URL là một chuyến đi qua socket, hàng đợi và page cache. EMFILE nghĩa là rò rỉ, file đã xoá mà còn mở làm đầy đĩa, fsync làm dữ liệu bền. epoll xử lý 10.000 kết nối trên một luồng. Container là namespace cộng cgroup trên một nhân dùng chung. Làm nốt việc khi SIGTERM, và kể sự cố bằng hai con số.</p>`],
 ]);

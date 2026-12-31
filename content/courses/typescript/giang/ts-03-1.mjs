@@ -10,7 +10,7 @@ export default walkTs('ts-03-1', 'Typing parameters: required, optional, default
     `<p>Cuối chương các phép kiểm đặt phòng của LabFlow thành hàm có kiểu ở Lab 3. Hôm nay: vì sao mọi tham số TypeScript đều bắt buộc, tham số optional và mặc định cùng các bẫy của chúng, rest và spread, object tuỳ chọn, và kiểu trả về cho hàm export.</p>`],
   [3, 'JavaScript never counts arguments',
     `<p>Call rangeLabel with one argument and JavaScript fills the missing end with undefined: the screen shows NaN colon NaN, exit code zero. Call it with three and the extra one is silently dropped. In JavaScript every parameter is optional.</p>`,
-    `<p>Gọi rangeLabel với một đối số là JavaScript lấp giờ kết thúc bị thiếu bằng undefined: màn hình hiện NaN hai chấm NaN, exit code bằng không. Gọi với ba đối số thì cái thừa bị bỏ im lặng. Trong JavaScript tham số nào cũng là tuỳ chọn.</p>`],
+    `<p>Gọi rangeLabel với một đối số là JavaScript lấp giờ kết thúc bị thiếu bằng undefined: màn hình hiện NaN hai chấm NaN, exit code bằng 0. Gọi với ba đối số thì cái thừa bị bỏ im lặng. Trong JavaScript tham số nào cũng là tuỳ chọn.</p>`],
   [4, 'TypeScript counts: every parameter is required',
     `<p>Add two annotations and tsc checks every call against the list. Too few and too many are both TS2554. TypeScript flips the default: a parameter is required unless you say otherwise. That is why renaming to .ts in Lab 1 already caught a missing argument.</p>`,
     `<p>Thêm hai chú thích kiểu là tsc kiểm mọi lời gọi theo danh sách. Thiếu hay thừa đều là TS2554. TypeScript đảo ngược mặc định: tham số là bắt buộc trừ khi bạn nói khác. Vì thế ở Lab 1, chỉ đổi đuôi sang .ts đã bắt được một đối số bị thiếu.</p>`],

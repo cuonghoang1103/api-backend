@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-02-5', 'Lab: a price calculator with rules that change', 'Lab: bộ tính giá có luật hay đổi', [
   [1, 'Lab: rules that change', 'Lab: luật giá hay đổi',
-    '<p>Prices change more often than programs. In this lab every rule is a function, the rules lie in a list, and the calculator does not know any of them. This is how real shops, insurers and payroll systems do it. Sixty minutes.</p>',
-    '<p>Giá thay đổi thường xuyên hơn chương trình. Trong lab này mỗi luật là một hàm, các luật nằm trong một danh sách, và bộ tính giá không biết luật nào cả. Cửa hàng, bảo hiểm, tính lương ngoài đời làm đúng như vậy. Sáu mươi phút.</p>'],
+    '<p>Prices change more often than programs. In this lab every rule is a function, the rules lie in a list, and the calculator does not know any of them. This is how real shops, insurers and payroll systems do it. 60 minutes.</p>',
+    '<p>Giá thay đổi thường xuyên hơn chương trình. Trong lab này mỗi luật là một hàm, các luật nằm trong một danh sách, và bộ tính giá không biết luật nào cả. Cửa hàng, bảo hiểm, tính lương ngoài đời làm đúng như vậy. 60 phút.</p>'],
   [2, 'The rules', 'Các luật',
     '<p>Read them like a contract. "The price so far" in the third rule and "at most" in the fourth are small words with money behind them.</p>',
     '<p>Hãy đọc như đọc hợp đồng. "Giá tới lúc đó" ở luật ba và "tối đa" ở luật bốn là mấy chữ nhỏ mà sau lưng là tiền.</p>'],

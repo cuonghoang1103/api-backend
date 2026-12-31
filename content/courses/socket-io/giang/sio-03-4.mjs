@@ -3,13 +3,13 @@ import { walkSio } from '../_slides.mjs';
 
 export default walkSio('sio-03-4', "Broadcast semantics: to, in, except, volatile", "Ngữ nghĩa broadcast: to, in, except, volatile", [
   [1, "Broadcast semantics: to, in, except, volatile",
-    "<p>Lesson three point four: broadcast semantics, to, in, except and volatile. Eight ways to emit, four sockets, and one table of who receives, all measured.</p>",
+    "<p>Lesson 3.4: broadcast semantics, to, in, except and volatile. Eight ways to emit, four sockets, and one table of who receives, all measured.</p>",
     "<p>Bài 3.4: ngữ nghĩa broadcast, to, in, except và volatile.</p>"],
   [2, "What you will take away from this lesson",
     "<p>Five takeaways: who receives each of eight emits, in one measured table; socket to excludes this socket only, not the other tabs of the same user; except takes rooms or socket ids; volatile delivered one of a thousand in a burst; and with broadcast plus ack, one silent tab makes emitWithAck throw away every answer.</p>",
-    "<p>Năm điều: một bảng đo ai nhận cho tám kiểu emit. socket.to loại một socket, không loại một người. except nhận cả room lẫn sid. volatile mất chín trăm chín mươi chín trên một nghìn gói khi bắn dồn. Và broadcast kèm ack, một tab im lặng là mất hết câu trả lời.</p>"],
+    "<p>Năm điều: một bảng đo ai nhận cho tám kiểu emit. socket.to loại một socket, không loại một người. except nhận cả room lẫn sid. volatile mất 999 trên 1.000 gói khi bắn dồn. Và broadcast kèm ack, một tab im lặng là mất hết câu trả lời.</p>"],
   [3, "The variants",
-    "<p>The variants. io starts from the whole namespace; socket starts from one socket: socket emit is just that socket, socket to and socket broadcast are everyone but it. To measure them we use four sockets: two tabs of user seven, one of user nine, all in thread forty two, and user eleven outside. A1 sends.</p>",
+    "<p>The variants. io starts from the whole namespace; socket starts from one socket: socket emit is just that socket, socket to and socket broadcast are everyone but it. To measure them we use four sockets: two tabs of user seven, one of user nine, all in thread 42, and user 11 outside. A1 sends.</p>",
     "<p>Tám dòng mã. Bắt đầu bằng io là tính từ cả namespace. Bắt đầu bằng socket là tính từ một socket. socket.emit là chỉ nó. socket.to và socket.broadcast là mọi người trừ nó. except trừ thêm một room hoặc một sid. Bốn socket để đo: A một và A hai là hai tab của user bảy, B là user chín, C ở ngoài room.</p>"],
   [4, "Measured: who receives each emit",
     "<p>Measured: who receives each emit. Read row five: socket to from A1 skipped A1, but A2, the same user’s other tab, received it. It excludes a socket, not a person. Rows seven and eight: except user seven removed both tabs; except a socket id removed exactly one.</p>",
@@ -19,7 +19,7 @@ export default walkSio('sio-03-4', "Broadcast semantics: to, in, except, volatil
     "<p>Luật: phát lại thứ client vừa gửi, như typing, con trỏ, hay tin đã hiện sẵn trên máy, thì dùng socket.to. Tin từ server mà ai cũng phải thấy thì io.to.</p>"],
   [6, "This repo, 14/10 (8a87e3298): every event arrived twice",
     "<p>This repo, October fourteenth: every event arrived twice. The server emitted to the thread room and then to each user room, and every device was in both, so every message came twice: a double ting, doubled unread counts. The fix is one emit with an array of rooms: the union is deduplicated.</p>",
-    "<p>Kho này, ngày mười bốn tháng mười: server phát tới room thread, rồi phát tiếp tới room user của từng người. Máy nào cũng ở cả hai room. Mỗi tin tới hai lần: chuông kêu đôi, số chưa đọc cộng đôi. Đo lại: hai lượt emit, client nhận hai lần. Bản sửa: một lượt emit với mảng room. Phép hợp khử trùng, mỗi socket đúng một lần.</p>"],
+    "<p>Kho này, ngày 14/10: server phát tới room thread, rồi phát tiếp tới room user của từng người. Máy nào cũng ở cả hai room. Mỗi tin tới hai lần: chuông kêu đôi, số chưa đọc cộng đôi. Đo lại: hai lượt emit, client nhận hai lần. Bản sửa: một lượt emit với mảng room. Phép hợp khử trùng, mỗi socket đúng một lần.</p>"],
   [7, "volatile: dropped if the transport is not ready",
     "<p>Volatile: dropped if the transport is not ready. A thousand emits in one burst: normal delivered all thousand; volatile delivered one, on websocket and on polling. While the first packet is being written, the transport is not writable, and every volatile packet in that window is thrown away. Use it for cursors and ticks, never for chat.</p>",
     "<p>Vì sao chỉ một? Khi gói đầu đang được ghi, transport chưa sẵn sàng ghi tiếp. Mọi gói volatile trong khoảng đó bị vứt, không có hàng đợi. Dùng cho con trỏ, vị trí cuộn, nhịp dashboard, nơi giá trị sau thay giá trị bị mất. Đừng bao giờ dùng cho chat hay thông báo.</p>"],
@@ -34,5 +34,5 @@ export default walkSio('sio-03-4', "Broadcast semantics: to, in, except, volatil
     "<p>Thuật ngữ: io.emit, io.to, socket.to, socket.broadcast, except, volatile, và timeout kèm ack.</p>"],
   [11, "Your turn — and what to keep",
     "<p>Your turn: rebuild the four socket table and predict each row; show that socket to still reaches the second tab and fix it with except; burst a thousand volatile emits and count; and compare the two ack forms with one silent tab. Keep: socket to excludes a socket, not a user.</p>",
-    "<p>Tới lượt bạn: dựng lại bảng bốn socket và đoán từng dòng trước khi chạy. Mở hai tab một người, chứng minh socket.to vẫn tới tab hai. Bắn dồn một nghìn gói volatile và đếm, rồi so hai kiểu ack với một tab im lặng. Tóm lại: socket.to loại socket chứ không loại người. Một emit với mảng room. Volatile chỉ cho dữ liệu thay thế được. Broadcast có ack thì dùng callback. Bạn mở Code Lab Socket.IO, mô đun broadcast và acknowledgement để luyện. Bài sau: đặt tên event sao cho scale được.</p>"],
+    "<p>Tới lượt bạn: dựng lại bảng bốn socket và đoán từng dòng trước khi chạy. Mở hai tab một người, chứng minh socket.to vẫn tới tab hai. Bắn dồn 1.000 gói volatile và đếm, rồi so hai kiểu ack với một tab im lặng. Tóm lại: socket.to loại socket chứ không loại người. Một emit với mảng room. Volatile chỉ cho dữ liệu thay thế được. Broadcast có ack thì dùng callback. Bạn mở Code Lab Socket.IO, mô đun broadcast và acknowledgement để luyện. Bài sau: đặt tên event sao cho scale được.</p>"],
 ]);

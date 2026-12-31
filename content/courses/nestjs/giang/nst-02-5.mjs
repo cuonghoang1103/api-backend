@@ -33,8 +33,8 @@ export default walkNst(
     [
       5,
       'Experiment 1 (1/2): register() by hand',
-      `<p>Here we write <code>StorageModule.register(o)</code> by hand in fourteen lines. <code>STORAGE_OPTIONS</code> is a <code>Symbol</code> token so it can never collide with another module's string token, and <code>StorageService</code> injects it via <code>@Inject(STORAGE_OPTIONS)</code>.</p><p>Inside <code>register()</code>, we return <code>{ module: StorageModule, providers: [...], exports: [StorageService] }</code>. Every dynamic module you will ever encounter works on this exact foundation.</p>`,
-      `<p>Ở đây ta tự viết <code>StorageModule.register(o)</code> bằng tay trong mười bốn dòng. <code>STORAGE_OPTIONS</code> là một <strong>Symbol token</strong> để không bao giờ đụng tên với module khác, còn <code>StorageService</code> nhận cấu hình qua <code>@Inject(STORAGE_OPTIONS)</code>.</p><p>Bên trong <code>register()</code>, ta chỉ trả về <code>{ module: StorageModule, providers: [...], exports: [StorageService] }</code>. Mọi dynamic module bạn gặp về sau đều xây trên đúng nền tảng này.</p>`,
+      `<p>Here we write <code>StorageModule.register(o)</code> by hand in 14 lines. <code>STORAGE_OPTIONS</code> is a <code>Symbol</code> token so it can never collide with another module's string token, and <code>StorageService</code> injects it via <code>@Inject(STORAGE_OPTIONS)</code>.</p><p>Inside <code>register()</code>, we return <code>{ module: StorageModule, providers: [...], exports: [StorageService] }</code>. Every dynamic module you will ever encounter works on this exact foundation.</p>`,
+      `<p>Ở đây ta tự viết <code>StorageModule.register(o)</code> bằng tay trong 14 dòng. <code>STORAGE_OPTIONS</code> là một <strong>Symbol token</strong> để không bao giờ đụng tên với module khác, còn <code>StorageService</code> nhận cấu hình qua <code>@Inject(STORAGE_OPTIONS)</code>.</p><p>Bên trong <code>register()</code>, ta chỉ trả về <code>{ module: StorageModule, providers: [...], exports: [StorageService] }</code>. Mọi dynamic module bạn gặp về sau đều xây trên đúng nền tảng này.</p>`,
     ],
     [
       6,

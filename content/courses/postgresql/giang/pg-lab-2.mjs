@@ -4,7 +4,7 @@ import { walkPg } from '../_slides.mjs';
 export default walkPg('pg-lab-2', 'Lab 2 — CT Shop: fill the shop, ask it questions', 'Lab 2 — CT Shop: đổ dữ liệu, đặt câu hỏi', [
   [1, 'Lab 2 — CT Shop: fill the shop, ask it questions',
     `<p>Lab 1 built an empty, strict schema. Lab 2 fills it the way real projects do — CSV exports and a supplier price list — then asks it ten business questions and changes data without ever losing a row by accident.</p>`,
-    `<p>Lab 1 dựng một lược đồ rỗng và khó tính. Lab 2 đổ dữ liệu vào theo đúng cách dự án thật làm — tệp CSV xuất từ bảng tính cũ và bảng giá nhà cung cấp — rồi hỏi nó mười câu hỏi nghiệp vụ và sửa dữ liệu mà không bao giờ lỡ tay mất dòng nào.</p>`],
+    `<p>Lab 1 dựng một lược đồ rỗng và khó tính. Lab 2 đổ dữ liệu vào theo đúng cách dự án thật làm — tệp CSV xuất từ bảng tính cũ và bảng giá nhà cung cấp — rồi hỏi nó 10 câu hỏi nghiệp vụ và sửa dữ liệu mà không bao giờ lỡ tay mất dòng nào.</p>`],
   [2, 'Your assignment',
     `<p>Launch day: 48 products, 300 customers and 2,000 orders arrive as CSV; the supplier sends 6 price lines. “Done” is a set of numbers you can check: 12 categories, 50 products, 300 customers, 2,000 orders, ten answers, and every change made inside <code>BEGIN</code>.</p>`,
     `<p>Ngày khai trương: 48 sản phẩm, 300 khách và 2.000 đơn tới dưới dạng CSV; nhà cung cấp gửi 6 dòng bảng giá. "Xong" là một bộ con số kiểm được: 12 danh mục, 50 sản phẩm, 300 khách, 2.000 đơn, mười đáp án, và mọi thay đổi đều làm trong <code>BEGIN</code>.</p>`],
@@ -16,7 +16,7 @@ export default walkPg('pg-lab-2', 'Lab 2 — CT Shop: fill the shop, ask it ques
     `<p>Cùng luật với CREATE TABLE ở Lab 1: cha trước. Một dòng đơn ghi "khách 61"; khoá ngoại chỉ nhận nếu khách 61 đã có. Hộp TimeZone quan trọng vì giờ trong CSV mang +07 còn ảnh Docker chạy UTC — mọi bộ lọc ngày phía sau đều phụ thuộc vào nó.</p>`],
   [5, 'S1–S2 · categories with one INSERT each',
     `<p>Twelve rows are too few for a file: type them. One multi-row INSERT for the 4 roots, with <code>RETURNING</code> printing the ids PostgreSQL just generated (1–4). Those ids are exactly the <code>parent_id</code> values of the 8 sub-categories in the second INSERT.</p>`,
-    `<p>Mười hai dòng thì gõ tay. Một INSERT nhiều dòng cho 4 danh mục gốc, <code>RETURNING</code> in ra id PostgreSQL vừa sinh (1–4). Chính các id đó là giá trị <code>parent_id</code> của 8 danh mục con trong INSERT thứ hai.</p>`],
+    `<p>12 dòng thì gõ tay. Một INSERT nhiều dòng cho 4 danh mục gốc, <code>RETURNING</code> in ra id PostgreSQL vừa sinh (1–4). Chính các id đó là giá trị <code>parent_id</code> của 8 danh mục con trong INSERT thứ hai.</p>`],
   [6, 'COPY vs \\copy — who reads the file?',
     `<p><code>COPY … FROM 'path'</code> is executed by the server, which looks on <em>its own</em> disk — the real error below says the file does not exist there, and the HINT points to <code>\\copy</code>. <code>\\copy</code> is a psql command: psql reads the file on your machine and streams the rows over the connection. Write it on one line, without a semicolon.</p>`,
     `<p><code>COPY … FROM 'đường dẫn'</code> do máy chủ thực hiện, và máy chủ tìm trên đĩa <em>của nó</em> — lỗi thật bên dưới báo tệp không tồn tại ở đó, và dòng HINT chỉ sang <code>\\copy</code>. <code>\\copy</code> là lệnh của psql: psql đọc tệp trên máy bạn rồi đẩy các dòng qua kết nối. Viết trên một dòng, không có dấu chấm phẩy.</p>`],

@@ -10,7 +10,7 @@ export default walk('fde-10-5', 'Back to the product', 'Mang về cho sản ph�
     '<p>⏸ Lần góp ý gần nhất, bạn nghe giống người nào?</p>'],
   [3, 'Each thing has one address', 'Mỗi điều đúng một địa chỉ',
     '<p>The first line is the most common surprise of this job: the best idea of the whole trip needs no product at all. Who gives everything to the product team buries it under twelve other things.</p>',
-    '<p>Dòng đầu là điều bất ngờ hay gặp nhất của nghề này: ý hay nhất của cả chuyến đi lại chẳng cần sản phẩm nào. Ai đưa hết mọi thứ cho nhóm sản phẩm thì chôn nó dưới mười hai mục khác.</p>'],
+    '<p>Dòng đầu là điều bất ngờ hay gặp nhất của nghề này: ý hay nhất của cả chuyến đi lại chẳng cần sản phẩm nào. Ai đưa hết mọi thứ cho nhóm sản phẩm thì chôn nó dưới 12 mục khác.</p>'],
   [4, 'One page', 'Một trang',
     '<p>The numbers come from the two simulated weeks of 7.6. Without “how often” it is only a story, and the loudest FDE wins. Without “not known” they find out themselves and stop believing the rest. Do not ask customers what they want. Ask what happened: “I want a filter” often means “last Monday I could not find a ticket”.</p>',
     '<p>Số lấy từ hai tuần giả lập ở bài 7.6. Thiếu “bao nhiêu lần” thì chỉ là chuyện kể, FDE nào nói to nhất thì thắng. Thiếu “chưa biết” thì họ tự phát hiện ra, rồi thôi tin mọi dòng còn lại. Đừng hỏi khách muốn gì, hãy hỏi đã xảy ra chuyện gì.</p>'],

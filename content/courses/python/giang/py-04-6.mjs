@@ -3,8 +3,8 @@ import { walk } from '../_slides.mjs';
 
 export default walk('py-04-6', 'Lab: the life of a shipment', 'Lab: vòng đời của một đơn hàng', [
   [1, 'Lab: the life of a shipment', 'Lab: vòng đời của một đơn hàng',
-    '<p>This lab connects the whole chapter: Pydantic at the entrance, a class with rules in the middle, small exchangeable parts at the edge. Support tickets, orders and approvals all have this shape. Seventy-five minutes.</p>',
-    '<p>Lab này nối cả chương lại: Pydantic ở cửa vào, một class có luật ở giữa, các mảnh nhỏ thay được ở rìa. Phiếu hỗ trợ, đơn hàng hay phê duyệt đều có dáng như vậy. Bảy mươi lăm phút.</p>'],
+    '<p>This lab connects the whole chapter: Pydantic at the entrance, a class with rules in the middle, small exchangeable parts at the edge. Support tickets, orders and approvals all have this shape. 75 minutes.</p>',
+    '<p>Lab này nối cả chương lại: Pydantic ở cửa vào, một class có luật ở giữa, các mảnh nhỏ thay được ở rìa. Phiếu hỗ trợ, đơn hàng hay phê duyệt đều có dáng như vậy. 75 phút.</p>'],
   [2, 'The rules as a picture', 'Các luật, vẽ thành hình',
     '<p>Put your finger on "new" and walk. Every arrow is allowed, everything without an arrow is forbidden. Draw this picture with your customer before you write a line of code.</p>',
     '<p>Đặt ngón tay lên "new" rồi đi thử. Có mũi tên là được phép, không có mũi tên là cấm. Hãy vẽ hình này cùng khách hàng trước khi viết dòng code đầu tiên.</p>'],

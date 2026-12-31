@@ -6780,98 +6780,98 @@ boot=2 seq= 0 | chi seq: tu choi | (boot,seq): nhan </div>
           {
             "question": "A security researcher dumps the firmware of ONE of your 2,000 deployed smart plugs and finds the key that signs cloud commands. Which design keeps the other 1,999 plugs safe?|||Một nhà nghiên cứu bảo mật đổ firmware của MỘT trong 2.000 ổ cắm thông minh bạn đã bán và tìm thấy khoá ký lệnh từ cloud. Thiết kế nào giữ an toàn cho 1.999 ổ còn lại?",
             "options": [
-              "One strong key, 32 random bytes, written into the firmware image of every plug|||Một khoá mạnh 32 byte ngẫu nhiên, ghi vào ảnh firmware của mọi ổ cắm",
-              "One key, hidden by renaming the variable and removing debug symbols from the binary|||Một khoá chung, giấu bằng cách đổi tên biến và bỏ ký hiệu gỡ lỗi khỏi bản nhị phân",
-              "A per-device key = HMAC(master key kept on the server, device ID), so each plug holds a different key|||Khoá riêng từng máy = HMAC(khoá gốc cất trên server, mã máy), nên mỗi ổ giữ một khoá khác nhau",
-              "One key, but the plug refuses commands more often than once per minute|||Một khoá chung, nhưng ổ cắm từ chối lệnh nếu đến dày hơn một lần mỗi phút"
+              "Use the same 32-byte random key in all deployed devices|||Dùng chung khoá ngẫu nhiên 32 byte trên mọi thiết bị đã triển khai",
+              "Hide the shared key under a different name|||Giấu khoá chung dưới tên khác",
+              "Use a distinct signing key for each device to isolate leaks|||Dùng khoá ký riêng cho từng thiết bị để giới hạn tác động khi lộ khoá",
+              "Limit the rate of signed commands|||Giới hạn tốc độ gửi lệnh có chữ ký"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "C is right: in the lesson 14.1 demo a fake command made with the shared key was accepted by device B, while a command signed with device A's own key was REFUSED by device B. Losing one plug then costs one plug, and the server can recompute any device key from its ID, so it stores nothing per device. Option A is the tempting one, but \"strong\" does not help when every copy of the key sits in a firmware anyone can read with a USB cable: strength protects against guessing, not against copying. B only hides the key from a casual glance, and D limits speed, not who can sign.|||C đúng: ở demo bài 14.1, lệnh giả làm bằng khoá chung được máy B CHẤP NHẬN, còn lệnh ký bằng khoá riêng của máy A bị máy B TỪ CHỐI. Mất một ổ chỉ mất một ổ, và server tự tính lại khoá của bất kỳ máy nào từ mã máy nên không phải lưu gì theo từng máy. Phương án A hấp dẫn nhất, nhưng khoá \"mạnh\" không cứu được khi mọi bản sao của nó nằm trong firmware mà ai cũng đọc được bằng một sợi cáp USB: độ mạnh chống đoán mò, không chống sao chép. B chỉ giấu khỏi cái nhìn lướt qua, còn D hạn chế tốc độ chứ không hạn chế ai được ký."
+            "explanation": "A shared key exposes every device when one copy leaks. Separate keys limit the impact to the affected device.|||Khoá dùng chung khiến mọi thiết bị bị ảnh hưởng khi một bản sao lộ ra. Khoá riêng giới hạn tác động ở thiết bị gặp sự cố."
           },
           {
-            "question": "A keypad lock gives 2 free tries, then waits 1 s, 2 s, 4 s … up to 60 s. The wrong-try counter is a plain variable in RAM. The PIN has 4 digits (lab 14.5 uses a 6-digit PIN, so its numbers are far larger; 4 digits here keeps the arithmetic easy). How can an attacker still finish in hours instead of days?|||Khoá bấm phím cho 2 lần thử miễn phí, rồi bắt chờ 1 s, 2 s, 4 s … tối đa 60 s. Bộ đếm lần sai là một biến thường nằm trong RAM. PIN có 4 chữ số (lab 14.5 dùng PIN 6 số nên con số lớn hơn nhiều; ở đây dùng 4 số cho dễ tính). Làm sao kẻ tấn công vẫn xong trong vài giờ thay vì vài ngày?",
+            "question": "A keypad lock counts failed attempts only in RAM. What must it do to keep its lockout policy across power loss?|||Khoá bàn phím chỉ đếm lần nhập sai trong RAM. Phải làm gì để giữ chính sách khoá tạm thời qua lần mất điện?",
             "options": [
-              "Cut the power after every two wrong tries: the RAM counter returns to 0, so the lockout never starts|||Rút nguồn sau mỗi hai lần sai: bộ đếm trong RAM về 0 nên khoá tạm không bao giờ bắt đầu",
-              "Read the PIN from the keypad with a faster scanner, since the lockout only slows the display|||Đọc PIN bằng bộ quét phím nhanh hơn, vì khoá tạm chỉ làm chậm màn hình",
-              "Try the PINs in random order, because the lockout is longer for sequential guesses|||Thử PIN theo thứ tự ngẫu nhiên, vì khoá tạm dài hơn khi đoán tuần tự",
-              "Wait for millis() to overflow after 49.7 days, which resets the lockout|||Chờ millis() tràn sau 49,7 ngày, việc đó xoá khoá tạm"
+              "Persist the failure count across restarts|||Lưu bền số lần sai qua các lần khởi động lại",
+              "Increase the delay after each failed attempt while keeping the counter in RAM|||Tăng độ trễ sau mỗi lần sai nhưng vẫn giữ bộ đếm trong RAM",
+              "Shuffle the keypad layout on every boot|||Đổi vị trí phím sau mỗi lần khởi động",
+              "Use a larger unsigned timer|||Dùng timer không dấu lớn hơn"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A is right. In the example model (50 ms per try, 2 s to boot after each power cut) the RAM-counter lock falls from 6.9 days to about 2.9 hours, close to the 500 s of having no lock at all. The fix is to keep the counter in non-volatile memory (EEPROM / NVS) and update it BEFORE comparing the PIN, using a wear-friendly scheme. Option B is wrong because the delay is enforced by the firmware, not by the display. C is wrong because the order of guesses does not change the count of failures. D describes a timer wrap, which has nothing to do with the stored counter.|||A đúng. Trong mô hình ví dụ (50 ms mỗi lần thử, 2 s khởi động sau mỗi lần cắt nguồn), khoá tạm dùng bộ đếm RAM tụt từ 6,9 ngày xuống khoảng 2,9 giờ, gần với 500 s khi không có khoá nào. Cách sửa: giữ bộ đếm trong bộ nhớ không mất điện (EEPROM / NVS) và cập nhật NÓ TRƯỚC khi so PIN, có cách ghi tránh mòn ô nhớ. B sai vì độ trễ do firmware ép, không phải do màn hình. C sai vì thứ tự đoán không đổi số lần sai. D nói về đồng hồ tràn, không liên quan tới bộ đếm đã lưu."
+            "explanation": "The RAM counter resets on power loss. Store lockout state durably and restore it before accepting new attempts.|||Bộ đếm RAM về 0 khi mất điện. Hãy lưu bền trạng thái khoá và khôi phục trước khi nhận lần nhập mới."
           },
           {
-            "question": "A battery sensor with no real-time clock boots and logs \"certificate verify failed: certificate is not yet valid\". The broker certificate is genuine and valid since 2026-10-01. What is the cause and the right fix?|||Một cảm biến chạy pin không có đồng hồ thời gian thực khởi động và ghi log \"certificate verify failed: certificate is not yet valid\". Chứng chỉ của broker là thật, có hiệu lực từ 01/10/2026. Nguyên nhân và cách sửa đúng là gì?",
+            "question": "A sensor without a real-time clock boots with its clock at 1970. A genuine broker certificate is reported as not yet valid. What should the device do?|||Cảm biến không có đồng hồ thời gian thực khởi động với mốc năm 1970. Chứng chỉ hợp lệ của broker bị báo chưa đến ngày hiệu lực. Thiết bị nên làm gì?",
             "options": [
-              "The broker clock is wrong; restart the broker and wait one hour|||Đồng hồ của broker sai; khởi động lại broker và chờ một giờ",
-              "The CA is unknown; add the broker certificate hash to the device so any date is accepted|||CA lạ; nạp mã băm chứng chỉ broker vào thiết bị để mọi ngày đều được chấp nhận",
-              "TLS is too heavy for this chip; switch to plain MQTT on port 1883 for this device|||TLS quá nặng cho chip này; chuyển thiết bị này sang MQTT thường ở cổng 1883",
-              "The device clock still reads 1970; sync the time (NTP) BEFORE opening the TLS connection and keep verification on|||Đồng hồ thiết bị còn ghi năm 1970; đồng bộ giờ (NTP) TRƯỚC khi mở kết nối TLS và vẫn giữ bật kiểm tra"
+              "Ask the broker to renew the certificate|||Yêu cầu broker gia hạn chứng chỉ",
+              "Add the same CA certificate again|||Thêm lại cùng chứng chỉ CA",
+              "Disable certificate validation|||Tắt xác minh chứng chỉ",
+              "Synchronise the clock before checking certificate validity|||Đồng bộ giờ trước khi kiểm tra chứng chỉ"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "D is right: the demo shows that with the clock at 0 (1970-01-01) a certificate valid from 2026-10-01 is \"not yet valid\", and after an NTP sync the same certificate is OK. The fix keeps the check, because a check that is switched off (setInsecure) lets a forged server in (lesson 14.2 demo 03, case 7). Option C is the tempting one since it makes the log message vanish, but it sends the password and values in readable form to anyone on the path. A blames the wrong side, and B would not change the date test.|||D đúng: demo cho thấy khi đồng hồ ở 0 (01/01/1970) thì chứng chỉ có hiệu lực từ 01/10/2026 là \"chưa tới hạn\", và sau khi đồng bộ NTP thì cùng chứng chỉ đó OK. Cách sửa giữ nguyên việc kiểm tra, vì tắt kiểm (setInsecure) sẽ cho máy chủ giả lọt vào (bài 14.2, demo 03, ca 7). Phương án C hấp dẫn nhất vì dòng log biến mất, nhưng nó gửi mật khẩu và số liệu dạng đọc được cho bất kỳ ai nằm trên đường truyền. A đổ lỗi nhầm phía, còn B không đổi được phép thử ngày tháng."
+            "explanation": "A clock set to 1970 makes a modern certificate appear premature. Establish a trustworthy time before checking the certificate validity interval.|||Đồng hồ ở năm 1970 khiến chứng chỉ hiện đại có vẻ chưa tới ngày hiệu lực. Hãy thiết lập thời gian đáng tin cậy trước khi kiểm tra khoảng hiệu lực."
           },
           {
-            "question": "Your fleet pins the whole server certificate. The certificate is renewed on schedule (for example every 60–90 days) with the SAME private key, and every device disconnects. Which pin would have survived this renewal AND a later key change?|||Đội thiết bị của bạn ghim cả chứng chỉ máy chủ. Chứng chỉ được gia hạn định kỳ (ví dụ mỗi 60–90 ngày) với CÙNG khoá riêng, và mọi thiết bị mất kết nối. Kiểu ghim nào sống sót qua lần gia hạn này VÀ cả lần đổi khoá sau đó?",
+            "question": "A fleet pins a server certificate that renews with the same key. Which pin survives that renewal and allows a planned key rotation?|||Thiết bị ghim chứng chỉ server được gia hạn với cùng khoá. Cách ghim nào chịu được lần gia hạn đó và cho phép đổi khoá theo kế hoạch?",
             "options": [
-              "Pin the certificate hash and also pin the CA's name in plain text|||Ghim mã băm chứng chỉ và ghim thêm tên CA dạng chữ",
-              "Pin the hash of the public key, and ship a second pin for a backup key generated in advance|||Ghim mã băm khoá công khai, và nạp thêm một ghim cho khoá dự phòng đã sinh sẵn",
-              "Pin only the public key of the current certificate, with no backup|||Chỉ ghim khoá công khai của chứng chỉ hiện tại, không có dự phòng",
-              "Do not pin; use setInsecure() so renewals never matter|||Không ghim; dùng setInsecure() để gia hạn không còn quan trọng"
+              "Pin the entire current certificate and its expiration date|||Ghim toàn bộ chứng chỉ hiện tại và ngày hết hạn",
+              "Pin the current and backup public keys|||Ghim khoá công khai hiện tại và dự phòng",
+              "Pin only the current public key|||Chỉ ghim khoá công khai hiện tại",
+              "Pin the issuer’s display name|||Ghim tên hiển thị của bên cấp"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "B is right: in the lesson 14.2 pinning demo the whole-certificate pin fails at V2 (new serial, same key), the public-key pin survives V2 but fails at V3 (new key), and only \"key + backup key\" accepts V1, V2 and V3. Option C is the tempting one: it survives the renewal in the question, but the next key change disconnects the whole fleet. A still contains the certificate hash, so it breaks at V2; a CA name is not a secret. D removes the protection altogether.|||B đúng: ở demo ghim của bài 14.2, ghim cả chứng chỉ hỏng ngay ở V2 (số sê-ri mới, khoá cũ), ghim khoá công khai sống qua V2 nhưng hỏng ở V3 (khoá mới), và chỉ \"khoá + khoá dự phòng\" mới nhận cả V1, V2, V3. Phương án C hấp dẫn nhất: nó sống qua lần gia hạn trong đề, nhưng lần đổi khoá tiếp theo làm cả đội mất kết nối. A vẫn có mã băm chứng chỉ nên hỏng ở V2; tên CA không phải bí mật. D bỏ hẳn lớp bảo vệ."
+            "explanation": "The certificate changes at renewal even when the key stays the same. A backup public-key pin lets devices recognise the replacement key during rotation.|||Chứng chỉ thay đổi khi gia hạn dù khoá giữ nguyên. Ghim khoá công khai dự phòng giúp thiết bị nhận ra khoá thay thế khi luân chuyển."
           },
           {
-            "question": "Secure Boot is on and the chip remembers secure_version = 3 in its eFuses. An attacker flashes the real, correctly signed v2 firmware (secure_version = 2) that had a known bug. What happens?|||Secure Boot (khởi động an toàn) đã bật và chip nhớ secure_version = 3 trong eFuse. Kẻ tấn công nạp lại bản firmware v2 thật, ký đúng (secure_version = 2) vốn có lỗi đã biết. Chuyện gì xảy ra?",
+            "question": "Secure Boot and anti-rollback are enabled. The eFuse secure_version is 3. What happens to a correctly signed image with secure_version 2?|||Secure Boot và anti-rollback đều bật. secure_version trong eFuse là 3. Chuyện gì xảy ra với image ký đúng nhưng có secure_version 2?",
             "options": [
-              "It is refused: the signature is valid, but the version is lower than the one the chip remembers (anti-rollback)|||Bị từ chối: chữ ký đúng, nhưng phiên bản thấp hơn bản chip đã nhớ (chống hạ cấp)",
-              "It runs, because a valid signature is the only thing Secure Boot checks|||Nó chạy, vì chữ ký đúng là thứ duy nhất Secure Boot kiểm",
-              "It is refused only if the attacker also changes one bit of the image|||Nó chỉ bị từ chối nếu kẻ tấn công còn đổi thêm một bit của ảnh",
-              "It runs once, then the chip erases the eFuse to go back to version 2|||Nó chạy một lần, rồi chip xoá eFuse để quay về phiên bản 2"
+              "The version check rejects it|||Kiểm tra phiên bản từ chối image",
+              "The valid signature overrides the minimum version check|||Chữ ký hợp lệ ghi đè kiểm tra phiên bản tối thiểu",
+              "Only a damaged signature can block it|||Chỉ chữ ký hỏng mới chặn được image",
+              "The chip lowers the stored version|||Chip hạ phiên bản đã lưu"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A is right: in demo \"ban v2 (sv=2), chu ky dung\" is refused for downgrade, while v4 with a good signature is accepted; case \"f\" of lesson 14.3 shows the same old image runs if anti-rollback is not enabled. B is the tempting one, because it is how a bare signature check behaves, which is exactly why anti-rollback exists. C mixes up the checks: a flipped bit fails the signature, a lower version fails the version rule. D is impossible, since an eFuse can only be burned from 0 to 1, never erased.|||A đúng: trong demo, \"ban v2 (sv=2), chu ky dung\" bị từ chối vì hạ cấp, còn v4 chữ ký tốt thì được nhận; ca \"f\" của bài 14.3 cho thấy chính ảnh cũ đó vẫn chạy nếu chưa bật anti-rollback. B hấp dẫn nhất, vì đó là cách một phép kiểm chữ ký trần hành xử, và cũng là lý do anti-rollback tồn tại. C lẫn hai phép kiểm: lật một bit làm hỏng chữ ký, còn phiên bản thấp vi phạm luật phiên bản. D bất khả: eFuse chỉ đốt được từ 0 lên 1, không xoá được."
+            "explanation": "A valid signature verifies the signer and image integrity. Anti-rollback separately rejects version 2 because the minimum is 3.|||Chữ ký hợp lệ xác minh bên ký và tính toàn vẹn image. Anti-rollback kiểm tra riêng và từ chối bản 2 vì mức tối thiểu là 3."
           },
           {
-            "question": "A product has flash encryption but NO secure boot. An attacker with a flash programmer flips one bit of the encrypted image. What do you expect on the next boot?|||Một sản phẩm có mã hoá flash nhưng KHÔNG có secure boot. Kẻ tấn công có đầu nạp flash lật một bit của ảnh đã mã hoá. Lần khởi động sau bạn kỳ vọng gì?",
+            "question": "In the lesson’s block-encryption model without Secure Boot, what happens to a modified 16-byte ciphertext block when read?|||Trong mô hình mã hoá theo block của bài khi không có Secure Boot, điều gì xảy ra khi đọc block mã hoá 16 byte đã bị sửa?",
             "options": [
-              "The chip detects the change and refuses to start, because encryption includes a check value|||Chip phát hiện thay đổi và từ chối chạy, vì mã hoá đã gồm giá trị kiểm",
-              "Nothing changes: the decrypted code is identical because AES ignores single-bit changes|||Không gì đổi: mã giải ra y hệt vì AES bỏ qua thay đổi một bit",
-              "The whole firmware turns to garbage and the chip permanently locks itself|||Toàn bộ firmware thành rác và chip tự khoá vĩnh viễn",
-              "One 16-byte block decrypts to garbage and the CPU receives it with no error, because encryption is not a signature|||Một khối 16 byte giải ra thành rác và CPU nhận nó mà không báo lỗi, vì mã hoá không phải chữ ký"
+              "The hardware detects the modification and rejects the entire image|||Phần cứng phát hiện thay đổi rồi từ chối toàn bộ image",
+              "The original bytes are restored|||Các byte gốc được khôi phục",
+              "All blocks become unreadable|||Mọi block đều không đọc được",
+              "The block decrypts to corrupted data|||Block giải mã thành dữ liệu hỏng"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "D is right: the lesson 14.3 demo 04 flips one bit of the ciphertext and exactly 1 of 3 blocks becomes garbage while the others stay intact, with no error message. Detecting tampering is the job of a signature (secure boot). Option A is the tempting one, since people expect \"encrypted means protected\"; but XTS has no integrity check. (Chips such as the ESP32-S3 / C3 use XTS-AES; the original ESP32 uses a different AES mode with its own tweak, but it also has no integrity check. The quiz demo models XTS as a concept, not any one chip.) B is wrong because a changed ciphertext block does not decrypt to the same plaintext. C overstates the damage: only the affected block breaks, and nothing locks the chip.|||D đúng: demo 04 của bài 14.3 lật một bit của bản mã và đúng 1 trong 3 khối thành rác, các khối khác nguyên vẹn, không có thông báo lỗi. Phát hiện sửa đổi là việc của chữ ký (secure boot). Phương án A hấp dẫn nhất vì ai cũng nghĩ \"đã mã hoá là được bảo vệ\"; nhưng XTS không có kiểm toàn vẹn. (Chip như ESP32-S3 / C3 dùng XTS-AES; ESP32 gốc dùng chế độ khác với cơ chế tweak riêng, nhưng cũng không có kiểm toàn vẹn. Demo của bài chỉ mô hình XTS như một khái niệm, không phải đúng một con chip nào.) B sai vì khối bản mã đã đổi không giải ra cùng bản rõ. C nói quá: chỉ khối bị chạm hỏng, và không có gì khoá chip."
+            "explanation": "The lesson’s simulation corrupts the affected block on decryption. Encryption alone supplies no integrity check to reject it.|||Trong mô phỏng của bài, block bị tác động cho dữ liệu hỏng khi giải mã. Chỉ mã hoá thì không có bước kiểm tra toàn vẹn để từ chối block đó."
           },
           {
             "question": "Your dashboard shows device esp-0007 reporting reset reason BROWNOUT four times in a day, always right after the Wi-Fi radio starts transmitting on a worn battery. What is the best first move? (Voltage figures in the explanation are example values; for a real ESP32 read the datasheet / menuconfig brown-out levels.)|||Bảng điều khiển cho thấy thiết bị esp-0007 báo lý do reset BROWNOUT bốn lần trong ngày, luôn ngay sau khi sóng Wi-Fi bắt đầu phát trên một viên pin đã yếu. Việc đầu tiên tốt nhất là gì? (Các con số điện áp trong lời giải là ngưỡng ví dụ; ESP32 thật xem datasheet/menuconfig để biết các mức brown-out.)",
             "options": [
-              "Turn off the brown-out detector in the firmware so the resets stop|||Tắt bộ phát hiện sụt áp trong firmware để hết reset",
-              "Treat it as a power problem: add or enlarge a bulk capacitor next to the chip, check the battery and regulator, and lower transmit power meanwhile|||Coi đây là lỗi nguồn: thêm hoặc tăng tụ lọc gần chip, kiểm pin và ổn áp, và tạm giảm công suất phát",
+              "Disable brownout detection to let the radio finish transmitting|||Tắt phát hiện brownout để radio phát xong",
+              "Check the battery and regulator under radio load|||Kiểm tra pin và bộ ổn áp khi radio phát",
               "Add a watchdog timer, because the chip is hanging|||Thêm watchdog timer, vì chip đang bị treo",
               "Reinstall the firmware over OTA, since a corrupted image causes brown-outs|||Nạp lại firmware qua OTA, vì ảnh bị hỏng gây ra brown-out"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "B is right: in the example model (3.00 V battery, 2.0 Ω internal resistance, 300 mA burst, 2.70 V example detector threshold; a real ESP32 lets you choose among several levels, see its datasheet) the supply dips to 2.400 V with no capacitor, 2.765 V with 470 µF for a 0.4 ms burst, but 2.466 V when the burst lasts 2 ms. So size the capacitor for the real burst and fix the source. Option A is the tempting one, because the resets vanish; but the chip then runs below the voltage it is guaranteed for and can corrupt flash writes. C is wrong: the reset reason says BROWNOUT, not WDT. D is wrong: a voltage dip is not a data fault.|||B đúng: trong mô hình ví dụ (pin 3,00 V, nội trở 2,0 Ω, cú phát 300 mA, ngưỡng ví dụ 2,70 V; ESP32 thật cho chọn nhiều mức, xem datasheet) nguồn tụt xuống 2,400 V khi không có tụ, 2,765 V với tụ 470 µF cho cú phát 0,4 ms, nhưng chỉ còn 2,466 V khi cú phát kéo dài 2 ms. Vậy phải chọn tụ theo cú phát thật và chữa gốc ở nguồn. Phương án A hấp dẫn nhất vì reset biến mất; nhưng khi đó chip chạy dưới mức điện áp được đảm bảo và có thể làm hỏng lệnh ghi flash. C sai: lý do reset là BROWNOUT chứ không phải WDT. D sai: sụt áp không phải lỗi dữ liệu."
+            "explanation": "A radio burst draws current from the worn battery. Measure voltage at the chip during transmission and check the regulator and local bulk capacitance.|||Đợt phát radio hút dòng từ pin đã xuống cấp. Đo điện áp tại chip lúc phát rồi kiểm tra bộ ổn áp và tụ nguồn gần chip."
           },
           {
             "question": "A device sends logs {\"dev\",\"boot\",\"seq\"}. It last sent boot=1, seq=57. After a reboot it sends boot=2, seq=0. The backend accepts a message only if seq is greater than the last seq. What goes wrong, and what is the fix?|||Một thiết bị gửi log {\"dev\",\"boot\",\"seq\"}. Lần cuối nó gửi boot=1, seq=57. Sau khi khởi động lại nó gửi boot=2, seq=0. Backend chỉ nhận tin khi seq lớn hơn seq cuối. Chuyện gì sai và cách sửa là gì?",
             "options": [
-              "Nothing is wrong; the device should keep seq in RAM so it continues from 58|||Không sai gì; thiết bị nên giữ seq trong RAM để tiếp tục từ 58",
-              "The backend should drop the seq check, because replay is impossible over TLS|||Backend nên bỏ kiểm seq, vì đã có TLS thì không thể phát lại",
-              "Every legitimate message after the reboot is refused until seq passes 57; compare the pair (boot, seq) in order, with boot kept in non-volatile memory and raised at every start|||Mọi tin hợp lệ sau khi khởi động lại bị từ chối cho tới khi seq vượt 57; hãy so cặp (boot, seq) theo thứ tự, với boot lưu bộ nhớ không mất điện và tăng ở mỗi lần khởi động",
-              "Use the device clock as seq, since time always grows|||Dùng đồng hồ thiết bị làm seq, vì thời gian luôn tăng"
+              "Keep comparing seq alone because its value grows across all device restarts|||Tiếp tục so sánh riêng seq vì giá trị tăng qua mọi lần khởi động",
+              "Drop all messages with seq equal to zero|||Bỏ mọi tin có seq bằng 0",
+              "Compare (boot, seq) so the new boot can start at zero|||So sánh (boot, seq) để lần khởi động mới bắt đầu từ 0",
+              "Use only the device clock for ordering|||Chỉ dùng đồng hồ thiết bị để sắp thứ tự"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "C is right: in the demo the seq-only rule refuses boot=2 seq=0 and boot=2 seq=1 (legitimate), while the pair rule accepts them and still refuses the replayed boot=1 seq=57. Option D is the tempting one, but a device without a reliable clock (see 14.2: it can read 1970) would break the order. A is wrong because RAM is lost at reboot, which is the very cause. B is wrong: TLS protects the channel, but a recorded old message can still be re-sent by a compromised client or a faulty gateway, so the backend must validate it.|||C đúng: trong demo, luật chỉ-seq từ chối boot=2 seq=0 và boot=2 seq=1 (hợp lệ), còn luật theo cặp thì nhận chúng và vẫn từ chối tin phát lại boot=1 seq=57. Phương án D hấp dẫn nhất, nhưng thiết bị không có đồng hồ tin cậy (bài 14.2: nó có thể đọc ra năm 1970) sẽ làm hỏng thứ tự. A sai vì RAM mất khi khởi động lại, chính là nguyên nhân. B sai: TLS bảo vệ đường truyền, nhưng tin cũ đã ghi lại vẫn có thể bị client bị chiếm hoặc cổng lỗi gửi lại, nên backend phải tự kiểm."
+            "explanation": "The old comparison rejects sequence numbers 0 through 57 after reboot. A persistent increasing boot counter distinguishes the new sequence from the previous one.|||Cách so sánh cũ từ chối số thứ tự 0 đến 57 sau khởi động lại. Bộ đếm lần khởi động tăng dần và lưu bền giúp phân biệt chuỗi mới với chuỗi trước."
           }
         ]
       },

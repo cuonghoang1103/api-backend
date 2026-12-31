@@ -6924,62 +6924,62 @@ void loop() {
           {
             "question": "Two chips are printed on the same 300 mm wafer with the same defect density (example model: 0.25 defects/cm²). Chip A is tiny (0.06 cm²), chip B is huge (4.84 cm²). Why does one good chip B cost far more than one good chip A?|||Hai chip được in trên cùng một wafer 300 mm với cùng mật độ lỗi (mô hình ví dụ: 0,25 lỗi/cm²). Chip A rất nhỏ (0,06 cm²), chip B rất lớn (4,84 cm²). Vì sao một chip B tốt đắt hơn một chip A tốt rất nhiều?",
             "options": [
-              "Defects only land on large chips, small chips are never hit|||Lỗi chỉ rơi vào chip lớn, chip nhỏ không bao giờ dính lỗi",
-              "A wafer holds far fewer big dies, AND a big die has a much larger chance of catching at least one defect, so fewer of them are good|||Một wafer chứa ít die lớn hơn nhiều, VÀ một die lớn có khả năng dính ít nhất một lỗi cao hơn nhiều, nên tỉ lệ die tốt thấp hơn",
-              "Lithography cannot print shapes bigger than 1 cm²|||Quang khắc không in nổi hình lớn hơn 1 cm²",
-              "Big chips are cut from a different, more expensive sand|||Chip lớn được cắt từ loại cát khác, đắt hơn"
+              "Large dies retain the same yield but need more processing per wafer|||Die lớn giữ nguyên tỉ lệ đạt nhưng cần xử lý nhiều hơn",
+              "The wafer yields fewer dies and each is likelier to have a defect|||Wafer cho ít die hơn và mỗi die dễ dính lỗi hơn",
+              "The defect rate per square centimetre rises with die size|||Mật độ lỗi trên mỗi cm² tăng theo kích thước die",
+              "The wafer cost rises with the size of each die|||Chi phí wafer tăng theo kích thước từng die"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right: the model gives about 98% good dies for A but only about 30% for B (run in chay/emb-0-5-quiz), and fewer big dies fit on the wafer too, so both effects multiply. The tempting A is wrong: defects land at random everywhere on the wafer; a small die is just a small target.|||VI: B đúng: mô hình cho khoảng 98% die tốt với chip A nhưng chỉ khoảng 30% với chip B (chạy thật trong chay/emb-0-5-quiz), lại thêm số die lớn trên wafer ít hơn, hai tác động nhân lên nhau. Phương án A hấp dẫn nhưng SAI: lỗi rơi ngẫu nhiên khắp wafer; die nhỏ chỉ là mục tiêu nhỏ hơn. (Bài 0.1)"
+            "explanation": "At fixed defect density the larger die covers more area where a defect can land. The model also fits fewer large dies on the wafer, so the same wafer cost is spread over fewer working chips.|||Với mật độ lỗi cố định, die lớn có diện tích dễ gặp lỗi hơn. Mỗi wafer cũng chứa ít die lớn hơn nên chi phí wafer chia cho ít chip đạt chuẩn hơn."
           },
           {
             "question": "In the 8-core binning example of lesson 0.1, wafer test finds a die with 7 good cores and 1 broken core. What is the sensible outcome?|||Trong ví dụ phân loại (binning) chip 8 nhân ở bài 0.1, kiểm wafer thấy một die có 7 nhân tốt và 1 nhân hỏng. Kết cục hợp lý là gì?",
             "options": [
-              "Throw the die away, because a chip must have all 8 cores to work|||Vứt die, vì chip phải đủ 8 nhân mới chạy được",
-              "Re-print the broken core with a second lithography pass|||In lại nhân hỏng bằng một lượt quang khắc nữa",
-              "Let the program discover the broken core while running and skip it|||Để chương trình tự phát hiện nhân hỏng lúc chạy rồi bỏ qua",
-              "Switch off the broken core (e.g. with fuses) and sell the die as a cheaper 6-core part|||Tắt nhân hỏng (ví dụ bằng cầu chì điện tử) rồi bán die như sản phẩm 6 nhân rẻ hơn"
+              "Discard the entire die because one core failed the wafer test|||Loại cả die vì một lõi không qua kiểm tra wafer",
+              "Repair the failed core by repeating lithography|||Sửa lõi lỗi bằng cách quang khắc lại",
+              "Ship all eight cores and let software detect failures|||Bán đủ tám lõi rồi để phần mềm phát hiện lỗi",
+              "Disable two cores and sell the die in the six-core tier of the model|||Tắt hai lõi rồi bán die ở hạng sáu lõi trong mô hình"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right: the example sim assigns it to the 6-core tier with a fuse mask that disables the bad core. A is the tempting one but wasteful: a die with several good cores still has value. Printed silicon cannot be re-printed (B), and a core that gives wrong answers must be disabled before it ships (C).|||VI: D đúng: mô phỏng ví dụ xếp die vào hạng 6 nhân, dùng mặt nạ cầu chì tắt nhân hỏng. A hấp dẫn nhưng phí: die còn nhiều nhân tốt vẫn có giá trị. Silicon đã in không in lại được (B), và nhân cho kết quả sai phải bị tắt TRƯỚC khi xuất xưởng (C). (Bài 0.1)"
+            "explanation": "In the lesson’s binning scheme the next tier has six working cores. Disable the faulty core and one more to meet that specification.|||Theo cách phân hạng trong bài, hạng kế tiếp có sáu lõi hoạt động. Tắt lõi lỗi và thêm một lõi để đạt cấu hình đó."
           },
           {
             "question": "You only have 2-input NAND gates (the universal gate of lesson 0.2). How many NAND gates do you need to build one OR gate?|||Bạn chỉ có cổng NAND 2 ngõ vào (cổng vạn năng ở bài 0.2). Cần bao nhiêu cổng NAND để dựng MỘT cổng OR?",
             "options": [
-              "3 — two to invert A and B, one to combine them|||3 — hai cổng để đảo A và B, một cổng để ghép chúng",
-              "2 — the same as an AND gate|||2 — giống cổng AND",
-              "1 — NAND already contains OR|||1 — NAND đã chứa sẵn OR",
-              "4 — the same as XOR|||4 — giống cổng XOR"
+              "3 gates|||3 cổng",
+              "2 gates|||2 cổng",
+              "1 gate|||1 cổng",
+              "4 gates|||4 cổng"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right: NOT(x) = NAND(x,x), and OR(a,b) = NAND(NOT a, NOT b) = 3 gates; the run checked all 4 input cases. AND needs 2 (NAND then NOT) and XOR needs 4, which is why B and D tempt but fit other gates.|||VI: A đúng: NOT(x) = NAND(x,x), và OR(a,b) = NAND(NOT a, NOT b) = 3 cổng; chương trình đã kiểm cả 4 trường hợp đầu vào. AND cần 2 (NAND rồi NOT), XOR cần 4, nên B và D hấp dẫn nhưng là của cổng khác. (Bài 0.2)"
+            "explanation": "Tie the inputs of two NAND gates together to invert the two inputs separately. Feed the results into a third NAND gate. De Morgan’s law gives OR of the original inputs.|||Nối chung hai đầu vào của mỗi cổng NAND để đảo riêng từng tín hiệu. Đưa hai kết quả vào cổng NAND thứ ba. Theo định luật De Morgan, đầu ra là OR của hai tín hiệu ban đầu."
           },
           {
             "question": "A 4-bit ripple adder (lesson 0.2) computes 9 + 7 (1001 + 0111). What does it output?|||Bộ cộng 4 bit (bài 0.2) tính 9 + 7 (1001 + 0111). Nó cho ra gì?",
             "options": [
-              "Sum 1111 and carry-out 0|||Tổng 1111 và bit nhớ ra 0",
-              "Sum 10000 on the four output wires|||Tổng 10000 trên bốn dây ra",
-              "Sum 0000 and carry-out 1, because 16 does not fit in 4 bits|||Tổng 0000 và bit nhớ ra 1, vì 16 không vừa trong 4 bit",
-              "Sum 0000 and carry-out 0, it silently gives 0|||Tổng 0000 và bit nhớ ra 0, nó lặng lẽ cho ra 0"
+              "Sum 1111, carry-out 0|||Tổng 1111, carry ra 0",
+              "Sum 1000, carry-out 1|||Tổng 1000, carry ra 1",
+              "Sum 0000, carry-out 1|||Tổng 0000, carry ra 1",
+              "Sum 0000, carry-out 0|||Tổng 0000, carry ra 0"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right: 16 = 1 0000, so the four sum wires read 0000 and the fifth signal, carry-out, is 1. Ignoring it is silent overflow. D is the tempting one: the wrong value really is shown, but the carry-out flags it. (The Ariane 5 failure of 1996 was an overflow in a conversion.)|||VI: C đúng: 16 = 1 0000, bốn dây tổng đọc 0000 còn tín hiệu thứ năm, bit nhớ ra, bằng 1. Bỏ qua nó là tràn số âm thầm. D hấp dẫn: giá trị sai đúng là hiện ra, nhưng bit nhớ ra chính là cờ báo. (Vụ Ariane 5 năm 1996 là một lỗi tràn khi đổi kiểu số.) (Bài 0.2)"
+            "explanation": "The sum is binary 10000. Four sum wires hold the lower four bits, and the fifth bit appears on carry-out.|||Tổng dạng nhị phân là 10000. Bốn dây tổng giữ bốn bit thấp, bit thứ năm xuất hiện ở carry ra."
           },
           {
             "question": "A buzzer must switch exactly every 1 ms, with no visible wobble, on a small battery. Why is a microcontroller timer a better fit than a Linux board sleeping 1000 µs?|||Một còi phải đổi trạng thái đúng mỗi 1 ms, không lệch đáng kể, chạy pin nhỏ. Vì sao timer của vi điều khiển hợp hơn một board Linux gọi ngủ 1000 µs?",
             "options": [
-              "The Linux board is too slow to count to 1000|||Board Linux quá chậm nên không đếm nổi tới 1000",
-              "The timer counts clock ticks in hardware (e.g. 1000 Hz exactly), while a general-purpose OS can wake up late (the sim showed up to 571 µs late)|||Timer đếm xung nhịp bằng phần cứng (ví dụ đúng 1000 Hz), còn hệ điều hành đa dụng có thể thức dậy trễ (mô phỏng cho thấy trễ tới 571 µs)",
-              "Microcontrollers never run any other code, so nothing ever delays them|||Vi điều khiển không bao giờ chạy mã nào khác nên không gì làm nó trễ",
-              "Linux cannot toggle pins at all|||Linux hoàn toàn không đổi được trạng thái chân"
+              "Linux limits the shortest possible sleep to one second|||Linux giới hạn thời gian ngủ ngắn nhất ở một giây",
+              "A hardware timer avoids scheduler jitter|||Timer phần cứng tránh jitter do lập lịch",
+              "Microcontrollers never run interrupts|||Vi điều khiển không bao giờ xử lý ngắt",
+              "Linux pins cannot change at 1 kHz|||Chân Linux không thể đổi ở 1 kHz"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right: the lesson-0.3 sim asked a general OS for 1000 µs and saw up to 1571 µs, while Timer0 of the ATmega328P at 16 MHz gives exactly 1000 Hz with prescaler 64 and OCR0A = 249. A is tempting but wrong: the Pi is fast, it is just not punctual. C is false too: an interrupt or a long loop can also delay a microcontroller.|||VI: B đúng: mô phỏng ở bài 0.3 xin hệ điều hành đa dụng 1000 µs và thấy tới 1571 µs, còn Timer0 của ATmega328P ở 16 MHz với chia 64 và OCR0A = 249 cho đúng 1000 Hz. A hấp dẫn nhưng SAI: Pi rất nhanh, chỉ là không đúng giờ. C cũng sai: ngắt hoặc một vòng lặp dài vẫn làm vi điều khiển trễ. (Bài 0.3)"
+            "explanation": "A timer can trigger an output on a clock tick. A sleeping task must wait for the scheduler to run it again, which caused late wake-ups in the simulation.|||Timer có thể kích đầu ra theo nhịp xung. Tác vụ đang ngủ phải đợi bộ lập lịch cho chạy lại nên trong mô phỏng có lúc thức muộn."
           },
           {
             "question": "On an Arduino UNO, DDRB already makes PB5 an output and PORTB currently reads 0b00001000 (PB3 is high). Which line turns PB5 on and leaves PB3 alone, however many times it runs?|||Trên Arduino UNO, DDRB đã đặt PB5 làm ngõ ra và PORTB đang là 0b00001000 (PB3 đang cao). Dòng nào bật PB5 và giữ nguyên PB3, dù chạy bao nhiêu lần?",
@@ -6991,31 +6991,31 @@ void loop() {
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right: OR with a mask sets only that bit (0x08 → 0x28), and running it again stays 0x28. A overwrites the whole register and loses PB3 (0x20). B looks right the first time (0x28) but toggles: the second run gives 0x08. C clears the bit instead.|||VI: D đúng: OR với mặt nạ chỉ đặt đúng bit đó (0x08 → 0x28), chạy lại vẫn 0x28. A ghi đè cả thanh ghi nên mất PB3 (0x20). B lần đầu có vẻ đúng (0x28) nhưng là ĐẢO bit: lần chạy thứ hai ra 0x08. C thì xoá bit chứ không đặt. (Bài 0.3 và 0.8)"
+            "explanation": "OR sets bit 5 and preserves bit 3. The result stays 0x28 on repeated writes. XOR would toggle bit 5 back off on the second call.|||OR đặt bit 5 và giữ bit 3. Ghi lặp lại vẫn được 0x28. XOR sẽ đảo bit 5 về 0 ở lần gọi thứ hai."
           },
           {
             "question": "You want a red LED at about 10 mA without going over it. Supply 5.0 V, LED drop 2.0 V (assumed example). The ideal resistor is 300 Ω, which shops do not sell in the E12 series. Which stock value is the best pick?|||Bạn muốn LED đỏ khoảng 10 mA mà không vượt. Nguồn 5,0 V, LED sụt 2,0 V (giả định ví dụ). Điện trở lý tưởng là 300 Ω, nhưng cửa hàng không bán số đó trong dãy E12. Chọn trị số có sẵn nào là tốt nhất?",
             "options": [
-              "330 Ω (about 9.1 mA)|||330 Ω (khoảng 9,1 mA)",
-              "270 Ω (about 11.1 mA)|||270 Ω (khoảng 11,1 mA)",
-              "220 Ω (about 13.6 mA)|||220 Ω (khoảng 13,6 mA)",
+              "330 Ω (9.1 mA)|||330 Ω (9,1 mA)",
+              "270 Ω (11.1 mA)|||270 Ω (11,1 mA)",
+              "220 Ω (13.6 mA)|||220 Ω (13,6 mA)",
               "100 Ω (30 mA)|||100 Ω (30 mA)"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right: 3.0 V / 330 Ω = 9.09 mA, the closest value that stays under 10 mA. B is the tempting one: 270 Ω is as close to 300 Ω as 330 Ω is, but it goes over the limit you set. 100 Ω gives 30 mA, above the 20 mA the lesson recommends.|||VI: A đúng: 3,0 V / 330 Ω = 9,09 mA, gần nhất mà vẫn dưới 10 mA. B hấp dẫn: 270 Ω cách 300 Ω bằng đúng 330 Ω nhưng vượt mức bạn đặt ra. 100 Ω cho 30 mA, quá mức 20 mA bài khuyên dùng. (Bài 0.4)"
+            "explanation": "The resistor drops 3 V. At 330 Ω the current is 9.09 mA, while 270 Ω gives 11.1 mA and exceeds the target.|||Điện trở chịu 3 V. Với 330 Ω dòng là 9,09 mA, còn 270 Ω cho 11,1 mA, vượt mục tiêu."
           },
           {
             "question": "A fully charged LiPo cell reads 4.2 V and you want an ESP32 (3.3 V supply) to measure it. Which wiring is right?|||Một cell pin LiPo đầy đo được 4,2 V và bạn muốn ESP32 (nguồn 3,3 V) đo nó. Cách nối nào đúng?",
             "options": [
-              "Wire the battery straight to the ADC pin, 4.2 V is below the 5 V of an UNO|||Nối thẳng pin vào chân ADC, vì 4,2 V nhỏ hơn 5 V của UNO",
-              "Put one 220 Ω resistor in series with the pin to drop the voltage|||Nối nối tiếp một điện trở 220 Ω vào chân để hạ điện áp",
-              "Use a 10 kΩ / 10 kΩ voltage divider, so the pin sees 2.1 V|||Dùng cầu chia áp 10 kΩ / 10 kΩ, để chân chỉ thấy 2,1 V",
-              "Add a capacitor across the battery to smooth it down to 3.3 V|||Mắc tụ điện qua pin để làm mượt xuống 3,3 V"
+              "Connect the battery directly to the ADC input|||Nối pin trực tiếp với đầu vào ADC",
+              "Use one 220 Ω resistor in series with the ADC input|||Dùng một điện trở 220 Ω nối tiếp với đầu vào ADC",
+              "Use a divider with two 10 kΩ resistors|||Dùng cầu chia áp với hai điện trở 10 kΩ",
+              "Add a capacitor across the supply|||Mắc một tụ song song nguồn"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right: the divider halves 4.2 V to 2.10 V, which is below the 3.3 V the pin tolerates. But the ESP32 ADC does not measure up to 3.3 V by default: at the default 0 dB attenuation it only reads up to about 1.1 V, so 2.1 V would saturate at the maximum value. Set 11 dB attenuation (for example analogSetPinAttenuation or ADC_ATTEN_DB_12, range up to about 3.1 V) to measure 2.1 V. A is tempting only because an UNO runs at 5 V, so its pins tolerate 4.2 V; an ESP32 pin tolerates about 3.3 V at most, so 4.2 V may damage it. A series resistor (B) drops almost nothing because an ADC input draws almost no current, and a capacitor (D) does not change the DC level. Safety: a shorted or reversed LiPo can catch fire, so never let the two terminals touch and put the real resistors in the divider before you connect the battery. Also, a 10 kΩ / 10 kΩ divider draws 4.2 V / 20 kΩ = 0.21 mA from the battery all the time; on a battery device, switch it on only while measuring (lesson 0.9).|||VI: C đúng: cầu chia áp giảm đôi 4,2 V thành 2,10 V, nhỏ hơn 3,3 V mà chân chịu được. Nhưng ADC của ESP32 mặc định không đo tới 3,3 V: ở suy hao mặc định 0 dB nó chỉ đo tới khoảng 1,1 V, nên 2,1 V sẽ bão hoà và đọc ra giá trị tối đa. Phải đặt suy hao 11 dB (ví dụ analogSetPinAttenuation hoặc ADC_ATTEN_DB_12, dải tới khoảng 3,1 V) mới đo được 2,1 V. A hấp dẫn chỉ vì UNO chạy 5 V nên chân của nó chịu được 4,2 V, còn chân ESP32 chỉ chịu tối đa khoảng 3,3 V, nên 4,2 V có thể làm hỏng chân. Điện trở nối tiếp (B) hầu như không làm sụt áp vì ngõ vào ADC gần như không hút dòng, và tụ (D) không đổi mức một chiều. An toàn: pin LiPo bị chập hoặc nối ngược có thể cháy, nên không để hai cực chạm nhau và phải lắp điện trở thật vào cầu chia áp rồi mới cắm pin. Ngoài ra cầu chia 10 kΩ / 10 kΩ hút liên tục 4,2 V / 20 kΩ = 0,21 mA từ pin; thiết bị chạy pin nên chỉ bật nó lúc đo. (Bài 0.9)"
+            "explanation": "Equal resistors halve 4.2 V to 2.1 V in the ideal model. A series resistor alone cannot ensure a fixed voltage drop at a high-impedance input.|||Hai điện trở bằng nhau chia đôi 4,2 V thành 2,1 V trong mô hình lý tưởng. Một điện trở nối tiếp không đảm bảo mức sụt áp cố định ở đầu vào trở kháng cao."
           }
         ]
       },

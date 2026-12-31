@@ -6784,100 +6784,100 @@ void loop() {
         "timeLimitSeconds": 720,
         "questions": [
           {
-            "question": "Lesson 4.1. You read a schematic where R1 sits between pin D13 and an LED to GND. The BOM says R1 = 220, but the technician solders a 22 Ω part. Assume VCC = 5.0 V and an LED forward voltage of 2.0 V. What happens?|||Bài 4.1. Bạn đọc sơ đồ có R1 nằm giữa chân D13 và một LED xuống GND. BOM ghi R1 = 220 nhưng người lắp hàn nhầm điện trở 22 Ω. Giả định VCC = 5,0 V, điện áp thuận LED 2,0 V. Chuyện gì xảy ra?",
+            "question": "In the ideal model D13 supplies 5 V to an LED dropping 2 V through a 22 Ω resistor instead of 220 Ω. What current would the circuit demand?|||Trong mô hình lý tưởng, D13 cấp 5 V cho LED sụt 2 V qua điện trở 22 Ω thay vì 220 Ω. Mạch sẽ đòi dòng bao nhiêu?",
             "options": [
-              "The current is about 13.6 mA, the same as before, because the LED fixes the current|||Dòng khoảng 13,6 mA, như cũ, vì LED tự quyết định dòng",
-              "The current falls to about 1.4 mA and the LED is dim|||Dòng giảm còn khoảng 1,4 mA và LED sáng mờ",
-              "The current rises ten times to about 136 mA, about 3.4 times the 40 mA pin limit|||Dòng tăng gấp mười lên khoảng 136 mA, gấp khoảng 3,4 lần giới hạn 40 mA của chân",
-              "The current is about 136 mA but the pin limits it by itself, so nothing is at risk|||Dòng khoảng 136 mA nhưng chân tự giới hạn nên không có rủi ro"
+              "About 13.6 mA|||Khoảng 13,6 mA",
+              "About 1.4 mA|||Khoảng 1,4 mA",
+              "About 136 mA|||Khoảng 136 mA",
+              "About 40 mA|||Khoảng 40 mA"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 4.1). I = (5.0 − 2.0) ÷ R: 13.64 mA with 220 Ω, 136.36 mA with 22 Ω, ten times more, and 3.4 times the 40 mA absolute maximum of an ATmega328P pin (run 01-dap-an, Q1). This is a simple model (real pin voltage sags a little under load), but the current stays far above the limit. D is the tempting wrong answer: the datasheet gives a maximum rating, it does not promise a built-in limiter. B is the opposite misreading, 2200 Ω (\"2k2\"), not 22 Ω.|||VI: C đúng (bài 4.1). I = (5,0 − 2,0) ÷ R: 13,64 mA với 220 Ω, 136,36 mA với 22 Ω, gấp mười, và gấp 3,4 lần mức tối đa tuyệt đối 40 mA của một chân ATmega328P (chạy 01-dap-an, Q1). Đây là mô hình đơn giản (điện áp chân thật sẽ tụt nhẹ khi tải nặng) nhưng dòng vẫn vượt xa giới hạn. D hấp dẫn nhất nhưng SAI: datasheet chỉ cho mức tối đa, không hứa chân có mạch tự giới hạn dòng. B là kiểu đọc nhầm ngược lại, thành 2200 Ω (\"2k2\"), không phải 22 Ω."
+            "explanation": "The ideal current is (5 − 2) / 22 ≈ 0.136 A, ten times the current with 220 Ω. This exceeds the pin rating, which is a limit rather than a current regulator.|||Dòng lý tưởng là (5 − 2) / 22 ≈ 0,136 A, gấp mười lần khi dùng 220 Ω. Dòng này vượt định mức chân, vốn là giới hạn chịu đựng chứ không phải bộ điều dòng."
           },
           {
             "question": "Lesson 4.2. On a breadboard, D13 goes to column 3, R1 runs from column 3 to column 8, and the LED is plugged with one leg in d8 and the other in e8. Column 12 is wired to GND. The code sets D13 HIGH. What do you see?|||Bài 4.2. Trên breadboard, D13 cắm vào cột 3, R1 nối từ cột 3 sang cột 8, còn LED cắm một chân ở d8 và chân kia ở e8. Cột 12 nối GND. Mã đặt D13 lên HIGH. Bạn thấy gì?",
             "options": [
-              "The LED stays off and almost no current flows: both LED legs share column 8, which has no path to GND|||LED không sáng và gần như không có dòng: hai chân LED cùng cột 8, mà cột 8 không có đường về GND",
-              "The LED glows normally, because the five holes of a column are only a mechanical support|||LED sáng bình thường, vì năm lỗ của một cột chỉ là chỗ đỡ cơ khí",
+              "The LED stays off because both legs share a node|||LED tắt vì hai chân chung một nút",
+              "The LED lights because all five holes in column 8 are connected to ground|||LED sáng vì cả năm lỗ ở cột 8 đều nối đất",
               "The LED is shorted, so D13 is shorted to GND and the chip is damaged|||LED bị chập nên D13 bị nối tắt xuống GND và chip hỏng",
               "The LED glows dimly, because the current splits between the two legs|||LED sáng mờ, vì dòng chia đôi giữa hai chân"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 4.2). The five holes a-e of one column are joined inside, so d8 and e8 are the same net: the LED is shorted by itself, but net 8 only meets R1 and the LED, and nothing there reaches GND, so no loop exists and I = 0 (run 01-dap-an, Q2). The tempting answer C confuses \"LED bypassed\" with \"pin bypassed to GND\": the short is across the LED, not from D13 to GND. B ignores the internal strips; D invents a current split.|||VI: A đúng (bài 4.2). Năm lỗ a–e của một cột được nối với nhau bên trong, nên d8 và e8 là cùng một lưới: LED tự bị chập, nhưng lưới 8 chỉ gặp R1 và LED, không có gì dẫn tới GND, nên không có vòng kín và I = 0 (chạy 01-dap-an, Q2). Phương án C hấp dẫn nhất nhưng SAI: nhầm \"LED bị chập\" với \"chân bị nối tắt xuống GND\"; chỗ chập nằm ngang hai chân LED, không phải từ D13 xuống GND. B quên các dải nối bên trong; D bịa ra chuyện chia dòng."
+            "explanation": "Holes d8 and e8 share the same strip, so both LED legs sit at one potential. The strip has no return path to column 12.|||Hai lỗ d8 và e8 chung một dải dẫn nên hai chân LED cùng điện thế. Dải này không có đường về cột 12."
           },
           {
             "question": "Lesson 4.3. In a simulator you model an RC charge (R = 10 kΩ, C = 100 µF, source 5 V, τ = 1 s) and choose a time step of 1 s. The result after one τ is 2.5 V. What is the exact value, and why do the two differ?|||Bài 4.3. Trong một bộ mô phỏng bạn mô hình sự nạp của mạch RC (R = 10 kΩ, C = 100 µF, nguồn 5 V, τ = 1 s) và chọn bước thời gian 1 s. Kết quả sau một τ là 2,5 V. Giá trị đúng là bao nhiêu, và vì sao hai số lệch nhau?",
             "options": [
-              "5.00 V; the capacitor is full after one τ, so 2.5 V is a rounding error|||5,00 V; tụ đã đầy sau một τ, nên 2,5 V chỉ là sai số làm tròn",
-              "2.50 V; the simulator is exact and the formula is the approximation|||2,50 V; bộ mô phỏng chính xác còn công thức mới là gần đúng",
-              "3.50 V; the step is too long, and the value is always 70 % of the source|||3,50 V; bước quá dài và giá trị luôn bằng 70 % nguồn",
-              "3.16 V from 5 × (1 − e^−1); one step as long as τ is too coarse, and shrinking it to 0.01 s gives 3.15 V|||3,16 V theo 5 × (1 − e^−1); một bước dài bằng τ là quá thô, thu xuống 0,01 s thì ra 3,15 V"
+              "5 V, because one time constant completes the charge|||5 V vì một hằng số thời gian là đủ để nạp đầy",
+              "2.5 V, because the simulator is exact|||2,5 V vì mô phỏng chính xác",
+              "3.5 V, with error from rounding the supply voltage|||3,5 V, sai lệch do làm tròn điện áp nguồn",
+              "3.16 V, with the difference due to the coarse time step|||3,16 V, chênh lệch do bước thời gian quá lớn"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 4.3). Exact value: 5 × (1 − e^−1) = 3.1606 V. The simulator uses an implicit step (backward Euler): it computes the voltage at the end of the step from the end-of-step value itself, which is stable but coarse when the step is long; with one 1 s step the curve is cut short and gives 2.5 V; with 0.01 s steps the same method gives 3.1514 V, close to the exact value (run 01-dap-an, Q3). The tempting answer A mixes up \"63 % after one τ\" with \"full\": a capacitor never fully charges in finite time. B reverses the roles; C invents a fixed fraction.|||VI: D đúng (bài 4.3). Giá trị đúng: 5 × (1 − e^−1) = 3,1606 V. Bộ mô phỏng dùng bước kiểu implicit (ngầm, Euler lui): nó tính điện áp ở cuối bước dựa trên chính giá trị cuối bước, nên ổn định nhưng thô khi bước dài; bước 1 s quá dài nên đường cong bị cắt ngắn và cho 2,5 V; với bước 0,01 s cùng phương pháp ra 3,1514 V, gần giá trị đúng (chạy 01-dap-an, Q3). Phương án A hấp dẫn nhất nhưng SAI: nhầm \"gần 63 % sau một τ\" với \"đã đầy\": tụ không bao giờ đầy hẳn trong thời gian hữu hạn. B đảo vai trò; C bịa ra một tỉ lệ cố định."
+            "explanation": "The exact voltage is 5 × (1 − e⁻¹) ≈ 3.16 V. A time step as long as the time constant gives a coarse approximation. The lab’s 0.01 s step gave 3.15 V.|||Điện áp chính xác là 5 × (1 − e⁻¹) ≈ 3,16 V. Bước thời gian dài bằng hằng số thời gian cho xấp xỉ thô. Bước 0,01 giây trong lab cho 3,15 V."
           },
           {
             "question": "Lesson 4.3. A push-button counter works perfectly in Wokwi: 10 presses, count 10. On a real button the same code shows 33 for ten presses. A log of the falling edges shows the last edge of each press arriving within 11 ms of the first. What is the best fix?|||Bài 4.3. Bộ đếm nhấn nút chạy hoàn hảo trên Wokwi: nhấn 10 lần, đếm 10. Trên nút thật cùng mã hiện 33 cho mười lần nhấn. Nhật ký các cạnh xuống cho thấy cạnh cuối của mỗi lần nhấn đến trong vòng 11 ms sau cạnh đầu. Cách sửa tốt nhất là gì?",
             "options": [
-              "Replace the button, because a button should give exactly one edge per press|||Thay nút khác, vì nút bấm phải cho đúng một cạnh mỗi lần nhấn",
-              "Ignore any new falling edge for 20 ms after an accepted one; the simulator never showed it because its button has no contact bounce|||Bỏ qua mọi cạnh xuống mới trong 20 ms sau cạnh đã nhận; mô phỏng không thấy vì nút ảo không có dội tiếp điểm",
+              "Replace the button because a working contact produces exactly one falling edge|||Thay nút vì tiếp điểm tốt chỉ tạo đúng một cạnh xuống",
+              "Ignore falling edges for 20 ms after each accepted edge|||Bỏ qua cạnh xuống trong 20 ms sau mỗi cạnh đã nhận",
               "Raise the clock speed so the loop reads the button faster|||Tăng tốc độ xung nhịp để vòng lặp đọc nút nhanh hơn",
               "Count presses on the rising edge instead, since the falling edge is the noisy one|||Đếm theo cạnh lên thay vì cạnh xuống vì cạnh xuống mới là cạnh nhiễu"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 4.3). A mechanical contact bounces for a few milliseconds, so one press makes several falling edges: the raw count is 33, the 20 ms rule gives 10 (run 01-dap-an, Q4; the edge times are the example model of lesson 4.3). Wokwi's ideal button hides this: simulators forget real contacts. The tempting answer C makes it worse, a faster loop sees more bounces. D fails too, the rising edge bounces as well. A blames the part; every mechanical button does this.|||VI: B đúng (bài 4.3). Tiếp điểm cơ khí dội trong vài mili giây nên một lần nhấn sinh nhiều cạnh xuống: đếm thô ra 33, quy tắc 20 ms ra 10 (chạy 01-dap-an, Q4; thời điểm các cạnh là mô hình ví dụ của bài 4.3). Nút ảo của Wokwi giấu chuyện này: mô phỏng quên tiếp điểm thật. Phương án C hấp dẫn nhất nhưng SAI: vòng lặp nhanh hơn còn thấy nhiều lần dội hơn. D cũng hỏng vì cạnh lên cũng dội. A đổ lỗi cho linh kiện; nút cơ khí nào cũng vậy."
+            "explanation": "The observed contact bounce lasts at most 11 ms. A 20 ms lockout covers it, while changing edge polarity would still count multiple transitions.|||Dội tiếp điểm quan sát được kéo dài tối đa 11 ms. Khoảng bỏ qua 20 ms bao trùm thời gian đó, còn đổi sang cạnh kia vẫn có thể đếm nhiều lần."
           },
           {
             "question": "Lesson 4.4. You join an Arduino UNO (5 V) and an ESP32 (3.3 V) with direct UART wires. Using datasheet levels (UNO VOH ≥ 4.1 V, VIH ≥ 3.0 V; ESP32 VOH ≥ 2.64 V, input maximum 3.6 V), which statement is correct?|||Bài 4.4. Bạn nối Arduino UNO (5 V) với ESP32 (3,3 V) bằng dây UART trực tiếp. Theo mức trong datasheet (UNO VOH ≥ 4,1 V, VIH ≥ 3,0 V; ESP32 VOH ≥ 2,64 V, điện áp vào tối đa 3,6 V), phát biểu nào đúng?",
             "options": [
-              "Both directions are safe, because 3.3 V is high enough for the UNO and 5 V is low enough for the ESP32|||Cả hai chiều đều an toàn, vì 3,3 V đủ cao cho UNO và 5 V đủ thấp cho ESP32",
-              "UNO to ESP32 is fine; ESP32 to UNO can destroy the UNO pin|||UNO sang ESP32 ổn; ESP32 sang UNO có thể làm hỏng chân UNO",
-              "Both directions are guaranteed to work, only the speed is limited|||Cả hai chiều đều được bảo đảm chạy, chỉ giới hạn tốc độ",
-              "UNO to ESP32 can damage the ESP32 pin (5 V above 3.6 V); ESP32 to UNO is electrically safe but the high margin is −0.36 V, so not guaranteed|||UNO sang ESP32 có thể hỏng chân ESP32 (5 V vượt 3,6 V); ESP32 sang UNO an toàn về điện nhưng lề nhiễu mức cao là −0,36 V nên không được bảo đảm"
+              "Both directions are safe because 3.3 V exceeds the UNO input threshold|||Cả hai chiều an toàn vì 3,3 V vượt ngưỡng đầu vào UNO",
+              "UNO to ESP32 is safe but ESP32 to UNO risks overvoltage|||UNO sang ESP32 an toàn nhưng chiều ngược lại có nguy cơ quá áp",
+              "Both directions meet their guaranteed HIGH thresholds|||Cả hai chiều đều đạt ngưỡng HIGH đảm bảo",
+              "UNO risks overvoltage at ESP32 and the reverse HIGH is uncertain|||UNO có thể gây quá áp cho ESP32, chiều ngược chưa chắc đạt HIGH"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 4.4). UNO to ESP32: the 5 V high level is above the 3.6 V input maximum, so the pin can be damaged (its low margin is only +0.025 V as well). ESP32 to UNO: 3.3 V is below the 5.5 V maximum, but the guaranteed high 2.64 V is below the 3.0 V the UNO needs: margin −0.36 V (run 01-dap-an, Q5). It often works on the bench, but the datasheets do not promise it. The tempting answer B swaps the two dangers: low level is never the problem here, the high level is. A and C ignore the numbers.|||VI: D đúng (bài 4.4). UNO sang ESP32: mức cao 5 V lớn hơn mức vào tối đa 3,6 V nên chân có thể hỏng (lề nhiễu mức thấp cũng chỉ +0,025 V). ESP32 sang UNO: 3,3 V thấp hơn mức tối đa 5,5 V, nhưng mức cao được bảo đảm 2,64 V thấp hơn 3,0 V mà UNO cần: lề −0,36 V (chạy 01-dap-an, Q5). Trên bàn thí nghiệm thường vẫn chạy nhưng datasheet không hứa. Phương án B hấp dẫn nhất nhưng SAI: đảo hai mối nguy; ở đây mức thấp không phải vấn đề, mức cao mới là vấn đề. A và C bỏ qua các con số."
+            "explanation": "The UNO high level can exceed the ESP32 limit of 3.6 V. In reverse, the guaranteed 2.64 V falls 0.36 V short of the UNO’s 3.0 V threshold.|||Mức cao của UNO có thể vượt giới hạn 3,6 V của ESP32. Chiều ngược lại, mức đảm bảo 2,64 V thấp hơn ngưỡng 3,0 V của UNO tới 0,36 V."
           },
           {
             "question": "Lesson 4.4. To bring a 5 V UNO output down to an ESP32 input you use a divider with R1 = 2.2 kΩ (top) and R2 = 3.3 kΩ (bottom). At 5.0 V the output is 3.0 V, which looks fine. The UNO high level may be as low as 4.1 V. What is wrong?|||Bài 4.4. Để hạ ngõ ra 5 V của UNO xuống ngõ vào ESP32, bạn dùng cầu chia áp R1 = 2,2 kΩ (trên) và R2 = 3,3 kΩ (dưới). Ở 5,0 V ngõ ra là 3,0 V, trông ổn. Mức cao của UNO có thể thấp tới 4,1 V. Vấn đề ở đâu?",
             "options": [
-              "At 4.1 V the output is 2.46 V, below the 2.475 V the ESP32 needs for a guaranteed HIGH|||Ở 4,1 V ngõ ra là 2,46 V, thấp hơn 2,475 V mà ESP32 cần để bảo đảm HIGH",
-              "At 5.5 V the output is 3.7 V, above the 3.6 V input maximum|||Ở 5,5 V ngõ ra là 3,7 V, vượt mức vào tối đa 3,6 V",
+              "At 4.1 V the divider gives only 2.46 V|||Ở 4,1 V cầu chia chỉ cho 2,46 V",
+              "At 5.5 V the divider gives 3.7 V and exceeds the input limit|||Ở 5,5 V cầu chia cho 3,7 V và vượt giới hạn đầu vào",
               "Nothing: any divider that gives 3.0 V at 5.0 V is correct|||Không có gì sai: cầu chia nào cho 3,0 V ở 5,0 V đều đúng",
               "The divider draws too much current, so the resistors must be 10 times larger|||Cầu chia hút quá nhiều dòng nên điện trở phải lớn gấp mười"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 4.4). The divider ratio is 3.3 ÷ (2.2 + 3.3) = 0.6, so 4.1 V gives 2.460 V, 15 mV under 2.475 V: the HIGH is not guaranteed. At 5.5 V it gives 3.300 V, within the 3.6 V maximum, so B is wrong. Using R1 = 2 kΩ gives 2.553 V at 4.1 V and 3.425 V at 5.5 V: both limits met with ideal resistors, but the margin is only about 78 mV. With 5 % resistors the worst case at 4.1 V falls to about 2.455 V, below 2.475 V again; with 1 % resistors it is 2.534 V and 3.450 V at 5.5 V, which passes (run 01-dap-an, Q6). Use 1 % parts and a ratio of 0.61 to 0.65 (the real window is about 0.604 … 0.655, middle about 0.63), or better a level-shifter chip. Two more limits of any divider: it makes the edges slow because of the input capacitance (with an assumed 20 pF the edge takes about 58 ns, 0.7 % of a bit at 115200 baud but 11.6 % at 2 Mbaud), and it only works in one direction. For fast or two-way links use a bidirectional level-shifter module or chip; for ESP32 TX to UNO RX a direct wire is common but only after you check the datasheet margin (−0.36 V, question 5). C is the tempting wrong answer: a divider must be checked at the lowest AND the highest input. D trades one problem for slower edges.|||VI: A đúng (bài 4.4). Tỉ lệ chia là 3,3 ÷ (2,2 + 3,3) = 0,6, nên 4,1 V cho 2,460 V, thấp hơn 2,475 V đúng 15 mV: mức HIGH không được bảo đảm. Ở 5,5 V ra 3,300 V, trong giới hạn 3,6 V nên B sai. Dùng R1 = 2 kΩ thì ra 2,553 V ở 4,1 V và 3,425 V ở 5,5 V: đạt cả hai giới hạn với điện trở lý tưởng, nhưng biên chỉ khoảng 78 mV. Với điện trở 5 %, trường hợp xấu nhất ở 4,1 V rơi xuống khoảng 2,455 V, lại thấp hơn 2,475 V; với điện trở 1 % thì ra 2,534 V và 3,450 V ở 5,5 V, đạt (chạy 01-dap-an, Q6). Hãy dùng điện trở 1 % và chọn tỉ lệ 0,61 đến 0,65 (cửa sổ thật là khoảng 0,604 … 0,655, giữa khoảng 0,63), hoặc chắc nhất là chip chuyển mức. Cầu chia áp còn hai hạn chế: cạnh bị chậm vì điện dung ngõ vào (giả định 20 pF thì cạnh mất khoảng 58 ns, chiếm 0,7 % một bit ở 115200 baud nhưng 11,6 % ở 2 Mbaud), và chỉ chạy một chiều. Với đường nối nhanh hoặc hai chiều, dùng module/chip chuyển mức hai chiều; còn ESP32 TX sang UNO RX thì nối thẳng là việc phổ biến nhưng chỉ sau khi kiểm biên trong datasheet (−0,36 V, câu 5). C hấp dẫn nhất nhưng SAI: cầu chia phải được kiểm ở mức vào thấp nhất VÀ cao nhất. D đổi một vấn đề lấy cạnh chậm hơn."
+            "explanation": "The divider passes 60% of the input. At 4.1 V that gives 2.46 V, slightly below the 2.475 V guaranteed HIGH threshold in the example.|||Cầu chia cho ra 60% điện áp vào. Với 4,1 V kết quả là 2,46 V, thấp hơn một chút so với ngưỡng HIGH đảm bảo 2,475 V trong ví dụ."
           },
           {
             "question": "Lesson 4.5. On a PCB the 100 nF bypass capacitor of a microcontroller sits 25 mm from the VCC pin, instead of 2 mm. Assume 1 nH per mm of wire and a current step of 50 mA in 5 ns. Which statement fits?|||Bài 4.5. Trên PCB, tụ bypass 100 nF của vi điều khiển đặt cách chân VCC 25 mm thay vì 2 mm. Giả định 1 nH mỗi mm dây và một bước dòng 50 mA trong 5 ns. Phát biểu nào đúng?",
             "options": [
-              "The distance does not matter, a capacitor works the same wherever it is|||Khoảng cách không quan trọng, tụ làm việc như nhau ở bất cứ đâu",
-              "The loop inductance is about 50 nH and the supply dips about 0.5 V at the chip, 12.5 times more than at 2 mm|||Điện cảm vòng khoảng 50 nH và nguồn tại chip sụt khoảng 0,5 V, gấp 12,5 lần so với 2 mm",
+              "The distance makes no difference because the capacitor has the same value|||Khoảng cách không ảnh hưởng vì tụ có cùng điện dung",
+              "The loop inductance is about 50 nH and the supply dip at the chip is about 0.5 V|||Điện cảm vòng khoảng 50 nH và sụt áp khoảng 0,5 V",
               "The dip is only 2.5 mV, because the capacitor supplies the charge|||Độ sụt chỉ 2,5 mV, vì tụ cấp điện tích",
               "The dip is 0.04 V and harmless, the long trace even helps filter noise|||Độ sụt 0,04 V và vô hại, đường dài còn giúp lọc nhiễu"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 4.5). Out and back make the loop twice the distance: 2 × 25 mm × 1 nH/mm = 50 nH, and V = L × di/dt = 50 nH × 50 mA ÷ 5 ns = 0.5 V; at 2 mm it is 4 nH and 0.04 V (run 01-dap-an, Q7). The tempting answer C is the capacitor's own charge effect, 2.5 mV, which is true but ignores the wire between capacitor and pin. D uses the 2 mm number for the 25 mm case. The numbers are an example model with the stated assumptions: loose wire, no ground plane. Do not memorise \"25 mm always costs 0.5 V\". With a real ground plane right under the trace the return current flows close underneath, so the loop inductance and the dip are many times smaller; the rule \"put the capacitor right at the pin\" stays true all the same.|||VI: B đúng (bài 4.5). Đi và về làm vòng dài gấp đôi khoảng cách: 2 × 25 mm × 1 nH/mm = 50 nH, và V = L × di/dt = 50 nH × 50 mA ÷ 5 ns = 0,5 V; ở 2 mm là 4 nH và 0,04 V (chạy 01-dap-an, Q7). Phương án C hấp dẫn nhất nhưng SAI: 2,5 mV là hiệu ứng điện tích của chính tụ, đúng nhưng bỏ qua đoạn dây giữa tụ và chân. D lấy số của 2 mm áp cho 25 mm. Các số là mô hình ví dụ với giả định đã nêu: dây rời, không có mặt phẳng mass. Đừng nhớ thành \"25 mm luôn sụt 0,5 V\". Với mặt phẳng mass thật ngay dưới đường dẫn, dòng về đi sát phía dưới nên điện cảm vòng và độ sụt nhỏ hơn nhiều lần; quy tắc \"đặt tụ sát chân\" vẫn đúng."
+            "explanation": "The 25 mm outgoing and return paths give 50 nH in the model. Multiplying by 50 mA / 5 ns gives about 0.5 V.|||Đường đi và về mỗi bên 25 mm cho 50 nH trong mô hình. Nhân với 50 mA / 5 ns được khoảng 0,5 V."
           },
           {
             "question": "Lesson 4.5. You send a KiCad board to a manufacturer. ERC and DRC are both clean, but the DIP-28 chips do not fit the holes. Checking the footprint, the pin pitch along each row (between neighbouring pins, not the 7.62 mm between the two rows) is 2.50 mm instead of 2.54 mm. With 1.0 mm holes and 0.5 mm pins, pin 14 sits 0.52 mm off pin 1's position (13 steps × 0.04 mm). Why did the checks stay green?|||Bài 4.5. Bạn gửi board KiCad cho nhà làm mạch. ERC và DRC đều sạch, nhưng chip DIP-28 không cắm vừa lỗ. Kiểm footprint thì bước chân trong mỗi hàng (giữa hai chân kề nhau, không phải khoảng cách 7,62 mm giữa hai hàng) là 2,50 mm thay vì 2,54 mm. Với lỗ 1,0 mm và chân 0,5 mm, chân 14 lệch 0,52 mm so với vị trí tính từ chân 1 (13 bước × 0,04 mm). Vì sao các phép kiểm vẫn xanh?",
             "options": [
-              "The error is only 0.04 mm per pin, below what any rule can see|||Sai số chỉ 0,04 mm mỗi chân, nhỏ hơn mọi quy tắc có thể thấy",
+              "The 0.04 mm pitch error is too small to accumulate across the whole row|||Sai số bước chân 0,04 mm quá nhỏ để tích luỹ trên cả hàng",
               "DRC was not run on the copper layer, otherwise it would have flagged the pitch|||DRC chưa chạy trên lớp đồng, nếu chạy thì đã báo bước chân",
-              "DRC compares copper to the rules you typed, not to the real part; a wrong footprint is a valid shape, so only a datasheet or a print-out check catches it|||DRC so đồng với quy tắc bạn nhập, không so với linh kiện thật; footprint sai vẫn là hình hợp lệ nên chỉ kiểm theo datasheet hay in giấy 1:1 mới bắt được",
+              "DRC checks the layout rules, not the physical part|||DRC kiểm tra quy tắc layout chứ không đối chiếu linh kiện thật",
               "Gerber export rounds the pitch, so the error appeared after the checks|||Xuất Gerber làm tròn bước chân nên lỗi chỉ xuất hiện sau khi kiểm"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 4.5). A 0.04 mm error in the pin pitch (along the row) adds up over the 13 steps between pin 1 and pin 14 to 0.52 mm, more than the 0.25 mm slack on each side of the pin, so the chip cannot be plugged in (run 01-dap-an, Q8). DRC only checks geometry against the rules (width, clearance, ring, edge); ERC only checks the electrical logic. Neither knows the real chip. The tempting answer A blames the size of the error, but the errors accumulate along the row. B and D describe things that did not happen.|||VI: C đúng (bài 4.5). Sai 0,04 mm ở bước chân trong hàng cộng dồn qua 13 bước giữa chân 1 và chân 14 thành 0,52 mm, lớn hơn độ dư 0,25 mm mỗi phía của chân, nên chip không cắm vào được (chạy 01-dap-an, Q8). DRC chỉ kiểm hình học theo quy tắc (độ rộng, khoảng hở, vòng đồng, mép); ERC chỉ kiểm logic điện. Cả hai không biết chip thật. Phương án A hấp dẫn nhất nhưng SAI: đổ cho độ nhỏ của sai số, trong khi sai số cộng dồn dọc hàng chân. B và D mô tả chuyện không xảy ra."
+            "explanation": "The layout can pass every configured rule while the footprint is wrong. A 0.04 mm error accumulates over 13 intervals to 0.52 mm. Compare the footprint with the part drawing.|||Layout có thể qua mọi quy tắc đã đặt dù footprint sai. Sai số 0,04 mm qua 13 khoảng thành 0,52 mm. Hãy đối chiếu footprint với bản vẽ linh kiện."
           }
         ]
       },

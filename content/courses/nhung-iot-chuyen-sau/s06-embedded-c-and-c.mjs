@@ -9747,10 +9747,10 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "An UNO sketch has a global bool got = false;. The handler ISR(INT0_vect) sets got = true, and the main code waits with while (!got) { }. The button interrupt is configured correctly, yet the optimized build can stay in the loop forever. What is the right fix?|||Sketch UNO có biến toàn cục bool got = false;. Hàm ISR(INT0_vect) đặt got = true, còn mã chính chờ bằng while (!got) { }. Ngắt nút bấm đã cấu hình đúng, vậy mà bản build có tối ưu vẫn có thể kẹt mãi trong vòng lặp. Cách chữa đúng là gì?",
             "options": [
-              "Declare it static bool got, so that the ISR and the loop share one copy|||Khai báo static bool got, để ISR và vòng lặp dùng chung một bản",
-              "Declare it volatile bool got, so that every loop test reads it from RAM again|||Khai báo volatile bool got, để mỗi lần kiểm vòng lặp đều đọc lại từ RAM",
-              "Declare it const bool got, so that the compiler cannot cache an old value|||Khai báo const bool got, để trình biên dịch không giữ lại giá trị cũ",
-              "Call noInterrupts() before the loop, so that nothing disturbs the test|||Gọi noInterrupts() trước vòng lặp, để không gì chen vào lúc kiểm"
+              "Declare got as static bool to share one copy between the ISR and loop|||Khai báo got là static bool để ISR và loop dùng chung một bản",
+              "Declare got as volatile bool so the loop reads the flag again on each iteration|||Khai báo got là volatile bool để vòng lặp đọc lại cờ mỗi lượt",
+              "Declare got as const bool|||Khai báo got là const bool",
+              "Call noInterrupts() before waiting|||Gọi noInterrupts() trước khi đợi"
             ],
             "correctIndex": 1,
             "points": 1,
@@ -9759,10 +9759,10 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "A pump controller has const uint32_t MAX_FILL_MS = 10 * 60 * 1000; meant to be ten minutes. Laptop tests pass. On an UNO the build warns about integer overflow and the limit is wrong. Why?|||Bộ điều khiển bơm có const uint32_t MAX_FILL_MS = 10 * 60 * 1000; với ý là mười phút. Test trên laptop qua hết. Trên UNO, lúc build có cảnh báo tràn số nguyên và giới hạn bị sai. Vì sao?",
             "options": [
-              "uint32_t is only 16 bits wide on AVR, so it cannot hold the number 600000|||uint32_t trên AVR chỉ rộng 16 bit nên không chứa nổi số 600000",
+              "The AVR compiler treats uint32_t as a 16-bit integer during initialisation|||Trình biên dịch AVR coi uint32_t là số nguyên 16 bit khi khởi tạo",
               "const data is kept in Flash on AVR, and Flash cuts numbers down to 16 bits|||Dữ liệu const trên AVR nằm trong Flash, và Flash cắt số còn 16 bit",
               "millis() on the UNO counts in microseconds, so the unit of the limit is wrong|||millis() trên UNO đếm theo micro giây nên đơn vị của giới hạn bị sai",
-              "The three literals are int (16 bits on AVR), so the product overflows before it is stored|||Ba hằng số đều kiểu int (16 bit trên AVR), nên phép nhân tràn trước khi được cất vào biến"
+              "The AVR’s 16-bit int product overflows before assignment to uint32_t|||Tích kiểu int 16 bit trên AVR tràn trước khi gán vào uint32_t"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -9771,8 +9771,8 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "On an UNO you run analogWrite(9, 128); and later want pin 9 (PB1) held high, so you write PORTB |= (1 << PB1);. The pin keeps pulsing. Why?|||Trên UNO, bạn chạy analogWrite(9, 128); rồi sau đó muốn giữ chân 9 (PB1) ở mức cao, nên viết PORTB |= (1 << PB1);. Chân vẫn tiếp tục phát xung. Vì sao?",
             "options": [
-              "Timer1 is still connected to the pin and overrides the PORT bit until PWM is disconnected|||Timer1 vẫn đang nối với chân và lấn quyền bit PORT cho tới khi PWM được ngắt ra",
-              "PB1 is not pin 9 on the UNO, so this line changes a completely different pin|||PB1 không phải chân 9 trên UNO, nên dòng này đổi một chân hoàn toàn khác",
+              "Timer1 still controls the PWM output|||Timer1 vẫn điều khiển đầu ra PWM",
+              "PB1 maps to a different Arduino pin so the write targets the wrong output|||PB1 ứng với chân Arduino khác nên thao tác ghi nhầm đầu ra",
               "The |= operator can only clear bits, so the PORT bit was never actually set|||Toán tử |= chỉ xoá được bit, nên bit PORT thực ra chưa hề được đặt",
               "PORTB is read-only while the sketch runs, and only digitalWrite() may change it|||PORTB chỉ đọc khi sketch đang chạy, và chỉ digitalWrite() mới đổi được"
             ],
@@ -9783,9 +9783,9 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "On an UNO: const char msg[] PROGMEM = \"Pump ready\"; then Serial.println(msg);. It compiles, but the Serial Monitor shows garbage. What is going on?|||Trên UNO: const char msg[] PROGMEM = \"Pump ready\"; rồi Serial.println(msg);. Biên dịch trót lọt nhưng Serial Monitor hiện chữ rác. Chuyện gì xảy ra?",
             "options": [
-              "The string is too long for the Serial transmit buffer, so its bytes get mixed up|||Chuỗi quá dài so với bộ đệm gửi của Serial nên các byte bị trộn lẫn",
+              "The string exceeds the capacity of the serial transmit buffer|||Chuỗi vượt dung lượng bộ đệm truyền nối tiếp",
               "PROGMEM stores text compressed, and println() does not know how to unpack it|||PROGMEM lưu chữ ở dạng nén, và println() không biết giải nén",
-              "println() reads that address from SRAM, while the characters are stored in Flash|||println() đọc địa chỉ đó trong SRAM, trong khi các ký tự được cất ở Flash",
+              "println() reads SRAM instead of Flash|||println() đọc SRAM thay vì Flash",
               "The baud rate changes automatically whenever data is sent straight from Flash|||Tốc độ baud tự đổi mỗi khi dữ liệu được gửi thẳng từ Flash"
             ],
             "correctIndex": 2,
@@ -9795,21 +9795,21 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "prev, now and interval are uint32_t and the code tests if (now >= prev + interval). prev = 4294966000, interval = 5000, and only 100 ms have passed since prev. What happens?|||prev, now và interval đều là uint32_t, mã kiểm if (now >= prev + interval). prev = 4294966000, interval = 5000, và mới trôi qua 100 ms kể từ prev. Điều gì xảy ra?",
             "options": [
-              "The test is false, and it stays false forever because the sum can never be reached|||Điều kiện sai, và sai mãi mãi vì không bao giờ đạt tới tổng đó",
+              "The test stays false until the full interval has passed after prev|||Điều kiện vẫn sai đến khi đủ cả khoảng thời gian kể từ prev",
               "The test is false, and it becomes true exactly 5000 ms after prev as intended|||Điều kiện sai, và thành đúng chính xác 5000 ms sau prev như ý muốn",
               "The chip resets, because adding two uint32_t values has overflowed the counter|||Chip tự reset, vì cộng hai số uint32_t đã làm tràn bộ đếm",
-              "The test is true at once, because prev + interval wrapped around to a small number|||Điều kiện đúng ngay, vì prev + interval đã quay vòng thành một số nhỏ"
+              "The test is true because the deadline wrapped|||Điều kiện đúng vì mốc hết hạn đã quay vòng"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "The sum wraps to 3704, and now (4294966100) is far larger, so the action fires 4900 ms early. Write (uint32_t)(now - prev) >= interval: the elapsed time is 100, so the test is false until 5000 ms really pass. Unsigned wrap-around is well defined and does not reset the chip. The \"false then true on time\" option describes the subtraction form, not this one.|||Tổng quay vòng thành 3704, còn now (4294966100) lớn hơn nhiều, nên hành động chạy sớm 4900 ms. Hãy viết (uint32_t)(now - prev) >= interval: thời gian đã trôi là 100, điều kiện sai cho tới khi đủ 5000 ms thật. Số không dấu quay vòng là hành vi được định nghĩa rõ, không làm chip reset. Phương án \"sai rồi đúng đúng giờ\" mô tả cách viết bằng phép trừ, không phải cách này."
+            "explanation": "The deadline wraps to 3704, so now = 4294966100 already satisfies the comparison. Test elapsed time with (uint32_t)(now - prev) >= interval instead.|||Mốc hết hạn quay vòng thành 3704 nên now = 4294966100 đã thoả điều kiện. Hãy kiểm tra thời gian đã qua bằng (uint32_t)(now - prev) >= interval."
           },
           {
             "question": "loop() first calls String cmd = Serial.readString(); (default timeout), then reads a button state machine. No data is arriving. Users say short presses of about 0.2 s are often ignored. Best fix?|||loop() gọi String cmd = Serial.readString(); (timeout mặc định) trước, rồi mới chạy máy trạng thái đọc nút. Không có dữ liệu nào tới. Người dùng kêu nhấn nhanh khoảng 0,2 s thường bị bỏ qua. Cách chữa tốt nhất?",
             "options": [
               "Add delay(200) after reading the button, so that each press has time to settle|||Thêm delay(200) sau khi đọc nút, để mỗi lần nhấn kịp ổn định",
-              "Read only the bytes already available, collect them into a buffer, and return at once|||Chỉ đọc những byte đã có sẵn, gom vào bộ đệm, rồi thoát ngay",
-              "Raise the baud rate, so that readString() finishes its waiting much sooner|||Tăng tốc độ baud, để readString() chờ xong sớm hơn nhiều",
+              "Read only available bytes into a buffer and return to the button check immediately|||Chỉ đọc byte có sẵn vào bộ đệm rồi quay lại kiểm tra nút ngay",
+              "Raise the baud rate so readString() finishes sooner even when no bytes arrive|||Tăng baud để readString() kết thúc sớm hơn kể cả khi không có byte nào đến",
               "Add more states to the button machine, so that it remembers the earlier presses|||Thêm trạng thái cho máy đọc nút, để nó nhớ được những lần nhấn trước"
             ],
             "correctIndex": 1,
@@ -9819,9 +9819,9 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "In PlatformIO, main.cpp includes pump_ctrl.h and calls pump_init(), which is defined in pump_ctrl.c. Both files compile, then the link step says \"undefined reference to pump_init()\". The header has include guards. What is the likely cause?|||Trong PlatformIO, main.cpp include pump_ctrl.h và gọi pump_init(), hàm được định nghĩa trong pump_ctrl.c. Cả hai tệp biên dịch được, rồi bước liên kết báo \"undefined reference to pump_init()\". Tệp tiêu đề đã có include guard (chống include hai lần). Nguyên nhân nhiều khả năng nhất?",
             "options": [
-              "The include guard hides the declaration from the second file that includes it|||Include guard che mất khai báo đối với tệp thứ hai include nó",
+              "The include guard hides the declaration when main.cpp includes the header|||Include guard che khai báo khi main.cpp nạp header",
               "A .c file cannot be linked with a .cpp file, so one of them has to be renamed|||Tệp .c không thể liên kết với tệp .cpp, nên buộc phải đổi tên một trong hai",
-              "The header lacks extern \"C\", so the C++ file looks for a mangled (encoded) name|||Tiêu đề thiếu extern \"C\", nên tệp C++ đi tìm một cái tên đã bị mã hoá (name mangling)",
+              "The header lacks extern \"C\" for C++ callers|||Header thiếu extern \"C\" cho bên gọi C++",
               "pump_init() must be defined in the header itself so that main.cpp can see it|||pump_init() phải được định nghĩa ngay trong tiêu đề thì main.cpp mới thấy"
             ],
             "correctIndex": 2,
@@ -9831,9 +9831,9 @@ tong = 2200 byte, SRAM ATmega328P = 2048 byte, vuot 152 byte</div>
           {
             "question": "A team CI runs only the native unit tests. A merged pull request adds a 1500-byte static array. CI stays green, but the UNO firmware, which already used 700 bytes of static RAM, no longer fits. What should CI also do?|||CI của một đội chỉ chạy unit test native. Một pull request đã gộp thêm mảng tĩnh 1500 byte. CI vẫn xanh, nhưng firmware UNO, vốn đã dùng 700 byte RAM tĩnh, giờ không còn vừa. CI cần làm thêm gì?",
             "options": [
-              "Cross-build every target board and fail when Flash or static RAM passes a set limit|||Build chéo mọi board đích và đánh trượt khi Flash hoặc RAM tĩnh vượt trần đã đặt",
+              "Cross-build the boards and check memory budgets|||Build chéo cho các board và kiểm tra giới hạn bộ nhớ",
               "Run the same native tests a second time with compiler optimization switched off|||Chạy lại chính các test native lần thứ hai với tối ưu biên dịch đã tắt",
-              "Add AddressSanitizer to the native tests, which reports how much AVR RAM is used|||Thêm AddressSanitizer vào test native, công cụ này báo lượng RAM AVR đang dùng",
+              "Run native tests with AddressSanitizer to flag every oversized global array|||Chạy test native với AddressSanitizer để phát hiện mọi mảng toàn cục quá lớn",
               "Require every new function to have a test before the pull request can be merged|||Bắt mọi hàm mới phải có test thì pull request mới được gộp"
             ],
             "correctIndex": 0,

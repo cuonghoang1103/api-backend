@@ -1869,10 +1869,10 @@ const L159 = {
       {
         question: 'A Node API in a 2-CPU container is slow. use.py shows: container CPU 1.05 of 2 CPUs (52%), not throttled, PSI cpu 0%; the node main thread at 100% of one core. The server’s own log says /report p99 = 10.9 ms; clients measured p99 = 2.25 s and even /health p50 = 567 ms. What is the bottleneck?|||Một API Node trong container 2 CPU bị chậm. use.py cho thấy: CPU container 1,05 trên 2 CPU (52%), không bị bóp, PSI cpu 0%; luồng chính của node 100% một lõi. Log của chính máy chủ nói /report p99 = 10,9 ms; khách đo được p99 = 2,25 s và ngay cả /health p50 = 567 ms. Nút thắt là gì?',
         options: [
-          'The container’s CPU quota — raise --cpus to 4|||Hạn mức CPU của container — nâng --cpus lên 4',
-          'The disk — the logs are slow to write|||Đĩa — log ghi chậm',
-          'The single event-loop thread, saturated by /report; requests queue in front of it|||Luồng event loop duy nhất, bị /report làm bão hoà; request xếp hàng phía trước nó',
-          'Nothing — the server-side p99 of 10.9 ms is fine|||Không có gì — p99 phía máy chủ 10,9 ms là ổn',
+          'The two-CPU quota throttling the entire container|||Quota hai CPU đang bóp toàn bộ container',
+          'The disk holding the logs|||Đĩa chứa log',
+          'The saturated event-loop thread cannot process incoming requests promptly|||Luồng event loop quá tải nên xử lý request chậm',
+          'The client network alone|||Chỉ mạng phía client',
         ],
         correctIndex: 2,
         points: 1,
@@ -1881,8 +1881,8 @@ const L159 = {
       {
         question: 'In the flame graph of hot.c, the box handle;parse_headers is drawn to the right of handle;crc_bitwise. What does that position tell you?|||Trong flame graph của hot.c, hộp handle;parse_headers được vẽ bên phải hộp handle;crc_bitwise. Vị trí đó cho bạn biết gì?',
         options: [
-          'parse_headers ran after crc_bitwise|||parse_headers chạy sau crc_bitwise',
-          'Nothing about time — boxes are sorted alphabetically; only the width (share of samples) has meaning|||Không nói gì về thời gian — các hộp được xếp theo chữ cái; chỉ bề rộng (phần trăm số mẫu) là có nghĩa',
+          'parse_headers ran after crc_bitwise in every sampled request|||parse_headers chạy sau crc_bitwise trong mọi request lấy mẫu',
+          'The position shows sibling sort order and gives no timing information|||Vị trí cho biết thứ tự sắp xếp giữa các ô, không cho biết thời gian',
           'parse_headers ran on another CPU|||parse_headers chạy trên một CPU khác',
           'parse_headers was called by crc_bitwise|||parse_headers được crc_bitwise gọi',
         ],
@@ -1893,8 +1893,8 @@ const L159 = {
       {
         question: '8 worker threads; time ./wait inside prints real 1.622 s, user 0.612 s; the CPU profile says price_order = 96.7%. What should you do next?|||8 luồng worker; time ./wait inside in real 1,622 s, user 0,612 s; hồ sơ CPU nói price_order = 96,7%. Bạn nên làm gì tiếp?',
         options: [
-          'Look off the CPU: offcputime or gdb snapshots, because wall time ≫ CPU time|||Nhìn ra ngoài CPU: offcputime hoặc ảnh chụp gdb, vì thời gian thật ≫ thời gian CPU',
-          'Optimise price_order, the 96.7% hot spot|||Tối ưu price_order, điểm nóng 96,7%',
+          'Inspect off-CPU stacks for waits|||Xem stack ngoài CPU để tìm chỗ chờ',
+          'Optimise price_order because it accounts for nearly all CPU samples|||Tối ưu price_order vì nó chiếm gần hết mẫu CPU',
           'Add more threads to use all cores|||Thêm luồng để dùng hết các lõi',
           'Profile at a higher frequency (9999 Hz) to see more|||Lấy mẫu ở tần số cao hơn (9 999 Hz) để thấy nhiều hơn',
         ],
@@ -1907,8 +1907,8 @@ const L159 = {
         options: [
           'The program does not go off-CPU|||Chương trình không hề rời CPU',
           'The kernel has no BTF|||Nhân không có BTF',
-          'offcputime only works on the host, never in containers|||offcputime chỉ chạy trên máy chủ, không bao giờ chạy trong container',
-          '$W is the container’s PID; the eBPF program filters by the kernel’s PID, which is a different number|||$W là PID của container; chương trình eBPF lọc theo PID của nhân, là một con số khác',
+          'The tool can only collect stacks for processes started outside containers|||Công cụ chỉ thu stack của tiến trình khởi chạy ngoài container',
+          'The filter expects the host PID|||Bộ lọc cần PID trên host',
         ],
         correctIndex: 3,
         points: 1,
@@ -1917,8 +1917,8 @@ const L159 = {
       {
         question: 'node --cpu-prof on orders.js: uniqueCustomers has 0.7% self time, report has 83.2%, and the per-line ticks put 91.3% on line 24 (const customers = uniqueCustomers(list)). What is going on?|||node --cpu-prof trên orders.js: uniqueCustomers có 0,7% thời gian self, report có 83,2%, và số nhịp theo dòng đặt 91,3% vào dòng 24 (const customers = uniqueCustomers(list)). Chuyện gì đang xảy ra?',
         options: [
-          'uniqueCustomers is cheap; report itself is slow|||uniqueCustomers rẻ; chính report chậm',
-          'The JIT inlined uniqueCustomers into report, and the built-in includes is charged to its caller — uniqueCustomers is the hot path|||JIT đã inline uniqueCustomers vào report, và hàm dựng sẵn includes được tính cho hàm gọi nó — uniqueCustomers chính là đường nóng',
+          'The low self time proves the call to uniqueCustomers is inexpensive|||Self time thấp chứng minh lời gọi uniqueCustomers ít tốn thời gian',
+          'The JIT inlined uniqueCustomers into report|||JIT inline uniqueCustomers vào report',
           'The profiler lost samples while the GC ran|||Profiler mất mẫu trong lúc GC chạy',
           'Line 24 is slow because of the event loop, not the code|||Dòng 24 chậm vì event loop, không phải vì code',
         ],
@@ -1929,10 +1929,10 @@ const L159 = {
       {
         question: 'Orders.java (JDK HttpServer): p50 latency 51.7 ms with one connection; the JVM used 1 170 ms of CPU for 96 requests in 5 s; async-profiler shows ArrayList.indexOfRange at 81%. What explains most of the latency, and how do you test it?|||Orders.java (JDK HttpServer): độ trễ p50 51,7 ms với một kết nối; JVM dùng 1 170 ms CPU cho 96 request trong 5 s; async-profiler cho thấy ArrayList.indexOfRange 81%. Điều gì giải thích phần lớn độ trễ, và kiểm nó thế nào?',
         options: [
-          '~40 ms per request is off-CPU (headers and body in two writes: Nagle + delayed ACK); test with -Dsun.net.httpserver.nodelay=true|||~40 ms mỗi request nằm ngoài CPU (header và thân trong hai lần ghi: Nagle + ACK trễ); kiểm bằng -Dsun.net.httpserver.nodelay=true',
-          'indexOfRange is 81% of 51.7 ms, so fixing it removes ~42 ms|||indexOfRange chiếm 81% của 51,7 ms, nên sửa nó bỏ được ~42 ms',
-          'JIT warm-up; run longer|||JIT chưa làm nóng; chạy lâu hơn',
-          'The 4-thread pool is too small; use 200 threads|||Pool 4 luồng quá nhỏ; dùng 200 luồng',
+          'Off-CPU network delay. Test with -Dsun.net.httpserver.nodelay=true|||Độ trễ mạng ngoài CPU. Thử -Dsun.net.httpserver.nodelay=true',
+          'CPU time in indexOfRange. Replace the list with a set and rerun|||Thời gian CPU trong indexOfRange. Thay list bằng set rồi chạy lại',
+          'JIT warm-up. Run a longer test|||Khởi động JIT. Chạy phép thử lâu hơn',
+          'Pool saturation. Increase the pool to 200 threads|||Pool quá tải. Tăng lên 200 luồng',
         ],
         correctIndex: 0,
         points: 1,
@@ -1943,8 +1943,8 @@ const L159 = {
         options: [
           'CPU utilisation, per thread|||Mức bận CPU, theo từng luồng',
           'How long system calls take|||Các lời gọi hệ thống mất bao lâu',
-          'Run-queue latency: time a thread is runnable but waiting for a CPU — the saturation of the CPU|||Độ trễ hàng đợi chạy: thời gian một luồng sẵn sàng chạy mà phải chờ CPU — sự bão hoà của CPU',
-          'Time spent waiting for disk I/O|||Thời gian chờ I/O đĩa',
+          'Time runnable threads wait for a CPU|||Thời gian luồng sẵn sàng chạy phải chờ CPU',
+          'Time spent waiting for a disk operation to finish before waking up|||Thời gian chờ thao tác đĩa hoàn tất trước khi thức dậy',
         ],
         correctIndex: 2,
         points: 1,
@@ -1953,10 +1953,10 @@ const L159 = {
       {
         question: 'stall.js answers in ~0.1 ms but freezes 200 ms every second. hey -c 1 reports p99 = 0.1 ms; k6 with constant-arrival-rate 100/s reports p99 = 189 ms. Which number describes users who arrive at 100 requests per second, and why?|||stall.js trả lời trong ~0,1 ms nhưng mỗi giây đứng hình 200 ms. hey -c 1 báo p99 = 0,1 ms; k6 với constant-arrival-rate 100/giây báo p99 = 189 ms. Con số nào mô tả người dùng đến với tốc độ 100 request/giây, và vì sao?',
         options: [
-          'hey — it sent far more requests, so its percentiles are more accurate|||hey — nó gửi nhiều request hơn hẳn, nên phân vị của nó chính xác hơn',
-          'Neither: you must average them|||Không cái nào: phải lấy trung bình hai con số',
-          'hey — k6 adds its own overhead of ~190 ms|||hey — k6 tự cộng thêm chi phí ~190 ms của nó',
-          'k6 — a closed-loop client stops sending during each freeze (coordinated omission), so the freezes are almost never sampled|||k6 — một khách vòng kín ngừng gửi trong mỗi lần đứng hình (coordinated omission), nên những lần đứng hình gần như không được lấy mẫu',
+          'hey sends more requests overall so its larger sample is more representative|||hey gửi nhiều request hơn nên mẫu lớn hơn và có tính đại diện cao hơn',
+          'Both estimates need to be averaged|||Cần lấy trung bình hai ước tính',
+          'hey excludes the overhead of k6|||hey loại trừ chi phí phụ của k6',
+          'k6 keeps scheduling arrivals during stalls|||k6 vẫn lên lịch request trong lúc nghẽn',
         ],
         correctIndex: 3,
         points: 1,
@@ -1965,10 +1965,10 @@ const L159 = {
       {
         question: 'A server calls listen(fd, 1024) but net.core.somaxconn = 128. It does not call accept() for 3 seconds while 600 clients connect at once. What connect-time median did the lab measure?|||Một máy chủ gọi listen(fd, 1024) nhưng net.core.somaxconn = 128. Nó không gọi accept() trong 3 giây trong khi 600 khách kết nối cùng lúc. Lab đã đo được trung vị thời gian connect là bao nhiêu?',
         options: [
-          '≈ 18 ms — the backlog of 1024 is large enough|||≈ 18 ms — backlog 1024 đủ lớn',
-          '≈ 1 s — every client retries once|||≈ 1 s — mỗi khách gửi lại một lần',
-          '≈ 3.1 s — the queue is min(1024, 128); dropped SYNs are retried after 1 s (still full) and 3 s|||≈ 3,1 s — hàng đợi là min(1024, 128); SYN bị bỏ được gửi lại sau 1 s (vẫn đầy) và 3 s',
-          'Most connections are refused with ECONNREFUSED|||Phần lớn kết nối bị từ chối với ECONNREFUSED',
+          'About 18 ms|||Khoảng 18 ms',
+          'About 1 s|||Khoảng 1 giây',
+          'About 3.1 s|||Khoảng 3,1 giây',
+          'About 6 s|||Khoảng 6 giây',
         ],
         correctIndex: 2,
         points: 1,
@@ -1977,14 +1977,14 @@ const L159 = {
       {
         question: 'checkout.js does fsyncSync for every order on a 300-IOPS volume; at 400 req/s p99 = 11.3 s. Which change fixed it while keeping "answer only after the audit line is on disk"?|||checkout.js gọi fsyncSync cho mỗi đơn trên một ổ 300 IOPS; ở 400 req/s p99 = 11,3 s. Thay đổi nào sửa được mà vẫn giữ "chỉ trả lời sau khi dòng kiểm toán đã nằm trên đĩa"?',
         options: [
-          'UV_THREADPOOL_SIZE=64|||UV_THREADPOOL_SIZE=64',
-          'Group commit: one write + one fdatasync per batch of waiting orders, then answer the whole batch|||Group commit: một lần ghi + một lần fdatasync cho mỗi nhóm đơn đang chờ, rồi trả lời cả nhóm',
-          'Async fsync for each order (fs.promises)|||fsync bất đồng bộ cho từng đơn (fs.promises)',
-          'Remove the fsync — the disk is fast|||Bỏ fsync — đĩa nhanh mà',
+          'Increase UV_THREADPOOL_SIZE to 64 to handle more orders at once|||Tăng UV_THREADPOOL_SIZE lên 64 để xử lý nhiều đơn cùng lúc',
+          'Batch orders and sync once before replying to the whole batch|||Gom đơn theo lô rồi đồng bộ một lần trước khi trả lời cả lô',
+          'Run one asynchronous fsync per order|||Chạy một fsync bất đồng bộ mỗi đơn',
+          'Reply before syncing the log|||Trả lời trước khi đồng bộ log',
         ],
         correctIndex: 1,
         points: 1,
-        explanation: 'EN: Measured: A (more libuv threads) did nothing (p99 12.7 s) because fsyncSync runs on the event loop, not in the pool; B (async fsync per order) freed the loop but still needed one write operation per order, so p99 stayed at 2.75 s; C cut the cost per order (2 941 syncs for 4 000 orders) and gave p99 32.9 ms at 400/s and 68 ms at 800/s, with 13 600 log lines for 13 600 orders. Removing fsync is fast and breaks the promise.|||VI: Đo được: A (thêm luồng libuv) không làm gì (p99 12,7 s) vì fsyncSync chạy trên event loop chứ không trong pool; B (fsync bất đồng bộ từng đơn) giải phóng vòng lặp nhưng vẫn cần một lần ghi cho mỗi đơn, nên p99 còn 2,75 s; C giảm chi phí mỗi đơn (2 941 lần sync cho 4 000 đơn) và cho p99 32,9 ms ở 400/giây, 68 ms ở 800/giây, với 13 600 dòng nhật ký cho 13 600 đơn. Bỏ fsync thì nhanh và phá lời hứa.',
+        explanation: 'EN: A batch shares the cost of a single sync across many orders. Only acknowledge the orders once the sync succeeds. Removing the sync would break the durability promise.|||VI: Một lô chia chi phí đồng bộ cho nhiều đơn hàng. Chỉ xác nhận các đơn sau khi đồng bộ thành công. Bỏ bước đồng bộ sẽ phá cam kết lưu bền.',
       },
     ],
   },

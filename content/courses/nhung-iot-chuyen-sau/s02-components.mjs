@@ -7431,98 +7431,98 @@ R =  150 ohm -> I =  8.67 mA</div>
           {
             "question": "A 4-band resistor reads brown, black, orange, gold (gold on the right end). You need a pull-up whose real value is guaranteed. Between which two values can this resistor actually measure?|||Một điện trở 4 vạch đọc là nâu, đen, cam, nhũ vàng (nhũ vàng ở đầu bên phải). Bạn cần biết giá trị THẬT của nó nằm trong khoảng nào. Nó có thể đo ra giá trị nào trong khoảng hai số sau?",
             "options": [
-              "Exactly 10 000 Ω, a printed value never moves|||Đúng 10 000 Ω, giá trị in trên vỏ không bao giờ lệch",
-              "9 500 Ω to 10 500 Ω (10 kΩ, ±5 %)|||9 500 Ω tới 10 500 Ω (10 kΩ, ±5 %)",
-              "9 000 Ω to 11 000 Ω (10 kΩ, ±10 %)|||9 000 Ω tới 11 000 Ω (10 kΩ, ±10 %)",
-              "950 Ω to 1 050 Ω (1 kΩ, ±5 %)|||950 Ω tới 1 050 Ω (1 kΩ, ±5 %)"
+              "Exactly 10 000 Ω|||Đúng 10.000 Ω",
+              "9 500 Ω to 10 500 Ω|||Từ 9.500 Ω đến 10.500 Ω",
+              "9 000 Ω to 11 000 Ω|||Từ 9.000 Ω đến 11.000 Ω",
+              "950 Ω to 1 050 Ω|||Từ 950 Ω đến 1.050 Ω"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 2.1). Brown 1, black 0, orange ×1 000 gives 10 kΩ, and gold means ±5 %, so 10 000 × 0.95 = 9 500 and 10 000 × 1.05 = 10 500 (run 01-dap-an, Q1). The tempting answer A forgets tolerance: every resistor sits inside a band around its label. C reads gold as ±10 % (that is silver). D counts the multiplier wrongly: orange is ×1 000, not ×100.|||VI: B đúng (bài 2.1). Nâu 1, đen 0, cam ×1 000 cho 10 kΩ, nhũ vàng nghĩa là ±5 %, nên 10 000 × 0,95 = 9 500 và 10 000 × 1,05 = 10 500 (chạy 01-dap-an, Q1). Phương án A hấp dẫn nhất nhưng SAI: nó quên sai số, mà MỌI điện trở đều nằm trong một dải quanh con số in trên vỏ. C đọc nhũ vàng thành ±10 % (đó là nhũ bạc). D đếm sai hệ số nhân: cam là ×1 000, không phải ×100."
+            "explanation": "Brown and black give 10, orange multiplies by 1000 and gold means ±5%. The tolerance is 500 Ω either side of 10 kΩ.|||Nâu và đen cho 10, cam nhân 1000 và vàng kim là ±5%. Dung sai là 500 Ω về mỗi phía của 10 kΩ."
           },
           {
-            "question": "A 100 nF capacitor charges from 5 V through 10 kΩ. Exactly one time constant (τ = R × C) after the switch closes, what is the capacitor voltage?|||Một tụ 100 nF được nạp từ 5 V qua điện trở 10 kΩ. Đúng MỘT hằng số thời gian (τ = R × C) sau khi đóng công tắc, điện áp trên tụ là bao nhiêu?",
+            "question": "An initially empty 100 nF capacitor charges from 5 V through 10 kΩ. What is its voltage after one time constant?|||Tụ 100 nF ban đầu chưa tích điện được nạp từ nguồn 5 V qua điện trở 10 kΩ. Sau một hằng số thời gian, điện áp trên tụ là bao nhiêu?",
             "options": [
-              "5 V, the capacitor is full after one τ|||5 V, tụ đã đầy sau một τ",
-              "2.5 V, half of the supply|||2,5 V, một nửa nguồn",
-              "0 V, nothing happens before 3τ|||0 V, chưa có gì xảy ra trước 3τ",
-              "About 3.16 V, which is 63 % of 5 V|||Khoảng 3,16 V, tức 63 % của 5 V"
+              "About 5 V|||Khoảng 5 V",
+              "About 2.5 V|||Khoảng 2,5 V",
+              "About 0 V|||Khoảng 0 V",
+              "About 3.16 V|||Khoảng 3,16 V"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 2.2). τ = 10 000 × 100 nF = 1 ms, and after one τ the voltage has covered 1 − e⁻¹ of the way: 3.161 V, i.e. 63.2 % (run 01-dap-an, Q2). About 95 % needs three τ (3 ms). The tempting answer A treats τ as 'the time to finish'; it is only the time to reach 63 %. B is the time to reach half, 0.69 τ.|||VI: D đúng (bài 2.2). τ = 10 000 × 100 nF = 1 ms, và sau một τ điện áp đã đi được 1 − e⁻¹ quãng đường: 3,161 V, tức 63,2 % (chạy 01-dap-an, Q2). Muốn tới khoảng 95 % cần ba τ (3 ms). Phương án A hấp dẫn nhất nhưng SAI: nó coi τ là 'thời gian xong hẳn', trong khi τ chỉ là thời gian tới 63 %. B là thời điểm tới một nửa, tức 0,69 τ."
+            "explanation": "After one time constant the capacitor reaches 1 − e⁻¹ of the final voltage. That gives about 3.16 V from a 5 V supply.|||Sau một hằng số thời gian, tụ đạt 1 − e⁻¹ lần điện áp cuối. Với nguồn 5 V, kết quả khoảng 3,16 V."
           },
           {
             "question": "A board resets randomly when the 16 MHz chip runs. Model (example values): supply → 50 nH of track → 100 nF capacitor → 2 nH or 20 nH of wire → chip (100 pF), which draws 20 mA pulses lasting 5 ns. The 100 nF capacitor sits a few centimetres of trace (20 nH) from the chip's VCC pin. In the model of lesson 2.2, what is the right conclusion?|||Một board tự reset ngẫu nhiên khi chip 16 MHz chạy. Mô hình (giá trị ví dụ): nguồn → 50 nH dây đồng → tụ 100 nF → 2 nH hoặc 20 nH dây → chip (100 pF), chip hút các xung 20 mA dài 5 ns. Tụ 100 nF nằm cách chân VCC của chip vài xentimét dây đồng (20 nH). Theo mô hình ở bài 2.2, kết luận đúng là gì?",
             "options": [
-              "The capacitor loses most of its effect there: the long trace adds inductance, so the voltage at the pin swings far more than with the capacitor right next to it; move it next to the pin|||Tụ ở chỗ đó mất phần lớn tác dụng: đoạn dây dài thêm điện cảm nên điện áp tại chân dao động mạnh hơn nhiều so với khi tụ sát chân; phải dời nó sát chân",
-              "The capacitor is fine anywhere on the board, only its value matters|||Tụ đặt chỗ nào trên board cũng được, chỉ giá trị của nó mới quan trọng",
-              "A bigger capacitor, for example 100 µF, fixes it at any distance|||Tụ lớn hơn, ví dụ 100 µF, sửa được ở mọi khoảng cách",
-              "The reset comes from the button, never from the supply|||Reset luôn do nút bấm, không bao giờ do nguồn"
+              "The longer trace adds inductance and increases the voltage swing at VCC|||Đường mạch dài thêm điện cảm và làm điện áp VCC dao động mạnh hơn",
+              "The capacitor works equally well at either distance because its value is fixed|||Tụ hoạt động như nhau ở cả hai khoảng cách vì điện dung cố định",
+              "A larger capacitor always cancels trace inductance|||Tụ lớn hơn luôn triệt tiêu điện cảm đường mạch",
+              "The supply dip depends only on pulse width|||Sụt áp chỉ phụ thuộc độ rộng xung"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 2.2). The model: supply through 50 nH, a 100 nF capacitor, then 2 nH or 20 nH of wire to the chip (100 pF) that draws 20 mA pulses of 5 ns. With the capacitor 2 nH from the pin, the voltage at the pin swings only 0.180 V; with 20 nH of wire the swing is far larger, 1.814 V (run 01-dap-an, Q3). Treat that 1.8 V as example output of a simple model: the wire inductance and the chip's 100 pF form a resonance (about 113 MHz) that rings, so the exact number depends on the layout and it is not a general law. What carries over to real boards is the lesson: the inductance of a long trace between capacitor and pin cancels most of the capacitor's benefit, so position matters. B is the tempting wrong answer: position matters as much as value. C does not help, because the problem is the trace between capacitor and pin, not the capacitor size.|||VI: A đúng (bài 2.2). Mô hình: nguồn qua 50 nH, tụ 100 nF, rồi 2 nH hoặc 20 nH dây tới chip (100 pF) hút các xung 20 mA dài 5 ns. Khi tụ cách chân 2 nH, điện áp tại chân chỉ dao động 0,180 V; với 20 nH dây thì dao động lớn hơn nhiều, 1,814 V (chạy 01-dap-an, Q3). Hãy coi 1,8 V là output ví dụ của một mô hình đơn giản: điện cảm của dây cùng 100 pF của chip tạo ra một cộng hưởng (khoảng 113 MHz) làm điện áp dao động mạnh, nên con số cụ thể phụ thuộc cách bố trí mạch và đây không phải quy luật chung. Điều áp dụng được cho board thật là bài học: điện cảm của đoạn dây dài giữa tụ và chân triệt tiêu phần lớn tác dụng của tụ, nên VỊ TRÍ quan trọng. B là đáp án sai hấp dẫn nhất: vị trí quan trọng ngang giá trị. C không giúp được, vì lỗi nằm ở đoạn dây giữa tụ và chân, không ở cỡ tụ."
+            "explanation": "The trace adds inductance between the capacitor and the chip. A fast change in current causes a larger voltage swing there, so place the bypass capacitor close to VCC.|||Đường mạch thêm điện cảm giữa tụ và chip. Dòng thay đổi nhanh làm điện áp ở đó dao động mạnh hơn, vì vậy đặt tụ bypass sát VCC."
           },
           {
             "question": "A 5 V relay coil (70 Ω, 100 mH) is switched by an NPN transistor on its low side. Where does the flyback diode go, and which way round?|||Một cuộn relay 5 V (70 Ω, 100 mH) được đóng ngắt bằng transistor NPN ở phía thấp (nối về GND). Diode dập xung đặt ở đâu, quay chiều nào?",
             "options": [
-              "In series with the coil, anode on the +5 V side|||Nối tiếp với cuộn dây, anode về phía +5 V",
-              "Across the coil, anode on the +5 V side and cathode towards the transistor|||Song song với cuộn dây, anode về phía +5 V và cathode về phía transistor",
-              "Across the coil, cathode (the stripe) on the +5 V side and anode towards the transistor|||Song song với cuộn dây, cathode (đầu có vạch) về phía +5 V và anode về phía transistor",
-              "No diode is needed, the transistor absorbs the pulse|||Không cần diode, transistor tự hấp thụ xung"
+              "In series with the coil, anode at +5 V|||Nối tiếp cuộn dây, anode ở +5 V",
+              "Across the coil, anode at +5 V|||Song song cuộn dây, anode ở +5 V",
+              "Across the coil with its cathode connected to +5 V|||Mắc song song cuộn dây với cathode nối vào +5 V",
+              "Across the transistor, cathode at collector|||Song song transistor, cathode ở collector"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 2.3). In normal operation the diode is reverse biased and does nothing. When the transistor switches off, the coil keeps its current and pushes the switch node up; the diode then conducts and lets the current die away around the coil. The node peaks at about 5.70 V because the diode clamps it at the +5 V rail plus the 0.7 V forward drop of the diode, instead of the ideal-switch model's hundreds of volts (run 01-dap-an, Q4; example values). B is the tempting wrong answer: with the diode reversed it is forward biased as soon as the supply is on, so it shorts the 5 V rail through itself. A is wrong: a series diode is forward biased while the coil is powered (and wastes 0.7 V), but when the transistor switches off it cuts the coil current abruptly, so the spike still appears at the switch node, even harder, and nothing gives the current a path. D is wrong: the transistor is the part that gets killed by the spike.|||VI: C đúng (bài 2.3). Khi chạy bình thường diode bị phân cực ngược nên không làm gì. Khi transistor ngắt, cuộn dây muốn giữ dòng và đẩy điện áp nút công tắc lên; lúc đó diode dẫn, cho dòng tắt dần quanh cuộn dây. Đỉnh chỉ khoảng 5,70 V vì diode kẹp nút công tắc ở mức đường +5 V cộng sụt áp thuận 0,7 V của diode, thay vì hàng trăm vôn như mô hình công tắc lý tưởng (chạy 01-dap-an, Q4; giá trị ví dụ). B là đáp án sai hấp dẫn nhất: đặt ngược thì diode phân cực thuận ngay khi có nguồn, nên nó chập đường 5 V qua chính nó. A sai: diode nối tiếp phân cực thuận khi cuộn được cấp điện (và tốn 0,7 V), nhưng khi transistor ngắt nó chặn dòng cuộn dây đột ngột, nên xung điện áp vẫn xuất hiện ở nút công tắc, thậm chí nặng hơn, vì dòng không có đường nào để chảy. D sai: chính transistor là linh kiện bị xung đó phá hỏng."
+            "explanation": "The diode is reverse-biased when the transistor conducts. When the transistor turns off, the coil current circulates through the diode with the cathode at +5 V.|||Diode phân cực ngược khi transistor dẫn. Khi transistor tắt, dòng cuộn dây chạy vòng qua diode có cathode nối +5 V."
           },
           {
             "question": "The same coil draws 71.4 mA. An Arduino UNO pin is recommended for 20 mA and absolutely limited to 40 mA. You drive the coil with an NPN transistor and want a base current of about one tenth of the coil current from a 5 V pin (base-emitter drop 0.7 V). Which design is right?|||Cuộn dây đó hút 71,4 mA. Chân Arduino UNO chỉ khuyến nghị 20 mA và giới hạn tuyệt đối 40 mA. Bạn lái cuộn dây bằng transistor NPN và muốn dòng nền khoảng một phần mười dòng cuộn dây, từ chân 5 V (sụt áp nền-phát 0,7 V). Thiết kế nào đúng?",
             "options": [
-              "Pin → 560 Ω → base: about 7.7 mA of base current, the transistor saturates|||Chân → 560 Ω → nền: khoảng 7,7 mA dòng nền, transistor bão hoà",
-              "Pin → 56 kΩ → base: 0.08 mA of base current is gentler on the pin|||Chân → 56 kΩ → nền: 0,08 mA dòng nền nhẹ cho chân hơn",
-              "Pin → 5.6 Ω → base: more base current switches it harder|||Chân → 5,6 Ω → nền: dòng nền càng lớn thì đóng càng chắc",
-              "Pin → coil directly: 71 mA is only a little above the limit|||Chân → cuộn dây trực tiếp: 71 mA chỉ vượt giới hạn một chút"
+              "Pin → 560 Ω → base|||Chân → 560 Ω → base",
+              "Pin → 56 kΩ → base|||Chân → 56 kΩ → base",
+              "Pin → 5.6 Ω → base|||Chân → 5,6 Ω → base",
+              "Pin → coil directly|||Chân → cuộn dây trực tiếp"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 2.3). (5 − 0.7) ÷ 7.14 mA = 602 Ω, so pick the E12 value just below, 560 Ω, giving 7.68 mA from the pin: well under 20 mA, and enough for the transistor to carry the 71.4 mA of the coil (that load current flows through the transistor, not through the pin; run 01-dap-an, Q5). Why one tenth? A datasheet gain of hFE ≈ 100 only holds in the linear region; a transistor driven into saturation as a switch behaves as if hFE were only about 10–20, so the base current is set at about ten times the minimum that is needed, to be sure it saturates (the rule is explained further in lesson 3.3). In a real board also add a 10 kΩ resistor from the base to GND, so the base does not float while the pin is still an input at start-up. B is the tempting wrong answer: 0.077 mA of base current allows at most about 7.7 mA of collector current with a gain of 100, so the relay never pulls in. C gives 768 mA into the pin and destroys it. D needs 3.6 times the recommended and 1.8 times the absolute maximum.|||VI: A đúng (bài 2.3). (5 − 0,7) ÷ 7,14 mA = 602 Ω, nên chọn giá trị E12 ngay dưới là 560 Ω, cho 7,68 mA từ chân: thấp hơn nhiều so với 20 mA, và đủ để transistor tải 71,4 mA của cuộn dây (dòng tải này chạy qua transistor, không qua chân; chạy 01-dap-an, Q5). Vì sao là một phần mười? Hệ số khuếch đại hFE ≈ 100 trong datasheet chỉ đúng ở vùng tuyến tính; transistor làm công tắc, bị đẩy vào bão hoà, hành xử như thể hFE chỉ khoảng 10–20, nên dòng nền được đặt gấp khoảng 10 lần mức tối thiểu để chắc chắn bão hoà (quy tắc này sẽ nói kỹ hơn ở bài 3.3). Trên board thật hãy thêm điện trở 10 kΩ từ nền xuống GND, để chân nền không bị thả nổi lúc khởi động khi chân vi điều khiển còn là ngõ vào. B là đáp án sai hấp dẫn nhất: dòng nền 0,077 mA với hệ số khuếch đại 100 chỉ cho tối đa khoảng 7,7 mA dòng góp, nên relay không bao giờ hút. C đẩy 768 mA vào chân và phá chân. D cần gấp 3,6 lần mức khuyến nghị và 1,8 lần mức tối đa tuyệt đối."
+            "explanation": "The base resistor sees about 4.3 V. With 560 Ω it supplies 7.7 mA, close to the target of 7.14 mA and within the stated pin limit.|||Điện trở base chịu khoảng 4,3 V. Với 560 Ω, dòng là 7,7 mA, gần mục tiêu 7,14 mA và trong giới hạn chân đã nêu."
           },
           {
-            "question": "You copy an Arduino UNO tutorial (5 V, 330 Ω) onto a 3.3 V board. The red LED has a forward voltage of about 2.0 V (assumed). You want about 10 mA without going over. Which resistor?|||Bạn chép mạch của một bài hướng dẫn Arduino UNO (5 V, 330 Ω) sang board 3,3 V. LED đỏ có điện áp thuận khoảng 2,0 V (giả định). Bạn muốn khoảng 10 mA mà không vượt. Chọn điện trở nào?",
+            "question": "A 3.3 V board drives a red LED with an assumed 2.0 V drop. Which E12 resistor gives the closest current to 10 mA without exceeding it?|||Board 3,3 V cấp cho LED đỏ có sụt áp giả định 2,0 V. Điện trở E12 nào cho dòng gần 10 mA nhất mà không vượt quá?",
             "options": [
-              "33 Ω, ten times smaller, to make up for the lower voltage|||33 Ω, nhỏ hơn mười lần để bù điện áp thấp hơn",
-              "330 Ω, the tutorial value, always safe|||330 Ω, giá trị của bài hướng dẫn, luôn an toàn",
-              "1 kΩ, bigger is safer|||1 kΩ, càng lớn càng an toàn",
-              "150 Ω, the E12 value just above (3.3 − 2.0) ÷ 10 mA = 130 Ω|||150 Ω, giá trị E12 ngay trên (3,3 − 2,0) ÷ 10 mA = 130 Ω"
+              "120 Ω|||120 Ω",
+              "330 Ω|||330 Ω",
+              "1 kΩ|||1 kΩ",
+              "150 Ω|||150 Ω"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 2.4). 1.3 V ÷ 10 mA = 130 Ω; rounding UP to the E12 value 150 Ω gives 8.67 mA, never above the target (run 01-dap-an, Q6). A would push 39 mA, far above what a LED and a pin tolerate. The tempting answer B is not dangerous but is too dim: only 3.94 mA. C gives 1.30 mA, barely visible. Example values: a real LED's forward voltage varies from unit to unit.|||VI: D đúng (bài 2.4). 1,3 V ÷ 10 mA = 130 Ω; làm tròn LÊN tới giá trị E12 là 150 Ω cho 8,67 mA, không bao giờ vượt mục tiêu (chạy 01-dap-an, Q6). A đẩy 39 mA, vượt xa mức LED và chân chịu được. Phương án B hấp dẫn nhất: không nguy hiểm nhưng quá mờ, chỉ 3,94 mA. C chỉ cho 1,30 mA, gần như không thấy sáng. Đây là giá trị ví dụ: điện áp thuận của LED thật lệch từng con."
+            "explanation": "The resistor needs at least 1.3 V / 10 mA = 130 Ω. The next E12 value is 150 Ω, giving about 8.7 mA.|||Điện trở cần tối thiểu 1,3 V / 10 mA = 130 Ω. Giá trị E12 kế tiếp là 150 Ω, cho khoảng 8,7 mA."
           },
           {
-            "question": "A 3×AA pack has dropped to 3.9 V (old cells). It feeds a 3.3 V regulator that needs at least 3.6 V in (assumed). You add a series diode against reverse connection. Which choice keeps the board alive?|||Bộ 3 pin AA đã tụt xuống 3,9 V (pin cũ). Nó cấp cho ổn áp 3,3 V cần ít nhất 3,6 V đầu vào (giả định). Bạn thêm diode nối tiếp chống cắm ngược. Chọn nào giữ cho board còn chạy?",
+            "question": "A 3.9 V battery must supply at least 3.6 V to a regulator. Which series arrangement gives reverse-polarity protection and meets the minimum, using the stated drops?|||Pin 3,9 V phải cấp ít nhất 3,6 V cho bộ ổn áp. Cách mắc nối tiếp nào bảo vệ ngược cực và đủ điện áp tối thiểu với mức sụt áp đã cho?",
             "options": [
-              "A silicon diode (0.7 V drop): 3.2 V left, plenty|||Diode silicon (sụt 0,7 V): còn 3,2 V, thừa sức",
-              "Two silicon diodes in parallel, they share the current and the drop|||Hai diode silicon song song, chia dòng và chia sụt áp",
-              "A Schottky diode (0.3 V drop): 3.6 V left, just enough|||Diode Schottky (sụt 0,3 V): còn 3,6 V, vừa đủ",
-              "No diode: nobody ever plugs a battery in backwards|||Không dùng diode: không ai cắm ngược pin cả"
+              "One silicon diode dropping 0.7 V|||Một diode silicon sụt 0,7 V",
+              "Two parallel silicon diodes each dropping 0.7 V|||Hai diode silicon song song, mỗi diode sụt 0,7 V",
+              "One Schottky diode dropping 0.3 V|||Một diode Schottky sụt 0,3 V",
+              "A direct wire with no voltage drop|||Dây nối thẳng không sụt áp"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 2.4). 3.9 − 0.3 = 3.6 V, exactly the minimum, so this is a thin margin; a P-MOSFET guard drops far less (run 01-dap-an, Q7; assumed values). The tempting answer A forgets the drop: 3.9 − 0.7 = 3.2 V is below 3.6 V, so the regulator stops regulating. B does not lower the drop, because parallel diodes share current, not voltage. D is wrong: reverse connection is one of the most common mistakes with battery holders.|||VI: C đúng (bài 2.4). 3,9 − 0,3 = 3,6 V, đúng bằng mức tối thiểu, nên biên rất mỏng; mạch chống ngược dùng P-MOSFET sụt ít hơn nhiều (chạy 01-dap-an, Q7; giá trị giả định). Phương án A hấp dẫn nhất nhưng SAI vì quên sụt áp: 3,9 − 0,7 = 3,2 V, thấp hơn 3,6 V nên ổn áp không còn ổn định. B không giảm được sụt áp, vì diode song song chia DÒNG chứ không chia ÁP. D sai: cắm ngược pin là một trong những lỗi hay gặp nhất với đế pin."
+            "explanation": "With the assumed drop, 3.9 − 0.3 = 3.6 V. Parallel silicon diodes share current but still drop 0.7 V in this model.|||Với sụt áp giả định, 3,9 − 0,3 = 3,6 V. Hai diode silicon song song chia dòng nhưng vẫn sụt 0,7 V trong mô hình."
           },
           {
-            "question": "A 12 V signal (±10 %) must reach a pin of an ATmega328P running at 5 V. The pin must stay at or below 5.5 V and read HIGH above 3.0 V. You build a divider with R1 = 10 kΩ on top and ±5 % resistors. Which R2 passes the worst case?|||Một tín hiệu 12 V (±10 %) phải vào một chân ATmega328P chạy ở 5 V. Chân phải giữ ở mức không quá 5,5 V và đọc là HIGH khi trên 3,0 V. Bạn dựng cầu chia áp có R1 = 10 kΩ ở trên, các điện trở ±5 %. R2 nào qua được trường hợp xấu nhất?",
+            "question": "A 12 V signal varies by ±10%. With 10 kΩ on top and ±5% resistors, which lower resistor keeps the ATmega328P input above 3.0 V and at or below 5.5 V in every case?|||Tín hiệu 12 V biến thiên ±10%. Với điện trở trên 10 kΩ và dung sai ±5% cho cả hai điện trở, điện trở dưới nào giữ đầu vào ATmega328P trên 3,0 V và không quá 5,5 V trong mọi trường hợp?",
             "options": [
-              "6.8 kΩ: nominal 4.86 V is under 5.5 V|||6,8 kΩ: giá trị danh định 4,86 V dưới 5,5 V",
-              "4.7 kΩ: from 3.22 V to 4.51 V in the worst case|||4,7 kΩ: từ 3,22 V tới 4,51 V trong trường hợp xấu nhất",
-              "3.3 kΩ: safest, the pin never sees much voltage|||3,3 kΩ: an toàn nhất, chân không bao giờ chịu nhiều điện áp",
-              "No divider: just put 1 kΩ in series with the pin|||Không chia áp: chỉ cần 1 kΩ nối tiếp với chân"
+              "R2 = 6.8 kΩ|||R2 = 6,8 kΩ",
+              "R2 = 4.7 kΩ|||R2 = 4,7 kΩ",
+              "R2 = 3.3 kΩ|||R2 = 3,3 kΩ",
+              "R2 = 1 kΩ|||R2 = 1 kΩ"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 2.5). Worst case: 12 × 0.9 (Uout = Vin × R2 ÷ (R1 + R2)) with the low-side resistor 5 % under and the top one 5 % over gives 3.22 V (above 3.0 V), and 12 × 1.1 the other way gives 4.51 V (below 5.5 V) (run 01-dap-an, Q8). The tempting answer A checks only the nominal value: with tolerances it reaches 5.66 V, over the limit. C can drop to 2.48 V and not read HIGH. D fails: with a series resistor the pin is still clamped by its protection diode, here with 6.40 mA through the diode. The datasheet only allows a pin voltage from −0.5 V to Vcc + 0.5 V, so a 12 V input breaks that rule; the practical rule is to keep the current through the clamp diodes very small (about 1 mA or less), and 6.40 mA is far above that.|||VI: B đúng (bài 2.5). Trường hợp xấu nhất: 12 × 0,9 (Uout = Vin × R2 ÷ (R1 + R2)) với điện trở dưới thấp hơn 5 % và điện trở trên cao hơn 5 % cho 3,22 V (trên 3,0 V), còn 12 × 1,1 theo chiều ngược lại cho 4,51 V (dưới 5,5 V) (chạy 01-dap-an, Q8). Phương án A hấp dẫn nhất nhưng SAI: nó chỉ kiểm giá trị danh định, còn khi có sai số thì lên tới 5,66 V, vượt giới hạn. C có thể tụt còn 2,48 V và không đọc là HIGH. D hỏng: có điện trở nối tiếp thì chân vẫn bị diode bảo vệ kẹp, ở đây với 6,40 mA chạy qua diode. Datasheet chỉ cho phép điện áp chân từ −0,5 V tới Vcc + 0,5 V, nên đưa 12 V vào là vi phạm; quy tắc thực hành là giữ dòng qua diode kẹp ở mức rất nhỏ (cỡ 1 mA trở xuống), và 6,40 mA vượt xa mức đó."
+            "explanation": "With 4.7 kΩ, the lowest input and opposing tolerances give about 3.22 V. The highest input and reversed tolerances give about 4.51 V, within the specified interval.|||Với 4,7 kΩ, đầu vào thấp nhất và dung sai ngược chiều cho khoảng 3,22 V. Đầu vào cao nhất và dung sai đảo lại cho khoảng 4,51 V, nằm trong khoảng yêu cầu."
           }
         ]
       },

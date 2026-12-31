@@ -8,8 +8,9 @@ import time
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Header, Response, UploadFile
+from fastapi import Depends, FastAPI, Header, Request, Response
 from fastapi.responses import FileResponse
+from starlette.datastructures import UploadFile
 
 from problems import Refusal, install
 from world import parcels, people
@@ -23,7 +24,7 @@ MOST, EACH = 2_000_000, 5
 BODY = MOST + 10_000
 PHOTOS.mkdir(parents=True, exist_ok=True)
 
-app = FastAPI(form_limits={"max_files": 1, "max_fields": 5})
+app = FastAPI()
 install(app, PAGES, BODY)
 goods = parcels()
 drivers = {id for id in people() if id.startswith("D")}
@@ -72,6 +73,21 @@ def my_parcel(code: str, driver: Driver) -> str:
 Parcel = Annotated[str, Depends(my_parcel)]
 
 
+async def the_photo(request: Request, code: Parcel):
+    """⟦Opens the form last of all. With `photo: UploadFile` in the route, FastAPI
+    would open it first, and a broken form would cost no coin.|||Mở form sau cùng.
+    Khai `photo: UploadFile` ở đường thì FastAPI mở nó trước hết, và form hỏng
+    sẽ không tốn đồng xu nào.⟧"""
+    async with request.form(max_files=1, max_fields=5) as form:
+        photo = form.get("photo")
+        if not isinstance(photo, UploadFile):
+            raise Refusal(422, "wrong_form", "one file named photo, please")
+        yield photo
+
+
+Photo = Annotated[UploadFile, Depends(the_photo)]
+
+
 @app.get("/v1/health")
 def health():
     return {"ok": True}
@@ -83,7 +99,7 @@ def health():
     max_body_size=BODY,
     dependencies=[Depends(not_too_often)],
 )
-def upload(code: Parcel, photo: UploadFile, response: Response):
+def upload(code: Parcel, photo: Photo, response: Response):
     if photo.size > MOST:
         raise Refusal(413, "too_large", "two megabytes at most")
     content = photo.file.read()

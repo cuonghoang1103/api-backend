@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/01/2027 — Web — Bài chữ khoá FastAPI có lời giải chạy sai ở vài ca hiếm và nhiều câu nói quá (WEB-154)
+- **Triệu chứng:** một lượt soát chỉ ra 59 chỗ nghi sai. Kiểm từng chỗ thì có lời giải trả sai trong ca hiếm: hai tin kết thúc cho một câu trả lời (7.6), đồng xu không hoàn lại đúng xô (8.4), xoá nhầm bút của người khác (8.6), mười người cùng đặt một báo cáo ra nhiều số (6.2), dữ liệu ghép giữa hai bài lệch tên trường (6.3). Phần còn lại là câu chữ thiếu điều kiện, và vài chỗ bài vốn đã đúng.
+- **Nguyên nhân:** bộ chấm Lab 5 và Lab 8 chưa hỏi những ca đó nên lời giải vẫn đủ điểm (`content/courses/fastapi/_ma/check_lab5.py`, `check_lab8.py`); mẫu của hai bài kế nhau được chạy riêng, chưa ai ghép lại chạy chung.
+- **Cách sửa (commit cùng mục này):** dựng lại từng lỗi bằng mã cũ, sửa rồi chạy lại để lấy kết quả thật; thêm phép kiểm vào hai bộ chấm và đóng lại gói tải `fastapi-tra-don-v1.zip`; sửa câu chữ ở cả tiếng Việt lẫn tiếng Anh.
+- **Ảnh hưởng:** người học làm theo lời giải có thể mang lỗi vào dự án của mình; slug, lessonId, thứ tự bài và đáp án quiz không đổi.
+- **Bài học:** lời giải đủ điểm chỉ đúng tới chỗ bộ chấm đã hỏi. Mỗi lỗi tìm ra sau này phải thành một phép kiểm, và mẫu của hai bài nối nhau phải được ghép lại chạy thử.
+
 ### 01/01/2027 — Web — Mười hai câu tiếng Việt bị đổi chữ "không" thành số 0 (WEB-153)
 - **Triệu chứng:** câu hỏi và lời giảng đọc rất lạ, ví dụ "Backprop có tự sửa trọng số 0?", "có bị vượt hạn mức 0." Có ở Machine Learning, Math for ML và lời giảng PostgreSQL, Spring Boot, System Design.
 - **Nguyên nhân:** bộ đổi số từ chữ sang chữ số coi "không" cuối câu hỏi là số 0; phép kiểm cũ chỉ bắt chiều ngược lại (số 0 bị viết thành "không") và bỏ qua thư mục lời giảng `giang/`.

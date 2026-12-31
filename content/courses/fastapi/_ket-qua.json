@@ -287,7 +287,7 @@
   ]
  },
  "1-7-cham": {
-  "bam": "5c4467b00030c9",
+  "bam": "10c8ddfc6eb9e0",
   "ra": [
    "$ uv run check_lab1.py\n  5  list: 10 lines, nine fields, nothing more\n  5  list: filters, pages, order\n  5  list: refuses what makes no sense\n  5  one parcel with its events\n  5  new parcel: 201, location, fee\n  5  new parcel: both ends of every limit\n  5  new parcel: refuses unknown, missing, broken\n  5  cancel: gone, and stays gone\n  5  cancel: 409 when it is too late\n  5  every refusal has the same form\n  5  422 names the fields, quotes nothing\n  5  labels do not hold up the others\n  5  /openapi.json tells the truth\n65 of 65 points",
    "$ uv run check_lab1.py\n  5  list: 10 lines, nine fields, nothing more\n  5  list: filters, pages, order\n  5  list: refuses what makes no sense\n  5  one parcel with its events\n  5  new parcel: 201, location, fee\n  5  new parcel: both ends of every limit\n  5  new parcel: refuses unknown, missing, broken\n  5  cancel: gone, and stays gone\n  5  cancel: 409 when it is too late\n  5  every refusal has the same form\n  5  422 names the fields, quotes nothing\n  5  labels do not hold up the others\n  5  /openapi.json tells the truth\n65 of 65 points"
@@ -322,10 +322,10 @@
   ]
  },
  "2-1-lab": {
-  "bam": "a3eedd0008b581",
+  "bam": "a9a8f31520dcab",
   "ra": [
-   "$ uv run try_pickup.py\nok      1200000\nok      1200000\nok      50000\nok      7000\nREFUSED Input should be greater than or equal to 0\nREFUSED Input should be less than or equal to 20000000\nREFUSED Input should be a valid integer, unable to parse string as an integer\nok      day=datetime.date(2026, 12, 27) begin=8 end=12 phones=['0900000001']\nREFUSED Value error, on Sundays only until 12\nREFUSED Value error, at least two hours\nok      day=datetime.date(2026, 12, 28) begin=8 end=20 phones=['0900000001']\nREFUSED Value error, the same number twice\nREFUSED List should have at least 1 item after validation, not 0\nREFUSED Input should be greater than or equal to 7",
-   "$ uv run try_pickup.py\nok      1200000\nok      1200000\nok      50000\nok      7000\nREFUSED Input should be greater than or equal to 0\nREFUSED Input should be less than or equal to 20000000\nREFUSED Input should be a valid integer, unable to parse string as an integer\nok      day=datetime.date(2026, 12, 27) begin=8 end=12 phones=['0900000001']\nREFUSED Value error, on Sundays only until 12\nREFUSED Value error, at least two hours\nok      day=datetime.date(2026, 12, 28) begin=8 end=20 phones=['0900000001']\nREFUSED Value error, the same number twice\nREFUSED List should have at least 1 item after validation, not 0\nREFUSED Input should be greater than or equal to 7"
+   "$ uv run try_pickup.py\nok      1200000\nok      1200000\nok      50000\nok      7000\nREFUSED Input should be greater than or equal to 0\nREFUSED Input should be less than or equal to 20000000\nREFUSED Input should be a valid integer, unable to parse string as an integer\nREFUSED Input should be a valid integer, unable to parse string as an integer\nok      day=datetime.date(2026, 12, 27) begin=8 end=12 phones=['0900000001']\nREFUSED Value error, on Sundays only until 12\nREFUSED Value error, at least two hours\nok      day=datetime.date(2026, 12, 28) begin=8 end=20 phones=['0900000001']\nREFUSED Value error, the same number twice\nREFUSED List should have at least 1 item after validation, not 0\nREFUSED Input should be greater than or equal to 7",
+   "$ uv run try_pickup.py\nok      1200000\nok      1200000\nok      50000\nok      7000\nREFUSED Input should be greater than or equal to 0\nREFUSED Input should be less than or equal to 20000000\nREFUSED Input should be a valid integer, unable to parse string as an integer\nREFUSED Input should be a valid integer, unable to parse string as an integer\nok      day=datetime.date(2026, 12, 27) begin=8 end=12 phones=['0900000001']\nREFUSED Value error, on Sundays only until 12\nREFUSED Value error, at least two hours\nok      day=datetime.date(2026, 12, 28) begin=8 end=20 phones=['0900000001']\nREFUSED Value error, the same number twice\nREFUSED List should have at least 1 item after validation, not 0\nREFUSED Input should be greater than or equal to 7"
   ]
  },
  "2-2-bang": {
@@ -434,7 +434,7 @@
   ]
  },
  "2-5-cham": {
-  "bam": "ebb940c8580877",
+  "bam": "b43e8227127889",
   "ra": [
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start",
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start"
@@ -973,7 +973,7 @@
   ]
  },
  "5-6-cham": {
-  "bam": "26f68b6e6c6dd0",
+  "bam": "3bdee48e2e0bf4",
   "ra": [
    "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points",
    "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points"
@@ -987,7 +987,7 @@
   ]
  },
  "6-3-lenh": {
-  "bam": "eb1d22fedc56dd",
+  "bam": "a7e753bf91e48a",
   "ra": [
    "$ uv run start.py\n$ uv run morning.py 2026-12-24\n2026-12-24: 7 letters\n$ uv run morning.py 2026-12-24\n2026-12-24: already done\n$ uv run thrice.py\n2026-12-25: 7 letters\n2026-12-25: already done\n2026-12-25: already done",
    "$ uv run start.py\n$ uv run morning.py 2026-12-24\n2026-12-24: 7 letters\n$ uv run morning.py 2026-12-24\n2026-12-24: already done\n$ uv run thrice.py\n2026-12-25: 7 letters\n2026-12-25: already done\n2026-12-25: already done"
@@ -1001,7 +1001,7 @@
   ]
  },
  "6-3-lab": {
-  "bam": "4ef82aa4486826",
+  "bam": "74721ec2453ea4",
   "ra": [
    "$ uv run try_catch.py\n10 December: [10], jobs in the table: 1 | the very first time\n10 December: [], jobs in the table: 1 | again\n12 December: [11, 12], jobs in the table: 3 | one day was missing\n20 December: [18, 19, 20], jobs in the table: 6 | a week was missing\n23 December: no paper on 2026-12-22, jobs in the table: 7 | 21 works, 22 does not\n23 December: [22, 23], jobs in the table: 9 | the printer has paper again",
    "$ uv run try_catch.py\n10 December: [10], jobs in the table: 1 | the very first time\n10 December: [], jobs in the table: 1 | again\n12 December: [11, 12], jobs in the table: 3 | one day was missing\n20 December: [18, 19, 20], jobs in the table: 6 | a week was missing\n23 December: no paper on 2026-12-22, jobs in the table: 7 | 21 works, 22 does not\n23 December: [22, 23], jobs in the table: 9 | the printer has paper again"
@@ -1022,24 +1022,24 @@
   ]
  },
  "6-4-khoe": {
-  "bam": "9e4bbe9c7f28a7",
+  "bam": "59c3a15b932eb9",
   "ra": [
    "$ uv run health.py\ndead jobs: 3\nthe oldest has been waiting for 0:12:00",
    "$ uv run health.py\ndead jobs: 3\nthe oldest has been waiting for 0:12:00"
   ]
  },
  "6-4-lab": {
-  "bam": "d309485815776d",
+  "bam": "fd62b51d3f9dec",
   "ra": [
    "$ uv run try_better.py\nbusy, bug:    0:busy 1:KeyError 3:sent -> done\nplease wait:  0:busy 10:sent -> done\nnever:        0:busy 1:busy 3:busy 7:busy 15:busy -> dead\nagain:        True False False\nthen:         0:busy 1:sent -> done\nmoved:        0:moved -> dead\nonly today:   0:busy 1:busy 3:busy 7:too late -> dead",
    "$ uv run try_better.py\nbusy, bug:    0:busy 1:KeyError 3:sent -> done\nplease wait:  0:busy 10:sent -> done\nnever:        0:busy 1:busy 3:busy 7:busy 15:busy -> dead\nagain:        True False False\nthen:         0:busy 1:sent -> done\nmoved:        0:moved -> dead\nonly today:   0:busy 1:busy 3:busy 7:too late -> dead"
   ]
  },
  "6-5-cham": {
-  "bam": "40735d0b1b8a69",
+  "bam": "626ab058d7738f",
   "ra": [
-   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 73 calls, lost 0, doubled 0\n65 of 65 points",
-   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 73 calls, lost 0, doubled 0\n65 of 65 points"
+   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 72 calls, lost 0, doubled 0\n65 of 65 points",
+   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 72 calls, lost 0, doubled 0\n65 of 65 points"
   ]
  },
  "6-1-giay": {
@@ -1085,10 +1085,10 @@
   ]
  },
  "6-2-lab": {
-  "bam": "2ad1a78b7fbc3f",
+  "bam": "166b1deb38eca2",
   "ra": [
-   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404",
-   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404"
+   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\nten at once, different numbers: 1\n404",
+   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\nten at once, different numbers: 1\n404"
   ]
  },
  "7-3-chuyen": {
@@ -1134,10 +1134,10 @@
   ]
  },
  "7-4-lab": {
-  "bam": "2542a8f97d5812",
+  "bam": "056995901b7373",
   "ra": [
-   "▸ open the page /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all",
-   "▸ mở trang /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all"
+   "▸ open the page /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\n202, not 200: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all",
+   "▸ mở trang /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\n202, not 200: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all"
   ]
  },
  "7-5-day": {
@@ -1176,7 +1176,7 @@
   ]
  },
  "7-6-cham": {
-  "bam": "27fed9e11da260",
+  "bam": "94eba23a08000a",
   "ra": [
    "$ uv run check_lab7.py\n  5  ask, listen, look\n  5  each word when it is spoken, not at the end\n  5  404 and 422 are real status codes\n  5  the tunnel: gone after word 4, back again\n  5  one tunnel after the other\n  5  much too late, and 204 when there is nothing left\n  5  three screens and a sleeper, one model\n  5  nobody listens: the model stops\n  5  back in time: the model goes on\n  5  the stop button\n  5  busy, silent, cut off\n  5  the model that never ends\n  5  spring cleaning\n       40 left alone, 0 still speaking, 0 remembered\n65 of 65 points",
    "$ uv run check_lab7.py\n  5  ask, listen, look\n  5  each word when it is spoken, not at the end\n  5  404 and 422 are real status codes\n  5  the tunnel: gone after word 4, back again\n  5  one tunnel after the other\n  5  much too late, and 204 when there is nothing left\n  5  three screens and a sleeper, one model\n  5  nobody listens: the model stops\n  5  back in time: the model goes on\n  5  the stop button\n  5  busy, silent, cut off\n  5  the model that never ends\n  5  spring cleaning\n       40 left alone, 0 still speaking, 0 remembered\n65 of 65 points"
@@ -1295,10 +1295,10 @@
   ]
  },
  "8-4-lab": {
-  "bam": "dc31d8b17158b1",
+  "bam": "d9a1fb10322e1d",
   "ra": [
-   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n0 1 pages, the full ones are gone",
-   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n0 1 pages, the full ones are gone"
+   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n[0] a newcomer's coin came back\n0 1 pages, the full ones are gone",
+   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n[0] a newcomer's coin came back\n0 1 pages, the full ones are gone"
   ]
  },
  "8-5-can": {
@@ -1358,7 +1358,7 @@
   ]
  },
  "8-6-dam": {
-  "bam": "400ee6b305c155",
+  "bam": "00caf215f65bc5",
   "ra": [
    "$ uv run herd.py\nplain        50 times counted, answers {7}\nwith_pencil   1 times counted, answers {7}",
    "$ uv run herd.py\nplain        50 times counted, answers {7}\nwith_pencil   1 times counted, answers {7}"
@@ -1372,14 +1372,14 @@
   ]
  },
  "8-6-lab": {
-  "bam": "98fa2e5a886a65",
+  "bam": "3160ff2a15d659",
   "ra": [
-   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'",
-   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'"
+   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\ntheir pencil       stays\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'",
+   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\ntheir pencil       stays\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'"
   ]
  },
  "8-7-cham": {
-  "bam": "19b598fe84abb7",
+  "bam": "7a103891218659",
   "ra": [
    "$ uv run check_lab8.py\n  5  a photo goes up and comes back the same\n  5  eight times the same photo, at once\n  5  five are enough, even in a crowd\n  5  who are you, and is it yours\n  5  what it really is, and what it is called\n  5  two megabytes and not a byte more\n  5  a flood without an announced size\n  5  the line breaks in the middle\n  5  not too often\n  5  one form and one number for all refusals\n  5  thirty at once, and nobody's number is mixed up\n  5  your page may read it, a foreign one not\n  5  the disk breaks, and comes back\n65 of 65 points",
    "$ uv run check_lab8.py\n  5  a photo goes up and comes back the same\n  5  eight times the same photo, at once\n  5  five are enough, even in a crowd\n  5  who are you, and is it yours\n  5  what it really is, and what it is called\n  5  two megabytes and not a byte more\n  5  a flood without an announced size\n  5  the line breaks in the middle\n  5  not too often\n  5  one form and one number for all refusals\n  5  thirty at once, and nobody's number is mixed up\n  5  your page may read it, a foreign one not\n  5  the disk breaks, and comes back\n65 of 65 points"

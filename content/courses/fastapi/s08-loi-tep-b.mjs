@@ -486,7 +486,7 @@ for path in ("/memory", "/shared"):
   ],
   lab: { phut: 80, viec: [
     ['In `buckets.py`, write `Buckets(size, per_second, most=10_000)` with `take(key, now) -> float` as above and `give_back(key, now)`, which puts a coin back in, never over the brim.', 'Trong `buckets.py`, viết `Buckets(size, per_second, most=10_000)` có `take(key, now) -> float` như trên, và `give_back(key, now)` bỏ lại một đồng xu, không bao giờ tràn miệng xô.'],
-    ['It never remembers more than `most` keys. If a new one comes and the notebook is full, first all buckets that have filled up again in the meantime are thrown out (a full one is the same as none). If there is still no room, all newcomers **share** one bucket: tight for them, but nobody who is already in the book notices anything.', 'Nó không bao giờ nhớ quá `most` khoá. Có khoá mới tới mà sổ đã đầy thì trước hết bỏ đi mọi cái xô đã đầy trở lại (xô đầy thì cũng như chưa có). Vẫn không còn chỗ thì mọi người mới tới **dùng chung** một cái xô: chật với họ, nhưng ai đã có tên trong sổ thì không hề hấn gì.'],
+    ['It never remembers more than `most` keys. If a new one comes and the notebook is full, first all buckets that have filled up again in the meantime are thrown out (a full one is the same as none). If there is still no room, all newcomers **share** one bucket: tight for them, but nobody who is already in the book notices anything. A coin taken from the shared bucket also goes back into it.', 'Nó không bao giờ nhớ quá `most` khoá. Có khoá mới tới mà sổ đã đầy thì trước hết bỏ đi mọi cái xô đã đầy trở lại (xô đầy thì cũng như chưa có). Vẫn không còn chỗ thì mọi người mới tới **dùng chung** một cái xô: chật với họ, nhưng ai đã có tên trong sổ thì không hề hấn gì. Đồng xu lấy từ xô chung thì cũng trả về xô chung.'],
     ['In `main.py`: `POST /token` with a form `username`, `password`. Each attempt costs a coin from the bucket “name and address” (5, one new one every 60 seconds) and from the bucket “address” (20, one every 6 seconds). Ask the small bucket first. If one of them is empty: 429 with `Retry-After`, no coin is lost, and the password is not even looked at.', 'Trong `main.py`: `POST /token` với form `username`, `password`. Mỗi lần thử tốn một đồng ở xô “tên và địa chỉ” (5 đồng, 60 giây thêm một) và một đồng ở xô “địa chỉ” (20 đồng, 6 giây thêm một). Hỏi xô nhỏ trước. Xô nào hết thì 429 kèm `Retry-After`, không mất đồng nào, và khỏi nhìn tới mật khẩu.'],
     ['The test turns your clock and counts your looks, so three names are fixed: `clock = time.monotonic`, `looked = []`, and `right(username, password)`, which puts the name into `looked`, sleeps for 0.02 seconds in the place of Argon2, and accepts `pretend-` plus the name.', 'Bài test vặn đồng hồ và đếm số lần bạn nhìn mật khẩu, nên có ba cái tên phải đúng: `clock = time.monotonic`, `looked = []`, và `right(username, password)`: nó ghi tên vào `looked`, ngủ 0,02 giây để đóng vai Argon2, và chỉ nhận `pretend-` cộng với tên.'],
     ['Right password: both coins come back. Why not check first and pay only after a mistake? The test sends 30 guesses **at the same time**; think about what they would all see.', 'Đúng mật khẩu thì trả lại cả hai đồng. Sao không kiểm trước rồi sai mới trừ? Bài test gửi 30 lần đoán **cùng một lúc**; nghĩ xem cả ba mươi sẽ nhìn thấy gì.'],
@@ -519,6 +519,8 @@ class Buckets:
         return 0
 
     def give_back(self, key: str, now: float) -> None:
+        # ⟦no page of its own: this coin came out of the shared bucket|||không có trang riêng: đồng này lấy từ xô dùng chung⟧
+        key = key if key in self.seen else "(newcomers)"
         if key in self.seen:
             self.seen[key] = (min(self.size, self.coins(key, now) + 1), now)
 `, 'main.py': `
@@ -611,6 +613,8 @@ asyncio.run(story())
 small = Buckets(size=2, per_second=0.1, most=4)
 print([small.take(key, 0) for key in "AABCDEFG"], len(small.seen), "pages")
 print([small.take("A", 1), small.take("B", 1)], "for those in the book")
+small.give_back("G", 1)
+print([small.take("G", 1)], "a newcomer's coin came back")
 print(small.take("X", 30), len(small.seen), "pages, the full ones are gone")
 ` }, lenh: 'uv run guess.py' })] },
   tu: [['rate limit', 'How often somebody may ask within a time.', 'Trong một khoảng thời gian, một người được hỏi bao nhiêu lần.', 'giới hạn tần suất'], ['token bucket', 'Coins that drop in steadily; each request costs one.', 'Đồng xu rơi vào đều đều; mỗi yêu cầu tốn một đồng.', 'xô token'], ['429 Too Many Requests', 'Come back later; `Retry-After` says when.', 'Lát nữa quay lại; `Retry-After` nói khi nào.'], ['reverse proxy', 'The server in front that takes requests and passes them on.', 'Máy chủ đứng trước, nhận yêu cầu rồi chuyển vào trong.', 'proxy ngược']],

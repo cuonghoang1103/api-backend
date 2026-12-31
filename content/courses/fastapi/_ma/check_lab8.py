@@ -414,6 +414,12 @@ def not_too_often():
     need(
         codes[429] >= 4, f"after one pause everything is open again: {dict(codes)}"
     )
+    two = {"files": [("photo", ("a.jpg", picture(100)))] * 2}
+    path = f"/v1/parcels/{MINE['D01'][0]}/photos"
+    for _ in range(LIMIT + 5):
+        HOUSE.ask("POST", path, "D01", **two)
+    codes = Counter(knock("D01").status_code for _ in range(3))
+    need(codes[429] >= 1, f"{LIMIT + 5} forms with two photos cost nothing")
 
 
 def one_form_for_all():

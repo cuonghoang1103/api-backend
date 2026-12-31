@@ -45,10 +45,10 @@ export default {
         "explanation": "C multiplies ten minutes by the size ratio of ten. A assumes no increase. B and D use sizes as durations. The estimate still needs a larger test.|||C nhân mười phút với tỉ lệ kích thước bằng mười. A coi thời gian giữ nguyên. B và D lấy dung lượng làm thời gian. Vẫn cần thử ở kích thước lớn hơn."
     },
     {
-        "question": "A base backup predates a booking. The booking committed before the mistaken delete. Which evidence best shows recovery reached the intended point?|||Bản nền có trước một lượt đặt. Lượt ấy xác nhận trước khi xoá nhầm. Bằng chứng nào cho thấy đã tới mốc cần thiết?",
+        "question": "A booking committed after the base backup and before a mistaken deletion. Which observation confirms that the recovered database includes that booking?|||Một lượt đặt được xác nhận sau bản nền và trước lúc xoá nhầm. Bằng chứng nào xác nhận dữ liệu phục hồi có lượt đặt ấy?",
         "options": [
-            "The file exists.|||Tệp còn đó.",
-            "The booking is present after recovery.|||Lượt đặt còn sau phục hồi.",
+            "The backup file exists at the destination.|||Tệp sao lưu có mặt ở nơi nhận.",
+            "The recovered store contains the confirmed booking.|||Kho phục hồi còn lượt đặt đã xác nhận.",
             "The primary is offline.|||Máy chính đã tắt.",
             "The command started.|||Lệnh đã chạy."
         ],
@@ -59,10 +59,10 @@ export default {
     {
         "question": "The most recent WAL file is present but a required segment in the middle is missing. What should you do?|||Tệp WAL cuối còn nguyên nhưng thiếu đoạn cần thiết ở giữa. Làm gì?",
         "options": [
-            "Skip the gap.|||Bỏ qua khoảng thiếu.",
+            "Skip the missing segment and apply the final WAL file directly.|||Bỏ qua đoạn thiếu rồi áp dụng thẳng tệp WAL cuối cùng.",
             "Rename the newest file.|||Đổi tên tệp mới nhất.",
             "Report the target as reached.|||Báo đã tới mốc.",
-            "Find the missing segment or a different recovery path.|||Tìm đoạn thiếu hoặc đường phục hồi khác."
+            "Find the missing segment or another recovery path.|||Tìm đoạn thiếu hoặc cách phục hồi khác."
         ],
         "correctIndex": 3,
         "points": 1,
@@ -83,10 +83,10 @@ export default {
     {
         "question": "Two sites each handle 400 requests per second. One fails. The survivor can handle 500. How many additional requests accumulate in ten seconds at the same demand?|||Hai nơi mỗi nơi nhận 400 lượt mỗi giây. Một nơi hỏng. Nơi còn lại chịu 500. Giữ nhu cầu cũ thì mười giây tồn thêm bao nhiêu lượt?",
         "options": [
-            "3,000",
+            "3,000|||3.000",
             "500",
-            "4,000",
-            "8,000"
+            "4,000|||4.000",
+            "8,000|||8.000"
         ],
         "correctIndex": 0,
         "points": 1,
@@ -96,8 +96,8 @@ export default {
         "question": "A dump restores with no error. The expected count matches, but a known booking is missing. What is the safest conclusion?|||Tệp phục hồi không lỗi. Số dòng khớp nhưng thiếu lượt đặt đã biết. Kết luận nào an toàn?",
         "options": [
             "The file is complete.|||Tệp đã đủ.",
-            "The application is ready.|||Ứng dụng sẵn sàng.",
-            "The data check failed.|||Phép kiểm dữ liệu trượt.",
+            "The service is ready because the row counts match.|||Có thể mở dịch vụ vì số dòng đã khớp.",
+            "Data validation failed.|||Kiểm dữ liệu trượt.",
             "The account must be deleted.|||Phải xoá tài khoản."
         ],
         "correctIndex": 2,
@@ -109,8 +109,8 @@ export default {
         "options": [
             "Read a cached page.|||Đọc trang đã lưu.",
             "Check disk size.|||Xem dung lượng đĩa.",
-            "Reuse an existing session.|||Dùng phiên cũ.",
-            "Sign in with a fresh session during isolation.|||Đăng nhập mới lúc cô lập."
+            "Use an existing session that was authenticated before isolation.|||Dùng phiên đã xác thực từ trước khi cô lập vùng.",
+            "Sign in during isolation.|||Đăng nhập mới lúc cô lập."
         ],
         "correctIndex": 3,
         "points": 1,

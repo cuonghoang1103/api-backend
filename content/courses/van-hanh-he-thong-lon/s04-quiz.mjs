@@ -25,7 +25,7 @@ export default {
         question: "Only western bookings fail. A supplier changed the western route at 09:00. An internal change at 09:01 affected only the east. What is the most informative next test?|||Chỉ phía tây đặt phòng lỗi. Nhà cung cấp đổi đường phía tây lúc 09:00. Thay đổi nội bộ lúc 09:01 chỉ tác động phía đông. Phép thử nào cho nhiều thông tin nhất?",
         options: [
           "Undo the latest internal change.|||Lùi thay đổi nội bộ mới nhất.",
-          "Repeat a western test through the old route.|||Thử lại phía tây qua đường cũ.",
+          "Test the old western route.|||Thử lại phía tây qua đường cũ.",
           "Restart every application process.|||Khởi động lại mọi tiến trình ứng dụng.",
           "Wait for a new supplier notice.|||Đợi thông báo mới của nhà cung cấp.",
         ],
@@ -64,9 +64,9 @@ export default {
         question: "The new build has six bad outcomes in 1,000 completed bookings after ten minutes. The reference failure rate is 0.2%. The minimum SLI is 99% and the allowed difference is 0.5 percentage points. What does the rule say?|||Bản mới có sáu lượt xấu trong 1.000 lượt hoàn tất sau mười phút. Mốc lỗi là 0,2%. SLI tối thiểu 99%, chênh lệch cho phép 0,5 điểm phần trăm. Luật cho kết quả gì?",
         options: [
           "Stop because the SLI is below target.|||Dừng vì SLI dưới mục tiêu.",
-          "Advance because both tests pass.|||Mở rộng vì đạt cả hai điều kiện.",
+          "Advance. Both tests pass.|||Mở rộng vì đạt cả hai ngưỡng.",
           "Wait because there are fewer than 500 calls.|||Chờ vì chưa đủ 500 lượt.",
-          "Stop because the difference is 0.6 points.|||Dừng vì chênh 0,6 điểm.",
+          "Stop because the difference is 0.6 percentage points.|||Dừng vì mức chênh là 0,6 điểm phần trăm.",
         ],
         correctIndex: 1, points: 1,
         explanation: "B follows from 0.6% failures, 99.4% good outcomes and a difference of 0.4 points. A misreads the SLI. C miscounts the sample. D uses the failure rate as the difference.|||B đúng vì lỗi 0,6%, lượt tốt 99,4% và chênh 0,4 điểm. A đọc sai SLI. C đếm sai mẫu. D lấy tỉ lệ lỗi làm chênh lệch.",
@@ -83,7 +83,7 @@ export default {
         explanation: "D satisfies the command's requirement. A changes waiting time. B changes capacity. C still leaves the command inside the transaction.|||D đúng yêu cầu của lệnh. A đổi thời gian đợi. B đổi sức xử lý. C vẫn để lệnh trong giao dịch.",
       },
       {
-        question: "A batch with SKIP LOCKED returns zero rows while another writer is active. What is the next check?|||Lô dùng SKIP LOCKED trả không dòng nào khi bên ghi khác còn chạy. Nên kiểm gì tiếp?",
+        question: "A batch with SKIP LOCKED returns zero rows while another writer is active. Which check can reveal unfinished backfill work?|||Lô dùng SKIP LOCKED trả không dòng nào khi bên ghi khác còn chạy. Phép kiểm nào phát hiện việc lấp dữ liệu còn dở?",
         options: [
           "Count rows still missing the value.|||Đếm dòng còn thiếu giá trị.",
           "Remove the old read path now.|||Bỏ ngay đường đọc cũ.",
@@ -94,7 +94,7 @@ export default {
         explanation: "A can reveal skipped work. B assumes completion too early. C and D cannot establish whether the data is complete.|||A có thể tìm ra việc bị bỏ qua. B kết luận xong quá sớm. C và D không xác minh được dữ liệu đã đủ.",
       },
       {
-        question: "Revision 8 is active and harmful. Revision 7 had the right limit. The receiver rejects older revisions. What should you publish?|||Bản 8 đang chạy và gây lỗi. Bản 7 có giới hạn đúng. Bên nhận từ chối bản cũ. Bạn phát gì?",
+        question: "Revision 8 is active and harmful. Revision 7 had the correct limit. The receiver accepts only strictly increasing revision numbers. What should you publish?|||Bản 8 đang gây lỗi. Bản 7 có giới hạn đúng. Bên nhận chỉ chấp nhận số phiên bản lớn hơn bản đang dùng. Bạn phát gì?",
         options: [
           "Revision 7 unchanged.|||Bản 7 nguyên vẹn.",
           "Revision 8 with a different value.|||Bản 8 với giá trị khác.",

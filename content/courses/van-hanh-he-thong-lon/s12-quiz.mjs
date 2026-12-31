@@ -25,8 +25,8 @@ export default {
         "question": "A spare console uses the same directory as the primary. What is the best rehearsal?|||Bảng dự phòng dùng chung danh bạ với bảng chính. Nên diễn tập thế nào?",
         "options": [
           "Count console addresses|||Đếm địa chỉ",
-          "Test a read with the directory unavailable|||Thử đọc khi mất danh bạ",
-          "Restart the browser|||Mở lại trình duyệt",
+          "Try a read during directory loss|||Thử đọc khi mất danh bạ",
+          "Open both consoles in a fresh browser session while the directory is healthy|||Mở cả hai bảng trong phiên trình duyệt mới khi danh bạ còn hoạt động",
           "Review cache size|||Xem kích thước bộ nhớ đệm"
         ],
         "correctIndex": 1,
@@ -46,7 +46,7 @@ export default {
         "explanation": "The concrete comparison needed a value the reader did not have.|||Phép so giá trị cụ thể cần đầu vào mà bộ đọc thiếu."
       },
       {
-        "question": "Four of five machines report healthy starts. What should the release controller do?|||Bốn trong năm máy báo khởi động tốt. Bộ điều khiển nên làm gì?",
+        "question": "Four of five machines report healthy starts. The fifth has not reported. What should the release controller do?|||Bốn trong năm máy báo khởi động tốt. Máy thứ năm chưa báo kết quả. Bộ điều khiển phát hành nên làm gì?",
         "options": [
           "Hold the next batch and investigate|||Giữ đợt sau và tìm hiểu",
           "Ignore the silent machine|||Bỏ qua máy im lặng",
@@ -72,10 +72,10 @@ export default {
       {
         "question": "A delayed writer already checked its version. What protects the current state?|||Bên ghi chậm đã kiểm phiên bản. Cách nào bảo vệ trạng thái hiện tại?",
         "options": [
-          "More workers|||Thêm tiến trình",
+          "More writers to finish publishing sooner|||Thêm bên ghi để phát xong sớm hơn",
           "A faster cleanup|||Dọn nhanh hơn",
           "A longer delay|||Đợi lâu hơn",
-          "A version condition at the write|||Điều kiện phiên bản lúc ghi"
+          "A version condition at the write|||Kiểm phiên bản lúc ghi"
         ],
         "correctIndex": 3,
         "points": 1,
@@ -84,7 +84,7 @@ export default {
       {
         "question": "A backup file arrived today. What demonstrates that it meets the recovery target?|||Tệp sao lưu vừa tới hôm nay. Điều gì chứng minh đạt mục tiêu phục hồi?",
         "options": [
-          "A successful upload|||Tải lên thành công",
+          "An upload completed within the backup window|||Tải lên thành công trong giờ sao lưu",
           "A timed restore with data checks|||Phục hồi có bấm giờ và kiểm dữ liệu",
           "A green scheduler|||Bộ lập lịch báo xanh",
           "A recent filename|||Tên tệp mới"
@@ -94,7 +94,7 @@ export default {
         "explanation": "Verify the age of the recovered data and the elapsed recovery time.|||Kiểm tuổi dữ liệu phục hồi được và thời gian phục hồi thực tế."
       },
       {
-        "question": "Ninety callers need one page and ten need another while both reads overlap. How many storage calls does the sharing fixture make?|||Chín mươi người cần một trang, mười người cần trang khác trong lúc cả hai lượt đọc đang chạy. Lab gom gửi bao nhiêu lượt xuống kho?",
+        "question": "Ninety callers need one page and ten need another. All requests for each page overlap on one instance and share the same permissions. How many storage calls does the coalescing fixture make?|||Chín mươi người cần một trang, mười người cần trang khác. Mỗi nhóm gọi đồng thời trên cùng tiến trình và có cùng quyền. Lab gom gửi bao nhiêu lượt xuống kho?",
         "options": [
           "100",
           "90",

@@ -47,9 +47,9 @@ export default {
     {
         "question": "An old writer can restart automatically. What should precede promotion?|||Máy ghi cũ có thể tự khởi động lại. Trước khi thăng cấp cần gì?",
         "options": [
-            "A verified persistent fence|||Rào chắn bền vững đã kiểm",
+            "Fence the old writer.|||Chặn máy ghi cũ.",
             "A new application build|||Bản ứng dụng mới",
-            "A DNS update alone|||Chỉ đổi DNS",
+            "Change DNS and wait for the old address to expire.|||Đổi DNS rồi đợi địa chỉ cũ hết hạn lưu.",
             "A larger cache|||Bộ đệm lớn hơn"
         ],
         "correctIndex": 0,
@@ -81,12 +81,12 @@ export default {
         "explanation": "B is 7 × 4 × 6. A omits the new machines, C omits the process count and D counts processes only.|||B bằng 7 × 4 × 6. A bỏ máy mới, C bỏ số tiến trình, D chỉ đếm tiến trình."
     },
     {
-        "question": "A session has an open transaction and no running statement. What should you do first?|||Phiên còn giao dịch mở nhưng không chạy câu nào. Làm gì trước?",
+        "question": "A session is idle in a transaction and blocking other requests. What should you do before intervening?|||Một phiên đang rảnh trong giao dịch và chặn các lượt khác. Trước khi can thiệp, bạn nên làm gì?",
         "options": [
             "Cancel a random query|||Huỷ câu bất kỳ",
-            "Restart all clients|||Khởi động lại mọi khách",
+            "Restart every client sharing the pool.|||Khởi động lại mọi ứng dụng dùng chung nhóm.",
             "Raise pool limits|||Tăng trần nhóm",
-            "Check the owner and blockers|||Kiểm người phụ trách và bên bị chặn"
+            "Check the owner and blocked sessions.|||Kiểm người phụ trách và các phiên bị chặn."
         ],
         "correctIndex": 3,
         "points": 1,

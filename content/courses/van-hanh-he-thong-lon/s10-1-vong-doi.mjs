@@ -110,7 +110,7 @@ Python          3.10  01/10/2026</code></pre>
                    giờ thử lại             cho bản cũ nghỉ</code></pre>
 <p>Hỗ trợ dài hạn (long-term support, LTS) chỉ nhánh phát hành có chính sách hỗ trợ xác định. Chỉ thấy chữ LTS thì chưa đủ để lên lịch. Xem ngày và loại hỗ trợ. Với Ubuntu, hỗ trợ tiêu chuẩn và bảo trì mở rộng tuỳ chọn là hai cam kết khác nhau.</p>
 <h3>Bảng tra sáng 31/12/2026</h3>
-<p>Các ngày dưới đây do người biên soạn tra trên endoflife.date sáng 31/12/2026. Đây là ảnh chụp tại thời điểm ấy. Trước khi quyết định, tra lại lịch chính thức của dự án hoặc nhà cung cấp vì ngày có thể đổi. Các mốc ghi theo ngày, tháng, năm.</p>
+<p>Các mốc dưới đây lấy từ endoflife.date sáng 31/12/2026. Đây là ảnh chụp tại thời điểm ấy. Trước khi quyết định, tra lại lịch chính thức của dự án hoặc nhà cung cấp vì ngày có thể đổi. Các mốc ghi theo ngày, tháng, năm.</p>
 <pre><code class="language-text">Node.js         20  30/04/2026     22  30/04/2027
                 24  30/04/2028     25  01/06/2026
                 26  30/04/2029

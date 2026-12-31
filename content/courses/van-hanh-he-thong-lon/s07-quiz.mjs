@@ -23,7 +23,7 @@ export default {
     {
         "question": "A log contains an address copied from a booking note. What should the map include?|||Nhật ký có địa chỉ chép từ ghi chú đặt phòng. Bản đồ cần ghi gì?",
         "options": [
-            "Only the account table|||Chỉ bảng tài khoản",
+            "Only the account table and its authorised readers|||Chỉ bảng tài khoản và người được phép đọc bảng ấy",
             "The log, reader and retention period|||Nhật ký, người đọc và hạn lưu",
             "Only the form|||Chỉ biểu mẫu",
             "A count of servers|||Số máy"
@@ -36,16 +36,16 @@ export default {
         "question": "A logical dump contains plaintext contact data although the disk is encrypted. Why?|||Tệp xuất logic có địa chỉ dạng rõ dù đĩa đã mã hoá. Vì sao?",
         "options": [
             "TLS failed.|||TLS hỏng.",
-            "The disk key must have leaked.|||Chắc chắn lộ khoá đĩa.",
-            "The database reads the mounted storage.|||Cơ sở dữ liệu đọc được đĩa đang gắn.",
+            "A clear address in the export proves the disk key was leaked.|||Địa chỉ dạng rõ trong bản xuất chứng minh khoá đĩa đã bị lộ.",
+            "The database can read the mounted disk.|||Máy chủ đọc được ổ đã gắn.",
             "The file must be corrupt.|||Tệp chắc chắn hỏng."
         ],
         "correctIndex": 2,
         "points": 1,
-        "explanation": "C explains the readable export. A concerns transport. B and D assume failures without evidence.|||C giải thích bản xuất đọc được. A liên quan đường truyền. B và D giả định sự cố chưa có bằng chứng."
+        "explanation": "Disk encryption protects stored bytes. The database can read the mounted disk and export values in plain text. A concerns transport, B assumes a key leak and D assumes corruption.|||Mã hoá ổ bảo vệ dữ liệu lưu trên ổ. Cơ sở dữ liệu đọc được ổ đã gắn và có thể xuất giá trị dạng rõ. A nói về đường truyền. B tự suy ra lộ khoá, D tự suy ra tệp hỏng."
     },
     {
-        "question": "A credential appears in a log. What should the operator do first?|||Thông tin đăng nhập xuất hiện trong nhật ký. Người trực nên làm gì trước?",
+        "question": "A credential appears in a log. Which action immediately limits further use of that credential?|||Thông tin đăng nhập xuất hiện trong nhật ký. Thao tác nào chặn ngay việc tiếp tục dùng thông tin ấy?",
         "options": [
             "Revoke the exposed credential.|||Thu hồi thông tin đã lộ.",
             "Rename the log.|||Đổi tên nhật ký.",
@@ -57,7 +57,7 @@ export default {
         "explanation": "A limits further use. B and C leave the credential usable. D creates another copy.|||A hạn chế việc dùng tiếp. B và C để thông tin còn dùng được. D tạo thêm bản sao."
     },
     {
-        "question": "The application role can read all bookings. Which test checks the new row policy?|||Vai ứng dụng đọc được mọi lượt đặt. Phép thử nào kiểm chính sách dòng mới?",
+        "question": "An application role can read all bookings. A new row policy should restrict each student to their own bookings. Which test exercises that rule?|||Vai ứng dụng đọc được mọi lượt đặt. Chính sách mới chỉ cho sinh viên xem lượt đặt của mình. Phép thử nào kiểm đúng quy tắc ấy?",
         "options": [
             "Count machines.|||Đếm máy.",
             "Test only as owner.|||Chỉ thử bằng chủ bảng.",
@@ -69,7 +69,7 @@ export default {
         "explanation": "D exercises the scope. A and C test different controls. B can bypass the policy.|||D thử phạm vi quyền. A và C kiểm phần khác. B có thể bỏ qua chính sách."
     },
     {
-        "question": "A deletion requires a processor. What are the response and normal completion limits under Decree 356 Article 5?|||Xoá qua bên xử lý. Theo Điều 5 Nghị định 356, hạn phản hồi và hạn thực hiện thông thường là gì?",
+        "question": "A valid deletion request must go through a processor. Under Article 5 of Decree 356, what are the response and completion deadlines without an extension?|||Yêu cầu xoá hợp lệ phải qua bên xử lý. Theo Điều 5 Nghị định 356, hạn phản hồi và hạn thực hiện khi chưa gia hạn là bao lâu?",
         "options": [
             "2 working days and 30 days|||2 ngày làm việc và 30 ngày",
             "2 days and 20 days|||2 ngày và 20 ngày",
@@ -93,12 +93,12 @@ export default {
         "explanation": "C adds 72 hours to discovery. A and B exceed the period. D uses the wrong trigger.|||C cộng 72 giờ từ lúc phát hiện. A và B quá hạn. D dùng sai mốc."
     },
     {
-        "question": "A startup directly processes sensitive personal data. Can it rely on the small enterprise exception in Article 38?|||Doanh nghiệp khởi nghiệp trực tiếp xử lý dữ liệu cá nhân nhạy cảm. Có dùng được ngoại lệ Điều 38 không?",
+        "question": "A startup processes sensitive personal data. Can it use the Article 38 exemptions for small businesses and startups?|||Doanh nghiệp khởi nghiệp xử lý dữ liệu cá nhân nhạy cảm. Có được hưởng miễn trừ dành cho doanh nghiệp nhỏ và khởi nghiệp theo Điều 38 không?",
         "options": [
             "Yes, for every duty.|||Có, cho mọi nghĩa vụ.",
-            "No, this activity is excluded.|||Không, hoạt động này bị loại trừ.",
+            "No, sensitive data is excluded.|||Không, dữ liệu nhạy cảm bị loại trừ.",
             "Only for breach reporting.|||Chỉ khi báo vi phạm.",
-            "Yes, if the table is small.|||Có nếu bảng nhỏ."
+            "Yes, if the number of data subjects is below the threshold.|||Có nếu số chủ thể dữ liệu còn dưới ngưỡng quy định."
         ],
         "correctIndex": 1,
         "points": 1,
@@ -109,8 +109,8 @@ export default {
         "options": [
             "Resume all reminders.|||Gửi lại mọi thư nhắc.",
             "Delete the audit history.|||Xoá lịch sử kiểm toán.",
-            "Assume the account is new.|||Coi là tài khoản mới.",
-            "Reapply approved decisions and verify the result.|||Áp dụng lại quyết định đã duyệt rồi kiểm."
+            "Treat the restored account as a new registration and wait for another deletion request.|||Coi tài khoản phục hồi là đăng ký mới rồi đợi người dùng gửi yêu cầu xoá lần nữa.",
+            "Reapply approved deletions and verify.|||Xoá lại theo quyết định đã duyệt rồi kiểm."
         ],
         "correctIndex": 3,
         "points": 1,

@@ -135,7 +135,7 @@ for (const slo of [99.0, 99.5, 99.9, 99.95, 99.99]) {
   );
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — deterministic calculation, your machine will print the exact same numbers with default parameters):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1 — deterministic calculation, your machine will print the exact same numbers with default parameters):</p>
 <div class="out">=== PHAN 1: BANG QUY DOI SO 9 SANG DONG HO VAN HANH ===
 SLO (%)  | Moi ngay      | Moi tuan          | 30 ngay (thang)       | 365 ngay (nam)         | Nam nhuan 366 ngay
 ----------------------------------------------------------------------------------------------------------------------
@@ -427,7 +427,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1, one run — timing-sensitive counts will vary slightly on your machine):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1, one run — timing-sensitive counts will vary slightly on your machine):</p>
 <div class="out">=== PHAN 1: DO THAT TREN 127.0.0.1 (app-A sap 2000ms giua tai ~50 req/s) ===
 --- A. 1 may chu don (Single instance — khong du phong) ---
   Tong request: 196 | 200 OK: 103 | Loi 502/503: 93 | Loi mang: 0
@@ -452,7 +452,7 @@ Nhung neu moi thang xay ra 4 lan chuyen du phong (failover):
 
 <p><strong>How operators actually measure failover time:</strong> Do not trust a datasheet or architecture diagram on paper — measure failover time through a <strong>timed drill</strong>: deliberately kill one live node (or trigger a controlled primary switchover) while traffic is flowing, then read your proxy/load-balancer logs from the timestamp of the first failed request (<code>502</code>/<code>503</code>/timeout) until traffic returns cleanly to <code>200</code> (just like <code>firstErrAt</code> and <code>lastErrAt</code> computed <code>errWindowMs</code> in Demo 2). Only that live measurement is a valid basis for claiming a number of nines, because paper calculations alone are never enough.</p>
 
-<p><strong>Crucial safety note on passive retry:</strong> In Demo 2, our proxy retried <code>GET /api/rooms</code> immediately on <code>app-B</code>. In production, automatic proxy retry is safe <strong>only for idempotent requests</strong> (<code>GET</code>, <code>HEAD</code>, or <code>PUT</code>/<code>POST</code> protected by an <code>Idempotency-Key</code>). Never configure a load balancer to blindly retry non-idempotent <code>POST /api/payments</code> on a socket timeout — the first server may have already charged the card right before dropping the connection! In real nginx, you explicitly control this using <code>proxy_next_upstream</code> (reference config below — <em>not executed in this lesson because nginx is not installed on the authoring machine; the exact passive ejection and failover behavior ran live in Demo 2 above</em>):</p>
+<p><strong>Crucial safety note on passive retry:</strong> In Demo 2, our proxy retried <code>GET /api/rooms</code> immediately on <code>app-B</code>. In production, automatic proxy retry is safe <strong>only for idempotent requests</strong> (<code>GET</code>, <code>HEAD</code>, or <code>PUT</code>/<code>POST</code> protected by an <code>Idempotency-Key</code>). Never configure a load balancer to blindly retry non-idempotent <code>POST /api/payments</code> on a socket timeout — the first server may have already charged the card right before dropping the connection! In real nginx, you explicitly control this using <code>proxy_next_upstream</code> (reference config below — <em>requires nginx for verification; the exact passive ejection and failover behavior ran live in Demo 2 above</em>):</p>
 
 <pre><code class="language-text"># Reference nginx upstream config (not executed here — requires nginx;
 # equivalent passive ejection &amp; failover ran live in Demo 2 above)
@@ -648,7 +648,7 @@ for (let i = 1; i &lt; rows.length; i++) {
 console.log('&#92;nNhan xet: tu 99.9% len 99.99%, tien NGUOI + QUY TRINH chiem phan lon hoa don;');
 console.log('tu 99.99% len 99.999%, gia mua 1 phut uptime tang vot hang chuc lan!');</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — deterministic calculation):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1 — deterministic calculation):</p>
 <div class="out">=== UOC TINH TCO HANG THANG THEO TUNG BAC SO 9 (GIA DINH THAM KHAO) ===
 Gia dinh: chi phi 1 ky su = $2000/thang | thiet hai khi sap = $50/phut
 Bac SLO                | Hong/30d  | Ha tang/th | Van hanh (FTE) | Tong TCO/th | Vong truc | Tong/nam
@@ -768,7 +768,7 @@ for (const j of JOURNEYS) {
   console.log(&#96;   =&gt; DE XUAT TOI UU: &#36;{best.slo}% (Tong chi phi kinh te uoc tinh: $&#36;{best.totalEconUsd}/thang | &#36;{j.peakMultiplierNote})&#92;n&#96;);
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — deterministic calculation):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1 — deterministic calculation):</p>
 <div class="out">=== QUYET DINH CHON SO 9 DUNG: LABFLOW vs CONG THANH TOAN (GIAM TONG CHI PHI = VAN HANH + THIET HAI) ===
 
 &gt;&gt; LabFlow · Dat phong lab (Tier 0)
@@ -1029,7 +1029,7 @@ for (const slo of [99.0, 99.5, 99.9, 99.95, 99.99]) {
   );
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — phép tính tất định, máy bạn sẽ in đúng từng chữ số với giá trị mặc định):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — phép tính tất định, máy bạn sẽ in đúng từng chữ số với giá trị mặc định):</p>
 <div class="out">=== PHAN 1: BANG QUY DOI SO 9 SANG DONG HO VAN HANH ===
 SLO (%)  | Moi ngay      | Moi tuan          | 30 ngay (thang)       | 365 ngay (nam)         | Nam nhuan 366 ngay
 ----------------------------------------------------------------------------------------------------------------------
@@ -1321,7 +1321,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1, một lần chạy — số liệu phụ thuộc thời gian chạy có thể lệch nhẹ trên máy bạn):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1, một lần chạy — số liệu phụ thuộc thời gian chạy có thể lệch nhẹ trên máy bạn):</p>
 <div class="out">=== PHAN 1: DO THAT TREN 127.0.0.1 (app-A sap 2000ms giua tai ~50 req/s) ===
 --- A. 1 may chu don (Single instance — khong du phong) ---
   Tong request: 196 | 200 OK: 103 | Loi 502/503: 93 | Loi mang: 0
@@ -1346,7 +1346,7 @@ Nhung neu moi thang xay ra 4 lan chuyen du phong (failover):
 
 <p><strong>Người vận hành đo thời gian chuyển dự phòng bằng gì?</strong> Không ai đoán độ trễ failover từ tài liệu quảng cáo trên giấy — mà phải đo bằng <strong>bài diễn tập có bấm giờ</strong>: chủ động giết một nút (hoặc kích hoạt chuyển máy chính CSDL có kiểm soát) ngay khi đang có tải, rồi đọc trực tiếp trong log của proxy/load balancer từ thời điểm phát hiện lỗi đầu tiên (<code>502</code>/<code>503</code>/timeout) cho tới khi lưu lượng trả xanh <code>200</code> trở lại hoàn toàn (đúng như cách <code>firstErrAt</code> và <code>lastErrAt</code> đo <code>errWindowMs</code> trong Demo 2). Chỉ số đo thật đó mới là cơ sở để tuyên bố một con số 9, vì con số tính trên giấy chưa bao giờ là đủ.</p>
 
-<p><strong>Lưu ý an toàn sống còn về passive retry (thử lại tự động ở proxy):</strong> Trong Demo 2, proxy tự thử lại <code>GET /api/rooms</code> sang <code>app-B</code>. Trên production, tự động thử lại ở tầng proxy CHỈ an toàn cho <strong>request luỹ đẳng (idempotent — gọi nhiều lần kết quả như một)</strong> như <code>GET</code>, <code>HEAD</code>, hoặc <code>PUT</code>/<code>POST</code> có khoá chống trùng <code>Idempotency-Key</code>. Tuyệt đối không cấu hình load balancer thử lại mù quáng lệnh <code>POST /api/payments</code> khi timeout — máy đầu có thể đã trừ tiền xong rồi mới đứt mạng! Trên nginx thật, bạn khống chế rõ bằng <code>proxy_next_upstream</code> (đoạn cấu hình tham khảo dưới đây <em>không chạy trực tiếp trong bài vì máy soạn không cài nginx; hành vi loại nút và chuyển dự phòng tương đương đã chạy thật ở Demo 2 phía trên</em>):</p>
+<p><strong>Lưu ý an toàn sống còn về passive retry (thử lại tự động ở proxy):</strong> Trong Demo 2, proxy tự thử lại <code>GET /api/rooms</code> sang <code>app-B</code>. Trên production, tự động thử lại ở tầng proxy CHỈ an toàn cho <strong>request luỹ đẳng (idempotent — gọi nhiều lần kết quả như một)</strong> như <code>GET</code>, <code>HEAD</code>, hoặc <code>PUT</code>/<code>POST</code> có khoá chống trùng <code>Idempotency-Key</code>. Tuyệt đối không cấu hình load balancer thử lại mù quáng lệnh <code>POST /api/payments</code> khi timeout — máy đầu có thể đã trừ tiền xong rồi mới đứt mạng! Trên nginx thật, bạn khống chế rõ bằng <code>proxy_next_upstream</code> (đoạn cấu hình tham khảo dưới đây <em>không chạy trực tiếp trong bài vì cần cài nginx; hành vi loại nút và chuyển dự phòng tương đương đã chạy thật ở Demo 2 phía trên</em>):</p>
 
 <pre><code class="language-text"># Cấu hình nginx upstream tham khảo (không chạy trong bài — cần nginx;
 # hành vi loại nút hỏng tức thì và failover tương đương đã chạy thật ở Demo 2 phía trên)
@@ -1544,7 +1544,7 @@ for (let i = 1; i &lt; rows.length; i++) {
 console.log('&#92;nNhan xet: tu 99.9% len 99.99%, tien NGUOI + QUY TRINH chiem phan lon hoa don;');
 console.log('tu 99.99% len 99.999%, gia mua 1 phut uptime tang vot hang chuc lan!');</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — phép tính tất định):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — phép tính tất định):</p>
 <div class="out">=== UOC TINH TCO HANG THANG THEO TUNG BAC SO 9 (GIA DINH THAM KHAO) ===
 Gia dinh: chi phi 1 ky su = $2000/thang | thiet hai khi sap = $50/phut
 Bac SLO                | Hong/30d  | Ha tang/th | Van hanh (FTE) | Tong TCO/th | Vong truc | Tong/nam
@@ -1664,7 +1664,7 @@ for (const j of JOURNEYS) {
   console.log(&#96;   =&gt; DE XUAT TOI UU: &#36;{best.slo}% (Tong chi phi kinh te uoc tinh: $&#36;{best.totalEconUsd}/thang | &#36;{j.peakMultiplierNote})&#92;n&#96;);
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — phép tính tất định):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — phép tính tất định):</p>
 <div class="out">=== QUYET DINH CHON SO 9 DUNG: LABFLOW vs CONG THANH TOAN (GIAM TONG CHI PHI = VAN HANH + THIET HAI) ===
 
 &gt;&gt; LabFlow · Dat phong lab (Tier 0)
@@ -2001,7 +2001,7 @@ console.log(&#96;- Latency SLI      : &#36;{pct(rooms.goodLat, rooms.validReques
 console.log(&#96;- Freshness SLI    : &#36;{freshSli.toFixed(2)}% (&#36;{freshCount.toLocaleString('en-US')}/&#36;{rooms.validRequests.toLocaleString('en-US')} luot &lt;= &#36;{rooms.freshness.maxAgeSec}s) =&gt; &#36;{freshSli &gt;= rooms.freshness.sloFresh ? 'DAT' : 'TRUOT SLO!'}&#96;);
 console.log(&#96;- So luot SV nhin thay lich phong cu (&gt;&#36;{rooms.freshness.maxAgeSec}s): &#36;{staleCount.toLocaleString('en-US')} luot -&gt; bam dat la dinh 409!&#96;);</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — deterministic calculation on the synthetic dataset):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1 — deterministic calculation on the synthetic dataset):</p>
 <div class="out">=== BANG SLI THEO HANH TRINH NGUOI DUNG (CUJ) — LABFLOW (DU LIEU MAU 24H) ===
 Tham so hien tai: BOOKING_LAT_MS=300ms | FRESHNESS_MAX_SEC=10s
 
@@ -2354,7 +2354,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1, one live run on <code>127.0.0.1</code> — your machine’s exact timings may vary slightly):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1, one live run on <code>127.0.0.1</code> — your machine’s exact timings may vary slightly):</p>
 <div class="out">=== SO SANH 4 DIEM DO SLI CHO CUNG MOT LUU LUONG (127.0.0.1) ===
 Proxy timeout = 120ms | Nguong Latency SLI = &lt;= 150ms
 
@@ -2426,7 +2426,7 @@ Diem do                    | Tong mau | Avail SLI (khong loi) | Lat SLI (&lt;=15
   </tbody>
 </table>
 
-<p>In production on an nginx VPS like <code>cuongthai.com</code>, you emit structured JSON access logs like this (reference nginx config — <em>not executed in this lesson because nginx is not installed on the authoring machine; the exact same JSONL log parsing runs live in Demo 3 below</em>):</p>
+<p>In production on an nginx VPS, you emit structured JSON access logs like this (reference nginx config — <em>requires nginx for verification; the exact same JSONL log parsing runs live in Demo 3 below</em>):</p>
 
 <pre><code class="language-text"># /etc/nginx/conf.d/sli-log-format.conf (reference snippet — requires nginx)
 map $uri $route {
@@ -2669,7 +2669,7 @@ console.log(&#96;  [SAI]  Trung binh cong 6 cua so : Avail &#36;{wrongAvgAvail.t
 console.log(&#96;  [DUNG] Gop tong good / valid    : Avail &#36;{bookingRes.availSli.toFixed(2)}% | Lat &#36;{bookingRes.latSli.toFixed(2)}% | p99 that = &#36;{bookingRes.p99.toFixed(1)} ms&#96;);
 console.log(&#96;=&gt; Trung binh cua so lam "dep ao" Avail them +&#36;{(wrongAvgAvail - bookingRes.availSli).toFixed(2)} diem % va che giau &#36;{(bookingRes.p99 - wrongAvgP99).toFixed(1)} ms do tre p99!&#96;);</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — deterministic fixed-seed run):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1 — deterministic fixed-seed run):</p>
 <div class="out">Da ghi va phan tich 2900 dong log tai: chay/vhl-1-2-chon-sli/labflow-access.jsonl
 Cau hinh: BOOKING_LAT_MS=300ms | LOGIN_LAT_MS=500ms | COUNT_499_AS_BAD=true
 
@@ -2876,7 +2876,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1, live Redis 8.2.2, one run — exact milliseconds on your machine will vary):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1, live Redis 8.2.2, one run — exact milliseconds on your machine will vary):</p>
 <div class="out">Redis 8.2.2 tam dang chay tai 127.0.0.1:19843 | Tong 40 job dot bien
 Nguong SLO hang doi: Correctness &gt;= 99% | End-to-End &lt;= 450ms (&gt;=95%) | Max Lag &lt;= 350ms
 
@@ -3184,7 +3184,7 @@ console.log(&#96;- Latency SLI      : &#36;{pct(rooms.goodLat, rooms.validReques
 console.log(&#96;- Freshness SLI    : &#36;{freshSli.toFixed(2)}% (&#36;{freshCount.toLocaleString('en-US')}/&#36;{rooms.validRequests.toLocaleString('en-US')} luot &lt;= &#36;{rooms.freshness.maxAgeSec}s) =&gt; &#36;{freshSli &gt;= rooms.freshness.sloFresh ? 'DAT' : 'TRUOT SLO!'}&#96;);
 console.log(&#96;- So luot SV nhin thay lich phong cu (&gt;&#36;{rooms.freshness.maxAgeSec}s): &#36;{staleCount.toLocaleString('en-US')} luot -&gt; bam dat la dinh 409!&#96;);</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — phép tính tất định trên tập dữ liệu mẫu):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — phép tính tất định trên tập dữ liệu mẫu):</p>
 <div class="out">=== BANG SLI THEO HANH TRINH NGUOI DUNG (CUJ) — LABFLOW (DU LIEU MAU 24H) ===
 Tham so hien tai: BOOKING_LAT_MS=300ms | FRESHNESS_MAX_SEC=10s
 
@@ -3540,7 +3540,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1, một lần chạy trên <code>127.0.0.1</code> — thời gian chính xác trên máy bạn có thể xê dịch nhẹ):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1, một lần chạy trên <code>127.0.0.1</code> — thời gian chính xác trên máy bạn có thể xê dịch nhẹ):</p>
 <div class="out">=== SO SANH 4 DIEM DO SLI CHO CUNG MOT LUU LUONG (127.0.0.1) ===
 Proxy timeout = 120ms | Nguong Latency SLI = &lt;= 150ms
 
@@ -3612,7 +3612,7 @@ Diem do                    | Tong mau | Avail SLI (khong loi) | Lat SLI (&lt;=15
   </tbody>
 </table>
 
-<p>Trên VPS chạy nginx như <code>cuongthai.com</code>, bạn bật access log JSON chuẩn như sau (đoạn cấu hình nginx tham khảo — <em>không chạy trong bài vì máy soạn không cài nginx; phần đọc và tính toán trên đúng định dạng JSONL đó đã chạy thật ở Demo 3 ngay dưới</em>):</p>
+<p>Trên VPS chạy nginx, bạn bật access log JSON chuẩn như sau (đoạn cấu hình nginx tham khảo — <em>cần nginx để thử cấu hình này; phần đọc và tính toán trên đúng định dạng JSONL đó đã chạy thật ở Demo 3 ngay dưới</em>):</p>
 
 <pre><code class="language-text"># /etc/nginx/conf.d/sli-log-format.conf (tham khao — can nginx that)
 map $uri $route {
@@ -3855,7 +3855,7 @@ console.log(&#96;  [SAI]  Trung binh cong 6 cua so : Avail &#36;{wrongAvgAvail.t
 console.log(&#96;  [DUNG] Gop tong good / valid    : Avail &#36;{bookingRes.availSli.toFixed(2)}% | Lat &#36;{bookingRes.latSli.toFixed(2)}% | p99 that = &#36;{bookingRes.p99.toFixed(1)} ms&#96;);
 console.log(&#96;=&gt; Trung binh cua so lam "dep ao" Avail them +&#36;{(wrongAvgAvail - bookingRes.availSli).toFixed(2)} diem % va che giau &#36;{(bookingRes.p99 - wrongAvgP99).toFixed(1)} ms do tre p99!&#96;);</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — chạy tất định cùng hạt giống ngẫu nhiên):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — chạy tất định cùng hạt giống ngẫu nhiên):</p>
 <div class="out">Da ghi va phan tich 2900 dong log tai: chay/vhl-1-2-chon-sli/labflow-access.jsonl
 Cau hinh: BOOKING_LAT_MS=300ms | LOGIN_LAT_MS=500ms | COUNT_499_AS_BAD=true
 
@@ -4062,7 +4062,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1, Redis 8.2.2 thật, một lần chạy — mili-giây trên máy bạn sẽ khác nhẹ):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1, Redis 8.2.2 thật, một lần chạy — mili-giây trên máy bạn sẽ khác nhẹ):</p>
 <div class="out">Redis 8.2.2 tam dang chay tai 127.0.0.1:19843 | Tong 40 job dot bien
 Nguong SLO hang doi: Correctness &gt;= 99% | End-to-End &lt;= 450ms (&gt;=95%) | Max Lag &lt;= 350ms
 
@@ -4190,7 +4190,7 @@ Nguong SLO hang doi: Correctness &gt;= 99% | End-to-End &lt;= 450ms (&gt;=95%) |
       type: "LESSON",
       isFreePreview: true,
       description: "Biến ngân sách lỗi thành công cụ ra quyết định hằng ngày: nối số dư ngân sách với nhịp phát hành (release train) và đóng băng theo bậc, tính cảnh báo tốc độ đốt đa cửa sổ kèm chốt lưu lượng thấp từ 72 giờ access log JSONL, chạy thật Cổng phát hành HTTP có ngoại lệ bản vá bảo mật P0 kèm sổ kiểm toán SQL, và kiểm toán 4 vai trò đồng ký chính sách.",
-      // tiêu đề Gemini đề xuất (chưa dùng): 1.3 — Error budgets as a decision tool: freezes, release trains & burn-rate alerts|||1.3 — Ngân sách lỗi để ra quyết định: đóng băng, nhịp phát hành & cảnh báo tốc độ đốt
+      // tiêu đề thay thế: 1.3 — Error budgets as a decision tool: freezes, release trains & burn-rate alerts|||1.3 — Ngân sách lỗi để ra quyết định: đóng băng, nhịp phát hành & cảnh báo tốc độ đốt
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.3 · Error Budget Policy, Release Trains &amp; Burn-Rate Operations</span>
@@ -4324,7 +4324,7 @@ console.log(&#96;SLO cam ket: &#36;{tier1Slo}% (cho phep &#36;{tier1Allowed} loi
 console.log(&#96;Ngan sach con thua: &#36;{tier1RemainingPct.toFixed(2)}% (&gt; 80% trong 3 thang lien tiep)&#96;);
 console.log('=&gt; Goi y van hanh: Dung phan du de nang cap PostgreSQL/Node, dien tap Chaos Engineering, tang nhip phat hanh, HOAC siet SLO len 99.9% neu nguoi dung that su can.');</code></pre>
 
-<p>Real deterministic output measured on the authoring machine (macOS arm64, Node v26.8.1 — with the same inputs your machine will print the exact same numbers):</p>
+<p>Real deterministic output measured on the test machine (macOS arm64, Node v26.8.1 — with the same inputs your machine will print the exact same numbers):</p>
 <div class="out">=== CHINH SACH NGAN SACH LOI &amp; NHIP PHAT HANH (LABFLOW — POST /api/bookings) ===
 SLO muc tieu           : 99.9% tren 30 ngay (ti le loi cho phep = 0.100%)
 Tong luot hop le (30d) : 1,200,000 request -&gt; Ngan sach toi da = 1200 request loi
@@ -4575,7 +4575,7 @@ console.log(
   &#96;  Tai phut 3239           : 1h burn = &#36;{d1h.burnRate.toFixed(2)}x (&#36;{d1h.burnRate &gt;= 14.4 ? '&gt;= 14.4x -&gt; FAST cung bat' : '&lt; 14.4x -&gt; FAST bo sot'}) | 6h burn = &#36;{d6h.burnRate.toFixed(2)}x &amp; 30m burn = &#36;{d30m.burnRate.toFixed(2)}x (&gt;= 6.0x -&gt; MED_PAGE bat dung!)&#96;
 );</code></pre>
 
-<p>Real deterministic output measured on the authoring machine (macOS arm64, Node v26.8.1 — reads the generated 4,320-line <code>labflow-72h-access.jsonl</code> file):</p>
+<p>Real deterministic output measured on the test machine (macOS arm64, Node v26.8.1 — reads the generated 4,320-line <code>labflow-72h-access.jsonl</code> file):</p>
 <div class="out">Da sinh va doc lai 4320 dong JSONL tu chay/vhl-1-3-ngan-sach/labflow-72h-access.jsonl
 Cau hinh: SLO = 99.9% (budget = 0.100%) | Chot luu luong toi thieu 5m = 50 req
 
@@ -4622,7 +4622,7 @@ Cau hinh: SLO = 99.9% (budget = 0.100%) | Chot luu luong toi thieu 5m = 50 req
   <div class="lz-step"><span class="lz-k">Min 1988</span><span class="lz-t">Single 1h finally stops</span><span class="lz-d">Screams for <strong>54 wasted minutes</strong> while old outage errors slowly age out of the 1h average.</span></div>
 </div>
 
-<p>In production with Prometheus &amp; Alertmanager, you express that exact <code>MIN_EVENTS_5M</code> guard right inside the alerting rule (note: <em>this snippet does not execute in this lesson because Prometheus is not installed on the authoring machine; the identical math ran on real JSONL logs in Demo 2 above</em>):</p>
+<p>In production with Prometheus &amp; Alertmanager, you express that exact <code>MIN_EVENTS_5M</code> guard right inside the alerting rule (note: <em>this snippet does not execute in this lesson because Prometheus is required to test this configuration; the identical math ran on real JSONL logs in Demo 2 above</em>):</p>
 
 <pre><code class="language-yaml"># Reference Prometheus alert rule with low-traffic volume guard (not executed here; equivalent math ran in Demo 2)
 groups:
@@ -4905,7 +4905,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1, live HTTP socket on <code>127.0.0.1:19846</code> + <code>node:sqlite</code>, one run):</p>
+<p>Real output measured on the test machine (macOS arm64, Node v26.8.1, live HTTP socket on <code>127.0.0.1:19846</code> + <code>node:sqlite</code>, one run):</p>
 <div class="out">HTTP Release Gate dang chay tai http://127.0.0.1:19846 (so cai SQL: node:sqlite)
 
 [1] rel-101 (FEATURE, budget 78%)       -&gt; HTTP 200 ALLOWED
@@ -5113,7 +5113,7 @@ for (const q of quarters) {
   console.log('');
 }</code></pre>
 
-<p>Real deterministic output measured on the authoring machine (macOS arm64, Node v26.8.1):</p>
+<p>Real deterministic output measured on the test machine (macOS arm64, Node v26.8.1):</p>
 <div class="out">=== KIEM TOAN QUAN TRI CHINH SACH NGAN SACH LOI HANG QUY ===
 Nguong canh bao: Ti le vuot rao &lt;= 30% | Nhan bao mat sai &lt;= 20% | Du thua lien tuc &gt; 80%
 
@@ -5368,7 +5368,7 @@ console.log(&#96;SLO cam ket: &#36;{tier1Slo}% (cho phep &#36;{tier1Allowed} loi
 console.log(&#96;Ngan sach con thua: &#36;{tier1RemainingPct.toFixed(2)}% (&gt; 80% trong 3 thang lien tiep)&#96;);
 console.log('=&gt; Goi y van hanh: Dung phan du de nang cap PostgreSQL/Node, dien tap Chaos Engineering, tang nhip phat hanh, HOAC siet SLO len 99.9% neu nguoi dung that su can.');</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — phép tính tất định, cùng đầu vào máy bạn sẽ in đúng từng con số):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — phép tính tất định, cùng đầu vào máy bạn sẽ in đúng từng con số):</p>
 <div class="out">=== CHINH SACH NGAN SACH LOI &amp; NHIP PHAT HANH (LABFLOW — POST /api/bookings) ===
 SLO muc tieu           : 99.9% tren 30 ngay (ti le loi cho phep = 0.100%)
 Tong luot hop le (30d) : 1,200,000 request -&gt; Ngan sach toi da = 1200 request loi
@@ -5620,7 +5620,7 @@ console.log(
   &#96;  Tai phut 3239           : 1h burn = &#36;{d1h.burnRate.toFixed(2)}x (&#36;{d1h.burnRate &gt;= 14.4 ? '&gt;= 14.4x -&gt; FAST cung bat' : '&lt; 14.4x -&gt; FAST bo sot'}) | 6h burn = &#36;{d6h.burnRate.toFixed(2)}x &amp; 30m burn = &#36;{d30m.burnRate.toFixed(2)}x (&gt;= 6.0x -&gt; MED_PAGE bat dung!)&#96;
 );</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1 — đọc trực tiếp 4.320 dòng JSONL từ tệp <code>labflow-72h-access.jsonl</code> vừa sinh ra):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1 — đọc trực tiếp 4.320 dòng JSONL từ tệp <code>labflow-72h-access.jsonl</code> vừa sinh ra):</p>
 <div class="out">Da sinh va doc lai 4320 dong JSONL tu chay/vhl-1-3-ngan-sach/labflow-72h-access.jsonl
 Cau hinh: SLO = 99.9% (budget = 0.100%) | Chot luu luong toi thieu 5m = 50 req
 
@@ -5950,7 +5950,7 @@ try {
   clearTimeout(guard);
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1, máy chủ HTTP thật trên <code>127.0.0.1:19846</code> + <code>node:sqlite</code>, một lần chạy):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1, máy chủ HTTP thật trên <code>127.0.0.1:19846</code> + <code>node:sqlite</code>, một lần chạy):</p>
 <div class="out">HTTP Release Gate dang chay tai http://127.0.0.1:19846 (so cai SQL: node:sqlite)
 
 [1] rel-101 (FEATURE, budget 78%)       -&gt; HTTP 200 ALLOWED
@@ -6158,7 +6158,7 @@ for (const q of quarters) {
   console.log('');
 }</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node v26.8.1):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node v26.8.1):</p>
 <div class="out">=== KIEM TOAN QUAN TRI CHINH SACH NGAN SACH LOI HANG QUY ===
 Nguong canh bao: Ti le vuot rao &lt;= 30% | Nhan bao mat sai &lt;= 20% | Du thua lien tuc &gt; 80%
 
@@ -6289,7 +6289,7 @@ Nguong canh bao: Ti le vuot rao &lt;= 30% | Nhan bao mat sai &lt;= 20% | Du thua
       type: "LESSON",
       isFreePreview: true,
       description: "Đọc đúng hợp đồng SLA của Cloudflare, AWS và nhà cung cấp VPS (tín dụng dịch vụ vs thiệt hại thật), tính trần phụ thuộc và ngân sách còn lại cho mã của mình, phân biệt phụ thuộc cứng–mềm–ẩn–vòng tròn, tự chạy demo chứng minh hỏng xám, chuỗi dự phòng 3 cổng AI có cầu dao và chế độ chỉ đọc từ Redis 8.2.2 thật, rồi lập và kiểm toán bảng phụ thuộc của LabFlow.",
-      // tiêu đề Gemini đề xuất (chưa dùng): 1.4 — Your SLO vs. providers’ SLAs: dependency maths & designing around them|||1.4 — SLO của mình và SLA của nhà cung cấp: phép tính phụ thuộc và cách thiết kế né chúng
+      // tiêu đề thay thế: 1.4 — Your SLO vs. providers’ SLAs: dependency maths & designing around them|||1.4 — SLO của mình và SLA của nhà cung cấp: phép tính phụ thuộc và cách thiết kế né chúng
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.4 · Provider SLAs, Dependency Maths &amp; Designing Around Outages</span>
@@ -6382,7 +6382,7 @@ for (const arch of architectures) {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/01-sla-boi-hoan-va-tran-slo.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1 — deterministic calculation; your machine produces identical numbers with default inputs):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1 — deterministic calculation; your machine produces identical numbers with default inputs):</p>
 
 <div class="out">=== PHAN A: BOI HOAN SLA NHA CUNG CAP vs THIET HAI THAT (GIA DINH MINH HOA) ===
 Gia dinh su co: sap 90 phut giua gio cao diem | Thiet hai kinh doanh uoc tinh: $25/phut
@@ -6490,7 +6490,7 @@ const hardenedServer = http.createServer(async (req, res) =&gt; {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/02-phu-thuoc-mem-thanh-cung.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1, one live run on <code>127.0.0.1</code> — exact p95 latency will vary slightly on your machine):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1, one live run on <code>127.0.0.1</code> — exact p95 latency will vary slightly on your machine):</p>
 
 <div class="out">=== THI NGHIEM: PHU THUOC MEM TREO (GREY FAILURE) KEO SAP DUONG NONG ===
 Cau hinh: 30 req (mo hinh MO, nhip 35ms) | Client timeout: 600ms | App slots: 6 | Soft hang: 1800ms | Hardened timeout: 120ms
@@ -6535,7 +6535,7 @@ const res = await fetch(downstreamUrl, {
 <div class="note-ct"><p><strong>Real pattern running on <code>cuongthai.com</code>:</strong> Every LLM call passes through one internal gateway with a <strong>3-gateway failover chain</strong>: if Gateway 1 fails, the request switches automatically to Gateway 2 and then Gateway 3 inside the same turn so the user sees no error. When a gateway returns an authentication error (<code>401</code>/<code>403</code>), a circuit breaker rests that gateway for <strong>10 minutes</strong> and sends a probe every <strong>30 seconds</strong>; once the gateway recovers, traffic returns automatically. And because Cloudflare enforces a ~100–125 second <code>524</code> proxy timeout, long-running AI jobs are decoupled into streaming or background execution rather than blocking a single HTTP request.</p></div>
 
 <h4>Demo 3 — Live 3-gateway failover + circuit breaker, and real Redis 8.2.2 Read-Only Mode</h4>
-<p><code>chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs</code> runs two real mechanisms end-to-end on <code>127.0.0.1</code> (ports <code>19823–19827</code>). <strong>Prerequisite:</strong> this script imports <code>cong-cu/redis-tam.mjs</code> that you created in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-1-cai-lab">Lesson 0.1</a> to launch a real temporary <code>redis-server</code> (Redis 8.2.2 on the authoring machine) via <code>ioredis</code>. Part A shortens the auth cooldown from 10 minutes to 350 ms so the full trip-skip-recover cycle finishes in under 2 seconds; Part B writes live room snapshots to Redis and proves that <code>GET /api/rooms</code> stays <code>200 OK</code> in read-only mode when the primary DB fails while <code>POST /api/bookings</code> fails fast with <code>503</code>:</p>
+<p><code>chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs</code> runs two real mechanisms end-to-end on <code>127.0.0.1</code> (ports <code>19823–19827</code>). <strong>Prerequisite:</strong> this script imports <code>cong-cu/redis-tam.mjs</code> that you created in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-1-cai-lab">Lesson 0.1</a> to launch a real temporary <code>redis-server</code> (Redis 8.2.2 on the test machine) via <code>ioredis</code>. Part A shortens the auth cooldown from 10 minutes to 350 ms so the full trip-skip-recover cycle finishes in under 2 seconds; Part B writes live room snapshots to Redis and proves that <code>GET /api/rooms</code> stays <code>200 OK</code> in read-only mode when the primary DB fails while <code>POST /api/bookings</code> fails fast with <code>503</code>:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs (excerpt)</span>
 <span class="tok-comment">// Requires cong-cu/redis-tam.mjs from Lesson 0.1</span>
@@ -6590,7 +6590,7 @@ if (!primaryDbUp &amp;&amp; !DISABLE_READ_ONLY) {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1, Redis 8.2.2, one live run — exact latencies and <code>ageMs</code> vary slightly on your machine):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1, Redis 8.2.2, one live run — exact latencies and <code>ageMs</code> vary slightly on your machine):</p>
 
 <div class="out">=== PHAN A: CHUOI DU PHONG 3 CONG AI + CAU DAO NGAT (MO PHONG CUONGTHAI.COM) ===
 1. Binh thuong (3 cong deu song)       | HTTP 200 | used=gateway-1 | tried=[gateway-1] | skipped=[] | 28.1ms
@@ -6611,7 +6611,7 @@ Che do Read-Only: BAT (mac dinh)
 <li>In Part B, when the primary DB died, students refreshing the room catalog still got <code>200 OK</code> straight from Redis (<code>ageMs=124</code>), while anyone trying to book got an immediate, honest <code>503 READ_ONLY_MODE</code> with <code>Retry-After: 30s</code> — protecting data integrity and stopping blind retry storms. Remember the shared-fate limit: if Redis sits on the same VPS as PostgreSQL (<code>single-vps-6gb</code>), this read-only mode only rescues you when the PostgreSQL process alone fails; to survive a dead VPS, full disk, or OOM, place snapshots off-host, add a separate read replica, or serve an edge cache (<code>stale-if-error</code>).</li>
 </ul>
 
-<p>In production behind <code>nginx</code>, you pair application-level timeout budgets with reverse-proxy timeout bounds and stale-cache fallback for public GET endpoints <em>(this snippet does not run in this lesson because <code>nginx</code> is not installed on the authoring host; equivalent timeout and stale read-only behavior was verified live in Demo 2 and Demo 3 above)</em>:</p>
+<p>In production behind <code>nginx</code>, you pair application-level timeout budgets with reverse-proxy timeout bounds and stale-cache fallback for public GET endpoints <em>(this example requires <code>nginx</code>; equivalent timeout and stale read-only behavior was verified live in Demo 2 and Demo 3 above)</em>:</p>
 
 <pre><code class="language-text"># Reference nginx config — timeout budget strictly under Cloudflare's 125s 524 ceiling
 # + serving stale cached GET responses if origin Express returns 5xx or times out
@@ -6681,7 +6681,7 @@ for (const j of journeys) {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/04-bang-phu-thuoc-labflow.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1 — deterministic audit):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1 — deterministic audit):</p>
 
 <div class="out">=== BANG PHU THUOC VAN HANH CUA LABFLOW (DEPENDENCY REGISTER) ===
 Cau hinh: UPGRADE_PG_MULTIAZ=0 | MOVE_EMAIL_SYNC=0
@@ -6923,7 +6923,7 @@ for (const arch of architectures) {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/01-sla-boi-hoan-va-tran-slo.mjs</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node 26.8.1 — phép tính tất định, máy bạn ra đúng từng con số với giá trị mặc định):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node 26.8.1 — phép tính tất định, máy bạn ra đúng từng con số với giá trị mặc định):</p>
 
 <div class="out">=== PHAN A: BOI HOAN SLA NHA CUNG CAP vs THIET HAI THAT (GIA DINH MINH HOA) ===
 Gia dinh su co: sap 90 phut giua gio cao diem | Thiet hai kinh doanh uoc tinh: $25/phut
@@ -7031,7 +7031,7 @@ const hardenedServer = http.createServer(async (req, res) =&gt; {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/02-phu-thuoc-mem-thanh-cung.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node 26.8.1, một lần chạy thật trên <code>127.0.0.1</code> — độ trễ p95 trên máy bạn sẽ chênh nhẹ):</p>
+<p>Kết quả đo thật trên máy thử (macOS arm64, Node 26.8.1, một lần chạy thật trên <code>127.0.0.1</code> — độ trễ p95 trên máy bạn sẽ chênh nhẹ):</p>
 
 <div class="out">=== THI NGHIEM: PHU THUOC MEM TREO (GREY FAILURE) KEO SAP DUONG NONG ===
 Cau hinh: 30 req (mo hinh MO, nhip 35ms) | Client timeout: 600ms | App slots: 6 | Soft hang: 1800ms | Hardened timeout: 120ms
@@ -7076,7 +7076,7 @@ const res = await fetch(downstreamUrl, {
 <div class="note-ct"><p><strong>Cơ chế thật đang chạy trên <code>cuongthai.com</code>:</strong> Mọi lời gọi LLM đi qua một cổng nội bộ duy nhất có <strong>chuỗi dự phòng 3 cổng</strong>: cổng 1 hỏng thì tự chuyển cổng 2 → cổng 3 ngay trong cùng lượt nên người dùng không thấy lỗi. Nếu gặp lỗi xác thực (<code>401</code>/<code>403</code>), cầu dao cho cổng đó nghỉ <strong>10 phút</strong>, cứ <strong>30 giây</strong> gửi một yêu cầu dò, sống lại thì tự quay về. Đồng thời, vì Cloudflare cắt request quá ~100–125 giây (<code>524</code>), các việc AI chạy lâu bắt buộc đi đường stream hoặc chạy nền thay vì treo một request chờ.</p></div>
 
 <h4>Demo 3 — Chạy thật chuỗi dự phòng 3 cổng AI có cầu dao và Chế độ chỉ đọc từ Redis 8.2.2</h4>
-<p>Tệp <code>chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs</code> chạy thật cả hai cơ chế trên <code>127.0.0.1</code> (cổng <code>19823–19827</code>). <strong>Lưu ý:</strong> script cần tệp <code>cong-cu/redis-tam.mjs</code> bạn đã dựng ở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-1-cai-lab">Bài 0.1</a> để bật một <code>redis-server</code> tạm thật (Redis 8.2.2 trên máy soạn) và nối bằng <code>ioredis</code>. Phần A rút ngắn thời gian nghỉ cầu dao từ 10 phút xuống 350 ms để bạn quan sát trọn vòng mở–bỏ qua–dò hồi phục trong dưới 2 giây; Phần B lưu bản chụp thật vào Redis và chứng minh khi CSDL chính sập, <code>GET /api/rooms</code> vẫn trả <code>200 OK</code> ở chế độ chỉ đọc còn <code>POST /api/bookings</code> từ chối gọn bằng <code>503</code>:</p>
+<p>Tệp <code>chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs</code> chạy thật cả hai cơ chế trên <code>127.0.0.1</code> (cổng <code>19823–19827</code>). <strong>Lưu ý:</strong> script cần tệp <code>cong-cu/redis-tam.mjs</code> bạn đã dựng ở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-1-cai-lab">Bài 0.1</a> để bật một <code>redis-server</code> tạm thật (Redis 8.2.2 trên máy thử) và nối bằng <code>ioredis</code>. Phần A rút ngắn thời gian nghỉ cầu dao từ 10 phút xuống 350 ms để bạn quan sát trọn vòng mở–bỏ qua–dò hồi phục trong dưới 2 giây; Phần B lưu bản chụp thật vào Redis và chứng minh khi CSDL chính sập, <code>GET /api/rooms</code> vẫn trả <code>200 OK</code> ở chế độ chỉ đọc còn <code>POST /api/bookings</code> từ chối gọn bằng <code>503</code>:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs (trich doan)</span>
 <span class="tok-comment">// Can tep cong-cu/redis-tam.mjs da dung o Bai 0.1</span>
@@ -7131,7 +7131,7 @@ if (!primaryDbUp &amp;&amp; !DISABLE_READ_ONLY) {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/03-du-phong-cau-dao-va-chi-doc.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node 26.8.1, Redis 8.2.2, một lần chạy thật — độ trễ và <code>ageMs</code> trên máy bạn sẽ lệch vài mili-giây):</p>
+<p>Kết quả đo thật trên máy thử (macOS arm64, Node 26.8.1, Redis 8.2.2, một lần chạy thật — độ trễ và <code>ageMs</code> trên máy bạn sẽ lệch vài mili-giây):</p>
 
 <div class="out">=== PHAN A: CHUOI DU PHONG 3 CONG AI + CAU DAO NGAT (MO PHONG CUONGTHAI.COM) ===
 1. Binh thuong (3 cong deu song)       | HTTP 200 | used=gateway-1 | tried=[gateway-1] | skipped=[] | 28.1ms
@@ -7152,7 +7152,7 @@ Che do Read-Only: BAT (mac dinh)
 <li>Ở Phần B, khi CSDL chính chết, sinh viên mở trang xem phòng vẫn nhận <code>200 OK</code> từ bản chụp thật trong Redis (<code>ageMs=124</code>), còn ai bấm đặt phòng nhận câu từ chối nhanh, trung thực <code>503 READ_ONLY_MODE</code> kèm <code>Retry-After: 30s</code> — vừa giữ an toàn dữ liệu vừa chặn cơn bão F5. Cần nhớ giới hạn chung số phận: nếu Redis nằm chung một VPS với PostgreSQL (<code>single-vps-6gb</code>), chế độ chỉ đọc này chỉ cứu khi riêng tiến trình PostgreSQL hỏng; muốn sống qua chết cả VPS, đầy đĩa hay OOM thì bản chụp phải đặt ngoài máy, hoặc dùng read replica khác máy, hoặc dùng bản cache ở biên (<code>stale-if-error</code>).</li>
 </ul>
 
-<p>Trên máy chủ thật đứng sau <code>nginx</code>, bạn ghép ngân sách timeout trong mã ứng dụng với giới hạn timeout ở proxy ngược và cơ chế phục vụ bản đệm cũ cho các route GET công khai <em>(đoạn này không chạy trong bài — máy soạn không cài <code>nginx</code>; hành vi timeout và chế độ chỉ đọc tương đương đã chạy thật ở Demo 2 và Demo 3 phía trên)</em>:</p>
+<p>Trên máy chủ thật đứng sau <code>nginx</code>, bạn ghép ngân sách timeout trong mã ứng dụng với giới hạn timeout ở proxy ngược và cơ chế phục vụ bản đệm cũ cho các route GET công khai <em>(đoạn này không chạy trong bài — cần <code>nginx</code> để kiểm cấu hình; hành vi timeout và chế độ chỉ đọc tương đương đã chạy thật ở Demo 2 và Demo 3 phía trên)</em>:</p>
 
 <pre><code class="language-text"># Cau hinh nginx tham khao — timeout nam chat duoi tran 125s 524 cua Cloudflare
 # + phuc vu ban dem cu (stale) neu Express goc tra 5xx hoac het gio
@@ -7222,7 +7222,7 @@ for (const j of journeys) {
 
 <pre><code class="language-bash">node chay/vhl-1-4-phu-thuoc/04-bang-phu-thuoc-labflow.mjs</code></pre>
 
-<p>Kết quả chạy thật trên máy soạn (macOS arm64, Node 26.8.1 — phép kiểm toán tất định):</p>
+<p>Kết quả chạy thật trên máy thử (macOS arm64, Node 26.8.1 — phép kiểm toán tất định):</p>
 
 <div class="out">=== BANG PHU THUOC VAN HANH CUA LABFLOW (DEPENDENCY REGISTER) ===
 Cau hinh: UPGRADE_PG_MULTIAZ=0 | MOVE_EMAIL_SYNC=0
@@ -7469,7 +7469,7 @@ try {
   tips = (await r.json()).tips;
 } catch {}</code></pre>
 
-<p>Run the starter as-is (measured on authoring machine: macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latency/lag numbers on your machine will vary slightly):</p>
+<p>Run the starter as-is (measured on test machine: macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latency/lag numbers on your machine will vary slightly):</p>
 <pre><code class="language-bash">node chay/vhl-1-5-lab/01-khoi-dau-chuong-1-hong.mjs</code></pre>
 <div class="out">=== LAB 1 — MA KHOI DAU (BAN CHUA SUA, CO 5 LO HONG CHUONG 1) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -7669,7 +7669,7 @@ if (primaryDbDown) {
   }
 }</code></pre>
 
-<p>Real output from running the reference solution on the authoring machine (macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latency/lag numbers on your machine will differ slightly):</p>
+<p>Real output from running the reference solution on the test machine (macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latency/lag numbers on your machine will differ slightly):</p>
 <pre><code class="language-bash">node chay/vhl-1-5-lab/02-loi-giai-chuong-1-chuan.mjs</code></pre>
 <div class="out">=== LAB 1 — LOI GIAI THAM KHAO (DA SUA DU 5 CONG CHUONG 1) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -7928,7 +7928,7 @@ try {
   tips = (await r.json()).tips;
 } catch {}</code></pre>
 
-<p>Chạy nguyên bản khởi đầu (đo trên máy soạn: macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — số mili-giây trên máy bạn sẽ chênh nhẹ):</p>
+<p>Chạy nguyên bản khởi đầu (đo trên máy thử: macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — số mili-giây trên máy bạn sẽ chênh nhẹ):</p>
 <pre><code class="language-bash">node chay/vhl-1-5-lab/01-khoi-dau-chuong-1-hong.mjs</code></pre>
 <div class="out">=== LAB 1 — MA KHOI DAU (BAN CHUA SUA, CO 5 LO HONG CHUONG 1) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -8128,7 +8128,7 @@ if (primaryDbDown) {
   }
 }</code></pre>
 
-<p>Output chạy thật từ bản lời giải trên máy soạn (macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — số mili-giây trên máy bạn sẽ chênh nhẹ):</p>
+<p>Output chạy thật từ bản lời giải trên máy thử (macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — số mili-giây trên máy bạn sẽ chênh nhẹ):</p>
 <pre><code class="language-bash">node chay/vhl-1-5-lab/02-loi-giai-chuong-1-chuan.mjs</code></pre>
 <div class="out">=== LAB 1 — LOI GIAI THAM KHAO (DA SUA DU 5 CONG CHUONG 1) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -8490,28 +8490,28 @@ De tai: LabFlow (FPTU Lab Booking &amp; Equipment Lending)
         "timeLimitSeconds": 1080,
         "questions": [
           {
-            "question": "A LabFlow team commits to a 99.99% monthly SLO (4.32 min/30 days) on a single region:\n- Manual on-call MTTR is 13 min (detect, wake, inspect logs, rollback).\n- Two parallel 99.9% DB nodes take 90 s per failover (4 failovers/month = 6.0 min).\n- A 2-minute outage hits at 08:00 registration peak (144x average traffic).\nWhich operational verdict is CORRECT?|||Một nhóm LabFlow cam kết SLO 99,99%/tháng (4,32 phút/30 ngày) trên một vùng:\n- MTTR xử lý tay của người trực là 13 phút (phát hiện, tỉnh dậy, đọc log, rollback).\n- Hai nút CSDL song song 99,9% mất 90 giây mỗi lần failover (4 lần/tháng = 6,0 phút).\n- Một vụ sập 2 phút xảy ra đúng 08:00 cao điểm mở đăng ký (lưu lượng gấp 144 lần trung bình).\nKết luận vận hành nào ĐÚNG?",
+            "question": "A service targets 99.99% availability in a 30-day month. Four database failovers each interrupt all requests for 90 seconds. In a separate scenario, all requests fail for two minutes at 144 times the monthly average traffic. What happens to the time and request budgets respectively?|||Dịch vụ đặt mục tiêu 99,99% trong tháng 30 ngày. Mỗi lần chuyển dự phòng trong bốn lần đều làm gián đoạn toàn bộ lượt gọi suốt 90 giây. Trong kịch bản khác, mọi lượt đều lỗi suốt hai phút khi tải gấp 144 lần trung bình tháng. Hai kịch bản lần lượt ảnh hưởng thế nào tới ngân sách theo thời gian và theo lượt?",
             "options": [
-              "Two parallel 99.9% nodes mathematically reach 99.9999% (2.6 s/month), so 99.99% remains achievable once scheduled maintenance moves off-peak and runbooks cut manual MTTR in half.|||Hai nút song song 99,9% theo xác suất đạt 99,9999% (2,6 giây/tháng), nên 99,99% vẫn khả thi khi dời bảo trì ra ngoài giờ cao điểm và tối ưu runbook để giảm một nửa MTTR tay.",
-              "The 2-minute peak outage consumes 46.3% of the 4.32-minute monthly budget because SLO error budgets count wall-clock downtime, leaving room if failover time drops under 60 seconds.|||Vụ sập 2 phút giờ cao điểm chỉ tốn 46,3% ngân sách 4,32 phút vì ngân sách SLO tính theo phút đồng hồ, vẫn còn dư địa nếu rút thời gian chuyển dự phòng xuống dưới 60 giây.",
-              "99.99% cannot be met without automated rollback/failover and multi-region design: 13-min MTTR burns 300.9%, 4 failovers alone hit 99.9861%, and 2 min at 144x peak burns ~6,667%.|||99,99% không thể đạt nếu thiếu tự động rollback/failover và đa vùng: 13 phút MTTR đốt 300,9%, riêng 4 lần failover còn 99,9861%, và 2 phút lúc đỉnh 144x đốt ~6.667% ngân sách.",
-              "Adding a third stateless Node.js app node in the same region plus faster active health checks absorbs both the 90-second database failover gap and the 08:00 registration traffic spike.|||Thêm nút Node.js thứ ba không trạng thái trong cùng vùng kèm kiểm tra sức khoẻ nhanh hơn sẽ hấp thụ trọn cả khoảng ngắt failover CSDL 90 giây lẫn đợt đỉnh tải 08:00."
+              "The two nodes cover the downtime because independent failures are rare. The peak outage fits the request budget.|||Hai máy đủ bù thời gian gián đoạn vì hiếm khi cùng lỗi. Sự cố lúc đỉnh vẫn trong ngân sách theo lượt.",
+              "The four failovers exceed the time budget, but the peak outage uses only 46.3% of the request budget.|||Bốn lần chuyển vượt ngân sách thời gian, nhưng sự cố lúc đỉnh chỉ tiêu 46,3% ngân sách theo lượt.",
+              "Both budgets are exceeded. Four failovers cost six minutes. The peak outage consumes about 6,667% of the request budget.|||Cả hai đều vượt. Bốn lần chuyển mất sáu phút. Sự cố lúc đỉnh tiêu khoảng 6.667% ngân sách theo lượt.",
+              "Adding an application node in the same region covers both the database interruption and the traffic spike.|||Thêm một máy ứng dụng cùng vùng đủ bù cả lúc CSDL ngắt lẫn đợt tải tăng."
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: Lesson 1.1 proved three operational constraints for 99.99% (4.32 min/30 days): (1) A single 13-min manual recovery burns 300.9% of the month, so 99.99% cannot be met under current manual recovery, single-region hosting, and 90 s failovers — it requires automated rollback/failover and multi-region resilience; (2) Parallel math (99.9999%, 2.6 s/month) assumes 0-second failover, whereas 4 failovers x 90 s = 6.0 min alone drops availability to 1 - 6/43,200 = 99.9861% (or 99.9860% when multiplied by the 0.999999 dual-node factor in Lesson 1.1 Demo 2), already missing 99.99%; (3) Request-based error budgets weight failed user requests, so 2 min at 144x peak equals 288 average minutes — burning 288 / 4.32 ≈ 6,667% of a 99.99% budget (and even blowing a looser 99.9% budget at 666.7%). Option A is the classic trap: textbook parallel probability ignores real failover time and shared failure domains.|||VI: Bài 1.1 chứng minh ba giới hạn vận hành của mốc 99,99% (4,32 phút/30 ngày): (1) Một vụ xử lý tay 13 phút đã đốt 300,9% ngân sách tháng, nên 99,99% không thể đạt với quy trình tay, một vùng và failover 90 giây hiện tại — cần tự động hoá rollback/failover và kiến trúc nhiều vùng; (2) Công thức song song (99,9999%, 2,6 giây/tháng) giả định failover 0 giây, còn riêng 4 lần failover x 90 giây = 6,0 phút đã kéo độ sẵn sàng xuống 1 - 6/43.200 = 99,9861% (hoặc 99,9860% khi nhân thêm hệ số hai nút cùng hỏng 0,999999 như trong Demo 2 Bài 1.1), trượt 99,99%; (3) Ngân sách theo request tính theo số lượt người dùng lỗi nên 2 phút lúc đỉnh 144x tương đương 288 phút thường — đốt 288 / 4,32 ≈ 6.667% ngân sách 99,99% (ngay cả mốc 99,9% cũng vỡ ở mức 666,7%). Phương án A là bẫy quen thuộc: công thức xác suất song song trên giấy bỏ qua độ trễ failover thật và miền lỗi chung."
+            "explanation": "The monthly time budget is 4.32 minutes. Four interruptions of 90 seconds total six minutes. Two minutes at 144 times average traffic cost the equivalent of 288 average minutes, or about 6,667% of the request budget. A ignores the failover interval. B uses elapsed time for a request budget. D cannot restore database writes.|||Ngân sách thời gian là 4,32 phút. Bốn lần gián đoạn 90 giây cộng lại thành sáu phút. Hai phút ở mức tải gấp 144 lần trung bình tương đương 288 phút thường, tức khoảng 6.667% ngân sách theo lượt. A bỏ qua thời gian chuyển. B dùng thời gian để tính ngân sách theo lượt. D không khôi phục được lệnh ghi."
           },
           {
-            "question": "LabFlow's room-browsing API (GET /api/rooms) has a 99.5% SLO but ran at 99.992% for three months (98.38% of budget unused). Downtime loss is ~$50/min, while illustrative TCO modeling shows marginal uptime cost jumping from $2.60/min (99% -> 99.9%) to $387.73/min (99.95% -> 99.99%), mostly due to engineering FTE and 24/7 on-call. A stakeholder proposes raising the SLO to 100% or keeping 99.992% as an informal baseline. What is the RIGHT advice?|||API xem phòng (GET /api/rooms) của LabFlow đặt SLO 99,5% nhưng 3 tháng liền chạy tới 99,992% (dư 98,38% ngân sách). Thiệt hại khi sập khoảng $50/phút, còn mô hình TCO minh hoạ cho thấy chi phí biên tăng từ $2,60/phút (99% -> 99,9%) lên $387,73/phút (99,95% -> 99,99%), chủ yếu do nhân sự kỹ sư (FTE) và trực ca 24/7. Một bên liên quan đề xuất nâng SLO lên 100% hoặc giữ ngầm 99,992% làm chuẩn mặc định. Lời khuyên nào ĐÚNG?",
+            "question": "A room API targets 99.5% but has delivered 99.992% for three months. Meeting a higher target would require a larger on-call team. A stakeholder proposes 100% or an informal promise of 99.992%. What should the team do?|||API xem phòng đặt mục tiêu 99,5% nhưng ba tháng liền đạt 99,992%. Muốn cam kết cao hơn thì phải tăng người trực. Một bên đề xuất 100% hoặc ngầm hứa 99,992%. Nhóm nên làm gì?",
             "options": [
-              "Reject 100% (it blocks upgrades and drills) and avoid silent over-achievement (Chubby trap); invest surplus budget in upgrades, chaos drills, or faster release velocity.|||Từ chối 100% (chặn nâng cấp và diễn tập) và tránh vượt chuẩn âm thầm (bẫy Chubby); hãy dùng ngân sách dư cho nâng cấp, diễn tập chaos hoặc tăng tốc độ phát hành.",
-              "Lock the SLO at 99.99% now because the service already hits 99.992% in production, so formalizing the target mostly costs one standby VPS without expanding on-call staffing.|||Chốt luôn SLO ở 99,99% vì dịch vụ vốn đã chạy tới 99,992% trên production, nên nâng cam kết chủ yếu chỉ tốn thêm một VPS dự phòng mà không cần mở rộng nhân sự trực ca.",
-              "Keep the formal SLO at 99.5% for safety while letting dependent teams rely on the observed 99.992% track record so they can simplify their client-side retry and fallback logic.|||Giữ SLO chính thức ở 99,5% cho an toàn nhưng để các đội phụ thuộc tin vào lịch sử 99,992% nhằm đơn giản hoá logic thử lại và dự phòng ở phía dịch vụ gọi tới.",
-              "Raise the SLO directly to 99.99% and add strict manual change-approval boards for every deploy so availability stays above 99.99% without needing automated failover or drills.|||Nâng thẳng SLO lên 99,99% và đặt hội đồng duyệt tay nghiêm ngặt cho mọi bản phát hành để giữ độ sẵn sàng trên 99,99% mà chưa cần đầu tư chuyển dự phòng tự động hay diễn tập."
+              "Keep the stated target, explain its limits to dependent teams and use the spare budget for safe upgrades and recovery drills.|||Giữ mục tiêu đã công bố, nói rõ giới hạn với đội phụ thuộc và dùng ngân sách dư để nâng cấp an toàn, diễn tập phục hồi.",
+              "Raise the target to 99.99% because recent results prove that existing staff can maintain it.|||Nâng mục tiêu lên 99,99% vì kết quả gần đây chứng minh đội hiện tại đủ sức duy trì.",
+              "Keep 99.5% on paper but encourage dependent teams to rely on 99.992% and simplify their fallback logic.|||Giữ 99,5% trên giấy nhưng để đội phụ thuộc tin vào mức 99,992% và đơn giản hoá đường lùi.",
+              "Commit to 99.99% and require manual approval for every release instead of testing recovery.|||Cam kết 99,99% và yêu cầu duyệt tay mọi bản phát hành thay cho thử phục hồi."
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: In Lessons 1.1 & 1.3, sustaining 99.99% drives steep people and process costs (engineering FTE + 24/7 on-call + Multi-AZ/automated rollback) — paying $387.73/min to prevent a $50/min loss destroys value. Moreover, Google's SRE Book documented the Over-achievement Trap with Chubby: if a service silently beats its SLO for months, callers assume 100% uptime and drop retries/fallbacks, so one planned maintenance breaks downstream systems. Spend chronic surplus budget (>80% unused over 3 months) productively on PostgreSQL/Node upgrades, chaos drills, or faster releases. Option B is the most tempting mistake: thinking a lucky 3-month streak makes the fourth nine cheap without 24/7 on-call investment.|||VI: Ở Bài 1.1 & 1.3, duy trì 99,99% kéo theo chi phí con người và quy trình rất cao (nhân sự FTE + vòng trực 24/7 + Multi-AZ/auto-rollback) — chi $387,73/phút để tránh thiệt hại $50/phút là lỗ nặng. Ngoài ra, sách Google SRE ghi nhận Bẫy vượt chuẩn quá mức qua hệ thống Chubby: khi dịch vụ âm thầm vượt xa SLO nhiều tháng, bên gọi tưởng nó không bao giờ chết nên bỏ hết retry/fallback, tới lúc bảo trì định kỳ là cả loạt vỡ dây chuyền. Hãy dùng phần ngân sách dư kéo dài (>80% suốt 3 tháng) cho nâng cấp PostgreSQL/Node, diễn tập chaos hoặc tăng tốc phát hành. Phương án B là sai lầm dễ mắc nhất: thấy 3 tháng may mắn đạt 99,992% liền tưởng số 9 thứ tư chỉ tốn thêm tiền thuê máy."
+            "explanation": "Past performance is evidence, not a promise. A uses the remaining budget to improve the service without creating hidden dependencies. B assumes a higher target costs nothing. C encourages reliance on an informal promise. D replaces recovery evidence with approvals.|||Kết quả quá khứ cho biết dịch vụ từng đạt mức nào. A dùng ngân sách dư để cải thiện dịch vụ và tránh tạo phụ thuộc ngầm. B giả định nâng mục tiêu không tốn thêm chi phí. C khuyến khích dựa vào cam kết ngầm. D lấy phê duyệt thay cho bằng chứng phục hồi."
           },
           {
             "question": "At 08:04 on registration day, three tools disagree on LabFlow's availability:\n- Express app logs report 97.73% (86/88), Load Balancer logs report 76.60% (502/504/499), and Client RUM reports 72.00% (extra unreachable edge connections).\n- Meanwhile, GET /api/rooms shows 99.99% availability and 99.80% latency, yet students keep clicking rooms already booked minutes ago (cache freshness 87.00%).\nWhich diagnosis is CORRECT?|||Lúc 08:04 ngày mở đăng ký, ba nguồn đo của LabFlow cho số liệu lệch nhau:\n- Log ứng dụng Express báo 97,73% (86/88), log Load Balancer báo 76,60% (thêm 502/504/499), còn Client RUM báo 72,00% (thêm lượt không chạm tới biên).\n- Song song, GET /api/rooms đạt 99,99% Độ sẵn sàng và 99,80% Độ trễ, nhưng sinh viên liên tục bấm vào phòng đã hết chỗ nhiều phút trước (độ tươi cache 87,00%).\nChẩn đoán nào ĐÚNG?",
@@ -8519,28 +8519,28 @@ De tai: LabFlow (FPTU Lab Booking &amp; Equipment Lending)
               "Use Express app logs (97.73%) as the SLO baseline because edge 502/504 and client 499 disconnects stem from external proxy or ISP issues outside the backend team's direct control.|||Dùng log ứng dụng Express (97,73%) làm mốc SLO vì lỗi 502/504 ở biên và ngắt 499 từ client xuất phát từ proxy hoặc mạng ISP nằm ngoài tầm kiểm soát trực tiếp của đội backend.",
               "Measure availability from Load Balancer logs (76.60%), but leave GET /api/rooms SLIs unchanged because 99.99% availability and 99.80% latency already cover every backend failure mode.|||Đo độ sẵn sàng từ log Load Balancer (76,60%), nhưng giữ nguyên SLI của GET /api/rooms vì 99,99% Độ sẵn sàng và 99,80% Độ trễ đã phủ đủ mọi dạng lỗi thuộc phía backend.",
               "Replace Load Balancer logs with Client RUM beacons as the sole SLO source of truth, because RUM captures unreachable users directly and avoids maintaining external synthetic probes.|||Thay hoàn toàn log Load Balancer bằng beacon Client RUM làm nguồn sự thật SLO duy nhất, vì RUM ghi nhận trực tiếp người dùng bị rớt mạng và đỡ phải duy trì thăm dò tổng hợp.",
-              "App logs miss edge 502/504s, unreachable drops, and phantom 200s after proxy/524 timeouts; use LB + Synthetic cross-checked with RUM, and add a Freshness SLI (cachedAt/replay_lag).|||Log app sót 502/504 biên, lỗi rớt mạng và 200 ảo sau khi proxy/524 đã ngắt; hãy đo từ LB + Thăm dò tổng hợp kiểm chéo RUM, và bổ sung SLI Độ tươi dữ liệu (cachedAt/replay_lag)."
+              "Combine edge logs, synthetic probes and client observations. Add a freshness indicator for the room list.|||Kết hợp nhật ký biên, phép kiểm chủ động và số đo bên gọi. Thêm chỉ số độ mới danh sách phòng."
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: In Lesson 1.2 Demo 2, App logs reported 97.73% while real users experienced 72.00% (a 25.73-point gap!) because Express never sees edge 502s or failed connections (just as Meta's internal servers stayed up during its Oct 2021 BGP withdrawal, or customer origin apps stayed healthy while Cloudflare's edge returned 5xx during the Nov 2025 Bot Management feature-file incident, leaving customer app logs blind) and logged 14 phantom 200s after the proxy/client had already timed out. Pairing Load Balancer + Synthetic Probes as primary truth cross-checked with RUM (while minimizing PII and defending against spoofed beacons) closes the vantage-point gap; adding a Freshness SLI (cachedAt age or pg_stat_replication.replay_lag) closes the stale-cache blind spot from Demo 1. Option C is tempting, but RUM alone can be blocked by ad-blockers, sampled, or spoofed.|||VI: Ở Demo 2 Bài 1.2, log App báo 97,73% trong khi người dùng thật chỉ nhận 72,00% (lệch 25,73 điểm %!) vì Express không bao giờ thấy 502 ở biên hay lỗi không nối được tới biên (như máy chủ bên trong của Meta vẫn chạy lúc sự cố rút BGP 10/2021, hay origin của khách vẫn sống trong khi biên Cloudflare trả 5xx ở sự cố tệp feature Bot Management 11/2025 nên log ứng dụng không thấy), lại còn ghi 14 lượt 200 ảo sau khi proxy/client đã ngắt. Kết hợp Load Balancer + Thăm dò tổng hợp làm nguồn chính kiểm chéo với RUM (có thu tối thiểu PII và chống giả mạo beacon) bịt lỗ hổng vị trí đo; còn thêm SLI Độ tươi dữ liệu (tuổi cachedAt hoặc pg_stat_replication.replay_lag) bịt điểm mù phòng trống ảo từ Demo 1. Phương án C rất dễ bị chọn, nhưng chỉ dựa vào RUM sẽ bị trình chặn quảng cáo chặn, lấy mẫu lệch hoặc giả mạo beacon."
+            "explanation": "D combines edge data with probes and client observations. A misses calls that never reach the application. B leaves stale room data invisible. C relies on beacons that may be blocked or sampled. Measure freshness against a known change, not just the response time.|||D kết hợp số đo ở biên với phép kiểm chủ động và quan sát từ bên gọi. A bỏ sót lượt chưa tới ứng dụng. B bỏ qua dữ liệu phòng cũ. C dựa hoàn toàn vào tín hiệu có thể bị chặn hoặc lấy mẫu. Hãy kiểm độ mới theo một thay đổi đã biết bên cạnh thời gian trả lời."
           },
           {
             "question": "An engineer reviews LabFlow's hourly Booking metrics and sees three issues:\n- Hourly SLI averages 6 equal 10-minute windows (reporting 98.90% and avg(p99) = 514.7 ms), even though peak window 5 carried 740/1,200 requests at p99 = 1,500 ms.\n- The denominator includes /healthz checks and scanner bot 404s.\n- The Redis QR-email queue is marked healthy because POST /api/bookings returned 100% HTTP 202 Accepted.\nWhich fix corrects ALL THREE flaws?|||Một kỹ sư kiểm tra bộ chỉ số Đặt phòng 1 giờ của LabFlow và thấy ba vấn đề:\n- SLI giờ được tính bằng trung bình cộng 6 cửa sổ 10 phút (ra 98,90% và TB(p99) = 514,7 ms), dù riêng cửa sổ cao điểm 5 gánh 740/1.200 request với p99 = 1.500 ms.\n- Mẫu số gộp cả /healthz và bot quét 404.\n- Hàng đợi email QR trên Redis được báo khoẻ vì POST /api/bookings trả 100% HTTP 202 Accepted.\nCách sửa nào khắc phục CẢ BA lỗi?",
             "options": [
-              "Keep the 10-minute window average for availability, switch latency to max(p99), filter out /healthz only, and replace HTTP 202 monitoring with a Redis queue-length alert (LLEN > 100).|||Giữ trung bình cửa sổ 10 phút cho độ sẵn sàng, đổi độ trễ sang max(p99), chỉ lọc /healthz, và thay theo dõi HTTP 202 bằng cảnh báo chiều dài hàng đợi Redis (LLEN > 100).",
-              "Sum raw sum(good)/sum(valid) and pool latencies (true 96.50% / 1,500 ms), exclude /healthz and bot 404s (count 5xx/524/499), and track queue Oldest-Item Age, E2E Latency, and DLQ.|||Gộp tổng thô sum(good)/sum(valid) và mảng độ trễ (thật 96,50% / 1.500 ms), loại /healthz và bot 404 (đếm 5xx/524/499), và đo hàng đợi bằng Tuổi job cũ nhất, Độ trễ đầu–cuối, DLQ.",
-              "Sum raw events across the hour, count every HTTP 4xx (including user 400/409 and scanner 404s) as a server failure for strictness, and track queue health via Redis memory usage and LLEN.|||Gộp tổng sự kiện thô trong cả giờ, tính mọi mã HTTP 4xx (gồm cả 400/409 của khách và bot 404) là lỗi máy chủ cho chặt chẽ, và theo dõi hàng đợi qua mức RAM Redis cùng LLEN.",
-              "Pool raw latencies to fix p99 while keeping equal-window availability averages, exclude scanner 404s only, and trust HTTP 202 Accepted once Redis runs with noeviction enabled.|||Gộp độ trễ thô để sửa p99 nhưng giữ trung bình cửa sổ cho độ sẵn sàng, chỉ lọc bot 404, và giữ HTTP 202 Accepted làm chuẩn đo hàng đợi miễn là Redis đã bật chế độ noeviction."
+              "Average the six windows, take the largest p99 and use queue length as the delivery metric.|||Lấy trung bình sáu cửa sổ, dùng p99 lớn nhất và đo giao thư bằng chiều dài hàng.",
+              "Pool attempts and latencies, exclude health checks and scanners, and track queue age, delivery time and dead letters.|||Gộp lượt và độ trễ, loại lượt kiểm sức khoẻ và quét. Đo tuổi hàng đợi, thời gian giao và thư lỗi.",
+              "Combine events, count every 4xx as a server failure and monitor Redis memory and queue length.|||Gộp sự kiện, tính mọi 4xx là lỗi máy chủ rồi theo dõi bộ nhớ Redis và chiều dài hàng.",
+              "Pool latencies but average the six availability rates. Treat 202 as proof of delivery when Redis runs with noeviction.|||Gộp độ trễ nhưng lấy trung bình sáu tỉ lệ. Coi 202 là bằng chứng đã giao thư khi Redis dùng noeviction."
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: Lesson 1.2 Demo 3 proved both math traps on 2,900 JSONL lines: equal-weight window averaging erased the 740-request peak in window 5 (reporting 98.90% instead of 96.50%) and avg(p99) reported 514.7 ms instead of the true 1,500 ms (percentiles are non-additive). Mixing /healthz pads the denominator while counting bot 404s lets attackers poison your SLI. In Demo 4 on Redis 8.2.2, HTTP 202 stayed 100% green while Phase A collapsed to 17.50% End-to-End Completion, 2,181.8 ms Max Lag, and 4 DLQ jobs (validating bad payloads with 400 upfront keeps DLQ clean). Option A is tempting because max(p99) and LLEN sound practical, yet equal-window availability still hides peak failures and LLEN depends on worker speed — 50 fast jobs finish in 100 ms while 5 stuck jobs can be hours old, so alert on Oldest-Item Age instead.|||VI: Demo 3 Bài 1.2 đã chứng minh cả hai bẫy toán học trên 2.900 dòng JSONL: lấy trung bình cộng đều các cửa sổ xoá mất trọng số 740 request cao điểm ở cửa sổ 5 (báo ảo 98,90% thay vì 96,50%) và avg(p99) báo 514,7 ms thay vì 1.500 ms thật (phân vị không có tính cộng). Trộn /healthz làm phình giả mẫu số, còn đếm bot 404 làm kẻ xấu dễ đầu độc SLI. Ở Demo 4 trên Redis 8.2.2, HTTP 202 vẫn xanh 100% trong khi Pha A vỡ còn 17,50% Độ trễ đầu–cuối, 2.181,8 ms Max Lag và 4 job rơi DLQ (chặn sớm payload lỗi bằng 400 giúp giữ sạch DLQ). Phương án A rất dễ bị chọn vì max(p99) và LLEN nghe có lý, nhưng trung bình cửa sổ vẫn che lỗi giờ cao điểm còn LLEN phụ thuộc tốc độ worker — 50 job nhanh xong trong 100 ms còn 5 job kẹt có thể trễ hàng giờ, nên phải cảnh báo theo Tuổi job cũ nhất."
+            "explanation": "B divides total good attempts by total eligible attempts and calculates p99 from combined observations. A averages windows and uses the largest local percentile. C counts valid user refusals and scanner traffic as service failures. D trusts acceptance as proof of delivery. Track the oldest queued item and the end result of delivery.|||B chia tổng lượt tốt cho tổng lượt hợp lệ rồi tính p99 từ các mẫu gộp. A lấy trung bình cửa sổ và dùng phân vị cục bộ lớn nhất. C tính cả từ chối hợp lệ và lượt quét thành lỗi dịch vụ. D coi nhận việc là giao xong. Hãy theo dõi việc cũ nhất trong hàng và kết quả giao cuối cùng."
           },
           {
-            "question": "LabFlow (SLO = 99.9%, budget = 0.1%) currently alerts on a single 1-hour window (burn >= 14.4x), causing three weekly pains:\n- At 03:04 AM, 4 failed requests out of 20 in 5 min (200x burn) wake on-call.\n- After a 15-min outage recovers cleanly, the pager stays firing for 54 extra minutes.\n- A slow 0.77% error leak (7.69x burn) runs for 6 hours without paging anyone.\nWhich alerting design fixes ALL THREE issues?|||LabFlow (SLO = 99,9%, ngân sách = 0,1%) đang cảnh báo trên một cửa sổ đơn 1 giờ (burn >= 14,4x), gây ra ba vấn đề trong tuần:\n- Lúc 03:04 sáng, 4/20 request lỗi trong 5 phút (burn 200x) đánh thức người trực.\n- Sau sự cố 15 phút đã hồi phục sạch, còi vẫn treo tiếp 54 phút.\n- Rò rỉ chậm lỗi 0,77% (burn 7,69x) chạy suốt 6 giờ mà không có cảnh báo nào kêu.\nThiết kế cảnh báo nào giải quyết CẢ BA vấn đề?",
+            "question": "A service targets 99.9%. A single one-hour alarm at 14.4 times the allowed error rate stays active long after recovery and misses a six-hour leak at 7.69 times the budget. Very small samples also trigger noisy pages. Which design addresses all three problems?|||Dịch vụ đặt mục tiêu 99,9%. Luật một giờ ở mức 14,4 lần tỉ lệ lỗi cho phép vẫn báo lâu sau khi hồi phục và bỏ sót lỗi kéo dài sáu giờ ở mức 7,69 lần. Mẫu quá nhỏ cũng gây báo động nhiễu. Thiết kế nào xử lý cả ba vấn đề?",
             "options": [
-              "Pair long + short windows with AND — FAST_PAGE (1h AND 5m >= 14.4x) cuts reset to ~4 min, MED_PAGE (6h AND 30m >= 6.0x) catches 7.69x leaks — plus MIN_EVENTS_5M and synthetic probes.|||Ghép cửa sổ dài AND ngắn — FAST_PAGE (1h AND 5m >= 14,4x) rút treo còi còn ~4 phút, MED_PAGE (6h AND 30m >= 6,0x) bắt rò rỉ 7,69x — kèm sàn MIN_EVENTS_5M và thăm dò tổng hợp.",
+              "Require both windows in each pair to breach. Use 1h/5m at 14.4x and 6h/30m at 6x, with a sample floor and synthetic probes.|||Yêu cầu cả hai cửa sổ cùng vượt ngưỡng. Dùng cặp 1 giờ/5 phút ở 14,4 lần và 6 giờ/30 phút ở 6 lần, kèm sàn mẫu và lượt kiểm chủ động.",
               "Replace the 1-hour window with a single 5-minute window (5m >= 14.4x) and add a 1-hour medium alert (1h >= 6.0x), relying on the shorter window for faster reset without a traffic floor.|||Đổi cửa sổ 1 giờ sang cửa sổ đơn 5 phút (5m >= 14,4x) và thêm một cảnh báo trung bình (1h >= 6,0x), tận dụng cửa sổ ngắn để tự tắt nhanh hơn mà không cần đặt sàn lưu lượng.",
               "Use OR between long and short windows (1h OR 5m >= 14.4x; 6h OR 30m >= 6.0x) so fast outages page sooner, and suppress pages automatically when total requests drop below 20 per hour.|||Dùng phép OR giữa cửa sổ dài và ngắn (1h OR 5m >= 14,4x; 6h OR 30m >= 6,0x) để báo sự cố nhanh hơn, và tự động tắt còi khi tổng lưu lượng rớt xuống dưới 20 request mỗi giờ.",
               "Keep the single 1-hour window, lower its paging threshold from 14.4x to 6.0x so it catches the 7.69x slow leak, and add a 10-minute cooldown delay before waking on-call at night.|||Giữ cửa sổ đơn 1 giờ, hạ ngưỡng gọi trực từ 14,4x xuống 6,0x để bắt được rò rỉ chậm 7,69x, và thêm độ trễ chờ 10 phút trước khi gọi người trực vào ban đêm."
@@ -8550,40 +8550,40 @@ De tai: LabFlow (FPTU Lab Booking &amp; Equipment Lending)
             "explanation": "EN: In Lesson 1.3 Demo 2 on 4,320 minutes of JSONL logs, pairing long + short windows with AND solved both alert noise and slow reset: the long window filters brief 2-min blips while the short window (1/12 duration) drops below threshold ~4 min after recovery instead of staying stuck for 54 min. Adding MED_PAGE (6h AND 30m >= 6.0x) caught the 0.77% (7.69x) 6-hour leak that FAST_PAGE missed, while MIN_EVENTS_5M = 50 (paired with synthetic probes so real 3 AM outages aren't missed) eliminated the 4/20 false page. Option B is a frequent mistake: a bare 5m window without a long window or traffic floor still pages on 3 AM blips, while the single 1h medium window still hangs nearly an hour after recovery. Option C's OR also keeps the alert firing as long as the 1h window stays elevated.|||VI: Ở Demo 2 Bài 1.3 trên 4.320 phút log JSONL, ghép cửa sổ dài AND cửa sổ ngắn giải quyết trọn cả báo nhiễu lẫn treo còi: cửa sổ dài lọc bỏ gai 2 phút thoáng qua, còn cửa sổ ngắn (bằng 1/12 độ dài) hạ xuống dưới ngưỡng chỉ sau ~4 phút hồi phục thay vì treo còi 54 phút. Thêm MED_PAGE (6h AND 30m >= 6,0x) bắt trúng rò rỉ chậm 0,77% (7,69x) mà FAST_PAGE bỏ sót, còn sàn MIN_EVENTS_5M = 50 (kèm thăm dò tổng hợp để không lọt sập thật lúc 3 giờ sáng) chặn báo động giả từ 4/20 request. Phương án B là lỗi rất hay gặp: cửa sổ đơn 5 phút không sàn lưu lượng vẫn kêu oan theo gai nhỏ lúc 3 giờ sáng, còn cửa sổ đơn 1 giờ vẫn treo còi gần một tiếng sau khi hồi phục. Phép OR ở Phương án C cũng làm còi tiếp tục kêu chừng nào cửa sổ 1 giờ còn cao."
           },
           {
-            "question": "A bad migration drops LabFlow's 30-day Booking error budget to -12% (RED — Freeze), and the policy was never co-signed by Product or Engineering leadership. Three deploys hit CI/CD:\n- (a) A Bot Management CONFIG_CHANGE tweak.\n- (b) A feature PR tagged SECURITY_P0 by a PM with ticket FEAT-88 (no advisory, no Security Lead sign-off).\n- (c) An urgent auth-cookie fix (SEC-2026-014) signed by the Security Lead with passing smoke tests.\nWhat is the RIGHT gate behavior and governance fix?|||Một migration lỗi kéo ngân sách Đặt phòng 30 ngày của LabFlow về -12% (RED — Đóng băng), trong khi chính sách chưa từng được lãnh đạo Product hay Engineering đồng ký. Ba bản đẩy đi tới CI/CD:\n- (a) Chỉnh sửa CONFIG_CHANGE cho Bot Management.\n- (b) PR tính năng được PM gắn nhãn SECURITY_P0 kèm mã FEAT-88 (không có advisory, không có Security Lead duyệt).\n- (c) Bản vá khẩn cookie xác thực (SEC-2026-014) có chữ ký Security Lead và qua smoke-test.\nHành vi cổng phát hành và cách sửa quản trị nào ĐÚNG?",
+            "question": "The booking budget is exhausted. The policy freezes changes except approved emergency fixes, but the teams have never signed it together. Three changes arrive. (a) A configuration change. (b) A feature labelled SECURITY_P0 without security approval. (c) An urgent cookie fix approved by Security that passed smoke tests. What should the gate do?|||Ngân sách lỗi đặt phòng đã hết. Quy tắc đóng băng mọi thay đổi trừ bản vá khẩn đã duyệt, nhưng các đội chưa cùng ký. Có ba thay đổi. (a) Đổi cấu hình. (b) Tính năng gắn SECURITY_P0 chưa được đội bảo mật duyệt. (c) Bản vá cookie khẩn được bảo mật duyệt và qua kiểm tra nhanh. Cổng phát hành nên làm gì?",
             "options": [
-              "Allow (a) CONFIG_CHANGE and (c) SEC-2026-014 because config tweaks are not code deploys; block (b), and have the SRE team alone maintain the policy so freeze rules stay independent.|||Cho qua (a) CONFIG_CHANGE và (c) SEC-2026-014 vì chỉnh cấu hình không phải đẩy mã nguồn; chặn (b), và để riêng đội SRE ban hành chính sách để giữ tính độc lập cho luật đóng băng.",
-              "Block all three deploys — including (c) SEC-2026-014 — until the 30-day rolling error budget returns above 0%, and have Engineering leadership ratify the strict freeze during the outage.|||Chặn cả ba bản — kể cả (c) SEC-2026-014 — cho tới khi ngân sách trượt 30 ngày hồi trên 0%, và mời lãnh đạo Engineering phê chuẩn quy tắc đóng băng cứng ngay trong lúc sự cố.",
-              "Block (a) CONFIG_CHANGE, allow both (b) and (c) because any SECURITY_P0 label triggers an emergency bypass, and resolve future disputes via informal escalation to the Product Manager.|||Chặn (a) CONFIG_CHANGE, cho qua cả (b) lẫn (c) vì mọi nhãn SECURITY_P0 đều mở làn khẩn cấp, và giải quyết tranh chấp sau này bằng cách leo thang trực tiếp sang Product Manager.",
-              "Block (a) CONFIG_CHANGE and reject (b) unverified SECURITY_P0; allow (c) SEC-2026-014 (plus reliability fixes) with audit logs, and co-sign the 1-page policy in peacetime across 4 roles.|||Chặn (a) CONFIG_CHANGE và từ chối (b) SECURITY_P0 chưa xác thực; chỉ cho qua (c) SEC-2026-014 (và bản sửa tin cậy) có ghi kiểm toán, rồi đồng ký chính sách 1 trang lúc thời bình đủ 4 vai trò."
+              "Allow the configuration and signed fix, block the feature and let SRE alone set policy.|||Cho đổi cấu hình và vá lỗi, chặn tính năng, để riêng đội SRE đặt quy tắc.",
+              "Block all three until the budget recovers and ask engineering to approve the freeze during the outage.|||Chặn cả ba tới khi ngân sách hồi phục rồi nhờ lãnh đạo kỹ thuật duyệt đóng băng lúc sự cố.",
+              "Reject the configuration but allow any SECURITY_P0 label and let Product settle disputes.|||Từ chối cấu hình nhưng cho qua mọi nhãn SECURITY_P0, để đội sản phẩm xử lý tranh chấp.",
+              "Block (a) and (b), audit (c) and agree on the policy before incidents.|||Chặn (a) và (b), ghi kiểm toán (c), thống nhất quy tắc trước sự cố."
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: Lesson 1.3 Demos 3 & 4 established four rules: (1) Non-emergency CONFIG_CHANGE MUST be frozen too — Cloudflare Nov 2025 and CrowdStrike Jul 2024 proved config/content pushes break production just as badly as code; (2) SECURITY_P0 is a strict lane requiring a real CVE/GHSA/internal SEC-... advisory, verified Security Lead sign-off, and smoke tests (preventing features from being disguised as security fixes); (3) Never block real P0 security patches or reliability fixes during a freeze (Option B leaves critical vulnerabilities exposed for weeks); (4) An unsigned policy collapses in the first crisis — all 4 roles (Product, Engineering, SRE/Ops, Executive Sponsor) must co-sign in peacetime with an explicit, audited executive override. Option A is the most common mistake: treating config pushes as harmless non-code changes.|||VI: Demo 3 & 4 Bài 1.3 chốt bốn quy tắc: (1) CONFIG_CHANGE không khẩn cấp BẮT BUỘC bị đóng băng cùng mã — Cloudflare 11/2025 và CrowdStrike 07/2024 chứng minh cấu hình/nội dung hạ gục production chẳng kém gì mã nguồn; (2) Làn SECURITY_P0 phải có mã CVE/GHSA/advisory nội bộ SEC-... thật, chữ ký Security Lead đã xác thực và smoke-test (chặn chiêu dán nhãn bảo mật giả cho tính năng); (3) Không bao giờ chặn bản vá bảo mật P0 thật hay bản sửa độ tin cậy lúc đóng băng (Phương án B để hở lỗ hổng nhiều tuần); (4) Chính sách thiếu chữ ký sụp ngay khủng hoảng đầu tiên — cả 4 vai trò (Product, Engineering, SRE/Ops, Executive Sponsor) phải đồng ký lúc thời bình kèm làn vượt rào lãnh đạo có ghi sổ kiểm toán. Phương án A là lỗi phổ biến nhất: coi chỉnh cấu hình là vô hại vì không phải mã nguồn."
+            "explanation": "Configuration changes can cause outages, and a label alone cannot authorise an exception. The approved emergency fix qualifies. A exempts configuration, B blocks a permitted fix and C trusts an unverified label. Agree on the policy with Product, Engineering, Operations and the executive sponsor beforehand.|||Cấu hình có thể gây sự cố, còn nhãn chưa đủ để cấp ngoại lệ. Bản vá khẩn đã duyệt được phép qua. A miễn kiểm cấu hình, B chặn bản vá hợp lệ, C tin nhãn chưa xác minh. Cần thống nhất trước với đội sản phẩm, kỹ thuật, vận hành và lãnh đạo bảo trợ."
           },
           {
-            "question": "LabFlow runs on one 6 GB VPS (Cloudflare -> nginx/Express -> PostgreSQL -> Redis) and calls a soft-dependency service inside try/catch with NO timeout or bulkhead:\n- A 90-minute peak VPS outage costs ~$2,250, while the vendor SLA credits only $2.40.\n- Later, the soft dependency hangs for 1,800 ms (grey failure), collapsing the core API to 16.7% SLI.\nWhy did try/catch fail, and what architecture protects both soft calls and DB outages?|||LabFlow chạy trên một VPS 6 GB (Cloudflare -> nginx/Express -> PostgreSQL -> Redis) và gọi một phụ thuộc mềm trong try/catch nhưng KHÔNG có timeout hay bulkhead:\n- Vụ sập VPS 90 phút cao điểm gây thiệt hại ~$2.250, trong khi SLA nhà cung cấp chỉ hoàn $2,40 tín dụng.\n- Sau đó, phụ thuộc mềm bị treo 1.800 ms (hỏng xám — grey failure), làm API lõi sụp còn 16,7% SLI.\nVì sao try/catch thất bại, và kiến trúc nào bảo vệ cả cuộc gọi mềm lẫn sự cố CSDL?",
+            "question": "A slow optional dependency occupies all worker slots. The application uses try/catch without a timeout. During a separate database outage, dated room snapshots are available in Redis. Which plan protects the core service in both cases?|||Một dịch vụ phụ trả lời chậm, chiếm hết chỗ xử lý. Ứng dụng dùng try/catch mà không đặt hạn chờ. Trong một lần mất CSDL khác, Redis còn bản chụp danh sách phòng có ghi thời điểm. Kế hoạch nào bảo vệ dịch vụ chính trong cả hai trường hợp?",
             "options": [
-              "try/catch failed because the client retried too aggressively; raise the upstream timeout above 60 s so slow calls finish, and switch GET/POST to HTTP 503 whenever PostgreSQL drops.|||try/catch thất bại vì client thử lại quá gắt; hãy nâng timeout upstream lên trên 60 giây để cuộc gọi chậm hoàn tất, và trả HTTP 503 cho cả GET lẫn POST khi PostgreSQL mất kết nối.",
-              "SLA credits never cover business loss; try/catch ignores hangs (Little's Law drains worker slots), so add timeout + bulkhead + fallback, and serve GET from Redis snapshot (503 on POST).|||Tín dụng SLA không bù đủ thiệt hại thật; try/catch không chặn treo chậm (Định luật Little làm cạn khe worker), nên thêm timeout + bulkhead + fallback, và trả GET từ bản chụp Redis (503 cho POST).",
-              "Upgrade to a higher-tier VPS SLA for financial coverage; keep try/catch with a 30 s timeout and unlimited concurrency, and let GET fail over to PostgreSQL read-only replicas on the same VPS.|||Nâng lên gói VPS có SLA cao hơn để bù rủi ro tài chính; giữ try/catch kèm timeout 30 giây không giới hạn đồng thời, và cho GET chuyển sang bản sao đọc PostgreSQL đặt trên cùng VPS đó.",
-              "Open a global 10-minute circuit breaker on every HTTP 429 from the dependency, set inner timeouts longer than outer timeouts so retries finish, and queue POST writes in RAM when DB dies.|||Mở cầu dao toàn cục 10 phút ngay khi gặp HTTP 429 từ phụ thuộc, đặt timeout trong dài hơn timeout ngoài để lượt thử lại chạy nốt, và giữ tạm lệnh ghi POST trong RAM khi CSDL chết."
+              "Raise the timeout to 60 seconds so calls finish. Reject reads and writes when PostgreSQL is unavailable.|||Tăng hạn lên 60 giây để lượt gọi hoàn tất. Từ chối cả đọc lẫn ghi khi mất PostgreSQL.",
+              "Limit waiting and concurrency. Serve dated snapshots for reads and refuse writes while the database is down.|||Giới hạn chờ và lượt đồng thời. Cho đọc bản có ngày, từ chối ghi khi mất CSDL.",
+              "Keep unlimited concurrency with a 30-second timeout and use a read replica on the same host for every outage.|||Giữ số lượt đồng thời vô hạn với hạn chờ 30 giây, dùng bản sao đọc cùng máy cho mọi sự cố.",
+              "Open the breaker on every 429, extend the inner timeout beyond the caller's deadline and queue writes in memory.|||Ngắt cầu dao khi gặp 429, đặt hạn phía trong dài hơn bên gọi và xếp lệnh ghi vào bộ nhớ."
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: Lesson 1.4 Demos 1–3 proved all three points: (1) A $2.40 SLA credit covered just 0.11% of a $2,250 outage, and Budget_self = Budget_target - Budget_deps enforces your hard-dependency ceiling; (2) Wrapping a call in try/catch never stops a 1,800 ms grey failure — under Little's Law (occupied_slots = RPS x hang_time), hanging calls fill all 6 worker slots and drop SLI to 16.7%, whereas a 120 ms timeout (well under Cloudflare's ~100–125 s 524 cut) + 3-slot bulkhead + fallback kept SLI at 100% (p95 = 124 ms); (3) Read-only mode serves GET from a Redis snapshot (remembering that Redis on the same single 6 GB VPS shares fate with a full VPS crash — just like a replica on the same VPS in Option C!) and honestly rejects POST with 503 READ_ONLY_MODE + Retry-After. Option D is a subtle trap: HTTP 429 should route around or back off per Retry-After without tripping a global outage breaker, inner timeouts must be strictly shorter than outer timeouts to avoid zombie work, and buffering POST writes in volatile RAM risks silent data loss on crash.|||VI: Demo 1–3 Bài 1.4 chứng minh đủ ba điểm: (1) Tín dụng SLA $2,40 chỉ bù 0,11% thiệt hại $2.250, và công thức Budget_self = Budget_target - Budget_deps khoá trần phụ thuộc cứng; (2) Bọc try/catch không chặn được hỏng xám treo 1.800 ms — theo Định luật Little (khe_kẹt = RPS x thời_gian_treo), cuộc gọi treo chiếm sạch 6 khe worker làm SLI rớt còn 16,7%, còn timeout 120 ms (dưới xa trần cắt 524 ~100–125 giây của Cloudflare) + bulkhead 3 khe + fallback giữ SLI 100% (p95 = 124 ms); (3) Chế độ chỉ đọc trả GET từ bản chụp Redis (nhớ rằng Redis đặt cùng VPS 6 GB sẽ chết chung nếu cả VPS sập — giống bản sao đặt cùng VPS ở Phương án C!) và thẳng thắn từ chối POST bằng 503 READ_ONLY_MODE + Retry-After. Phương án D là bẫy tinh vi: gặp 429 nên chuyển cổng hoặc lùi theo Retry-After chứ không ngắt cầu dao toàn cục, timeout trong PHẢI ngắn hơn timeout ngoài để tránh việc thây ma (zombie work), và giữ tạm lệnh ghi POST trên RAM có nguy cơ mất đơn âm thầm khi máy khởi động lại."
+            "explanation": "A pending call may never reach the catch block. A deadline and a separate concurrency limit protect other users. A extends the wait and removes useful reads. C leaves concurrency unlimited and shares the failed host. D can strand work beyond the caller's deadline and lose queued writes on restart.|||Lượt đang treo có thể chẳng bao giờ vào catch. Hạn chờ và giới hạn đồng thời riêng bảo vệ người khác. A kéo dài chờ và bỏ lượt đọc hữu ích. C để số lượt đồng thời vô hạn và dùng chung máy gặp lỗi. D có thể để việc chạy quá hạn và mất lệnh ghi khi khởi động lại."
           },
           {
             "question": "You audit a teammate's Chapter 1 Lab & Milestone 1 submission for LabFlow:\n- (1) SLO = 99.9% (43.2 min), SMTP moved to ASYNC, assumed hard-dep ceiling = 99.930% (Budget_self = +12.96 min > 10.0 min MTTR), plus a sensitivity note that a typical 99.95% Multi-AZ PG SLA drops the ceiling to ~99.89% (Budget_self ≈ -4.3 min).\n- (2) Redis queue rejects invalid payloads with HTTP 400 before enqueueing.\n- (3) On primary DB death, GET /api/rooms returns 200 with X-Snapshot-Age-Ms / Age (not Warning), and POST returns 503 READ_ONLY_MODE.\n- (4) The production Release Gate reads approver from the JSON request body and logs audits only to SQLite :memory:.\nWhich audit finding is ACCURATE?|||Bạn kiểm duyệt bài nộp Lab Chương 1 & Mốc dự án 1 của một đồng đội cho LabFlow:\n- (1) SLO = 99,9% (43,2 phút), SMTP tách sang ASYNC, trần giả định = 99,930% (Budget_self = +12,96 phút > MTTR 10,0 phút), kèm ghi chú độ nhạy rằng SLA PG Multi-AZ 99,95% kéo trần xuống ~99,89% (Budget_self ≈ -4,3 phút).\n- (2) Hàng đợi Redis chặn payload sai bằng HTTP 400 trước khi xếp hàng.\n- (3) Khi CSDL chính chết, GET /api/rooms trả 200 kèm X-Snapshot-Age-Ms / Age (không dùng Warning), còn POST trả 503 READ_ONLY_MODE.\n- (4) Cổng phát hành lên production đọc trường approver từ JSON body và chỉ ghi sổ kiểm toán vào SQLite :memory:.\nNhận xét kiểm duyệt nào CHÍNH XÁC?",
             "options": [
-              "All four items are production-ready: reading approver from an HTTPS JSON body keeps the gate stateless, and SQLite :memory: avoids adding external database latency to CI/CD pipelines.|||Cả bốn mục đều sẵn sàng cho production: đọc approver từ JSON body qua HTTPS giúp cổng không trạng thái, còn SQLite :memory: tránh thêm độ trễ CSDL ngoài vào quy trình CI/CD.",
-              "Items (1) and (2) need rework: MTTR only needs to stay below the total 43.2-min budget (not Budget_self), and malformed requests should enter the queue with HTTP 202 for DLQ inspection.|||Mục (1) và (2) cần sửa: MTTR chỉ cần nhỏ hơn tổng ngân sách 43,2 phút (không cần so với Budget_self), và request sai định dạng nên nhận HTTP 202 vào hàng đợi để DLQ kiểm tra sau.",
-              "Items (1)–(3) pass, but (4) is a critical production flaw: JSON approver can be spoofed and :memory: loses audits on restart — enforce CI/CD OIDC/CODEOWNERS and durable DB storage.|||Mục (1)–(3) đạt chuẩn, nhưng (4) là lỗ hổng production nghiêm trọng: approver trong JSON dễ bị giả mạo và :memory: mất log khi restart — phải dùng OIDC/CODEOWNERS và lưu CSDL bền vững.",
-              "Item (3) fails standards: degraded snapshots must send the RFC HTTP Warning header and return HTTP 503 on GET /api/rooms as well so clients never render stale room availability data.|||Mục (3) không đạt chuẩn: bản chụp suy giảm bắt buộc gắn header HTTP Warning theo RFC và trả HTTP 503 cho cả GET /api/rooms để client không bao giờ hiển thị dữ liệu phòng cũ."
+              "Approve all four because HTTPS authenticates the approver named in the body and in-memory audits reduce database latency.|||Duyệt cả bốn vì HTTPS xác thực người duyệt có tên trong nội dung gửi lên, còn nhật ký trong bộ nhớ giúp giảm độ trễ.",
+              "Reject items 1 and 2 because total budget covers MTTR and bad payloads belong in the queue.|||Bác mục 1 và 2 vì tổng ngân sách đủ cho MTTR và dữ liệu sai nên vào hàng đợi.",
+              "Only item 4 fails. Verify the approver through CI identity and ownership rules, then store the audit trail durably.|||Chỉ mục 4 sai. Xác minh người duyệt qua danh tính CI và quyền sở hữu mã, lưu nhật ký bền vững.",
+              "Reject item 3 because every snapshot requires a Warning header and a 503 response.|||Bác mục 3 vì mọi bản chụp đều cần tiêu đề Warning và phản hồi 503."
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: Lesson 1.5 separated local-lab shortcuts from production hardening across all 5 gates: (1) checking MTTR < Budget_self AND testing sensitivity against real vendor SLAs (0.9999 x 0.9995 x 0.9995 = 99.890035% => Budget_self ≈ -4.30 min, or -4.32 min using a rounded 99.890% ceiling — negative either way) avoids paper-only promises; (2) rejecting invalid payloads with HTTP 400 upfront keeps Correctness at 100% and DLQ at 0; (3) using X-Snapshot-Age-Ms / Age (RFC 9111 obsoleted the Warning header) with 200 read-only on GET and 503 READ_ONLY_MODE on POST is honest degradation; (4) while a local demo uses node:sqlite :memory: and a JSON body field to illustrate gate logic, shipping that to production lets anyone forge approver: \"sec-lead\" and wipes audit trails on restart — production needs verified CI/CD identity (OIDC/CODEOWNERS) and durable storage such as PostgreSQL. Option A is the classic \"worked in the lab, shipped straight to prod\" trap, and Option B forgets that vendor downtime already consumes part of the 43.2-min total budget.|||VI: Bài 1.5 tách rõ phần tiện lợi trong lab với tiêu chuẩn production trên cả 5 cổng: (1) kiểm MTTR < Budget_self VÀ thử độ nhạy theo SLA hợp đồng thật (0,9999 x 0,9995 x 0,9995 = 99,890035% => Budget_self ≈ -4,30 phút, còn nếu làm tròn trần 99,890% trước khi nhân ra -4,32 phút — đằng nào cũng âm) giúp tránh lời hứa trên giấy; (2) chặn payload sai bằng HTTP 400 ngay cửa giữ Correctness 100% và 0 DLQ; (3) dùng X-Snapshot-Age-Ms / Age (RFC 9111 đã loại bỏ header Warning) kèm 200 chỉ đọc cho GET và 503 READ_ONLY_MODE cho POST là suy giảm trung thực; (4) tuy demo cục bộ dùng node:sqlite :memory: và đọc JSON body để minh hoạ logic, đưa nguyên lên production sẽ cho phép bất kỳ ai giả mạo approver: \"sec-lead\" và xoá trắng sổ kiểm toán khi restart — production cần danh tính xác thực từ CI/CD (OIDC/CODEOWNERS) và kho lưu bền vững như PostgreSQL. Phương án A là cái bẫy kinh điển \"chạy xanh trong lab rồi bê thẳng lên production\", còn Phương án B quên rằng thời gian hỏng của nhà cung cấp đã ăn sẵn một phần trong tổng ngân sách 43,2 phút."
+            "explanation": "C identifies the trust and durability problems. A mistakes transport protection for proof of identity. B ignores the portion of the budget already spent on dependencies and admits invalid work. D assumes an old snapshot always requires a 503, even when the read contract allows a dated fallback.|||C nhận ra lỗi xác thực và lưu trữ. A nhầm bảo vệ đường truyền với xác minh danh tính. B bỏ qua phần ngân sách đã dành cho phụ thuộc và nhận việc sai. D cho rằng bản chụp cũ luôn cần trả 503 dù hợp đồng đọc cho phép dùng bản có ghi thời điểm."
           }
         ]
       },

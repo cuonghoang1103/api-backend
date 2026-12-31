@@ -20,9 +20,9 @@ export default {
         "explanation": "C checks the failed journey. A and B measure resources. D gives context without verifying the outcome.|||C kiểm hành trình đang hỏng. A và B đo tài nguyên. D cho bối cảnh nhưng chưa kiểm kết quả."
       },
       {
-        "question": "A baseline is needed before a change. Which record can be compared afterwards?|||Cần đường nền trước khi sửa. Bản ghi nào so được sau đó?",
+        "question": "Which baseline best supports a comparison of latency before and after a change?|||Đường nền nào giúp so độ trễ trước và sau một thay đổi?",
         "options": [
-          "Same workload and timing|||Cùng tải và cách bấm giờ",
+          "Same workload and timing method|||Cùng tải và cách bấm giờ",
           "The latest server inventory|||Danh sách máy mới nhất",
           "One successful screenshot|||Một ảnh chụp thành công",
           "A list of open tickets|||Danh sách phiếu đang mở"
@@ -44,7 +44,7 @@ export default {
         "explanation": "D divides 1,970 by 2,000. A is the failure rate. B and C imply sixty and ten failures respectively.|||D lấy 1.970 chia 2.000. A là tỉ lệ lỗi. B và C tương ứng 60 và 10 lỗi."
       },
       {
-        "question": "A target of 99.9% covers 100,000 attempts. Eighty have failed. How many failures remain within budget?|||Mục tiêu 99,9% cho 100.000 lượt. Đã lỗi 80 lượt. Còn ngân sách cho bao nhiêu lượt lỗi?",
+        "question": "A target of 99.9% covers 100,000 attempts. Eighty have failed and all other attempts were good. How many more failures would still fit the budget for this fixed total?|||Mục tiêu 99,9% tính trên 100.000 lượt. Đã có 80 lượt lỗi, các lượt khác đều tốt. Với tổng lượt cố định, còn dư ngân sách cho bao nhiêu lỗi?",
         "options": [
           "80",
           "20",
@@ -53,14 +53,14 @@ export default {
         ],
         "correctIndex": 1,
         "points": 1,
-        "explanation": "B subtracts eighty from one hundred. A is spent, C is the original allowance and D belongs to a 99% target.|||B lấy 100 trừ 80. A đã tiêu, C là ngân sách ban đầu, D ứng với mục tiêu 99%."
+        "explanation": "B subtracts eighty from the allowance of one hundred. A is spent, C is the full allowance and D would apply to 99%. The remaining allowance is a margin, not extra traffic.|||B lấy 100 trừ 80. A là phần đã tiêu, C là ngân sách ban đầu, D ứng với mục tiêu 99%. Phần dư là biên cho phép, tổng lượt vẫn giữ nguyên."
       },
       {
         "question": "Two services each succeed 99% of the time. When is multiplying their rates justified for a journey requiring both?|||Hai dịch vụ cùng đạt 99%. Khi nào có thể nhân hai tỉ lệ cho hành trình cần cả hai?",
         "options": [
           "They share a database|||Cùng dùng một kho",
           "Their graphs look alike|||Đồ thị trông giống nhau",
-          "Their outcomes are independent|||Kết quả độc lập",
+          "The two outcomes are independent|||Kết quả hai dịch vụ độc lập",
           "They run on separate hosts|||Chạy trên hai máy riêng"
         ],
         "correctIndex": 2,
@@ -85,7 +85,7 @@ export default {
           "Watch CPU more often|||Xem CPU thường xuyên hơn",
           "Shorten the reporting period|||Rút ngắn kỳ báo cáo",
           "Start scaling at the peak|||Bắt đầu tăng máy lúc đỉnh",
-          "Prepare capacity in advance|||Chuẩn bị máy từ trước"
+          "Prepare capacity before demand rises|||Chuẩn bị máy trước khi tải tăng"
         ],
         "correctIndex": 3,
         "points": 1,
@@ -104,7 +104,7 @@ export default {
         "explanation": "B addresses the shared address. A affects freshness, C changes software and D affects storage.|||B xử lý chuyện chung địa chỉ. A ảnh hưởng độ mới, C đổi phần mềm, D ảnh hưởng lưu trữ."
       },
       {
-        "question": "The booking service can handle 80 writes per second. A queue admits 120 continuously. What happens after ten seconds?|||Dịch vụ làm được 80 lệnh ghi mỗi giây. Hàng nhận đều 120. Sau mười giây tồn thêm bao nhiêu lượt?",
+        "question": "A queue starts empty and admits 120 writes per second. The service completes 80 each second. How many writes are waiting after ten seconds?|||Hàng ban đầu trống, mỗi giây nhận 120 lệnh ghi. Dịch vụ hoàn tất 80 lệnh mỗi giây. Sau mười giây có bao nhiêu lượt tồn?",
         "options": [
           "400",
           "80",
@@ -116,11 +116,11 @@ export default {
         "explanation": "A uses the deficit of forty per second. B is capacity, C is completed work and D is arrivals.|||A tính thiếu 40 mỗi giây. B là sức phục vụ, C là số hoàn tất, D là số tới."
       },
       {
-        "question": "A recommendation engine is slow during registration. Which change protects bookings?|||Dịch vụ gợi ý chậm trong giờ đăng ký. Thay đổi nào bảo vệ lượt đặt?",
+        "question": "The recommendation engine is slow and shares the booking pool. Which action frees capacity for bookings?|||Dịch vụ gợi ý trả lời chậm và dùng chung nhóm kết nối với đặt phòng. Cách nào trả lại năng lực cho lượt đặt?",
         "options": [
           "Retry every suggestion|||Thử lại mọi lượt gợi ý",
           "Increase the wait time|||Tăng thời gian đợi",
-          "Hide suggestions|||Ẩn phần gợi ý",
+          "Disable suggestions at peak|||Tắt gợi ý lúc cao điểm",
           "Delay booking confirmation|||Trì hoãn xác nhận đặt"
         ],
         "correctIndex": 2,
@@ -128,12 +128,12 @@ export default {
         "explanation": "C removes optional work. A adds load, B holds resources longer and D delays the essential journey.|||C bỏ việc phụ. A tăng tải, B giữ tài nguyên lâu hơn, D làm chậm hành trình chính."
       },
       {
-        "question": "A new version has two failures in five calls. The agreed rule requires fifty observations unless data is corrupted. What now?|||Bản mới lỗi hai trong năm lượt. Quy tắc cần 50 mẫu trừ khi sai dữ liệu. Chưa thấy sai dữ liệu. Làm gì?",
+        "question": "A canary has two failures in five calls. The rule requires fifty observations before a decision unless data is corrupted. There is no sign of corruption. What now?|||Canary lỗi hai trong năm lượt. Quy tắc cần 50 mẫu trước khi quyết định, trừ khi sai dữ liệu. Chưa thấy sai dữ liệu. Làm gì?",
         "options": [
           "Promote to all users|||Mở cho mọi người",
           "Discard the failures|||Bỏ các lượt lỗi",
           "Change the rule now|||Đổi quy tắc ngay",
-          "Hold and inspect|||Giữ tỉ lệ, kiểm tra"
+          "Hold the current share and investigate|||Giữ tỉ lệ hiện tại và kiểm tra"
         ],
         "correctIndex": 3,
         "points": 1,
@@ -143,7 +143,7 @@ export default {
         "question": "Old readers still expect a column. Which sequence lets both versions run?|||Bên đọc cũ vẫn cần một cột. Trình tự nào cho cả hai bản cùng chạy?",
         "options": [
           "Drop then deploy|||Bỏ cột rồi phát hành",
-          "Expand then retire later|||Mở rộng rồi bỏ cột sau",
+          "Expand first, retire later|||Mở rộng trước, bỏ cột cũ sau",
           "Rename during startup|||Đổi tên lúc khởi động",
           "Stop all readers first|||Dừng hết bên đọc trước"
         ],
@@ -229,7 +229,7 @@ export default {
           "Rename each backup|||Đổi tên từng bản sao",
           "Rewrap the data keys|||Bọc lại khoá dữ liệu",
           "Change the file extension|||Đổi đuôi tệp",
-          "Delete the old key first|||Xoá khoá cũ trước"
+          "Delete the old key before migration|||Xoá khoá cũ trước khi chuyển"
         ],
         "correctIndex": 1,
         "points": 1,
@@ -250,7 +250,7 @@ export default {
       {
         "question": "A patch is ready for a critical service. How can the team check for regressions before broad rollout?|||Có bản vá cho dịch vụ quan trọng. Kiểm lỗi phát sinh trước khi mở rộng bằng cách nào?",
         "options": [
-          "Test a pilot group|||Thử nhóm nhỏ",
+          "Test a pilot group|||Thử nhóm đại diện",
           "Trust the release date|||Tin ngày phát hành",
           "Increase log retention|||Giữ nhật ký lâu hơn",
           "Change the service name|||Đổi tên dịch vụ"
@@ -260,11 +260,11 @@ export default {
         "explanation": "A exercises the patched behaviour. B gives age only. C and D cannot establish compatibility.|||A thử hành vi sau vá. B chỉ cho biết ngày. C và D chưa xác nhận tương thích."
       },
       {
-        "question": "One server has a p99 of 10 ms and another 200 ms. How do you compute the combined p99?|||Một máy có p99 là 10 ms, máy kia 200 ms. Tính p99 chung thế nào?",
+        "question": "One server has a p99 of 10 ms and another 200 ms. Their compatible latency histograms are available. How do you calculate the combined p99?|||Một máy có p99 là 10 ms, máy kia 200 ms. Có sẵn hai biểu đồ phân bố độ trễ dùng cùng ranh giới. Tính p99 chung thế nào?",
         "options": [
           "Average the two values|||Lấy trung bình hai số",
           "Use the larger percentile|||Chọn phân vị lớn hơn",
-          "Merge distributions|||Gộp các phân bố",
+          "Merge the histograms|||Gộp hai biểu đồ phân bố",
           "Add both percentiles|||Cộng hai phân vị"
         ],
         "correctIndex": 2,
@@ -275,7 +275,7 @@ export default {
         "question": "One database failure triggers hundreds of pages. Which change helps the on-call engineer act?|||Một lỗi cơ sở dữ liệu sinh hàng trăm tin gọi trực. Cách nào giúp người trực hành động?",
         "options": [
           "Raise all severities|||Tăng mọi mức độ",
-          "Group alerts|||Gom cảnh báo",
+          "Group alerts by incident|||Gom cảnh báo theo sự cố",
           "Remove the owner field|||Bỏ trường phụ trách",
           "Send each alert twice|||Gửi mỗi tin hai lần"
         ],
@@ -296,7 +296,7 @@ export default {
         "explanation": "D can inspect the completed trace. A and C decide early. B selects by order alone.|||D xem được vết hoàn tất. A và C quyết định sớm. B chỉ chọn theo thứ tự."
       },
       {
-        "question": "A newer branch has a shorter support period. Which date should guide the upgrade plan?|||Nhánh mới hơn có thời gian hỗ trợ ngắn hơn. Nên lập kế hoạch theo ngày nào?",
+        "question": "A newer branch has a shorter support period. Which date determines the last day of support for the branch you use?|||Nhánh mới hơn có thời gian hỗ trợ ngắn hơn. Mốc nào cho biết ngày hỗ trợ cuối cùng của nhánh đang dùng?",
         "options": [
           "End of support|||Hạn hỗ trợ",
           "The latest build date|||Ngày dựng gần nhất",
@@ -312,7 +312,7 @@ export default {
         "options": [
           "A page loads quickly|||Trang tải nhanh",
           "The banner is visible|||Có thông báo",
-          "Writes have drained|||Đã xong lệnh ghi",
+          "Verify all admitted writes have finished|||Kiểm lệnh ghi đã nhận đều xong",
           "The new image passed its build checks|||Ảnh mới qua kiểm tra lúc dựng"
         ],
         "correctIndex": 2,
@@ -356,11 +356,11 @@ export default {
         "explanation": "A tests the repair route under the fault. B counts entrances, C uses healthy conditions and D gives no access evidence.|||A kiểm đường sửa ngay khi có lỗi. B đếm cửa, C thử lúc khoẻ, D chưa chứng minh vào được."
       },
       {
-        "question": "A late writer tries to replace version three with version two. What protects the active record?|||Bên ghi tới muộn định thay bản ba bằng bản hai. Điều gì bảo vệ bản đang dùng?",
+        "question": "A delayed writer tries to overwrite version three with version two. What protects the active record?|||Bên ghi tới muộn định thay bản ba bằng bản hai. Điều gì bảo vệ bản đang dùng?",
         "options": [
           "A longer timeout|||Hạn chờ dài hơn",
-          "An early version check|||Kiểm phiên bản từ đầu",
-          "A write-time check|||Kiểm lúc ghi",
+          "Check the version when the job starts|||Kiểm phiên bản một lần lúc tác vụ bắt đầu",
+          "Require a newer version at write time|||Chỉ nhận bản mới hơn khi ghi",
           "More independent replicas|||Thêm bản sao độc lập"
         ],
         "correctIndex": 2,

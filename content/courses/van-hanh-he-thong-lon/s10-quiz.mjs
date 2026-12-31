@@ -45,10 +45,10 @@ export default {
         "explanation": "D is the first limit that includes 120. A is too short, B is a later group and C requires a negative count.|||D là mốc đầu chứa 120. A quá ngắn, B là nhóm sau, C cần số âm."
     },
     {
-        "question": "The old cluster has no checksums and the new disposable cluster has them. What resolved the lab's first check?|||Cụm cũ không dùng checksum, cụm mới tạm có dùng. Cách nào giải quyết lần kiểm đầu?",
+        "question": "The source has no data checksums. The empty target has them enabled. What fixes the failed upgrade check without changing the source?|||Cụm cũ không dùng tổng kiểm dữ liệu, cụm mới còn trống có dùng. Cách nào sửa lỗi kiểm nâng cấp mà không đổi cụm cũ?",
         "options": [
-            "Reinitialise the unused target with matching settings.|||Khởi tạo lại đích chưa dùng với thiết lập khớp.",
-            "Start the old cluster with the new binaries.|||Bật cụm cũ bằng chương trình mới.",
+            "Reinitialise the empty target with matching settings.|||Dựng lại đích trống với thiết lập khớp.",
+            "Start the source cluster with the new binaries to update its checksums.|||Khởi động cụm nguồn bằng chương trình mới để cập nhật tổng kiểm.",
             "Skip the check.|||Bỏ phép kiểm.",
             "Change the live data files.|||Sửa tệp dữ liệu đang dùng."
         ],
@@ -95,8 +95,8 @@ export default {
     {
         "question": "The read-only switch is on and a write admitted earlier is still active. What should you do before maintenance?|||Đã bật chỉ đọc mà lệnh ghi nhận trước vẫn chạy. Nên làm gì trước bảo trì?",
         "options": [
-            "Wait for it to finish and verify the writer count.|||Đợi xong rồi kiểm số bên ghi.",
-            "Assume the flag cancelled it.|||Coi như cờ đã huỷ lệnh.",
+            "Wait for active writes and verify the count.|||Đợi xong rồi kiểm số bên ghi.",
+            "Assume that the read-only switch cancelled all active writes.|||Coi như bật chỉ đọc đã huỷ mọi lệnh ghi đang chạy.",
             "Reopen new writes.|||Mở lại lệnh ghi mới.",
             "Delete its audit entry.|||Xoá nhật ký của lệnh."
         ],
@@ -105,11 +105,11 @@ export default {
         "explanation": "A verifies draining. B misunderstands admission, C adds work and D erases evidence.|||A kiểm việc đã rút cạn. B hiểu sai khâu nhận, C thêm việc, D xoá bằng chứng."
     },
     {
-        "question": "A client receives 503 with Retry-After: 60. What does the header mean here?|||Bên gọi nhận 503 cùng Retry-After: 60. Phần đầu báo gì?",
+        "question": "A client receives 503 with Retry-After: 60. What does that header advise?|||Bên gọi nhận 503 kèm Retry-After: 60. Tiêu đề này khuyên bên gọi làm gì?",
         "options": [
             "The write has committed.|||Lệnh ghi đã xác nhận.",
             "The outage lasts exactly one minute.|||Sự cố kéo dài đúng một phút.",
-            "Wait sixty seconds before retrying.|||Đợi sáu mươi giây trước khi thử lại.",
+            "Wait 60 seconds before retrying.|||Đợi 60 giây rồi thử lại.",
             "The service is permanently closed.|||Dịch vụ đã đóng vĩnh viễn."
         ],
         "correctIndex": 2,

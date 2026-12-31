@@ -22,11 +22,11 @@ export default {
     "timeLimitSeconds": 1080,
     "questions": [
       {
-        "question": "The trial and control both drop below the agreed limit. What do you do first?|||Cả hai nhóm đều xuống dưới ngưỡng. Bạn làm gì trước?",
+        "question": "Both groups fall below the agreed stop threshold. What should you do first?|||Cả nhóm thử lẫn đối chứng đều xuống dưới ngưỡng dừng đã thống nhất. Bạn làm gì trước?",
         "options": [
           "Raise the limit|||Nới ngưỡng",
           "Declare a successful trial|||Báo thử thành công",
-          "Undo the fault|||Gỡ lỗi",
+          "Undo the injected fault|||Gỡ lỗi vừa tạo",
           "Swap the groups|||Đổi vai hai nhóm"
         ],
         "correctIndex": 2,
@@ -58,11 +58,11 @@ export default {
         "explanation": "The delay follows processing. Check the original request key before considering another write.|||Độ trễ nằm sau bước xử lý. Tra khoá yêu cầu gốc trước khi tính chuyện ghi lại."
       },
       {
-        "question": "All twenty requests fail. What is the p95 of successful durations?|||Cả 20 lượt đều hỏng. p95 của lượt tốt là bao nhiêu?",
+        "question": "All twenty requests time out at 500 ms. What is the p95 of successful durations?|||Cả 20 lượt đều hết hạn ở 500 ms. p95 của lượt thành công là bao nhiêu?",
         "options": [
           "0 ms",
           "Undefined|||Chưa xác định",
-          "500 ms",
+          "500 ms, the configured timeout|||500 ms, bằng hạn chờ đã đặt",
           "20 ms"
         ],
         "correctIndex": 1,
@@ -70,7 +70,7 @@ export default {
         "explanation": "The successful sample is empty. A timeout limit cannot supply a missing observation.|||Mẫu thành công rỗng. Hạn chờ không thay thế được số đo còn thiếu."
       },
       {
-        "question": "Ten processes each allow four concurrent reads. What is their combined ceiling?|||Mười tiến trình, mỗi nơi cho bốn lượt đọc đồng thời. Trần chung là bao nhiêu?",
+        "question": "Ten processes each allow four concurrent reads. What is their combined ceiling on concurrent reads?|||Mười tiến trình, mỗi nơi cho bốn lượt đọc đồng thời. Trần chung cho số lượt đọc đồng thời là bao nhiêu?",
         "options": [
           "4",
           "40",
@@ -84,7 +84,7 @@ export default {
       {
         "question": "A breaker opens after five failures. There is no fallback. Which metric can improve immediately?|||Cầu dao mở sau năm lỗi, chưa có kết quả thay thế. Số nào có thể tốt lên ngay?",
         "options": [
-          "Completed bookings|||Lượt đặt hoàn tất",
+          "The number of completed bookings|||Số lượt đặt phòng đã hoàn tất",
           "Data freshness|||Độ mới dữ liệu",
           "Storage space|||Chỗ trống trên ổ",
           "Calls reaching the dependency|||Lượt gọi tới dịch vụ phụ thuộc"
@@ -111,7 +111,7 @@ export default {
           "A new ticket|||Phiếu mới",
           "Lower idle CPU|||CPU lúc vắng thấp hơn",
           "A shorter drain with all work accounted for|||Dọn hàng nhanh hơn và đối chiếu đủ việc",
-          "An earlier alert|||Báo sớm hơn"
+          "An earlier alert with no change in recovery time|||Cảnh báo sớm hơn, thời gian hồi phục giữ nguyên"
         ],
         "correctIndex": 2,
         "points": 1,

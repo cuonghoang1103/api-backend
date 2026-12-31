@@ -24,7 +24,7 @@ export default {
         "question": "A thousand requests include 979 at 10 ms and 21 at 800 ms. What is the nearest-rank p99?|||Một nghìn lượt gồm 979 lượt mất 10 ms và 21 lượt mất 800 ms. P99 theo hạng làm tròn lên bằng bao nhiêu?",
         "options": [
             "10 ms",
-            "26.59 ms",
+            "26.59 ms|||26,59 ms",
             "405 ms",
             "800 ms"
         ],
@@ -47,8 +47,8 @@ export default {
     {
         "question": "A service allows one failure per thousand. There are 15 failures per thousand in the hour and none in the last five minutes. Both windows must reach 10×. What happens?|||Dịch vụ cho phép một lỗi mỗi nghìn lượt. Cả giờ có 15 lỗi mỗi nghìn, năm phút cuối không lỗi. Cả hai cửa sổ phải đạt 10 lần. Điều gì xảy ra?",
         "options": [
-            "The rule holds the page.|||Luật chưa gọi người.",
-            "The rule pages twice.|||Luật gọi hai lần.",
+            "No page yet.|||Chưa gọi người.",
+            "The rule pages twice, once for each time window.|||Luật gọi hai lần, mỗi cửa sổ một lần.",
             "Every owner gets a page.|||Mọi đội nhận tin.",
             "The history is erased.|||Lịch sử bị xoá."
         ],
@@ -57,11 +57,11 @@ export default {
         "explanation": "A follows because the short ratio is zero. B and C ignore the joint condition. D is unrelated to notification.|||A đúng vì tỉ lệ ngắn bằng không. B và C bỏ qua điều kiện cùng đạt. D không liên quan tới gửi tin."
     },
     {
-        "question": "A database incident explains two dependent alerts. Mail delivery also fails independently. What should the router preserve?|||Lỗi cơ sở dữ liệu giải thích hai cảnh báo phụ thuộc. Gửi thư cũng lỗi độc lập. Bộ định tuyến cần giữ gì?",
+        "question": "A database fault explains two dependent alerts. Mail delivery also fails independently. Which incidents should the router keep visible?|||Lỗi cơ sở dữ liệu giải thích hai cảnh báo phụ thuộc. Gửi thư cũng lỗi độc lập. Bộ định tuyến cần giữ sự cố nào?",
         "options": [
-            "Only the database page|||Chỉ tin cơ sở dữ liệu",
+            "Keep only the database incident and suppress every other alert.|||Chỉ giữ sự cố cơ sở dữ liệu, ghìm hết cảnh báo còn lại.",
             "Only the mail page|||Chỉ tin gửi thư",
-            "A separate mail page and the database incident|||Tin thư riêng và sự cố cơ sở dữ liệu",
+            "Both incidents|||Cả hai sự cố",
             "A silence for every service|||Tắt tiếng mọi dịch vụ"
         ],
         "correctIndex": 2,
@@ -69,24 +69,24 @@ export default {
         "explanation": "C preserves the independent problem. A and B lose a fault. D can hide both.|||C giữ sự cố độc lập. A và B làm mất một lỗi. D có thể che cả hai."
     },
     {
-        "question": "A metric has 60 label combinations. Each of 2,000 users exercises them all. How many series can result?|||Một chỉ số có 60 tổ hợp nhãn. Mỗi người trong 2.000 người dùng hết các tổ hợp. Có thể sinh bao nhiêu chuỗi?",
+        "question": "A metric has 60 label combinations. A user ID label is added, and each of 2,000 users exercises all 60 combinations. How many distinct series can result?|||Một chỉ số có 60 tổ hợp nhãn. Thêm nhãn mã người dùng, mỗi người trong 2.000 người dùng hết cả 60 tổ hợp. Có thể sinh bao nhiêu chuỗi khác nhau?",
         "options": [
             "60",
-            "2,000",
-            "120,000",
-            "2,060"
+            "2,000|||2.000",
+            "120,000|||120.000",
+            "2,060|||2.060"
         ],
         "correctIndex": 2,
         "points": 1,
         "explanation": "C multiplies the combinations by users. A and B omit a dimension. D adds the counts.|||C nhân tổ hợp với người dùng. A và B bỏ một chiều. D cộng hai số."
     },
     {
-        "question": "A tail sample keeps two errors from a thousand requests and 98 other traces. What is the original error fraction?|||Mẫu cuối giữ hai lỗi từ một nghìn lượt và 98 vết khác. Tỉ lệ lỗi gốc là bao nhiêu?",
+        "question": "A tail sampler retains all failed traces and 98 successful ones. It kept 100 traces from 1,000 requests. What was the original error rate?|||Bộ lấy mẫu cuối giữ mọi vết lỗi và 98 vết thành công. Tổng cộng giữ 100 vết từ 1.000 lượt. Tỉ lệ lỗi gốc là bao nhiêu?",
         "options": [
-            "2%",
-            "0.2%",
+            "2.0%|||2,0%",
+            "0.2%|||0,2%",
             "98%",
-            "20%"
+            "20.0%|||20,0%"
         ],
         "correctIndex": 1,
         "points": 1,
@@ -105,9 +105,9 @@ export default {
         "explanation": "D tests the actual identity. A and B measure the file. C can succeed with broader privileges.|||D thử đúng danh tính. A và B đo tệp. C có thể qua nhờ quyền rộng hơn."
     },
     {
-        "question": "Eight of twelve pages reached the correct team with a useful first action. What should you report?|||Tám trên mười hai tin tới đúng đội với hành động đầu hữu ích. Nên báo gì?",
+        "question": "Eight out of twelve alerts reached the right team with a useful first action. What percentage met both criteria, rounded to one decimal place?|||Tám trên mười hai cảnh báo tới đúng đội với hành động đầu hữu ích. Bao nhiêu phần trăm đạt cả hai điều kiện, làm tròn tới một chữ số thập phân?",
         "options": [
-            "About 66.7%|||Khoảng 66,7%",
+            "66.7%|||66,7%",
             "100%",
             "8%",
             "12%"

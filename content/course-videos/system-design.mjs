@@ -68,5 +68,8 @@ export default {
     'sysd-12-4-review-migration': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-04-review-migration-3dab0c5b.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-13-1-yeu-cau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-01-yeu-cau-0706aee5.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-13-3-dung-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-03-dung-thu-671aa4ca.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-12-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-05-lab-80bb6ff7.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-13-2-kien-truc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-02-kien-truc-5fab30e3.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-13-4-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-04-bao-ve-9914f3b6.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

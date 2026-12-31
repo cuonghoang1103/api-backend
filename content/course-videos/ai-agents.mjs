@@ -25,5 +25,7 @@ export default {
     'agt-7-1-eval-agent-khac-gi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/07-bo-eval/07-01-danh-gia-agent-cb827507.mp4' }, defaultVideoTrack: 'VI' },
     'agt-7-4-chay-eval-tu-dong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/07-bo-eval/07-04-chay-tu-dong-f266a154.mp4' }, defaultVideoTrack: 'VI' },
     'agt-8-2-han-che-judge': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/08-judge-va-quan-sat/08-02-gioi-han-nguoi-cham-7350674e.mp4' }, defaultVideoTrack: 'VI' },
+    'agt-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/00-agent-la-gi/00-01-agent-la-gi-d2a3fb07.mp4' }, defaultVideoTrack: 'VI' },
+    'agt-9-1-do-chi-phi-that': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/09-chi-phi-do-tre/09-01-gia-that-mot-viec-0232644e.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

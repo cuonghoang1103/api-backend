@@ -302,6 +302,30 @@
       "name": "9.5 Softmax, sigmoid and log-sum-exp: computing them without overflow",
       "level": "INTERMEDIATE",
       "description": "Kéo co giữa hai đội · Cuộc bình chọn khổng lồ ở hội hoa · Còi báo hét lên một con số · Phiếu điểm cho mô hình nghe tiếng chim"
+    },
+    {
+      "slug": "math-ml-10-1-hoi-quy-tuyen-tinh",
+      "name": "10.1 Linear regression three ways: normal equation, gradient descent, SVD",
+      "level": "INTERMEDIATE",
+      "description": "Đường này đã là tốt nhất chưa? · Cần bao nhiêu cọc lều? · Một manh mối bị ghi hai lần"
+    },
+    {
+      "slug": "math-ml-10-2-logistic",
+      "name": "10.2 Logistic regression: deriving the gradient of log loss",
+      "level": "INTERMEDIATE",
+      "description": "Đặt cược cuộc đua ếch · Tối nay con mèo có về nhà không? · Khi nào cứu hộ nên thổi còi?"
+    },
+    {
+      "slug": "math-ml-10-3-mang-hai-lop",
+      "name": "10.3 A two-layer neural network with backprop, from scratch",
+      "level": "INTERMEDIATE",
+      "description": "Ba người kéo màn sân khấu · Đọc mã bưu chính bị nhoè, chiều xuôi · Đọc mã bưu chính bị nhoè, chiều ngược"
+    },
+    {
+      "slug": "math-ml-10-4-attention-toan",
+      "name": "10.4 Attention as matrix math: QKᵀ, scaling by √d and softmax",
+      "level": "INTERMEDIATE",
+      "description": "Hỏi thăm đám đông ngoài chợ · Cô thủ thư trộn các câu trả lời · Người kể chuyện không được nhìn trước · Trang nhật ký này vui hay buồn?"
     }
   ]
 }

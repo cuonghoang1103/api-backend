@@ -1,0 +1,388 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-10-2-logistic",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-10-2-logistic"
+  },
+  "exercises": [
+    {
+      "title": "Betting on the frog race",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>At a frog race people speak in odds. \"3 to 1\" means: 3 chances to win against 1 to lose, so the chance is 3 / (3 + 1) = 0.75. Odds are chance / (1 - chance).</p>\n<p>Logistic regression predicts such a chance p. The result y is 1 for a win and 0 for a loss. When you work out how the loss changes with the raw score of the model, all fractions cancel and something very short remains: <code>p - y</code>. For a weight, multiply by its input x: <code>(p - y) × x</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>odds(0.75)</code>, <code>slope(0.75, 1, 4)</code>, <code>slope(0.75, 0, 4)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở cuộc đua ếch, người ta nói bằng tỷ lệ cược (odds). \"3 ăn 1\" nghĩa là: 3 phần thắng so với 1 phần thua, nên khả năng thắng là 3 / (3 + 1) = 0,75. Odds bằng khả năng / (1 - khả năng).</p>\n<p>Hồi quy logistic dự báo khả năng p như thế. Kết quả y là 1 nếu thắng và 0 nếu thua. Khi tính xem mất mát thay đổi thế nào theo điểm thô của mô hình, mọi phân số triệt tiêu nhau và chỉ còn một thứ rất ngắn: <code>p - y</code>. Với một trọng số thì nhân thêm đầu vào x của nó: <code>(p - y) × x</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>odds(0.75)</code>, <code>slope(0.75, 1, 4)</code>, <code>slope(0.75, 0, 4)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compute p - y first. It is negative when the frog won.|||Bạn tính p - y trước. Nó âm khi con ếch thắng.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def odds(p):\n    return p / (1 - p)\n\ndef slope(p, y, x):\n    return (p - y) * x\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def odds(p):\n    return p / (1 - p)\n\ndef slope(p, y, x):\n    return (p - y) * x\n\ndef predict():\n    return (3.0, -1.0, 3.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The frog won and the model had said 75 %: a small push upwards. The frog lost: a push down that is three times as strong. The slope is just the mistake, measured in the size of the input.</p>\n<p>Where this lives in a real model: every classifier that ends in softmax or sigmoid starts its backward pass with p - y. That is why these pairs of output and loss are so popular.</p>",
+      "solutionExplanationHtmlVi": "<p>Ếch thắng mà mô hình đã nói 75 %: chỉ cần đẩy lên nhẹ. Ếch thua: đẩy xuống mạnh gấp ba. Độ dốc chính là phần sai, đo theo độ lớn của đầu vào.</p>\n<p>Trong một mô hình thật: mọi bộ phân loại kết thúc bằng softmax hay sigmoid đều bắt đầu lượt lan truyền ngược bằng p - y. Vì vậy cặp đầu ra và mất mát này được dùng rất nhiều.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · odds(0.75) · Compute p - y first. It is negative when the frog won.",
+              "vi": "predict()[0] · odds(0.75) · Bạn tính p - y trước. Nó âm khi con ếch thắng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · slope(0.75, 1, 4) · Compute p - y first. It is negative when the frog won.",
+              "vi": "predict()[1] · slope(0.75, 1, 4) · Bạn tính p - y trước. Nó âm khi con ếch thắng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · slope(0.75, 0, 4) · Compute p - y first. It is negative when the frog won.",
+              "vi": "predict()[2] · slope(0.75, 0, 4) · Bạn tính p - y trước. Nó âm khi con ếch thắng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, -1.0, 3.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "0.75 against 0.25.|||0,75 so với 0,25."
+        },
+        {
+          "loi": "p - y = 0.75 - 1 = -0.25, times 4.|||p - y = 0,75 - 1 = -0,25, nhân 4."
+        },
+        {
+          "loi": "p - y = 0.75 - 0, times 4.|||p - y = 0,75 - 0, nhân 4."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Will the cat come home tonight?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Every evening you note some numbers, for example the hours of rain and the bowls of food, and whether the cat came home. A model turns the numbers into a chance:</p>\n<p>score z = w[0] × x[0] + w[1] × x[1] + … + b, and then chance p = 1 / (1 + e^(-z)).</p>\n<p>Now let the model learn for one step. The mistake of an evening is e = p - y, where y is 1 if the cat came. The slope of a weight is the average of e × (its input) over all evenings, and the slope of b is the average of e.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>learn_once(rows, came, w, b, rate)</code> in <code>main.py</code>.</li>\n  <li><code>rows</code> is a non-empty list of evenings, each a list with as many numbers as <code>w</code>. <code>came</code> holds 1 or 0 per evening. <code>w</code> is a list, <code>b</code> a number.</li>\n  <li>Compute all mistakes with the old w and b. Only then change them: new w[j] = w[j] - rate × slope of w[j], new b = b - rate × slope of b.</li>\n  <li>Scores may be as large as 1000 or -1000. For a negative z use p = e^z / (1 + e^z), otherwise e^(-z) becomes too large and Python stops with an error.</li>\n  <li>Return <code>(new_w, new_b)</code>: a list of floats and a float, and leave the list <code>w</code> unchanged. By hand: rows [[2]], came [1], w = [0], b = 0, rate 1. z = 0, p = 0.5, e = -0.5. new_w = [0 + 1] = [1] and new_b = 0.5.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import learn_once; print(learn_once([[2]], [1], [0], 0, 1))\"</code>. You should see <code>([1.0], 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi tối bạn ghi vài con số, ví dụ số giờ mưa và số bát thức ăn, kèm theo việc con mèo có về nhà hay không. Mô hình đổi các số đó thành khả năng:</p>\n<p>điểm z = w[0] × x[0] + w[1] × x[1] + … + b, rồi khả năng p = 1 / (1 + e^(-z)).</p>\n<p>Giờ hãy cho mô hình học một bước. Phần sai của một tối là e = p - y, với y là 1 nếu mèo về. Độ dốc của một trọng số là trung bình của e × (đầu vào của nó) qua mọi buổi tối, còn độ dốc của b là trung bình của e.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>learn_once(rows, came, w, b, rate)</code> trong <code>main.py</code>.</li>\n  <li><code>rows</code> là danh sách buổi tối không rỗng, mỗi buổi là danh sách có số phần tử bằng <code>w</code>. <code>came</code> ghi 1 hoặc 0 cho mỗi buổi. <code>w</code> là danh sách, <code>b</code> là một số.</li>\n  <li>Bạn tính mọi phần sai bằng w và b cũ. Sau đó mới sửa: w[j] mới = w[j] - rate × độ dốc của w[j], b mới = b - rate × độ dốc của b.</li>\n  <li>Điểm có thể lớn tới 1000 hoặc nhỏ tới -1000. Với z âm, bạn dùng p = e^z / (1 + e^z), nếu không thì e^(-z) quá lớn và Python dừng lại báo lỗi.</li>\n  <li>Bạn trả <code>(new_w, new_b)</code>: một danh sách số thực và một số thực, đồng thời giữ nguyên danh sách <code>w</code>. Tính tay: rows [[2]], came [1], w = [0], b = 0, rate 1. z = 0, p = 0,5, e = -0,5. new_w = [0 + 1] = [1] và new_b = 0,5.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import learn_once; print(learn_once([[2]], [1], [0], 0, 1))\"</code>. Màn hình phải hiện <code>([1.0], 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "learn_once([[2]], [1], [0], 0, 1)",
+          "output": "([1.0], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "learn_once([[1, 0], [3, 2]], [0, 1], [0, 0], 0, 0.5)",
+          "output": "([0.25, 0.25], 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "learn_once([[1, 0], [3, 2]], [0, 1], [0.5, -1], 0.25, 0.5)",
+          "output": "≈ ([0.7518377009, -0.7189117496], 0.2207494504)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print the list of mistakes for the second test. With w = 0 every chance is 0.5, so they are 0.5 and -0.5.|||Bạn in danh sách phần sai của ca thứ hai. Với w = 0, mọi khả năng là 0,5 nên chúng là 0,5 và -0,5.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def learn_once(rows, came, w, b, rate):\n    from math import exp\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def learn_once(rows, came, w, b, rate):\n    from math import exp\n    def chance(z):\n        if z >= 0:\n            return 1 / (1 + exp(-z))\n        return exp(z) / (1 + exp(z))\n    n = len(rows)\n    mistakes = [chance(sum(wi * xi for wi, xi in zip(w, row)) + b) - y for row, y in zip(rows, came)]\n    new_w = [w[j] - rate * sum(e * row[j] for e, row in zip(mistakes, rows)) / n for j in range(len(w))]\n    return new_w, float(b - rate * sum(mistakes) / n)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rain and food push the weights only on evenings when the model was wrong, and more when the input was large. In the last but one test the slope is 1000 times the mistake: that is why inputs should be brought to a similar size first.</p>\n<p>Where this lives in a real model: the last layer of nearly every classifier learns with this step. In matrix form it is one line: <code>X.T @ (p - y) / n</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Mưa và thức ăn chỉ đẩy trọng số vào những tối mô hình sai, và đẩy mạnh hơn khi đầu vào lớn. Ở ca kế cuối, độ dốc lớn gấp 1000 lần phần sai: vì vậy nên đưa các đầu vào về độ lớn gần nhau trước.</p>\n<p>Trong một mô hình thật: tầng cuối của gần như mọi bộ phân loại học bằng bước này. Viết theo ma trận chỉ còn một dòng: <code>X.T @ (p - y) / n</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "learn_once([[2]], [1], [0], 0, 1) · Print the list of mistakes for the second test. With w = 0 every chance is 0.5, so they are 0.5 and -0.5.",
+              "vi": "learn_once([[2]], [1], [0], 0, 1) · Bạn in danh sách phần sai của ca thứ hai. Với w = 0, mọi khả năng là 0,5 nên chúng là 0,5 và -0,5."
+            },
+            "goi": "learn_once([[2]], [1], [0], 0, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "learn_once([[1, 0], [3, 2]], [0, 1], [0, 0], 0, 0.5) · Print the list of mistakes for the second test. With w = 0 every chance is 0.5, so they are 0.5 and -0.5.",
+              "vi": "learn_once([[1, 0], [3, 2]], [0, 1], [0, 0], 0, 0.5) · Bạn in danh sách phần sai của ca thứ hai. Với w = 0, mọi khả năng là 0,5 nên chúng là 0,5 và -0,5."
+            },
+            "goi": "learn_once([[1, 0], [3, 2]], [0, 1], [0, 0], 0, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.25, 0.25], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "learn_once([[1, 0], [3, 2]], [0, 1], [0.5, -1], 0.25, 0.5) · Print the list of mistakes for the second test. With w = 0 every chance is 0.5, so they are 0.5 and -0.5.",
+              "vi": "learn_once([[1, 0], [3, 2]], [0, 1], [0.5, -1], 0.25, 0.5) · Bạn in danh sách phần sai của ca thứ hai. Với w = 0, mọi khả năng là 0,5 nên chúng là 0,5 và -0,5."
+            },
+            "goi": "learn_once([[1, 0], [3, 2]], [0, 1], [0.5, -1], 0.25, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.7518377008705004, -0.7189117495571009], 0.2207494504276013)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "learn_once([[1000], [-1000]], [1, 0], [1], 0, 0.1) · The model is already sure and right, so nothing changes.",
+              "vi": "learn_once([[1000], [-1000]], [1, 0], [1], 0, 0.1) · Mô hình đã chắc và đúng nên không có gì thay đổi."
+            },
+            "goi": "learn_once([[1000], [-1000]], [1, 0], [1], 0, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "learn_once([[1000]], [0], [1], 0, 0.1) · Completely sure and wrong: the push has full strength.",
+              "vi": "learn_once([[1000]], [0], [1], 0, 0.1) · Chắc tuyệt đối mà sai: lực đẩy mạnh hết cỡ."
+            },
+            "goi": "learn_once([[1000]], [0], [1], 0, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-99.0], -0.1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "(learn_once([[1, 0], [3, 2]], [0, 1], old, 0.25, 0.5) and old) · The list w of the caller must stay as it was.",
+              "vi": "(learn_once([[1, 0], [3, 2]], [0, 1], old, 0.25, 0.5) and old) · Danh sách w của người gọi phải giữ nguyên."
+            },
+            "goi": "(learn_once([[1, 0], [3, 2]], [0, 1], old, 0.25, 0.5) and old)",
+            "saiSo": 1e-8,
+            "truoc": "\nold = [0.5, -1]\n",
+            "mongDoi": "[0.5, -1]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The mistake is p - y, and you step against it.|||Phần sai là p - y, và bạn đi ngược lại."
+        },
+        {
+          "loi": "Every weight has its own input x[j].|||Mỗi trọng số có đầu vào x[j] của riêng nó."
+        },
+        {
+          "loi": "Take the average over the evenings.|||Bạn lấy trung bình qua các buổi tối."
+        },
+        {
+          "loi": "Build a new list instead of changing w.|||Bạn tạo danh sách mới thay vì sửa w."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "When should the lifeguard whistle?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A model gives each swimmer a score z, and the chance of trouble is p = 1 / (1 + e^(-z)). From which chance on should the lifeguard whistle? Not from 0.5. A needless whistle is a small annoyance, a missed emergency is terrible.</p>\n<p>Say a needless whistle costs <code>cost_alarm</code> and a missed one costs <code>cost_miss</code>. Whistle when staying silent would cost more on average: p × cost_miss ≥ (1 - p) × cost_alarm. Solved for p, this gives the threshold <code>t = cost_alarm / (cost_alarm + cost_miss)</code>.</p>\n<p>The same border can be drawn on the raw score: p reaches t exactly when z reaches <code>log(t / (1 - t))</code>. Then no sigmoid is needed at all.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>whistle_rule(scores, cost_alarm, cost_miss)</code> in <code>main.py</code>.</li>\n  <li><code>scores</code> is a list of numbers z, possibly very large or very small. Both costs are above 0.</li>\n  <li>Return <code>(t, border, whistles)</code>. <code>t</code> is the threshold for the chance and <code>border</code> the threshold for the score, both floats, with the natural logarithm.</li>\n  <li><code>whistles</code> is a list of bools, one per score: True when z is at least <code>border</code>. No score lies exactly on it.</li>\n  <li>By hand: cost_alarm = 1, cost_miss = 3. t = 1/4 and border = log(0.25 / 0.75) = log(1/3) ≈ -1.0986. A score of -1 is enough to whistle.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import whistle_rule; print(whistle_rule([-2, -1, 0, 2], 1, 3))\"</code>. You should see about <code>(0.25, -1.0986122887, [False, True, True, True])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình cho mỗi người bơi một điểm z, và khả năng gặp nạn là p = 1 / (1 + e^(-z)). Từ khả năng nào trở lên thì cứu hộ nên thổi còi? Không phải từ 0,5. Thổi còi thừa chỉ hơi phiền, còn bỏ sót một ca nguy cấp thì rất tệ.</p>\n<p>Giả sử thổi thừa tốn <code>cost_alarm</code> và bỏ sót tốn <code>cost_miss</code>. Hãy thổi khi im lặng tính trung bình sẽ tốn hơn: p × cost_miss ≥ (1 - p) × cost_alarm. Giải theo p thì được ngưỡng <code>t = cost_alarm / (cost_alarm + cost_miss)</code>.</p>\n<p>Có thể vạch cùng ranh giới ấy ngay trên điểm thô: p chạm t đúng lúc z chạm <code>log(t / (1 - t))</code>. Khi đó chẳng cần sigmoid nữa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>whistle_rule(scores, cost_alarm, cost_miss)</code> trong <code>main.py</code>.</li>\n  <li><code>scores</code> là danh sách số z, có thể rất lớn hoặc rất nhỏ. Cả hai chi phí đều lớn hơn 0.</li>\n  <li>Bạn trả <code>(t, border, whistles)</code>. <code>t</code> là ngưỡng cho khả năng, <code>border</code> là ngưỡng cho điểm, cả hai là số thực, dùng logarit tự nhiên.</li>\n  <li><code>whistles</code> là danh sách bool, mỗi điểm một giá trị: True khi z lớn hơn hoặc bằng <code>border</code>. Không điểm nào nằm đúng ngay ranh giới.</li>\n  <li>Tính tay: cost_alarm = 1, cost_miss = 3. t = 1/4 và border = log(0,25 / 0,75) = log(1/3) ≈ -1,0986. Điểm -1 là đủ để thổi còi.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import whistle_rule; print(whistle_rule([-2, -1, 0, 2], 1, 3))\"</code>. Màn hình phải hiện xấp xỉ <code>(0.25, -1.0986122887, [False, True, True, True])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "whistle_rule([-2, -1, 0, 2], 1, 3)",
+          "output": "≈ (0.25, -1.0986122887, [False, True, True, True])",
+          "explanation": null
+        },
+        {
+          "input": "whistle_rule([-0.5, 0.5], 1, 1)",
+          "output": "(0.5, 0.0, [False, True])",
+          "explanation": null
+        },
+        {
+          "input": "whistle_rule([1, 1.3, 1.4, 900], 4, 1)",
+          "output": "≈ (0.8, 1.3862943611, [False, False, True, True])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check with equal costs: t must be 0.5 and the border 0.|||Bạn kiểm với hai chi phí bằng nhau: t phải là 0,5 và ranh giới là 0.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def whistle_rule(scores, cost_alarm, cost_miss):\n    from math import log\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def whistle_rule(scores, cost_alarm, cost_miss):\n    from math import log\n    t = cost_alarm / (cost_alarm + cost_miss)\n    border = log(t / (1 - t))\n    return t, border, [z >= border for z in scores]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The odds t / (1 - t) are just cost_alarm / cost_miss. If a miss is 1000 times as bad, one chance in a thousand is already enough to whistle. The model stays the same, only the decision changes.</p>\n<p>Where this lives in a real model: the threshold belongs to the people who carry the costs, not to the training code. This rule is only right when the chances of the model can be trusted.</p>",
+      "solutionExplanationHtmlVi": "<p>Odds t / (1 - t) chính là cost_alarm / cost_miss. Nếu bỏ sót tệ gấp 1000 lần thì chỉ một phần nghìn khả năng cũng đủ để thổi còi. Mô hình vẫn vậy, chỉ có quyết định thay đổi.</p>\n<p>Trong một mô hình thật: ngưỡng thuộc về những người gánh chi phí, không thuộc về mã huấn luyện. Quy tắc này chỉ đúng khi khả năng mà mô hình đưa ra là đáng tin.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whistle_rule([-2, -1, 0, 2], 1, 3) · Check with equal costs: t must be 0.5 and the border 0.",
+              "vi": "whistle_rule([-2, -1, 0, 2], 1, 3) · Bạn kiểm với hai chi phí bằng nhau: t phải là 0,5 và ranh giới là 0."
+            },
+            "goi": "whistle_rule([-2, -1, 0, 2], 1, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, -1.0986122886681098, [False, True, True, True])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whistle_rule([-0.5, 0.5], 1, 1) · Equal costs lead back to the famous 0.5.",
+              "vi": "whistle_rule([-0.5, 0.5], 1, 1) · Hai chi phí bằng nhau thì quay về con số 0,5 quen thuộc."
+            },
+            "goi": "whistle_rule([-0.5, 0.5], 1, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.0, [False, True])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whistle_rule([1, 1.3, 1.4, 900], 4, 1) · Here the whistle is the expensive mistake.",
+              "vi": "whistle_rule([1, 1.3, 1.4, 900], 4, 1) · Ở đây thổi còi thừa mới là lỗi đắt giá."
+            },
+            "goi": "whistle_rule([1, 1.3, 1.4, 900], 4, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.8, 1.3862943611198908, [False, False, True, True])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whistle_rule([-6, -7, -900], 1, 1000) · Check with equal costs: t must be 0.5 and the border 0.",
+              "vi": "whistle_rule([-6, -7, -900], 1, 1000) · Bạn kiểm với hai chi phí bằng nhau: t phải là 0,5 và ranh giới là 0."
+            },
+            "goi": "whistle_rule([-6, -7, -900], 1, 1000)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.000999000999000999, -6.907755278982137, [True, False, False])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whistle_rule([], 1, 3) · Check with equal costs: t must be 0.5 and the border 0.",
+              "vi": "whistle_rule([], 1, 3) · Bạn kiểm với hai chi phí bằng nhau: t phải là 0,5 và ranh giới là 0."
+            },
+            "goi": "whistle_rule([], 1, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, -1.0986122886681098, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The more a miss costs, the lower the threshold must be.|||Bỏ sót càng đắt thì ngưỡng càng phải thấp."
+        },
+        {
+          "loi": "Compare scores with the border for scores, not with t.|||Bạn so điểm với ranh giới của điểm, đừng so với t."
+        },
+        {
+          "loi": "The border is the log of the odds, not the log of t.|||Ranh giới là logarit của odds, không phải logarit của t."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

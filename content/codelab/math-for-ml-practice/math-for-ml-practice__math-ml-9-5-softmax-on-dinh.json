@@ -257,8 +257,8 @@
         "math-for-ml",
         "python"
       ],
-      "problemHtml": "<p>An alarm outputs a raw score z: strongly positive means \"danger\", strongly negative means \"all calm\". The truth y is 1 or 0. The loss is -log(sigmoid(z)) for y = 1 and -log(1 - sigmoid(z)) for y = 0.</p>\n<p>For z = -1000 and y = 1 the sigmoid is stored as 0, and the logarithm fails. The correct loss is simply 1000. This form of the same formula never fails:</p>\n<p><code>max(z, 0) - z × y + log(1 + e^(-|z|))</code>, where |z| is z without its sign.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>alarm_loss(scores, truths)</code> in <code>main.py</code>.</li>\n  <li><code>scores</code> and <code>truths</code> are lists of the same length of at least 1. Each truth is 0 or 1.</li>\n  <li><code>loss</code> is the average of the loss over all alarms, a float.</li>\n  <li><code>worst</code> is the position of the largest single loss (int; on a tie the smaller position).</li>\n  <li>Return <code>(loss, worst)</code>. By hand: z = 0 and y = 1 gives 0 - 0 + log(1 + 1) ≈ 0.6931, the loss of pure guessing.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import alarm_loss; print(alarm_loss([0], [1]))\"</code>. You should see about <code>(0.6931471806, 0)</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Một còi báo cho ra điểm thô z: dương nhiều là \"nguy hiểm\", âm nhiều là \"yên ổn\". Sự thật y là 1 hoặc 0. Mất mát là -log(sigmoid(z)) khi y = 1 và -log(1 - sigmoid(z)) khi y = 0.</p>\n<p>Với z = -1000 và y = 1, sigmoid bị ghi thành 0 và logarit hỏng. Mất mát đúng thật ra chỉ là 1000. Dạng viết sau của cùng công thức không bao giờ hỏng:</p>\n<p><code>max(z, 0) - z × y + log(1 + e^(-|z|))</code>, trong đó |z| là z bỏ dấu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>alarm_loss(scores, truths)</code> trong <code>main.py</code>.</li>\n  <li><code>scores</code> và <code>truths</code> là hai danh sách dài bằng nhau, có ít nhất 1 phần tử. Mỗi sự thật là 0 hoặc 1.</li>\n  <li><code>loss</code> là trung bình mất mát của mọi lần báo, kiểu số thực.</li>\n  <li><code>worst</code> là vị trí của mất mát lớn nhất (số nguyên; bằng nhau thì lấy vị trí nhỏ hơn).</li>\n  <li>Bạn trả <code>(loss, worst)</code>. Tính tay: z = 0 và y = 1 cho ra 0 - 0 + log(1 + 1) ≈ 0,6931, đúng bằng mất mát khi đoán mò.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import alarm_loss; print(alarm_loss([0], [1]))\"</code>. Màn hình phải hiện xấp xỉ <code>(0.6931471806, 0)</code>.</li>\n</ul>",
+      "problemHtml": "<p>An alarm outputs a raw score z: strongly positive means \"danger\", strongly negative means \"all calm\". The truth y is 1 or 0. The loss is -log(sigmoid(z)) for y = 1 and -log(1 - sigmoid(z)) for y = 0.</p>\n<p>For z = -1000 and y = 1 the sigmoid is stored as 0, and the logarithm fails. The correct loss is simply 1000. This form of the same formula never fails:</p>\n<p><code>max(z, 0) - z × y + log(1 + e^(-|z|))</code>, where |z| is z without its sign.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>alarm_loss(scores, truths)</code> in <code>main.py</code>.</li>\n  <li><code>scores</code> and <code>truths</code> are lists of the same length of at least 1. Each truth is 0 or 1.</li>\n  <li><code>loss</code> is the average of the loss over all alarms, a float.</li>\n  <li><code>worst</code> is the position of the largest single loss (int, no ties).</li>\n  <li>Return <code>(loss, worst)</code>. By hand: z = 0 and y = 1 gives 0 - 0 + log(1 + 1) ≈ 0.6931, the loss of pure guessing.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import alarm_loss; print(alarm_loss([0], [1]))\"</code>. You should see about <code>(0.6931471806, 0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một còi báo cho ra điểm thô z: dương nhiều là \"nguy hiểm\", âm nhiều là \"yên ổn\". Sự thật y là 1 hoặc 0. Mất mát là -log(sigmoid(z)) khi y = 1 và -log(1 - sigmoid(z)) khi y = 0.</p>\n<p>Với z = -1000 và y = 1, sigmoid bị ghi thành 0 và logarit hỏng. Mất mát đúng thật ra chỉ là 1000. Dạng viết sau của cùng công thức không bao giờ hỏng:</p>\n<p><code>max(z, 0) - z × y + log(1 + e^(-|z|))</code>, trong đó |z| là z bỏ dấu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>alarm_loss(scores, truths)</code> trong <code>main.py</code>.</li>\n  <li><code>scores</code> và <code>truths</code> là hai danh sách dài bằng nhau, có ít nhất 1 phần tử. Mỗi sự thật là 0 hoặc 1.</li>\n  <li><code>loss</code> là trung bình mất mát của mọi lần báo, kiểu số thực.</li>\n  <li><code>worst</code> là vị trí của mất mát lớn nhất (số nguyên, không có trường hợp bằng nhau).</li>\n  <li>Bạn trả <code>(loss, worst)</code>. Tính tay: z = 0 và y = 1 cho ra 0 - 0 + log(1 + 1) ≈ 0,6931, đúng bằng mất mát khi đoán mò.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import alarm_loss; print(alarm_loss([0], [1]))\"</code>. Màn hình phải hiện xấp xỉ <code>(0.6931471806, 0)</code>.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -269,13 +269,13 @@
           "explanation": null
         },
         {
-          "input": "alarm_loss([2, -2], [1, 0])",
-          "output": "≈ (0.126928011, 0)",
+          "input": "alarm_loss([2, -3], [1, 0])",
+          "output": "≈ (0.0877576813, 0)",
           "explanation": null
         },
         {
-          "input": "alarm_loss([2, -2], [0, 1])",
-          "output": "≈ (2.126928011, 0)",
+          "input": "alarm_loss([2, -3], [0, 1])",
+          "output": "≈ (2.5877576813, 1)",
           "explanation": null
         }
       ],
@@ -319,22 +319,22 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "alarm_loss([2, -2], [1, 0]) · Both alarms are right and equally sure.",
-              "vi": "alarm_loss([2, -2], [1, 0]) · Cả hai lần báo đều đúng và chắc ngang nhau."
+              "en": "alarm_loss([2, -3], [1, 0]) · Both alarms are right. The second one is surer and pays less.",
+              "vi": "alarm_loss([2, -3], [1, 0]) · Cả hai lần báo đều đúng. Lần sau chắc hơn nên mất ít hơn."
             },
-            "goi": "alarm_loss([2, -2], [1, 0])",
+            "goi": "alarm_loss([2, -3], [1, 0])",
             "saiSo": 1e-8,
-            "mongDoi": "(0.1269280110429725, 0)"
+            "mongDoi": "(0.08775768130835727, 0)"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "alarm_loss([2, -2], [0, 1]) · Check the formula for z = 2 by hand with y = 1 and with y = 0. The two losses differ by exactly 2.",
-              "vi": "alarm_loss([2, -2], [0, 1]) · Bạn kiểm công thức bằng tay với z = 2, một lần y = 1 và một lần y = 0. Hai mất mát chênh nhau đúng 2."
+              "en": "alarm_loss([2, -3], [0, 1]) · Both alarms are wrong. The surer one pays more.",
+              "vi": "alarm_loss([2, -3], [0, 1]) · Cả hai lần báo đều sai. Lần chắc hơn phải trả nhiều hơn."
             },
-            "goi": "alarm_loss([2, -2], [0, 1])",
+            "goi": "alarm_loss([2, -3], [0, 1])",
             "saiSo": 1e-8,
-            "mongDoi": "(2.1269280110429727, 0)"
+            "mongDoi": "(2.587757681308357, 1)"
           },
           {
             "kiem": "goi",

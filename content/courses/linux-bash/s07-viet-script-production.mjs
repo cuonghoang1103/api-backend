@@ -3567,7 +3567,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             question: 'deploy.sh has "set -euo pipefail", then "cd /srv/ap && git pull && docker compose up -d", then echo "Deploy xong". /srv/ap does not exist. What happens?|||deploy.sh có "set -euo pipefail", rồi "cd /srv/ap && git pull && docker compose up -d", rồi echo "Deploy xong". /srv/ap không tồn tại. Chuyện gì xảy ra?',
             options: [
               'The cd error is printed and the script stops with exit 1|||In lỗi của cd rồi script dừng với mã 1',
-              'The cd error is printed, then "Deploy xong", and the exit code is 0|||In lỗi của cd, rồi "Deploy xong", và mã thoát là 0',
+              'The cd error appears, then "Deploy xong". Exit status 0.|||Lỗi cd, rồi "Deploy xong". Mã thoát 0.',
               'Nothing is printed and the exit code is 0|||Không in gì và mã thoát là 0',
               'cd, git and docker each print an error, then exit 1|||cd, git và docker đều in lỗi, rồi thoát mã 1',
             ],
@@ -3576,16 +3576,16 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             explanation: 'EN: Every command in an && list except the last is exempt from -e. cd fails, && skips git and docker, the list as a whole is not checked, so the next line runs — tested: "cd: /srv/ap: No such file or directory", "Deploy xong ✔", exit 0. "Stops with exit 1" is what people expect from set -e, which is exactly the trap; write cd /srv/ap || die "…".|||VI: Mọi lệnh trong danh sách && trừ lệnh cuối đều được miễn khỏi -e. cd hỏng, && bỏ qua git và docker, cả danh sách không bị kiểm, nên dòng sau vẫn chạy — đã thử: "cd: /srv/ap: No such file or directory", "Deploy xong ✔", mã 0. "Dừng với mã 1" là điều người ta chờ đợi ở set -e, và đó chính là cái bẫy; hãy viết cd /srv/ap || die "…".',
           },
           {
-            question: 'Under "set -e", which of these lines STOPS the script when the command inside fails?|||Dưới "set -e", dòng nào sau đây làm script DỪNG khi lệnh bên trong hỏng?',
+            question: 'In a Bash function called directly with set -e active, which line stops the script?|||Trong hàm Bash được gọi trực tiếp khi set -e đang bật, dòng nào khiến script dừng?',
             options: [
-              'local x=$(false)   (inside a function)|||local x=$(false)   (bên trong một hàm)',
-              'false || echo rescued|||false || echo cứu',
+              'local x=$(false)',
+              'false || :',
               'if false; then :; fi',
-              'x=$(false)',
+              'result=$(false)',
             ],
             correctIndex: 3,
             points: 1,
-            explanation: 'EN: A plain assignment keeps the status of its command substitution, so x=$(false) exits 1 (tested). local, readonly and export return their own status (0) and hide the failure — the most tempting wrong answer because it looks identical. The || and if forms are tested conditions, exempt by design.|||VI: Một phép gán trần giữ nguyên trạng thái của phép thay thế lệnh, nên x=$(false) thoát mã 1 (đã thử). local, readonly và export trả về trạng thái của chính chúng (0) và che mất lỗi — phương án sai hấp dẫn nhất vì trông y hệt. Dạng || và if là điều kiện đang bị kiểm, được miễn theo thiết kế.',
+            explanation: 'EN: A plain assignment takes the exit status of its command substitution, so result=$(false) returns 1 and set -e stops the script. local returns its own success status here. The failure on the left of || and the test in if are exempt from set -e.|||VI: Lệnh gán đơn thuần lấy mã thoát từ command substitution. Vì vậy result=$(false) trả mã 1 và set -e dừng script. Ở đây local trả mã thành công của chính nó. Lỗi ở bên trái || và điều kiện của if được miễn quy tắc set -e.',
           },
           {
             question: 'A teammate edited deploy.sh on Windows. Now "bash deploy.sh" prints "$\'\\r\': command not found" and "file deploy.sh" says "with CRLF line terminators". Which command fixes the file on Ubuntu?|||Một bạn cùng nhóm sửa deploy.sh trên Windows. Giờ "bash deploy.sh" in "$\'\\r\': command not found" và "file deploy.sh" báo "with CRLF line terminators". Lệnh nào sửa được file trên Ubuntu?',
@@ -3600,7 +3600,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             explanation: 'EN: Each line ends in an invisible carriage return (\\r) that bash glues to the last word; removing it at line end fixes the file — tested: after sed, "file" printed plain "ASCII text" and the script ran. Removing \\n is the tempting look-alike, but sed works line by line and never sees the newline, so nothing changes. bash -n only checks syntax.|||VI: Mỗi dòng kết thúc bằng một ký tự về-đầu-dòng (\\r) vô hình mà bash dính vào từ cuối; xoá nó ở cuối dòng là sửa được — đã thử: sau sed, "file" chỉ còn in "ASCII text" và script chạy. Xoá \\n là phương án trông giống, nhưng sed làm việc từng dòng và không bao giờ thấy ký tự xuống dòng, nên chẳng đổi gì. bash -n chỉ kiểm cú pháp.',
           },
           {
-            question: 'A script contains: for a in $@; do echo "[$a]"; done   (no quotes around $@). You run: ./s.sh staging "bao cao.txt" x. How many lines are printed?|||Một script có: for a in $@; do echo "[$a]"; done   (không có nháy quanh $@). Bạn chạy: ./s.sh staging "bao cao.txt" x. Có bao nhiêu dòng được in?',
+            question: 'A Bash script contains for a in $@; do echo "[$a]"; done. With default IFS, you run ./s.sh staging "bao cao.txt" x. How many lines are printed?|||Script Bash có dòng for a in $@; do echo "[$a]"; done. Với IFS mặc định, bạn chạy ./s.sh staging "bao cao.txt" x. Lệnh in mấy dòng?',
             options: [
               '3',
               '1',
@@ -3614,7 +3614,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
           {
             question: 'A script parses flags with: while getopts ":vo:fh" opt; do … done; shift $((OPTIND - 1)). You run: ./go.sh a.log -v. What happens to -v?|||Một script đọc cờ bằng: while getopts ":vo:fh" opt; do … done; shift $((OPTIND - 1)). Bạn chạy: ./go.sh a.log -v. Chuyện gì xảy ra với -v?',
             options: [
-              'It is not parsed: getopts stops at a.log, so -v stays in "$@" as if it were a file|||Nó không được đọc: getopts dừng ở a.log, nên -v nằm lại trong "$@" như thể là một file',
+              'It stays in "$@" because getopts stops at a.log.|||Nó vẫn nằm trong "$@" vì getopts dừng ở a.log.',
               'It is parsed normally; verbose=1|||Nó được đọc bình thường; verbose=1',
               'getopts prints "unknown option" and exits 2|||getopts in "unknown option" và thoát mã 2',
               'getopts reorders the arguments and moves -v first|||getopts sắp lại các tham số và đưa -v lên đầu',
@@ -3629,17 +3629,17 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
               'The script dies at once with exit 130 and prints nothing|||Script chết ngay với mã 130 và không in gì',
               'It prints "caught Ctrl-C" and "cleanup", then exits 130|||In "bắt Ctrl-C" và "dọn dẹp", rồi thoát mã 130',
               'It prints only "cleanup" and exits 0|||Chỉ in "dọn dẹp" và thoát mã 0',
-              'It prints "caught Ctrl-C", "AFTER sleep" and "cleanup", and exits 0|||In "bắt Ctrl-C", "SAU sleep" và "dọn dẹp", rồi thoát mã 0',
+              'It prints all three messages in order and exits 0.|||In cả ba thông báo theo thứ tự rồi thoát với mã 0.',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: An INT trap replaces the default "die". The handler runs, sleep is interrupted, and the script carries on to the next line — tested: "SAU sleep: script vẫn chạy tiếp!", then the EXIT trap, exit 0. "Exits 130" is what happens only if the handler ends with exit 130 (tested as int2.sh). If you trap INT, end it with exit.|||VI: Bẫy INT thay thế phản ứng "chết" mặc định. Bộ xử lý chạy, sleep bị ngắt, và script đi tiếp sang dòng sau — đã thử: "SAU sleep: script vẫn chạy tiếp!", rồi tới bẫy EXIT, mã 0. "Thoát mã 130" chỉ xảy ra khi bộ xử lý kết thúc bằng exit 130 (đã thử với int2.sh). Đã bẫy INT thì phải kết thúc bằng exit.',
           },
           {
-            question: 'A script does tmpdir=$(mktemp -d) and trap \'rm -rf "$tmpdir"\' EXIT. In which case does the temporary directory stay on disk?|||Một script làm tmpdir=$(mktemp -d) và trap \'rm -rf "$tmpdir"\' EXIT. Trong trường hợp nào thư mục tạm còn nằm lại trên đĩa?',
+            question: 'In Bash 5.2 on Ubuntu, a script creates tmpdir with mktemp -d and sets trap \'rm -rf "$tmpdir"\' EXIT. Assume the trap is installed, the directory is writable and no other traps are set. When does the directory remain on disk?|||Trong Bash 5.2 trên Ubuntu, script tạo tmpdir bằng mktemp -d rồi đặt trap \'rm -rf "$tmpdir"\' EXIT. Giả sử trap đã được đặt, thư mục có quyền ghi và không có trap khác. Khi nào thư mục còn trên đĩa?',
             options: [
               'The user presses Ctrl-C|||Người dùng nhấn Ctrl-C',
-              'The process gets kill -9 (or the OOM killer)|||Tiến trình bị kill -9 (hoặc bị OOM killer giết)',
+              'The process receives SIGKILL.|||Tiến trình nhận SIGKILL.',
               'A command fails under set -e|||Một lệnh hỏng dưới set -e',
               'systemctl stop sends SIGTERM|||systemctl stop gửi SIGTERM',
             ],
@@ -3652,7 +3652,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             options: [
               'Add set -x|||Thêm set -x',
               'Replace set -e with set -o errexit|||Đổi set -e thành set -o errexit',
-              'Use set -Eeuo pipefail (add -E, errtrace)|||Dùng set -Eeuo pipefail (thêm -E, errtrace)',
+              'Add set -E to inherit ERR in main.|||Thêm set -E để main kế thừa trap ERR.',
               'Move the trap into an EXIT handler|||Chuyển bẫy vào một bộ xử lý EXIT',
             ],
             correctIndex: 2,

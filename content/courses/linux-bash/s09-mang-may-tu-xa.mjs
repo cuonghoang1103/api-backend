@@ -3378,23 +3378,23 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'On the server, ss -tlnp shows "LISTEN 0 511 127.0.0.1:3000 … users:((\"node\",…))" and ufw status shows "3000/tcp ALLOW IN Anywhere". From your laptop you run curl -sS http://SERVER_IP:3000/. What happens?|||Trên máy chủ, ss -tlnp hiện "LISTEN 0 511 127.0.0.1:3000 … users:((\"node\",…))" và ufw status hiện "3000/tcp ALLOW IN Anywhere". Từ laptop bạn chạy curl -sS http://IP_MÁY_CHỦ:3000/. Chuyện gì xảy ra?',
+            question: 'On the server, ss -tlnp shows Node listening only on 127.0.0.1:3000. UFW allows port 3000. From your laptop, you run curl -sS http://SERVER_IP:3000/ with the server’s public IP. The packets reach the server directly, with no proxy or port forwarding. What happens?|||Trên máy chủ, ss -tlnp cho thấy Node chỉ nghe ở 127.0.0.1:3000. UFW cho phép cổng 3000. Từ laptop, bạn chạy curl -sS http://SERVER_IP:3000/ với IP công khai của máy chủ. Gói tin đến thẳng máy chủ, không qua proxy hay chuyển tiếp cổng. Chuyện gì xảy ra?',
             options: [
-              'curl: (28) Connection timed out — ufw must be reloaded before the rule applies|||curl: (28) Connection timed out — phải nạp lại ufw thì luật mới có hiệu lực',
-              'curl: (7) Failed to connect — nothing listens on the public address; bind the app to 0.0.0.0 or reach it through nginx or ssh -L|||curl: (7) Failed to connect — không có gì nghe trên địa chỉ công khai; gắn app vào 0.0.0.0 hoặc đi qua nginx hay ssh -L',
-              'curl: (6) Could not resolve host — the server IP must be added to /etc/hosts|||curl: (6) Could not resolve host — phải thêm IP máy chủ vào /etc/hosts',
-              'curl: (22) 404 — the route is not mounted in the Node app|||curl: (22) 404 — route chưa được gắn trong app Node',
+              'curl: (28) Connection timed out. UFW needs a reload.|||curl: (28) Connection timed out. Cần reload UFW.',
+              'curl: (7) Failed to connect. Node listens only on loopback.|||curl: (7) Failed to connect. Node chỉ nghe trên loopback.',
+              'curl: (6) Could not resolve host. Add the IP to /etc/hosts.|||curl: (6) Could not resolve host. Thêm IP vào /etc/hosts.',
+              'curl: (22) HTTP 404. Node has no route for /.|||curl: (22) HTTP 404. Node thiếu route cho /.',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: The firewall lets the SYN in, but no socket is bound to the public address, so the kernel answers with a reset at once: exit 7, "after 0 ms" — exactly what the lab measured for a loopback-bound server. A timeout (28) would mean something was DROPPING the packet, which an ALLOW rule rules out; and 22 needs -f and a server that actually answered.|||VI: Tường lửa cho gói SYN vào, nhưng không socket nào gắn vào địa chỉ công khai, nên nhân trả lời ngay bằng một gói reset: thoát 7, "after 0 ms" — đúng như phòng thí nghiệm đo với server gắn loopback. Hết giờ (28) nghĩa là có thứ đang VỨT gói tin, điều mà một luật ALLOW đã loại trừ; còn 22 thì cần -f và một máy chủ đã thật sự trả lời.',
           },
           {
-            question: 'getent hosts api.nhom5.local prints "10.9.9.9 api.nhom5.local", dig +short api.nhom5.local prints "203.0.113.7", and the backend keeps connecting to 10.9.9.9. Why?|||getent hosts api.nhom5.local in "10.9.9.9 api.nhom5.local", dig +short api.nhom5.local in "203.0.113.7", và backend cứ kết nối tới 10.9.9.9. Vì sao?',
+            question: 'getent hosts api.nhom5.local prints "10.9.9.9 api.nhom5.local", while dig +short api.nhom5.local prints "203.0.113.7". The backend uses the system resolver with hosts: files dns and connects to 10.9.9.9. Why?|||getent hosts api.nhom5.local in "10.9.9.9 api.nhom5.local", còn dig +short api.nhom5.local in "203.0.113.7". Backend dùng bộ phân giải của hệ thống với hosts: files dns và kết nối tới 10.9.9.9. Vì sao?',
             options: [
               'The DNS change has not propagated yet; wait for the TTL|||Thay đổi DNS chưa lan truyền; hãy chờ hết TTL',
               'dig asked a different resolver that still has a cached answer|||dig hỏi một bộ phân giải khác vẫn còn câu trả lời cũ trong bộ đệm',
-              'A line in /etc/hosts: applications resolve through nsswitch ("hosts: files dns"), which reads the file first, while dig ignores it|||Một dòng trong /etc/hosts: ứng dụng phân giải qua nsswitch ("hosts: files dns"), thứ đọc file đó trước, còn dig thì bỏ qua nó',
+              'The files entry in nsswitch makes /etc/hosts take priority over DNS.|||Mục files trong nsswitch cho /etc/hosts được ưu tiên hơn DNS.',
               'Node caches DNS answers forever, so the app must be restarted|||Node lưu tạm câu trả lời DNS vĩnh viễn, nên phải khởi động lại app',
             ],
             correctIndex: 2,
@@ -3402,9 +3402,9 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
             explanation: 'EN: getent follows the same path as the application and shows 10.9.9.9 — that can only come from /etc/hosts, because dig (which asks DNS directly) gets the real record. The lab reproduced it: getent 10.9.9.9, dig the real IPs, curl timed out. "Not propagated" is tempting, but then dig would be the one showing the old value.|||VI: getent đi đúng con đường của ứng dụng và ra 10.9.9.9 — thứ chỉ có thể đến từ /etc/hosts, vì dig (hỏi thẳng DNS) nhận đúng bản ghi thật. Phòng thí nghiệm đã dựng lại: getent ra 10.9.9.9, dig ra IP thật, curl hết giờ. "Chưa lan truyền" nghe hấp dẫn, nhưng khi đó chính dig mới là cái hiện giá trị cũ.',
           },
           {
-            question: 'A deploy script checks DNS with: dig +short "$host" >/dev/null && echo "DNS ok". A teammate mistypes $host as a name that does not exist. What does the line do?|||Một script deploy kiểm DNS bằng: dig +short "$host" >/dev/null && echo "DNS ok". Một bạn gõ nhầm $host thành một tên không tồn tại. Dòng đó làm gì?',
+            question: 'A deploy script runs dig +short "$host" >/dev/null && echo "DNS ok". The DNS server replies NXDOMAIN for the mistyped name. What does the line do?|||Script deploy chạy dig +short "$host" >/dev/null && echo "DNS ok". Máy chủ DNS trả về NXDOMAIN vì bạn gõ sai tên. Dòng lệnh làm gì?',
             options: [
-              'Prints "DNS ok" — dig exits 0 even for NXDOMAIN; test that the output is non-empty, or use getent/host|||In "DNS ok" — dig thoát 0 cả khi NXDOMAIN; hãy kiểm output có rỗng không, hoặc dùng getent/host',
+              'It prints "DNS ok" because dig exits 0 for NXDOMAIN.|||Lệnh in "DNS ok" vì dig trả mã 0 khi nhận NXDOMAIN.',
               'Prints nothing, because dig exits 1 for a missing name|||Không in gì, vì dig thoát 1 khi tên không tồn tại',
               'Prints an error to stderr and exits 9|||In lỗi ra stderr và thoát 9',
               'Hangs until the resolver times out, then prints nothing|||Treo tới khi bộ phân giải hết giờ, rồi không in gì',
@@ -3431,7 +3431,7 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
               'It prints: DNS hỏng|||In ra: DNS hỏng',
               'It prints: mã 6|||In ra: mã 6',
               'It prints: mã 0|||In ra: mã 0',
-              'Nothing — the script stops because curl failed|||Không gì cả — script dừng vì curl hỏng',
+              'Nothing, because the script stops when curl fails|||Không in gì vì script dừng khi curl lỗi',
             ],
             correctIndex: 2,
             points: 1,
@@ -3440,9 +3440,9 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
           {
             question: 'Your ~/.ssh/config has, in this order: the block [Host vps · HostName 203.0.113.42 · Port 22], then the block [Match originalhost vps exec "test -f /tmp/o-truong" · Port 993]. With /tmp/o-truong present, what does ssh -G vps | grep ^port print?|||~/.ssh/config của bạn có, theo đúng thứ tự: khối [Host vps · HostName 203.0.113.42 · Port 22], rồi khối [Match originalhost vps exec "test -f /tmp/o-truong" · Port 993]. Khi có file /tmp/o-truong, ssh -G vps | grep ^port in ra gì?',
             options: [
-              'port 22 — ssh_config keeps the first value obtained; move the Match block above Host vps|||port 22 — ssh_config giữ giá trị lấy được ĐẦU TIÊN; hãy chuyển khối Match lên trên Host vps',
-              'port 993 — a Match block always overrides a Host block|||port 993 — khối Match luôn đè lên khối Host',
-              'port 22 and port 993 — ssh tries both|||port 22 và port 993 — ssh thử cả hai',
+              'port 22, because SSH keeps the first matching value|||port 22 vì SSH giữ giá trị khớp đầu tiên',
+              'port 993 because Match takes precedence over Host|||port 993 vì Match được ưu tiên hơn Host',
+              'Both ports, because SSH tries them in order|||Cả hai cổng vì SSH thử lần lượt',
               'An error: Port is specified twice|||Một lỗi: Port bị khai hai lần',
             ],
             correctIndex: 0,
@@ -3452,10 +3452,10 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
           {
             question: '/etc/ssh/sshd_config.d/ holds 50-cloud-init.conf ("PasswordAuthentication yes") and 99-hardening.conf ("PasswordAuthentication no"). sshd -t reports no error. What does sshd -T | grep ^passwordauthentication print?|||/etc/ssh/sshd_config.d/ chứa 50-cloud-init.conf ("PasswordAuthentication yes") và 99-hardening.conf ("PasswordAuthentication no"). sshd -t không báo lỗi gì. sshd -T | grep ^passwordauthentication in ra gì?',
             options: [
-              'passwordauthentication no — the highest-numbered file is read last and wins|||passwordauthentication no — file số lớn nhất được đọc sau cùng và thắng',
+              'passwordauthentication no because the last file wins|||passwordauthentication no vì file cuối được ưu tiên',
               'An error about a duplicate keyword|||Một lỗi về từ khoá bị trùng',
-              'passwordauthentication no — sshd -t already validated the hardening|||passwordauthentication no — sshd -t đã xác nhận phần gia cố',
-              'passwordauthentication yes — sshd keeps the first value read; rename the file 01-hardening.conf and re-check with sshd -T|||passwordauthentication yes — sshd giữ giá trị đọc được đầu tiên; đổi tên file thành 01-hardening.conf rồi kiểm lại bằng sshd -T',
+              'passwordauthentication no because sshd -t applied the change|||passwordauthentication no vì sshd -t đã áp dụng thay đổi',
+              'passwordauthentication yes, because sshd uses the first value|||passwordauthentication yes vì sshd dùng giá trị đầu tiên',
             ],
             correctIndex: 3,
             points: 1,
@@ -3465,7 +3465,7 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
             question: 'On your laptop you run ssh -fN -R 19097:localhost:19096 vps. Which statement is true?|||Trên laptop bạn chạy ssh -fN -R 19097:localhost:19096 vps. Câu nào đúng?',
             options: [
               'Port 19097 opens on the laptop and forwards to port 19096 on the vps|||Cổng 19097 mở trên laptop và chuyển tới cổng 19096 của vps',
-              'Port 19097 opens on the vps, bound to 127.0.0.1 by default; connections to it reach localhost:19096 on your laptop|||Cổng 19097 mở trên vps, mặc định gắn vào 127.0.0.1; kết nối vào đó sẽ tới localhost:19096 trên laptop của bạn',
+              'Port 19097 on the VPS forwards to localhost:19096 on your laptop via SSH.|||Cổng 19097 trên VPS chuyển tiếp tới localhost:19096 trên laptop qua SSH.',
               'Port 19097 opens on the vps on 0.0.0.0, so the whole internet can reach your laptop|||Cổng 19097 mở trên vps ở 0.0.0.0, nên cả internet với tới được laptop của bạn',
               'Nothing listens until the first connection arrives through the tunnel|||Chẳng có gì nghe cho tới khi kết nối đầu tiên đi qua đường hầm',
             ],
@@ -3488,10 +3488,10 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
           {
             question: 'Ubuntu 24.04 VPS: you add "Port 993" to /etc/ssh/sshd_config and run systemctl restart ssh. sshd -T | grep ^port prints "port 993", but ss -tlnp shows only :22, owned by systemd (pid 1). What is the correct fix?|||VPS Ubuntu 24.04: bạn thêm "Port 993" vào /etc/ssh/sshd_config và chạy systemctl restart ssh. sshd -T | grep ^port in "port 993", nhưng ss -tlnp chỉ thấy :22, do systemd (pid 1) giữ. Cách sửa đúng là gì?',
             options: [
-              'systemctl daemon-reload, then systemctl restart ssh.socket — and write Port 22 as well, because a lone Port 993 replaces 22|||systemctl daemon-reload, rồi systemctl restart ssh.socket — và viết cả Port 22, vì một dòng Port 993 đứng một mình sẽ thay thế 22',
+              'Keep both Port lines, run systemctl daemon-reload and restart ssh.socket.|||Giữ cả hai dòng Port, chạy systemctl daemon-reload rồi restart ssh.socket.',
               'Run systemctl restart ssh again; the first restart only reloads the config|||Chạy systemctl restart ssh lần nữa; lần restart đầu chỉ nạp lại cấu hình',
               'Edit ssh.service and add -p 993 to ExecStart|||Sửa ssh.service và thêm -p 993 vào ExecStart',
-              'Open 993 in ufw — the firewall hides the port from ss|||Mở 993 trong ufw — tường lửa giấu cổng khỏi ss',
+              'Allow 993 in UFW so ss can display the listening port.|||Mở 993 trong UFW để ss hiện cổng đang nghe.',
             ],
             correctIndex: 0,
             points: 1,

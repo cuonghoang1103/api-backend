@@ -3784,7 +3784,7 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: bash remembers the path you used (\"logical\" path), so plain pwd shows /opt/datlich/current; pwd -P resolves every symlink and shows the physical directory. Measured on the capstone server. The second option is what /proc/PID/cwd shows for a process — useful when you want to know which release a running service really uses.|||VI: bash nhớ đường dẫn bạn đã đi qua (đường dẫn \"logic\"), nên pwd trơn in /opt/datlich/current; pwd -P lần theo mọi symlink và in thư mục vật lý. Đo trên máy chủ dự án. Phương án thứ hai là thứ /proc/PID/cwd cho thấy với một tiến trình — hữu ích khi muốn biết một dịch vụ đang chạy thật sự dùng bản phát hành nào.",
           },
           {
-            question: "A backup folder has files last modified 6d1h, 7d1h, 7d23h, 8d1h and 9d1h ago. Which ones does find . -name \"*.gz\" -mtime +7 -delete remove?|||Một thư mục sao lưu có các file sửa lần cuối cách đây 6 ngày 1 giờ, 7 ngày 1 giờ, 7 ngày 23 giờ, 8 ngày 1 giờ và 9 ngày 1 giờ. find . -name \"*.gz\" -mtime +7 -delete xoá những file nào?",
+            question: "On Ubuntu, a backup folder contains five .gz files last modified 6d1h, 7d1h, 7d23h, 8d1h and 9d1h ago. Which ones does find . -name \"*.gz\" -mtime +7 -delete remove?|||Trên Ubuntu, thư mục backup chứa năm file .gz có lần sửa cuối cách đây 6 ngày 1 giờ, 7 ngày 1 giờ, 7 ngày 23 giờ, 8 ngày 1 giờ và 9 ngày 1 giờ. Lệnh find . -name \"*.gz\" -mtime +7 -delete xoá những file nào?",
             options: [
               "The four older than 7 days: 7d1h, 7d23h, 8d1h, 9d1h|||Bốn file cũ hơn 7 ngày: 7 ngày 1 giờ, 7 ngày 23 giờ, 8 ngày 1 giờ, 9 ngày 1 giờ",
               "7d23h, 8d1h and 9d1h|||7 ngày 23 giờ, 8 ngày 1 giờ và 9 ngày 1 giờ",
@@ -3796,24 +3796,24 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: -mtime counts WHOLE 24-hour periods and drops the fraction: 7d23h is \"7\", and +7 means \"more than 7\", i.e. at least 8. Measured: only b8.gz and b9.gz matched. That is why \"keep a week\" jobs often keep 8 days in practice. If you need exact minutes, use -mmin (the monitor in 16.3 uses -mmin -1560).|||VI: -mtime đếm số khoảng 24 giờ TRỌN VẸN và bỏ phần lẻ: 7 ngày 23 giờ là \"7\", còn +7 nghĩa là \"hơn 7\", tức ít nhất 8. Đo thật: chỉ b8.gz và b9.gz khớp. Vì thế việc \"giữ một tuần\" trên thực tế thường giữ 8 ngày. Cần chính xác tới phút thì dùng -mmin (bộ giám sát ở 16.3 dùng -mmin -1560).",
           },
           {
-            question: "The last field of six access-log lines is 200, 502, 200, 404, 502, 200. What does awk '{print $NF}' f | sort | uniq -c | sort -rn | head -n 1 print?|||Trường cuối của sáu dòng access log lần lượt là 200, 502, 200, 404, 502, 200. awk '{print $NF}' f | sort | uniq -c | sort -rn | head -n 1 in ra gì?",
+            question: "On Ubuntu, the last field of six access-log lines is 200, 502, 200, 404, 502, 200. What does awk '{print $NF}' f | sort | uniq -c | sort -rn | head -n 1 print?|||Trên Ubuntu, trường cuối của sáu dòng access log lần lượt là 200, 502, 200, 404, 502, 200. Lệnh awk '{print $NF}' f | sort | uniq -c | sort -rn | head -n 1 in gì?",
             options: [
-              "200",
-              "3",
-              "2 502",
+              "      1 200",
+              "      3 502",
+              "      2 502",
               "      3 200",
             ],
             correctIndex: 3,
             points: 1,
-            explanation: "EN: uniq -c only merges ADJACENT equal lines — that is why sort comes first — and prefixes each with its count, right-aligned in a 7-character field. sort -rn puts the biggest count first. Measured: \"      3 200\" (cat -A shows the leading spaces). \"2 502\" would be the answer if sort -rn were missing a step or sorted ascending.|||VI: uniq -c chỉ gộp các dòng giống nhau NẰM KỀ nhau — nên phải sort trước — và thêm số đếm ở đầu, căn phải trong một ô 7 ký tự. sort -rn đưa số lớn nhất lên đầu. Đo thật: \"      3 200\" (cat -A cho thấy các dấu cách đầu dòng). \"2 502\" sẽ là đáp án nếu thiếu bước sort -rn hoặc sắp tăng dần.",
+            explanation: "EN: sort groups identical status codes, so uniq -c counts three 200s, two 502s and one 404. GNU uniq right-aligns the count in a seven-character field. sort -rn puts the largest count first, and head selects that line. The count 2 for 502 would be correct for that code, but it comes second.|||VI: sort gom các mã giống nhau để uniq -c đếm được ba mã 200, hai mã 502 và một mã 404. GNU uniq căn phải số lần xuất hiện trong trường rộng bảy ký tự. sort -rn đưa số lớn nhất lên đầu rồi head lấy dòng đó. Mã 502 xuất hiện hai lần nên đứng thứ hai.",
           },
           {
             question: "/etc/datlich is drwxr-x--- root:datlich and datlich.env inside it is -rw-r----- root:datlich. User deploy is not in group datlich. What does sudo -u deploy cat /etc/datlich/datlich.env print?|||/etc/datlich là drwxr-x--- root:datlich, bên trong có datlich.env -rw-r----- root:datlich. Người dùng deploy không thuộc nhóm datlich. sudo -u deploy cat /etc/datlich/datlich.env in ra gì?",
             options: [
               "cat: /etc/datlich/datlich.env: Permission denied",
-              "The contents of the file, because it is group-readable|||Nội dung file, vì nó cho nhóm đọc",
+              "cat: /etc/datlich/datlich.env: Is a directory",
               "cat: /etc/datlich/datlich.env: No such file or directory",
-              "The contents, because sudo -u runs with root privileges|||Nội dung file, vì sudo -u chạy với quyền root",
+              "cat: /etc/datlich/datlich.env: Operation not permitted",
             ],
             correctIndex: 0,
             points: 1,
@@ -3844,7 +3844,7 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: ${f##*/} removes the LONGEST prefix matching \"*/\" — everything up to the last slash — leaving the basename; ${f%/*} removes the SHORTEST suffix matching \"/*\", leaving the directory. Measured: 20260928-170424 /opt/datlich/releases. deploy.sh uses exactly these instead of basename/dirname (no fork). Neither expansion can produce \"/opt\": that would need removing everything after the FIRST slash, i.e. ${f#/} followed by ${x%%/*}.|||VI: ${f##*/} xoá tiền tố DÀI NHẤT khớp \"*/\" — mọi thứ tới dấu gạch chéo cuối — còn lại tên file; ${f%/*} xoá hậu tố NGẮN NHẤT khớp \"/*\", còn lại thư mục. Đo thật: 20260928-170424 /opt/datlich/releases. deploy.sh dùng đúng hai dạng này thay cho basename/dirname (không fork). Không dạng nào ở đây cho ra \"/opt\": muốn vậy phải xoá mọi thứ sau dấu gạch chéo ĐẦU TIÊN, tức kiểu ${x%%/*} chứ không phải ${f%/*}.",
           },
           {
-            question: "set -o pipefail; seq 100000 | grep -q 1; echo $? — on Ubuntu, what is printed?|||set -o pipefail; seq 100000 | grep -q 1; echo $? — trên Ubuntu in ra gì?",
+            question: "On Ubuntu, set -o pipefail; seq 100000 | grep -q 1; echo $? runs in Bash. grep finds a match and closes the pipe while seq is still writing. What is printed?|||Trên Ubuntu, bạn chạy set -o pipefail; seq 100000 | grep -q 1; echo $? trong Bash. grep tìm thấy kết quả và đóng pipe khi seq vẫn đang ghi. Lệnh in gì?",
             options: [
               "0, because grep found a match|||0, vì grep đã tìm thấy",
               "1",
@@ -3856,21 +3856,21 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: grep -q exits at the first match; seq is still writing hundreds of kilobytes, receives SIGPIPE and dies with 128 + 13 = 141; with pipefail the pipeline reports that failure. Measured: 141 (and 0 without pipefail, and 0 for seq 10 whose tiny output is written before grep exits). The same trap made bootstrap.sh claim \"sshd still accepts passwords\" in Lesson 16.1 — use grep … >/dev/null instead of -q after a big producer.|||VI: grep -q thoát ngay ở dòng khớp đầu tiên; seq vẫn đang ghi hàng trăm KB, nhận SIGPIPE và chết với 128 + 13 = 141; có pipefail thì cả ống báo lỗi đó. Đo thật: 141 (và 0 khi không có pipefail, cũng 0 với seq 10 vì output tí hon đã ghi xong trước khi grep thoát). Cũng cái bẫy này làm bootstrap.sh báo \"sshd vẫn nhận mật khẩu\" ở Bài 16.1 — sau một lệnh in nhiều, dùng grep … >/dev/null thay cho -q.",
           },
           {
-            question: "The app works when you start it from your SSH session (you put export SMS_API_KEY=… in ~/.bashrc), but as datlich.service it crashes with KeyError: 'SMS_API_KEY'. What is the right fix?|||App chạy được khi bạn khởi động nó từ phiên SSH (bạn đã đặt export SMS_API_KEY=… trong ~/.bashrc), nhưng chạy dưới datlich.service thì sập với KeyError: 'SMS_API_KEY'. Cách sửa đúng là gì?",
+            question: "The app works from your SSH session where ~/.bashrc exports SMS_API_KEY. As datlich.service it crashes with KeyError: 'SMS_API_KEY'. The unit already loads /etc/datlich/datlich.env via EnvironmentFile=. Where do you set the key for the service?|||Ứng dụng chạy được trong phiên SSH vì ~/.bashrc export SMS_API_KEY. Khi chạy bằng datlich.service, ứng dụng lỗi KeyError: 'SMS_API_KEY'. Unit đã nạp /etc/datlich/datlich.env qua EnvironmentFile=. Bạn đặt khoá ở đâu cho dịch vụ?",
             options: [
-              "Move the export into /etc/profile|||Chuyển dòng export vào /etc/profile",
-              "Change ExecStart= to bash -c \"source ~/.bashrc && python3 app.py\"|||Đổi ExecStart= thành bash -c \"source ~/.bashrc && python3 app.py\"",
-              "Add SMS_API_KEY=… to /etc/datlich/datlich.env (the EnvironmentFile=) and restart the service|||Thêm SMS_API_KEY=… vào /etc/datlich/datlich.env (file EnvironmentFile=) rồi khởi động lại dịch vụ",
-              "Run systemctl daemon-reload|||Chạy systemctl daemon-reload",
+              "Export the key in /etc/profile for all login shells.|||Export khoá trong /etc/profile cho mọi shell đăng nhập.",
+              "Source ~/.bashrc from ExecStart= before starting the app.|||Nạp ~/.bashrc trong ExecStart= trước khi chạy ứng dụng.",
+              "Set SMS_API_KEY in /etc/datlich/datlich.env and restart.|||Đặt SMS_API_KEY trong /etc/datlich/datlich.env rồi restart.",
+              "Run systemctl daemon-reload to import the SSH environment.|||Chạy systemctl daemon-reload để nhập môi trường SSH.",
             ],
             correctIndex: 2,
             points: 1,
             explanation: "EN: systemd starts services with a clean environment and never runs your login or interactive shell files, so neither ~/.bashrc nor /etc/profile is read (Lessons 8.2, 11.1). The unit's EnvironmentFile= is read at every start, so adding the line and restarting is enough — no daemon-reload, which is only for changes to unit files. Sourcing .bashrc in ExecStart= \"works\" but ties a service to one person's dotfiles and to an interactive guard that may return early.|||VI: systemd khởi động dịch vụ với một môi trường sạch và không bao giờ chạy các file khởi động shell đăng nhập hay tương tác của bạn, nên cả ~/.bashrc lẫn /etc/profile đều không được đọc (Bài 8.2, 11.1). EnvironmentFile= của unit được đọc ở MỖI lần start, nên thêm dòng đó rồi khởi động lại là đủ — không cần daemon-reload, thứ chỉ dành cho thay đổi ở file unit. source .bashrc trong ExecStart= \"chạy được\" nhưng buộc một dịch vụ vào dotfile của một người, và vào cái chốt tương tác có thể return sớm.",
           },
           {
-            question: "ufw: default deny incoming, allow 22 and 80. The app listens on 127.0.0.1:8080, nginx on 0.0.0.0:80. From another machine: curl -m 5 http://vps:8080/health — what happens?|||ufw: mặc định chặn chiều vào, cho 22 và 80. App nghe ở 127.0.0.1:8080, nginx ở 0.0.0.0:80. Từ một máy khác: curl -m 5 http://vps:8080/health — chuyện gì xảy ra?",
+            question: "UFW silently drops incoming packets on port 8080. The app listens on 127.0.0.1:8080 and nginx on 0.0.0.0:80. From another machine, vps resolves to the server’s public IP. What happens with curl -m 5 http://vps:8080/health?|||UFW âm thầm bỏ gói tin đến cổng 8080. Ứng dụng nghe ở 127.0.0.1:8080, còn nginx nghe ở 0.0.0.0:80. Từ máy khác, tên vps phân giải ra IP công khai của máy chủ. Chạy curl -m 5 http://vps:8080/health thì sao?",
             options: [
-              "curl: (28) Connection timed out after 5002 milliseconds",
+              "curl: (28) Operation timed out after about 5 seconds|||curl: (28) Hết thời gian chờ sau khoảng 5 giây",
               "curl: (7) Failed to connect … Couldn't connect to server",
               "curl: (52) Empty reply from server",
               "{\"status\": \"ok\", \"version\": \"1.1.0\"}",
@@ -3880,7 +3880,7 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: The firewall DROPS the packet silently, so curl waits until its -m 5 limit: exit 28. Measured from a second container. With ufw switched off, the same command failed at once with (7) \"Couldn't connect\" — the packet arrived but nothing listens on the public address for 8080, so the kernel answered with a reset. Timeout = dropped on the way; refused = arrived, nobody listening.|||VI: Tường lửa NUỐT (DROP) gói tin trong im lặng, nên curl chờ tới giới hạn -m 5: mã 28. Đo từ một container thứ hai. Tắt ufw đi, cùng lệnh đó hỏng ngay với (7) \"Couldn't connect\" — gói tin tới nơi nhưng không có gì nghe cổng 8080 ở địa chỉ công khai, nên nhân trả lời bằng reset. Timeout = bị chặn dọc đường; refused = tới nơi mà không ai nghe.",
           },
           {
-            question: "The logrotate rule has daily, rotate 14, compress and delaycompress. You force two rotations (logrotate -f), with some requests in between. What does ls /var/log/datlich/access.log* show?|||Luật logrotate có daily, rotate 14, compress và delaycompress. Bạn ép xoay hai lần (logrotate -f), giữa hai lần có vài yêu cầu. ls /var/log/datlich/access.log* cho thấy gì?",
+            question: "On Ubuntu, logrotate starts with just access.log. The rule uses daily, rotate 14, create, compress and delaycompress, with no dateext. You force two rotations with requests between them. Which files does ls /var/log/datlich/access.log* show?|||Trên Ubuntu, ban đầu chỉ có access.log. Quy tắc logrotate dùng daily, rotate 14, create, compress và delaycompress, không dùng dateext. Bạn ép xoay log hai lần, giữa hai lần có request. Lệnh ls /var/log/datlich/access.log* hiện những file nào?",
             options: [
               "access.log  access.log.1.gz  access.log.2.gz",
               "access.log.1  access.log.2",
@@ -3896,24 +3896,24 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             options: [
               "systemctl daemon-reload",
               "systemctl reset-failed datlich",
-              "systemctl enable datlich",
-              "kill -HUP 1",
+              "systemctl enable --now datlich",
+              "systemctl reload-or-restart datlich",
             ],
             correctIndex: 1,
             points: 1,
             explanation: "EN: StartLimitBurst=5 within StartLimitIntervalSec= counts every start, manual or automatic; once exceeded, the unit is in a failed state and further starts are refused. reset-failed clears that state and the counter — deploy.sh now does it before every restart. daemon-reload only re-reads unit files: measured with a test unit (StartLimitBurst=3, crash loop), a start after daemon-reload was still refused with \"Start request repeated too quickly\", a start after reset-failed was accepted. The first version of deploy.sh lost its rollback exactly this way.|||VI: StartLimitBurst=5 trong StartLimitIntervalSec= đếm MỌI lần start, bằng tay hay tự động; vượt rồi thì unit ở trạng thái failed và các lần start sau bị từ chối. reset-failed xoá trạng thái đó cùng bộ đếm — deploy.sh giờ làm việc này trước mỗi lần khởi động lại. daemon-reload chỉ đọc lại file unit: đo bằng một unit thử (StartLimitBurst=3, vòng lặp chết), lần start sau daemon-reload vẫn bị từ chối với \"Start request repeated too quickly\", lần start sau reset-failed thì được nhận. Bản đầu của deploy.sh mất lần quay lui đúng theo cách này.",
           },
           {
-            question: "The disk is full after deleting a big log. sudo lsof +L1 /var/log/datlich lists the deleted file, but also access.log with NLINK 1. Why, and what lists only deleted-but-open files?|||Đĩa vẫn đầy sau khi xoá một log lớn. sudo lsof +L1 /var/log/datlich liệt kê file đã xoá, nhưng cũng liệt kê access.log với NLINK 1. Vì sao, và lệnh nào chỉ liệt kê file đã xoá mà còn mở?",
+            question: "The logs are on a separate filesystem mounted at /var/log/datlich. After deleting a large log, sudo lsof +L1 /var/log/datlich lists the deleted file and access.log with NLINK 1. Why, and how do you list only deleted open files on this filesystem?|||Log nằm trên hệ thống file riêng được mount tại /var/log/datlich. Sau khi xoá log lớn, sudo lsof +L1 /var/log/datlich liệt kê cả file đã xoá và access.log có NLINK 1. Vì sao và làm thế nào để chỉ liệt kê file đã xoá nhưng còn mở trên hệ thống file này?",
             options: [
-              "lsof ORs its selections by default; use lsof -a +L1 /var/log/datlich|||Mặc định lsof HOẶC các điều kiện; dùng lsof -a +L1 /var/log/datlich",
-              "access.log is also deleted; restart the app|||access.log cũng đã bị xoá; khởi động lại app",
-              "+L1 means \"link count ≤ 1\"; use +L0|||+L1 nghĩa là \"số liên kết ≤ 1\"; dùng +L0",
-              "The path argument is ignored with +L; use -p PID|||Với +L thì đối số đường dẫn bị bỏ qua; dùng -p PID",
+              "Use lsof -a +L1 /var/log/datlich to require both filters.|||Dùng lsof -a +L1 /var/log/datlich để khớp cả hai bộ lọc.",
+              "The app still holds both deleted files. Restart the app.|||Ứng dụng giữ cả hai file đã xoá. Bạn restart ứng dụng.",
+              "+L1 includes files with one link. Use +L0 instead.|||+L1 gồm cả file có một link. Bạn dùng +L0 thay thế.",
+              "The path is ignored with +L1. Use -p PID instead.|||+L1 bỏ qua đường dẫn. Bạn dùng -p PID thay thế.",
             ],
             correctIndex: 0,
             points: 1,
-            explanation: "EN: lsof combines selection options with OR unless you pass -a: \"files with fewer than 1 link\" OR \"files on this filesystem\" — so every open file on /var/log/datlich appears. -a makes it AND. Measured in incident 1: with -a only nhac-lich-debug.log (deleted) remained. +L1 already means \"fewer than 1\", i.e. 0 links.|||VI: lsof kết hợp các điều kiện chọn bằng HOẶC trừ khi có -a: \"file có ít hơn 1 liên kết\" HOẶC \"file trên hệ thống file này\" — nên mọi file đang mở trên /var/log/datlich đều hiện ra. -a biến nó thành VÀ. Đo ở sự cố 1: có -a thì chỉ còn nhac-lich-debug.log (deleted). +L1 vốn đã nghĩa là \"ít hơn 1\", tức 0 liên kết.",
+            explanation: "EN: lsof combines these selections with OR by default. +L1 selects open files with fewer than one link, while the mount point selects open files on that filesystem. Use -a to require both. A normal directory path is not a filesystem selector, so check the mount point first.|||VI: Mặc định lsof kết hợp hai điều kiện bằng OR. +L1 chọn file đang mở có số link nhỏ hơn 1, còn điểm mount chọn file đang mở trên hệ thống file đó. Dùng -a để yêu cầu cả hai điều kiện. Bạn nên kiểm tra điểm mount trước vì đường dẫn tới thư mục thông thường không chọn cả hệ thống file.",
           },
           {
             question: "Backups are named by time, 01 … 10. What does printf '%s\\n' {01..10} | sort -r | tail -n +8 | paste -sd' ' print — the list the rotation deletes when keeping 7?|||Các bản sao lưu đặt tên theo thời gian, 01 … 10. printf '%s\\n' {01..10} | sort -r | tail -n +8 | paste -sd' ' in ra gì — danh sách mà việc xoay vòng xoá khi giữ 7 bản?",
@@ -3933,11 +3933,11 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
               "MemoryMax only applies after a daemon-reload|||MemoryMax chỉ có hiệu lực sau daemon-reload",
               "Python frees memory before the limit is reached|||Python giải phóng bộ nhớ trước khi chạm giới hạn",
               "MemoryMax is a soft limit that only slows the process down|||MemoryMax là giới hạn mềm, chỉ làm tiến trình chậm lại",
-              "The cgroup's pages were pushed to swap; MemorySwapMax=0 makes the ceiling real|||Các trang của cgroup bị đẩy ra swap; MemorySwapMax=0 mới biến cái trần thành thật",
+              "The cgroup moved some pages to swap to stay within the RAM limit.|||Cgroup chuyển một số trang sang swap để giữ RAM trong giới hạn.",
             ],
             correctIndex: 3,
             points: 1,
-            explanation: "EN: MemoryMax= limits RAM; when the machine has swap, the kernel reclaims the cgroup's memory into swap instead of invoking the OOM killer — the peak sits exactly at the limit and 167 MB went to swap. Measured in incident 3; after adding MemorySwapMax=0 the same request ended in \"killed by the OOM killer\", status=9/KILL, and Restart= brought the app back. The soft limit that throttles is MemoryHigh=, not MemoryMax=.|||VI: MemoryMax= giới hạn RAM; khi máy có swap, nhân dồn bộ nhớ của cgroup ra swap thay vì gọi OOM killer — đỉnh nằm đúng ở giới hạn và 167 MB đi ra swap. Đo ở sự cố 3; thêm MemorySwapMax=0 thì cùng yêu cầu đó kết thúc bằng \"killed by the OOM killer\", status=9/KILL, và Restart= đưa app về. Giới hạn mềm có bóp chậm là MemoryHigh=, không phải MemoryMax=.",
+            explanation: "EN: MemoryPeak reached the 150 MiB limit, but MemorySwapPeak shows that the cgroup also used swap. Pages moved out of RAM let the request finish. On cgroup v2, MemorySwapMax=0 disables swap for the unit. MemoryMax is a hard limit on memory usage, unlike MemoryHigh, which throttles work.|||VI: MemoryPeak đã chạm giới hạn 150 MiB, nhưng MemorySwapPeak cho thấy cgroup còn dùng swap. Việc chuyển trang ra khỏi RAM giúp yêu cầu hoàn thành. Trên cgroup v2, MemorySwapMax=0 tắt swap cho unit. MemoryMax đặt giới hạn cứng cho bộ nhớ, còn MemoryHigh làm chậm tác vụ khi vượt ngưỡng.",
           },
           {
             question: "You package the app on a Mac (macOS 27) with tar -czf datlich.tgz -C app . and extracting it on Ubuntu prints \"tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'\". Which change on the Mac side produced a clean archive when measured?|||Bạn đóng gói app trên Mac (macOS 27) bằng tar -czf datlich.tgz -C app . và giải nén trên Ubuntu thì in \"tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'\". Thay đổi nào ở phía Mac cho ra một kho nén sạch khi đo thật?",
@@ -3952,16 +3952,16 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: macOS bsdtar stores extended attributes as pax headers that GNU tar does not know. --no-xattrs leaves them out: measured, a clean extract. COPYFILE_DISABLE=1 — the classic advice, which stops the old \"._\" AppleDouble files — did NOT remove these headers on macOS 27 (measured: the same four warnings). The compression format has nothing to do with the headers.|||VI: bsdtar của macOS ghi thuộc tính mở rộng thành header pax mà GNU tar không hiểu. --no-xattrs bỏ chúng đi: đo thật, giải nén sạch. COPYFILE_DISABLE=1 — lời khuyên kinh điển, thứ chặn các file \"._\" AppleDouble kiểu cũ — KHÔNG bỏ được các header này trên macOS 27 (đo: vẫn đủ bốn cảnh báo). Kiểu nén chẳng liên quan gì tới header.",
           },
           {
-            question: "Run 1 of bootstrap wrote /etc/ssh/sshd_config.d/01-datlich.conf and crashed before reloading sshd. Run 2 compares the file with cmp, prints ✓ and finishes with exit 0. What actually guarantees that password logins are now off?|||Lần chạy 1 của bootstrap đã ghi /etc/ssh/sshd_config.d/01-datlich.conf rồi chết trước khi nạp lại sshd. Lần 2 so file bằng cmp, in ✓ và kết thúc với mã 0. Điều gì thật sự bảo đảm đăng nhập bằng mật khẩu đã tắt?",
+            question: "Run 1 of bootstrap wrote /etc/ssh/sshd_config.d/01-datlich.conf and crashed before reloading sshd. Run 2 compares the file with cmp, prints ✓ and exits 0. How do you check that the running daemon now rejects password authentication?|||Lần chạy bootstrap đầu tiên ghi /etc/ssh/sshd_config.d/01-datlich.conf rồi dừng trước khi reload sshd. Lần hai so file bằng cmp, in ✓ và thoát với mã 0. Bạn kiểm tra thế nào để biết sshd đang chạy đã từ chối xác thực bằng mật khẩu?",
             options: [
-              "The ✓ from cmp, because the file on disk is correct|||Dấu ✓ của cmp, vì file trên đĩa đã đúng",
+              "Trust cmp because matching files mean the daemon reads the new settings.|||Tin kết quả cmp vì file khớp thì daemon đã đọc cấu hình mới.",
               "Running bootstrap a third time|||Chạy bootstrap lần thứ ba",
-              "A check of the effective value — sshd -T must print \"passwordauthentication no\", or the script fails|||Một phép kiểm giá trị đang hiệu lực — sshd -T phải in \"passwordauthentication no\", không thì script hỏng",
+              "Reload sshd and test password login in a separate session.|||Reload sshd rồi thử đăng nhập bằng mật khẩu ở phiên khác.",
               "cat /etc/ssh/sshd_config.d/01-datlich.conf|||cat /etc/ssh/sshd_config.d/01-datlich.conf",
             ],
             correctIndex: 2,
             points: 1,
-            explanation: "EN: Idempotent steps compare files, but a file that is correct on disk is not proof that the running program uses it — here the reload was skipped because run 1 died after writing. Only the program's own report of its effective configuration proves it; bootstrap.sh ends step 5 with exactly that check. A third run would print ✓ again for the same reason, and cat shows what you wrote, not what sshd uses (a 50-cloud-init.conf could still win).|||VI: Các bước idempotent so file, nhưng một file đúng trên đĩa không chứng minh được chương trình đang chạy dùng nó — ở đây bước nạp lại bị bỏ qua vì lần 1 chết sau khi ghi. Chỉ báo cáo cấu hình đang hiệu lực của chính chương trình mới chứng minh được; bootstrap.sh kết thúc bước 5 bằng đúng phép kiểm đó. Lần chạy thứ ba sẽ lại in ✓ vì cùng lý do, còn cat chỉ cho thấy bạn đã ghi gì chứ không phải sshd đang dùng gì (một 50-cloud-init.conf vẫn có thể thắng).",
+            explanation: "EN: cmp and cat only inspect the file. sshd -T reads the configuration on disk, so its output alone cannot prove the running daemon reloaded it. Check for passwordauthentication no, reload successfully, and test the password method in a separate connection while keeping your current session open. A third unchanged run could skip the reload again.|||VI: cmp và cat chỉ xem file. sshd -T đọc cấu hình trên đĩa nên kết quả này chưa chứng minh daemon đang chạy đã nạp lại. Bạn kiểm tra passwordauthentication no, reload thành công rồi thử riêng phương thức password ở kết nối khác, giữ nguyên phiên hiện tại. Lần chạy thứ ba vẫn có thể bỏ qua reload nếu file không đổi.",
           },
           {
             question: "/opt/datlich exists but has no entry called khong-co. What does readlink -f /opt/datlich/khong-co; echo \"mã=$?\" print on Ubuntu?|||/opt/datlich tồn tại nhưng không có mục nào tên khong-co. readlink -f /opt/datlich/khong-co; echo \"mã=$?\" in gì trên Ubuntu?",
@@ -3988,10 +3988,10 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             explanation: "EN: 02:30 in Vietnam (UTC+7) is 19:30 UTC the evening before; at 17:06 UTC that is the next occurrence, 2 h 23 min away. Measured on the capstone server. 09:30 UTC is the mistake of adding 7 hours instead of subtracting; 02:30 UTC is what you get without the zone (and what cron would do). Always let systemd-analyze calendar translate — never do it in your head.|||VI: 02:30 ở Việt Nam (UTC+7) là 19:30 UTC tối hôm trước; lúc 17:06 UTC thì đó là lần kế tiếp, còn 2 giờ 23 phút. Đo trên máy chủ dự án. 09:30 UTC là lỗi cộng 7 tiếng thay vì trừ; 02:30 UTC là thứ bạn nhận được khi không có múi giờ (và là thứ cron sẽ làm). Luôn để systemd-analyze calendar dịch hộ — đừng bao giờ tính nhẩm.",
           },
           {
-            question: "After a teammate's commit, datlich-giamsat.service fails every 5 minutes with \"/usr/bin/env: use -[v]S to pass options in shebang lines\" and status=127. What is the cause?|||Sau một commit của bạn cùng nhóm, datlich-giamsat.service hỏng mỗi 5 phút với \"/usr/bin/env: use -[v]S to pass options in shebang lines\" và status=127. Nguyên nhân là gì?",
+            question: "After a teammate’s commit, datlich-giamsat.service fails with status 127 and the log says /usr/bin/env: ‘bash\\r’: No such file or directory. The script starts with #!/usr/bin/env bash. What is the cause?|||Sau commit của đồng đội, datlich-giamsat.service lỗi mã 127 và log ghi /usr/bin/env: ‘bash\\r’: No such file or directory. Script bắt đầu bằng #!/usr/bin/env bash. Nguyên nhân là gì?",
             options: [
               "bash is not installed on the server|||Máy chủ chưa cài bash",
-              "The script was saved with CRLF line endings, so the shebang asks env for \"bash\\r\"|||Script bị lưu với kiểu xuống dòng CRLF, nên dòng shebang bảo env chạy \"bash\\r\"",
+              "CRLF makes env look for bash\\r.|||CRLF khiến env tìm bash\\r.",
               "The script lost its execute bit|||Script mất quyền thực thi",
               "systemd's PATH does not contain /usr/bin|||PATH của systemd không có /usr/bin",
             ],

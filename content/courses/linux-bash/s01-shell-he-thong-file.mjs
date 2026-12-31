@@ -2019,24 +2019,24 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'You run: cd ~/projects/api, then cd /var/log, then cd -. What does the last command print?|||Bạn chạy: cd ~/projects/api, rồi cd /var/log, rồi cd -. Lệnh cuối in ra gì?',
+            question: 'In Bash, your home is /home/an. You run cd ~/projects/api, then cd /var/log, then cd -. What does the last command print?|||Trong Bash, thư mục nhà của bạn là /home/an. Bạn chạy cd ~/projects/api, rồi cd /var/log, rồi cd -. Lệnh cuối in ra gì?',
             options: [
-              'Nothing — cd never prints on success|||Không gì cả — cd không bao giờ in khi thành công',
-              '/var/log',
+              'No output, just a prompt|||Chỉ hiện dấu nhắc',
+              '/var/log, the current path|||/var/log, thư mục hiện tại',
               '/home/an/projects/api',
               '~/projects/api',
             ],
             correctIndex: 2,
             points: 1,
-            explanation: 'EN: cd - jumps to the previous directory ($OLDPWD) and, unlike every other cd, prints it — as a full path, so /home/an/projects/api, not the ~ form. "Nothing" is right for plain cd, which is exactly why it is tempting.|||VI: cd - nhảy về thư mục trước đó ($OLDPWD) và, khác với mọi lệnh cd khác, IN nó ra — dạng đường dẫn đầy đủ, nên là /home/an/projects/api chứ không phải dạng ~. "Không gì cả" đúng với cd thường, và đó chính là lý do nó hấp dẫn.',
+            explanation: 'EN: cd - switches to $OLDPWD and prints its full path. The shell expanded ~ to /home/an before the first cd. A plain cd usually prints nothing, but cd - prints the destination. A match via CDPATH can also make cd print a path.|||VI: cd - chuyển về $OLDPWD và in đường dẫn đầy đủ. Shell đã thay ~ bằng /home/an trước lệnh cd đầu tiên. Lệnh cd thường không in gì, còn cd - in thư mục đích. Khi tìm được thư mục qua CDPATH, cd cũng có thể in đường dẫn.',
           },
           {
             question: '"man cd" answers "No manual entry for cd". What is going on, and what do you run instead?|||"man cd" trả lời "No manual entry for cd". Chuyện gì đang xảy ra, và bạn chạy gì thay thế?',
             options: [
-              'cd is a bash builtin, not a program — run: help cd|||cd là builtin của bash, không phải chương trình — chạy: help cd',
-              'The man pages are not installed — reinstall man-db|||Chưa cài trang man — cài lại man-db',
-              'cd is an alias — run: alias cd|||cd là một alias — chạy: alias cd',
-              'You need section 8 — run: man 8 cd|||Cần mục 8 — chạy: man 8 cd',
+              'cd is a Bash builtin. Run help cd to read its documentation.|||cd là builtin của Bash. Chạy help cd để đọc hướng dẫn.',
+              'The manual database is missing. Reinstall man-db.|||Thiếu cơ sở dữ liệu man. Bạn cài lại man-db.',
+              'cd is an alias. Run alias cd to see its definition.|||cd là alias. Chạy alias cd để xem định nghĩa.',
+              'cd is a system tool. Look it up with man 8 cd.|||cd là công cụ hệ thống. Bạn tra bằng man 8 cd.',
             ],
             correctIndex: 0,
             points: 1,
@@ -2057,10 +2057,10 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'backup.sh contains "cat config/db.env". It works when you run it inside the project folder, but from cron it prints "cat: config/db.env: No such file or directory". What is the fix?|||backup.sh có dòng "cat config/db.env". Chạy trong thư mục dự án thì được, nhưng chạy bằng cron lại in "cat: config/db.env: No such file or directory". Sửa thế nào?',
             options: [
-              'Rename the file to .db.env so cron can see it|||Đổi tên file thành .db.env để cron thấy được',
+              'Use a path relative to the script, such as ../config/db.env.|||Dùng đường dẫn tương đối tính từ script, như ../config/db.env.',
               'Use an absolute path such as /home/an/projects/api/config/db.env|||Dùng đường dẫn tuyệt đối như /home/an/projects/api/config/db.env',
-              'Add "./" in front: cat ./config/db.env|||Thêm "./" phía trước: cat ./config/db.env',
-              'Run chmod +x config/db.env|||Chạy chmod +x config/db.env',
+              'Prefix the path with ./ so cron starts in the project directory.|||Thêm ./ vào đầu đường dẫn để cron bắt đầu từ thư mục dự án.',
+              'Make config/db.env executable so cron can load its contents.|||Cấp quyền chạy cho config/db.env để cron đọc được nội dung.',
             ],
             correctIndex: 1,
             points: 1,
@@ -2069,9 +2069,9 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'In ~/projects/api you type "deploy.sh" and get "bash: deploy.sh: command not found" (exit 127), although ls shows the file and it is executable. Which command runs it?|||Trong ~/projects/api bạn gõ "deploy.sh" và nhận "bash: deploy.sh: command not found" (mã 127), dù ls thấy file và nó có quyền chạy. Lệnh nào chạy được nó?',
             options: [
-              'deploy.sh --here',
+              'deploy.sh .',
               './deploy.sh',
-              'cd . && deploy.sh',
+              'cd .; deploy.sh',
               'sh -n deploy.sh',
             ],
             correctIndex: 1,
@@ -2081,10 +2081,10 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'ls -l prints "lrwxrwxrwx 1 an an 12 Sep 28 09:08 latest -> logs/app.log". Why is the size 12?|||ls -l in "lrwxrwxrwx 1 an an 12 Sep 28 09:08 latest -> logs/app.log". Vì sao cỡ là 12?',
             options: [
-              'app.log is 12 bytes long|||app.log dài 12 byte',
-              'A link always occupies 12 bytes|||Liên kết luôn chiếm 12 byte',
-              'There are 12 links to the target|||Có 12 liên kết trỏ tới đích',
-              'The link stores the path "logs/app.log", which is 12 characters|||Liên kết lưu đường dẫn "logs/app.log", dài đúng 12 ký tự',
+              'The target file app.log has 12 bytes of log data.|||File đích app.log chứa 12 byte dữ liệu log.',
+              'The link uses 12 bytes to store the target’s inode number.|||Link dùng 12 byte để lưu số inode của file đích.',
+              'The target file has 12 directory entries pointing to it.|||Có 12 mục trong các thư mục cùng trỏ tới file đích.',
+              'The symlink stores the relative path logs/app.log, which takes 12 bytes.|||Symlink lưu đường dẫn tương đối logs/app.log dài 12 byte.',
             ],
             correctIndex: 3,
             points: 1,
@@ -2093,10 +2093,10 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'A file was last edited in March 2025. Today you run "chmod 600 notes.txt". Which timestamps does stat now show as today?|||Một file được sửa lần cuối vào tháng 3/2025. Hôm nay bạn chạy "chmod 600 notes.txt". stat giờ hiện những dấu thời gian nào là hôm nay?',
             options: [
-              'Only Change (ctime); Modify stays in March 2025|||Chỉ Change (ctime); Modify vẫn là tháng 3/2025',
+              'Only Change (ctime)|||Chỉ Change (ctime)',
               'Only Modify (mtime)|||Chỉ Modify (mtime)',
-              'Both Modify and Change|||Cả Modify lẫn Change',
-              'None — chmod does not touch timestamps|||Không cái nào — chmod không đụng tới dấu thời gian',
+              'Both Modify and Change|||Cả Modify và Change',
+              'Neither timestamp changes after chmod.|||chmod không đổi cả hai mốc thời gian.',
             ],
             correctIndex: 0,
             points: 1,
@@ -2105,9 +2105,9 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'A teammate uploads anh.jpg. "file anh.jpg" prints "POSIX shell script, ASCII text executable". What should you conclude?|||Một bạn cùng nhóm tải lên anh.jpg. "file anh.jpg" in "POSIX shell script, ASCII text executable". Bạn nên kết luận gì?',
             options: [
-              'file is confused by the .jpg extension — trust the extension|||file bị đuôi .jpg làm rối — cứ tin phần đuôi',
-              'It is an image with an embedded preview script|||Đó là ảnh có kèm một script xem trước',
-              'The content is a shell script whatever the name says — do not run or open it blindly|||Nội dung là một shell script, bất kể tên nói gì — đừng chạy hay mở nó một cách mù quáng',
+              'The .jpg extension takes priority over the file signature.|||Đuôi .jpg được ưu tiên hơn dấu hiệu nhận dạng trong file.',
+              'The JPEG contains a script to generate its thumbnail.|||Ảnh JPEG chứa script để tạo ảnh thu nhỏ.',
+              'The file contains shell code. Inspect it as text first.|||File chứa mã shell. Hãy đọc dưới dạng văn bản.',
               'It will run automatically because it says "executable"|||Nó sẽ tự chạy vì có chữ "executable"',
             ],
             correctIndex: 2,
@@ -2118,7 +2118,7 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
             question: 'You deleted a 500 MB log with rm. du on its folder shows 4.0K, but df still shows the space as used. Which command finds the cause?|||Bạn đã rm một file log 500 MB. du trên thư mục đó hiện 4.0K, nhưng df vẫn báo chỗ đó đang bị dùng. Lệnh nào tìm ra nguyên nhân?',
             options: [
               'lsof +L1',
-              'du -sh --deleted /',
+              'du -sh .',
               'ls -la /srv/log',
               'sync; df -h',
             ],
@@ -2131,7 +2131,7 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
             options: [
               'stat --format=%s file',
               'stat -c "%s" file',
-              'stat --printf=%s file',
+              'stat -f %s file',
               'stat -f %z file',
             ],
             correctIndex: 3,

@@ -2497,10 +2497,10 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'On your Mac, a script copied from the group VPS stops at its first line with: /bin/bash: line 0: declare: -A: invalid option. The same script works on the Ubuntu server. What is going on?|||Trên Mac, một script chép từ VPS của nhóm dừng ngay dòng đầu với: /bin/bash: line 0: declare: -A: invalid option. Cùng script đó chạy tốt trên máy chủ Ubuntu. Chuyện gì đang xảy ra?',
             options: [
-              'macOS ships /bin/bash 3.2 from 2007; associative arrays (declare -A) only arrived in bash 4, so install a newer bash and use #!/usr/bin/env bash|||macOS đi kèm /bin/bash 3.2 từ năm 2007; mảng kết hợp (declare -A) chỉ có từ bash 4, nên cài bash mới hơn và dùng #!/usr/bin/env bash',
-              'zsh is the default shell on macOS, and zsh cannot run any file that starts with #!/bin/bash, so it must be rewritten|||zsh là shell mặc định trên macOS, mà zsh không chạy được file nào bắt đầu bằng #!/bin/bash, nên phải viết lại script',
-              'declare needs administrator rights on macOS, so the script has to be started with sudo to create the array|||Trên macOS lệnh declare cần quyền quản trị, nên phải chạy script bằng sudo thì mới tạo được mảng',
-              'The file still has Windows line endings, which makes every option after declare unreadable to the shell|||File vẫn còn kiểu xuống dòng của Windows, làm shell không đọc được mọi tuỳ chọn đứng sau declare',
+              'The script runs under Bash 3.2. Associative arrays need Bash 4 or later for declare -A.|||Script chạy bằng Bash 3.2. Bạn cần Bash 4 trở lên để tạo mảng kết hợp bằng declare -A.',
+              'The script is being parsed by zsh because it is the default login shell on macOS.|||Script đang được zsh xử lý vì zsh là shell đăng nhập mặc định trên macOS.',
+              'Bash requires administrator rights to create an array with string keys on a Mac.|||Bash cần quyền quản trị để tạo mảng có khoá dạng chuỗi trên Mac.',
+              'Windows line endings make Bash reject the option even on a recent version.|||Xuống dòng kiểu Windows khiến Bash từ chối tuỳ chọn kể cả trên bản mới.',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: /bin/bash --version on a Mac prints 3.2.57 (2007) — the last version under GPLv2 — and that bash rejects declare -A. The shebang #!/bin/bash picks that old bash regardless of your login shell, so blaming zsh (the most tempting option) is wrong: zsh never ran the script. sudo does not add features, and CRLF produces $\'\\r\' errors, not "invalid option".|||VI: /bin/bash --version trên Mac in 3.2.57 (2007) — bản cuối cùng theo GPLv2 — và bash đó từ chối declare -A. Dòng shebang #!/bin/bash chọn đúng bash cũ đó bất kể shell đăng nhập là gì, nên đổ cho zsh (phương án hấp dẫn nhất) là sai: zsh không hề chạy script. sudo không thêm tính năng, còn CRLF sinh lỗi kiểu $\'\\r\', không phải "invalid option".',
@@ -2509,9 +2509,9 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
             question: 'type ls prints "ls is /usr/bin/ls" but type cd prints "cd is a shell builtin". Why can cd not simply be a program in /usr/bin like ls?|||type ls in "ls is /usr/bin/ls" còn type cd in "cd is a shell builtin". Vì sao cd không thể đơn giản là một chương trình trong /usr/bin như ls?',
             options: [
               'Because cd is used so often that loading it from disk every time would make the shell noticeably slower|||Vì cd được dùng quá thường xuyên, nạp nó từ đĩa mỗi lần sẽ làm shell chậm đi thấy rõ',
-              'A separate program runs as a child process; it could only change its own directory and then exit, leaving the shell where it was|||Một chương trình riêng chạy như tiến trình con; nó chỉ đổi được thư mục của chính nó rồi thoát, shell vẫn đứng nguyên chỗ cũ',
-              'Only root may change directories through a program in /usr/bin, and normal users would get Permission denied|||Chỉ root mới được đổi thư mục qua một chương trình trong /usr/bin, người dùng thường sẽ bị Permission denied',
-              'POSIX forbids installing any command whose name has fewer than three letters as a file on disk|||POSIX cấm cài dưới dạng file trên đĩa bất kỳ lệnh nào có tên ngắn hơn ba chữ cái',
+              'An external cd runs in a child process. Changing its directory leaves the parent shell where it was.|||Lệnh cd bên ngoài chạy trong tiến trình con. Khi nó đổi thư mục, shell cha vẫn ở chỗ cũ.',
+              'A program in /usr/bin needs root privileges to change the shell’s directory.|||Chương trình trong /usr/bin cần quyền root để đổi thư mục của shell.',
+              'An external cd could update PWD, but Bash would reset it at the next prompt.|||Lệnh cd bên ngoài có thể sửa PWD, nhưng Bash sẽ đặt lại biến này khi hiện dấu nhắc.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: The current directory is the shell process\'s own state. A child process gets a copy, changes the copy, and dies — the parent never sees it. Speed is the tempting answer, and it is why echo and pwd are ALSO builtins (type -a pwd shows both a builtin and /usr/bin/pwd), but for cd it is a necessity, not an optimisation.|||VI: Thư mục hiện hành là trạng thái riêng của tiến trình shell. Tiến trình con nhận một bản sao, đổi bản sao đó rồi chết — cha không bao giờ thấy. Tốc độ là đáp án hấp dẫn, và đúng là vì thế echo, pwd CŨNG là builtin (type -a pwd cho thấy cả builtin lẫn /usr/bin/pwd), nhưng với cd đó là bắt buộc, không phải để tối ưu.',
@@ -2519,10 +2519,10 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'A cleanup script contains rm -rf "$BUILD_DIR/"* and a bug leaves BUILD_DIR empty (BUILD_DIR=""). Replace rm with echo to check safely. What does echo rm -rf "$BUILD_DIR/"* print?|||Một script dọn dẹp có dòng rm -rf "$BUILD_DIR/"* và một lỗi làm BUILD_DIR rỗng (BUILD_DIR=""). Thay rm bằng echo để kiểm cho an toàn. echo rm -rf "$BUILD_DIR/"* in ra gì?',
             options: [
-              'rm -rf — the empty variable swallows the path, so rm would get no file names and just print a usage error|||rm -rf — biến rỗng nuốt mất đường dẫn, nên rm không nhận tên file nào và chỉ in lỗi cách dùng',
+              'rm -rf alone, because the empty variable removes the entire path|||Chỉ có rm -rf vì biến rỗng làm mất cả đường dẫn',
               'rm -rf followed by the files of the current directory, because an empty path means "here"|||rm -rf rồi tới các file của thư mục hiện tại, vì đường dẫn rỗng nghĩa là “ở đây”',
-              'rm -rf /bin /boot /dev /etc /home … — "$BUILD_DIR/"* became /* and matched every top-level directory|||rm -rf /bin /boot /dev /etc /home … — "$BUILD_DIR/"* thành /* và khớp mọi thư mục cấp cao nhất',
-              'rm -rf $BUILD_DIR/* literally, because variables inside double quotes are not expanded|||Nguyên văn rm -rf $BUILD_DIR/* , vì biến nằm trong nháy kép thì không được khai triển',
+              'rm -rf followed by paths like /bin and /etc, because the empty variable leaves the pattern /*|||rm -rf rồi đến các đường dẫn như /bin và /etc vì biến rỗng để lại mẫu /*',
+              'rm -rf $BUILD_DIR/* literally, because double quotes keep the variable name intact|||rm -rf $BUILD_DIR/* nguyên văn vì dấu nháy kép giữ nguyên tên biến',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: The shell expands first: empty + "/" gives "/", then the unquoted * matches everything in /. Run for real in the course container it printed rm -rf /bin /bin.usr-is-merged /boot /dev /etc … — exactly the Steam 2015 bug (issue #3671). "Current directory" is tempting but wrong: the path starts with /, so it is absolute. Double quotes DO expand $VAR; only single quotes do not.|||VI: Shell khai triển trước: rỗng + "/" thành "/", rồi dấu * không bọc nháy khớp mọi thứ trong /. Chạy thật trong container của khoá nó in rm -rf /bin /bin.usr-is-merged /boot /dev /etc … — đúng lỗi của Steam năm 2015 (issue #3671). “Thư mục hiện tại” nghe hợp lý nhưng sai: đường dẫn bắt đầu bằng / nên là đường dẫn tuyệt đối. Nháy kép CÓ khai triển $VAR; chỉ nháy đơn mới không.',
@@ -2533,7 +2533,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
               'Add set -u at the top of the script, so any empty variable becomes an error|||Thêm set -u ở đầu script, để mọi biến rỗng đều thành lỗi',
               'Write rm -rf "$BUILD_DIR"/* instead, moving the slash outside the quotes|||Viết rm -rf "$BUILD_DIR"/* , đưa dấu gạch chéo ra ngoài dấu nháy',
               'Add set -e at the top, so the script stops as soon as rm returns an error|||Thêm set -e ở đầu script, để script dừng ngay khi rm trả về lỗi',
-              'Write rm -rf "${BUILD_DIR:?BUILD_DIR is empty}/"* so the expansion itself fails|||Viết rm -rf "${BUILD_DIR:?BUILD_DIR is empty}/"* để chính bước khai triển báo lỗi',
+              'Use rm -rf "${BUILD_DIR:?BUILD_DIR is empty}/"* to reject unset or empty values.|||Dùng rm -rf "${BUILD_DIR:?}/"* để chặn cả biến chưa đặt lẫn biến rỗng.',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: ${VAR:?msg} stops when VAR is unset OR empty (real output: "BUILD_DIR: BUILD_DIR is empty", or "parameter null or not set" without a message). set -u is the tempting answer but only catches variables that were never set: with BUILD_DIR="" it still printed rm -rf /bin /boot … in the course container. Moving the slash changes nothing, and set -e reacts only AFTER rm has already run.|||VI: ${VAR:?thông báo} dừng khi VAR chưa đặt HOẶC rỗng (output thật: "BUILD_DIR: BUILD_DIR is empty", hoặc "parameter null or not set" nếu không có thông báo). set -u là đáp án hấp dẫn nhưng chỉ bắt biến chưa từng đặt: với BUILD_DIR="" nó vẫn in rm -rf /bin /boot … trong container của khoá. Dời dấu gạch chéo không đổi gì, còn set -e chỉ phản ứng SAU KHI rm đã chạy xong.',
@@ -2541,7 +2541,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'A teammate on Windows pushes deploy.sh. On the Ubuntu VPS, ./deploy.sh prints "cannot execute: required file not found" and bash deploy.sh prints "$\'\\r\': command not found". The command file deploy.sh says "with CRLF line terminators". What fixes it?|||Một bạn dùng Windows đẩy lên deploy.sh. Trên VPS Ubuntu, ./deploy.sh in "cannot execute: required file not found" còn bash deploy.sh in "$\'\\r\': command not found". Lệnh file deploy.sh báo "with CRLF line terminators". Sửa bằng gì?',
             options: [
-              'Convert the line endings to LF, e.g. sed -i \'s/\\r$//\' deploy.sh, and set VS Code to save the file with LF|||Đổi kiểu xuống dòng sang LF, ví dụ sed -i \'s/\\r$//\' deploy.sh, và đặt VS Code lưu file bằng LF',
+              'Convert CRLF to LF with sed -i \'s/\\r$//\' deploy.sh and set VS Code to save the script with LF.|||Đổi CRLF sang LF bằng sed -i \'s/\\r$//\' deploy.sh rồi lưu các lần sửa sau với LF.',
               'chmod +x deploy.sh, because "required file not found" means the execute permission is missing|||chmod +x deploy.sh, vì "required file not found" nghĩa là thiếu quyền thực thi',
               'Run it with sudo ./deploy.sh, since only root can execute scripts that came from another machine|||Chạy bằng sudo ./deploy.sh, vì chỉ root mới được chạy script đến từ máy khác',
               'Install bash on the VPS with apt, because the error says the interpreter file is not found|||Cài bash lên VPS bằng apt, vì lỗi nói không tìm thấy file trình thông dịch',
@@ -2565,7 +2565,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
             options: [
               'Switch the distribution back to WSL 1 with wsl --set-version, since WSL 1 has no virtual machine to slow it down|||Chuyển bản phân phối về WSL 1 bằng wsl --set-version, vì WSL 1 không có máy ảo làm chậm',
               'Give the Linux distribution more memory in .wslconfig; the slowness is caused by swapping|||Cấp thêm bộ nhớ cho bản phân phối trong .wslconfig; chậm là do phải dùng swap',
-              'Keep the project in the Linux filesystem, e.g. ~/du-an, and open it from VS Code with the WSL extension|||Để dự án trong hệ thống file của Linux, ví dụ ~/du-an, và mở nó từ VS Code bằng tiện ích WSL',
+              'Keep the project in the Linux filesystem at ~/du-an and open it with the VS Code WSL extension.|||Đặt dự án trong hệ thống file Linux ở ~/du-an và mở bằng tiện ích WSL của VS Code.',
               'Run PowerShell as administrator before starting WSL so that it gets full access to the C: drive|||Mở PowerShell bằng quyền quản trị trước khi vào WSL để nó có toàn quyền trên ổ C:',
             ],
             correctIndex: 2, points: 1,
@@ -2577,7 +2577,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
               'Run ls --help again with sudo, because the help text is protected on macOS|||Chạy lại ls --help bằng sudo, vì phần trợ giúp bị bảo vệ trên macOS',
               'Use help ls -m, because help needs a format flag for external commands|||Dùng help ls -m, vì help cần cờ định dạng khi hỏi lệnh bên ngoài',
               'Switch the login shell to bash with chsh -s /bin/bash, and then --help will work|||Đổi shell đăng nhập sang bash bằng chsh -s /bin/bash, rồi --help sẽ chạy',
-              'Open man ls, type /sort and press n for each next match; q to quit|||Mở man ls, gõ /sort rồi bấm n để tới từng chỗ khớp tiếp theo; q để thoát',
+              'Open man ls, search for /sort, press n for each next match and q to quit.|||Mở man ls, gõ /sort để tìm, bấm n để xem kết quả tiếp theo và q để thoát.',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: BSD ls on macOS has no --help, and help only knows shell builtins (bash itself answered: no help topics match `ls\'). The man page is always there: /sort searches, n jumps to the next hit — on the course Mac it found "-S  Sort by size…". Changing the shell is tempting but useless: --help is a feature of GNU ls, not of bash.|||VI: ls bản BSD trên macOS không có --help, còn help chỉ biết các lệnh builtin của shell (chính bash trả lời: no help topics match `ls\'). Trang man thì lúc nào cũng có: /sort để tìm, n nhảy tới chỗ khớp kế — trên Mac của khoá nó tìm ra "-S  Sort by size…". Đổi shell nghe hợp lý nhưng vô ích: --help là tính năng của ls bản GNU, không phải của bash.',
@@ -2585,20 +2585,20 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'On a Mac with Docker Desktop, docker run --rm ubuntu:24.04 uname -r prints 7.0.12-linuxkit, while uname -r on the Mac itself prints 27.0.0. What explains the two numbers?|||Trên Mac có Docker Desktop, docker run --rm ubuntu:24.04 uname -r in 7.0.12-linuxkit, còn uname -r trên chính máy Mac in 27.0.0. Điều gì giải thích hai con số đó?',
             options: [
-              'The container uses the kernel of Docker Desktop\'s Linux virtual machine; the image only brings Ubuntu\'s files, and the Mac itself runs Apple\'s Darwin kernel|||Container dùng kernel của máy ảo Linux trong Docker Desktop; ảnh chỉ mang theo các file của Ubuntu, còn bản thân Mac chạy nhân Darwin của Apple',
+              'The container shares the Linux kernel of Docker Desktop’s VM. The Mac runs Darwin.|||Container dùng chung kernel Linux của máy ảo Docker Desktop. Máy Mac chạy Darwin.',
               'Ubuntu 24.04 ships kernel 7.0.12 inside every image, and each container boots that kernel for itself|||Ubuntu 24.04 đóng sẵn kernel 7.0.12 trong mọi ảnh, và mỗi container tự khởi động kernel đó',
               'macOS translates uname -r for containers to a fake Linux version so that Linux programs will start|||macOS dịch uname -r cho container thành một số phiên bản Linux giả để các chương trình Linux chịu chạy',
-              'The numbers are the same kernel counted in two ways: 27 is the macOS marketing number of Linux 7.0|||Hai con số là cùng một kernel đếm theo hai cách: 27 là số tiếp thị của macOS cho Linux 7.0',
+              'Docker Desktop translates the Mac’s Darwin version into the Ubuntu release number.|||Docker Desktop đổi số phiên bản Darwin của máy Mac sang số phiên bản Ubuntu.',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: A distribution is not a kernel. The ubuntu image supplies Ubuntu\'s files and tools; the kernel is whoever runs the container — on a Mac, the Linux VM of Docker Desktop (linuxkit). "Each container boots its own kernel" is the tempting answer and the classic misconception; containers never boot a kernel. Darwin 27.0.0 is Apple\'s own kernel, unrelated to Linux version numbers.|||VI: Bản phân phối không phải là kernel. Ảnh ubuntu mang các file và công cụ của Ubuntu; kernel là của nơi chạy container — trên Mac là máy ảo Linux của Docker Desktop (linuxkit). “Mỗi container tự khởi động kernel riêng” là đáp án hấp dẫn và là hiểu lầm kinh điển; container không bao giờ khởi động kernel. Darwin 27.0.0 là nhân riêng của Apple, không liên quan tới số phiên bản của Linux.',
           },
           {
-            question: 'You run git log (or man tar). The screen fills with text, a colon : sits in the bottom-left corner, and typing a new command does nothing. What should you do?|||Bạn chạy git log (hoặc man tar). Màn hình đầy chữ, một dấu hai chấm : nằm ở góc dưới bên trái, và gõ lệnh mới thì chẳng có gì xảy ra. Nên làm gì?',
+            question: 'You run git log with less as the pager. The screen fills with text and a colon appears at the bottom left. How do you return to the shell prompt?|||Bạn chạy git log với less làm trình xem. Màn hình đầy chữ và góc dưới bên trái hiện dấu hai chấm. Bạn làm sao để về dấu nhắc của shell?',
             options: [
               'Press Ctrl+Z to suspend the frozen program, then close the terminal window to be safe|||Bấm Ctrl+Z để tạm dừng chương trình đang đơ, rồi đóng luôn cửa sổ terminal cho an toàn',
               'Type reset and press Enter, because the terminal has been corrupted by binary output|||Gõ reset rồi Enter, vì terminal đã bị output nhị phân làm hỏng',
-              'Press q: you are inside the less pager, which is waiting for you — / searches, n jumps to the next match|||Bấm q: bạn đang ở trong trình phân trang less, nó đang chờ bạn — / để tìm, n tới chỗ khớp kế',
+              'Press q to leave the less pager. You can also search with / and move with n.|||Bấm q để thoát trình xem less. Bạn cũng có thể tìm bằng / và chuyển kết quả bằng n.',
               'Press Ctrl+D, which ends the input of the command and returns to the prompt|||Bấm Ctrl+D, để kết thúc đầu vào của lệnh và quay về dấu nhắc',
             ],
             correctIndex: 2, points: 1,

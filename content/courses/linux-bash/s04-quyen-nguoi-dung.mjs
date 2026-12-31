@@ -2454,9 +2454,9 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'You are an (member of developers). ls -l shows "-r--rwxrwx 1 an developers 3 note.txt". You run: echo more >> note.txt. What happens?|||Bạn là an (thuộc nhóm developers). ls -l hiện "-r--rwxrwx 1 an developers 3 note.txt". Bạn chạy: echo more >> note.txt. Chuyện gì xảy ra?',
             options: [
-              'The line is appended — group and other both allow w|||Dòng được nối thêm — cả nhóm lẫn khác đều cho w',
+              'The group’s w bit allows the write.|||Quyền w của nhóm cho phép ghi.',
               'bash: note.txt: Permission denied',
-              'It works only because an is also in developers|||Chạy được, chỉ vì an cũng thuộc developers',
+              'Bash asks an for a password.|||Bash yêu cầu an nhập mật khẩu.',
               'bash: note.txt: Operation not permitted',
             ],
             correctIndex: 1,
@@ -2464,7 +2464,7 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
             explanation: 'EN: The kernel picks ONE class: an is the owner, so only r-- is checked and the write fails with EACCES, printed as "Permission denied" (tested). Group membership never adds to the owner class. "Operation not permitted" is EPERM — ownership, sticky bit or immutable file — not a missing bit.|||VI: Nhân chỉ chọn MỘT lớp: an là chủ, nên chỉ r-- được xét và lệnh ghi hỏng với EACCES, in ra "Permission denied" (đã thử). Thuộc nhóm không bao giờ cộng thêm vào lớp chủ. "Operation not permitted" là EPERM — chuyện sở hữu, bit dính hay file bất biến — không phải thiếu bit.',
           },
           {
-            question: 'namei -l shows "drwxr-x--- an an app" on the way to /srv/app/config/db.yml (the file is -rw-r--r--). nginx runs as www-data. Which ONE change lets it read db.yml while it still cannot list /srv/app?|||namei -l hiện "drwxr-x--- an an app" trên đường tới /srv/app/config/db.yml (file là -rw-r--r--). nginx chạy bằng www-data. Thay đổi DUY NHẤT nào cho nó đọc được db.yml mà vẫn không liệt kê được /srv/app?',
+            question: 'On the path to /srv/app/config/db.yml, namei -l shows drwxr-x--- an an app. The file is 644 and all other directories allow traversal. nginx runs as www-data outside group an. Which change lets it read db.yml without listing /srv/app?|||Trên đường dẫn tới /srv/app/config/db.yml, namei -l hiện drwxr-x--- an an app. File có quyền 644, các thư mục khác đều cho phép đi qua. nginx chạy dưới tên www-data, ngoài nhóm an. Bạn đổi gì để nginx đọc được db.yml mà vẫn không liệt kê được /srv/app?',
             options: [
               'chmod 644 /srv/app/config/db.yml',
               'chmod -R 777 /srv/app',
@@ -2502,9 +2502,9 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'On Ubuntu 24.04, /srv/shared is drwxrwsr-x root developers. As root you run: chmod 775 /srv/shared; ls -ld /srv/shared. What does ls show?|||Trên Ubuntu 24.04, /srv/shared là drwxrwsr-x root developers. Với quyền root bạn chạy: chmod 775 /srv/shared; ls -ld /srv/shared. ls hiện gì?',
             options: [
-              'drwxrwxr-x — a 3-digit chmod clears setgid|||drwxrwxr-x — chmod 3 chữ số gỡ setgid',
-              'drwxrwsr-x — GNU chmod keeps setgid on directories|||drwxrwsr-x — chmod của GNU giữ setgid trên thư mục',
-              'drwxrwSr-x — setgid kept but x removed|||drwxrwSr-x — giữ setgid nhưng mất x',
+              'drwxrwxr-x because a three-digit mode clears setgid|||drwxrwxr-x vì quyền ba chữ số xoá setgid',
+              'drwxrwsr-x, because GNU chmod keeps setgid here|||drwxrwsr-x vì GNU chmod giữ setgid ở đây',
+              'drwxrwSr-x because setgid stays but group x is cleared|||drwxrwSr-x vì giữ setgid nhưng bỏ quyền x của nhóm',
               'chmod: invalid mode: 775',
             ],
             correctIndex: 1,
@@ -2512,11 +2512,11 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
             explanation: 'EN: chmod(1): "For directories chmod preserves set-user-ID and set-group-ID bits unless you explicitly specify otherwise". Tested: 775 and 0775 keep the s; 00775, =775 or g-s remove it. "Cleared" is the tempting answer because it is true for regular files and on macOS — the lesson itself said so until it was corrected.|||VI: chmod(1): "For directories chmod preserves set-user-ID and set-group-ID bits unless you explicitly specify otherwise". Đã thử: 775 và 0775 giữ chữ s; 00775, =775 hay g-s mới gỡ. "Bị gỡ" là đáp án hấp dẫn vì nó đúng với file thường và trên macOS — chính bài học từng viết như vậy trước khi được sửa.',
           },
           {
-            question: 'In /srv/scratch (drwxrwxrwt root root) alice created cua-alice.txt. bob runs: rm cua-alice.txt. What is printed?|||Trong /srv/scratch (drwxrwxrwt root root) alice đã tạo cua-alice.txt. bob chạy: rm cua-alice.txt. Lệnh in ra gì?',
+            question: 'On Ubuntu, alice created cua-alice.txt with mode 666 in /srv/scratch (drwxrwxrwt root root). bob runs rm cua-alice.txt there. What is printed?|||Trên Ubuntu, alice tạo cua-alice.txt với quyền 666 trong /srv/scratch (drwxrwxrwt root root). bob chạy rm cua-alice.txt tại đó. Lệnh in gì?',
             options: [
               "rm: cannot remove 'cua-alice.txt': Operation not permitted",
               "rm: cannot remove 'cua-alice.txt': Permission denied",
-              'Nothing — the directory is world-writable, so the file is removed|||Không gì cả — thư mục ai cũng ghi được, nên file bị xoá',
+              'No output. The directory grants write access to everyone.|||Không in gì. Thư mục cho mọi người quyền ghi.',
               "rm: remove write-protected regular file 'cua-alice.txt'?",
             ],
             correctIndex: 0,
@@ -2528,7 +2528,7 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
             options: [
               'groups=1002(alice),27(sudo),1001(developers),1005(docker)',
               'usermod: option -G requires -a',
-              'gid=1005(docker) — the primary group was changed|||gid=1005(docker) — nhóm chính bị đổi',
+              'gid=1005(docker) because -G changes the primary group|||gid=1005(docker) vì -G đổi nhóm chính',
               'groups=1002(alice),1005(docker)',
             ],
             correctIndex: 3,
@@ -2538,22 +2538,22 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'A GitHub Actions job SSHes into the VPS as deploy and runs "sudo systemctl restart myapp". It hangs or fails with "a terminal is required to read the password". What is the right fix?|||Một job GitHub Actions SSH vào VPS bằng deploy và chạy "sudo systemctl restart myapp". Nó treo hoặc hỏng với "a terminal is required to read the password". Cách chữa đúng là gì?',
             options: [
-              'Run sudo -k before the command|||Chạy sudo -k trước lệnh đó',
-              'Use sudo -i so a root shell is opened first|||Dùng sudo -i để mở shell root trước',
-              'A visudo -f /etc/sudoers.d/deploy rule "deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart myapp", and call it with sudo -n|||Một luật visudo -f /etc/sudoers.d/deploy "deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart myapp", và gọi bằng sudo -n',
-              'chmod u+s /usr/bin/systemctl so no sudo is needed|||chmod u+s /usr/bin/systemctl để khỏi cần sudo',
+              'Run sudo -k before the restart to reset the password prompt for SSH.|||Chạy sudo -k trước khi restart để đặt lại lời nhắc mật khẩu cho SSH.',
+              'Use sudo -i to open a root shell before running systemctl restart myapp.|||Dùng sudo -i mở shell của root rồi chạy systemctl restart myapp.',
+              'Grant deploy NOPASSWD for this exact command in sudoers and use sudo -n.|||Cấp NOPASSWD cho deploy đúng lệnh này trong sudoers rồi dùng sudo -n.',
+              'Set the setuid bit on systemctl so deploy can run the restart directly.|||Đặt bit setuid cho systemctl để deploy chạy lệnh restart trực tiếp.',
             ],
             correctIndex: 2,
             points: 1,
             explanation: 'EN: sudo is waiting for a password that nobody can type. A narrow NOPASSWD rule for exactly that command removes the prompt and nothing else; sudo -n makes any other case fail at once instead of hanging (tested: "sudo: a password is required"). sudo -i still asks for the password, sudo -k only forgets a cached one, and a setuid systemctl would hand root to every user.|||VI: sudo đang chờ một mật khẩu không ai gõ được. Một luật NOPASSWD hẹp cho đúng lệnh đó gỡ lời hỏi và không mở thêm gì; sudo -n làm mọi trường hợp khác hỏng ngay thay vì treo (đã thử: "sudo: a password is required"). sudo -i vẫn hỏi mật khẩu, sudo -k chỉ quên mật khẩu đang nhớ, còn một systemctl setuid thì trao root cho mọi người dùng.',
           },
           {
-            question: 'You used sudo several times today, but "journalctl -u sudo --since today" prints "-- No entries --". Why?|||Hôm nay bạn đã dùng sudo nhiều lần, nhưng "journalctl -u sudo --since today" in "-- No entries --". Vì sao?',
+            question: 'You can read the system journal and used sudo several times today. Why does journalctl -u sudo --since today print “-- No entries --”?|||Bạn có quyền đọc journal hệ thống và đã dùng sudo nhiều lần hôm nay. Vì sao journalctl -u sudo --since today in “-- No entries --”?',
             options: [
-              '-u filters by systemd unit and sudo is not a unit; use journalctl _COMM=sudo or -t sudo|||-u lọc theo unit systemd mà sudo không phải unit; dùng journalctl _COMM=sudo hoặc -t sudo',
+              'sudo runs in your session. Filter by tag with journalctl -t sudo.|||sudo chạy trong phiên của bạn. Lọc theo tag bằng journalctl -t sudo.',
               'sudo does not log anything unless auditd is installed|||sudo không ghi log gì trừ khi cài auditd',
               'journalctl must itself be run with sudo to see any entry|||Phải chạy chính journalctl bằng sudo mới thấy mục nào',
-              'The journal was rotated at midnight|||Journal đã xoay vòng lúc nửa đêm',
+              'The journal rotated at midnight, so you need to open yesterday’s archive.|||Journal xoay vòng lúc nửa đêm nên bạn cần mở bản lưu hôm qua.',
             ],
             correctIndex: 0,
             points: 1,
@@ -2562,7 +2562,7 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'uploads has the ACL user:www-data:rwx and uploads worked. Someone ran chmod 750 uploads, and now www-data cannot create files. What does getfacl -c uploads show for www-data?|||uploads có ACL user:www-data:rwx và chức năng tải lên chạy tốt. Ai đó chạy chmod 750 uploads, giờ www-data không tạo được file. getfacl -c uploads hiện gì cho www-data?',
             options: [
-              'Nothing — chmod deletes all ACL entries|||Không gì cả — chmod xoá hết mọi mục ACL',
+              'The www-data entry disappears because chmod clears the ACL.|||Mục www-data biến mất vì chmod xoá ACL.',
               'user:www-data:r-x',
               'user:www-data:rwx, and the group line changed to r-x only|||user:www-data:rwx, và chỉ dòng group đổi thành r-x',
               'user:www-data:rwx	#effective:r-x',

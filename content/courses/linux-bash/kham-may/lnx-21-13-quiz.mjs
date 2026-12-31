@@ -105,7 +105,7 @@ export default {
         "options": [
           "The number of CPU cores|||Số nhân CPU",
           "The Windows version|||Phiên bản Windows",
-          "How busy the disk is and how long requests wait|||Ổ đĩa bận bao nhiêu và yêu cầu phải chờ bao lâu",
+          "Disk activity and request latency|||Mức sử dụng đĩa và độ trễ khi đọc ghi",
           "The screen resolution and the refresh rate of the monitor|||Độ phân giải và tần số quét của màn hình"
         ],
         "correctIndex": 2,
@@ -125,7 +125,7 @@ export default {
         "points": 1
       },
       {
-        "question": "Full Wi-Fi bars. ping 1.1.1.1 answers in 12 ms, but no website opens. Where is the break?|||Wi-Fi đầy vạch. ping 1.1.1.1 trả lời sau 12 ms, mà không mở được trang nào. Đứt ở đâu?",
+        "question": "Wi-Fi shows full bars and ping 1.1.1.1 answers in 12 ms. Websites fail to open and lookups for several known domains time out. Which step is failing?|||Wi-Fi đầy vạch và ping 1.1.1.1 có phản hồi sau 12 ms. Bạn không mở được web và tra vài tên miền quen thuộc đều hết thời gian chờ. Khâu nào đang lỗi?",
         "options": [
           "Between the computer and the router|||Giữa máy và bộ phát",
           "At turning names into addresses|||Ở bước đổi tên ra số",
@@ -133,7 +133,7 @@ export default {
           "In the Wi-Fi card|||Ở card Wi-Fi"
         ],
         "correctIndex": 1,
-        "explanation": "EN: The ping proves that card, router and provider all work. What is left is DNS.|||VI: Ping được chứng minh card, bộ phát và nhà mạng đều tốt. Còn lại là DNS.",
+        "explanation": "The ping shows that one IP address is reachable. The failed lookups point to DNS resolution. A successful ping alone would not rule out a proxy, firewall or browser problem.|||Ping cho thấy bạn kết nối được tới một địa chỉ IP. Việc tra tên miền thất bại gợi ý lỗi phân giải DNS. Chỉ dựa vào ping thì chưa loại trừ được lỗi proxy, firewall hay trình duyệt.",
         "points": 1
       },
       {
@@ -178,7 +178,7 @@ export default {
           "The tests still pass on your Mac|||Phép thử vẫn đạt trên Mac của bạn",
           "The file name looks right in Finder|||Tên tệp trông đúng trong Finder",
           "npm install finishes without a single warning on your machine|||npm install chạy xong không một cảnh báo trên máy bạn",
-          "The tests pass on Linux|||Phép thử đạt trên Linux"
+          "The same tests pass on Ubuntu after the fix.|||Các test đó chạy đạt trên Ubuntu sau khi sửa."
         ],
         "correctIndex": 3,
         "explanation": "EN: The Mac passed before the fix as well. Only the system that failed can confirm the repair.|||VI: Trước khi sửa Mac cũng đạt. Chỉ hệ đã hỏng mới xác nhận được là đã sửa.",

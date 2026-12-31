@@ -2422,7 +2422,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             options: [
               'Add export PATH=/usr/local/bin:$PATH to ~/.bashrc|||Thêm export PATH=/usr/local/bin:$PATH vào ~/.bashrc',
               'Run hash -r at the top of the script|||Chạy hash -r ở đầu script',
-              'Set PATH at the top of the script (or call /usr/local/bin/mytool by its absolute path)|||Đặt PATH ngay đầu script (hoặc gọi /usr/local/bin/mytool bằng đường dẫn tuyệt đối)',
+              'Call /usr/local/bin/mytool directly in the script.|||Gọi trực tiếp /usr/local/bin/mytool trong script.',
               'chmod +x /usr/local/bin/mytool|||chmod +x /usr/local/bin/mytool',
             ],
             correctIndex: 2,
@@ -2430,9 +2430,9 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             explanation: 'EN: cron gives the job PATH=/usr/bin:/bin and runs it with /bin/sh, reading no startup file — so the script must bring its own PATH or use absolute paths. ~/.bashrc is tempting but cron never reads it; hash -r cannot find a directory that is not on PATH; the file is already executable, since it works by hand.|||VI: cron trao cho công việc PATH=/usr/bin:/bin và chạy nó bằng /bin/sh, không đọc file khởi động nào — nên script phải tự mang PATH theo hoặc dùng đường tuyệt đối. ~/.bashrc nghe hấp dẫn nhưng cron không bao giờ đọc nó; hash -r không tìm ra được một thư mục không có trong PATH; còn file vốn đã chạy được, vì gõ tay thì chạy.',
           },
           {
-            question: 'What does this print?  MAU=do; bash -c \'echo "[$MAU]"\'|||Lệnh này in ra gì?  MAU=do; bash -c \'echo "[$MAU]"\'',
+            question: 'In a fresh Bash session with MAU unset and automatic export off, what does this print? MAU=do; bash -c \'echo "[$MAU]"\'|||Trong phiên Bash mới, MAU chưa được đặt và chế độ tự export đang tắt. Lệnh này in gì? MAU=do; bash -c \'echo "[$MAU]"\'',
             options: [
-              '[]',
+              '[] (empty value)|||[] (giá trị rỗng)',
               '[do]',
               'bash: MAU: unbound variable',
               '[$MAU]',
@@ -2447,7 +2447,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
               'PATH still lists /usr/local/bin before /usr/bin|||PATH vẫn liệt kê /usr/local/bin trước /usr/bin',
               'The node in /usr/bin is not executable|||Bản node ở /usr/bin không có quyền chạy',
               'Removing a file only takes effect after logging out|||Xoá file chỉ có hiệu lực sau khi đăng xuất',
-              'Bash hashed the full path earlier and goes straight to it without searching PATH — hash -r fixes it|||Bash đã băm đường dẫn đầy đủ từ trước và đi thẳng tới đó mà không lục PATH — hash -r chữa được',
+              'Bash cached the old path. Clear it with hash -r.|||Bash nhớ đường dẫn cũ. Bạn xoá bộ nhớ đệm bằng hash -r.',
             ],
             correctIndex: 3,
             points: 1,
@@ -2456,8 +2456,8 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
           {
             question: 'On an Ubuntu VPS you add ~/.local/bin to PATH in ~/.profile, but new SSH logins do not get it. ls -a ~ shows a .bash_profile created by some installer. What is going on?|||Trên VPS Ubuntu bạn thêm ~/.local/bin vào PATH trong ~/.profile, nhưng các lần đăng nhập SSH mới không nhận. ls -a ~ cho thấy có một .bash_profile do trình cài đặt nào đó tạo ra. Chuyện gì đang xảy ra?',
             options: [
-              'SSH logins read only ~/.bashrc|||Đăng nhập SSH chỉ đọc ~/.bashrc',
-              'A login bash reads only the FIRST of ~/.bash_profile, ~/.bash_login, ~/.profile — so ~/.profile is now skipped|||Bash login chỉ đọc cái ĐẦU TIÊN có mặt trong ~/.bash_profile, ~/.bash_login, ~/.profile — nên giờ ~/.profile bị bỏ qua',
+              'SSH login shells read ~/.bashrc instead of ~/.profile.|||Shell đăng nhập qua SSH đọc ~/.bashrc thay cho ~/.profile.',
+              'Bash reads ~/.bash_profile first and skips ~/.profile.|||Bash đọc ~/.bash_profile trước rồi bỏ qua ~/.profile.',
               '~/.profile is read, but PATH may only be set in /etc/environment|||~/.profile có được đọc, nhưng PATH chỉ được đặt trong /etc/environment',
               'The change needs a reboot of the VPS|||Thay đổi cần khởi động lại VPS',
             ],
@@ -2466,10 +2466,10 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             explanation: 'EN: measured with markers — once ~/.bash_profile exists, bash -l prints /etc/profile then ~/.bash_profile, and ~/.profile never runs. Fix: have ~/.bash_profile source ~/.profile. An interactive SSH login is a login shell, so "only ~/.bashrc" is wrong; nothing needs a reboot — the next login reads files afresh.|||VI: đo bằng dấu mốc — khi ~/.bash_profile đã tồn tại, bash -l in /etc/profile rồi ~/.bash_profile, còn ~/.profile không bao giờ chạy. Chữa: cho ~/.bash_profile source ~/.profile. Đăng nhập SSH tương tác là shell login, nên "chỉ ~/.bashrc" là sai; cũng chẳng cần khởi động lại — lần đăng nhập sau đọc file từ đầu.',
           },
           {
-            question: 'nvm added its lines at the END of ~/.bashrc on the VPS. "ssh vps \'node --version\'" says command not found. Which command works (measured on Ubuntu 24.04)?|||nvm thêm các dòng của nó vào CUỐI ~/.bashrc trên VPS. "ssh vps \'node --version\'" báo command not found. Lệnh nào chạy được (đo trên Ubuntu 24.04)?',
+            question: 'On Ubuntu 24.04, nvm installed Node v22.6.0 and added its setup at the end of ~/.bashrc, after the non-interactive return. Your default ~/.profile sources ~/.bashrc. ssh vps \'node --version\' fails. Which command works?|||Trên Ubuntu 24.04, nvm đã cài Node v22.6.0 và thêm phần khởi tạo cuối ~/.bashrc, sau đoạn return dành cho shell không tương tác. File ~/.profile mặc định nạp ~/.bashrc. Lệnh ssh vps \'node --version\' thất bại. Lệnh nào chạy được?',
             options: [
               'ssh vps \'bash -lc "node --version"\'',
-              'ssh vps \'source ~/.profile; node --version\'',
+              'ssh vps \'source ~/.profile; hash -r; node --version\'',
               'ssh vps \'~/.nvm/versions/node/v22.6.0/bin/node --version\'',
               'ssh vps \'export PATH; node --version\'',
             ],
@@ -2480,7 +2480,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
           {
             question: 'node works for you, but both "sudo node --version" and "sudo -E node --version" print "sudo: node: command not found". Why?|||node chạy được với bạn, nhưng cả "sudo node --version" lẫn "sudo -E node --version" đều in "sudo: node: command not found". Vì sao?',
             options: [
-              'sudo replaces PATH with secure_path from /etc/sudoers, and -E does not change that|||sudo thay PATH bằng secure_path trong /etc/sudoers, và -E không đổi được điều đó',
+              'sudo uses secure_path even with -E.|||sudo dùng secure_path ngay cả khi có -E.',
               'root has no permission to read your home directory|||root không có quyền đọc thư mục nhà của bạn',
               '-E only works together with -i|||-E chỉ có tác dụng khi đi cùng -i',
               'node must be reinstalled system-wide for root|||node phải được cài lại cho toàn hệ thống cho root',
@@ -2490,24 +2490,24 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             explanation: 'EN: sudo env | grep ^PATH shows secure_path, with or without -E — -E keeps your other variables but PATH is still replaced. root can read your home directory (and sudo "$(command -v node)" --version works, measured), so it is not a permission problem; no reinstall is needed.|||VI: sudo env | grep ^PATH cho thấy secure_path, có hay không có -E cũng vậy — -E giữ các biến khác của bạn nhưng PATH vẫn bị thay. root đọc được thư mục nhà của bạn (và sudo "$(command -v node)" --version chạy được, đã đo), nên đây không phải chuyện quyền; cũng không cần cài lại gì.',
           },
           {
-            question: '.env contains the single line DB_URL=postgres://app:mat khau@localhost/app (no quotes). What does  . ./.env; echo "[$DB_URL]"  print?|||.env chứa đúng một dòng DB_URL=postgres://app:mat khau@localhost/app (không có nháy). Lệnh  . ./.env; echo "[$DB_URL]"  in ra gì?',
+            question: 'In Bash, DB_URL is unset and the path khau@localhost/app does not exist. The only line in .env is DB_URL=postgres://app:mat khau@localhost/app, without quotes. What does . ./.env; echo "[$DB_URL]" print?|||Trong Bash, DB_URL chưa được đặt và đường dẫn khau@localhost/app không tồn tại. File .env chỉ có dòng DB_URL=postgres://app:mat khau@localhost/app, không có dấu nháy. Lệnh . ./.env; echo "[$DB_URL]" in gì?',
             options: [
               '[postgres://app:mat khau@localhost/app]',
               '[postgres://app:mat]',
               '[khau@localhost/app]',
-              './.env: line 1: khau@localhost/app: No such file or directory — then []|||./.env: line 1: khau@localhost/app: No such file or directory — rồi []',
+              'A “No such file or directory” error, then []|||Lỗi “No such file or directory”, rồi đến []',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: source runs the line as bash code: DB_URL=postgres://app:mat becomes a prefix for a command named khau@localhost/app, which does not exist (exit 127), and a prefix never reaches your shell — so DB_URL stays empty. [postgres://app:mat] is the attractive guess, but the assignment was only for that one failed command. Quote the value.|||VI: source chạy dòng đó như mã bash: DB_URL=postgres://app:mat thành tiền tố cho một lệnh tên khau@localhost/app, thứ không tồn tại (mã 127), mà tiền tố thì không bao giờ tới được shell của bạn — nên DB_URL vẫn rỗng. [postgres://app:mat] là phương án dễ bị chọn, nhưng phép gán đó chỉ dành cho đúng cái lệnh hỏng kia. Hãy bọc giá trị trong nháy.',
           },
           {
-            question: 'On a Mac, you open a new Terminal tab (zsh). Which of your files are read, in order?|||Trên Mac, bạn mở một tab Terminal mới (zsh). Những file nào của bạn được đọc, theo thứ tự nào?',
+            question: 'Terminal on your Mac starts an interactive login zsh. All four startup files exist. In what order does zsh read them?|||Terminal trên máy Mac mở phiên zsh đăng nhập có tương tác. Cả bốn file khởi tạo đều có sẵn. zsh đọc chúng theo thứ tự nào?',
             options: [
-              '~/.zshrc only|||Chỉ ~/.zshrc',
+              '~/.zprofile → ~/.zshenv → ~/.zlogin → ~/.zshrc',
               '~/.zshenv → ~/.zprofile → ~/.zshrc → ~/.zlogin',
-              '~/.zprofile → ~/.zshrc',
-              '~/.zshenv → ~/.zshrc',
+              '~/.zshenv → ~/.zshrc → ~/.zprofile → ~/.zlogin',
+              '~/.zshenv → ~/.zprofile → ~/.zlogin → ~/.zshrc',
             ],
             correctIndex: 1,
             points: 1,
@@ -2518,7 +2518,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             options: [
               'The line is not saved, and TOKEN is not set either|||Dòng đó không được lưu, và TOKEN cũng không được đặt',
               'The line is saved, but with the value masked|||Dòng đó được lưu, nhưng giá trị bị che đi',
-              'The line stays out of the history file, but TOKEN is set and every child process inherits it|||Dòng đó không vào file lịch sử, nhưng TOKEN vẫn được đặt và mọi tiến trình con đều thừa kế nó',
+              'History skips the line, but child commands get TOKEN.|||History bỏ qua dòng này, nhưng lệnh con vẫn nhận TOKEN.',
               'The value is also hidden from /proc/PID/environ|||Giá trị cũng bị giấu khỏi /proc/PID/environ',
             ],
             correctIndex: 2,
@@ -2526,16 +2526,16 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             explanation: 'EN: ignorespace only affects history (measured: grep finds 0 matches in the file while echo ${#TOKEN} prints 13). The command still runs, so the variable exists and is exported to children and visible in /proc. bash never masks values. And on Fedora or macOS zsh, where ignorespace is off by default, the line would be saved.|||VI: ignorespace chỉ tác động tới lịch sử (đo thật: grep tìm được 0 dòng trong file trong khi echo ${#TOKEN} in 13). Lệnh vẫn chạy, nên biến vẫn tồn tại, được export cho tiến trình con và thấy được trong /proc. bash không bao giờ che giá trị. Và trên Fedora hay zsh của macOS, nơi ignorespace mặc định tắt, dòng đó SẼ được lưu.',
           },
           {
-            question: 'You add echo "Chào mừng!" as the FIRST line of ~/.bashrc on the VPS, above the interactive guard. Interactive logins look fine. What breaks?|||Bạn thêm echo "Chào mừng!" làm dòng ĐẦU TIÊN của ~/.bashrc trên VPS, phía trên cái chốt tương tác. Đăng nhập tương tác trông vẫn ổn. Cái gì hỏng?',
+            question: 'On an Ubuntu VPS using Bash, you add echo "Chào mừng!" above the interactive guard in ~/.bashrc. Interactive logins look fine. What can break?|||Trên VPS Ubuntu dùng Bash, bạn thêm echo "Chào mừng!" trước đoạn kiểm tra shell tương tác trong ~/.bashrc. Đăng nhập tương tác vẫn ổn. Lỗi nào có thể xảy ra?',
             options: [
-              'scp, rsync and git over SSH — the remote non-interactive bash still runs the top of ~/.bashrc and the text pollutes their data stream|||scp, rsync và git qua SSH — bash không tương tác ở đầu kia vẫn chạy phần đầu ~/.bashrc và dòng chữ làm bẩn luồng dữ liệu của chúng',
+              'The greeting can corrupt the rsync stream over SSH.|||Lời chào có thể làm hỏng dữ liệu rsync qua SSH.',
               'cron jobs, because cron sources ~/.bashrc|||Các công việc cron, vì cron source ~/.bashrc',
               'sudo, because it re-reads ~/.bashrc as root|||sudo, vì nó đọc lại ~/.bashrc với quyền root',
-              'Nothing — non-interactive shells never read ~/.bashrc|||Không gì cả — shell không tương tác không bao giờ đọc ~/.bashrc',
+              'Nothing breaks because remote commands skip ~/.bashrc.|||Không có lỗi vì lệnh từ xa bỏ qua ~/.bashrc.',
             ],
             correctIndex: 0,
             points: 1,
-            explanation: 'EN: measured with a real sshd — "ssh host cmd" makes Debian/Ubuntu bash read ~/.bashrc until the guard, so a line above the guard runs and prints into the channel scp/rsync/git use for data. "Nothing" is the attractive wrong answer: it is true for scripts and cron, not for commands started by sshd. cron reads no rc file at all.|||VI: đo bằng sshd thật — "ssh host lệnh" làm bash của Debian/Ubuntu đọc ~/.bashrc tới cái chốt, nên một dòng nằm trên cái chốt vẫn chạy và in chữ vào đúng kênh mà scp/rsync/git dùng để truyền dữ liệu. "Không gì cả" là phương án sai hấp dẫn: nó đúng với script và cron, không đúng với lệnh do sshd khởi động. cron thì không đọc file rc nào.',
+            explanation: 'EN: Bash can read ~/.bashrc for a remote command started by sshd. The greeting reaches stdout before the guard returns, so a program such as rsync may receive text where it expects protocol data. Put the greeting after the guard. Cron and sudo do not normally source your ~/.bashrc.|||VI: Bash có thể đọc ~/.bashrc khi sshd khởi chạy lệnh từ xa. Lời chào ra stdout trước khi shell gặp return, nên rsync có thể nhận văn bản ở chỗ nó đang chờ dữ liệu theo giao thức. Bạn hãy đặt lời chào sau đoạn kiểm tra. Cron và sudo thường không nạp ~/.bashrc của bạn.',
           },
         ],
       },

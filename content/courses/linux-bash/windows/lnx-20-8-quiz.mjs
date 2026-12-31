@@ -92,7 +92,7 @@ export default {
         "question": "In PowerShell you type bash hoping to open Git Bash. Inside, uname -s prints Linux, not MINGW64_NT…. What happened?|||Trong PowerShell bạn gõ bash để mở Git Bash. Vào trong, uname -s in Linux chứ không phải MINGW64_NT…. Chuyện gì đã xảy ra?",
         "options": [
           "Git Bash is broken and must be repaired|||Git Bash bị hỏng và cần sửa lại",
-          "bash in PATH is the door to WSL; Git Bash is opened from Start or a Terminal tab|||bash trong PATH là cửa vào WSL; Git Bash mở từ Start hoặc một thẻ Terminal",
+          "PowerShell found the bash launcher for WSL.|||PowerShell tìm thấy lệnh bash mở WSL.",
           "PowerShell can start only programs written by Microsoft|||PowerShell chỉ mở được chương trình của Microsoft",
           "You must type bash.sh on Windows|||Trên Windows phải gõ bash.sh"
         ],
@@ -113,12 +113,12 @@ export default {
         "points": 1
       },
       {
-        "question": "You want a CSV of the largest files. Which pipeline gives usable data?|||Bạn muốn một tệp CSV các tệp lớn nhất. Ống dẫn nào cho dữ liệu dùng được?",
+        "question": "In PowerShell, you want a CSV with names and sizes of files in the current directory, sorted by size. Which pipeline exports usable data?|||Trong PowerShell, bạn cần file CSV có tên và kích thước các file trong thư mục hiện tại, sắp theo kích thước. Pipeline nào xuất được dữ liệu cần dùng?",
         "options": [
-          "Get-ChildItem | Sort-Object Length | Select-Object Name, Length | Export-Csv a.csv|||Get-ChildItem | Sort-Object Length | Select-Object Name, Length | Export-Csv a.csv",
-          "Get-ChildItem | Format-Table Name, Length | Export-Csv a.csv|||Get-ChildItem | Format-Table Name, Length | Export-Csv a.csv",
-          "Get-ChildItem | Format-Table | Sort-Object Length | Export-Csv a.csv|||Get-ChildItem | Format-Table | Sort-Object Length | Export-Csv a.csv",
-          "Get-ChildItem | Out-String | Export-Csv a.csv|||Get-ChildItem | Out-String | Export-Csv a.csv"
+          "Get-ChildItem -File | Sort-Object Length | Select-Object Name, Length | Export-Csv a.csv",
+          "Get-ChildItem -File | Sort-Object Length | Format-Table Name, Length | Export-Csv a.csv",
+          "Get-ChildItem -File | Format-Table | Sort-Object Length | Export-Csv a.csv",
+          "Get-ChildItem -File | Sort-Object Length | Out-String | Export-Csv a.csv"
         ],
         "correctIndex": 0,
         "explanation": "EN: Export-Csv writes the properties of whatever it receives. After Format-Table it receives drawing instructions, and after Out-String one long text.|||VI: Export-Csv ghi thuộc tính của thứ nó nhận được. Sau Format-Table, nó nhận chỉ dẫn vẽ bảng; sau Out-String, nó nhận một đoạn chữ dài.",
@@ -139,13 +139,13 @@ export default {
       {
         "question": "build.bat contains node test.js and then echo Finished. The test fails with code 3, yet CI is green. What is the smallest correct fix?|||build.bat có dòng node test.js rồi echo Xong. Test hỏng với mã 3 mà CI vẫn xanh. Cách sửa nhỏ nhất mà đúng?",
         "options": [
-          "Put call in front of node|||Thêm call trước node",
-          "Delete the line @echo off|||Xoá dòng @echo off",
-          "Add >nul 2>&1 after the test|||Thêm >nul 2>&1 sau lệnh test",
-          "Add the line if errorlevel 1 exit /b %ERRORLEVEL% after the test|||Thêm dòng if errorlevel 1 exit /b %ERRORLEVEL% sau lệnh test"
+          "Run call node test.js so cmd waits for the test.|||Chạy call node test.js để cmd đợi test chạy xong.",
+          "Remove @echo off so CI sees the test’s exit code.|||Bỏ @echo off để CI thấy mã thoát của test.",
+          "Redirect the test output with >nul 2>&1.|||Chuyển hướng đầu ra của test bằng >nul 2>&1.",
+          "Change the line to node test.js || exit /b 3.|||Đổi dòng chạy test thành node test.js || exit /b 3."
         ],
         "correctIndex": 3,
-        "explanation": "EN: The file returns the code of its last command, and echo always succeeds. node is an .exe, so call changes nothing.|||VI: Tệp trả về mã của lệnh cuối cùng, và echo luôn thành công. node là .exe nên thêm call không thay đổi gì.",
+        "explanation": "The || branch runs only on failure. Here it exits the batch file with 3 before echo runs. To preserve any nonzero test code, put if errorlevel 1 exit /b %ERRORLEVEL% on a separate line immediately after node test.js. call, @echo off and output redirection do not propagate the failure.|||Nhánh || chỉ chạy khi test thất bại. Ở đây nó thoát file batch với mã 3 trước khi chạy echo. Để giữ nguyên mọi mã lỗi, bạn đặt if errorlevel 1 exit /b %ERRORLEVEL% trên dòng riêng ngay sau node test.js. call, @echo off và chuyển hướng đầu ra không giúp truyền mã lỗi.",
         "points": 1
       },
       {
@@ -176,7 +176,7 @@ export default {
         "question": "Port 8080 is held by process 9120, called java. You did not start anything today. What next?|||Cổng 8080 do tiến trình 9120, tên java, đang giữ. Hôm nay bạn chưa mở gì. Làm gì tiếp?",
         "options": [
           "Stop-Process -Name java, since all Java programs are yours|||Stop-Process -Name java, vì mọi chương trình Java đều là của bạn",
-          "Restart the machine, which always frees every port|||Khởi động lại máy, cách đó luôn giải phóng mọi cổng",
+          "Restart Windows to release port 8080 before checking the process.|||Khởi động lại Windows để giải phóng cổng 8080 trước khi kiểm tra tiến trình.",
           "Read its command line and start time, then decide|||Đọc dòng lệnh và giờ bật của nó, rồi mới quyết định",
           "Close the port in Windows Firewall|||Đóng cổng trong Windows Firewall"
         ],

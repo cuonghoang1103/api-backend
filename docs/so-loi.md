@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/01/2027 — Video — giọng đánh vần chữ viết hoa ("HOẶC" ⇒ "họt kê") (WEB-155)
+- **Triệu chứng:** từ tiếng Việt viết hoa để nhấn mạnh (KHÔNG, HOẶC, TRƯỚC…) nghe thành từng chữ cái. 648 chỗ nghi trong 247 tập đã thu; điểm chấm cả câu vẫn trên 0,9 nên lọt lưới.
+- **Nguyên nhân:** `video-bai-giang/giong/phienAmBai.ts › _chuGoc` chỉ hạ thường các chữ CÓ DẤU, để lại chữ không dấu viết hoa ("HOặC", "KHôNG"), giọng hiểu là chữ viết tắt.
+- **Cách sửa:** hạ thường cả từ trước bước đó, thêm danh sách từ không dấu chắc chắn là tiếng Việt, đọc đủ "TMĐT". So 76.129 câu: chỉ đổi 567 câu có từ viết hoa. Đã cài lên Mac và máy nhà.
+- **Ảnh hưởng:** bài thu từ nay đúng; bài cũ phải đọc lại các câu dính rồi dựng lại dần.
+- **Bài học:** điểm trung bình cả câu che được một từ hỏng. Soát giọng phải xét từng từ quan trọng, và có tai nghe thứ hai để đối chiếu.
+
 ### 01/01/2027 — Web — Bài chữ khoá FastAPI có lời giải chạy sai ở vài ca hiếm và nhiều câu nói quá (WEB-154)
 - **Triệu chứng:** một lượt soát chỉ ra 59 chỗ nghi sai. Kiểm từng chỗ thì có lời giải trả sai trong ca hiếm: hai tin kết thúc cho một câu trả lời (7.6), đồng xu không hoàn lại đúng xô (8.4), xoá nhầm bút của người khác (8.6), mười người cùng đặt một báo cáo ra nhiều số (6.2), dữ liệu ghép giữa hai bài lệch tên trường (6.3). Phần còn lại là câu chữ thiếu điều kiện, và vài chỗ bài vốn đã đúng.
 - **Nguyên nhân:** bộ chấm Lab 5 và Lab 8 chưa hỏi những ca đó nên lời giải vẫn đủ điểm (`content/courses/fastapi/_ma/check_lab5.py`, `check_lab8.py`); mẫu của hai bài kế nhau được chạy riêng, chưa ai ghép lại chạy chung.

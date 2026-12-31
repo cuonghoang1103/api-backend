@@ -1,14 +1,14 @@
 import { bai, h, p, loi, chay, mau, link, soDo } from './_chung.mjs';
 
 export default bai({
-  lead: ["The attendant wants one alert when a room receives its third submission in an hour. The equipment team wants another when a sensor reports sustained heat while a room is occupied. You’ll implement the first rule locally, then use the difference between the two requests to choose a streaming tool.","Người trực muốn nhận một cảnh báo khi phòng có lượt gửi thứ ba trong một giờ. Đội thiết bị muốn thêm cảnh báo khi cảm biến báo nóng kéo dài lúc có người trong phòng. Bạn sẽ thực hiện quy tắc đầu trên máy rồi dùng khác biệt giữa hai yêu cầu để chọn công cụ xử lý luồng."],
+  lead: ["The attendant wants one alert when a room receives its third submission within any sixty minutes. The equipment team wants another when a sensor reports sustained heat while a room is occupied. You’ll implement the first rule locally, then use the difference between the two requests to choose a streaming tool.","Người trực muốn nhận một cảnh báo khi phòng có lượt gửi thứ ba trong 60 phút bất kỳ. Đội thiết bị muốn thêm cảnh báo khi cảm biến báo nóng kéo dài lúc có người trong phòng. Bạn sẽ thực hiện quy tắc đầu trên máy rồi dùng khác biệt giữa hai yêu cầu để chọn công cụ xử lý luồng."],
   noiDung: [
     h("What would trigger an alert?",
       "Điều gì kích hoạt cảnh báo?"),
-    p("A submission is an attempt, and the same student can make several attempts. The attendant wants to investigate demand, so we count unique event identifiers within a room and an hour. Three is a deliberately low threshold for the exercise, and the team would need evidence from real operations before using it to call someone in.",
-      "Lượt gửi là một lần thử, cùng sinh viên có thể thử nhiều lần. Người trực muốn tìm hiểu nhu cầu nên ta đếm mã sự kiện duy nhất trong một phòng và một giờ. Ba là ngưỡng cố ý đặt thấp để luyện, đội cần bằng chứng từ vận hành thật trước khi dùng nó để gọi người tới."),
-    p("A running count is a form of state, information the processor keeps from earlier events so it can handle the next one. If the count changes from two to three, the processor has a reason to issue a notification. If it changes from three to four, the room is already above the threshold and the same alert would be redundant.",
-      "Số đếm đang chạy là một dạng trạng thái (state), thông tin bộ xử lý giữ từ sự kiện trước để xử lý sự kiện tiếp theo. Nếu số đếm đổi từ hai sang ba, bộ xử lý có lý do phát thông báo. Nếu từ ba sang bốn, phòng đã trên ngưỡng nên cảnh báo giống hệt sẽ thừa."),
+    p("The attendant wants to investigate bursts of demand, so we count attempts by event identifier. A student who tries twice can contribute two events, while a retry of the same event should count once. Before we write the alert, though, we need to agree on what the attendant means by an hour.",
+      "Người trực muốn tìm những lúc nhu cầu tăng đột ngột nên ta đếm lượt thử theo mã sự kiện. Sinh viên thử gửi hai lần có thể tạo hai sự kiện, còn gửi lại cùng một sự kiện thì chỉ tính một. Trước khi viết cảnh báo, ta cần hỏi người trực hiểu một giờ là khoảng nào."),
+    p("Start with the simplest interpretation, the clock hour from 21:00 up to 22:00. For each room the processor remembers a running count, a piece of information called state. When the count rises from two to three we record a potential alert, and at four we leave it alone because the attendant already knows about that hour.",
+      "Ta thử cách hiểu đơn giản nhất trước, chẳng hạn giờ đồng hồ từ 21:00 đến trước 22:00. Với từng phòng, bộ xử lý nhớ số lượt đã đếm, một dạng thông tin gọi là trạng thái (state). Khi số đếm tăng từ hai lên ba, ta ghi nhận một cảnh báo tiềm năng. Đến lượt thứ tư thì thôi vì người trực đã biết chuyện xảy ra trong giờ ấy."),
     soDo(`A[Incoming event] --> B[Check identifier]
   B --> C[Count by hour and room]
   C --> D[Record threshold crossing]`,
@@ -47,12 +47,37 @@ for lab, start in sorted(notified, key=lambda k: (k[1], k[0]))[:3]:
     print(start, lab, counts[lab, start])`,
       `20000 2953 1
 2026-11-05 21:00:00 4 3`, "python"),
-    p("The sorted tuples put the arrival and identifier first. The loop replays the first hundred records after the complete stream to simulate a retry. The set of seen identifiers protects the count, and the event name filter leaves only submissions for the next step.",
-      "Bộ giá trị đã xếp đặt giờ nhận và mã trước. Vòng lặp phát lại một trăm bản ghi đầu sau toàn bộ luồng để mô phỏng thử lại. Tập mã đã thấy bảo vệ số đếm, bộ lọc tên chỉ giữ lượt gửi cho bước tiếp."),
-    p("The key pairs the room with the hour rounded down. The counter increases once for each new submission, and the notification set records the key when it first reaches three. The final lines print the distinct event count, the number of submissions and the number of qualifying groups, followed by a sample ordered by time and room.",
-      "Khoá ghép phòng với giờ làm tròn xuống. Bộ đếm tăng một lần cho mỗi lượt gửi mới, tập thông báo ghi khoá khi lần đầu đạt ba. Các dòng cuối in số sự kiện phân biệt, số lượt gửi và số nhóm đạt ngưỡng, sau đó là mẫu xếp theo giờ và phòng."),
-    p("Only one room crosses the threshold among 2,953 submissions. Room four reaches three in the hour starting at 21:00 on November fifth. The simulation keeps all hours open and stores every identifier, a choice that makes the result easy to audit but would eventually exhaust memory on an endless stream.",
-      "Chỉ một phòng chạm ngưỡng trong 2.953 lượt gửi. Phòng 4 đạt ba trong giờ bắt đầu lúc 21:00 ngày 5 tháng mười một. Mô phỏng giữ mọi giờ mở và lưu từng mã, cách chọn giúp dễ đối soát nhưng cuối cùng sẽ cạn bộ nhớ trên luồng vô tận."),
+    p("Python sorts the records by arrival time and uses the event number to break ties. The loop adds the first hundred records again at the end, as if a sender had lost its acknowledgement. By checking the identifier before the event name, we can count distinct events across the whole file and still restrict the alert to submissions.",
+      "Python xếp bản ghi theo lúc nhận rồi dùng mã sự kiện để phân thứ tự khi trùng giờ. Cuối luồng, vòng lặp gửi lại một trăm bản ghi đầu như thể bên gửi bị mất xác nhận. Nhờ kiểm mã trước khi lọc tên, ta vừa đếm được sự kiện phân biệt trên cả tệp vừa chỉ xét lượt gửi khi tính cảnh báo."),
+    p("The call to <code>replace</code> turns 21:49:35 into 21:00:00, so all submissions in that clock hour share a key for the same room. The counter increases once for each new submission, and the notification set records the key when it first reaches three. The final lines print the distinct event count, the number of submissions and the number of qualifying groups, followed by a sample ordered by time and room.",
+      "Lệnh <code>replace</code> đổi 21:49:35 thành 21:00:00 nên các lượt gửi của cùng phòng trong giờ ấy đều chung khoá. Bộ đếm tăng một lần cho mỗi lượt gửi mới, tập thông báo ghi khoá khi lần đầu đạt ba. Các dòng cuối in số sự kiện phân biệt, số lượt gửi và số nhóm đạt ngưỡng, sau đó là mẫu xếp theo giờ và phòng."),
+    p("Of the 2,953 submissions, only room four reaches three within a single clock hour, starting at 21:00 on November fifth. The simulation keeps every identifier and every hour in memory, which makes this small replay easy to audit. On a continuous stream the team would need to expire old state once the agreed retry period ends.",
+      "Trong 2.953 lượt gửi, chỉ phòng 4 đạt ba lượt trong cùng giờ đồng hồ, bắt đầu lúc 21:00 ngày 5 tháng mười một. Mô phỏng giữ mọi mã và mọi giờ trong bộ nhớ nên ta dễ đối soát lần phát lại nhỏ này. Với luồng liên tục, đội cần giải phóng trạng thái cũ khi hết khoảng thời gian cho phép thử lại."),
+    p("Would the attendant really want to ignore a burst just because the clock strikes two? Keep the first script through the definition of <code>hour</code> and replace the rest with this check. It uses the original stream once, before the simulated retry, to find triples of consecutive submissions within any sixty minutes.",
+      "Người trực có muốn bỏ qua cả đợt gửi dồn dập chỉ vì đồng hồ vừa điểm hai giờ không? Bạn giữ script đầu tới hết dòng định nghĩa <code>hour</code> rồi thay phần còn lại bằng phép kiểm sau. Ta dùng luồng gốc một lần, trước khi mô phỏng thử lại, để tìm từng bộ ba lượt gửi liên tiếp trong 60 phút bất kỳ."),
+    chay(`from collections import defaultdict
+
+by_lab = defaultdict(list)
+for received, event_id, at, lab, name in stream:
+    if name == 'submit_booking':
+        by_lab[lab].append(at)
+
+for lab, times in sorted(by_lab.items()):
+    times.sort()
+    for first, third in zip(times, times[2:]):
+        if third - first <= hour:
+            print(lab, first, third)`,
+      `4 2026-09-28 19:25:09 2026-09-28 20:10:08
+4 2026-11-05 21:05:01 2026-11-05 21:49:35
+5 2026-10-30 13:30:30 2026-10-30 14:29:54
+6 2026-11-04 06:51:07 2026-11-04 07:37:37
+8 2026-10-18 10:48:03 2026-10-18 11:44:22`, "python"),
+    p("The first loop collects submission times for each room. After sorting those times, we pair each entry with the one two places later, so the middle submission falls between them. If the first and third are at most an hour apart, the script prints the room and the two endpoints.",
+      "Vòng lặp đầu gom giờ gửi của từng phòng. Sau khi xếp các giờ ấy, ta ghép mỗi lượt với lượt cách nó hai vị trí, nên lượt thứ hai nằm giữa. Nếu lượt đầu và lượt thứ ba cách nhau tối đa một giờ, script in mã phòng cùng hai đầu khoảng."),
+    p("Room five had three submissions between 13:30:30 and 14:29:54 on October 30. That is just 59 minutes and 24 seconds, yet the clock-hour count split the three across two groups. The sliding check finds five triples in rooms 4, 5, 6 and 8, four more than the clock-hour check.",
+      "Ngày 30 tháng mười, phòng 5 có ba lượt gửi từ 13:30:30 đến 14:29:54. Chỉ cách nhau 59 phút 24 giây nhưng phép đếm theo giờ tròn đã tách ba lượt vào hai nhóm. Cách kiểm trượt tìm được năm bộ ba ở các phòng 4, 5, 6 và 8, nhiều hơn cách đếm giờ tròn bốn trường hợp."),
+    p("For the original request I would keep the recent submissions for each room and check the preceding sixty minutes whenever another arrives. Four submissions close together can produce two overlapping triples, so count a new alert only when the room crosses the threshold from below. Decide how to handle late arrivals before using this offline check to drive a live notification.",
+      "Với yêu cầu ban đầu, tôi sẽ giữ các lượt gửi gần đây của từng phòng rồi kiểm 60 phút trước mỗi lượt mới. Bốn lượt sát nhau có thể tạo hai bộ ba chồng lấn, nên chỉ phát cảnh báo mới khi số lượt từ dưới ngưỡng tăng tới ngưỡng. Trước khi dùng phép kiểm ngoại tuyến này để gửi thông báo trực tiếp, đội cần quyết định xử lý lượt đến muộn ra sao."),
     loi("A developer assumes the set of seen identifiers guarantees one notification even after a restart. The process can crash after sending the alert but before saving its progress. A replay then sends it again, so give the receiver a stable alert key and have it reject duplicate deliveries.",
       "Lập trình viên nghĩ tập mã đã thấy bảo đảm một thông báo kể cả sau khởi động lại. Tiến trình có thể sập sau khi gửi cảnh báo nhưng trước lúc lưu tiến độ. Phát lại sẽ gửi lần nữa nên cấp khoá cảnh báo ổn định cho bên nhận và để nó loại lượt giao trùng."),
     h("Try the simplest shared count",
@@ -80,8 +105,8 @@ GROUP BY hour, lab_id HAVING total >= 3 ORDER BY hour, lab_id;`,
       `2026-11-05 21:00:00	4	3`, "sql"),
     p("The first table holds the incoming fields. The second uses SummingMergeTree, an engine that can add numeric values together when rows with equal sorting keys merge. The view sends each block’s hourly counts into that table after filtering the event name.",
       "Bảng đầu giữ trường đầu vào. Bảng thứ hai dùng SummingMergeTree, bộ máy có thể cộng giá trị số khi các hàng cùng khoá sắp xếp gộp lại. View gửi số đếm giờ của từng khối vào bảng ấy sau khi lọc tên sự kiện."),
-    p("The final query adds the partial counts again at read time so it works even before all parts merge. It selects the same room and hour as Python. This result tells us which groups qualify, while sending a single alert and handling repeated source inserts still require separate logic.",
-      "Truy vấn cuối cộng các số đếm từng phần lúc đọc để chạy được trước khi mọi part gộp. Nó chọn cùng phòng và giờ như Python. Kết quả cho biết nhóm nào đạt ngưỡng, còn gửi một cảnh báo duy nhất và xử lý chèn nguồn lặp vẫn cần logic riêng."),
+    p("The final query adds the partial counts again at read time so it works even before all parts merge. It finds the same clock hour as the first Python script, so it also misses the burst in room five. This result tells us which groups qualify, while sending a single alert and handling repeated source inserts still require separate logic.",
+      "Truy vấn cuối cộng các số đếm từng phần lúc đọc để chạy được trước khi mọi part gộp. Nó tìm được đúng giờ tròn như script Python đầu tiên nên cũng bỏ sót đợt gửi ở phòng 5. Kết quả cho biết nhóm nào đạt ngưỡng, còn gửi một cảnh báo duy nhất và xử lý chèn nguồn lặp vẫn cần logic riêng."),
     h("When the sensor changes the choice",
       "Khi cảm biến làm đổi lựa chọn"),
     p("The equipment team has a harder question. Each device supplies a room identifier, a reading time, a sequence number and a temperature with its unit. The team wants to relate a run of high readings to a period of occupancy, so the processor must remember recent readings and match them to a second stream.",
@@ -94,13 +119,13 @@ GROUP BY hour, lab_id HAVING total >= 3 ORDER BY hour, lab_id;`,
       "SQL trên luồng (streaming SQL) mô tả phép tính tiếp tục cập nhật khi bản ghi đến. Kết quả nhóm có thể đổi khi bản ghi muộn vào cửa sổ trước. Trước khi chọn bộ máy, quyết định bên nhận có chấp nhận sửa số cũ hay cần thông báo riêng để đính chính."),
     p("Flink is worth evaluating for event-time windows, joins between streams and custom stateful rules. A checkpoint captures progress and state so processing can resume after failure. The team still needs to test whether the external notification service can handle a replay safely.",
       "Flink đáng đánh giá cho cửa sổ theo giờ sự kiện, nối luồng và quy tắc riêng có trạng thái. Điểm lưu (checkpoint) ghi tiến độ và trạng thái để tiếp tục sau lỗi. Đội vẫn cần thử dịch vụ thông báo bên ngoài xử lý phát lại an toàn không."),
-    p("RisingWave is worth evaluating when the team wants to maintain a changing SQL result and let applications query it as a table. Compare the supported joins, update semantics and recovery behaviour against the actual workload. Both platform descriptions are for reading only and were not run.",
-      "RisingWave đáng đánh giá khi đội muốn duy trì kết quả SQL thay đổi rồi cho ứng dụng truy vấn như bảng. So phép nối được hỗ trợ, ý nghĩa cập nhật và cách phục hồi với khối lượng việc thật. Hai mô tả nền tảng này chỉ để đọc hiểu, chưa chạy."),
+    p("If the equipment team prefers to query a continuously updated table, RisingWave gives it a way to maintain that result in SQL. Its core uses Apache 2.0, but some premium features require a licence key, so check the features needed for the intended deployment before choosing it. The Flink and RisingWave examples are for reading only and were not run.",
+      "Nếu đội thiết bị muốn truy vấn một bảng được cập nhật liên tục, RisingWave cho phép duy trì kết quả ấy bằng SQL. Phần lõi dùng giấy phép Apache 2.0, nhưng một số tính năng cao cấp cần khoá giấy phép, nên bạn cần đối chiếu các tính năng dự định dùng trước khi chọn. Phần Flink và RisingWave chỉ để đọc hiểu, chưa chạy."),
   ],
   may: true,
   phut: 30,
   viec: [
-    ["Calculate how many room hours qualify at thresholds of two, three and four. For each threshold count all submissions in qualifying groups, including the attempts before the threshold was reached.","Tính số giờ phòng đạt ngưỡng hai, ba và bốn. Với mỗi ngưỡng đếm mọi lượt gửi trong nhóm đạt, gồm cả những lượt trước khi chạm ngưỡng."],
+    ["Calculate how many room and clock-hour groups qualify at thresholds of two, three and four. For each threshold count all submissions in qualifying groups, including the attempts before the threshold was reached.","Tính số nhóm theo phòng và giờ đồng hồ đạt ngưỡng hai, ba và bốn. Với mỗi ngưỡng đếm mọi lượt gửi trong nhóm đạt, gồm cả những lượt trước khi chạm ngưỡng."],
     ["Run twice and compare the number of potential notifications. Explain why the count alone cannot tell you whether the equipment team should act.","Chạy hai lần rồi so số thông báo tiềm năng. Giải thích vì sao chỉ số đếm không cho biết đội thiết bị có nên hành động không."],
   ],
   giai: [
@@ -115,14 +140,14 @@ GROUP BY hour, lab_id HAVING total >= 3 ORDER BY hour, lab_id;`,
       `2 103 207
 3 1 3
 4 0 0`, "python"),
-    p("Lowering the threshold from three to two raises the number of qualifying groups from one to 103. Those groups contain 207 submissions because one group reaches three. An attempt to book a room gives no evidence about its temperature or whether anyone is actually inside.",
-      "Giảm ngưỡng từ ba xuống hai làm số nhóm đạt tăng từ một lên 103. Các nhóm có 207 lượt gửi vì một nhóm đạt ba. Lượt thử đặt phòng không cho bằng chứng về nhiệt độ hay có người thực sự bên trong."),
+    p("Lowering the clock-hour threshold from three to two raises the number of qualifying groups from one to 103. Those groups contain 207 submissions because one group reaches three. Even if all those people eventually book a room, we still need sensor readings to tell the equipment team whether it is too hot inside.",
+      "Giảm ngưỡng trong cùng giờ đồng hồ từ ba xuống hai làm số nhóm đạt tăng từ một lên 103. Các nhóm có 207 lượt gửi vì một nhóm đạt ba. Dù sau đó mọi người đều đặt được phòng, đội thiết bị vẫn cần số đo cảm biến để biết bên trong có quá nóng không."),
   ],
   tuKiem: [
     [["Why use a stable alert key?","Vì sao dùng khoá cảnh báo ổn định?"],
       ["The receiver can recognise the same alert after a retry. A new random identifier on every attempt would defeat that check.","Bên nhận nhận ra cùng cảnh báo sau thử lại. Mã ngẫu nhiên mới mỗi lần sẽ làm hỏng phép kiểm ấy."]],
     [["Does the view notify the attendant?","View có báo cho người trực không?"],
-      ["It writes summary rows when data arrives. A separate reader or delivery process must turn a qualifying count into a notification.","Nó ghi hàng tổng hợp khi dữ liệu đến. Bên đọc hoặc tiến trình giao riêng phải chuyển số đếm đạt ngưỡng thành thông báo."]],
+      ["The view writes a count for room four, but nobody has received a message yet. A separate process must read the result and decide whether the attendant has already been told about that particular burst.","View ghi số đếm cho phòng 4 nhưng chưa ai nhận được tin. Một tiến trình riêng phải đọc kết quả rồi xem người trực đã được báo về đúng đợt gửi ấy chưa."]],
     [["Why keep a sequence number on sensor readings?","Vì sao giữ số thứ tự trong số đo cảm biến?"],
       ["A sequence can expose a gap or a repeated reading from one device. The team also needs a rule for what happens when the device restarts its numbering.","Số thứ tự có thể lộ khoảng thiếu hoặc số đo lặp từ một thiết bị. Đội còn cần quy tắc khi thiết bị đánh số lại từ đầu."]],
     [["What would limit the size of the Python state?","Điều gì giới hạn kích thước trạng thái Python?"],

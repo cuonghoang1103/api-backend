@@ -1,7 +1,7 @@
 import { bai, h, p, loi, chay, mau, link, soDo } from './_chung.mjs';
 
 export default bai({
-  lead: ["The live chart shows eight events for the first hour of September. The audit report finds nine. You’ll replay the LabFlow arrivals, identify the missing event and check how long a processor would need to keep that hour open to include it.","Biểu đồ trực tiếp ghi tám sự kiện trong giờ đầu tháng chín. Báo cáo đối soát tìm được chín. Bạn sẽ phát lại thứ tự nhận của LabFlow, xác định sự kiện thiếu rồi kiểm bộ xử lý cần giữ giờ ấy mở bao lâu để tính nó."],
+  lead: ["The live LabFlow chart shows eight events for the first hour of September, yet the audit report finds nine for that very same hour. You’ll replay the LabFlow arrivals, identify the missing event and check how long a processor would need to keep that hour open to include it.","Biểu đồ trực tiếp của LabFlow ghi tám sự kiện trong giờ đầu tháng chín, vậy mà báo cáo đối soát lại tìm được chín sự kiện trong đúng giờ ấy. Bạn sẽ phát lại thứ tự nhận của LabFlow, xác định sự kiện thiếu rồi kiểm bộ xử lý cần giữ giờ ấy mở bao lâu để tính nó."],
   noiDung: [
     h("Choose a clock for the question",
       "Chọn đồng hồ theo câu hỏi"),
@@ -63,8 +63,8 @@ for start in sorted(truth):
       `16008 2026-09-01 00:07:12 2026-09-01 05:05:13 2026-09-01 04:54:21
 20000 19126
 2026-09-01 00:00:00 9 8`, "python"),
-    p("The tuple puts the two ordering fields before the event timestamp, room and name. Rounding down to the hour assigns the record to its window, and updating the maximum advances the watermark. The extra print singles out rejected arrivals from the first hour so we can investigate the discrepancy.",
-      "Bộ giá trị đặt hai trường sắp xếp trước giờ sự kiện, phòng và tên. Làm tròn xuống đầu giờ gán bản ghi vào cửa sổ, cập nhật giá trị lớn nhất đẩy watermark tiến. Lệnh in thêm tách lượt đến bị loại trong giờ đầu để ta điều tra chênh lệch."),
+    p("Read the tuple from left to right to see why a late event can appear after newer ones. Python sorts by arrival first and breaks ties by identifier, while the event time further along determines the hour. The audit counter counts every arrival, then the script advances the watermark and checks the end of that hour. The extra print tells us exactly which record the live counter missed in the first hour.",
+      "Đọc bộ giá trị từ trái sang phải, bạn sẽ thấy vì sao sự kiện cũ có thể đứng sau sự kiện mới. Python xếp theo lúc nhận trước, nếu trùng thì lấy mã phân thứ tự, còn giờ xảy ra ở phía sau mới quyết định sự kiện thuộc giờ nào. Bộ đếm đối soát nhận mọi lượt đến rồi script cập nhật watermark và kiểm cuối giờ ấy. Lệnh in thêm cho biết chính xác bản ghi nào bị bỏ qua trong giờ đầu."),
     p("Event 16008 happened at 00:07:12 and arrived at 05:05:13. By then the watermark had reached 04:54:21, well past the end of its hour. That explains the difference between nine and eight without requiring any missing records in the source file.",
       "Sự kiện 16008 xảy ra lúc 00:07:12 và đến lúc 05:05:13. Khi ấy watermark đã tới 04:54:21, vượt xa cuối giờ của nó. Điều này giải thích chênh lệch giữa chín và tám mà không cần giả định tệp nguồn thiếu bản ghi."),
     p("The live count includes 19,126 out of 20,000 events, leaving 874 outside closed windows. The previous lesson counted 979 deliveries over five minutes, so the two rules disagree by 105 events. The live totals include contributions to windows that are still open at the end of the replay.",
@@ -90,12 +90,16 @@ for start in sorted(truth):
       "Một giá trị lớn nhất chung hợp với lần phát lại này vì ta có một luồng đã xếp. Với nguồn độc lập, nguồn nhanh có thể vượt xa nguồn ít hoạt động. Bộ xử lý có thể theo dõi tiến độ từng đầu vào rồi dùng đầu vào hoạt động chậm nhất để tránh đóng cửa sổ quá sớm."),
     p("The Kafka Streams lesson linked below shows how that library groups records and handles its own time boundaries. When comparing it with this simulation, use the same arrival order and check when a window stops accepting updates.",
       "Bài Kafka Streams liên kết bên dưới trình bày cách thư viện ấy nhóm bản ghi và xử lý ranh giới thời gian riêng. Khi so với mô phỏng này, dùng cùng thứ tự nhận rồi kiểm lúc cửa sổ ngừng nhận cập nhật."),
+    p("What if the question is how long a student stayed active? A session window closes after a chosen period of silence. With a ten-minute gap, opening the form at 10:00 and submitting at 10:06 belong to one session, while returning at 10:30 starts another. The same idea will help us count study sessions in chapter 12.",
+      "Nếu câu hỏi là sinh viên hoạt động liên tục bao lâu thì sao? Cửa sổ phiên (session window) đóng khi im lặng đủ lâu. Với khoảng nghỉ mười phút, mở biểu mẫu lúc 10:00 rồi gửi lúc 10:06 thuộc cùng phiên, còn quay lại lúc 10:30 sẽ bắt đầu phiên khác. Đến chương 12, ta sẽ dùng ý tưởng ấy để tính phiên học."),
     h("What changes when windows overlap?",
       "Điều gì đổi khi cửa sổ chồng nhau?"),
-    p("The attendant now asks for the last two hours of activity at every whole hour. A sliding window moves its start forward by a chosen step, and the fixed-step overlapping form is also called a hopping window. With a two-hour width and a one-hour step, an event at 10:20 belongs to intervals starting at nine and ten.",
-      "Người trực giờ hỏi hoạt động hai giờ gần nhất tại mỗi giờ tròn. Cửa sổ trượt (sliding window) dịch điểm bắt đầu theo bước đã chọn, dạng chồng lấn có bước cố định còn gọi là hopping window. Với độ rộng hai giờ và bước một giờ, sự kiện lúc 10:20 thuộc khoảng bắt đầu lúc chín và lúc mười."),
+    p("Suppose the attendant wants the last two hours of activity at every whole hour. We call this a hopping window because its start moves forward in fixed steps. With a two-hour width and a one-hour step, an event at 10:20 belongs to intervals starting at nine and ten. Flink calls this arrangement sliding, so check the boundaries when translating the rule.",
+      "Giả sử cứ đến mỗi giờ tròn, người trực muốn xem hoạt động trong hai giờ vừa qua. Khoá này gọi đó là cửa sổ hopping vì điểm bắt đầu nhảy tới theo bước cố định. Với độ rộng hai giờ và bước một giờ, sự kiện lúc 10:20 thuộc cả khoảng bắt đầu lúc chín lẫn khoảng bắt đầu lúc mười. Flink gọi kiểu này là sliding nên khi chuyển quy tắc bạn cần kiểm ranh giới."),
     p("If the first interval has closed but the second remains open, the event can still contribute once. That is why the processor must test the end of each candidate window separately. The definitions in a particular framework may differ, so check its window boundaries before porting the calculation.",
       "Nếu khoảng đầu đã đóng nhưng khoảng sau còn mở, sự kiện vẫn có thể góp một lần. Vì vậy bộ xử lý phải kiểm cuối từng cửa sổ ứng viên riêng. Định nghĩa ở từng công cụ có thể khác nên kiểm ranh giới trước khi chuyển phép tính."),
+    p("Kafka Streams uses sliding for a different question. With a width of one hour, two submissions can share a window when their timestamps are at most an hour apart, even if one arrives just before the clock strikes two and the other just after. That distinction matters when the attendant wants to catch a burst of requests across a clock boundary.",
+      "Kafka Streams dành chữ sliding cho câu hỏi khác. Với độ rộng một giờ, hai lượt gửi có thể cùng cửa sổ nếu giờ xảy ra cách nhau không quá một giờ, kể cả khi một lượt ngay trước hai giờ và lượt kia ngay sau đó. Khác biệt ấy quan trọng khi người trực muốn phát hiện một đợt gửi dồn dập vắt qua giờ tròn."),
   ],
   may: true,
   phut: 30,
@@ -132,7 +136,7 @@ for start in sorted(truth):
     [["What if there are no new events?","Nếu không có sự kiện mới thì sao?"],
       ["The maximum event time stays fixed in this model. The watermark therefore stalls and the last windows can remain open indefinitely.","Giờ sự kiện lớn nhất đứng yên trong mô hình này. Watermark vì thế dừng và các cửa sổ cuối có thể mở vô hạn."]],
     [["Does every late arrival get rejected?","Mọi lượt đến muộn đều bị loại sao?"],
-      ["An old event can still belong to an open window. The decision depends on the window end and the current watermark.","Sự kiện cũ vẫn có thể thuộc cửa sổ mở. Quyết định phụ thuộc cuối cửa sổ và watermark hiện tại."]],
+      ["A record from 00:10 can still count when the watermark is 00:57 because the hour ends at 01:00. Once the watermark reaches that end, our simulation rejects it.","Bản ghi lúc 00:10 vẫn được tính khi watermark là 00:57 vì giờ ấy kết thúc lúc 01:00. Khi watermark chạm mốc đó, mô phỏng mới loại bản ghi ấy."]],
     [["Can you sum overlapping windows to recover the number of events?","Cộng cửa sổ chồng lấn có lấy lại số sự kiện không?"],
       ["The same event can contribute twice or only once if a window has closed. A separate count by event identifier would answer the question directly.","Cùng sự kiện có thể góp hai lần hoặc chỉ một nếu cửa sổ đã đóng. Đếm riêng theo mã sự kiện sẽ trả lời trực tiếp."]],
   ],

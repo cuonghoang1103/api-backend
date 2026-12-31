@@ -7,8 +7,8 @@ export default bai({
       "Hỏi xem người đọc còn thay đổi được gì"),
     p("The attendant can open another workstation if a queue starts to form. A warning that arrives after everyone has left has little value, and a warning that arrives instantly is useful only if someone can act on it. Ask the attendant how much time remains between the first sign of trouble and the point when intervention stops helping.",
       "Người trực có thể mở thêm máy nếu bắt đầu có hàng chờ. Cảnh báo đến khi mọi người đã về thì ít giá trị, còn cảnh báo tức thì chỉ hữu ích khi có người xử lý được. Hỏi người trực còn bao lâu từ dấu hiệu đầu đến lúc can thiệp chẳng giúp được nữa."),
-    p("Finance has a different deadline. The monthly report needs the final booking status, and a submission can still turn into a cancellation or a missed session. A report refreshed every second could show changing totals without giving the team a settled answer any sooner.",
-      "Tài chính có hạn khác. Báo cáo tháng cần trạng thái cuối của lượt đặt, mà một lần gửi vẫn có thể thành lượt huỷ hoặc vắng. Báo cáo làm mới từng giây có thể liên tục đổi tổng mà chẳng giúp đội có đáp án chốt sớm hơn."),
+    p("What would finance do with that same warning? A student who submits a request today may cancel tomorrow or miss the session entirely. The monthly report has to wait for the booking outcome, so refreshing the submission count every second gives finance a changing number without bringing the closing date any closer.",
+      "Cũng cảnh báo ấy, đội tài chính dùng vào việc gì? Sinh viên gửi yêu cầu hôm nay vẫn có thể huỷ ngày mai hoặc vắng mặt cả buổi. Báo cáo tháng phải đợi kết quả đặt phòng, nên làm mới số lượt gửi từng giây chỉ khiến tài chính thấy con số liên tục thay đổi mà chẳng chốt sổ sớm hơn được."),
     p("A real-time system aims to deliver a result within a useful deadline after an event. For LabFlow, write that deadline in terms of a decision, such as making an extra room available before the next group arrives. The deadline determines how much delay you can spend on collection, calculation and display.",
       "Hệ thống thời gian thực (real time) nhằm đưa kết quả trong hạn còn hữu ích sau một sự kiện. Với LabFlow, hãy viết hạn theo quyết định cụ thể như mở thêm phòng trước khi nhóm kế tiếp tới. Hạn ấy quyết định bạn có thể dành bao nhiêu thời gian cho thu thập, tính toán và hiển thị."),
     soDo(`A[Student acts] --> B[Event reaches receiver]
@@ -48,8 +48,8 @@ for period in [1, 5, 15]:
 15 853 899`, "python"),
     p("The first lines parse all records and subtract the event time from the arrival time. The script counts strict delays over five minutes, so an event exactly five minutes late would be outside that count. Of 20,000 events, 979 exceed the limit before any scheduled job gets involved.",
       "Các dòng đầu đọc mọi bản ghi rồi lấy giờ nhận trừ giờ xảy ra. Script chỉ đếm độ trễ lớn hơn năm phút nên sự kiện chậm đúng năm phút nằm ngoài số ấy. Trong 20.000 sự kiện, 979 vượt ngưỡng trước khi việc theo lịch tham gia."),
-    p("For each schedule, the code measures seconds since midnight at the beginning of the dataset. The negative remainder gives the distance to the next boundary. At a five-minute interval an arrival one second after a run waits another 299 seconds, while an arrival on the boundary waits zero.",
-      "Với từng lịch, mã đo số giây từ nửa đêm đầu bộ dữ liệu. Phép lấy dư của số âm cho khoảng tới ranh giới kế. Với chu kỳ năm phút, tin đến sau lượt chạy một giây chờ thêm 299 giây, còn tin đến đúng ranh giới chờ không giây."),
+    p("Picture a job that ran at noon. If an event arrives at 12:00:01, it has missed that run by one second and must wait another 299 seconds for the five-minute schedule. The loop measures seconds from the first midnight in the file and uses the remainder of the negative elapsed time to find that wait. An arrival exactly at noon gives a remainder of zero.",
+      "Hình dung báo cáo vừa chạy lúc 12 giờ trưa. Nếu sự kiện đến lúc 12:00:01 thì nó lỡ lượt ấy một giây và phải đợi thêm 299 giây với lịch năm phút. Vòng lặp tính số giây từ nửa đêm đầu bộ dữ liệu rồi lấy số đối của khoảng ấy chia lấy dư cho chu kỳ để tìm thời gian chờ. Tin đến đúng 12 giờ cho số dư bằng không."),
     p("The sorted list lets us read the 95th percentile, often called p95. With exactly 20,000 records, the 19,000th wait has at least 95 percent of the observations at or below it, and Python starts counting indices at zero. Each line prints the interval in minutes, that wait in seconds and the longest wait.",
       "Danh sách đã xếp giúp đọc phân vị 95, thường gọi là p95. Với đúng 20.000 bản ghi, khoảng chờ thứ 19.000 có ít nhất 95 phần trăm quan sát nhỏ hơn hoặc bằng nó, mà Python đánh chỉ số từ không. Mỗi dòng in chu kỳ theo phút, khoảng chờ ấy theo giây và lần chờ dài nhất."),
     p("The five-minute schedule adds up to 299 seconds of waiting here, with a p95 of 284 seconds. A one-minute schedule cuts that p95 to 57 seconds. Those figures describe scheduling alone, so the operator must still account for the original delivery delay and the time needed to draw the chart.",
@@ -76,6 +76,8 @@ for period in [1, 5, 15]:
       "Ở lịch năm phút, 984 bản ghi trễ tổng cộng hơn năm phút, chỉ hơn số trễ từ nguồn năm bản ghi. Lịch một phút xoá được năm lần trễ thêm ấy nhưng vẫn còn 979. Với mẫu này, nên điều tra kết nối tới bên nhận trước khi thay cả hệ thống báo cáo."),
     p("If the target is a one-minute response, the decision changes again. The one-minute schedule reaches a combined p95 of sixty seconds even before allowing a single second for processing. The team would need to leave time for the attendant as well.",
       "Nếu mục tiêu là phản hồi trong một phút, quyết định lại đổi. Lịch một phút đạt p95 tổng là sáu mươi giây ngay trước khi dành một giây nào cho xử lý. Đội còn phải chừa thời gian cho người trực."),
+    p("What if the attendant needs a warning before the next group arrives at 10:00? If opening another room takes three minutes, the message must reach the attendant by 09:57. An event at 09:56 therefore leaves just one minute for delivery, calculation and display. That is the interval to test when deciding whether a faster schedule is worth the work.",
+      "Nếu người trực cần cảnh báo trước lúc nhóm kế tiếp đến lúc 10 giờ thì sao? Nếu mở thêm phòng mất ba phút, thông báo phải tới tay người trực chậm nhất lúc 09:57. Một sự kiện lúc 09:56 chỉ chừa một phút để giao tin, tính toán và hiển thị. Đó là khoảng cần thử khi cân nhắc có đáng tăng tần suất chạy hay không."),
     p("This distinction gives the team an explicit question for the next trial. Can the receiver detect that a device has gone quiet before its delayed messages finally arrive? A heartbeat sent independently of student activity helps answer that question because a quiet room can still have a working connection.",
       "Phân biệt ấy cho đội câu hỏi cụ thể ở lần thử tiếp. Bên nhận phát hiện thiết bị im tiếng trước khi các tin chậm cuối cùng tới được không? Tín hiệu báo còn hoạt động gửi độc lập với thao tác sinh viên giúp trả lời vì phòng vắng vẫn có thể có kết nối tốt."),
     h("Where a faster signal pays off",
@@ -94,8 +96,8 @@ for period in [1, 5, 15]:
     ["Run twice and reconcile the five-minute counts with the original total. Decide whether a faster chart alone can guarantee a five-minute warning for every submission.","Chạy hai lần rồi đối chiếu số đếm năm phút với tổng ban đầu. Xét liệu chỉ tăng tốc biểu đồ có bảo đảm cảnh báo trong năm phút cho mọi lượt gửi không."],
   ],
   giai: [
-    p("Keep the first part of the script and replace the schedule loop. The set collects the names, sorting makes the output stable and each list holds only delays for its own kind.",
-      "Giữ phần đầu script rồi thay vòng lặp lịch. Tập gom tên, sắp xếp giúp đầu ra ổn định và từng danh sách chỉ giữ độ trễ đúng loại."),
+    p("Keep the file read and the first count, then replace the schedule loop. The set gives us each event name once, and sorting those names keeps the output in the same order on every run. For each name we calculate the delivery delays again so we can see whether the events that matter to the attendant are the ones arriving late.",
+      "Giữ phần đọc tệp và phép đếm đầu rồi thay vòng lặp lịch. Tập cho ta mỗi tên sự kiện một lần, còn sắp xếp tên giúp kết quả luôn cùng thứ tự. Với từng tên, ta tính lại độ trễ giao để xem những sự kiện người trực cần có rơi vào nhóm đến muộn không."),
     chay(`for name in sorted({r['event_name'] for r in rows}):
     lags = [datetime.fromisoformat(r['received_at']) -
             datetime.fromisoformat(r['event_at']) for r in rows
@@ -111,7 +113,7 @@ view_lab 12084 580 539`, "python"),
   ],
   tuKiem: [
     [["What determines a useful deadline?","Điều gì quyết định hạn hữu ích?"],
-      ["Start with the last moment someone can act. Work back from that moment to allow time for delivery, calculation and the response itself.","Bắt đầu từ lúc cuối còn hành động được. Tính ngược từ đó để dành thời gian giao, tính toán và phản ứng."]],
+      ["If the next group arrives at ten and opening another room takes three minutes, the attendant needs the warning by 09:57. That leaves the system one minute to deliver a warning about an event at 09:56.","Nếu nhóm tiếp theo đến lúc mười giờ và mở thêm phòng mất ba phút thì người trực cần nhận cảnh báo trước hoặc đúng 09:57. Với sự kiện lúc 09:56, hệ thống chỉ còn một phút để báo tin."]],
     [["What does a wait of zero mean here?","Khoảng chờ bằng không ở đây nghĩa là gì?"],
       ["The event arrived exactly on a scheduled boundary. The model assumes instant processing, so this says nothing about the actual time a chart needs.","Sự kiện đến đúng ranh giới lịch. Mô hình giả sử xử lý tức thì nên số này không nói gì về thời gian thật để vẽ biểu đồ."]],
     [["Why show a freshness indicator?","Vì sao hiển thị độ mới?"],

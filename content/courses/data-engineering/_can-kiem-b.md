@@ -1,6 +1,16 @@
 # Nhóm B · Các điểm cần đối chiếu trước khi dựng video
 
-Đã chạy hai lượt độc lập trên bộ LabFlow của bài 0.1. Kết quả của 29 ví dụ và lời giải khớp phần hiển thị trong cả hai bản ngôn ngữ. Các phép thử dùng ClickHouse local 26.8.82.12, Python 3.13 và DuckDB 2.0.1. Chưa tra tài liệu qua mạng.
+Đã chạy hai lượt độc lập trên bộ LabFlow của bài 0.1. Kết quả của 30 ví dụ và lời giải khớp phần hiển thị trong cả hai bản ngôn ngữ. Các phép thử dùng ClickHouse local 26.8.82.12, Python 3.13 và DuckDB 2.0.1. Vòng 2 dùng kết quả đối chiếu tài liệu ngày 31/12/2026 do người duyệt cung cấp.
+
+## Các điểm đã sửa ở vòng 2
+
+- 4.1–4.3. Bổ sung điều kiện chèn đồng bộ, ngưỡng số part, cửa sổ khử trùng khi thử lại, dấu xoá và cách xử lý projection khi gộp. [Chèn bất đồng bộ](https://clickhouse.com/docs/reference/settings/session-settings/async-insert) · [Khử trùng](https://clickhouse.com/docs/guides/developer/deduplicating-inserts-on-retries) · [Thiết lập MergeTree](https://clickhouse.com/docs/operations/settings/merge-tree-settings)
+- 4.4. R2 không có bucket versioning của S3. Đổi sang tiền tố theo ngày giờ và bucket lock. [Bucket locks](https://developers.cloudflare.com/r2/buckets/bucket-locks/)
+- 4.5. Bổ sung điều kiện dùng cache và giới hạn tính phí, phạm vi giấy phép và chế độ Quack. [BigQuery](https://docs.cloud.google.com/bigquery/docs/cached-results) · [Snowflake](https://docs.snowflake.com/en/user-guide/cost-understanding-compute) · [TigerData](https://www.tigerdata.com/docs/get-started/choose-your-path/timescaledb-editions) · [DuckDB](https://duckdb.org/2026/10/21/announcing-duckdb-200)
+- 5.1–5.3. Làm rõ cách gọi bronze, thời hạn đọc bản cũ, cách ghi thay đổi và phí truy xuất. [Medallion](https://docs.databricks.com/aws/en/lakehouse/medallion) · [Iceberg](https://iceberg.apache.org/spec/) · [Delta](https://docs.delta.io/delta-utility/) · [R2](https://developers.cloudflare.com/r2/pricing/)
+- 10.2–10.3. Phân biệt hopping, sliding và session. Sửa cách diễn giải bài cảnh báo vì phép đếm giờ tròn bỏ sót bốn bộ ba lượt gửi. Đã chạy hai lượt phép kiểm 60 phút bất kỳ trên `events.csv`, cả hai đều tìm được năm bộ ba. [Kafka Streams](https://docs.confluent.io/platform/current/streams/developer-guide/dsl-api.html) · [RisingWave](https://docs.risingwave.com/get-started/premium-features)
+
+## Phạm vi kiểm thử
 
 | Bài | Câu hoặc phần cần xem lại | Điều cần kiểm và tài liệu chính thức |
 | --- | --- | --- |

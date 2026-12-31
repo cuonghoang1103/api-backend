@@ -1499,7 +1499,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'Why does `` className={`text-${color}-500`} `` render the right class attribute but produce no styling?|||Vì sao `` className={`text-${color}-500`} `` sinh ra đúng thuộc tính lớp mà KHÔNG tạo kiểu gì?',
             options: [
-              'The scanner reads source as text at BUILD time and never sees the complete string, so the rule is never generated — the attribute is correct but refers to a rule that does not exist|||Bộ quét đọc mã nguồn như văn bản lúc DỰNG và không bao giờ thấy chuỗi hoàn chỉnh, nên quy tắc không bao giờ được sinh — thuộc tính đúng nhưng trỏ tới một quy tắc KHÔNG tồn tại',
+              'The scanner never sees the full class name at build time|||Bộ quét không thấy tên lớp đầy đủ lúc build',
               'React escapes template literals in className for security|||React thoát chuỗi mẫu trong className vì lý do bảo mật',
               'Tailwind requires all colors to be declared in the theme first|||Tailwind đòi mọi màu phải khai trong theme trước',
               'The class is generated but purged later by the minifier|||Lớp được sinh nhưng bị bộ nén dọn đi sau đó',
@@ -1510,7 +1510,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'This app has 26,343 class attributes but only 3,683 distinct utilities. What does that ratio demonstrate?|||Ứng dụng này có 26.343 thuộc tính lớp mà chỉ 3.683 tiện ích duy nhất. Tỉ số ấy chứng minh điều gì?',
             options: [
-              'Generated CSS scales with the VOCABULARY used, not with how many places it is used — reusing utilities in new components adds zero bytes|||CSS phát sinh tỉ lệ với VỐN TỪ được dùng, không với SỐ CHỖ dùng — dùng lại tiện ích ở component mới thêm KHÔNG byte nào',
+              'CSS size follows the number of distinct classes used|||Dung lượng CSS phụ thuộc số lớp khác nhau',
               'The codebase has significant duplication that should be refactored|||Kho mã trùng lặp nhiều và cần được tái cấu trúc',
               'Most utilities in Tailwind go unused and should be purged|||Phần lớn tiện ích của Tailwind không được dùng và nên bị dọn',
               'The team should extract more component classes to reduce the count|||Đội ngũ nên tách thêm lớp component để giảm con số',
@@ -1521,8 +1521,8 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'What is the strongest MEASURED answer to "utility classes are just inline styles"?|||Câu trả lời ĐO ĐƯỢC mạnh nhất cho "lớp tiện ích khác gì inline style" là gì?',
             options: [
-              'The `style` attribute has no syntax for pseudo-classes or media queries at all; this app has 11,646 utilities (8,050 state + 3,596 breakpoint) that depend on exactly that|||Thuộc tính `style` KHÔNG có cú pháp nào cho lớp giả hay media query; ứng dụng này có 11.646 tiện ích (8.050 trạng thái + 3.596 điểm ngắt) phụ thuộc đúng vào đó',
-              'Utility classes are shorter to type than inline style objects|||Lớp tiện ích gõ ngắn hơn object inline style',
+              'Inline styles lack syntax for those 11,646 rules|||Inline style thiếu cú pháp cho 11.646 quy tắc đó',
+              'The 11,646 variants use less markup than inline style objects|||11.646 biến thể này cần ít mã HTML hơn đối tượng style',
               'Inline styles have higher specificity and cause maintenance problems|||Inline style có độ đặc hiệu cao hơn và gây khó bảo trì',
               'Utility classes scale better in large teams|||Lớp tiện ích mở rộng tốt hơn trong đội lớn',
             ],
@@ -1530,21 +1530,21 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
             points: 1,
           },
           {
-            question: 'This app still uses `style={{}}` 6,036 times. When is that CORRECT rather than a mistake?|||Ứng dụng này vẫn dùng `style={{}}` 6.036 lần. Khi nào đó là ĐÚNG chứ không phải sai sót?',
+            question: 'When is inline style preferable to a fixed list of Tailwind classes?|||Khi nào nên dùng inline style thay cho danh sách lớp Tailwind cố định?',
             options: [
-              'When the value is computed at runtime and unbounded (a percentage width, a colour from the database) — a class cannot exist for a value the generator never saw|||Khi giá trị được TÍNH lúc chạy và không chặn trên (chiều rộng phần trăm, màu từ cơ sở dữ liệu) — không thể có lớp cho một giá trị trình sinh chưa bao giờ thấy',
-              'When you need the style to override a utility class|||Khi bạn cần kiểu dáng đè lên một lớp tiện ích',
-              'When the component is rendered on the server|||Khi component được dựng ở phía máy chủ',
-              'Never — all 6,036 should be migrated to utility classes|||Không bao giờ — cả 6.036 chỗ nên được chuyển sang lớp tiện ích',
+              'When the value varies freely at runtime|||Khi giá trị thay đổi tự do lúc chạy',
+              'When the value must override a utility on the same element|||Khi giá trị cần ghi đè lớp tiện ích trên cùng phần tử',
+              'When the server renders the component before hydration|||Khi server render component trước hydration',
+              'When the value is shared across several components|||Khi nhiều component dùng chung một giá trị',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'EVERY class in one specific file stops working, while other files are fine. Which of the four parts is at fault?|||MỌI lớp trong MỘT file cụ thể ngừng chạy, trong khi các file khác vẫn ổn. Bộ phận nào trong bốn cái là thủ phạm?',
+            question: 'In Tailwind 3, a new folder uses the same classes as working files but its files are absent from the scan. Why?|||Trong Tailwind 3, thư mục mới dùng cùng lớp với các tệp đang hoạt động nhưng không được quét. Vì sao?',
             options: [
-              '`content` — that file is outside the configured globs, so the scanner never read it. A new top-level directory added after setup is the usual cause|||`content` — file đó nằm NGOÀI các glob đã cấu hình, nên bộ quét chưa bao giờ đọc nó. Một thư mục cấp cao thêm sau lúc cài đặt là nguyên nhân thường gặp',
-              'PostCSS — the plugin failed on that one file|||PostCSS — plugin hỏng trên đúng file đó',
+              'The file falls outside the `content` globs|||Tệp nằm ngoài mẫu glob của `content`',
+              'PostCSS skips files with no CSS imports|||PostCSS bỏ qua tệp không import CSS',
               'The `@tailwind` directives are in the wrong order|||Các chỉ thị `@tailwind` đặt sai thứ tự',
               'The theme scale is missing values that file needs|||Thang theme thiếu các giá trị file đó cần',
             ],
@@ -1554,10 +1554,10 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'A class visibly exists in the built CSS file, but the element ignores it. What does that rule OUT?|||Một lớp rõ ràng CÓ trong file CSS đã dựng, nhưng thẻ vẫn lờ đi. Điều đó LOẠI TRỪ cái gì?',
             options: [
-              'All four setup parts — generation clearly worked, so this is a cascade fight (specificity or source order), and reaching for `!important` before identifying the winner is the wrong first move|||Cả bốn bộ phận cấu hình — rõ ràng cú phát sinh đã chạy, nên đây là một cuộc đấu cascade (độ đặc hiệu hoặc thứ tự nguồn), và với tay tới `!important` trước khi xác định kẻ thắng là nước đi đầu tiên SAI',
-              'Nothing; it could still be any of the four parts|||Không gì cả; vẫn có thể là bất kỳ bộ phận nào trong bốn',
-              'Only the `content` globs|||Chỉ các glob `content`',
-              'It rules out a cascade problem, since the class was generated|||Nó loại trừ vấn đề cascade, vì lớp đã được sinh',
+              'A missing rule in the build|||Thiếu quy tắc trong bản build',
+              'A missing stylesheet import|||Thiếu import stylesheet',
+              'A mismatch between the selector and the element|||Selector không khớp với phần tử',
+              'A competing rule with higher specificity|||Quy tắc cạnh tranh có specificity cao hơn',
             ],
             correctIndex: 0,
             points: 1,

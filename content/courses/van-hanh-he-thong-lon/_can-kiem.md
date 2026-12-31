@@ -27,3 +27,25 @@ Số đo trong lab thuộc các tình huống giả định. Bài 3.1 dùng số
 | 6.4 | Ngày 31/01/2017, thao tác xoá nhầm trên máy chính lúc xử lý nhân bản, các đường phục hồi không dùng được và bản chụp được dùng để khôi phục. | GitLab, Postmortem of database outage of January 31, GitLab.com |
 
 Đã chạy 31/12/2026: cả 8 lab Chương 5–6 trong `postgres:17-alpine` (17.12), đều thoát 0, kết quả logic trùng bản 14.19; chỉ số mili giây và byte của bản sao lưu khác nhau.
+
+## Chương 7 và 8
+
+Luật 91/2025/QH15 đã đối chiếu với bản văn do người biên soạn cung cấp. Các chi tiết nghị định và bản tin EY dưới đây dùng dữ kiện người biên soạn cung cấp, chưa tra lại qua mạng.
+
+| Bài | Câu hoặc nội dung cần kiểm | Nơi mở |
+| --- | --- | --- |
+| 7.1 | Danh mục dữ liệu cơ bản và nhạy cảm. Kiểm phân loại theo trường hợp cụ thể trước khi đưa thêm ví dụ. | vbpl.moj.gov.vn, Nghị định 356/2025/NĐ-CP |
+| 7.5 | Hạn phản hồi hai ngày làm việc, các hạn thực hiện và gia hạn. Kiểm cách tính ngày bắt đầu, ngày cuối, ngày nghỉ, điều kiện và thủ tục gia hạn. Mã dùng lịch giả định. | vbpl.moj.gov.vn, Nghị định 356/2025/NĐ-CP Điều 5 |
+| 7.5 | Ngưỡng 100.000 chủ thể, phạm vi ngoại lệ đối với doanh nghiệp nhỏ, khởi nghiệp, siêu nhỏ và hộ kinh doanh. | vbpl.moj.gov.vn, Luật 91/2025/QH15 Điều 38 và Nghị định 356 Điều 41 |
+| 7.5 | Mức 50–70 triệu, tới 40 triệu và xác minh tuổi trẻ em. Kiểm điều khoản, đối tượng áp dụng và cách tính mức phạt trước khi dùng cho vụ việc cụ thể. | Nghị định 330/2026/NĐ-CP và bản tin pháp lý của EY tháng 10/2026 về nghị định này |
+| 7.5 | So sánh nghĩa vụ thông báo vi phạm theo GDPR. | EUR-Lex, Quy định 2016/679, Điều 33 |
+| 7.5, 8.4 | Trường hợp báo người bị ảnh hưởng trong tài chính, ngân hàng, vị trí và sinh trắc học. Kiểm phạm vi, người báo, thời hạn và nội dung. | vbpl.moj.gov.vn, Nghị định 356 và văn bản chuyên ngành tương ứng |
+| 8.1 | Cách đọc CVSS theo phiên bản, đặc điểm danh mục KEV. Điểm và thông báo trong lab là giả định. | first.org, CVSS và cisa.gov, Known Exploited Vulnerabilities Catalog |
+| 8.2 | Chế độ under-attack, phạm vi thử thách và khách API. | Tài liệu chính thức của dịch vụ biên đang dùng |
+| 8.3 | Đoạn tham khảo cho máy có MFA ở cổng quản trị. Kiểm `PubkeyAuthentication`, `PasswordAuthentication`, `KbdInteractiveAuthentication`, `PermitRootLogin` và thiết lập theo từng kết nối. | OpenSSH, sshd_config và sshd. Lab đã chạy `sshd -T` với tệp tạm. |
+| 8.2–8.3 | Cây khoá học hiện chỉ nhắc Ethical Hacking. Nếu bổ sung bài riêng về kiểm thử phòng thủ có uỷ quyền, kiểm slug trước khi liên kết. | Danh mục khoá học, DevSecOps 6.4 và Threat Modeling 8.5 |
+
+## Đã đối chiếu, 31/12/2026
+
+- Lab 7.4 đã chạy đúng trên PostgreSQL 17.12 (`postgres:17-alpine`). Chín lab còn lại của Chương 7 và 8 đã chạy lại, kết quả khớp bài.
+- Hạn phản hồi và hạn thực hiện quyền khớp Nghị định 356/2025/NĐ-CP Điều 5. Mốc 72 giờ và phạm vi khớp Điều 23 Luật 91/2025/QH15. Mức phạt của Nghị định 330/2026 mới đối chiếu với bản tin EY, chưa đọc bản gốc.

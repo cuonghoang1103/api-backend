@@ -6,5 +6,7 @@ import c3 from './s03-surviving-the-peak.mjs';
 import c4 from './s04-safe-change.mjs';
 import c5 from './s05-database-operations.mjs';
 import c6 from './s06-backups-and-dr.mjs';
-const DA = { 0: c0, 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6 };
+import c7 from './s07-data-protection-and-privacy.mjs';
+import c8 from './s08-security-operations.mjs';
+const DA = { 0: c0, 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6, 7: c7, 8: c8 };
 export function daSoan(sections) { return sections.map((s, i) => DA[i] ?? s); }

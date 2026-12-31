@@ -8,7 +8,7 @@ export const code = (lang, script) => `<pre><code class="language-${lang}">${esc
 function example(file, output) {
   const node = file.endsWith('.mjs');
   const shell = file.endsWith('.sh');
-  const command = shell
+  const command = file === 'truy-cap.sh' ? 'sh ' + file : shell
     ? 'docker run --rm --user postgres -v "$PWD:/lab:ro" -w /tmp postgres:17-alpine sh /lab/' + file
     : (node ? 'node' : 'python3') + ' ' + file;
   const script = source(file).replace("import { exercise } from './http.mjs';", () => source('http.mjs'));

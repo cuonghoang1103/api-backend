@@ -1,4 +1,4 @@
-# Thống kê và Khoa học dữ liệu, Mục 0, Chương 1 đến 6 và Chương 8
+# Thống kê và Khoa học dữ liệu, Mục 0 và Chương 1 đến 9
 
 Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. Đề 1 đọc số, đề 2 viết hàm, đề 3 xử lý tình huống công việc. Đề 4 tổng hợp cuối mục hoặc chương. Hai bài mở đầu dùng số theo slug 0.8 và 0.9.
 
@@ -39,11 +39,20 @@ Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. �
 | 6.3 | 6.3.1 Dấu phần dư, dạng phễu và xu hướng cong. 6.3.2 HC3, đòn bẩy và điều kiện độc lập. 6.3.3 Khoảng cách Cook và kiểm độ nhạy trước khi bỏ dòng. |
 | 6.4 | 6.4.1 Chỉ báo và nhóm tham chiếu. 6.4.2 Tương tác làm đổi hệ số dốc. 6.4.3 VIF, phụ thuộc chính xác và lý do hệ số có thể đổi dấu. |
 | 6.5 | 6.5.1 Cùng tỷ số chênh ở hai xác suất gốc. 6.5.2 Logit, hàm mũ và điểm phần trăm. 6.5.3 Poisson, liên kết log và thời gian tiếp xúc. 6.5.4 Đọc đồng thời OLS, logistic và Poisson có tương tác, kiểm phân tán Pearson trước khi cân nhắc nhị thức âm. |
+| 7.1 | 7.1.1 Tỷ lệ nền, xác suất có điều kiện và báo động giả. 7.1.2 Cập nhật Beta–nhị thức qua nhiều đợt, trung bình và mốt. 7.1.3 Hàm hợp lý trên lưới, chuẩn hoá hậu nghiệm và xác suất vượt ngưỡng. |
+| 7.2 | 7.2.1 Mô hình sinh số đếm và mốc tính trực tiếp. 7.2.2 Chuỗi Markov, bước Metropolis, giữ trạng thái khi từ chối và bỏ giai đoạn đầu. 7.2.3 So từng chuỗi với đáp án liên hợp, kiểm Rhat, cỡ mẫu hiệu dụng, sai số mô phỏng và phân kỳ. |
+| 7.3 | 7.3.1 So trung bình riêng, trung bình theo nhóm và gộp hoàn toàn. 7.3.2 Bayes thực nghiệm, gộp một phần và độ lệch chuẩn hậu nghiệm theo cỡ nhóm. 7.3.3 Bài toán 8 nhóm tương tự ví dụ 8 trường học, kiểm độ nhạy theo độ phân tán giữa nhóm và tính tương đồng. |
+| 7.4 | 7.4.1 Độ bao phủ khi lặp mẫu và xác suất trong khoảng khả tín. 7.4.2 Ghép mẫu độc lập, khoảng giữa 95 % và xác suất vượt mục tiêu. 7.4.3 Đổi trọng lượng tiên nghiệm khi giữ trung bình. 7.4.4 Cập nhật liên hợp từng trạm, tính xác suất đuôi chính xác để kiểm bộ lấy mẫu và quyết định dưới hai tiên nghiệm. |
 | 8.1 | 8.1.1 Đối chứng cùng thời điểm và biến động theo mùa. 8.1.2 So theo người được chia thay vì theo sở thích của lãnh đạo. 8.1.3 Khi cần sửa ngay, quan sát, chia theo cụm hoặc thử A/B. |
 | 8.2 | 8.2.1 Chọn tiêu chí đánh giá tổng thể. 8.2.2 MDE theo số tài khoản mỗi nhóm. 8.2.3 Cửa sổ đủ 7 ngày, chỉ số chính và hàng rào lỗi. |
 | 8.3 | 8.3.1 Hiệu ứng mới lạ theo tuần từ lúc chia. 8.3.2 Kiểm SRM bằng chi bình phương. 8.3.3 Nhìn trộm và giữ ngày kiểm đã định. Tác động qua lại giữa người dùng luyện ở 8.1.3. |
 | 8.4 | 8.4.1 Chia ngân sách báo động giả theo lịch và đọc ngưỡng quá trình e. 8.4.2 CUPED với dữ liệu trước thử nghiệm. 8.4.3 Bandit, khám phá và ưu tiên phương án đang dẫn. |
 | 8.5 | 8.5.1 Băm ổn định theo thí nghiệm và tài khoản. 8.5.2 Gộp sự kiện trước khi nối trái. 8.5.3 Phân biệt chưa vào với thiếu nhật ký. 8.5.4 Từ danh sách chia nhóm đến kiểm SRM, tỷ lệ mua, p hai phía và quyết định triển khai. |
+| 9.1 | 9.1.1 Kết cục tiềm năng, phản thực và phần thiếu trong nhật ký. 9.1.2 Hiệu ứng cá nhân, ATE và ATT. 9.1.3 Chia ngẫu nhiên, khả năng so sánh và hiệu ứng lời mời khi có người không tuân thủ. |
+| 9.2 | 9.2.1 Sai lệch khi lọc theo biến va chạm. 9.2.2 Đồ thị có hướng, nguyên nhân chung, cửa sau và biến trung gian. 9.2.3 Kiểm tính dương trên tổ hợp biến nền, giới hạn của dữ liệu quan sát. |
+| 9.3 | 9.3.1 Điểm xu hướng và trọng số lớn khi lựa chọn hiếm. 9.3.2 Vùng chồng lấn, ghép gần nhất có ngưỡng, dùng lại đối chứng và nhóm đích sau ghép. 9.3.3 IPW, cân bằng trước và sau điều chỉnh, giới hạn với nhiễu chưa đo. |
+| 9.4 | 9.4.1 Sai khác kép và xu hướng song song. 9.4.2 Gián đoạn tại ngưỡng, tính liên tục và dấu hiệu dồn lượt. 9.4.3 Biến công cụ, bước đầu, tỷ số Wald, giả định loại trừ và hiệu ứng trên người đổi lựa chọn. |
+| 9.5 | 9.5.1 Phép giả dược và nguyên nhân chung ngẫu nhiên. 9.5.2 Nhận dạng và ước lượng bằng công thức cửa sau. 9.5.3 Độ nhạy với nhiễu ẩn. 9.5.4 Từ đồ thị đến tập điều chỉnh, kiểm chồng lấn, so hiệu thô với hiệu đã điều chỉnh và báo cáo kèm phép bác bỏ. |
 
 Các bài dùng Python chuẩn. Phần SQL và đồ hoạ luyện quy tắc trên dữ liệu nhỏ bằng Python. Lịch sử ngành, hướng dẫn cài đặt, thao tác trên công cụ cụ thể, gộp kết quả điền nhiều lần và thuật toán BCa đầy đủ thuộc bài giảng.
 

@@ -62,7 +62,9 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 4() { return dich('Lấy mẫu, bootstrap và khoảng tin cậy', 'Sampling, the bootstrap and confidence intervals'); },
     get 5() { return dich('Kiểm định giả thuyết cho đúng', 'Hypothesis testing done right'); },
     get 6() { return dich('Hồi quy để giải thích', 'Regression for explanation'); },
+    get 7() { return dich('Thống kê Bayes', 'Bayesian statistics'); },
     get 8() { return dich('A/B test và thí nghiệm trực tuyến', 'A/B testing and online experiments'); },
+    get 9() { return dich('Suy luận nhân quả từ dữ liệu quan sát', 'Causal inference from observational data'); },
   },
   'fastapi-practice': {
     get 0() { return dich('Vì sao FastAPI', 'Why FastAPI'); },

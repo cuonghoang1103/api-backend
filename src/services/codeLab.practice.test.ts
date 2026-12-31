@@ -31,7 +31,18 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     assert.equal(practiceTrackSlugFor(courseSlug), 'statistics-practice');
     const track = JSON.parse(readFileSync('content/codelab/statistics-practice/_track.json', 'utf8'));
     const moduleSlugs = track.modules.map((m: { slug: string }) => m.slug);
-    assert.equal(moduleSlugs.length, 40);
+    assert.equal(moduleSlugs.length, 49);
+    assert.deepEqual(moduleSlugs.filter((slug: string) => /^stats-ds-[79]-/.test(slug)), [
+      'stats-ds-7-1-tu-duy-bayes',
+      'stats-ds-7-2-pymc',
+      'stats-ds-7-3-phan-cap',
+      'stats-ds-7-4-tan-suat-vs-bayes',
+      'stats-ds-9-1-neu-da-hoc-tuong-quan',
+      'stats-ds-9-2-dag',
+      'stats-ds-9-3-matching',
+      'stats-ds-9-4-tua-thi-nghiem',
+      'stats-ds-9-5-dowhy',
+    ]);
     assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
       { loai: 'course', ten: 'Thống kê và Khoa học dữ liệu', courseSlug, trackSlug: 'statistics-practice', moduleSlugs },
     ]);

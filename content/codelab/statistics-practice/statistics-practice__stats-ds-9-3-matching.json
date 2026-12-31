@@ -1,0 +1,352 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-9-3-matching",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-9-3-matching"
+  },
+  "exercises": [
+    {
+      "title": "A rare choice",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bike rental service estimates the chance of choosing a helmet from information available before checkout. A logistic model converts each score z to p = 1/(1+exp(−z)). The analyst looks for unusually large inverse probability weights.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round(weights[0],2)</code>, <code>round(weights[1],2)</code>, <code>round(max(weights),2)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Điểm thuê xe đạp ước lượng xác suất chọn mũ bảo hiểm từ thông tin có trước khi trả tiền. Mô hình logistic đổi điểm z thành p = 1/(1+exp(−z)). Người phân tích tìm các trọng số nghịch đảo xác suất lớn bất thường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round(weights[0],2)</code>, <code>round(weights[1],2)</code>, <code>round(max(weights),2)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use the probability of the choice that actually occurred.|||Bạn dùng xác suất của lựa chọn thực tế.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import exp, log\nscores = [(1,log(0.25)),(0,log(0.25)),(0,log(19))]\nrows = [(used,1/(1+exp(-z))) for used,z in scores]\nweights = [1/(p if used else 1-p) for used,p in rows]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import exp, log\nscores = [(1,log(0.25)),(0,log(0.25)),(0,log(19))]\nrows = [(used,1/(1+exp(-z))) for used,z in scores]\nweights = [1/(p if used else 1-p) for used,p in rows]\n\ndef predict():\n    return (5.0, 1.25, 20.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first two riders have the same propensity of 0.2. The last rider gets weight 20 because only 5% would skip the helmet. The analyst should check whether one rider dominates the comparison. Accurate prediction alone gives little assurance of overlap.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai khách đầu có cùng điểm xu hướng 0,2. Người cuối nhận trọng số 20 vì chỉ 5 % khách cùng hoàn cảnh bỏ qua mũ. Người phân tích cần kiểm xem một khách có chi phối phép so hay không. Dự báo chính xác vẫn có thể đi kèm vùng chồng lấn hẹp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(weights[0],2) · Use the probability of the choice that actually occurred.",
+              "vi": "predict()[0] · round(weights[0],2) · Bạn dùng xác suất của lựa chọn thực tế."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(weights[1],2) · Use the probability of the choice that actually occurred.",
+              "vi": "predict()[1] · round(weights[1],2) · Bạn dùng xác suất của lựa chọn thực tế."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(max(weights),2) · Use the probability of the choice that actually occurred.",
+              "vi": "predict()[2] · round(max(weights),2) · Bạn dùng xác suất của lựa chọn thực tế."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "20.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use the probability of the choice that actually occurred.",
+              "vi": "predict() · Bạn dùng xác suất của lựa chọn thực tế."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 1.25, 20.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A non-user has probability 1−p.|||Xác suất không dùng mũ là 1−p."
+        },
+        {
+          "loi": "A rare observed choice gets a large weight.|||Lựa chọn hiếm gặp nhận trọng số lớn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A match within reach",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A language club compares members who use a speaking coach with members who skip it. The club has propensity scores from background data and wants matches for current users.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>matches(users, controls, limit)</code> in <code>main.py</code>. Users and controls are lists of (unique integer ID, propensity score in [0,1]). For each user in order, require a score inside the inclusive range of control scores. Choose the control with the smallest absolute score gap, breaking ties by smaller ID. Allow reuse. Keep only gaps ≤ limit, a nonnegative float. Return a list of (user ID, control ID) int pairs. Either list empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import matches; print(matches([(7,0.5),(8,0.375),(9,0.125)], [(4,0.25),(2,0.75)], 0.3))\"</code>. Expect <code>[(7, 2), (8, 4)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ ngoại ngữ so thành viên có luyện cùng người hướng dẫn với người tự tập. Nhóm đã tính điểm xu hướng từ dữ liệu nền và muốn tìm cặp cho người đang dùng dịch vụ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>matches(users, controls, limit)</code> trong <code>main.py</code>. users và controls là danh sách cặp mã int riêng biệt và điểm xu hướng trong [0,1]. Xét từng người dùng theo thứ tự, chỉ lấy điểm nằm trong khoảng từ nhỏ nhất đến lớn nhất của đối chứng, tính cả hai đầu. Chọn đối chứng có chênh lệch điểm tuyệt đối nhỏ nhất, nếu bằng nhau chọn mã nhỏ hơn. Cho phép dùng lại. Chỉ giữ cặp có chênh lệch ≤ limit kiểu float không âm. Trả danh sách cặp mã nguyên người dùng và đối chứng. Một danh sách rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import matches; print(matches([(7,0.5),(8,0.375),(9,0.125)], [(4,0.25),(2,0.75)], 0.3))\"</code>. Kết quả cần thấy là <code>[(7, 2), (8, 4)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "matches([(7,0.5),(8,0.375),(9,0.125)], [(4,0.25),(2,0.75)], 0.3)",
+          "output": "[(7, 2), (8, 4)]"
+        },
+        {
+          "input": "matches([(1,0.5),(3,0.375)], [(4,0.25),(5,0.75)], 0.2)",
+          "output": "[(3, 4)]"
+        },
+        {
+          "input": "matches([(1,0.5)], [], 0.2)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Check the score range before checking the nearest gap.|||Bạn kiểm khoảng điểm trước khi xét chênh lệch gần nhất.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def matches(users, controls, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def matches(users, controls, limit):\n    if not controls:\n        return []\n    scores = [p for i,p in controls]\n    pairs = []\n    for user,p in users:\n        if min(scores) <= p <= max(scores):\n            gap,ref = min((abs(p-q),i) for i,q in controls)\n            if gap <= limit:\n                pairs.append((user,ref))\n    return pairs\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>User 9 falls outside the control range. The club can report a comparison for the two matched users. Extending that result to everyone would require more support.</p>",
+      "solutionExplanationHtmlVi": "<p>Người dùng số 9 nằm ngoài khoảng điểm đối chứng. Câu lạc bộ có thể báo kết quả so sánh cho 2 người đã ghép. Muốn mở rộng kết luận cho mọi người, nhóm cần thêm dữ liệu phù hợp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matches([(7,0.5),(8,0.375),(9,0.125)], [(4,0.25),(2,0.75)], 0.3) · Check the score range before checking the nearest gap.",
+              "vi": "matches([(7,0.5),(8,0.375),(9,0.125)], [(4,0.25),(2,0.75)], 0.3) · Bạn kiểm khoảng điểm trước khi xét chênh lệch gần nhất."
+            },
+            "goi": "matches([(7,0.5),(8,0.375),(9,0.125)], [(4,0.25),(2,0.75)], 0.3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(7, 2), (8, 4)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matches([(1,0.5),(3,0.375)], [(4,0.25),(5,0.75)], 0.2) · Check the score range before checking the nearest gap.",
+              "vi": "matches([(1,0.5),(3,0.375)], [(4,0.25),(5,0.75)], 0.2) · Bạn kiểm khoảng điểm trước khi xét chênh lệch gần nhất."
+            },
+            "goi": "matches([(1,0.5),(3,0.375)], [(4,0.25),(5,0.75)], 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(3, 4)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matches([(1,0.5)], [], 0.2) · Check the score range before checking the nearest gap.",
+              "vi": "matches([(1,0.5)], [], 0.2) · Bạn kiểm khoảng điểm trước khi xét chênh lệch gần nhất."
+            },
+            "goi": "matches([(1,0.5)], [], 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matches([], [(2,0.4)], 0.1) · Check the score range before checking the nearest gap.",
+              "vi": "matches([], [(2,0.4)], 0.1) · Bạn kiểm khoảng điểm trước khi xét chênh lệch gần nhất."
+            },
+            "goi": "matches([], [(2,0.4)], 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matches([(1,0.4),(2,0.4)], [(3,0.3),(4,0.7)], 0.2) · Check the score range before checking the nearest gap.",
+              "vi": "matches([(1,0.4),(2,0.4)], [(3,0.3),(4,0.7)], 0.2) · Bạn kiểm khoảng điểm trước khi xét chênh lệch gần nhất."
+            },
+            "goi": "matches([(1,0.4),(2,0.4)], [(3,0.3),(4,0.7)], 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 3), (2, 3)]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Do not extrapolate beyond the control range.|||Ngoài khoảng điểm đối chứng thì bỏ qua."
+        },
+        {
+          "loi": "A distant match fails the caliper.|||Cặp quá xa vượt ngưỡng ghép."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Balance after weighting",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A courier service studies a routing aid. The analyst checks whether weighting balances prior experience before reporting the effect on delivery time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>balance(rows)</code> in <code>main.py</code>. Rows lists (use flag 0/1, propensity p strictly between 0 and 1, prior months x, minutes y). Use IPW weights 1/p for users and 1/(1−p) for others. Within each group divide the weighted sum by its own weight sum. Return four floats (raw mean gap in months, weighted mean gap in months, weighted mean gap in minutes, largest weight), all gaps users minus others. Empty group gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import balance; print(balance([(1,0.75,6,8),(1,0.25,2,12),(0,0.25,2,14),(0,0.25,6,10)]))\"</code>. Expect <code>(0.0, -1.0, -1.0, 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ chuyển phát nghiên cứu công cụ chọn đường. Người phân tích kiểm xem trọng số có cân bằng kinh nghiệm trước đó hay không rồi mới báo hiệu ứng lên thời gian giao hàng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>balance(rows)</code> trong <code>main.py</code>. rows gồm cờ dùng 0/1, điểm xu hướng p nằm giữa 0 và 1, số tháng kinh nghiệm x và số phút giao hàng y. Dùng trọng số IPW 1/p cho người dùng và 1/(1−p) cho người còn lại. Trong mỗi nhóm chia tổng có trọng số cho tổng trọng số riêng. Trả tuple 4 số float gồm chênh lệch trung bình thô theo tháng, chênh lệch có trọng số theo tháng, chênh lệch có trọng số theo phút và trọng số lớn nhất. Mọi hiệu đều lấy người dùng trừ nhóm còn lại. Thiếu nhóm trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import balance; print(balance([(1,0.75,6,8),(1,0.25,2,12),(0,0.25,2,14),(0,0.25,6,10)]))\"</code>. Kết quả cần thấy là <code>(0.0, -1.0, -1.0, 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "balance([(1,0.75,6,8),(1,0.25,2,12),(0,0.25,2,14),(0,0.25,6,10)])",
+          "output": "(0.0, -1.0, -1.0, 4.0)"
+        },
+        {
+          "input": "balance([(1,0.5,2,8),(0,0.75,3,9)])",
+          "output": "(-1.0, -1.0, -1.0, 4.0)"
+        },
+        {
+          "input": "balance([(1,0.2,1,1)])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Compare experience before and after weighting.|||Bạn so kinh nghiệm trước và sau khi gán trọng số.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def balance(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def balance(rows):\n    groups = [[],[]]\n    for used,p,x,y in rows:\n        w = 1/(p if used else 1-p)\n        groups[used].append((w,x,y))\n    if not all(groups):\n        return None\n    def mean(group,i):\n        return sum(r[0]*r[i] for r in group)/sum(r[0] for r in group)\n    a,b = groups\n    raw = sum(r[1] for r in b)/len(b)-sum(r[1] for r in a)/len(a)\n    return raw, mean(b,1)-mean(a,1), mean(b,2)-mean(a,2), max(r[0] for r in a+b)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Weighting creates a one-month gap where the raw means agreed. The analyst should revisit the propensity model before claiming a one-minute saving. Even perfect balance on recorded months leaves unmeasured causes open.</p>",
+      "solutionExplanationHtmlVi": "<p>Trọng số làm xuất hiện chênh lệch 1 tháng dù trung bình thô bằng nhau. Người phân tích nên xem lại mô hình điểm xu hướng trước khi kết luận tiết kiệm 1 phút. Ngay cả khi cân bằng số tháng đã ghi, vẫn có thể còn nguyên nhân chưa đo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "balance([(1,0.75,6,8),(1,0.25,2,12),(0,0.25,2,14),(0,0.25,6,10)]) · Compare experience before and after weighting.",
+              "vi": "balance([(1,0.75,6,8),(1,0.25,2,12),(0,0.25,2,14),(0,0.25,6,10)]) · Bạn so kinh nghiệm trước và sau khi gán trọng số."
+            },
+            "goi": "balance([(1,0.75,6,8),(1,0.25,2,12),(0,0.25,2,14),(0,0.25,6,10)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, -1.0, -1.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "balance([(1,0.5,2,8),(0,0.75,3,9)]) · Compare experience before and after weighting.",
+              "vi": "balance([(1,0.5,2,8),(0,0.75,3,9)]) · Bạn so kinh nghiệm trước và sau khi gán trọng số."
+            },
+            "goi": "balance([(1,0.5,2,8),(0,0.75,3,9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-1.0, -1.0, -1.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "balance([(1,0.2,1,1)]) · Compare experience before and after weighting.",
+              "vi": "balance([(1,0.2,1,1)]) · Bạn so kinh nghiệm trước và sau khi gán trọng số."
+            },
+            "goi": "balance([(1,0.2,1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "balance([]) · Compare experience before and after weighting.",
+              "vi": "balance([]) · Bạn so kinh nghiệm trước và sau khi gán trọng số."
+            },
+            "goi": "balance([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the probability of the observed choice.|||Dùng xác suất của lựa chọn đã xảy ra."
+        },
+        {
+          "loi": "Normalize by total weight within the group.|||Chuẩn hoá theo tổng trọng số trong nhóm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

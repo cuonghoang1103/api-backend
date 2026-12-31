@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-9-1-neu-da-hoc-tuong-quan",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-9-1-neu-da-hoc-tuong-quan"
+  },
+  "exercises": [
+    {
+      "title": "Two possible routes",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A simulator knows delivery minutes on both routes. In real use only the chosen route is observed. Each row gives the express route flag, regular minutes and express minutes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>observed[1]</code>, <code>effects[1]</code>, <code>sum(effects)/len(effects)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bộ mô phỏng biết thời gian giao hàng trên cả hai tuyến. Khi vận hành thật, ta chỉ quan sát tuyến đã chọn. Mỗi dòng gồm cờ chọn tuyến nhanh, số phút tuyến thường và số phút tuyến nhanh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>observed[1]</code>, <code>effects[1]</code>, <code>sum(effects)/len(effects)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Separate the observed time from the missing alternative.|||Bạn tách thời gian quan sát khỏi kết quả phản thực.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rows = [(1, 10, 6), (0, 12, 9), (1, 8, 7)]\nobserved = [fast if flag else regular for flag,regular,fast in rows]\neffects = [fast-regular for flag,regular,fast in rows]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rows = [(1, 10, 6), (0, 12, 9), (1, 8, 7)]\nobserved = [fast if flag else regular for flag,regular,fast in rows]\neffects = [fast-regular for flag,regular,fast in rows]\n\ndef predict():\n    return (12, -3, -2.6666666666666665)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second trip takes 12 minutes and would save 3 on the other route. The dispatcher can use the simulation to check average savings of about 2.67 minutes. Real trip logs alone lack the second time for each trip.</p>",
+      "solutionExplanationHtmlVi": "<p>Chuyến thứ hai mất 12 phút và sẽ tiết kiệm 3 phút nếu đổi tuyến. Điều phối viên có thể dùng mô phỏng để kiểm mức tiết kiệm trung bình khoảng 2,67 phút. Nhật ký thật chỉ ghi thời gian trên tuyến đã đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · observed[1] · Separate the observed time from the missing alternative.",
+              "vi": "predict()[0] · observed[1] · Bạn tách thời gian quan sát khỏi kết quả phản thực."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "12"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · effects[1] · Separate the observed time from the missing alternative.",
+              "vi": "predict()[1] · effects[1] · Bạn tách thời gian quan sát khỏi kết quả phản thực."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(effects)/len(effects) · Separate the observed time from the missing alternative.",
+              "vi": "predict()[2] · sum(effects)/len(effects) · Bạn tách thời gian quan sát khỏi kết quả phản thực."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-2.6666666666666665"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Separate the observed time from the missing alternative.",
+              "vi": "predict() · Bạn tách thời gian quan sát khỏi kết quả phản thực."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(12, -3, -2.6666666666666665)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only the regular route was used.|||Chuyến này đi tuyến thường."
+        },
+        {
+          "loi": "Subtract regular time from express time.|||Bạn lấy thời gian tuyến nhanh trừ tuyến thường."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Who benefits from the tool?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A simulator predicts output for each craft worker with and without a cutting tool. The owner asks about everyone and then about current users only.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>effects(rows)</code> in <code>main.py</code>. Rows lists triples (used flag 0 or 1, output without, output with) in pieces per hour. Define individual effect as with minus without. Return (ATE over all workers, ATT over users) as float means, using None for ATT if nobody used the tool. Empty rows gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import effects; print(effects([(1,2,8),(0,7,5),(1,5,7)]))\"</code>. Expect <code>(2.0, 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bộ mô phỏng cho sản lượng của từng thợ khi có và khi thiếu dụng cụ cắt. Chủ xưởng hỏi hiệu ứng trên toàn bộ thợ rồi hỏi riêng nhóm đang dùng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>effects(rows)</code> trong <code>main.py</code>. rows gồm các bộ ba cờ dùng 0 hoặc 1, sản lượng khi thiếu và khi có dụng cụ, tính bằng sản phẩm mỗi giờ. Hiệu ứng cá nhân bằng sản lượng khi có trừ khi thiếu. Trả tuple trung bình ATE trên mọi thợ và ATT trên người dùng kiểu float, dùng None cho ATT nếu chưa ai dùng. rows rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import effects; print(effects([(1,2,8),(0,7,5),(1,5,7)]))\"</code>. Kết quả cần thấy là <code>(2.0, 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "effects([(1,2,8),(0,7,5),(1,5,7)])",
+          "output": "(2.0, 4.0)"
+        },
+        {
+          "input": "effects([(0,3,4)])",
+          "output": "(1.0, None)"
+        },
+        {
+          "input": "effects([(1,4,1)])",
+          "output": "(-3.0, -3.0)"
+        }
+      ],
+      "hintsJson": [
+        "The two averages use the same individual differences but different populations.|||Hai trung bình dùng cùng cách lấy hiệu cá nhân trên hai tổng thể khác nhau.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def effects(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def effects(rows):\n    if not rows:\n        return None\n    all_changes = [yes-no for used,no,yes in rows]\n    users = [yes-no for used,no,yes in rows if used]\n    return sum(all_changes)/len(rows), sum(users)/len(users) if users else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The users gain 4 pieces per hour, while the full group gains 2. The owner should use the full-group figure for a universal rollout. The current users alone give an optimistic forecast for that plan.</p>",
+      "solutionExplanationHtmlVi": "<p>Người đang dùng tăng 4 sản phẩm mỗi giờ, còn cả nhóm tăng 2. Chủ xưởng nên dùng số liệu toàn nhóm khi tính chuyện cấp dụng cụ cho mọi người. Chỉ nhìn người đang dùng sẽ cho dự báo quá lạc quan.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "effects([(1,2,8),(0,7,5),(1,5,7)]) · The two averages use the same individual differences but different populations.",
+              "vi": "effects([(1,2,8),(0,7,5),(1,5,7)]) · Hai trung bình dùng cùng cách lấy hiệu cá nhân trên hai tổng thể khác nhau."
+            },
+            "goi": "effects([(1,2,8),(0,7,5),(1,5,7)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "effects([(0,3,4)]) · The two averages use the same individual differences but different populations.",
+              "vi": "effects([(0,3,4)]) · Hai trung bình dùng cùng cách lấy hiệu cá nhân trên hai tổng thể khác nhau."
+            },
+            "goi": "effects([(0,3,4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "effects([(1,4,1)]) · The two averages use the same individual differences but different populations.",
+              "vi": "effects([(1,4,1)]) · Hai trung bình dùng cùng cách lấy hiệu cá nhân trên hai tổng thể khác nhau."
+            },
+            "goi": "effects([(1,4,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-3.0, -3.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "effects([]) · The two averages use the same individual differences but different populations.",
+              "vi": "effects([]) · Hai trung bình dùng cùng cách lấy hiệu cá nhân trên hai tổng thể khác nhau."
+            },
+            "goi": "effects([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The ATT denominator counts only users.|||Mẫu số ATT chỉ đếm người dùng."
+        },
+        {
+          "loi": "The ATE covers the entire population.|||ATE bao gồm toàn bộ tổng thể."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An invitation and a visit",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A town randomly sends reminders for a repair day. Some residents ignore them and some come without a reminder. The coordinator wants the effect of sending reminders on repair counts.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>reminder(rows)</code> in <code>main.py</code>. Rows lists triples (reminded, attended, items fixed) with 0/1 flags and nonnegative integer counts per resident. Return a tuple of float differences for reminded minus unreminded in mean items fixed and attendance rate. Keep everyone in their assigned group. Return None if either group is empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import reminder; print(reminder([(1,1,4),(1,0,0),(0,1,1),(0,0,0),(0,0,0),(0,0,0)]))\"</code>. Expect <code>(1.75, 0.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thị trấn gửi lời nhắc ngẫu nhiên cho ngày sửa đồ. Có người bỏ qua lời nhắc, có người tự đến. Điều phối viên muốn biết việc gửi lời nhắc ảnh hưởng thế nào đến số món được sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>reminder(rows)</code> trong <code>main.py</code>. rows gồm bộ ba cờ nhận lời nhắc, cờ đến dự đều là 0 hoặc 1 và số món đã sửa kiểu int không âm trên mỗi cư dân. Trả tuple float gồm chênh lệch số món sửa trung bình và tỷ lệ đến dự, lấy nhóm được nhắc trừ nhóm còn lại. Giữ mọi người trong nhóm được chia ban đầu. Thiếu một nhóm trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import reminder; print(reminder([(1,1,4),(1,0,0),(0,1,1),(0,0,0),(0,0,0),(0,0,0)]))\"</code>. Kết quả cần thấy là <code>(1.75, 0.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "reminder([(1,1,4),(1,0,0),(0,1,1),(0,0,0),(0,0,0),(0,0,0)])",
+          "output": "(1.75, 0.25)"
+        },
+        {
+          "input": "reminder([(1,0,0),(0,1,2)])",
+          "output": "(-2.0, -1.0)"
+        },
+        {
+          "input": "reminder([(0,0,0)])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Check the denominator for a resident who stayed home.|||Bạn xem người ở nhà có được tính vào mẫu số không.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def reminder(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def reminder(rows):\n    def group(flag):\n        return [(a,y) for r,a,y in rows if r == flag]\n    yes,no = group(1),group(0)\n    if not yes or not no:\n        return None\n    def mean(data,i):\n        return sum(row[i] for row in data)/len(data)\n    return mean(yes,1)-mean(no,1), mean(yes,0)-mean(no,0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first difference is 1.75 items per resident and attendance rises by 25 points. Random assignment supports a comparison of reminder policies. The coordinator needs further assumptions to isolate the effect of attending.</p>",
+      "solutionExplanationHtmlVi": "<p>Chênh lệch đầu là 1,75 món mỗi cư dân, tỷ lệ đến dự tăng 25 điểm phần trăm. Chia ngẫu nhiên giúp điều phối viên so hai chính sách nhắc lịch. Muốn tách hiệu ứng của việc đến dự, nhóm cần thêm giả định.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reminder([(1,1,4),(1,0,0),(0,1,1),(0,0,0),(0,0,0),(0,0,0)]) · Check the denominator for a resident who stayed home.",
+              "vi": "reminder([(1,1,4),(1,0,0),(0,1,1),(0,0,0),(0,0,0),(0,0,0)]) · Bạn xem người ở nhà có được tính vào mẫu số không."
+            },
+            "goi": "reminder([(1,1,4),(1,0,0),(0,1,1),(0,0,0),(0,0,0),(0,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.75, 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reminder([(1,0,0),(0,1,2)]) · Check the denominator for a resident who stayed home.",
+              "vi": "reminder([(1,0,0),(0,1,2)]) · Bạn xem người ở nhà có được tính vào mẫu số không."
+            },
+            "goi": "reminder([(1,0,0),(0,1,2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-2.0, -1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reminder([(0,0,0)]) · Check the denominator for a resident who stayed home.",
+              "vi": "reminder([(0,0,0)]) · Bạn xem người ở nhà có được tính vào mẫu số không."
+            },
+            "goi": "reminder([(0,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reminder([]) · Check the denominator for a resident who stayed home.",
+              "vi": "reminder([]) · Bạn xem người ở nhà có được tính vào mẫu số không."
+            },
+            "goi": "reminder([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use assignment rather than attendance.|||Bạn chia theo lời nhắc thay vì lượt đến."
+        },
+        {
+          "loi": "Average over every assigned resident.|||Tính trung bình trên mọi cư dân được chia nhóm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

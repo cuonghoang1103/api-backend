@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-7-3-phan-cap",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-7-3-phan-cap"
+  },
+  "exercises": [
+    {
+      "title": "Two ways to average",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>Two orchards send apple samples. The buyer compares equal weight per orchard with equal weight per apple, using grams throughout.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>means[0]</code>, <code>sum(means)/len(means)</code>, <code>sum(map(sum, lots))/sum(map(len, lots))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai vườn gửi mẫu táo. Bên thu mua so cách tính đều theo vườn với cách tính đều theo quả, tất cả khối lượng đều tính bằng gam.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>means[0]</code>, <code>sum(means)/len(means)</code>, <code>sum(map(sum, lots))/sum(map(len, lots))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count the apples in each lot before choosing a denominator.|||Bạn đếm số quả từng lô trước khi chọn mẫu số.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "lots = [[120], [180, 180, 180]]\nmeans = [sum(xs)/len(xs) for xs in lots]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "lots = [[120], [180, 180, 180]]\nmeans = [sum(xs)/len(xs) for xs in lots]\n\ndef predict():\n    return (120.0, 150.0, 165.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The pooled mean is 165 g, while the orchard means average 150 g. The buyer can use 165 g for a randomly chosen sampled apple. A forecast for equally represented orchards needs the other average.</p>",
+      "solutionExplanationHtmlVi": "<p>Trung bình gộp là 165 g, còn trung bình theo vườn là 150 g. Bên thu mua có thể dùng 165 g cho một quả chọn ngẫu nhiên trong mẫu. Nếu dự báo cho hai vườn có trọng lượng ngang nhau thì dùng 150 g.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · means[0] · Count the apples in each lot before choosing a denominator.",
+              "vi": "predict()[0] · means[0] · Bạn đếm số quả từng lô trước khi chọn mẫu số."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "120.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(means)/len(means) · Count the apples in each lot before choosing a denominator.",
+              "vi": "predict()[1] · sum(means)/len(means) · Bạn đếm số quả từng lô trước khi chọn mẫu số."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "150.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(map(sum, lots))/sum(map(len, lots)) · Count the apples in each lot before choosing a denominator.",
+              "vi": "predict()[2] · sum(map(sum, lots))/sum(map(len, lots)) · Bạn đếm số quả từng lô trước khi chọn mẫu số."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "165.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count the apples in each lot before choosing a denominator.",
+              "vi": "predict() · Bạn đếm số quả từng lô trước khi chọn mẫu số."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(120.0, 150.0, 165.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Equal orchard weights ignore sample sizes.|||Tính đều theo vườn bỏ qua cỡ mẫu."
+        },
+        {
+          "loi": "The larger lot has more apples.|||Lô lớn đóng góp nhiều quả hơn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Borrowing from nearby piers",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A dispatcher estimates loading times at similar piers. She takes the average of the pier means as a fixed center, an empirical Bayes approximation.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>piers(groups, s, t)</code> in <code>main.py</code>. Groups lists pairs (number of loads n, mean minutes x), with positive integer n. Within-pier noise s and between-pier spread t are positive standard deviations in minutes. Let mu be the unweighted mean of x. Return a list in order of float tuples (shrunk mean mu+w·(x−mu), posterior standard deviation s·√(w/n)), where w = n/(n+(s/t)²). Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import piers; print(piers([(1, 8), (3, 16)], 2, 2))\"</code>. Expect <code>[(10.0, 1.4142135623730951), (15.0, 1.0)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Điều phối viên ước lượng thời gian bốc hàng ở các cầu tàu tương tự nhau. Chị dùng trung bình của các trung bình từng cầu làm tâm cố định theo cách xấp xỉ Bayes thực nghiệm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>piers(groups, s, t)</code> trong <code>main.py</code>. groups gồm các cặp số lượt bốc n nguyên dương và thời gian trung bình x tính bằng phút. Độ lệch chuẩn trong cầu s và giữa cầu t đều dương, tính bằng phút. Đặt mu là trung bình đều của các x. Trả danh sách theo thứ tự gồm tuple float chứa trung bình sau co mu+w·(x−mu) và độ lệch chuẩn hậu nghiệm s·√(w/n), với w = n/(n+(s/t)²). Rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import piers; print(piers([(1, 8), (3, 16)], 2, 2))\"</code>. Kết quả cần thấy là <code>[(10.0, 1.4142135623730951), (15.0, 1.0)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "piers([(1, 8), (3, 16)], 2, 2)",
+          "output": "[(10.0, 1.4142135623730951), (15.0, 1.0)]"
+        },
+        {
+          "input": "piers([(4, 9)], 2, 1)",
+          "output": "[(9.0, 0.7071067811865476)]"
+        },
+        {
+          "input": "piers([], 3, 1)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Compare the weight on one load with the weight on three.|||Bạn so trọng lượng của 1 lượt với 3 lượt.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def piers(groups, s, t):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def piers(groups, s, t):\n    if not groups:\n        return []\n    mu = sum(x for n,x in groups)/len(groups)\n    out = []\n    for n,x in groups:\n        w = n/(n+(s/t)**2)\n        out.append((mu+w*(x-mu), s*(w/n)**0.5))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The common center is 12 minutes. The dispatcher can plan for 10 minutes at the first pier instead of relying on a single 8-minute load. The second estimate stays closer to its own data at 15 minutes.</p>",
+      "solutionExplanationHtmlVi": "<p>Tâm chung là 12 phút. Điều phối viên có thể dự trù 10 phút ở cầu đầu thay vì dựa vào lượt duy nhất kéo dài 8 phút. Ước lượng 15 phút ở cầu thứ hai gần số liệu riêng hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "piers([(1, 8), (3, 16)], 2, 2) · Compare the weight on one load with the weight on three.",
+              "vi": "piers([(1, 8), (3, 16)], 2, 2) · Bạn so trọng lượng của 1 lượt với 3 lượt."
+            },
+            "goi": "piers([(1, 8), (3, 16)], 2, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(10.0, 1.4142135623730951), (15.0, 1.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "piers([(4, 9)], 2, 1) · Compare the weight on one load with the weight on three.",
+              "vi": "piers([(4, 9)], 2, 1) · Bạn so trọng lượng của 1 lượt với 3 lượt."
+            },
+            "goi": "piers([(4, 9)], 2, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(9.0, 0.7071067811865476)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "piers([], 3, 1) · Compare the weight on one load with the weight on three.",
+              "vi": "piers([], 3, 1) · Bạn so trọng lượng của 1 lượt với 3 lượt."
+            },
+            "goi": "piers([], 3, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The center gives each pier equal weight.|||Tâm chung tính đều theo cầu."
+        },
+        {
+          "loi": "Noise enters as a variance ratio.|||Cần dùng tỷ số phương sai."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Eight rehearsal groups",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>Eight music groups try a practice routine. The director compares estimated gains under two assumptions about group differences, using only groups with the same scoring rules.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rehearsal(rows, m, t)</code> in <code>main.py</code>. Rows lists (gain x, standard error e) in points, with e &gt; 0. The fixed common gain m and between-group standard deviation t &gt; 0 are in points. At spread d use m + d²·(x−m)/(d²+e²). Return a list of float pairs in row order for d = t then d = 2t. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rehearsal; print(rehearsal([(8, 2), (8, 4)], 3, 2))\"</code>. Expect <code>[(5.5, 7.0), (4.0, 5.5)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tám nhóm nhạc thử một cách tập mới. Người phụ trách so mức tiến bộ ước lượng dưới hai giả định về khác biệt giữa nhóm, chỉ gộp các nhóm dùng cùng quy tắc chấm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rehearsal(rows, m, t)</code> trong <code>main.py</code>. rows gồm các cặp mức tăng x và sai số chuẩn e &gt; 0 tính bằng điểm. Mức tăng chung cố định m và độ lệch chuẩn giữa nhóm t &gt; 0 cũng tính bằng điểm. Với độ phân tán d, dùng m + d²·(x−m)/(d²+e²). Trả danh sách cặp float theo thứ tự dòng, lần lượt ứng với d = t và d = 2t. Rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rehearsal; print(rehearsal([(8, 2), (8, 4)], 3, 2))\"</code>. Kết quả cần thấy là <code>[(5.5, 7.0), (4.0, 5.5)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rehearsal([(8, 2), (8, 4)], 3, 2)",
+          "output": "[(5.5, 7.0), (4.0, 5.5)]"
+        },
+        {
+          "input": "rehearsal([(-2, 1)], 3, 1)",
+          "output": "[(0.5, -1.0)]"
+        },
+        {
+          "input": "rehearsal([], 5, 2)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "The noisier group gets less weight on its own gain.|||Nhóm có sai số lớn hơn nhận ít trọng lượng hơn cho mức tăng riêng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rehearsal(rows, m, t):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rehearsal(rows, m, t):\n    def adjusted(x, e, d):\n        return m + d**2*(x-m)/(d**2+e**2)\n    return [(adjusted(x,e,t), adjusted(x,e,2*t)) for x,e in rows]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second group moves from 4 to 5.5 points as the assumed spread grows. The director should report both estimates before ranking groups. Groups with different scoring rules need a separate model.</p>",
+      "solutionExplanationHtmlVi": "<p>Ước lượng của nhóm thứ hai tăng từ 4 lên 5,5 điểm khi giả định độ phân tán lớn hơn. Người phụ trách nên báo cả hai con số trước khi xếp hạng. Các nhóm dùng quy tắc chấm khác cần mô hình riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rehearsal([(8, 2), (8, 4)], 3, 2) · The noisier group gets less weight on its own gain.",
+              "vi": "rehearsal([(8, 2), (8, 4)], 3, 2) · Nhóm có sai số lớn hơn nhận ít trọng lượng hơn cho mức tăng riêng."
+            },
+            "goi": "rehearsal([(8, 2), (8, 4)], 3, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(5.5, 7.0), (4.0, 5.5)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rehearsal([(-2, 1)], 3, 1) · The noisier group gets less weight on its own gain.",
+              "vi": "rehearsal([(-2, 1)], 3, 1) · Nhóm có sai số lớn hơn nhận ít trọng lượng hơn cho mức tăng riêng."
+            },
+            "goi": "rehearsal([(-2, 1)], 3, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.5, -1.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rehearsal([], 5, 2) · The noisier group gets less weight on its own gain.",
+              "vi": "rehearsal([], 5, 2) · Nhóm có sai số lớn hơn nhận ít trọng lượng hơn cho mức tăng riêng."
+            },
+            "goi": "rehearsal([], 5, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "More uncertainty means more shrinkage.|||Sai số lớn hơn kéo ước lượng mạnh hơn."
+        },
+        {
+          "loi": "A doubled spread quarters the variance ratio.|||Độ phân tán gấp đôi làm tỷ số phương sai giảm còn 1/4."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

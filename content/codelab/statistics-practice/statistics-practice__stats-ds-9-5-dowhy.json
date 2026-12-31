@@ -1,0 +1,465 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-9-5-dowhy",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-9-5-dowhy"
+  },
+  "exercises": [
+    {
+      "title": "A test with a fake label",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A library studies whether a staff suggestion changes reading time. The browser lacks DoWhy, so the analyst checks two refutations in Python. A placebo replaces the suggestion with a shuffled label. A random common cause adds an unrelated column to the adjustment.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>abs(placebo) &lt; tolerance</code>, <code>abs(extra-effect) &lt; tolerance</code>, <code>abs(placebo-effect) &lt; tolerance</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thư viện xét ảnh hưởng của lời gợi ý từ thủ thư lên thời gian đọc. Trình duyệt thiếu DoWhy nên người phân tích kiểm hai phép bác bỏ bằng Python. Phép giả dược thay lời gợi ý bằng nhãn đã xáo, còn phép thêm nguyên nhân chung ngẫu nhiên đưa một cột độc lập vào tập điều chỉnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>abs(placebo) &lt; tolerance</code>, <code>abs(extra-effect) &lt; tolerance</code>, <code>abs(placebo-effect) &lt; tolerance</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use a different reference for each check.|||Bạn chọn mốc đối chiếu riêng cho từng phép kiểm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "effect = 6.0\nplacebo = 0.4\nextra = 5.8\ntolerance = 0.5\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "effect = 6.0\nplacebo = 0.4\nextra = 5.8\ntolerance = 0.5\n\ndef predict():\n    return (True, True, False)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The placebo gives 0.4 minutes and the extra cause shifts the estimate by 0.2 minutes. The analyst can report that both checks pass this rule. The library still needs a credible account of who gets suggestions.</p>",
+      "solutionExplanationHtmlVi": "<p>Giả dược cho 0,4 phút, còn nguyên nhân giả làm ước lượng dịch 0,2 phút. Người phân tích có thể báo cả hai phép kiểm đều đạt theo quy tắc này. Thư viện vẫn cần giải thích thuyết phục cách chọn độc giả nhận gợi ý.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · abs(placebo) < tolerance · Use a different reference for each check.",
+              "vi": "predict()[0] · abs(placebo) < tolerance · Bạn chọn mốc đối chiếu riêng cho từng phép kiểm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · abs(extra-effect) < tolerance · Use a different reference for each check.",
+              "vi": "predict()[1] · abs(extra-effect) < tolerance · Bạn chọn mốc đối chiếu riêng cho từng phép kiểm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · abs(placebo-effect) < tolerance · Use a different reference for each check.",
+              "vi": "predict()[2] · abs(placebo-effect) < tolerance · Bạn chọn mốc đối chiếu riêng cho từng phép kiểm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use a different reference for each check.",
+              "vi": "predict() · Bạn chọn mốc đối chiếu riêng cho từng phép kiểm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, True, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The placebo should be close to zero.|||Hiệu ứng giả dược cần gần 0."
+        },
+        {
+          "loi": "The extra cause should leave the estimate close to its original value.|||Thêm nguyên nhân giả thì ước lượng cần gần giá trị ban đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Adjust for the workload",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A repair desk offers a checklist more often on busy days. Workload also affects repair time. Without DoWhy, the analyst uses the back-door formula assuming workload is the only common cause and all groups are comparable within each band.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>adjust(bands)</code> in <code>main.py</code>. Bands lists (users n, user mean a, others m, other mean b) per workload band. Counts are nonnegative integers and means are minutes. Return None if empty or any band lacks either group. Otherwise return the float population average effect in minutes, sum of (n+m)·(a−b) divided by total people.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import adjust; print(adjust([(1,5,3,7),(5,11,1,15)]))\"</code>. Expect <code>-3.2</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy sửa đồ hay phát bảng kiểm vào ngày đông khách. Khối lượng việc cũng ảnh hưởng thời gian sửa. Máy chấm thiếu DoWhy nên người phân tích dùng công thức cửa sau, giả định khối lượng việc là nguyên nhân chung duy nhất và hai nhóm so được trong từng mức tải.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>adjust(bands)</code> trong <code>main.py</code>. bands liệt kê số người dùng n, trung bình nhóm dùng a, số người còn lại m và trung bình nhóm còn lại b theo từng mức tải. Số đếm nguyên không âm, trung bình tính bằng phút. Trả None nếu rỗng hoặc có mức thiếu một nhóm. Nếu đủ, trả hiệu ứng trung bình toàn bộ theo phút kiểu float, bằng tổng (n+m)·(a−b) chia cho tổng số người.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import adjust; print(adjust([(1,5,3,7),(5,11,1,15)]))\"</code>. Kết quả cần thấy là <code>-3.2</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "adjust([(1,5,3,7),(5,11,1,15)])",
+          "output": "-3.2"
+        },
+        {
+          "input": "adjust([(3,5,1,8)])",
+          "output": "-3.0"
+        },
+        {
+          "input": "adjust([(0,0,3,7)])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "The target population includes people from both groups.|||Tổng thể mục tiêu gồm người ở cả hai nhóm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def adjust(bands):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def adjust(bands):\n    if not bands or any(not n or not m for n,a,m,b in bands):\n        return None\n    total = sum(n+m for n,a,m,b in bands)\n    return sum((n+m)*(a-b) for n,a,m,b in bands)/total\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two bands contribute 4 and 6 people with savings of 2 and 4 minutes. The manager can plan around a 3.2-minute saving if the assumptions hold. A hidden difference in repair difficulty could change the estimate.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai mức tải có 4 và 6 người, tiết kiệm lần lượt 2 và 4 phút. Quản lý có thể dự tính tiết kiệm 3,2 phút nếu các giả định đúng. Khác biệt chưa đo về độ khó sửa chữa có thể làm đổi ước lượng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "adjust([(1,5,3,7),(5,11,1,15)]) · The target population includes people from both groups.",
+              "vi": "adjust([(1,5,3,7),(5,11,1,15)]) · Tổng thể mục tiêu gồm người ở cả hai nhóm."
+            },
+            "goi": "adjust([(1,5,3,7),(5,11,1,15)])",
+            "saiSo": 1e-8,
+            "mongDoi": "-3.2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "adjust([(3,5,1,8)]) · The target population includes people from both groups.",
+              "vi": "adjust([(3,5,1,8)]) · Tổng thể mục tiêu gồm người ở cả hai nhóm."
+            },
+            "goi": "adjust([(3,5,1,8)])",
+            "saiSo": 1e-8,
+            "mongDoi": "-3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "adjust([(0,0,3,7)]) · The target population includes people from both groups.",
+              "vi": "adjust([(0,0,3,7)]) · Tổng thể mục tiêu gồm người ở cả hai nhóm."
+            },
+            "goi": "adjust([(0,0,3,7)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "adjust([]) · The target population includes people from both groups.",
+              "vi": "adjust([]) · Tổng thể mục tiêu gồm người ở cả hai nhóm."
+            },
+            "goi": "adjust([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Weight each band by its full population.|||Bạn gán trọng lượng theo toàn bộ số người trong từng mức."
+        },
+        {
+          "loi": "Both choices must appear in every band.|||Mỗi mức cần đủ hai lựa chọn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How much bias changes the plan?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A laundry wants to buy a new dryer if it saves enough minutes. The browser lacks DoWhy, so the analyst checks a range of possible biases in an adjusted estimate and compares a placebo result with zero.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>sensitivity(estimate, biases, placebo)</code> in <code>main.py</code>. Estimate is the adjusted saving in minutes. Biases lists possible signed overstatements in minutes. True saving under each scenario is estimate minus bias. Return (lowest, highest, approve) with float bounds and a bool. Approve only if the lowest saving exceeds 3 minutes and the absolute placebo saving is below 0.5 minutes. Empty biases gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import sensitivity; print(sensitivity(5, [-1, 1, 3], 0.2))\"</code>. Expect <code>(2.0, 6.0, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm giặt muốn mua máy sấy mới nếu tiết kiệm đủ thời gian. Trình duyệt thiếu DoWhy nên người phân tích thử một dải thiên lệch có thể có trong ước lượng đã điều chỉnh và đối chiếu kết quả giả dược với 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>sensitivity(estimate, biases, placebo)</code> trong <code>main.py</code>. estimate là số phút tiết kiệm đã điều chỉnh. biases liệt kê các mức ước lượng quá cao có dấu, tính bằng phút. Mức tiết kiệm theo từng kịch bản bằng estimate trừ thiên lệch. Trả tuple cận thấp nhất, cao nhất kiểu float và cờ duyệt bool. Chỉ duyệt nếu mức thấp nhất vượt 3 phút và trị tuyệt đối mức tiết kiệm giả dược placebo dưới 0,5 phút. biases rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import sensitivity; print(sensitivity(5, [-1, 1, 3], 0.2))\"</code>. Kết quả cần thấy là <code>(2.0, 6.0, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "sensitivity(5, [-1, 1, 3], 0.2)",
+          "output": "(2.0, 6.0, False)"
+        },
+        {
+          "input": "sensitivity(5, [0, 1], -0.8)",
+          "output": "(4.0, 5.0, False)"
+        },
+        {
+          "input": "sensitivity(6, [1, 2], 0.1)",
+          "output": "(4.0, 5.0, True)"
+        }
+      ],
+      "hintsJson": [
+        "The largest overstatement produces the smallest saving.|||Mức ước lượng quá cao lớn nhất cho mức tiết kiệm nhỏ nhất.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sensitivity(estimate, biases, placebo):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sensitivity(estimate, biases, placebo):\n    if not biases:\n        return None\n    values = [float(estimate-b) for b in biases]\n    lo,hi = min(values),max(values)\n    return lo,hi,lo>3 and abs(placebo)<0.5\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A bias of 3 minutes leaves only 2 minutes of savings. The owner should hold off under this rule even with a small placebo result. The next question is whether that bias is plausible for the loads being dried.</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu báo cao hơn thực tế 3 phút thì thời gian tiết kiệm chỉ còn 2 phút. Theo quy tắc này, chủ tiệm nên hoãn mua dù kết quả giả dược nhỏ. Câu hỏi tiếp theo là mức thiên lệch ấy có hợp lý với các mẻ sấy thực tế hay không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sensitivity(5, [-1, 1, 3], 0.2) · The largest overstatement produces the smallest saving.",
+              "vi": "sensitivity(5, [-1, 1, 3], 0.2) · Mức ước lượng quá cao lớn nhất cho mức tiết kiệm nhỏ nhất."
+            },
+            "goi": "sensitivity(5, [-1, 1, 3], 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 6.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sensitivity(5, [0, 1], -0.8) · The largest overstatement produces the smallest saving.",
+              "vi": "sensitivity(5, [0, 1], -0.8) · Mức ước lượng quá cao lớn nhất cho mức tiết kiệm nhỏ nhất."
+            },
+            "goi": "sensitivity(5, [0, 1], -0.8)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 5.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sensitivity(6, [1, 2], 0.1) · The largest overstatement produces the smallest saving.",
+              "vi": "sensitivity(6, [1, 2], 0.1) · Mức ước lượng quá cao lớn nhất cho mức tiết kiệm nhỏ nhất."
+            },
+            "goi": "sensitivity(6, [1, 2], 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 5.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sensitivity(5, [], 0.1) · The largest overstatement produces the smallest saving.",
+              "vi": "sensitivity(5, [], 0.1) · Mức ước lượng quá cao lớn nhất cho mức tiết kiệm nhỏ nhất."
+            },
+            "goi": "sensitivity(5, [], 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check the worst case before buying.|||Bạn xét trường hợp xấu nhất trước khi mua."
+        },
+        {
+          "loi": "A negative placebo can also be large.|||Giả dược âm cũng có thể lệch nhiều."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A trial of priority lanes",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A warehouse opens a priority lane for some orders. The lead wants a causal report on packing minutes. Without DoWhy, you will identify common causes in a small DAG, adjust for them and repeat the estimate with a preassigned placebo flag.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>lanes(graph, rows)</code> in <code>main.py</code>. Graph maps string nodes to lists of direct children. Every parent of lane also points to time. These common parents are the only back-door causes, all observed. Other nodes can be mediators or colliders. Rows lists dicts with integer background values, flags lane and fake (0/1), and numeric time in minutes. Group by the sorted common parent names. Within each group compute mean time with flag 1 minus mean time with flag 0, then average these differences weighted by group size. Do this separately for lane and fake. Return None for empty rows or if any group lacks either value for either flag. Otherwise return (sorted list of common parents, raw lane gap, adjusted lane gap, adjusted fake gap, pass). Gaps are floats. Raw compares the two lane groups without adjustment. Pass is True if the adjusted lane gap is below −1 minute and the absolute adjusted fake gap is below 0.5 minutes.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import lanes; print(lanes({'size':['lane','time'],'lane':['scan'],'scan':['time']}, [dict(size=s,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,0,6),(1,0,1,6),(1,1,0,4),(1,1,1,4),(2,0,0,12),(2,0,1,12),(2,1,0,8),(2,1,1,8),(2,1,0,8),(2,1,1,8)]]))\"</code>. Expect <code>(['size'], -2.333333333333333, -3.2, 0.0, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho hàng mở làn ưu tiên cho một số đơn. Trưởng kho cần báo cáo nhân quả về số phút đóng gói. Máy chấm thiếu DoWhy nên bạn tìm nguyên nhân chung trong đồ thị nhỏ, điều chỉnh theo chúng rồi lặp phép tính với cờ giả dược đã chia sẵn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>lanes(graph, rows)</code> trong <code>main.py</code>. graph ánh xạ tên biến kiểu str sang danh sách con trực tiếp. Mọi cha của lane đều trỏ tới time. Các cha chung này là toàn bộ nguyên nhân gây nhiễu qua cửa sau và đều đã đo. Các biến khác có thể là trung gian hoặc biến va chạm. rows gồm các dict chứa giá trị nền kiểu int, cờ lane và fake nhận 0 hoặc 1, cùng time tính bằng phút. Gom nhóm theo các tên cha chung đã xếp tăng dần. Trong từng nhóm lấy thời gian trung bình khi cờ bằng 1 trừ khi bằng 0, rồi tính trung bình các hiệu theo trọng lượng là cỡ nhóm. Làm riêng cho lane và fake. Trả None nếu rows rỗng hoặc có nhóm thiếu một giá trị của một trong hai cờ. Nếu đủ, trả tuple danh sách cha chung đã xếp, hiệu thô của lane, hiệu đã điều chỉnh của lane, hiệu đã điều chỉnh của fake và cờ đạt. Các hiệu kiểu float. Hiệu thô so hai nhóm lane trước điều chỉnh. Cờ True nếu hiệu lane đã điều chỉnh dưới −1 phút và trị tuyệt đối hiệu fake đã điều chỉnh dưới 0,5 phút.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import lanes; print(lanes({'size':['lane','time'],'lane':['scan'],'scan':['time']}, [dict(size=s,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,0,6),(1,0,1,6),(1,1,0,4),(1,1,1,4),(2,0,0,12),(2,0,1,12),(2,1,0,8),(2,1,1,8),(2,1,0,8),(2,1,1,8)]]))\"</code>. Kết quả cần thấy là <code>(['size'], -2.333333333333333, -3.2, 0.0, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "lanes({'size':['lane','time'],'lane':['scan'],'scan':['time']}, [dict(size=s,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,0,6),(1,0,1,6),(1,1,0,4),(1,1,1,4),(2,0,0,12),(2,0,1,12),(2,1,0,8),(2,1,1,8),(2,1,0,8),(2,1,1,8)]])",
+          "output": "(['size'], -2.333333333333333, -3.2, 0.0, True)"
+        },
+        {
+          "input": "lanes({}, [dict(lane=1,fake=0,time=4),dict(lane=0,fake=1,time=8)])",
+          "output": "([], -4.0, -4.0, 4.0, False)"
+        },
+        {
+          "input": "lanes({'size':['lane','time'],'shift':['lane','time'],'scan':['time']}, [dict(size=s,shift=1,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,1,10),(1,1,0,8),(2,0,0,6),(2,1,1,4)]])",
+          "output": "(['shift', 'size'], -2.0, -2.0, 0.0, True)"
+        }
+      ],
+      "hintsJson": [
+        "Compare orders of the same size first, then use their population shares.|||Bạn so đơn cùng kích cỡ trước rồi dùng tỷ trọng từng nhóm trong tổng thể.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def lanes(graph, rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def lanes(graph, rows):\n    from statistics import fmean\n    if not rows:\n        return None\n    keys = sorted(k for k,children in graph.items() if 'lane' in children and 'time' in children)\n    groups = {}\n    for row in rows:\n        key = tuple(row[k] for k in keys)\n        groups.setdefault(key,[]).append(row)\n    def gap(data,flag):\n        return fmean(r['time'] for r in data if r[flag])-fmean(r['time'] for r in data if not r[flag])\n    def adjusted(flag):\n        return sum(len(g)*gap(g,flag) for g in groups.values())/len(rows)\n    if any(len({r[flag] for r in g})<2 for g in groups.values() for flag in ('lane','fake')):\n        return None\n    raw = gap(rows,'lane')\n    effect = adjusted('lane')\n    fake = adjusted('fake')\n    return keys,raw,effect,fake,effect < -1 and abs(fake) < 0.5\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two size groups give gaps of −2 and −4 minutes, weighted by 4 and 6 orders. The lead can report a 3.2-minute reduction if the graph is right and comparable orders have no hidden differences. The zero placebo gap passes the check but leaves those assumptions open.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai nhóm kích cỡ cho hiệu −2 và −4 phút với trọng lượng 4 và 6 đơn. Trưởng kho có thể báo mức giảm 3,2 phút nếu đồ thị đúng và các đơn cùng nhóm không có khác biệt ẩn gây nhiễu. Hiệu giả dược bằng 0 đạt phép kiểm, còn các giả định ấy vẫn cần xem xét.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lanes({'size':['lane','time'],'lane':['scan'],'scan':['time']}, [dict(size=s,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,0,6),(1,0,1,6),(1,1,0,4),(1,1,1,4),(2,0,0,12),(2,0,1,12),(2,1,0,8),(2,1,1,8),(2,1,0,8),(2,1,1,8)]]) · Compare orders of the same size first, then use their population shares.",
+              "vi": "lanes({'size':['lane','time'],'lane':['scan'],'scan':['time']}, [dict(size=s,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,0,6),(1,0,1,6),(1,1,0,4),(1,1,1,4),(2,0,0,12),(2,0,1,12),(2,1,0,8),(2,1,1,8),(2,1,0,8),(2,1,1,8)]]) · Bạn so đơn cùng kích cỡ trước rồi dùng tỷ trọng từng nhóm trong tổng thể."
+            },
+            "goi": "lanes({'size':['lane','time'],'lane':['scan'],'scan':['time']}, [dict(size=s,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,0,6),(1,0,1,6),(1,1,0,4),(1,1,1,4),(2,0,0,12),(2,0,1,12),(2,1,0,8),(2,1,1,8),(2,1,0,8),(2,1,1,8)]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['size'], -2.333333333333333, -3.2, 0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lanes({}, [dict(lane=1,fake=0,time=4),dict(lane=0,fake=1,time=8)]) · Compare orders of the same size first, then use their population shares.",
+              "vi": "lanes({}, [dict(lane=1,fake=0,time=4),dict(lane=0,fake=1,time=8)]) · Bạn so đơn cùng kích cỡ trước rồi dùng tỷ trọng từng nhóm trong tổng thể."
+            },
+            "goi": "lanes({}, [dict(lane=1,fake=0,time=4),dict(lane=0,fake=1,time=8)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], -4.0, -4.0, 4.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lanes({'size':['lane','time'],'shift':['lane','time'],'scan':['time']}, [dict(size=s,shift=1,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,1,10),(1,1,0,8),(2,0,0,6),(2,1,1,4)]]) · Compare orders of the same size first, then use their population shares.",
+              "vi": "lanes({'size':['lane','time'],'shift':['lane','time'],'scan':['time']}, [dict(size=s,shift=1,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,1,10),(1,1,0,8),(2,0,0,6),(2,1,1,4)]]) · Bạn so đơn cùng kích cỡ trước rồi dùng tỷ trọng từng nhóm trong tổng thể."
+            },
+            "goi": "lanes({'size':['lane','time'],'shift':['lane','time'],'scan':['time']}, [dict(size=s,shift=1,lane=a,fake=f,time=t) for s,a,f,t in [(1,0,1,10),(1,1,0,8),(2,0,0,6),(2,1,1,4)]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['shift', 'size'], -2.0, -2.0, 0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lanes({'shift':['lane','time']}, [dict(shift=1,lane=1,fake=0,time=3),dict(shift=2,lane=0,fake=1,time=6)]) · Compare orders of the same size first, then use their population shares.",
+              "vi": "lanes({'shift':['lane','time']}, [dict(shift=1,lane=1,fake=0,time=3),dict(shift=2,lane=0,fake=1,time=6)]) · Bạn so đơn cùng kích cỡ trước rồi dùng tỷ trọng từng nhóm trong tổng thể."
+            },
+            "goi": "lanes({'shift':['lane','time']}, [dict(shift=1,lane=1,fake=0,time=3),dict(shift=2,lane=0,fake=1,time=6)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lanes({}, []) · Compare orders of the same size first, then use their population shares.",
+              "vi": "lanes({}, []) · Bạn so đơn cùng kích cỡ trước rồi dùng tỷ trọng từng nhóm trong tổng thể."
+            },
+            "goi": "lanes({}, [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adjust for all common parents.|||Bạn điều chỉnh theo đủ các cha chung."
+        },
+        {
+          "loi": "The placebo must be checked against zero.|||Bạn cần đối chiếu giả dược với 0."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-7-4-tan-suat-vs-bayes",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-7-4-tan-suat-vs-bayes"
+  },
+  "exercises": [
+    {
+      "title": "What does 95% cover?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A survey team repeats a sampling plan for a 95% confidence interval with a fixed true gain of 3 points. The last run also gives a Bayesian interval from 2 to 5 points and a discrete posterior over gains. The analyst checks coverage across runs and posterior mass in the last interval.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(covered)/len(covered)</code>, <code>sum(covered)</code>, <code>sum(w for gain,w in posterior if 2 &lt;= gain &lt;= 5)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhóm khảo sát lặp quy trình lấy mẫu để lập khoảng tin cậy 95 % với mức tăng thật cố định 3 điểm. Lần cuối còn cho khoảng Bayes từ 2 đến 5 điểm cùng phân phối hậu nghiệm rời rạc của mức tăng. Người phân tích kiểm độ bao phủ qua các lần chạy và xác suất hậu nghiệm trong khoảng cuối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(covered)/len(covered)</code>, <code>sum(covered)</code>, <code>sum(w for gain,w in posterior if 2 &lt;= gain &lt;= 5)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check the fixed gain across runs, then sum weights for the last run.|||Bạn kiểm mức tăng cố định qua các lần chạy rồi cộng trọng lượng ở lần cuối.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "intervals = [(1,4), (4,6), (2,5), (0,2)]\ncovered = [lo <= 3 <= hi for lo,hi in intervals]\nposterior = [(1,0.05), (3,0.65), (4,0.30)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "intervals = [(1,4), (4,6), (2,5), (0,2)]\ncovered = [lo <= 3 <= hi for lo,hi in intervals]\nposterior = [(1,0.05), (3,0.65), (4,0.30)]\n\ndef predict():\n    return (0.5, 2, 0.95)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two of four confidence intervals cover 3 points. The team needs many more runs to assess long-run coverage. For the last Bayesian interval it can report 95% posterior mass under its model.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 trong 4 khoảng tin cậy chứa mức tăng 3 điểm. Nhóm cần lặp nhiều hơn để đánh giá độ bao phủ dài hạn. Với khoảng Bayes cuối, nhóm có thể báo xác suất hậu nghiệm 95 % theo mô hình đã dùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(covered)/len(covered) · Check the fixed gain across runs, then sum weights for the last run.",
+              "vi": "predict()[0] · sum(covered)/len(covered) · Bạn kiểm mức tăng cố định qua các lần chạy rồi cộng trọng lượng ở lần cuối."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(covered) · Check the fixed gain across runs, then sum weights for the last run.",
+              "vi": "predict()[1] · sum(covered) · Bạn kiểm mức tăng cố định qua các lần chạy rồi cộng trọng lượng ở lần cuối."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(w for gain,w in posterior if 2 <= gain <= 5) · Check the fixed gain across runs, then sum weights for the last run.",
+              "vi": "predict()[2] · sum(w for gain,w in posterior if 2 <= gain <= 5) · Bạn kiểm mức tăng cố định qua các lần chạy rồi cộng trọng lượng ở lần cuối."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.95"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the fixed gain across runs, then sum weights for the last run.",
+              "vi": "predict() · Bạn kiểm mức tăng cố định qua các lần chạy rồi cộng trọng lượng ở lần cuối."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 2, 0.95)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Observed coverage can differ from the nominal level.|||Độ bao phủ quan sát có thể khác mức danh nghĩa."
+        },
+        {
+          "loi": "Sum the posterior weights inside the interval.|||Bạn cộng trọng lượng hậu nghiệm trong khoảng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Pairs of plausible gains",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A podcast editor compares two introductions. The analyst has paired independent posterior draws of completion rates and needs a central interval and the chance of a useful gain.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gains(pairs, goal)</code> in <code>main.py</code>. Pairs lists (new, old) rates in [0,1]. For each pair compute gain = 100·(new−old) in percentage points. Return three floats (2.5th percentile, 97.5th percentile, share strictly above goal in points). For quantile p interpolate linearly at index p·(n−1) from 0 in sorted gains. Empty gives None.</li>\n  <li>Round all outputs with round(x, 4) after comparison.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gains; print(gains([(0.75,0.5),(0.25,0.5),(0.5,0.5)], 10))\"</code>. Expect <code>(-23.75, 23.75, 0.3333)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Biên tập viên chương trình âm thanh so hai đoạn mở đầu. Người phân tích đã ghép từng cặp mẫu hậu nghiệm độc lập của tỷ lệ nghe hết và cần khoảng giữa cùng xác suất đạt mức tăng hữu ích.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gains(pairs, goal)</code> trong <code>main.py</code>. pairs gồm các cặp tỷ lệ mới, cũ trong [0,1]. Với mỗi cặp tính mức tăng 100·(mới−cũ) theo điểm phần trăm. Trả tuple 3 số float gồm phân vị 2,5 %, phân vị 97,5 % và tỷ lệ vượt hẳn goal tính theo điểm. Với phân vị p, nội suy tuyến tính ở chỉ số p·(n−1) tính từ 0 trên dãy mức tăng đã xếp. Rỗng trả None.</li>\n  <li>Bạn dùng round(x, 4) cho mọi kết quả sau khi so ngưỡng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gains; print(gains([(0.75,0.5),(0.25,0.5),(0.5,0.5)], 10))\"</code>. Kết quả cần thấy là <code>(-23.75, 23.75, 0.3333)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gains([(0.75,0.5),(0.25,0.5),(0.5,0.5)], 10)",
+          "output": "(-23.75, 23.75, 0.3333)"
+        },
+        {
+          "input": "gains([(0.5,0.25)], 30)",
+          "output": "(25.0, 25.0, 0.0)"
+        },
+        {
+          "input": "gains([], 2)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Subtract within pairs before sorting.|||Bạn lấy hiệu trong từng cặp trước khi xếp.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gains(pairs, goal):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gains(pairs, goal):\n    if not pairs:\n        return None\n    xs = sorted(100*(a-b) for a,b in pairs)\n    def quantile(p):\n        pos = p*(len(xs)-1)\n        i = int(pos)\n        return xs[i]+(pos-i)*(xs[min(i+1,len(xs)-1)]-xs[i])\n    return round(quantile(.025),4), round(quantile(.975),4), round(sum(x > goal for x in xs)/len(xs),4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only one of three gains exceeds 10 points. The editor should ask for more draws before relying on the estimated chance. The interval also allows a loss of listeners.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỉ 1 trong 3 mức tăng vượt 10 điểm. Biên tập viên nên yêu cầu rút thêm mẫu trước khi dựa vào xác suất ước lượng. Khoảng khả tín còn cho thấy khả năng mất người nghe.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([(0.75,0.5),(0.25,0.5),(0.5,0.5)], 10) · Subtract within pairs before sorting.",
+              "vi": "gains([(0.75,0.5),(0.25,0.5),(0.5,0.5)], 10) · Bạn lấy hiệu trong từng cặp trước khi xếp."
+            },
+            "goi": "gains([(0.75,0.5),(0.25,0.5),(0.5,0.5)], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-23.75, 23.75, 0.3333)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([(0.5,0.25)], 30) · Subtract within pairs before sorting.",
+              "vi": "gains([(0.5,0.25)], 30) · Bạn lấy hiệu trong từng cặp trước khi xếp."
+            },
+            "goi": "gains([(0.5,0.25)], 30)",
+            "saiSo": 1e-8,
+            "mongDoi": "(25.0, 25.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([], 2) · Subtract within pairs before sorting.",
+              "vi": "gains([], 2) · Bạn lấy hiệu trong từng cặp trước khi xếp."
+            },
+            "goi": "gains([], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([(0.8,0.7),(0.4,0.2)], 5) · Subtract within pairs before sorting.",
+              "vi": "gains([(0.8,0.7),(0.4,0.2)], 5) · Bạn lấy hiệu trong từng cặp trước khi xếp."
+            },
+            "goi": "gains([(0.8,0.7),(0.4,0.2)], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.25, 19.75, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the sign of each gain.|||Giữ dấu của từng mức tăng."
+        },
+        {
+          "loi": "The goal is in percentage points.|||Mục tiêu tính theo điểm phần trăm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Does the prior change the vote?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A team tests a new filter for sorting metal scraps. The lead wants to know whether the decision survives a stronger prior at the same mean.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>vote(new, old, weights)</code> in <code>main.py</code>. New and old are pairs of integer correct counts k and totals n with 0 ≤ k ≤ n. For each positive integer weight w in weights, use independent Beta(w,w) priors for the two rates. Their posterior means are (w+k)/(2w+n). Return a list of tuples (mean gain in percentage points as float, passes as bool) in weight order. Pass if 100·(new mean−old mean) &gt; 12. Empty weights gives [].</li>\n  <li>Round the gain with round(x, 2) after deciding.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import vote; print(vote((8,10), (4,10), [1,20]))\"</code>. Expect <code>[(33.33, True), (8.0, False)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội phân loại phế liệu thử bộ lọc mới. Trưởng nhóm muốn biết quyết định có đổi khi tăng trọng lượng tiên nghiệm mà giữ nguyên trung bình hay không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>vote(new, old, weights)</code> trong <code>main.py</code>. new và old là các cặp số lần đúng k và tổng số n, đều nguyên với 0 ≤ k ≤ n. Với mỗi trọng lượng nguyên dương w trong weights, dùng tiên nghiệm Beta(w,w) độc lập cho hai tỷ lệ. Trung bình hậu nghiệm là (w+k)/(2w+n). Trả danh sách tuple gồm mức tăng trung bình theo điểm phần trăm kiểu float và cờ đạt kiểu bool theo thứ tự trọng lượng. Đạt nếu 100·(trung bình mới−trung bình cũ) &gt; 12. weights rỗng trả [].</li>\n  <li>Bạn làm tròn mức tăng bằng round(x, 2) sau khi quyết định.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import vote; print(vote((8,10), (4,10), [1,20]))\"</code>. Kết quả cần thấy là <code>[(33.33, True), (8.0, False)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "vote((8,10), (4,10), [1,20])",
+          "output": "[(33.33, True), (8.0, False)]"
+        },
+        {
+          "input": "vote((0,0), (1,4), [2])",
+          "output": "[(12.5, True)]"
+        },
+        {
+          "input": "vote((1,3), (2,3), [1])",
+          "output": "[(-20.0, False)]"
+        }
+      ],
+      "hintsJson": [
+        "Increasing both prior counts pulls each estimate toward half.|||Tăng cả hai số đếm tiên nghiệm kéo từng ước lượng về 0,5.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def vote(new, old, weights):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def vote(new, old, weights):\n    def mean(pair, w):\n        k,n = pair\n        return (w+k)/(2*w+n)\n    out = []\n    for w in weights:\n        gain = 100*(mean(new,w)-mean(old,w))\n        out.append((round(gain, 2), gain > 12))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The mean gain drops from 33.33 to 8 points. The lead should justify the prior before approving the filter. This rule uses a mean and leaves the chance of a loss open.</p>",
+      "solutionExplanationHtmlVi": "<p>Mức tăng trung bình giảm từ 33,33 xuống 8 điểm. Trưởng nhóm cần nêu căn cứ chọn tiên nghiệm trước khi duyệt bộ lọc. Quy tắc dựa vào trung bình nên vẫn còn câu hỏi về khả năng kết quả xấu đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "vote((8,10), (4,10), [1,20]) · Increasing both prior counts pulls each estimate toward half.",
+              "vi": "vote((8,10), (4,10), [1,20]) · Tăng cả hai số đếm tiên nghiệm kéo từng ước lượng về 0,5."
+            },
+            "goi": "vote((8,10), (4,10), [1,20])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(33.33, True), (8.0, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "vote((0,0), (1,4), [2]) · Increasing both prior counts pulls each estimate toward half.",
+              "vi": "vote((0,0), (1,4), [2]) · Tăng cả hai số đếm tiên nghiệm kéo từng ước lượng về 0,5."
+            },
+            "goi": "vote((0,0), (1,4), [2])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(12.5, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "vote((1,3), (2,3), [1]) · Increasing both prior counts pulls each estimate toward half.",
+              "vi": "vote((1,3), (2,3), [1]) · Tăng cả hai số đếm tiên nghiệm kéo từng ước lượng về 0,5."
+            },
+            "goi": "vote((1,3), (2,3), [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(-20.0, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "vote((0,0), (0,0), []) · Increasing both prior counts pulls each estimate toward half.",
+              "vi": "vote((0,0), (0,0), []) · Tăng cả hai số đếm tiên nghiệm kéo từng ước lượng về 0,5."
+            },
+            "goi": "vote((0,0), (0,0), [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both prior counts contribute to the denominator.|||Cả hai số đếm tiên nghiệm đều góp vào mẫu số."
+        },
+        {
+          "loi": "Update each group with its own observations.|||Cập nhật từng nhóm bằng dữ liệu riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A second look at the alarm",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cold store checks the chance of a high alarm rate at each depot. A manager wants an exact reference for a sampler and a sensitivity check before sending a crew. The browser lacks PyMC, so use finite sums.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>dispatch(sites)</code> in <code>main.py</code>. Sites lists integer pairs (alarms k, checks n) with 0 ≤ k ≤ n ≤ 60. Assume independent checks at a stable rate per site. For each site use Beta(1,1) then Beta(3,3) as priors. Update Beta(a,b) to Beta(A,B) with A=a+k, B=b+n−k. For each posterior compute mean A/(A+B) and chance of rate above 0.5 as sum of comb(N,j) for j from 0 to A−1 divided by 2^N, where N=A+B−1 and comb is the binomial coefficient. Return a list in site order of tuples (first mean, first chance, second mean, second chance, dispatch). The first four values are floats. Dispatch is True only when both chances exceed 0.8. Empty gives [].</li>\n  <li>Use round(x, 4) for the four floats after deciding.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import dispatch; print(dispatch([(2,2), (4,4)]))\"</code>. Expect <code>[(0.75, 0.875, 0.625, 0.7734, False), (0.8333, 0.9688, 0.7, 0.9102, True)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho lạnh kiểm khả năng tỷ lệ báo động ở từng trạm vượt mức cho phép. Quản lý cần mốc tính chính xác để kiểm bộ lấy mẫu và xem kết luận nhạy với tiên nghiệm ra sao trước khi cử người. Trình duyệt thiếu PyMC nên bạn dùng tổng hữu hạn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>dispatch(sites)</code> trong <code>main.py</code>. sites gồm cặp số báo động k và số lượt kiểm n, đều nguyên với 0 ≤ k ≤ n ≤ 60. Giả định các lượt kiểm độc lập, tỷ lệ ổn định tại từng trạm. Mỗi trạm lần lượt dùng tiên nghiệm Beta(1,1) rồi Beta(3,3). Cập nhật Beta(a,b) thành Beta(A,B) với A=a+k, B=b+n−k. Với mỗi hậu nghiệm tính trung bình A/(A+B) và xác suất tỷ lệ vượt 0,5 bằng tổng comb(N,j) từ j = 0 đến A−1 chia cho 2^N, trong đó N=A+B−1 và comb là hệ số nhị thức. Trả danh sách theo thứ tự trạm gồm tuple trung bình và xác suất lần đầu, trung bình và xác suất lần sau, cờ cử người. Bốn giá trị đầu kiểu float. Cờ True chỉ khi cả hai xác suất vượt 0,8. Rỗng trả [].</li>\n  <li>Bạn dùng round(x, 4) cho 4 số float sau khi quyết định.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import dispatch; print(dispatch([(2,2), (4,4)]))\"</code>. Kết quả cần thấy là <code>[(0.75, 0.875, 0.625, 0.7734, False), (0.8333, 0.9688, 0.7, 0.9102, True)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dispatch([(2,2), (4,4)])",
+          "output": "[(0.75, 0.875, 0.625, 0.7734, False), (0.8333, 0.9688, 0.7, 0.9102, True)]"
+        },
+        {
+          "input": "dispatch([(0,0)])",
+          "output": "[(0.5, 0.5, 0.5, 0.5, False)]"
+        },
+        {
+          "input": "dispatch([(0,2)])",
+          "output": "[(0.25, 0.125, 0.375, 0.2266, False)]"
+        }
+      ],
+      "hintsJson": [
+        "Check the first station with N = 3 and then N = 7.|||Bạn kiểm trạm đầu với N = 3 rồi N = 7.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dispatch(sites):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dispatch(sites):\n    from math import comb\n    def summary(k,n,w):\n        a,b = w+k,w+n-k\n        N = a+b-1\n        chance = sum(comb(N,j) for j in range(a))/2**N\n        return a/(a+b), chance\n    report = []\n    for k,n in sites:\n        x,p = summary(k,n,1)\n        y,q = summary(k,n,3)\n        report.append((round(x,4),round(p,4),round(y,4),round(q,4),min(p,q)>0.8))\n    return report\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>At the first station the chances are 7/8 and 99/128. The manager should wait for more checks there because the decision depends on the prior. Both estimates at the second station support sending a crew.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở trạm đầu, hai xác suất là 7/8 và 99/128. Quản lý nên chờ thêm lượt kiểm vì quyết định còn phụ thuộc vào tiên nghiệm. Cả hai ước lượng ở trạm thứ hai đều ủng hộ việc cử người.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([(2,2), (4,4)]) · Check the first station with N = 3 and then N = 7.",
+              "vi": "dispatch([(2,2), (4,4)]) · Bạn kiểm trạm đầu với N = 3 rồi N = 7."
+            },
+            "goi": "dispatch([(2,2), (4,4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.75, 0.875, 0.625, 0.7734, False), (0.8333, 0.9688, 0.7, 0.9102, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([(0,0)]) · Check the first station with N = 3 and then N = 7.",
+              "vi": "dispatch([(0,0)]) · Bạn kiểm trạm đầu với N = 3 rồi N = 7."
+            },
+            "goi": "dispatch([(0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.5, 0.5, 0.5, 0.5, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([(0,2)]) · Check the first station with N = 3 and then N = 7.",
+              "vi": "dispatch([(0,2)]) · Bạn kiểm trạm đầu với N = 3 rồi N = 7."
+            },
+            "goi": "dispatch([(0,2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.25, 0.125, 0.375, 0.2266, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([]) · Check the first station with N = 3 and then N = 7.",
+              "vi": "dispatch([]) · Bạn kiểm trạm đầu với N = 3 rồi N = 7."
+            },
+            "goi": "dispatch([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The last term has index A−1.|||Hạng tử cuối có chỉ số A−1."
+        },
+        {
+          "loi": "Both assumptions must support dispatch.|||Cả hai giả định đều phải ủng hộ quyết định cử người."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

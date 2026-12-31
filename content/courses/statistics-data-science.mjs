@@ -7,6 +7,7 @@
  * Soạn chi tiết sau theo quy trình khoá Docker (content/courses/docker/_HOP-DONG.md). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './statistics-data-science/_da-soan.mjs';
 
 export default {
   category: { slug: 'ai', name: 'AI & Tự động hoá', icon: 'Sparkles', sortOrder: 6 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'Python và pandas cơ bản (khoá Python /courses/python tới Chương 10, hoặc Machine Learning /courses/machine-learning Chương 3–4), SQL cơ bản (khoá PostgreSQL /courses/postgresql). Nên học trước Toán cho Machine Learning (/courses/math-for-ml) — ít nhất Chương 8 (xác suất) và Chương 9 (MLE). Biết Data Engineering (/courses/data-engineering) là lợi thế khi làm dự án cuối khoá.',
     documentsNote: 'Tài liệu chính: OpenIntro Statistics (openintro.org, miễn phí) • "An Introduction to Statistical Learning with Applications in Python" (James, Witten, Hastie, Tibshirani, Taylor — statlearning.com, miễn phí) • "Trustworthy Online Controlled Experiments" (Kohavi, Tang, Xu — Cambridge University Press 2020) • "Causal Inference: What If" (Hernán & Robins, miễn phí tại trang của Harvard T.H. Chan School of Public Health) • "Forecasting: Principles and Practice" 3rd ed. (Hyndman & Athanasopoulos — otexts.com/fpp3) • ASA Statement on Statistical Significance and P-Values (The American Statistician, 2016) • Tài liệu statsmodels.org, scipy.org, pymc.io, seaborn.pydata.org, quarto.org • "Storytelling with Data" (Cole Nussbaumer Knaflic, Wiley 2015).',
   },
-  sections: khung('stats-ds', [
+  sections: daSoan(khung('stats-ds', [
     ['Section 0 — What data science is, and why statistics comes first', 'Mục 0 — Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'Bức tranh nghề, những thất bại nổi tiếng và cách học khoá này.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Data science in everyday words, its history, and famous failures of reasoning with data', 'Bắt đầu tại đây (1/2) — Khoa học dữ liệu bằng lời đời thường, lịch sử, và những lần suy luận sai nổi tiếng', 'Thống kê = học từ dữ liệu khi có nhiễu · Mốc: Fisher "Statistical Methods for Research Workers" 1925, Tukey "The Future of Data Analysis" 1962 và "Exploratory Data Analysis" 1977, chức danh "data scientist" (DJ Patil & Jeff Hammerbacher ~2008), HBR "sexiest job" 2012 · Thất bại thật: thăm dò Literary Digest 1936 (mẫu lệch), Google Flu Trends đoán quá tay 2012–2013, lỗi Excel trong bài Reinhart–Rogoff phát hiện 2013, khủng hoảng tái lập trong tâm lý học (Open Science Collaboration 2015) · Vì sao kết luận sai từ dữ liệu nguy hiểm hơn không có dữ liệu'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, the Data Scientist roadmap, and how to study', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, lộ trình Data Scientist, và cách học', 'Data analyst, data scientist, product analyst, analytics engineer — khác nhau ở đâu (bảng so sánh nghề đầy đủ ở /courses/data-engineering 11.1) · Lộ trình: python · postgresql · math-for-ml → statistics-data-science → machine-learning → (mlops-llmops) · Vị trí trong chuỗi LabFlow: Data Engineer dựng lakehouse (/courses/spark-lakehouse) → bạn phân tích → AI Engineer đưa model lên · Cách học: mỗi bài một câu hỏi thật, mô phỏng trước công thức sau'],
@@ -120,5 +121,5 @@ export default {
       ['du-bao', 'Forecasting equipment demand for next semester', 'Dự báo nhu cầu thiết bị cho học kỳ tới', 'Mùa vụ theo tuần học · So với mốc ngây thơ · Khoảng dự báo để mua thêm thiết bị'],
       ['bao-cao', 'The final report, a Streamlit app, and the interview story', 'Báo cáo cuối, ứng dụng Streamlit và câu chuyện phỏng vấn', 'Báo cáo Quarto 5 trang cho người không chuyên · App lọc theo phòng/thiết bị · Bàn giao đặc trưng cho /courses/mlops-llmops · Checklist toàn khoá'],
     ]],
-  ]),
+  ])),
 };

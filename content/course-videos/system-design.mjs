@@ -61,5 +61,12 @@ export default {
     'sysd-9-4-thanh-toan-giu-cho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/09-dat-ve/09-04-thanh-toan-giu-cho-520c3a32.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-10-2-goi-y': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/10-tim-kiem-goi-y-xep-hang/10-02-goi-y-b5753253.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-11-1-upload': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/11-media-va-video/11-01-upload-f4f230de.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-10-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/10-tim-kiem-goi-y-xep-hang/10-04-lab-ce1617af.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-11-3-phat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/11-media-va-video/11-03-phat-25a40ee6.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-12-2-adr': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-02-adr-66c8ee12.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-12-3-monolith-micro': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-03-monolith-micro-3bb2fa0f.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-12-4-review-migration': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-04-review-migration-3dab0c5b.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-13-1-yeu-cau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-01-yeu-cau-0706aee5.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-13-3-dung-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-03-dung-thu-671aa4ca.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -1,14 +1,22 @@
 import { M, T, hop, bt, tron, so, nv, ten, noi, viec, b, md, cau3, tom4, ln, term, the1, hang, cot, banner, bia, bang2, tramB, TIM, taoCanh, sodo, vien, vung, muc, tinh, duocMat, bieudo, truc, khuc, CH, hoiH, hangT, pvH, cdung, dothi, tt, lo, o2, mt, vong, cay, doimay, luoi, dongho, den, phan } from '../fa.mjs';
 const m = M; export const { canh, them } = taoCanh();
-// Bài 3.4 — Sổ trực bộ đàm. Số lấy từ: goc/fa-3-4.vi.txt, Limit, test_limit và PerDay.
+// Bài 3.4 — Sổ trực bộ đàm. Số lấy từ: goc/fa-3-4.vi.txt, Limit, test_limit, a_day, crowd và PerDay.
 export const meta={so:'3.4',slug:'03-04-dep-nang-cao',web:'fa-3-4-dep-nang-cao',ten:'Dependency dạng class và ghi đè dependency khi test',en:'Class-based dependencies and dependency overrides',icon:'📻',moc:'Ghi đè',sau:'3.5 · Lab 3, mỗi yêu cầu một session',chuong:CH[3],
- bar:[['radio','Radio log'],['code','Callable'],['clock','Time source'],['repeat','Override'],['timer','Boundary'],['server','Processes'],['shield','Real limits'],['flag','Daily quota']],lienKet:[],
+ bar:[['radio','Radio log'],['code','Callable'],['clock','Time source'],['repeat','Override'],['timer','Boundary'],['archive','Archive and queue'],['shield','Shared limits'],['flag','Daily quota']],lienKet:[],
  hoi:['Thử luật một phút có cần đợi một phút không?','Không, cho bài thử điều khiển nguồn giờ.','Phải thay đúng hàm đã khai và dọn sau khi thử.']};
 const say=(x,y,t,k=m.xam,c=56)=>T(x,y,t,{m:k,c,giua:true});
 const logbook=(x,y,n)=>hop(x-265,y-225,530,450,{v:m.nau,n:'#fff8ea',day:9})+
  [0,1,2].map(i=>'<path d="M'+(x-290)+' '+(y-130+i*130)+'h67" stroke="#666" stroke-linecap="round" stroke-width="20"/>'+say(x-100,y-130+i*130,n?'C01':'...',m.nau)+bt(i<n?'check':'minus',x+145,y-130+i*130,80,i<n?m.luc:m.nhat)).join('');
 const ask=sodo(), source=sodo(), swap=sodo(), central=sodo();
 const unit=(s,id,x,y,t,ic,k)=>s.nut(id,x,y,t,{w:445,h:200,ic,c:51,m:k});
+
+// Ngắt dòng trong ngoặc để giữ nguyên khai báo và cỡ chữ.
+const alias=(name,type,dep,version)=>hop(255,645,1410,300,{n:m.toi})+
+  ln(310,705,name+' = Annotated['+type+',')+ln(310,783,'    '+dep)+ln(310,861,']')+
+  say(1410,875,'FastAPI '+version+'+',m.trang,44);
+const desk=x=>bt('user-round',x,365,160,m.luc)+hop(x-140,445,280,33,{n:m.nau,r:9})+
+  [x-115,x+85].map(u=>hop(u,475,30,85,{n:m.nau,r:6})).join('');
+const six=(x,y,step,color)=>Array.from({length:6},(_,i)=>bt('user-round',x+i*step,y,step*0.82,color)).join('');
 
 them('on', 'Nghe rõ không', [
   'Chiếc bộ đàm của mình phát đi phát lại đúng một câu.',
@@ -110,12 +118,48 @@ them('don', 'Trả ca', [
   'Còn chương trình hỏi phí vẫn chạy cùng một đoạn mã trong cả hai lần thử.'],
   'Clean up on both sides of the test',term(105,235,1115,585,'Test setup',m.lam,['    hands = {"now": 1000.0}','    …','    gently.visits.clear()','    yield hands',{b:1,s:'    «x#a:app.dependency_overrides.clear()»'}])+b(1,bt('check',1520,425,200,m.luc)+say(1520,655,'2 passed',m.luc,68)), 5);
 
+them('phong', 'Mở một lần, đóng một lần', [
+  'Ở trại, cứ có người gọi bộ đàm hỏi hồ sơ là bạn trực phải mở khoá phòng lưu trữ à?',
+  'Mở một lần cho cả ca là đủ. Mỗi người chỉ cần mượn một bàn rồi trả.',
+  '{1}Trong mã cũ, cứ nhập tệp là phòng mở, mà chẳng có lúc đóng.',
+  'Mình dùng {a}lifespan để gắn việc mở và đóng phòng với vòng đời ứng dụng.',
+  'Trong bài thử, mình dùng khối with để mô phỏng lúc ứng dụng khởi động và dừng.', 'Phòng mở một lần. Hai yêu cầu lần lượt mượn bàn riêng. {2}Ứng dụng dừng, phòng mới đóng.'],
+  'One archive stays open across requests',
+  bt('door-open',250,360,185,m.luc)+say(250,545,'Open',m.luc)+
+  b(1,alias('Records','Archive','Depends(get_archive, «v#a:scope="lifespan"»)','0.166'))+
+  ten(395,360,535,360)+hop(565,225,790,345,{n:m.nen,v:m.nau})+
+    [765,1155].map((x,i)=>bt('folder-open',x,345,140,m.lam)+say(x,485,'Desk '+(i+1),m.lam)).join('')+
+    b(2,ten(1385,360,1525,360)+bt('door-closed',1670,360,185,m.nau)+say(1670,545,'Close',m.nau)), 6);
+
+them('ban', 'Hai cái bàn, tám người', [
+  'Tám người ở trại cùng tới tra hồ sơ mà phòng chỉ có hai bàn.',
+  'Trong bài thử, mỗi người cần không phẩy ba giây để tra. Hai người lấy được bàn trước bắt đầu tra ngay.',
+  '{1}Sáu người còn lại chỉ được chờ lấy bàn tối đa {a}không phẩy một giây.',
+  'Hết giờ chờ mà chưa ai trả bàn. Trong lần chạy này, hai yêu cầu thành công.', 'Sáu yêu cầu còn lại nhận thông báo dịch vụ tạm thời không sẵn sàng.'],
+  'Six requests time out before a desk is free',
+  desk(295)+desk(665)+six(940,410,148,m.nau)+
+  say(480,655,'0.3 s per lookup',m.luc)+
+  b(1,md('a',say(1310,655,'0.1 s to get a desk',m.do))+
+    say(235,860,'/crowded',m.lam,50)+phan(440,800,1350,120,[['200 × 2',2,m.luc],['503 × 6',6,m.do]])), 6);
+
+them('hangdoi', 'Chờ ngoài cửa', [
+  'Lần này, bạn trực cho hai người vào trước. Sáu người chờ ngoài cửa, chưa bắt đầu tính giờ chờ lấy bàn.',
+  'Có người trả bàn thì người tiếp theo được vào. {1}Trong lần thử này, cả tám yêu cầu đều thành công.',
+  '{2}FastAPI đếm riêng cho từng đối tượng Depends. Mình dùng chung một bí danh để các yêu cầu cùng chịu giới hạn {a}hai người một lúc.',
+  'Luật bộ đàm đếm lượt từng người trong một phút. Ở đây mình đếm người đang dùng bàn, còn hàng chờ vẫn có thể dài thêm.'],
+  'Two at a time, all eight succeed in this run',
+  six(170,355,123,m.lam)+say(480,535,'6 waiting',m.lam)+ten(885,355,1050,355,{m:m.luc})+
+  bt('door-open',1160,355,165,m.nau)+[1430,1680].map(x=>tron('user-round',x,355,92,m.luc)).join('')+
+  say(1555,535,'2 inside',m.luc)+
+  b(2,alias('InLine','object','Depends(get_desk, «v#a:max_concurrency=2»)','0.163'))+
+  b(1,say(960,235,'/in-line    200 × 8',m.luc,50)), 6);
+
 them('bon', 'Bốn sổ trực', [
   'Bây giờ câu lạc bộ mở bốn điểm trực mà mỗi điểm giữ sổ riêng.',
   'Tương tự, khi chạy bốn bản chương trình độc lập, gọi là bốn tiến trình, mỗi bản giữ lịch sử trong bộ nhớ riêng.',
   '{1}Một người được ba lượt ở mỗi nơi, nhân bốn có thể thành {a}mười hai lượt nếu lần lượt tới đủ các nơi.',
   'Khởi động lại còn làm mất lịch sử đã ghi.'],
-  'Four processes keep four independent logs',doimay(150,235,1620,300,4)+[352,757,1162,1567].map(x=>lo(x-155,560,310,138,3,3,m.cam)).join('')+b(1,md('a',say(960,855,'4 × 3 = 12 possible calls',m.nau,70))), 6);
+  'Four processes keep four independent logs',doimay(150,235,1620,300,4)+[352,757,1162,1567].map(x=>lo(x-155,560,310,138,3,3,m.cam)).join('')+b(1,md('a',say(960,855,'4 × 3 = 12 possible calls',m.nau,70))), 7);
 
 them('cty', 'Một nơi đếm', [
   'Khi nhóm ở Sao Mai cần áp một giới hạn chung, người duyệt hỏi các tiến trình đang ghi số lượt vào đâu.',
@@ -147,7 +191,9 @@ them('bt', 'Đổi ngày', [
 
 them('tom', 'Hết ca trực', [
   '{1}Người trực giữ sổ giữa các lượt cũng như đối tượng giữ lịch sử giữa các lần gọi.',
-  '{2}Mình thay đúng nguồn giờ để thử ngay sát hạn, {3}rồi dọn phần thay thế khi hết ca.',
-  '{4}Muốn đếm chung giữa nhiều tiến trình thì cần chỗ ghi chung.',
+  'Muốn đếm chung giữa nhiều tiến trình thì cần chỗ ghi chung.',
+  '{2}Mình thay đúng nguồn giờ để thử ngay sát hạn, rồi dọn phần thay thế khi hết ca.',
+  '{3}Phòng lưu trữ mở và đóng cùng ứng dụng.',
+  '{4}Hai bàn giới hạn số người tra cùng lúc. Sổ bộ đàm giới hạn số lượt mỗi người trong một phút.',
   'Bài sau, mình sẽ đếm cả số phiên mở ra lẫn số phiên đã đóng sau mỗi yêu cầu.'],
-  'Keep the log and replace the clock',tom4([['notebook','Instance','Keep history',m.lam,m.nenLam],['clock','Override','Test the edge',m.nau,m.nen],['undo','Restore','Clear changes',m.luc,m.nenLuc],['server','Share','One counter',m.cam,m.nen]],'coder/mung','Next: Lab 3').replaceAll('font-size="38"','font-size="44"'), 8);
+  'What stays open and what gets counted?',tom4([['notebook','Instance','Keep history',m.lam,m.nenLam],['clock','Override','Test and restore',m.nau,m.nen],['archive','Lifespan','One archive',m.luc,m.nenLuc],['users','Two desks','Two at a time',m.cam,m.nen]],'coder/mung','Next: Lab 3').replaceAll('font-size="38"','font-size="44"'), 8);

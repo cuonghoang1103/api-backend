@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-5-5-kiem-dinh-boi",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-5-5-kiem-dinh-boi"
+  },
+  "exercises": [
+    {
+      "title": "A wall of warning lights",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A radio station checks 20 independent channels. Under normal operation each has a 5% chance of a false alert. The engineer wants the chance of at least one alert and a Bonferroni cutoff for a 5% family limit.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round((1-alpha)**m, 4)</code>, <code>round(1-(1-alpha)**m, 4)</code>, <code>alpha / m</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đài phát thanh kiểm 20 kênh độc lập. Khi hoạt động bình thường, mỗi kênh có xác suất báo nhầm 5 %. Kỹ sư muốn biết xác suất có ít nhất một cảnh báo và ngưỡng Bonferroni để giới hạn rủi ro cả họ ở 5 %.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round((1-alpha)**m, 4)</code>, <code>round(1-(1-alpha)**m, 4)</code>, <code>alpha / m</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Start with the chance of all channels staying quiet.|||Bạn bắt đầu với xác suất mọi kênh cùng im lặng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "m, alpha = 20, 0.05\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "m, alpha = 20, 0.05\n\ndef predict():\n    return (0.3585, 0.6415, 0.0025)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The chance of at least one false alert is about 64%. A technician can reduce unnecessary callouts with a shared error budget. The station should expect fewer weak signals to pass the stricter rule.</p>",
+      "solutionExplanationHtmlVi": "<p>Xác suất có ít nhất một cảnh báo nhầm khoảng 64 %. Kỹ sư có thể giảm số lần gọi đội trực bằng cách chia mức sai số cho cả họ. Đài cần tính đến việc ít tín hiệu yếu vượt qua ngưỡng chặt hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round((1-alpha)**m, 4) · Start with the chance of all channels staying quiet.",
+              "vi": "predict()[0] · round((1-alpha)**m, 4) · Bạn bắt đầu với xác suất mọi kênh cùng im lặng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.3585"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(1-(1-alpha)**m, 4) · Start with the chance of all channels staying quiet.",
+              "vi": "predict()[1] · round(1-(1-alpha)**m, 4) · Bạn bắt đầu với xác suất mọi kênh cùng im lặng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.6415"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · alpha / m · Start with the chance of all channels staying quiet.",
+              "vi": "predict()[2] · alpha / m · Bạn bắt đầu với xác suất mọi kênh cùng im lặng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0025"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Start with the chance of all channels staying quiet.",
+              "vi": "predict() · Bạn bắt đầu với xác suất mọi kênh cùng im lặng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.3585, 0.6415, 0.0025)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The complement is the chance of silence.|||Biến cố bù là mọi kênh đều im lặng."
+        },
+        {
+          "loi": "The family budget is shared.|||Cả họ dùng chung mức cho phép."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Release checks",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A speech editor can delay a release if any of its checks detects a change. The reviewer compares Bonferroni and Holm on the same family.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>checks(ps)</code> in <code>main.py</code>. Given a list of two-sided p-values for no change, return two lists of bools in input order for Bonferroni and Holm at family level 0.05. For m tests Bonferroni rejects at p ≤ 0.05/m. Holm sorts ascending and checks rank i starting at 1 against 0.05/(m−i+1), stopping at the first failure. Empty gives ([], []).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import checks; print(checks([0.04, 0.01, 0.02]))\"</code>. Expect <code>([False, True, False], [True, True, True])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trình biên tập giọng nói có thể bị hoãn phát hành nếu bất kỳ phép kiểm nào phát hiện thay đổi. Người duyệt so Bonferroni và Holm trên cùng một họ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>checks(ps)</code> trong <code>main.py</code>. Danh sách ps chứa p hai phía cho giả thuyết giữ nguyên. Trả tuple gồm 2 danh sách bool theo thứ tự đầu vào cho Bonferroni và Holm ở mức 0,05 cả họ. Với m phép kiểm, Bonferroni bác bỏ khi p ≤ 0,05/m. Holm xếp tăng dần rồi so hạng i từ 1 với 0,05/(m−i+1), dừng ngay khi trượt. Rỗng trả ([], []).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import checks; print(checks([0.04, 0.01, 0.02]))\"</code>. Kết quả cần thấy là <code>([False, True, False], [True, True, True])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "checks([0.04, 0.01, 0.02])",
+          "output": "([False, True, False], [True, True, True])"
+        },
+        {
+          "input": "checks([0.03, 0.04])",
+          "output": "([False, False], [False, False])"
+        },
+        {
+          "input": "checks([])",
+          "output": "([], [])"
+        }
+      ],
+      "hintsJson": [
+        "Keep the original position beside each sorted p.|||Bạn giữ vị trí gốc cạnh mỗi p đã xếp.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def checks(ps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def checks(ps):\n    m = len(ps)\n    bon = [p <= 0.05 / m for p in ps]\n    holm = [False] * m\n    for i, j in enumerate(sorted(range(m), key=ps.__getitem__)):\n        if ps[j] > 0.05 / (m-i):\n            break\n        holm[j] = True\n    return bon, holm\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Holm clears all three cutoffs in the first family. The reviewer can flag all three changes under Holm. A team using Bonferroni would investigate only the second check.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở họ đầu, cả 3 phép kiểm đều qua ngưỡng Holm. Người duyệt có thể đánh dấu cả 3 thay đổi theo Holm. Nếu chọn Bonferroni, nhóm chỉ xem lại phép kiểm thứ 2.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "checks([0.04, 0.01, 0.02]) · Keep the original position beside each sorted p.",
+              "vi": "checks([0.04, 0.01, 0.02]) · Bạn giữ vị trí gốc cạnh mỗi p đã xếp."
+            },
+            "goi": "checks([0.04, 0.01, 0.02])",
+            "saiSo": 1e-8,
+            "mongDoi": "([False, True, False], [True, True, True])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "checks([0.03, 0.04]) · Keep the original position beside each sorted p.",
+              "vi": "checks([0.03, 0.04]) · Bạn giữ vị trí gốc cạnh mỗi p đã xếp."
+            },
+            "goi": "checks([0.03, 0.04])",
+            "saiSo": 1e-8,
+            "mongDoi": "([False, False], [False, False])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "checks([]) · Keep the original position beside each sorted p.",
+              "vi": "checks([]) · Bạn giữ vị trí gốc cạnh mỗi p đã xếp."
+            },
+            "goi": "checks([])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Raw thresholds ignore family size.|||Ngưỡng gốc bỏ qua cỡ họ."
+        },
+        {
+          "loi": "Holm cannot restart after a failure.|||Holm dừng hẳn khi trượt."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A shortlist for the lab",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A soil lab screens independent markers for contamination. A colleague dropped weak candidates before applying Benjamini–Hochberg, so the lead asks for the full ranking.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>discover(ps)</code> in <code>main.py</code>. For a list of two-sided p-values under no association, return the zero-based indices of discoveries in original order as a list of ints. At target FDR 0.05 find the largest one-based rank i with sorted p ≤ 0.05·i/m for m tests. Keep all ranks through i. Return [] if none pass or the list is empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import discover; print(discover([0.9, 0.024, 0.02, 0.8]))\"</code>. Expect <code>[1, 2]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng xét nghiệm đất sàng lọc các dấu hiệu ô nhiễm độc lập. Một đồng nghiệp bỏ các ứng viên yếu trước khi áp dụng Benjamini–Hochberg nên trưởng nhóm yêu cầu xếp hạng đủ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>discover(ps)</code> trong <code>main.py</code>. Với danh sách ps gồm p hai phía dưới giả thuyết không có liên hệ, trả danh sách chỉ số nguyên từ 0 của các phát hiện theo thứ tự ban đầu. Ở FDR mục tiêu 0,05, tìm hạng lớn nhất i tính từ 1 sao cho p đã xếp ≤ 0,05·i/m với m phép kiểm. Giữ mọi hạng đến i. Rỗng hoặc không có hạng đạt trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import discover; print(discover([0.9, 0.024, 0.02, 0.8]))\"</code>. Kết quả cần thấy là <code>[1, 2]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "discover([0.9, 0.024, 0.02, 0.8])",
+          "output": "[1, 2]"
+        },
+        {
+          "input": "discover([0.03, 0.8])",
+          "output": "[]"
+        },
+        {
+          "input": "discover([0.04, 0.001])",
+          "output": "[0, 1]"
+        }
+      ],
+      "hintsJson": [
+        "An early failure can still belong to a passing prefix.|||Một hạng đầu trượt riêng vẫn có thể thuộc đoạn được chọn.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def discover(ps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def discover(ps):\n    m = len(ps)\n    order = sorted(range(m), key=ps.__getitem__)\n    last = 0\n    for i, j in enumerate(order, 1):\n        if ps[j] <= 0.05 * i / m:\n            last = i\n    return sorted(order[:last])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rank two passes even though rank one misses its own cutoff. The lab can follow up both markers. The FDR target concerns the average false share across repetitions, so this list still needs verification.</p>",
+      "solutionExplanationHtmlVi": "<p>Hạng 2 đạt dù hạng 1 trượt ngưỡng riêng. Phòng xét nghiệm có thể kiểm tra tiếp cả 2 dấu hiệu. Mục tiêu FDR nói về tỷ lệ sai trung bình qua nhiều lần lặp nên danh sách này vẫn cần xác minh.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "discover([0.9, 0.024, 0.02, 0.8]) · An early failure can still belong to a passing prefix.",
+              "vi": "discover([0.9, 0.024, 0.02, 0.8]) · Một hạng đầu trượt riêng vẫn có thể thuộc đoạn được chọn."
+            },
+            "goi": "discover([0.9, 0.024, 0.02, 0.8])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1, 2]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "discover([0.03, 0.8]) · An early failure can still belong to a passing prefix.",
+              "vi": "discover([0.03, 0.8]) · Một hạng đầu trượt riêng vẫn có thể thuộc đoạn được chọn."
+            },
+            "goi": "discover([0.03, 0.8])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "discover([0.04, 0.001]) · An early failure can still belong to a passing prefix.",
+              "vi": "discover([0.04, 0.001]) · Một hạng đầu trượt riêng vẫn có thể thuộc đoạn được chọn."
+            },
+            "goi": "discover([0.04, 0.001])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "discover([]) · An early failure can still belong to a passing prefix.",
+              "vi": "discover([]) · Một hạng đầu trượt riêng vẫn có thể thuộc đoạn được chọn."
+            },
+            "goi": "discover([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The largest passing rank sets the prefix.|||Hạng đạt lớn nhất xác định cả đoạn đầu."
+        },
+        {
+          "loi": "The full family belongs in the denominator.|||Mẫu số phải tính đủ cả họ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

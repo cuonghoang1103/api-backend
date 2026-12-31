@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-8-3-bay-ab",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-8-3-bay-ab"
+  },
+  "exercises": [
+    {
+      "title": "The first week",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A puzzle app tracks extra minutes per player for three weeks after assignment. The team suspects the new layout feels exciting only at first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>lift[0]</code>, <code>sum(lift)/len(lift)</code>, <code>lift[-1]-lift[0]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng đố vui theo dõi số phút chơi tăng thêm mỗi người trong 3 tuần kể từ lúc chia nhóm. Nhóm nghi giao diện mới chỉ gây hào hứng lúc đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>lift[0]</code>, <code>sum(lift)/len(lift)</code>, <code>lift[-1]-lift[0]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Read the weeks relative to each player’s assignment.|||Bạn đọc tuần theo thời điểm từng người được chia nhóm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "lift = [9, 3, 0]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "lift = [9, 3, 0]\n\ndef predict():\n    return (9, 4.0, -9)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The average gain is four minutes but the last week has zero gain. The team can investigate whether novelty wore off. A launch forecast based only on week one would miss the decline.</p>",
+      "solutionExplanationHtmlVi": "<p>Mức tăng trung bình là 4 phút nhưng tuần cuối tăng 0 phút. Nhóm có thể xem liệu cảm giác mới lạ đã phai đi chưa. Dự báo triển khai chỉ dựa vào tuần đầu sẽ bỏ qua đà giảm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · lift[0] · Read the weeks relative to each player’s assignment.",
+              "vi": "predict()[0] · lift[0] · Bạn đọc tuần theo thời điểm từng người được chia nhóm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "9"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(lift)/len(lift) · Read the weeks relative to each player’s assignment.",
+              "vi": "predict()[1] · sum(lift)/len(lift) · Bạn đọc tuần theo thời điểm từng người được chia nhóm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · lift[-1]-lift[0] · Read the weeks relative to each player’s assignment.",
+              "vi": "predict()[2] · lift[-1]-lift[0] · Bạn đọc tuần theo thời điểm từng người được chia nhóm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-9"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Read the weeks relative to each player’s assignment.",
+              "vi": "predict() · Bạn đọc tuần theo thời điểm từng người được chia nhóm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(9, 4.0, -9)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The average includes later weeks.|||Trung bình tính cả các tuần sau."
+        },
+        {
+          "loi": "The last week comes first in this subtraction.|||Phép trừ này lấy tuần cuối trừ tuần đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A missing batch of records",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A map service planned a 50:50 account split. The engineer suspects that one version lost records during logging and checks for sample ratio mismatch.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>srm(a, b)</code> in <code>main.py</code>. Counts a and b are nonnegative integers for unique assigned accounts. Return None if their sum is below 10. Otherwise return (chi-square statistic, upper-tail p, flag at p ≤ 0.01) as two floats and a bool. Use expected E = (a+b)/2, statistic X = ((a−E)²+(b−E)²)/E and p = math.erfc(√(X/2)) for one degree of freedom.</li>\n  <li>Round X and p with round(x, 4) after deciding.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import srm; print(srm(65, 35))\"</code>. Expect <code>(9.0, 0.0027, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ bản đồ dự kiến chia tài khoản theo tỷ lệ 50:50. Kỹ sư nghi một phiên bản mất bản ghi khi ghi nhật ký nên kiểm tra lệch tỷ lệ mẫu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>srm(a, b)</code> trong <code>main.py</code>. Hai số nguyên không âm a, b đếm tài khoản riêng biệt đã chia nhóm. Tổng dưới 10 trả None. Nếu đủ, trả tuple thống kê chi bình phương, p đuôi trên và cờ bool khi p ≤ 0,01, hai số đầu kiểu float. Dùng kỳ vọng E = (a+b)/2, thống kê X = ((a−E)²+(b−E)²)/E và p = math.erfc(√(X/2)) với 1 bậc tự do.</li>\n  <li>Bạn làm tròn X và p bằng round(x, 4) sau khi quyết định.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import srm; print(srm(65, 35))\"</code>. Kết quả cần thấy là <code>(9.0, 0.0027, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "srm(65, 35)",
+          "output": "(9.0, 0.0027, True)"
+        },
+        {
+          "input": "srm(50, 50)",
+          "output": "(0.0, 1.0, False)"
+        },
+        {
+          "input": "srm(40, 60)",
+          "output": "(4.0, 0.0455, False)"
+        }
+      ],
+      "hintsJson": [
+        "Use the total observed count to find each expectation.|||Bạn dùng tổng số quan sát để tính kỳ vọng mỗi nhóm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def srm(a, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def srm(a, b):\n    from math import erfc, sqrt\n    if a+b < 10:\n        return None\n    expected = (a+b)/2\n    x = ((a-expected)**2+(b-expected)**2)/expected\n    p = erfc(sqrt(x/2))\n    return round(x, 4), round(p, 4), p <= 0.01\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first split gives p near 0.0027. The engineer should reconcile the assignment log before interpreting outcomes. A balanced count alone cannot prove the logging is complete.</p>",
+      "solutionExplanationHtmlVi": "<p>Cách chia đầu cho p gần 0,0027. Kỹ sư cần đối chiếu nhật ký chia nhóm trước khi diễn giải kết quả. Riêng số đếm cân bằng chưa chứng minh nhật ký đầy đủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "srm(65, 35) · Use the total observed count to find each expectation.",
+              "vi": "srm(65, 35) · Bạn dùng tổng số quan sát để tính kỳ vọng mỗi nhóm."
+            },
+            "goi": "srm(65, 35)",
+            "saiSo": 1e-8,
+            "mongDoi": "(9.0, 0.0027, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "srm(50, 50) · Use the total observed count to find each expectation.",
+              "vi": "srm(50, 50) · Bạn dùng tổng số quan sát để tính kỳ vọng mỗi nhóm."
+            },
+            "goi": "srm(50, 50)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "srm(40, 60) · Use the total observed count to find each expectation.",
+              "vi": "srm(40, 60) · Bạn dùng tổng số quan sát để tính kỳ vọng mỗi nhóm."
+            },
+            "goi": "srm(40, 60)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 0.0455, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "srm(0, 0) · Use the total observed count to find each expectation.",
+              "vi": "srm(0, 0) · Bạn dùng tổng số quan sát để tính kỳ vọng mỗi nhóm."
+            },
+            "goi": "srm(0, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both arms contribute to the statistic.|||Cả hai nhóm đều góp vào thống kê."
+        },
+        {
+          "loi": "The audit uses a 1% cutoff.|||Phép kiểm dùng ngưỡng 1 %."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The green dashboard",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A grocery app agreed to test once on day seven. An analyst saved the first green result and wants to stop, so the reviewer checks the planned decision.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>decision(daily)</code> in <code>main.py</code>. The list daily holds up to seven cumulative two-sided p-values for no difference, starting on day 1. Return (first day with p ≤ 0.05 or None, status string). Status is 'wait' before day seven, then 'reject' if the final p ≤ 0.05 and 'retain' otherwise. Empty gives (None, 'wait').</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import decision; print(decision([0.3,0.01,0.2,0.3,0.4,0.1,0.2]))\"</code>. Expect <code>(2, 'retain')</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng đi chợ thống nhất chỉ kiểm định vào ngày thứ 7. Người phân tích lưu lần đầu bảng chuyển xanh và muốn dừng nên người duyệt kiểm tra quyết định theo kế hoạch.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>decision(daily)</code> trong <code>main.py</code>. Danh sách daily có tối đa 7 p hai phía tích luỹ cho giả thuyết hai nhóm bằng nhau, bắt đầu từ ngày 1. Trả tuple gồm ngày đầu có p ≤ 0,05 kiểu int hoặc None và chuỗi trạng thái. Trước ngày 7 dùng 'wait', đến ngày 7 dùng 'reject' nếu p cuối ≤ 0,05 và 'retain' trong trường hợp còn lại. Rỗng trả (None, 'wait').</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import decision; print(decision([0.3,0.01,0.2,0.3,0.4,0.1,0.2]))\"</code>. Kết quả cần thấy là <code>(2, 'retain')</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "decision([0.3,0.01,0.2,0.3,0.4,0.1,0.2])",
+          "output": "(2, 'retain')"
+        },
+        {
+          "input": "decision([0.01])",
+          "output": "(1, 'wait')"
+        },
+        {
+          "input": "decision([0.2]*6+[0.05])",
+          "output": "(7, 'reject')"
+        }
+      ],
+      "hintsJson": [
+        "Separate the first crossing from the planned decision.|||Bạn tách lần đầu chạm ngưỡng khỏi quyết định đã định trước.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def decision(daily):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def decision(daily):\n    first = next((i for i, p in enumerate(daily, 1) if p <= 0.05), None)\n    if len(daily) < 7:\n        return first, 'wait'\n    return first, 'reject' if daily[-1] <= 0.05 else 'retain'\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Day two crosses the line but day seven does not. The reviewer should keep the planned decision. Stopping on the first crossing would give the team extra chances for a false alarm.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày 2 chạm ngưỡng nhưng ngày 7 thì không. Người duyệt nên giữ quyết định theo kế hoạch. Dừng ở lần chạm đầu tiên sẽ tạo thêm cơ hội báo động giả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decision([0.3,0.01,0.2,0.3,0.4,0.1,0.2]) · Separate the first crossing from the planned decision.",
+              "vi": "decision([0.3,0.01,0.2,0.3,0.4,0.1,0.2]) · Bạn tách lần đầu chạm ngưỡng khỏi quyết định đã định trước."
+            },
+            "goi": "decision([0.3,0.01,0.2,0.3,0.4,0.1,0.2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 'retain')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decision([0.01]) · Separate the first crossing from the planned decision.",
+              "vi": "decision([0.01]) · Bạn tách lần đầu chạm ngưỡng khỏi quyết định đã định trước."
+            },
+            "goi": "decision([0.01])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 'wait')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decision([0.2]*6+[0.05]) · Separate the first crossing from the planned decision.",
+              "vi": "decision([0.2]*6+[0.05]) · Bạn tách lần đầu chạm ngưỡng khỏi quyết định đã định trước."
+            },
+            "goi": "decision([0.2]*6+[0.05])",
+            "saiSo": 1e-8,
+            "mongDoi": "(7, 'reject')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decision([]) · Separate the first crossing from the planned decision.",
+              "vi": "decision([]) · Bạn tách lần đầu chạm ngưỡng khỏi quyết định đã định trước."
+            },
+            "goi": "decision([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 'wait')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The earliest signal cannot replace the planned check.|||Tín hiệu đầu không thay thế phép kiểm đã hẹn."
+        },
+        {
+          "loi": "The calendar matters even for a small p.|||Dù p nhỏ vẫn phải theo lịch."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

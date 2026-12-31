@@ -1,7 +1,8 @@
 import { ham as hamPy } from '../../python-practice/nguon/_py.mjs';
 import khoa from '../../../courses/statistics-data-science.mjs';
 
-export const baiHoc = khoa.sections.slice(0, 5).flatMap(s => s.lessons.filter(l => l.type === 'LESSON'));
+export const baiHoc = khoa.sections.filter((_, i) => i <= 6 || i === 8)
+  .flatMap(s => s.lessons.filter(l => l.type === 'LESSON'));
 export function modun(slug, ...de) {
   const bai = baiHoc.find(l => l.slug === slug);
   const ten = bai.title.split('|||')[0].replace(' — ', ' ');

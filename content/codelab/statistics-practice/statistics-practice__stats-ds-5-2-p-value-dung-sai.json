@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-5-2-p-value-dung-sai",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-5-2-p-value-dung-sai"
+  },
+  "exercises": [
+    {
+      "title": "A tiny saving",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A dye house measures water saved per roll in litres. Its two-sided p under zero saving is 0.000063, but a change must save at least 2 litres per roll to pay for itself.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>p &lt;= 0.05</code>, <code>round(saving + 1.96 * se, 3)</code>, <code>saving &gt;= 2</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng nhuộm đo lượng nước tiết kiệm trên mỗi cuộn vải theo lít. P hai phía dưới giả thuyết mức tiết kiệm bằng 0 là 0,000063, nhưng xưởng cần tiết kiệm ít nhất 2 lít mỗi cuộn mới bù được chi phí.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>p &lt;= 0.05</code>, <code>round(saving + 1.96 * se, 3)</code>, <code>saving &gt;= 2</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the estimate with the cost threshold in litres.|||Bạn so ước lượng với ngưỡng bù chi phí tính bằng lít.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "p = 0.000063\nsaving, se = 0.4, 0.1\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "p = 0.000063\nsaving, se = 0.4, 0.1\n\ndef predict():\n    return (True, 0.596, False)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The approximate 95% upper limit is 0.596 litres. The owner has evidence against zero saving at 5%. Even the upper limit falls short of the target.</p>",
+      "solutionExplanationHtmlVi": "<p>Cận trên xấp xỉ của khoảng 95 % là 0,596 lít. Chủ xưởng có bằng chứng bác bỏ mức tiết kiệm 0 lít ở ngưỡng 5 %. Ngay cả cận trên vẫn thấp hơn mục tiêu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · p <= 0.05 · Compare the estimate with the cost threshold in litres.",
+              "vi": "predict()[0] · p <= 0.05 · Bạn so ước lượng với ngưỡng bù chi phí tính bằng lít."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(saving + 1.96 * se, 3) · Compare the estimate with the cost threshold in litres.",
+              "vi": "predict()[1] · round(saving + 1.96 * se, 3) · Bạn so ước lượng với ngưỡng bù chi phí tính bằng lít."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.596"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · saving >= 2 · Compare the estimate with the cost threshold in litres.",
+              "vi": "predict()[2] · saving >= 2 · Bạn so ước lượng với ngưỡng bù chi phí tính bằng lít."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare the estimate with the cost threshold in litres.",
+              "vi": "predict() · Bạn so ước lượng với ngưỡng bù chi phí tính bằng lít."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 0.596, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The upper limit adds the margin.|||Cận trên cộng thêm biên sai số."
+        },
+        {
+          "loi": "A small p says little about size.|||P nhỏ chưa nói lên độ lớn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Keep the full report",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A podcast team planned one test of listening time. After seeing it, an editor tried other time windows and kept only the best result.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>report(rows)</code> in <code>main.py</code>. Rows are triples (change in seconds, positive SE in seconds, two-sided p under zero change). Keep all rows in order. Return a list of tuples (planned as bool, change, lower, upper, p, reject as bool). Only the first is planned. Use change ± 1.96·SE for an approximate 95% interval and p ≤ 0.05 for each unadjusted decision. Empty gives [].</li>\n  <li>Use round(x, 2) on the bounds only.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import report; print(report([(1, 1, 0.32), (3, 1, 0.0027)]))\"</code>. Expect <code>[(True, 1, -0.96, 2.96, 0.32, False), (False, 3, 1.04, 4.96, 0.0027, True)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhóm sản xuất podcast đã định trước một phép kiểm thời lượng nghe. Sau khi xem kết quả, biên tập viên thử thêm vài cửa sổ thời gian rồi chỉ giữ dòng đẹp nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>report(rows)</code> trong <code>main.py</code>. Mỗi dòng rows gồm mức đổi theo giây, sai số chuẩn SE dương theo giây và p hai phía dưới giả thuyết mức đổi bằng 0. Giữ đủ dòng theo thứ tự, trả danh sách tuple gồm cờ bool đã định trước, mức đổi, cận dưới, cận trên, p và cờ bool bác bỏ. Chỉ dòng đầu đã định trước. Dùng mức đổi ± 1,96·SE cho khoảng xấp xỉ 95 % và p ≤ 0,05 cho từng quyết định chưa hiệu chỉnh. Rỗng trả [].</li>\n  <li>Bạn chỉ làm tròn hai cận bằng round(x, 2).</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import report; print(report([(1, 1, 0.32), (3, 1, 0.0027)]))\"</code>. Kết quả cần thấy là <code>[(True, 1, -0.96, 2.96, 0.32, False), (False, 3, 1.04, 4.96, 0.0027, True)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "report([(1, 1, 0.32), (3, 1, 0.0027)])",
+          "output": "[(True, 1, -0.96, 2.96, 0.32, False), (False, 3, 1.04, 4.96, 0.0027, True)]"
+        },
+        {
+          "input": "report([(-2, 1, 0.0455)])",
+          "output": "[(True, -2, -3.96, -0.04, 0.0455, True)]"
+        },
+        {
+          "input": "report([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Mark the plan before looking at the p column.|||Bạn đánh dấu kế hoạch trước khi nhìn cột p.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def report(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def report(rows):\n    out = []\n    for i, (d, se, p) in enumerate(rows):\n        width = 1.96 * se\n        out.append((i == 0, d, round(d - width, 2), round(d + width, 2), p, p <= 0.05))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The planned interval includes zero. The editor can use the longer window as a lead for a fresh trial. The team needs all windows to judge how much selection took place.</p>",
+      "solutionExplanationHtmlVi": "<p>Khoảng đã định trước chứa 0. Biên tập viên có thể lấy cửa sổ dài hơn làm đầu mối cho lần thử mới. Cả nhóm cần thấy đủ các cửa sổ để đánh giá mức độ chọn lọc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([(1, 1, 0.32), (3, 1, 0.0027)]) · Mark the plan before looking at the p column.",
+              "vi": "report([(1, 1, 0.32), (3, 1, 0.0027)]) · Bạn đánh dấu kế hoạch trước khi nhìn cột p."
+            },
+            "goi": "report([(1, 1, 0.32), (3, 1, 0.0027)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(True, 1, -0.96, 2.96, 0.32, False), (False, 3, 1.04, 4.96, 0.0027, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([(-2, 1, 0.0455)]) · Mark the plan before looking at the p column.",
+              "vi": "report([(-2, 1, 0.0455)]) · Bạn đánh dấu kế hoạch trước khi nhìn cột p."
+            },
+            "goi": "report([(-2, 1, 0.0455)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(True, -2, -3.96, -0.04, 0.0455, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([]) · Mark the plan before looking at the p column.",
+              "vi": "report([]) · Bạn đánh dấu kế hoạch trước khi nhìn cột p."
+            },
+            "goi": "report([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing after seeing p changes the plan.|||Chọn sau khi xem p làm đổi kế hoạch."
+        },
+        {
+          "loi": "A two-sided interval needs both tails.|||Khoảng hai phía cần tính cả hai đuôi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Do the districts differ?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A courier sees a significant time saving in one district and a weaker result in another. The dispatcher asks whether the savings themselves differ.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>contrast(a, b)</code> in <code>main.py</code>. Each district is a pair (saving, positive SE) in minutes. For independent estimates return (first minus second in minutes, two-sided normal p for equal savings, reject at p ≤ 0.05) as two floats and a bool. Use z = difference/√(SE₁²+SE₂²) and p = math.erfc(abs(z)/√2). Return None if either pair is empty.</li>\n  <li>Round only the reported p with round(p, 4).</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import contrast; print(contrast((3, 1), (1, 1)))\"</code>. Expect <code>(2.0, 0.1573, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội chuyển phát thấy thời gian tiết kiệm có ý nghĩa thống kê ở một quận, còn quận kia cho bằng chứng yếu hơn. Điều phối viên hỏi liệu mức tiết kiệm giữa hai quận có khác nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>contrast(a, b)</code> trong <code>main.py</code>. Mỗi quận a, b là cặp mức tiết kiệm và SE dương theo phút. Với hai ước lượng độc lập, trả tuple hiệu quận đầu trừ quận sau theo phút, p chuẩn hai phía cho giả thuyết hai mức bằng nhau và cờ bool bác bỏ khi p ≤ 0,05. Hai số đầu kiểu float. Dùng z = hiệu/√(SE₁²+SE₂²) và p = math.erfc(abs(z)/√2). Thiếu một cặp trả None.</li>\n  <li>Bạn chỉ làm tròn p khi báo cáo bằng round(p, 4).</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import contrast; print(contrast((3, 1), (1, 1)))\"</code>. Kết quả cần thấy là <code>(2.0, 0.1573, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "contrast((3, 1), (1, 1))",
+          "output": "(2.0, 0.1573, False)"
+        },
+        {
+          "input": "contrast((0, 3), (10, 4))",
+          "output": "(-10.0, 0.0455, True)"
+        },
+        {
+          "input": "contrast((2, 1), (2, 2))",
+          "output": "(0.0, 1.0, False)"
+        }
+      ],
+      "hintsJson": [
+        "Test the difference of estimates directly.|||Bạn kiểm định trực tiếp hiệu hai ước lượng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def contrast(a, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def contrast(a, b):\n    from math import erfc\n    if not a or not b:\n        return None\n    gap = a[0] - b[0]\n    z = gap / (a[1]**2 + b[1]**2)**0.5\n    p = erfc(abs(z) / 2**0.5)\n    return float(gap), round(p, 4), p <= 0.05\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first contrast is two minutes with p near 0.1573. The dispatcher lacks strong evidence of a district difference. A fresh sample could narrow the uncertainty around that gap.</p>",
+      "solutionExplanationHtmlVi": "<p>Hiệu đầu là 2 phút với p xấp xỉ 0,1573. Điều phối viên chưa có bằng chứng mạnh về khác biệt giữa hai quận. Mẫu mới có thể giúp ước lượng hiệu này chính xác hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "contrast((3, 1), (1, 1)) · Test the difference of estimates directly.",
+              "vi": "contrast((3, 1), (1, 1)) · Bạn kiểm định trực tiếp hiệu hai ước lượng."
+            },
+            "goi": "contrast((3, 1), (1, 1))",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 0.1573, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "contrast((0, 3), (10, 4)) · Test the difference of estimates directly.",
+              "vi": "contrast((0, 3), (10, 4)) · Bạn kiểm định trực tiếp hiệu hai ước lượng."
+            },
+            "goi": "contrast((0, 3), (10, 4))",
+            "saiSo": 1e-8,
+            "mongDoi": "(-10.0, 0.0455, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "contrast((2, 1), (2, 2)) · Test the difference of estimates directly.",
+              "vi": "contrast((2, 1), (2, 2)) · Bạn kiểm định trực tiếp hiệu hai ước lượng."
+            },
+            "goi": "contrast((2, 1), (2, 2))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "contrast((), (1, 2)) · Test the difference of estimates directly.",
+              "vi": "contrast((), (1, 2)) · Bạn kiểm định trực tiếp hiệu hai ước lượng."
+            },
+            "goi": "contrast((), (1, 2))",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding standard errors inflates uncertainty.|||Cộng trực tiếp sai số chuẩn làm tăng độ bất định."
+        },
+        {
+          "loi": "One tail ignores the other direction.|||Một phía bỏ qua chiều còn lại."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

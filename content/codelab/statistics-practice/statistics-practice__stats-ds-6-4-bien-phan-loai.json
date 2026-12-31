@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-6-4-bien-phan-loai",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-6-4-bien-phan-loai"
+  },
+  "exercises": [
+    {
+      "title": "Three types of paper",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bookbinder models cost in coins per cover. Plain paper is the reference, so the indicators for linen and silk are both zero for plain paper.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>price(0, 0)</code>, <code>price(1, 0)</code>, <code>price(0, 1) - price(1, 0)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ đóng sách ước lượng chi phí mỗi bìa theo đồng xu. Giấy thường là nhóm tham chiếu nên hai biến chỉ báo giấy vải và giấy lụa đều bằng 0 khi dùng giấy thường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>price(0, 0)</code>, <code>price(1, 0)</code>, <code>price(0, 1) - price(1, 0)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compute both fitted costs before subtracting.|||Bạn tính cả hai chi phí khớp rồi mới trừ.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def price(linen, silk):\n    return 12 + 3*linen + 7*silk\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def price(linen, silk):\n    return 12 + 3*linen + 7*silk\n\ndef predict():\n    return (12, 15, 4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Silk costs four coins more than linen in the model. The binder can use that gap when quoting an upgrade. The seven-coin premium applies to a switch from plain paper.</p>",
+      "solutionExplanationHtmlVi": "<p>Theo mô hình, giấy lụa đắt hơn giấy vải 4 đồng xu. Thợ đóng sách có thể dùng hiệu này để báo giá nâng cấp. Mức tăng 7 đồng xu ứng với chuyển từ giấy thường.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · price(0, 0) · Compute both fitted costs before subtracting.",
+              "vi": "predict()[0] · price(0, 0) · Bạn tính cả hai chi phí khớp rồi mới trừ."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "12"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · price(1, 0) · Compute both fitted costs before subtracting.",
+              "vi": "predict()[1] · price(1, 0) · Bạn tính cả hai chi phí khớp rồi mới trừ."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "15"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · price(0, 1) - price(1, 0) · Compute both fitted costs before subtracting.",
+              "vi": "predict()[2] · price(0, 1) - price(1, 0) · Bạn tính cả hai chi phí khớp rồi mới trừ."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compute both fitted costs before subtracting.",
+              "vi": "predict() · Bạn tính cả hai chi phí khớp rồi mới trừ."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(12, 15, 4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The reference keeps the intercept.|||Nhóm tham chiếu giữ hệ số chặn."
+        },
+        {
+          "loi": "The silk coefficient compares with plain paper.|||Hệ số giấy lụa so với giấy thường."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two slopes",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bakery oven warms trays of two materials. An engineer models temperature after x minutes with a separate slope for steel.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>heat(coef, x)</code> in <code>main.py</code>. Coefficients are (intercept a, time slope b, steel indicator coefficient c, interaction d) for temperature a+b·x+c·steel+d·x·steel in degrees Celsius. Steel is 1 and ceramic 0. Return four floats (ceramic temperature, steel temperature, steel minus ceramic, steel slope in degrees per minute). Empty coefficients gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import heat; print(heat((20, 4, 2, -1), 5))\"</code>. Expect <code>(40.0, 37.0, -3.0, 3.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò nướng làm nóng khay bằng hai vật liệu. Kỹ sư mô hình hoá nhiệt độ sau x phút với hệ số dốc riêng cho khay thép.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>heat(coef, x)</code> trong <code>main.py</code>. Bộ coef gồm hệ số chặn a, hệ số thời gian b, hệ số chỉ báo thép c và tương tác d cho nhiệt độ a+b·x+c·steel+d·x·steel theo độ C. Khay thép có steel = 1, khay gốm có steel = 0. Trả tuple 4 float gồm nhiệt độ khay gốm, nhiệt độ khay thép, hiệu thép trừ gốm và hệ số dốc của thép theo độ C mỗi phút. coef rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import heat; print(heat((20, 4, 2, -1), 5))\"</code>. Kết quả cần thấy là <code>(40.0, 37.0, -3.0, 3.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "heat((20, 4, 2, -1), 5)",
+          "output": "(40.0, 37.0, -3.0, 3.0)"
+        },
+        {
+          "input": "heat((10, 2, 3, 4), 0)",
+          "output": "(10.0, 13.0, 3.0, 6.0)"
+        },
+        {
+          "input": "heat((), 1)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Set the indicator to 0 and 1 in the same equation.|||Bạn thay chỉ báo bằng 0 rồi 1 trong cùng phương trình.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def heat(coef, x):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def heat(coef, x):\n    if not coef:\n        return None\n    a, b, c, d = coef\n    base = a + b*x\n    gap = c + d*x\n    return float(base), float(base+gap), float(gap), float(b+d)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>At five minutes the steel tray is three degrees cooler. The engineer can adjust timing by material. The initial two-degree advantage has reversed because steel warms more slowly in this model.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau 5 phút, khay thép nguội hơn 3 độ C. Kỹ sư có thể điều chỉnh thời gian theo vật liệu. Mức hơn 2 độ C lúc đầu đã đảo chiều vì theo mô hình, thép nóng lên chậm hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "heat((20, 4, 2, -1), 5) · Set the indicator to 0 and 1 in the same equation.",
+              "vi": "heat((20, 4, 2, -1), 5) · Bạn thay chỉ báo bằng 0 rồi 1 trong cùng phương trình."
+            },
+            "goi": "heat((20, 4, 2, -1), 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(40.0, 37.0, -3.0, 3.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "heat((10, 2, 3, 4), 0) · Set the indicator to 0 and 1 in the same equation.",
+              "vi": "heat((10, 2, 3, 4), 0) · Bạn thay chỉ báo bằng 0 rồi 1 trong cùng phương trình."
+            },
+            "goi": "heat((10, 2, 3, 4), 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.0, 13.0, 3.0, 6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "heat((), 1) · Set the indicator to 0 and 1 in the same equation.",
+              "vi": "heat((), 1) · Bạn thay chỉ báo bằng 0 rồi 1 trong cùng phương trình."
+            },
+            "goi": "heat((), 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Interaction changes the gap over time.|||Tương tác làm hiệu thay đổi theo thời gian."
+        },
+        {
+          "loi": "Steel keeps the base slope too.|||Khay thép vẫn có phần dốc cơ sở."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two copies of distance",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A taxi fleet uses both kilometres and a noisy estimate from wheel turns. An analyst sees a sign change and wants to check how much each predictor overlaps with the others.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>overlap(scores)</code> in <code>main.py</code>. Input scores lists R² from regressing each predictor on all the others with an intercept, between 0 and 1 inclusive. Return pairs (VIF as float or None, flag as bool) in a list. Use VIF = 1/(1−R²), flag at VIF ≥ 5. At R² = 1 return (None, True) for exact dependence. Empty gives [].</li>\n  <li>Use round(vif, 3) after checking the threshold.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import overlap; print(overlap([0, 0.75, 0.8, 1]))\"</code>. Expect <code>[(1.0, False), (4.0, False), (5.0, True), (None, True)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội taxi dùng cả quãng đường theo km lẫn ước lượng từ số vòng bánh xe có nhiễu. Người phân tích thấy hệ số đổi dấu và muốn kiểm tra mỗi biến trùng thông tin với các biến còn lại đến đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>overlap(scores)</code> trong <code>main.py</code>. Danh sách scores chứa R² từ hồi quy từng biến trên các biến còn lại có hệ số chặn, từ 0 đến 1 kể cả hai đầu. Trả danh sách cặp VIF kiểu float hoặc None và cờ bool. Dùng VIF = 1/(1−R²), bật cờ khi VIF ≥ 5. Khi R² = 1 trả (None, True) vì phụ thuộc chính xác. Rỗng trả [].</li>\n  <li>Bạn dùng round(vif, 3) sau khi kiểm ngưỡng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import overlap; print(overlap([0, 0.75, 0.8, 1]))\"</code>. Kết quả cần thấy là <code>[(1.0, False), (4.0, False), (5.0, True), (None, True)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "overlap([0, 0.75, 0.8, 1])",
+          "output": "[(1.0, False), (4.0, False), (5.0, True), (None, True)]"
+        },
+        {
+          "input": "overlap([0.9, 0.5])",
+          "output": "[(10.0, True), (2.0, False)]"
+        },
+        {
+          "input": "overlap([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Check the fraction left after predicting a column.|||Bạn xem còn lại bao nhiêu sau khi dự báo một cột.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def overlap(scores):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def overlap(scores):\n    out = []\n    for r in scores:\n        if r == 1:\n            out.append((None, True))\n        else:\n            vif = 1/(1-r)\n            out.append((round(vif, 3), vif >= 5))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An R² of 0.8 gives a fivefold variance factor. The fleet can check whether both distance measures add information. A sign change alone could also reflect a different comparison after adjustment.</p>",
+      "solutionExplanationHtmlVi": "<p>R² bằng 0,8 cho hệ số phóng đại phương sai 5 lần. Đội xe có thể xem hai cách đo quãng đường có bổ sung thông tin cho nhau không. Riêng việc đổi dấu cũng có thể do phép so đã thay đổi sau khi điều chỉnh.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "overlap([0, 0.75, 0.8, 1]) · Check the fraction left after predicting a column.",
+              "vi": "overlap([0, 0.75, 0.8, 1]) · Bạn xem còn lại bao nhiêu sau khi dự báo một cột."
+            },
+            "goi": "overlap([0, 0.75, 0.8, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1.0, False), (4.0, False), (5.0, True), (None, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "overlap([0.9, 0.5]) · Check the fraction left after predicting a column.",
+              "vi": "overlap([0.9, 0.5]) · Bạn xem còn lại bao nhiêu sau khi dự báo một cột."
+            },
+            "goi": "overlap([0.9, 0.5])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(10.0, True), (2.0, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "overlap([]) · Check the fraction left after predicting a column.",
+              "vi": "overlap([]) · Bạn xem còn lại bao nhiêu sau khi dự báo một cột."
+            },
+            "goi": "overlap([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "VIF uses unexplained variation.|||VIF dùng phần biến thiên chưa giải thích."
+        },
+        {
+          "loi": "Exact dependence needs its own flag.|||Phụ thuộc chính xác cần bật cờ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

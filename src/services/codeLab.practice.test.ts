@@ -4,6 +4,7 @@
  * Phần đọc CSDL (lọc track nháp, endpoint /practice) ở src/routes/codeLab.db.test.ts.
  */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import {
@@ -28,8 +29,11 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     const courseSlug = 'statistics-data-science';
     assert.equal(isPracticeCourse(courseSlug), true);
     assert.equal(practiceTrackSlugFor(courseSlug), 'statistics-practice');
+    const track = JSON.parse(readFileSync('content/codelab/statistics-practice/_track.json', 'utf8'));
+    const moduleSlugs = track.modules.map((m: { slug: string }) => m.slug);
+    assert.equal(moduleSlugs.length, 40);
     assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
-      { loai: 'course', ten: 'Thống kê và Khoa học dữ liệu', courseSlug, trackSlug: 'statistics-practice' },
+      { loai: 'course', ten: 'Thống kê và Khoa học dữ liệu', courseSlug, trackSlug: 'statistics-practice', moduleSlugs },
     ]);
   });
 

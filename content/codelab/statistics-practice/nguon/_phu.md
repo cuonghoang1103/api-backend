@@ -1,4 +1,4 @@
-# Thống kê và Khoa học dữ liệu, Mục 0 đến Chương 4
+# Thống kê và Khoa học dữ liệu, Mục 0, Chương 1 đến 6 và Chương 8
 
 Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. Đề 1 đọc số, đề 2 viết hàm, đề 3 xử lý tình huống công việc. Đề 4 tổng hợp cuối mục hoặc chương. Hai bài mở đầu dùng số theo slug 0.8 và 0.9.
 
@@ -28,5 +28,23 @@ Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. �
 | 4.2 | 4.2.1 Sai số chuẩn theo cỡ mẫu và điều kiện của định lý giới hạn trung tâm. 4.2.2 Độ lệch chuẩn mẫu với n−1 và sai số chuẩn. 4.2.3 Sự kiện hiếm, giả định độc lập và giới hạn của mẫu nhỏ. |
 | 4.3 | 4.3.1 Rút lại có hoàn lại và số mẫu bỏ sót sự kiện. 4.3.2 Khoảng phân vị bootstrap. 4.3.3 Jackknife và ảnh hưởng của một phiếu, liên hệ với BCa. |
 | 4.4 | 4.4.1 Độ bao phủ qua nhiều lần lấy mẫu. 4.4.2 Wilson với mẫu nhỏ. 4.4.3 Khoảng cho hiệu hai tỷ lệ độc lập và ngưỡng quyết định. 4.4.4 Ghép trung bình, sai số chuẩn, khoảng t và kiểm độ dao động của trung bình bootstrap. |
+| 5.1 | 5.1.1 Đếm cách đoán đúng, giả thuyết gốc và kiểm một phía. 5.1.2 Hai đuôi, trường hợp bằng nhau, cộng 1 khi mô phỏng và cách hiểu p. 5.1.3 Sai lầm loại I và II. |
+| 5.2 | 5.2.1 Ý nghĩa thống kê và mức tiết kiệm đáng đầu tư. 5.2.2 Giữ đủ cửa sổ, đánh dấu kế hoạch, báo hiệu ứng và khoảng. 5.2.3 So trực tiếp hai mức tăng thay vì so hai p. |
+| 5.3 | 5.3.1 Ghép cặp, t và chi bình phương từ số đếm kỳ vọng. 5.3.2 Welch với phương sai khác nhau. 5.3.3 Chọn phép kiểm theo thiết kế, loại kết quả, số nhóm và mục tiêu, gồm ANOVA và kiểm định hạng. |
+| 5.4 | 5.4.1 Lực mô phỏng và mức tăng bị phóng đại khi chỉ giữ lần thắng. 5.4.2 Hiệu ứng đáng quan tâm, cỡ mẫu và dự phòng bỏ cuộc. 5.4.3 Báo động giả, bỏ sót và lực tại một mức đổi cụ thể. |
+| 5.5 | 5.5.1 Xác suất báo nhầm cả họ và ngưỡng Bonferroni. 5.5.2 So Bonferroni với Holm và quy tắc dừng. 5.5.3 Benjamini–Hochberg, FDR và việc giữ đủ họ. |
+| 5.6 | 5.6.1 Mann–Whitney U, đồng hạng và ngoại lệ. 5.6.2 Wilcoxon dấu-hạng, hiệu 0 và hạng trung bình. 5.6.3 Hạng chung Kruskal–Wallis. 5.6.4 So trung bình với tỷ lệ thắng, hoán vị chính xác hai phía, hiệu chỉnh cả họ và ngưỡng thực tế. |
+| 6.1 | 6.1.1 Sai số trên tập giữ riêng. 6.1.2 Chọn mô hình dự báo bằng RMSE. 6.1.3 Hiệu thô và hiệu điều chỉnh theo kinh nghiệm, giới hạn của dữ liệu tự chọn. |
+| 6.2 | 6.2.1 OLS, hệ số chặn và phép so giữ nguyên biến khác. 6.2.2 Hệ số, sai số chuẩn, t, khoảng và quyết định hai phía. 6.2.3 R², R² hiệu chỉnh và chi phí thêm biến. |
+| 6.3 | 6.3.1 Dấu phần dư, dạng phễu và xu hướng cong. 6.3.2 HC3, đòn bẩy và điều kiện độc lập. 6.3.3 Khoảng cách Cook và kiểm độ nhạy trước khi bỏ dòng. |
+| 6.4 | 6.4.1 Chỉ báo và nhóm tham chiếu. 6.4.2 Tương tác làm đổi hệ số dốc. 6.4.3 VIF, phụ thuộc chính xác và lý do hệ số có thể đổi dấu. |
+| 6.5 | 6.5.1 Cùng tỷ số chênh ở hai xác suất gốc. 6.5.2 Logit, hàm mũ và điểm phần trăm. 6.5.3 Poisson, liên kết log và thời gian tiếp xúc. 6.5.4 Đọc đồng thời OLS, logistic và Poisson có tương tác, kiểm phân tán Pearson trước khi cân nhắc nhị thức âm. |
+| 8.1 | 8.1.1 Đối chứng cùng thời điểm và biến động theo mùa. 8.1.2 So theo người được chia thay vì theo sở thích của lãnh đạo. 8.1.3 Khi cần sửa ngay, quan sát, chia theo cụm hoặc thử A/B. |
+| 8.2 | 8.2.1 Chọn tiêu chí đánh giá tổng thể. 8.2.2 MDE theo số tài khoản mỗi nhóm. 8.2.3 Cửa sổ đủ 7 ngày, chỉ số chính và hàng rào lỗi. |
+| 8.3 | 8.3.1 Hiệu ứng mới lạ theo tuần từ lúc chia. 8.3.2 Kiểm SRM bằng chi bình phương. 8.3.3 Nhìn trộm và giữ ngày kiểm đã định. Tác động qua lại giữa người dùng luyện ở 8.1.3. |
+| 8.4 | 8.4.1 Chia ngân sách báo động giả theo lịch và đọc ngưỡng quá trình e. 8.4.2 CUPED với dữ liệu trước thử nghiệm. 8.4.3 Bandit, khám phá và ưu tiên phương án đang dẫn. |
+| 8.5 | 8.5.1 Băm ổn định theo thí nghiệm và tài khoản. 8.5.2 Gộp sự kiện trước khi nối trái. 8.5.3 Phân biệt chưa vào với thiếu nhật ký. 8.5.4 Từ danh sách chia nhóm đến kiểm SRM, tỷ lệ mua, p hai phía và quyết định triển khai. |
 
 Các bài dùng Python chuẩn. Phần SQL và đồ hoạ luyện quy tắc trên dữ liệu nhỏ bằng Python. Lịch sử ngành, hướng dẫn cài đặt, thao tác trên công cụ cụ thể, gộp kết quả điền nhiều lần và thuật toán BCa đầy đủ thuộc bài giảng.
+
+Chương 5, 6 và 8 tập trung vào phép tính và cách đọc kết quả. Bài giảng trình bày các trường hợp dùng thư viện, lịch sử nghiên cứu, cú pháp công thức, đồ thị Q–Q và cách đánh giá nền tảng thí nghiệm. Phần luyện dùng số liệu nhỏ, không dựng hình.

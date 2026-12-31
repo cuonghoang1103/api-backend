@@ -7,7 +7,7 @@
   "docsUrl": "https://docs.python.org/3/library/statistics.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện từ Mục 0 đến Chương 4 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
+  "description": "Luyện Mục 0, Chương 1 đến 6 và Chương 8 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
   "modules": [
     {
       "slug": "stats-ds-0-8-bat-dau-tai-day",
@@ -152,6 +152,102 @@
       "name": "4.4 Confidence intervals: what \"95%\" really means",
       "level": "INTERMEDIATE",
       "description": "Khoảng nào chứa giá trị thật? · Bốn lần kiểm chưa thấy lỗi · Mức tăng đủ để triển khai? · Ước lượng chính xác đến đâu?"
+    },
+    {
+      "slug": "stats-ds-5-1-logic-kiem-dinh",
+      "name": "5.1 The logic of a test: null hypothesis, test statistic, p-value",
+      "level": "INTERMEDIATE",
+      "description": "Nghe thử sau tấm rèm · Hai đuôi khi diễn lại · Nhật ký báo động"
+    },
+    {
+      "slug": "stats-ds-5-2-p-value-dung-sai",
+      "name": "5.2 What a p-value is and is not: the ASA statement and p-hacking",
+      "level": "INTERMEDIATE",
+      "description": "Khoản tiết kiệm nhỏ · Giữ đủ các dòng báo cáo · Hai quận có khác nhau?"
+    },
+    {
+      "slug": "stats-ds-5-3-cac-kiem-dinh",
+      "name": "5.3 Choosing a test: t-tests, chi-square, ANOVA and non-parametric tests",
+      "level": "INTERMEDIATE",
+      "description": "Số đo ghép cặp · Hai lò nung · Chọn phép kiểm cho từng yêu cầu"
+    },
+    {
+      "slug": "stats-ds-5-4-luc-co-mau",
+      "name": "5.4 Statistical power and sample size",
+      "level": "INTERMEDIATE",
+      "description": "Nhìn riêng các lần thắng · Tuyển người cho hai ca · Tín hiệu bị bỏ sót"
+    },
+    {
+      "slug": "stats-ds-5-5-kiem-dinh-boi",
+      "name": "5.5 Multiple testing: Bonferroni, Holm and false discovery rate",
+      "level": "INTERMEDIATE",
+      "description": "Dãy đèn cảnh báo · Các phép kiểm trước phát hành · Danh sách xét nghiệm tiếp"
+    },
+    {
+      "slug": "stats-ds-5-6-phi-tham-so",
+      "name": "5.6 Non-parametric tests: Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis and permutation tests",
+      "level": "INTERMEDIATE",
+      "description": "Chuyến giao hàng trễ · Hạng có dấu · Ba đội bảo trì · Thử nghiệm tại bãi tái chế"
+    },
+    {
+      "slug": "stats-ds-6-1-neu-da-hoc-ml",
+      "name": "6.1 If you took Machine Learning Ch6–7: prediction vs explanation",
+      "level": "INTERMEDIATE",
+      "description": "Kệ hàng dành để kiểm tra · Chọn cách dự báo · Thẻ thành viên dự báo điều gì?"
+    },
+    {
+      "slug": "stats-ds-6-2-ols-statsmodels",
+      "name": "6.2 Reading an OLS summary table in statsmodels",
+      "level": "INTERMEDIATE",
+      "description": "Một ghế trên xe đưa đón · Một dòng hệ số · Thêm một cột dữ liệu"
+    },
+    {
+      "slug": "stats-ds-6-3-gia-dinh-phan-du",
+      "name": "6.3 Assumptions and residual diagnostics",
+      "level": "INTERMEDIATE",
+      "description": "Sai lệch mở rộng · Sai số chuẩn vững · Số đo nào kéo đường khớp?"
+    },
+    {
+      "slug": "stats-ds-6-4-bien-phan-loai",
+      "name": "6.4 Categorical predictors, interactions and multicollinearity",
+      "level": "INTERMEDIATE",
+      "description": "Ba loại giấy · Hai hệ số dốc · Hai cách ghi quãng đường"
+    },
+    {
+      "slug": "stats-ds-6-5-glm",
+      "name": "6.5 Generalized linear models: logistic for odds ratios, Poisson for counts",
+      "level": "INTERMEDIATE",
+      "description": "Số chênh ở hai mức ban đầu · Từ log số chênh đến tỷ lệ · Cuộc gọi mỗi giờ mở cửa · Báo cáo kiểm tra"
+    },
+    {
+      "slug": "stats-ds-8-1-vi-sao-ab",
+      "name": "8.1 Why experiment: the HiPPO, Bing’s headline change and Google’s 41 shades of blue",
+      "level": "INTERMEDIATE",
+      "description": "Đổi mùa · Tính cả khách im lặng · Có nên thử nghiệm?"
+    },
+    {
+      "slug": "stats-ds-8-2-thiet-ke",
+      "name": "8.2 Designing an experiment: hypothesis, unit of randomization, metrics and guardrails",
+      "level": "INTERMEDIATE",
+      "description": "Lượt nhấp và lượt hoàn tất · Phát hiện được mức tăng nhỏ đến đâu? · Thanh toán nhanh hơn nhưng lỗi nhiều hơn"
+    },
+    {
+      "slug": "stats-ds-8-3-bay-ab",
+      "name": "8.3 Traps: sample ratio mismatch, peeking, novelty effects and network effects",
+      "level": "INTERMEDIATE",
+      "description": "Tuần đầu tiên · Một lô bản ghi bị thiếu · Bảng theo dõi chuyển xanh"
+    },
+    {
+      "slug": "stats-ds-8-4-nang-cao",
+      "name": "8.4 Faster and safer: CUPED, sequential testing and multi-armed bandits",
+      "level": "INTERMEDIATE",
+      "description": "Ba ngày xét kết quả · Dùng thời gian nấu tháng trước · Thử phương án tại máy bán hàng"
+    },
+    {
+      "slug": "stats-ds-8-5-tu-dung",
+      "name": "8.5 Building a minimal experimentation pipeline: assignment, logging and analysis",
+      "level": "INTERMEDIATE",
+      "description": "Tài khoản quay lại · Mỗi độc giả một dòng · Nhật ký đã đầy đủ chưa? · Duyệt triển khai"
     }
   ]
 }

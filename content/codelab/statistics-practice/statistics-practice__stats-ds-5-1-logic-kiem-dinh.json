@@ -1,0 +1,335 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-5-1-logic-kiem-dinh",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-5-1-logic-kiem-dinh"
+  },
+  "exercises": [
+    {
+      "title": "A blind listening test",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A tuner picks two of five bells as newly tuned. Under blind guessing each pair is equally likely. She gets both right, so the one-sided test counts perfect picks at level 0.05.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>ways</code>, <code>1 / ways</code>, <code>1 / ways &lt;= 0.05</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ chỉnh âm chọn 2 trong 5 quả chuông mà chị cho là vừa được chỉnh. Nếu đoán mò thì mọi cặp đều có cơ hội như nhau. Chị chọn đúng cả 2 nên phép kiểm một phía đếm các lần đúng trọn vẹn ở mức ý nghĩa 0,05.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>ways</code>, <code>1 / ways</code>, <code>1 / ways &lt;= 0.05</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count sets of positions rather than ordered picks.|||Bạn đếm các bộ vị trí, bỏ qua thứ tự chọn.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import comb\nways = comb(5, 2)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import comb\nways = comb(5, 2)\n\ndef predict():\n    return (10, 0.1, False)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only one of ten pairs works. The workshop has too little evidence to rule out guessing. A new blind trial could give more information.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỉ 1 trong 10 cặp khớp đáp án. Xưởng chưa đủ bằng chứng để bác bỏ khả năng đoán mò. Một lượt thử mù mới có thể giúp xưởng biết thêm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · ways · Count sets of positions rather than ordered picks.",
+              "vi": "predict()[0] · ways · Bạn đếm các bộ vị trí, bỏ qua thứ tự chọn."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · 1 / ways · Count sets of positions rather than ordered picks.",
+              "vi": "predict()[1] · 1 / ways · Bạn đếm các bộ vị trí, bỏ qua thứ tự chọn."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · 1 / ways <= 0.05 · Count sets of positions rather than ordered picks.",
+              "vi": "predict()[2] · 1 / ways <= 0.05 · Bạn đếm các bộ vị trí, bỏ qua thứ tự chọn."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count sets of positions rather than ordered picks.",
+              "vi": "predict() · Bạn đếm các bộ vị trí, bỏ qua thứ tự chọn."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(10, 0.1, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Order does not matter.|||Thứ tự chọn chuông không quan trọng."
+        },
+        {
+          "loi": "One good guess can happen by chance.|||Một lần đoán đúng có thể do may mắn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Both tails of a replay",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ferry operator shuffles crew labels under the null of no change in loading time for any trip. The analyst has saved the simulated gaps in minutes. A colleague calls p the probability that the null is true.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>replay(obs, gaps)</code> in <code>main.py</code>. Given the observed gap and a list of simulated gaps in minutes, return (hits as int, estimated p as float, reject as bool). Count absolute gaps at least as large as the observed magnitude. Use (hits+1)/(number of shuffles+1) and reject at p ≤ 0.05. Return None for no shuffles.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import replay; print(replay(2, [-3, -2, 0, 1, 2]))\"</code>. Expect <code>(3, 0.6666666666666666, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đơn vị vận hành phà xáo nhãn đội bốc hàng dưới giả thuyết thời gian của từng chuyến giữ nguyên. Người phân tích đã lưu các hiệu mô phỏng tính bằng phút. Một đồng nghiệp lại gọi p là xác suất giả thuyết đúng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>replay(obs, gaps)</code> trong <code>main.py</code>. Với hiệu quan sát obs và danh sách hiệu mô phỏng gaps theo phút, trả tuple số lần đạt kiểu int, p ước tính kiểu float và cờ bác bỏ kiểu bool. Đếm hiệu có trị tuyệt đối từ độ lớn quan sát trở lên. Dùng (số lần đạt + 1)/(số lượt xáo + 1) và bác bỏ khi p ≤ 0,05. Danh sách rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import replay; print(replay(2, [-3, -2, 0, 1, 2]))\"</code>. Kết quả cần thấy là <code>(3, 0.6666666666666666, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "replay(2, [-3, -2, 0, 1, 2])",
+          "output": "(3, 0.6666666666666666, False)"
+        },
+        {
+          "input": "replay(-4, [0]*19)",
+          "output": "(0, 0.05, True)"
+        },
+        {
+          "input": "replay(0, [0])",
+          "output": "(1, 1.0, False)"
+        }
+      ],
+      "hintsJson": [
+        "Include the observed assignment once in the fraction.|||Bạn tính thêm cách chia quan sát đúng 1 lần trong phân số.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def replay(obs, gaps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def replay(obs, gaps):\n    if not gaps:\n        return None\n    hits = sum(abs(x) >= abs(obs) for x in gaps)\n    p = (hits + 1) / (len(gaps) + 1)\n    return hits, p, p <= 0.05\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three shuffles reach the cutoff, giving 4/6 under the null. The fraction describes extreme results under that assumption. The operator cannot rule out chance at this level. With only five shuffles the estimate is coarse.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 3 lượt chạm mốc nên p = 4/6 dưới giả thuyết đã nêu. Phân số này mô tả tần suất kết quả cực đoan khi coi giả thuyết là đúng. Đơn vị vận hành chưa đủ căn cứ loại khả năng chênh lệch do ngẫu nhiên ở mức này. Chỉ 5 lượt xáo cho ước lượng còn thô.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay(2, [-3, -2, 0, 1, 2]) · Include the observed assignment once in the fraction.",
+              "vi": "replay(2, [-3, -2, 0, 1, 2]) · Bạn tính thêm cách chia quan sát đúng 1 lần trong phân số."
+            },
+            "goi": "replay(2, [-3, -2, 0, 1, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 0.6666666666666666, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay(-4, [0]*19) · Include the observed assignment once in the fraction.",
+              "vi": "replay(-4, [0]*19) · Bạn tính thêm cách chia quan sát đúng 1 lần trong phân số."
+            },
+            "goi": "replay(-4, [0]*19)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0.05, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay(0, [0]) · Include the observed assignment once in the fraction.",
+              "vi": "replay(0, [0]) · Bạn tính thêm cách chia quan sát đúng 1 lần trong phân số."
+            },
+            "goi": "replay(0, [0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay(1, []) · Include the observed assignment once in the fraction.",
+              "vi": "replay(1, []) · Bạn tính thêm cách chia quan sát đúng 1 lần trong phân số."
+            },
+            "goi": "replay(1, [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A tail probability is conditional on the null.|||Xác suất đuôi được tính khi giả định giả thuyết đúng."
+        },
+        {
+          "loi": "One tail misses decreases.|||Một phía bỏ sót mức giảm."
+        },
+        {
+          "loi": "Ignoring ties loses equal gaps.|||Bỏ trường hợp bằng nhau làm mất lượt chạm mốc."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The alarm log",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cold store tests an alarm on cases with known faults. The supplier counts all alarms as errors, so the engineer checks each decision against the actual state.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>audit(rows)</code> in <code>main.py</code>. Rows are pairs (fault present as bool, two-sided p under no fault). At level 0.05 sound the alarm for p ≤ 0.05. Return integer counts (type I alarms without fault, type II misses with fault, correct decisions). Empty gives three zeros.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import audit; print(audit([(False, 0.05), (True, 0.8), (True, 0.01)]))\"</code>. Expect <code>(1, 1, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho lạnh thử chuông trên các ca đã biết tình trạng máy. Nhà cung cấp tính mọi lần báo động là lỗi nên kỹ sư đối chiếu từng quyết định với tình trạng thật.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>audit(rows)</code> trong <code>main.py</code>. Mỗi dòng trong rows là cặp có lỗi kiểu bool và p hai phía dưới giả thuyết máy bình thường. Ở mức 0,05, báo động khi p ≤ 0,05. Trả tuple số nguyên gồm số lần báo nhầm khi máy tốt (loại I), bỏ sót lỗi (loại II) và quyết định đúng. Rỗng trả 3 số 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import audit; print(audit([(False, 0.05), (True, 0.8), (True, 0.01)]))\"</code>. Kết quả cần thấy là <code>(1, 1, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "audit([(False, 0.05), (True, 0.8), (True, 0.01)])",
+          "output": "(1, 1, 1)"
+        },
+        {
+          "input": "audit([(False, 0.1), (True, 0.05)])",
+          "output": "(0, 0, 2)"
+        },
+        {
+          "input": "audit([])",
+          "output": "(0, 0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Compare the alarm flag with the known fault flag.|||Bạn so cờ báo động với cờ lỗi đã biết.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def audit(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def audit(rows):\n    false, missed = 0, 0\n    for fault, p in rows:\n        if p <= 0.05 and not fault:\n            false += 1\n        if p > 0.05 and fault:\n            missed += 1\n    return false, missed, len(rows) - false - missed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first log has one error of each kind. The engineer needs to check the missed fault for safety. The false alarm also costs a service visit.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhật ký đầu có mỗi loại lỗi 1 lần. Kỹ sư cần kiểm tra ca bỏ sót để bảo đảm an toàn. Lần báo nhầm cũng khiến đội bảo trì tốn một chuyến đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([(False, 0.05), (True, 0.8), (True, 0.01)]) · Compare the alarm flag with the known fault flag.",
+              "vi": "audit([(False, 0.05), (True, 0.8), (True, 0.01)]) · Bạn so cờ báo động với cờ lỗi đã biết."
+            },
+            "goi": "audit([(False, 0.05), (True, 0.8), (True, 0.01)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([(False, 0.1), (True, 0.05)]) · Compare the alarm flag with the known fault flag.",
+              "vi": "audit([(False, 0.1), (True, 0.05)]) · Bạn so cờ báo động với cờ lỗi đã biết."
+            },
+            "goi": "audit([(False, 0.1), (True, 0.05)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([]) · Compare the alarm flag with the known fault flag.",
+              "vi": "audit([]) · Bạn so cờ báo động với cờ lỗi đã biết."
+            },
+            "goi": "audit([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An alarm can be correct.|||Báo động có thể đúng."
+        },
+        {
+          "loi": "The boundary triggers an alarm.|||Chạm ngưỡng vẫn báo động."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

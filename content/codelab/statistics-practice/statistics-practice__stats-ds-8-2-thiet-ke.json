@@ -1,0 +1,352 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-8-2-thiet-ke",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-8-2-thiet-ke"
+  },
+  "exercises": [
+    {
+      "title": "Clicks and completions",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cinema tests two seat maps. Each row is one assigned customer with click count and a completion flag. The team cares about customers who finish buying seats.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(x for x, y in new) - sum(x for x, y in old)</code>, <code>sum(y for x, y in new) / len(new)</code>, <code>sum(y for x, y in new) - sum(y for x, y in old)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp phim thử hai sơ đồ ghế. Mỗi dòng là một khách đã được chia nhóm, có số lượt nhấp và cờ hoàn tất. Nhóm quan tâm tỷ lệ khách mua vé xong.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(x for x, y in new) - sum(x for x, y in old)</code>, <code>sum(y for x, y in new) / len(new)</code>, <code>sum(y for x, y in new) - sum(y for x, y in old)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Read the second field for each customer.|||Bạn đọc trường thứ hai của từng khách.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "old = [(1, 1), (1, 1), (0, 0)]\nnew = [(3, 0), (2, 1), (2, 0)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "old = [(1, 1), (1, 1), (0, 0)]\nnew = [(3, 0), (2, 1), (2, 0)]\n\ndef predict():\n    return (5, 0.3333333333333333, -1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Clicks rise by five while completions fall by one. The cinema should judge the map by its agreed outcome. More clicks may signal trouble choosing seats.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt nhấp tăng 5 trong khi số lượt hoàn tất giảm 1. Rạp nên đánh giá sơ đồ theo kết quả đã thống nhất. Khách nhấp nhiều hơn có thể vì khó chọn ghế.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(x for x, y in new) - sum(x for x, y in old) · Read the second field for each customer.",
+              "vi": "predict()[0] · sum(x for x, y in new) - sum(x for x, y in old) · Bạn đọc trường thứ hai của từng khách."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(y for x, y in new) / len(new) · Read the second field for each customer.",
+              "vi": "predict()[1] · sum(y for x, y in new) / len(new) · Bạn đọc trường thứ hai của từng khách."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.3333333333333333"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(y for x, y in new) - sum(y for x, y in old) · Read the second field for each customer.",
+              "vi": "predict()[2] · sum(y for x, y in new) - sum(y for x, y in old) · Bạn đọc trường thứ hai của từng khách."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Read the second field for each customer.",
+              "vi": "predict() · Bạn đọc trường thứ hai của từng khách."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(5, 0.3333333333333333, -1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Clicks are not distinct customers.|||Lượt nhấp có thể đến từ cùng một khách."
+        },
+        {
+          "loi": "Compare completions rather than clicks.|||Bạn so số lượt hoàn tất."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How small a gain?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A language app plans to measure study minutes per account. The team has a fixed number of accounts and needs the minimum detectable effect before it starts.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>detect(n, sd, goal)</code> in <code>main.py</code>. For n accounts per arm and common SD in minutes, use a normal approximation with two-sided level 0.05 and about 80% power. Return float MDE in minutes as 2.8·SD·√(2/n) and a bool for whether it is at most the positive goal in minutes. SD is positive, n a nonnegative int. Return None at n = 0.</li>\n  <li>Use round(mde, 3) for display only.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import detect; print(detect(200, 10, 3))\"</code>. Expect <code>(2.8, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng học ngoại ngữ dự định đo số phút học mỗi tài khoản. Nhóm có số tài khoản cố định và cần biết hiệu ứng tối thiểu có thể phát hiện trước khi bắt đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>detect(n, sd, goal)</code> trong <code>main.py</code>. Với n tài khoản mỗi nhóm và độ lệch chuẩn chung sd theo phút, dùng xấp xỉ chuẩn hai phía mức 0,05 và lực khoảng 80 %. Trả tuple MDE kiểu float theo phút bằng 2,8·sd·√(2/n) và cờ bool cho biết MDE có nhỏ hơn hoặc bằng mục tiêu goal dương theo phút không. sd dương, n nguyên không âm. Khi n = 0 trả None.</li>\n  <li>Bạn chỉ dùng round(mde, 3) khi hiển thị.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import detect; print(detect(200, 10, 3))\"</code>. Kết quả cần thấy là <code>(2.8, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "detect(200, 10, 3)",
+          "output": "(2.8, True)"
+        },
+        {
+          "input": "detect(200, 10, 2.85)",
+          "output": "(2.8, True)"
+        },
+        {
+          "input": "detect(50, 10, 3)",
+          "output": "(5.6, False)"
+        }
+      ],
+      "hintsJson": [
+        "The input count belongs to one arm.|||Cỡ mẫu đầu vào tính cho một nhóm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def detect(n, sd, goal):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def detect(n, sd, goal):\n    if not n:\n        return None\n    mde = 2.8 * (2*sd**2/n)**0.5\n    return round(mde, 3), mde <= goal\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With 200 accounts per arm the MDE is 2.8 minutes. The team can plan for a three-minute gain. A goal below the unrounded MDE would call for more accounts.</p>",
+      "solutionExplanationHtmlVi": "<p>Với 200 tài khoản mỗi nhóm, MDE là 2,8 phút. Nhóm có thể lập kế hoạch cho mức tăng 3 phút. Mục tiêu dưới MDE chưa làm tròn sẽ cần thêm tài khoản.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "detect(200, 10, 3) · The input count belongs to one arm.",
+              "vi": "detect(200, 10, 3) · Cỡ mẫu đầu vào tính cho một nhóm."
+            },
+            "goi": "detect(200, 10, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.8, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "detect(200, 10, 2.85) · The input count belongs to one arm.",
+              "vi": "detect(200, 10, 2.85) · Cỡ mẫu đầu vào tính cho một nhóm."
+            },
+            "goi": "detect(200, 10, 2.85)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.8, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "detect(50, 10, 3) · The input count belongs to one arm.",
+              "vi": "detect(50, 10, 3) · Cỡ mẫu đầu vào tính cho một nhóm."
+            },
+            "goi": "detect(50, 10, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.6, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "detect(201, 10, 2.793) · The input count belongs to one arm.",
+              "vi": "detect(201, 10, 2.793) · Cỡ mẫu đầu vào tính cho một nhóm."
+            },
+            "goi": "detect(201, 10, 2.793)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.793, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "detect(0, 10, 1) · The input count belongs to one arm.",
+              "vi": "detect(0, 10, 1) · Cỡ mẫu đầu vào tính cho một nhóm."
+            },
+            "goi": "detect(0, 10, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both groups contribute variance.|||Cả hai nhóm đều góp phương sai."
+        },
+        {
+          "loi": "Check the target before rounding.|||Bạn kiểm mục tiêu trước khi làm tròn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A faster checkout with more failures",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bike rental app tests a shorter form. The product lead wants to ship after seeing more rentals, while support points to an increase in failed attempts.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gate(old, new)</code> in <code>main.py</code>. Each arm is a list of (rental completed, error) flags 0 or 1 per assigned account in its full seven-day window. Return (gain in completion rate, rise in error rate, passes policy) as two floats in percentage points and a bool, new minus old. Require gain ≥ 5 and error rise ≤ 1. Return None for either empty arm.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gate; print(gate([(0,0),(1,0)], [(1,0),(1,1)]))\"</code>. Expect <code>(50.0, 50.0, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng thuê xe đạp thử mẫu đăng ký ngắn hơn. Trưởng nhóm sản phẩm muốn triển khai vì lượt thuê tăng, còn đội hỗ trợ thấy nhiều lần thử thất bại hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gate(old, new)</code> trong <code>main.py</code>. Mỗi nhóm old, new là danh sách cặp cờ 0 hoặc 1 cho hoàn tất thuê và gặp lỗi trên mỗi tài khoản đã chia nhóm trong đủ 7 ngày. Trả tuple mức tăng tỷ lệ hoàn tất, mức tăng tỷ lệ gặp lỗi theo điểm phần trăm kiểu float và cờ bool đạt quy tắc, tính mới trừ cũ. Yêu cầu mức tăng hoàn tất ≥ 5 và mức tăng lỗi ≤ 1. Thiếu một nhóm trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gate; print(gate([(0,0),(1,0)], [(1,0),(1,1)]))\"</code>. Kết quả cần thấy là <code>(50.0, 50.0, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gate([(0,0),(1,0)], [(1,0),(1,1)])",
+          "output": "(50.0, 50.0, False)"
+        },
+        {
+          "input": "gate([(0,0)]*20, [(1,0)]+[(0,0)]*19)",
+          "output": "(5.0, 0.0, True)"
+        },
+        {
+          "input": "gate([(1,0)], [(1,0)])",
+          "output": "(0.0, 0.0, False)"
+        }
+      ],
+      "hintsJson": [
+        "Use all assigned accounts for both rates.|||Bạn dùng mọi tài khoản đã chia cho cả hai tỷ lệ.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gate(old, new):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gate(old, new):\n    if not old or not new:\n        return None\n    def change(i):\n        a = sum(row[i] for row in old)\n        b = sum(row[i] for row in new)\n        return 100*(b*len(old)-a*len(new))/(len(old)*len(new))\n    gain, errors = change(0), change(1)\n    return gain, errors, gain >= 5 and errors <= 1\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first gain is 50 points but errors also rise by 50 points. The lead should hold the release under this policy. Support can inspect failed attempts before another trial.</p>",
+      "solutionExplanationHtmlVi": "<p>Mức tăng đầu là 50 điểm phần trăm nhưng tỷ lệ lỗi cũng tăng 50 điểm. Theo quy tắc đã đặt, trưởng nhóm nên hoãn triển khai. Đội hỗ trợ có thể xem lại các lần thất bại trước lượt thử mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate([(0,0),(1,0)], [(1,0),(1,1)]) · Use all assigned accounts for both rates.",
+              "vi": "gate([(0,0),(1,0)], [(1,0),(1,1)]) · Bạn dùng mọi tài khoản đã chia cho cả hai tỷ lệ."
+            },
+            "goi": "gate([(0,0),(1,0)], [(1,0),(1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(50.0, 50.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate([(0,0)]*20, [(1,0)]+[(0,0)]*19) · Use all assigned accounts for both rates.",
+              "vi": "gate([(0,0)]*20, [(1,0)]+[(0,0)]*19) · Bạn dùng mọi tài khoản đã chia cho cả hai tỷ lệ."
+            },
+            "goi": "gate([(0,0)]*20, [(1,0)]+[(0,0)]*19)",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate([(1,0)], [(1,0)]) · Use all assigned accounts for both rates.",
+              "vi": "gate([(1,0)], [(1,0)]) · Bạn dùng mọi tài khoản đã chia cho cả hai tỷ lệ."
+            },
+            "goi": "gate([(1,0)], [(1,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate([], [(1,0)]) · Use all assigned accounts for both rates.",
+              "vi": "gate([], [(1,0)]) · Bạn dùng mọi tài khoản đã chia cho cả hai tỷ lệ."
+            },
+            "goi": "gate([], [(1,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The guardrail must pass too.|||Chỉ số hàng rào cũng cần đạt."
+        },
+        {
+          "loi": "The gain threshold includes equality.|||Ngưỡng tăng tính cả trường hợp bằng nhau."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

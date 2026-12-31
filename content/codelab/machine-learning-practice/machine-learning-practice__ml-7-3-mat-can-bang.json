@@ -1,0 +1,380 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-7-3-mat-can-bang",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-7-3-mat-can-bang"
+  },
+  "exercises": [
+    {
+      "title": "A rare cancellation",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tour desk sees one cancelled trip among 100. The first system never warns, while the second warns on 10 trips including the cancellation. For training, a copy of the rare example adds no new trip and removing normal trips loses information. Keep the original mix for evaluation.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(n-cancelled)/n</code>, <code>caught/alerts</code>, <code>caught/cancelled</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy du lịch có 1 chuyến huỷ trong 100 chuyến. Máy đầu im lặng suốt đợt, còn máy thứ 2 báo 10 chuyến, trong đó có chuyến bị huỷ. Khi học, chép thêm phiếu hiếm không tạo ra chuyến mới, còn bớt chuyến bình thường thì mất thông tin. Bạn giữ tỷ lệ gốc khi chấm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(n-cancelled)/n</code>, <code>caught/alerts</code>, <code>caught/cancelled</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use the first system only for the first expression.|||Chỉ biểu thức đầu dùng máy thứ nhất.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "n = 100\ncancelled = 1\nalerts = 10\ncaught = 1\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "n = 100\ncancelled = 1\nalerts = 10\ncaught = 1\n\ndef predict():\n    return (0.99, 0.1, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A 99% accuracy report hides the only cancellation. The desk needs more cancellations before choosing a system. It also needs a budget for nine false alerts per hit.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo đúng 99 % che khuất chuyến huỷ duy nhất. Quầy cần thêm ca huỷ để chọn hệ thống. Quản lý cũng cần tính sức xử lý 9 lần báo nhầm cho mỗi lần báo đúng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (n-cancelled)/n · Use the first system only for the first expression.",
+              "vi": "predict()[0] · (n-cancelled)/n · Chỉ biểu thức đầu dùng máy thứ nhất."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.99"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · caught/alerts · Use the first system only for the first expression.",
+              "vi": "predict()[1] · caught/alerts · Chỉ biểu thức đầu dùng máy thứ nhất."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · caught/cancelled · Use the first system only for the first expression.",
+              "vi": "predict()[2] · caught/cancelled · Chỉ biểu thức đầu dùng máy thứ nhất."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use the first system only for the first expression.",
+              "vi": "predict() · Chỉ biểu thức đầu dùng máy thứ nhất."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.99, 0.1, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The quiet system misses all cancellations.|||Máy im lặng bỏ sót mọi chuyến huỷ."
+        },
+        {
+          "loi": "Use the alert count for precision.|||Bạn dùng số lượt báo để tính precision."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Weighting the rare class",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A battery plant has identical readings for a run of cells, some of which fail later. The analyst wants to isolate the effect of class weighting on this deliberately uninformative input.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>weight(labels)</code> in <code>main.py</code>. Labels lists 0 for good and 1 for faulty, with both classes present if nonempty. Use a single constant feature equal to 1 for every cell. Fit default LogisticRegression twice, first unweighted then with class_weight=\"balanced\". Return (plain risk below 0.35, balanced risk between 0.4 and 0.6, balanced risk exceeds plain risk by more than 0.05) as bools, using predict_proba for class 1 on [[1]]. Empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import weight; print(weight([0]*9+[1]))\"</code>. Expect <code>(True, True, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng pin có một lô với số đo giống hệt nhau, nhưng sau đó vài viên bị lỗi. Người phân tích muốn tách riêng tác dụng của trọng số lớp trên đầu vào cố ý không phân biệt được các viên pin.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>weight(labels)</code> trong <code>main.py</code>. labels liệt kê 0 cho pin tốt và 1 cho pin lỗi. Nếu có dữ liệu thì đủ hai lớp. Bạn dùng 1 cột hằng bằng 1 cho mọi viên, học LogisticRegression mặc định rồi học lại với class_weight=\"balanced\". Trả tuple 3 bool báo xác suất thường dưới 0,35, xác suất cân lớp nằm giữa 0,4 và 0,6, xác suất cân lớp cao hơn xác suất thường trên 0,05. Dùng predict_proba lớp 1 trên [[1]]. Rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import weight; print(weight([0]*9+[1]))\"</code>. Kết quả cần thấy là <code>(True, True, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "weight([0]*9+[1])",
+          "output": "(True, True, True)",
+          "explanation": null
+        },
+        {
+          "input": "weight([1,0,0,0])",
+          "output": "(True, True, True)",
+          "explanation": null
+        },
+        {
+          "input": "weight([1]*2+[0]*18)",
+          "output": "(True, True, True)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Balanced weights give each class equal total weight here.|||Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def weight(labels):\n    from sklearn.linear_model import LogisticRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def weight(labels):\n    from sklearn.linear_model import LogisticRegression\n    if not labels:\n        return None\n    x = [[1] for _ in labels]\n    def risk(w):\n        m = LogisticRegression(class_weight=w).fit(x,labels)\n        return float(m.predict_proba([[1]])[0,1])\n    p,q = risk(None),risk('balanced')\n    return p<0.35, 0.4<q<0.6, q>p+0.05\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With no useful feature, weighting moves the fitted probability towards one half. The plant cannot use that as a failure rate. Check calibration on an untouched batch with the original class mix.</p>",
+      "solutionExplanationHtmlVi": "<p>Với cột hằng, cân lớp đẩy xác suất dự báo về gần 0,5. Xưởng chưa thể dùng số ấy làm tỷ lệ hỏng. Đội cần kiểm độ chuẩn xác của xác suất trên lô riêng giữ nguyên tỷ lệ lớp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weight([0]*9+[1]) · Balanced weights give each class equal total weight here.",
+              "vi": "weight([0]*9+[1]) · Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng."
+            },
+            "goi": "weight([0]*9+[1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, True, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weight([1,0,0,0]) · Balanced weights give each class equal total weight here.",
+              "vi": "weight([1,0,0,0]) · Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng."
+            },
+            "goi": "weight([1,0,0,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, True, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weight([1]*2+[0]*18) · Balanced weights give each class equal total weight here.",
+              "vi": "weight([1]*2+[0]*18) · Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng."
+            },
+            "goi": "weight([1]*2+[0]*18)",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, True, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weight([0,1]*4) · Balanced weights give each class equal total weight here.",
+              "vi": "weight([0,1]*4) · Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng."
+            },
+            "goi": "weight([0,1]*4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, True, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weight([1]*8+[0]*2) · Balanced weights give each class equal total weight here.",
+              "vi": "weight([1]*8+[0]*2) · Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng."
+            },
+            "goi": "weight([1]*8+[0]*2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, True, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weight([]) · Balanced weights give each class equal total weight here.",
+              "vi": "weight([]) · Trong ví dụ này, cân lớp cho mỗi lớp cùng tổng trọng lượng."
+            },
+            "goi": "weight([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Balance only the second fit.|||Bạn chỉ cân lớp ở lần học thứ 2."
+        },
+        {
+          "loi": "Read the rare class column.|||Bạn đọc cột của lớp hiếm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A limit on inspections",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A seed warehouse checks bags for pests. Staff can inspect only a fixed number in the rehearsal batch, and a missed case costs more than a false alarm.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>budget(valid, test, thresholds, cap)</code> in <code>main.py</code>. Valid and test list (pest flag 0 or 1, risk from 0 to 1). Thresholds lists candidate cutoffs. Flag scores at least the cutoff. Cost is FP + 4·FN, counting false alarms and misses. Choose the lowest validation cost among cutoffs flagging at most cap bags on valid, breaking ties by higher cutoff. Return (cutoff as float, validation cost, test cost, number of test alerts) with three ints after the cutoff. Do not adjust for test workload. Empty input list or no feasible cutoff gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import budget; print(budget([(1,0.4),(0,0.8),(0,0.1)], [(1,0.9),(0,0.4)], [0.3,0.7], 2))\"</code>. Expect <code>(0.3, 1, 1, 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho hạt giống kiểm sâu mọt. Trong đợt diễn tập, nhân viên chỉ kiểm được một số bao nhất định, còn bỏ sót thì tốn hơn báo nhầm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>budget(valid, test, thresholds, cap)</code> trong <code>main.py</code>. valid và test gồm cặp cờ có sâu 0 hoặc 1 và điểm rủi ro từ 0 đến 1. thresholds liệt kê ngưỡng thử. Báo khi điểm từ ngưỡng trở lên. Chi phí bằng FP + 4·FN với FP là số báo nhầm, FN là số bỏ sót. Chọn chi phí thấp nhất trên valid trong các ngưỡng báo tối đa cap bao ở valid, hoà thì lấy ngưỡng cao hơn. Trả tuple ngưỡng kiểu float, chi phí valid, chi phí test và số cảnh báo test kiểu int. Giữ ngưỡng dù số cảnh báo test thay đổi. Có danh sách rỗng hoặc thiếu ngưỡng phù hợp thì trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import budget; print(budget([(1,0.4),(0,0.8),(0,0.1)], [(1,0.9),(0,0.4)], [0.3,0.7], 2))\"</code>. Kết quả cần thấy là <code>(0.3, 1, 1, 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "budget([(1,0.4),(0,0.8),(0,0.1)], [(1,0.9),(0,0.4)], [0.3,0.7], 2)",
+          "output": "(0.3, 1, 1, 2)",
+          "explanation": null
+        },
+        {
+          "input": "budget([(1,0.4),(0,0.8)], [(1,0.5)], [0.3,0.7], 1)",
+          "output": "(0.7, 5, 4, 0)",
+          "explanation": null
+        },
+        {
+          "input": "budget([(1,0.9)], [(0,0.4)], [0.3,0.7], 1)",
+          "output": "(0.7, 0, 0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Count every alert against the cap, including correct ones.|||Bạn tính cả báo đúng vào giới hạn xử lý.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def budget(valid, test, thresholds, cap):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def budget(valid, test, thresholds, cap):\n    if not valid or not test:\n        return None\n    def tally(rows,t):\n        fp = sum(y==0 and p>=t for y,p in rows)\n        fn = sum(y==1 and p<t for y,p in rows)\n        return fp+4*fn, sum(p>=t for y,p in rows)\n    candidates = [(tally(valid,t)[0],-t) for t in thresholds if tally(valid,t)[1]<=cap]\n    if not candidates:\n        return None\n    loss,neg = min(candidates)\n    return float(-neg),loss,*tally(test,-neg)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The lower cutoff saves a missed bag during rehearsal. The warehouse needs more batches before adopting it. Check whether the inspection team can handle the peak load.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngưỡng thấp giúp tránh bỏ sót 1 bao khi diễn tập. Kho cần thử thêm nhiều đợt trước khi áp dụng. Quản lý phải kiểm xem nhân viên có xử lý kịp lúc cao điểm không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "budget([(1,0.4),(0,0.8),(0,0.1)], [(1,0.9),(0,0.4)], [0.3,0.7], 2) · Count every alert against the cap, including correct ones.",
+              "vi": "budget([(1,0.4),(0,0.8),(0,0.1)], [(1,0.9),(0,0.4)], [0.3,0.7], 2) · Bạn tính cả báo đúng vào giới hạn xử lý."
+            },
+            "goi": "budget([(1,0.4),(0,0.8),(0,0.1)], [(1,0.9),(0,0.4)], [0.3,0.7], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.3, 1, 1, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "budget([(1,0.4),(0,0.8)], [(1,0.5)], [0.3,0.7], 1) · Count every alert against the cap, including correct ones.",
+              "vi": "budget([(1,0.4),(0,0.8)], [(1,0.5)], [0.3,0.7], 1) · Bạn tính cả báo đúng vào giới hạn xử lý."
+            },
+            "goi": "budget([(1,0.4),(0,0.8)], [(1,0.5)], [0.3,0.7], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.7, 5, 4, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "budget([(1,0.9)], [(0,0.4)], [0.3,0.7], 1) · Count every alert against the cap, including correct ones.",
+              "vi": "budget([(1,0.9)], [(0,0.4)], [0.3,0.7], 1) · Bạn tính cả báo đúng vào giới hạn xử lý."
+            },
+            "goi": "budget([(1,0.9)], [(0,0.4)], [0.3,0.7], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.7, 0, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "budget([(0,0.9)], [(0,0.1)], [0.3], 0) · Count every alert against the cap, including correct ones.",
+              "vi": "budget([(0,0.9)], [(0,0.1)], [0.3], 0) · Bạn tính cả báo đúng vào giới hạn xử lý."
+            },
+            "goi": "budget([(0,0.9)], [(0,0.1)], [0.3], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "budget([], [], [], 1) · Count every alert against the cap, including correct ones.",
+              "vi": "budget([], [], [], 1) · Bạn tính cả báo đúng vào giới hạn xử lý."
+            },
+            "goi": "budget([], [], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choose on validation data.|||Bạn chọn trên tập xác nhận."
+        },
+        {
+          "loi": "Check staff capacity.|||Bạn kiểm sức xử lý của nhân viên."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

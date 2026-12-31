@@ -1,0 +1,350 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-6-1-linear-regression",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-6-1-linear-regression"
+  },
+  "exercises": [
+    {
+      "title": "The spare battery",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A drone crew estimates flight time in minutes from battery size x in Wh and payload g in kg. The fitted plane has an intercept of 6. Compare one change at a time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>flight(20,2)</code>, <code>flight(24,2)-flight(20,2)</code>, <code>flight(20,3)-flight(20,2)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội bay dự tính số phút từ dung lượng pin x theo Wh và tải g theo kg. Mặt phẳng hồi quy có hệ số chặn 6. Bạn so từng thay đổi khi giữ yếu tố kia cố định.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>flight(20,2)</code>, <code>flight(24,2)-flight(20,2)</code>, <code>flight(20,3)-flight(20,2)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "An extra kilogram changes only the last term.|||Thêm 1 kg chỉ làm đổi số hạng cuối.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def flight(x,g):\n    return 6 + 0.5*x - 2*g\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def flight(x,g):\n    return 6 + 0.5*x - 2*g\n\ndef predict():\n    return (12.0, 2.0, -2.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>At fixed load, 4 Wh adds two fitted minutes. The crew needs flight tests before setting a safe range. The fitted slope alone cannot establish a causal effect.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi giữ tải, thêm 4 Wh đi kèm mức tăng dự báo 2 phút. Đội cần bay thử trước khi đặt tầm bay an toàn. Riêng hệ số dốc chưa đủ để kết luận nhân quả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · flight(20,2) · An extra kilogram changes only the last term.",
+              "vi": "predict()[0] · flight(20,2) · Thêm 1 kg chỉ làm đổi số hạng cuối."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "12.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · flight(24,2)-flight(20,2) · An extra kilogram changes only the last term.",
+              "vi": "predict()[1] · flight(24,2)-flight(20,2) · Thêm 1 kg chỉ làm đổi số hạng cuối."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · flight(20,3)-flight(20,2) · An extra kilogram changes only the last term.",
+              "vi": "predict()[2] · flight(20,3)-flight(20,2) · Thêm 1 kg chỉ làm đổi số hạng cuối."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · An extra kilogram changes only the last term.",
+              "vi": "predict() · Thêm 1 kg chỉ làm đổi số hạng cuối."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(12.0, 2.0, -2.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Include the intercept.|||Bạn tính cả hệ số chặn."
+        },
+        {
+          "loi": "Read the sign of the load coefficient.|||Bạn xem dấu hệ số tải."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One step downhill",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fish feeder estimates grams from tank volume. The developer wants to check the first update by hand before looping over the same observations.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>step(rows, b, w, rate)</code> in <code>main.py</code>. Rows lists (x litres, y grams). With intercept b and slope w in grams per litre, set e=b+w·x−y and loss to the mean of e². Use one simultaneous gradient step with positive rate, subtracting rate times the respective gradients 2·mean(e) and 2·mean(e·x). Return the new (b,w) as floats. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import step; print(step([(1,3),(2,5)], 0, 1, 0.1))\"</code>. Expect <code>(0.5, 1.8)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy cho cá ăn ước tính số gam từ thể tích bể. Người viết chương trình muốn kiểm bước cập nhật đầu tiên bằng tay trước khi lặp trên cùng dữ liệu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>step(rows, b, w, rate)</code> trong <code>main.py</code>. rows gồm các cặp x lít, y gam. Với hệ số chặn b và hệ số dốc w theo gam/lít, đặt e=b+w·x−y và hàm mất mát bằng trung bình e². Bạn cập nhật đồng thời 2 hệ số, mỗi hệ số trừ rate dương nhân với đạo hàm tương ứng 2·mean(e) và 2·mean(e·x), trong đó mean là trung bình. Trả cặp b, w mới kiểu float. Rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import step; print(step([(1,3),(2,5)], 0, 1, 0.1))\"</code>. Kết quả cần thấy là <code>(0.5, 1.8)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "step([(1,3),(2,5)], 0, 1, 0.1)",
+          "output": "(0.5, 1.8)",
+          "explanation": null
+        },
+        {
+          "input": "step([(2,4)], 2, 1, 0.2)",
+          "output": "(2.0, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "step([(1,0),(3,0)], 1, 1, 0.25)",
+          "output": "(-0.5, -2.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Use the old weights for both gradients.|||Bạn dùng cùng bộ hệ số cũ cho cả hai đạo hàm.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def step(rows, b, w, rate):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def step(rows, b, w, rate):\n    if not rows:\n        return None\n    errors = [b+w*x-y for x,y in rows]\n    db = 2*sum(errors)/len(rows)\n    dw = 2*sum(e*x for e,(x,y) in zip(errors,rows))/len(rows)\n    return b-rate*db, w-rate*dw\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Errors of −2 and −3 give gradients −5 and −8. The update alone gives no evidence for deployment. Check that loss falls and measure errors on new tanks.</p>",
+      "solutionExplanationHtmlVi": "<p>Sai số −2 và −3 cho đạo hàm −5 và −8. Một bước cập nhật chưa đủ để đưa máy vào dùng. Bạn cần kiểm xem hàm mất mát có giảm và đo lỗi trên bể mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "step([(1,3),(2,5)], 0, 1, 0.1) · Use the old weights for both gradients.",
+              "vi": "step([(1,3),(2,5)], 0, 1, 0.1) · Bạn dùng cùng bộ hệ số cũ cho cả hai đạo hàm."
+            },
+            "goi": "step([(1,3),(2,5)], 0, 1, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 1.8)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "step([(2,4)], 2, 1, 0.2) · Use the old weights for both gradients.",
+              "vi": "step([(2,4)], 2, 1, 0.2) · Bạn dùng cùng bộ hệ số cũ cho cả hai đạo hàm."
+            },
+            "goi": "step([(2,4)], 2, 1, 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "step([(1,0),(3,0)], 1, 1, 0.25) · Use the old weights for both gradients.",
+              "vi": "step([(1,0),(3,0)], 1, 1, 0.25) · Bạn dùng cùng bộ hệ số cũ cho cả hai đạo hàm."
+            },
+            "goi": "step([(1,0),(3,0)], 1, 1, 0.25)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-0.5, -2.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "step([], 1, 2, 0.1) · Use the old weights for both gradients.",
+              "vi": "step([], 1, 2, 0.1) · Bạn dùng cùng bộ hệ số cũ cho cả hai đạo hàm."
+            },
+            "goi": "step([], 1, 2, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Average over all tanks.|||Bạn tính trung bình trên mọi bể."
+        },
+        {
+          "loi": "The slope update includes volume.|||Bước cập nhật hệ số dốc có cả thể tích."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A bias on steep paths",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A guide predicts hiking time from distance and elevation gain. The team suspects the model underestimates time on steep paths even when the average residual looks small.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>trail(train, test)</code> in <code>main.py</code>. Train and test list triples (km, gain in metres, minutes). Training data have independent distance and gain columns after centring. Fit LinearRegression with intercept on train. Return (minutes per km, minutes per metre, mean residual on test paths gaining at least 100 m) as floats. Residual is actual minus predicted minutes. Use None for a missing steep group and return None if train is empty.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import trail; print(trail([(1,0,15),(2,0,25),(1,100,35)], [(2,100,49),(3,200,81),(1,0,5)]))\"</code>. Expect <code>(10.0, 0.2, 5.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hướng dẫn viên dự báo thời gian đi bộ từ quãng đường và độ cao tăng thêm. Đội nghi máy dự đoán quá thấp trên đường dốc dù phần dư trung bình nhỏ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>trail(train, test)</code> trong <code>main.py</code>. train và test gồm bộ ba quãng đường km, độ cao tăng theo m và số phút. Hai cột đầu của tập học độc lập tuyến tính sau khi trừ trung bình. Bạn fit LinearRegression có hệ số chặn trên train. Trả tuple số phút/km, số phút/m và phần dư trung bình trên đường tăng độ cao từ 100 m trong test, kiểu float. Phần dư là phút thực tế trừ dự báo. Thiếu nhóm dốc thì phần tử cuối là None, train rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import trail; print(trail([(1,0,15),(2,0,25),(1,100,35)], [(2,100,49),(3,200,81),(1,0,5)]))\"</code>. Kết quả cần thấy là <code>(10.0, 0.2, 5.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "trail([(1,0,15),(2,0,25),(1,100,35)], [(2,100,49),(3,200,81),(1,0,5)])",
+          "output": "(10.0, 0.2, 5.0)",
+          "explanation": null
+        },
+        {
+          "input": "trail([(1,0,5),(2,0,8),(1,100,15)], [(2,50,20)])",
+          "output": "(3.0, 0.1, None)",
+          "explanation": null
+        },
+        {
+          "input": "trail([(1,0,5),(2,0,8),(1,100,15)], [(1,100,13)])",
+          "output": "(3.0, 0.1, -2.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare actual and fitted times only after filtering the test group.|||Bạn lọc nhóm kiểm tra rồi mới so thời gian thật với dự báo.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def trail(train, test):\n    from sklearn.linear_model import LinearRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def trail(train, test):\n    from sklearn.linear_model import LinearRegression\n    if not train:\n        return None\n    model = LinearRegression().fit([r[:2] for r in train],[r[2] for r in train])\n    steep = [r for r in test if r[1]>=100]\n    gap = None\n    if steep:\n        pred = model.predict([r[:2] for r in steep])\n        gap = round(sum(r[2]-float(p) for r,p in zip(steep,pred))/len(steep),3)\n    return *model.coef_.round(3).tolist(), gap\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The steep paths take 4 and 6 minutes longer than predicted. The guide should avoid relying on this schedule yet. Check more routes for curvature and repeated hikers before interpreting the slopes.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai đường dốc mất thêm 4 và 6 phút so với dự báo. Hướng dẫn viên chưa nên dựa vào lịch này. Đội cần xem thêm tuyến để tìm dấu hiệu quan hệ cong và kiểm khách đi nhiều lần trước khi diễn giải hệ số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trail([(1,0,15),(2,0,25),(1,100,35)], [(2,100,49),(3,200,81),(1,0,5)]) · Compare actual and fitted times only after filtering the test group.",
+              "vi": "trail([(1,0,15),(2,0,25),(1,100,35)], [(2,100,49),(3,200,81),(1,0,5)]) · Bạn lọc nhóm kiểm tra rồi mới so thời gian thật với dự báo."
+            },
+            "goi": "trail([(1,0,15),(2,0,25),(1,100,35)], [(2,100,49),(3,200,81),(1,0,5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.0, 0.2, 5.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trail([(1,0,5),(2,0,8),(1,100,15)], [(2,50,20)]) · Compare actual and fitted times only after filtering the test group.",
+              "vi": "trail([(1,0,5),(2,0,8),(1,100,15)], [(2,50,20)]) · Bạn lọc nhóm kiểm tra rồi mới so thời gian thật với dự báo."
+            },
+            "goi": "trail([(1,0,5),(2,0,8),(1,100,15)], [(2,50,20)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 0.1, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trail([(1,0,5),(2,0,8),(1,100,15)], [(1,100,13)]) · Compare actual and fitted times only after filtering the test group.",
+              "vi": "trail([(1,0,5),(2,0,8),(1,100,15)], [(1,100,13)]) · Bạn lọc nhóm kiểm tra rồi mới so thời gian thật với dự báo."
+            },
+            "goi": "trail([(1,0,5),(2,0,8),(1,100,15)], [(1,100,13)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 0.1, -2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trail([], []) · Compare actual and fitted times only after filtering the test group.",
+              "vi": "trail([], []) · Bạn lọc nhóm kiểm tra rồi mới so thời gian thật với dự báo."
+            },
+            "goi": "trail([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the residual sign.|||Bạn giữ dấu phần dư."
+        },
+        {
+          "loi": "Check the steep group only.|||Bạn chỉ xét nhóm dốc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

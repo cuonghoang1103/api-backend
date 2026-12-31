@@ -1,0 +1,470 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-6-4-polynomial",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-6-4-polynomial"
+  },
+  "exercises": [
+    {
+      "title": "A curved ramp",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A skate park models ramp height in cm from horizontal distance x in metres. The fitted line uses both x and its square, so each extra metre can change height by a different amount.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>height(2)</code>, <code>height(3)-height(2)</code>, <code>height(4)-height(3)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sân trượt mô tả chiều cao dốc theo cm từ khoảng cách ngang x tính bằng mét. Đường khớp dùng cả x và bình phương của x nên mỗi mét thêm vào có thể làm chiều cao đổi khác nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>height(2)</code>, <code>height(3)-height(2)</code>, <code>height(4)-height(3)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Evaluate the same function at both ends of each metre.|||Bạn tính cùng một hàm tại hai đầu mỗi đoạn.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def height(x):\n    return 3 + 2*x + x*x\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def height(x):\n    return 3 + 2*x + x*x\n\ndef predict():\n    return (11, 7, 9)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rise grows from 7 to 9 cm. The park needs measurements before using this curve for construction. Check the fit at the far end of the ramp.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ cao tăng từ 7 lên 9 cm trên hai đoạn liên tiếp. Sân cần đo thực tế trước khi dùng đường cong này để thi công. Đội nên kiểm riêng phần cuối dốc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · height(2) · Evaluate the same function at both ends of each metre.",
+              "vi": "predict()[0] · height(2) · Bạn tính cùng một hàm tại hai đầu mỗi đoạn."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "11"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · height(3)-height(2) · Evaluate the same function at both ends of each metre.",
+              "vi": "predict()[1] · height(3)-height(2) · Bạn tính cùng một hàm tại hai đầu mỗi đoạn."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "7"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · height(4)-height(3) · Evaluate the same function at both ends of each metre.",
+              "vi": "predict()[2] · height(4)-height(3) · Bạn tính cùng một hàm tại hai đầu mỗi đoạn."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "9"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Evaluate the same function at both ends of each metre.",
+              "vi": "predict() · Bạn tính cùng một hàm tại hai đầu mỗi đoạn."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(11, 7, 9)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the square term.|||Bạn giữ số hạng bình phương."
+        },
+        {
+          "loi": "The slope varies with distance.|||Độ dốc thay đổi theo khoảng cách."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A joint effect",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A greenhouse logs humidity and light. The grower asks for a column that can express a stronger effect of light at high humidity.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>expand(rows)</code> in <code>main.py</code>. Rows lists integer pairs (humidity in percent, light in lux). Use PolynomialFeatures with degree 2 and include_bias=False. Return a list of lists of ints in the order x, y, x², xy, y², where x is humidity and y is light. Empty gives [].</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import expand; print(expand([(2,3),(4,1)]))\"</code>. Expect <code>[[2, 3, 4, 6, 9], [4, 1, 16, 4, 1]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà kính ghi độ ẩm và ánh sáng. Chủ vườn cần thêm một cột để mô hình diễn tả được ảnh hưởng mạnh hơn của ánh sáng khi độ ẩm cao.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>expand(rows)</code> trong <code>main.py</code>. rows gồm cặp số nguyên độ ẩm x theo % và độ sáng y theo lux. Bạn dùng PolynomialFeatures bậc 2 với include_bias=False. Trả danh sách các list số nguyên theo thứ tự x, y, x², xy, y². Rỗng trả [].</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import expand; print(expand([(2,3),(4,1)]))\"</code>. Kết quả cần thấy là <code>[[2, 3, 4, 6, 9], [4, 1, 16, 4, 1]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "expand([(2,3),(4,1)])",
+          "output": "[[2, 3, 4, 6, 9], [4, 1, 16, 4, 1]]",
+          "explanation": null
+        },
+        {
+          "input": "expand([(0,7)])",
+          "output": "[[0, 7, 0, 0, 49]]",
+          "explanation": null
+        },
+        {
+          "input": "expand([])",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "The cross term multiplies two different readings.|||Cột tương tác nhân hai số đo khác nhau.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def expand(rows):\n    from sklearn.preprocessing import PolynomialFeatures\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def expand(rows):\n    from sklearn.preprocessing import PolynomialFeatures\n    if not rows:\n        return []\n    poly = PolynomialFeatures(degree=2,include_bias=False)\n    return poly.fit_transform(rows).astype(int).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The product is 6 on the first row. More columns alone cannot justify deployment. The grower needs validation errors and checks on conditions outside the training range.</p>",
+      "solutionExplanationHtmlVi": "<p>Tích ở dòng đầu bằng 6. Thêm cột chưa đủ để quyết định dùng mô hình. Chủ vườn cần đo lỗi trên tập xác nhận và kiểm các điều kiện ngoài khoảng đã học.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "expand([(2,3),(4,1)]) · The cross term multiplies two different readings.",
+              "vi": "expand([(2,3),(4,1)]) · Cột tương tác nhân hai số đo khác nhau."
+            },
+            "goi": "expand([(2,3),(4,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[2, 3, 4, 6, 9], [4, 1, 16, 4, 1]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "expand([(0,7)]) · The cross term multiplies two different readings.",
+              "vi": "expand([(0,7)]) · Cột tương tác nhân hai số đo khác nhau."
+            },
+            "goi": "expand([(0,7)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0, 7, 0, 0, 49]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "expand([]) · The cross term multiplies two different readings.",
+              "vi": "expand([]) · Cột tương tác nhân hai số đo khác nhau."
+            },
+            "goi": "expand([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Let the model learn its own intercept.|||Bạn để mô hình tự học hệ số chặn."
+        },
+        {
+          "loi": "Keep the square terms.|||Bạn giữ các số hạng bình phương."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The smallest useful degree",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A workshop estimates the cost of cutting round seals. A colleague picked the highest degree because the training error kept falling.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>degree(train, valid)</code> in <code>main.py</code>. Train and valid list (radius in mm, cost in thousands of đồng). Nonempty train has at least four distinct radii. Compare degrees 1, 2 and 3 using a pipeline of StandardScaler, PolynomialFeatures without bias and LinearRegression with intercept. Choose the smallest degree within 0.1 of the lowest validation MAE, the mean absolute error in thousands of đồng. Return (degree as int, its validation MAE as float). Either list empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import degree; print(degree([(0,1),(1,2),(2,5),(3,10),(4,17)], [(5,27),(6,38)]))\"</code>. Expect <code>(2, 1.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng cắt gioăng tròn ước tính chi phí gia công. Đồng nghiệp chọn bậc cao nhất vì sai số trên tập học cứ giảm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>degree(train, valid)</code> trong <code>main.py</code>. train và valid gồm cặp bán kính mm và chi phí theo nghìn đồng. Nếu có dữ liệu, train có ít nhất 4 bán kính khác nhau. Bạn so bậc 1, 2 và 3 qua pipeline StandardScaler, PolynomialFeatures bỏ cột hằng và LinearRegression có hệ số chặn. Chọn bậc nhỏ nhất có MAE xác nhận cao hơn mức thấp nhất tối đa 0,1. MAE là trung bình lỗi tuyệt đối theo nghìn đồng. Trả cặp bậc kiểu int và MAE xác nhận của bậc đó kiểu float. Một bên rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import degree; print(degree([(0,1),(1,2),(2,5),(3,10),(4,17)], [(5,27),(6,38)]))\"</code>. Kết quả cần thấy là <code>(2, 1.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "degree([(0,1),(1,2),(2,5),(3,10),(4,17)], [(5,27),(6,38)])",
+          "output": "(2, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "degree([(0,1),(1,3),(2,5),(3,7)], [(4,10)])",
+          "output": "(1, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "degree([(0,0),(1,1),(2,8),(3,27)], [(4,64)])",
+          "output": "(3, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Use validation to choose both accuracy and complexity.|||Bạn dùng tập xác nhận để cân nhắc sai số và độ phức tạp.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def degree(train, valid):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import PolynomialFeatures, StandardScaler\n    from sklearn.linear_model import LinearRegression\n    from sklearn.metrics import mean_absolute_error\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def degree(train, valid):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import PolynomialFeatures, StandardScaler\n    from sklearn.linear_model import LinearRegression\n    from sklearn.metrics import mean_absolute_error\n    if not train or not valid:\n        return None\n    scores = []\n    for d in (1,2,3):\n        m = make_pipeline(StandardScaler(), PolynomialFeatures(d,include_bias=False), LinearRegression())\n        m.fit([[x] for x,y in train],[y for x,y in train])\n        pred = m.predict([[x] for x,y in valid])\n        scores.append(mean_absolute_error([y for x,y in valid],pred))\n    chosen = next(i for i,v in enumerate(scores) if v<=min(scores)+0.1)\n    return chosen+1, round(float(scores[chosen]),3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The quadratic and cubic forecasts both miss by one thousand đồng. The workshop should keep degree 2 for the next trial. A separate test is still needed for larger seals.</p>",
+      "solutionExplanationHtmlVi": "<p>Bậc 2 và 3 cùng lệch trung bình 1 nghìn đồng. Xưởng nên giữ bậc 2 cho lần thử tiếp theo. Đội vẫn cần một tập kiểm tra riêng cho gioăng lớn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "degree([(0,1),(1,2),(2,5),(3,10),(4,17)], [(5,27),(6,38)]) · Use validation to choose both accuracy and complexity.",
+              "vi": "degree([(0,1),(1,2),(2,5),(3,10),(4,17)], [(5,27),(6,38)]) · Bạn dùng tập xác nhận để cân nhắc sai số và độ phức tạp."
+            },
+            "goi": "degree([(0,1),(1,2),(2,5),(3,10),(4,17)], [(5,27),(6,38)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "degree([(0,1),(1,3),(2,5),(3,7)], [(4,10)]) · Use validation to choose both accuracy and complexity.",
+              "vi": "degree([(0,1),(1,3),(2,5),(3,7)], [(4,10)]) · Bạn dùng tập xác nhận để cân nhắc sai số và độ phức tạp."
+            },
+            "goi": "degree([(0,1),(1,3),(2,5),(3,7)], [(4,10)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "degree([(0,0),(1,1),(2,8),(3,27)], [(4,64)]) · Use validation to choose both accuracy and complexity.",
+              "vi": "degree([(0,0),(1,1),(2,8),(3,27)], [(4,64)]) · Bạn dùng tập xác nhận để cân nhắc sai số và độ phức tạp."
+            },
+            "goi": "degree([(0,0),(1,1),(2,8),(3,27)], [(4,64)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "degree([], []) · Use validation to choose both accuracy and complexity.",
+              "vi": "degree([], []) · Bạn dùng tập xác nhận để cân nhắc sai số và độ phức tạp."
+            },
+            "goi": "degree([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Prefer the simplest near the best.|||Bạn ưu tiên bậc thấp gần mức tốt nhất."
+        },
+        {
+          "loi": "Validation must stay separate.|||Bạn giữ riêng tập xác nhận."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The last crates of the season",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A dragon fruit grower estimates packing time from crate weight. A simple line and a curve compete on one batch, then the grower opens a separate final batch.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>packing(train, valid, test, alpha)</code> in <code>main.py</code>. Each list contains (kg, minutes), with at least three distinct training weights if nonempty. Return None if any list is empty. Fit pipelines on train with StandardScaler, PolynomialFeatures of degree 1 or 2 without bias, and Ridge with intercept and the given positive alpha. Choose the smaller validation MAE, using degree 1 when within 0.01 minutes of the best. Return (degree as int, validation MAE, test MAE, test baseline MAE, test R²) as floats after the degree. MAE averages absolute errors in minutes, the baseline predicts the training mean. R²=1−S/T, with S the test sum of squared errors and T the sum of squared deviations from the test mean. Use None for R² when T=0.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import packing; print(packing([(1,2),(2,4),(3,6)], [(4,7)], [(4,6),(5,10)], 3))\"</code>. Expect <code>(1, 1.0, 1.5, 4.0, -0.125)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chủ vườn thanh long ước tính thời gian đóng gói từ khối lượng thùng. Đường thẳng và đường cong được so trên một đợt, sau đó chủ vườn mới mở đợt cuối để chấm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>packing(train, valid, test, alpha)</code> trong <code>main.py</code>. Mỗi danh sách gồm cặp kg và phút, train có ít nhất 3 mức cân nếu có dữ liệu. Một danh sách rỗng trả None. Bạn học trên train với pipeline StandardScaler, PolynomialFeatures bậc 1 hoặc 2 bỏ cột hằng và Ridge có hệ số chặn với alpha dương đã cho. Chọn MAE trên valid thấp hơn, ưu tiên bậc 1 nếu cách mức tốt nhất tối đa 0,01 phút. Trả tuple bậc kiểu int, MAE xác nhận, MAE kiểm tra, MAE mốc trên tập kiểm tra và R² kiểm tra kiểu float. MAE lấy trung bình lỗi tuyệt đối theo phút, mốc dùng trung bình tập học. R²=1−S/T với S là tổng lỗi bình phương trên test và T là tổng bình phương độ lệch so với trung bình test. T=0 thì R² trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import packing; print(packing([(1,2),(2,4),(3,6)], [(4,7)], [(4,6),(5,10)], 3))\"</code>. Kết quả cần thấy là <code>(1, 1.0, 1.5, 4.0, -0.125)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "packing([(1,2),(2,4),(3,6)], [(4,7)], [(4,6),(5,10)], 3)",
+          "output": "(1, 1.0, 1.5, 4.0, -0.125)",
+          "explanation": null
+        },
+        {
+          "input": "packing([(1,2),(2,4),(3,6)], [(4,6)], [(4,8)], 3)",
+          "output": "(1, 0.0, 2.0, 4.0, None)",
+          "explanation": null
+        },
+        {
+          "input": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,6),(5,11)], 1.5)",
+          "output": "(2, 0.333, 0.333, 6.167, 0.982)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Select on valid and use test only after fixing the degree.|||Bạn chọn trên valid rồi mới mở test khi đã chốt bậc.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def packing(train, valid, test, alpha):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler, PolynomialFeatures\n    from sklearn.linear_model import Ridge\n    from sklearn.metrics import mean_absolute_error, r2_score\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def packing(train, valid, test, alpha):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler, PolynomialFeatures\n    from sklearn.linear_model import Ridge\n    from sklearn.metrics import mean_absolute_error, r2_score\n    if not train or not valid or not test:\n        return None\n    def table(rows):\n        return [[x] for x,y in rows], [y for x,y in rows]\n    x,y = table(train)\n    u,v = table(valid)\n    models = [make_pipeline(StandardScaler(),PolynomialFeatures(d,include_bias=False),Ridge(alpha=alpha)).fit(x,y) for d in (1,2)]\n    errors = [mean_absolute_error(v,m.predict(u)) for m in models]\n    i = int(errors[1]+0.01<errors[0])\n    a,b = table(test)\n    pred = models[i].predict(a)\n    base = [sum(y)/len(y)]*len(b)\n    r = r2_score(b,pred) if min(b)!=max(b) else None\n    return i+1, *(round(float(z),3) if z is not None else None for z in (errors[i],mean_absolute_error(b,pred),mean_absolute_error(b,base),r))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The line predicts 6 and 7 minutes on the final batch. Its MAE beats the training mean, yet R² is negative against the test mean. Two crates cannot justify deployment. Check more weights and repeat on the next harvest.</p>",
+      "solutionExplanationHtmlVi": "<p>Đường thẳng dự báo 6 và 7 phút ở đợt cuối. MAE tốt hơn mốc trung bình tập học nhưng R² âm khi so với trung bình tập kiểm. Chỉ 2 thùng chưa đủ để đưa máy vào dùng. Chủ vườn cần thử thêm mức cân và kiểm lại ở vụ sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "packing([(1,2),(2,4),(3,6)], [(4,7)], [(4,6),(5,10)], 3) · Select on valid and use test only after fixing the degree.",
+              "vi": "packing([(1,2),(2,4),(3,6)], [(4,7)], [(4,6),(5,10)], 3) · Bạn chọn trên valid rồi mới mở test khi đã chốt bậc."
+            },
+            "goi": "packing([(1,2),(2,4),(3,6)], [(4,7)], [(4,6),(5,10)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1.0, 1.5, 4.0, -0.125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "packing([(1,2),(2,4),(3,6)], [(4,6)], [(4,8)], 3) · Select on valid and use test only after fixing the degree.",
+              "vi": "packing([(1,2),(2,4),(3,6)], [(4,6)], [(4,8)], 3) · Bạn chọn trên valid rồi mới mở test khi đã chốt bậc."
+            },
+            "goi": "packing([(1,2),(2,4),(3,6)], [(4,6)], [(4,8)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0.0, 2.0, 4.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,6),(5,11)], 1.5) · Select on valid and use test only after fixing the degree.",
+              "vi": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,6),(5,11)], 1.5) · Bạn chọn trên valid rồi mới mở test khi đã chốt bậc."
+            },
+            "goi": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,6),(5,11)], 1.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0.333, 0.333, 6.167, 0.982)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,2),(5,3)], 1.5) · Select on valid and use test only after fixing the degree.",
+              "vi": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,2),(5,3)], 1.5) · Bạn chọn trên valid rồi mới mở test khi đã chốt bậc."
+            },
+            "goi": "packing([(1,3),(2,1),(3,3)], [(4,6)], [(4,2),(5,3)], 1.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0.333, 5.667, 0.5, -143.444)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "packing([], [], [], 1) · Select on valid and use test only after fixing the degree.",
+              "vi": "packing([], [], [], 1) · Bạn chọn trên valid rồi mới mở test khi đã chốt bậc."
+            },
+            "goi": "packing([], [], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the training mean for the baseline.|||Bạn lấy trung bình tập học làm mốc."
+        },
+        {
+          "loi": "Keep the final batch sealed during selection.|||Bạn giữ kín đợt cuối khi chọn bậc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

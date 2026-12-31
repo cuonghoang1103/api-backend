@@ -1,0 +1,350 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-6-2-metric-hoi-quy",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-6-2-metric-hoi-quy"
+  },
+  "exercises": [
+    {
+      "title": "A late train",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>The station compares two forecasts of delay in minutes. MAE averages absolute misses, while RMSE takes the square root of the mean squared miss.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>mae(a)==mae(b)</code>, <code>rmse(a)</code>, <code>rmse(b)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà ga so hai dự báo độ trễ theo phút. MAE lấy trung bình độ lệch tuyệt đối, còn RMSE lấy căn bậc hai của trung bình bình phương độ lệch.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>mae(a)==mae(b)</code>, <code>rmse(a)</code>, <code>rmse(b)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "One large miss has more weight after squaring.|||Một lần lệch lớn có trọng lượng cao hơn sau khi bình phương.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a = [0,0,0,8]\nb = [2,-2,2,-2]\ndef mae(e):\n    return sum(map(abs,e))/len(e)\ndef rmse(e):\n    return (sum(v*v for v in e)/len(e))**0.5\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a = [0,0,0,8]\nb = [2,-2,2,-2]\ndef mae(e):\n    return sum(map(abs,e))/len(e)\ndef rmse(e):\n    return (sum(v*v for v in e)/len(e))**0.5\n\ndef predict():\n    return (True, 4.0, 2.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both forecasts miss by two minutes on average in absolute terms. The station needs more trips before choosing B for its smaller RMSE. Check the cost of missed connections too.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai dự báo lệch trung bình 2 phút theo trị tuyệt đối. Ga cần thêm chuyến để quyết định chọn B vì RMSE thấp hơn. Đội vận hành cũng cần tính chi phí lỡ chuyến nối.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · mae(a)==mae(b) · One large miss has more weight after squaring.",
+              "vi": "predict()[0] · mae(a)==mae(b) · Một lần lệch lớn có trọng lượng cao hơn sau khi bình phương."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · rmse(a) · One large miss has more weight after squaring.",
+              "vi": "predict()[1] · rmse(a) · Một lần lệch lớn có trọng lượng cao hơn sau khi bình phương."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · rmse(b) · One large miss has more weight after squaring.",
+              "vi": "predict()[2] · rmse(b) · Một lần lệch lớn có trọng lượng cao hơn sau khi bình phương."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · One large miss has more weight after squaring.",
+              "vi": "predict() · Một lần lệch lớn có trọng lượng cao hơn sau khi bình phương."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 4.0, 2.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare absolute misses.|||Bạn so độ lệch tuyệt đối."
+        },
+        {
+          "loi": "Square before averaging.|||Bạn bình phương trước khi lấy trung bình."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Below the mean",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A water utility checks daily consumption forecasts. A report cut off negative scores, hiding days when the model did worse than a constant forecast.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>metrics(rows)</code> in <code>main.py</code>. Rows lists (actual, forecast) in litres. Return (MAE in litres, MSE in squared litres, RMSE in litres, R² without units) as floats. Average absolute and squared errors for MAE and MSE, then take the square root of MSE for RMSE. R²=1−S/T where S sums squared errors and T sums squared deviations from the actual mean. Use None for R² when T=0. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import metrics; print(metrics([(8,14),(12,14)]))\"</code>. Expect <code>(4.0, 20.0, 4.47213595499958, -4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội cấp nước kiểm tra dự báo lượng dùng từng ngày. Báo cáo đã cắt phần điểm âm, che mất những đợt máy làm kém hơn cách đoán bằng một số cố định.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>metrics(rows)</code> trong <code>main.py</code>. rows gồm cặp thực tế và dự báo theo lít. Trả tuple MAE theo lít, MSE theo lít bình phương, RMSE theo lít và R² không đơn vị, kiểu float. MAE và MSE lấy trung bình lỗi tuyệt đối và lỗi bình phương, RMSE lấy căn bậc hai của MSE. R²=1−S/T với S là tổng lỗi bình phương và T là tổng bình phương độ lệch so với trung bình thực tế. Khi T=0 trả None cho R². Rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import metrics; print(metrics([(8,14),(12,14)]))\"</code>. Kết quả cần thấy là <code>(4.0, 20.0, 4.47213595499958, -4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "metrics([(8,14),(12,14)])",
+          "output": "(4.0, 20.0, 4.47213595499958, -4.0)",
+          "explanation": null
+        },
+        {
+          "input": "metrics([(2,2),(6,6)])",
+          "output": "(0.0, 0.0, 0.0, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "metrics([(5,3)])",
+          "output": "(2.0, 4.0, 2.0, None)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare the two sums on the same days.|||Bạn so hai tổng trên cùng các ngày.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def metrics(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def metrics(rows):\n    if not rows:\n        return None\n    n = len(rows)\n    mean = sum(a for a,p in rows)/n\n    s = sum((a-p)**2 for a,p in rows)\n    t = sum((a-mean)**2 for a,p in rows)\n    return sum(abs(a-p) for a,p in rows)/n, s/n, (s/n)**0.5, 1-s/t if t else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The squared error is 40 against a reference of 8, so R² is −4. The utility should reject this forecast for now. Check it against a baseline available before each day starts.</p>",
+      "solutionExplanationHtmlVi": "<p>Tổng lỗi bình phương là 40 so với mốc 8 nên R² bằng −4. Đội cấp nước nên tạm gác dự báo này. Cần so thêm với cách đoán có thể dùng trước khi ngày mới bắt đầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "metrics([(8,14),(12,14)]) · Compare the two sums on the same days.",
+              "vi": "metrics([(8,14),(12,14)]) · Bạn so hai tổng trên cùng các ngày."
+            },
+            "goi": "metrics([(8,14),(12,14)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 20.0, 4.47213595499958, -4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "metrics([(2,2),(6,6)]) · Compare the two sums on the same days.",
+              "vi": "metrics([(2,2),(6,6)]) · Bạn so hai tổng trên cùng các ngày."
+            },
+            "goi": "metrics([(2,2),(6,6)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, 0.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "metrics([(5,3)]) · Compare the two sums on the same days.",
+              "vi": "metrics([(5,3)]) · Bạn so hai tổng trên cùng các ngày."
+            },
+            "goi": "metrics([(5,3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 4.0, 2.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "metrics([]) · Compare the two sums on the same days.",
+              "vi": "metrics([]) · Bạn so hai tổng trên cùng các ngày."
+            },
+            "goi": "metrics([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep negative scores.|||Bạn giữ điểm âm."
+        },
+        {
+          "loi": "Use the actual mean.|||Bạn lấy trung bình số thực tế."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How close is close enough?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A carpenter uses a forecast of board length. The supervisor read R² as the fraction of usable boards, but the workshop accepts only errors within a stated tolerance.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>boards(rows, limit)</code> in <code>main.py</code>. Rows lists (actual, predicted) in cm with at least two distinct actual lengths unless empty. Use sklearn.metrics.r2_score and root_mean_squared_error. Return (R², RMSE in cm, fraction within tolerance) as floats. Count absolute misses at most limit cm, where limit is nonnegative. Empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import boards; print(boards([(10,12),(30,32)], 1))\"</code>. Expect <code>(0.96, 2.0, 0.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ mộc dự báo chiều dài ván. Quản lý đọc R² thành tỷ lệ ván dùng được, trong khi xưởng chỉ nhận sai số trong mức dung sai đã định.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>boards(rows, limit)</code> trong <code>main.py</code>. rows gồm cặp chiều dài thật và dự báo theo cm, có ít nhất 2 chiều dài thật khác nhau nếu có dữ liệu. Bạn dùng r2_score và root_mean_squared_error trong sklearn.metrics. Trả tuple R², RMSE theo cm và tỷ lệ đạt kiểu float. Đếm các độ lệch tuyệt đối không vượt limit cm, với limit không âm. Rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import boards; print(boards([(10,12),(30,32)], 1))\"</code>. Kết quả cần thấy là <code>(0.96, 2.0, 0.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "boards([(10,12),(30,32)], 1)",
+          "output": "(0.96, 2.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "boards([(2,6),(6,6)], 4)",
+          "output": "(-1.0, 2.828, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "boards([(1,1),(3,5)], 1)",
+          "output": "(-1.0, 1.414, 0.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "R² compares sums, while acceptance counts boards.|||R² so hai tổng, còn tỷ lệ đạt đếm từng tấm.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def boards(rows, limit):\n    from sklearn.metrics import r2_score, root_mean_squared_error\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def boards(rows, limit):\n    from sklearn.metrics import r2_score, root_mean_squared_error\n    if not rows:\n        return None\n    y,p = zip(*rows)\n    fraction = sum(abs(a-b)<=limit for a,b in rows)/len(rows)\n    return tuple(round(float(v),3) for v in (r2_score(y,p),root_mean_squared_error(y,p),fraction))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>R² reaches 0.96 yet both lengths miss by 2 cm. The workshop should hold the model back under a 1 cm limit. It needs more boards near the required sizes.</p>",
+      "solutionExplanationHtmlVi": "<p>R² đạt 0,96 nhưng cả hai tấm đều lệch 2 cm. Với dung sai 1 cm, xưởng nên hoãn dùng mô hình. Thợ cần thử thêm ván gần kích thước đặt hàng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "boards([(10,12),(30,32)], 1) · R² compares sums, while acceptance counts boards.",
+              "vi": "boards([(10,12),(30,32)], 1) · R² so hai tổng, còn tỷ lệ đạt đếm từng tấm."
+            },
+            "goi": "boards([(10,12),(30,32)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.96, 2.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "boards([(2,6),(6,6)], 4) · R² compares sums, while acceptance counts boards.",
+              "vi": "boards([(2,6),(6,6)], 4) · R² so hai tổng, còn tỷ lệ đạt đếm từng tấm."
+            },
+            "goi": "boards([(2,6),(6,6)], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-1.0, 2.828, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "boards([(1,1),(3,5)], 1) · R² compares sums, while acceptance counts boards.",
+              "vi": "boards([(1,1),(3,5)], 1) · R² so hai tổng, còn tỷ lệ đạt đếm từng tấm."
+            },
+            "goi": "boards([(1,1),(3,5)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-1.0, 1.414, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "boards([], 1) · R² compares sums, while acceptance counts boards.",
+              "vi": "boards([], 1) · R² so hai tổng, còn tỷ lệ đạt đếm từng tấm."
+            },
+            "goi": "boards([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check each board against tolerance.|||Bạn so từng tấm với dung sai."
+        },
+        {
+          "loi": "Use the actual lengths as reference.|||Bạn lấy chiều dài thật làm mốc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

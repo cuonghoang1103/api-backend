@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-7-2-metric-phan-loai",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-7-2-metric-phan-loai"
+  },
+  "exercises": [
+    {
+      "title": "A quiet alarm",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A freezer alarm flags spoiled batches. The positive class is spoilage. The counts are true negatives, false positives, false negatives and true positives in that order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(tn+tp)/100</code>, <code>round(tp/(tp+fp),3)</code>, <code>round(tp/(tp+fn),3)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Còi kho đông báo các mẻ hỏng. Mẻ hỏng là lớp dương. Các ô lần lượt đếm âm đúng, dương nhầm, âm nhầm và dương đúng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(tn+tp)/100</code>, <code>round(tp/(tp+fp),3)</code>, <code>round(tp/(tp+fn),3)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the number of alerts with the number of spoiled batches.|||Bạn đối chiếu số lần báo với số mẻ hỏng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "tn, fp, fn, tp = 92, 2, 5, 1\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "tn, fp, fn, tp = 92, 2, 5, 1\n\ndef predict():\n    return (0.93, 0.333, 0.167)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Accuracy is 93% but the alarm catches only one of six spoiled batches. The warehouse should hold off on automation. It needs a recall target and a cost for false alarms.</p>",
+      "solutionExplanationHtmlVi": "<p>Tỷ lệ đúng đạt 93 % nhưng còi chỉ phát hiện 1 trong 6 mẻ hỏng. Kho nên hoãn tự động hoá. Quản lý cần đặt mục tiêu recall và tính chi phí báo nhầm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (tn+tp)/100 · Compare the number of alerts with the number of spoiled batches.",
+              "vi": "predict()[0] · (tn+tp)/100 · Bạn đối chiếu số lần báo với số mẻ hỏng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.93"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(tp/(tp+fp),3) · Compare the number of alerts with the number of spoiled batches.",
+              "vi": "predict()[1] · round(tp/(tp+fp),3) · Bạn đối chiếu số lần báo với số mẻ hỏng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.333"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(tp/(tp+fn),3) · Compare the number of alerts with the number of spoiled batches.",
+              "vi": "predict()[2] · round(tp/(tp+fn),3) · Bạn đối chiếu số lần báo với số mẻ hỏng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.167"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare the number of alerts with the number of spoiled batches.",
+              "vi": "predict() · Bạn đối chiếu số lần báo với số mẻ hỏng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.93, 0.333, 0.167)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Precision counts alerts.|||Precision tính trên số lần báo."
+        },
+        {
+          "loi": "Recall counts actual cases.|||Recall tính trên số ca thật."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Four cells on the repair sheet",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An elevator team checks predictions of a stuck door. A report must distinguish an empty alert list from a list of alerts that all missed.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>door(rows)</code> in <code>main.py</code>. Rows lists pairs (actual, predicted) with 1 for stuck and 0 otherwise. Return (TN,FP,FN,TP,precision,recall,F1) with four int counts and three floats. TN and TP are correct negatives and positives. FP counts false alerts and FN counts missed positives. Use TP/(TP+FP), TP/(TP+FN) and 2TP/(2TP+FP+FN). Use None for a zero denominator, including on empty input.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import door; print(door([(0,0),(0,1),(1,0),(1,0),(1,1)]))\"</code>. Expect <code>(1, 1, 2, 1, 0.5, 0.3333333333333333, 0.4)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội thang máy kiểm dự báo cửa kẹt. Báo cáo cần phân biệt lúc máy chưa báo lần nào với lúc mọi lần báo đều nhầm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>door(rows)</code> trong <code>main.py</code>. rows gồm cặp nhãn thật và nhãn đoán, 1 là kẹt, 0 là bình thường. Trả tuple TN, FP, FN, TP kiểu int rồi precision, recall và F1 kiểu float. TN và TP đếm âm đúng và dương đúng. FP đếm báo nhầm, FN đếm bỏ sót. Dùng TP/(TP+FP), TP/(TP+FN) và 2TP/(2TP+FP+FN). Mẫu số bằng 0 thì trả None cho chỉ số đó, kể cả khi rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import door; print(door([(0,0),(0,1),(1,0),(1,0),(1,1)]))\"</code>. Kết quả cần thấy là <code>(1, 1, 2, 1, 0.5, 0.3333333333333333, 0.4)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "door([(0,0),(0,1),(1,0),(1,0),(1,1)])",
+          "output": "(1, 1, 2, 1, 0.5, 0.3333333333333333, 0.4)",
+          "explanation": null
+        },
+        {
+          "input": "door([(1,0)])",
+          "output": "(0, 0, 1, 0, None, 0.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "door([(0,1)])",
+          "output": "(0, 1, 0, 0, 0.0, None, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check which totals are zero before dividing.|||Bạn kiểm tổng nào bằng 0 trước khi chia.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def door(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def door(rows):\n    tn = rows.count((0,0))\n    fp = rows.count((0,1))\n    fn = rows.count((1,0))\n    tp = rows.count((1,1))\n    def ratio(a,b):\n        return a/b if b else None\n    return tn,fp,fn,tp,ratio(tp,tp+fp),ratio(tp,tp+fn),ratio(2*tp,2*tp+fp+fn)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One of two alerts is correct and only one of three faults is found. The team should keep manual inspection. It needs a larger fault sample and a limit on missed doors.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong 2 lần báo có 1 lần đúng, còn 3 ca kẹt chỉ phát hiện được 1. Đội nên tiếp tục kiểm thủ công. Họ cần thêm mẫu cửa kẹt và đặt giới hạn số ca bỏ sót.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door([(0,0),(0,1),(1,0),(1,0),(1,1)]) · Check which totals are zero before dividing.",
+              "vi": "door([(0,0),(0,1),(1,0),(1,0),(1,1)]) · Bạn kiểm tổng nào bằng 0 trước khi chia."
+            },
+            "goi": "door([(0,0),(0,1),(1,0),(1,0),(1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, 2, 1, 0.5, 0.3333333333333333, 0.4)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door([(1,0)]) · Check which totals are zero before dividing.",
+              "vi": "door([(1,0)]) · Bạn kiểm tổng nào bằng 0 trước khi chia."
+            },
+            "goi": "door([(1,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 1, 0, None, 0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door([(0,1)]) · Check which totals are zero before dividing.",
+              "vi": "door([(0,1)]) · Bạn kiểm tổng nào bằng 0 trước khi chia."
+            },
+            "goi": "door([(0,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 1, 0, 0, 0.0, None, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door([]) · Check which totals are zero before dividing.",
+              "vi": "door([]) · Bạn kiểm tổng nào bằng 0 trước khi chia."
+            },
+            "goi": "door([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0, 0, None, None, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the predicted positives for precision.|||Bạn lấy số báo động làm mẫu số precision."
+        },
+        {
+          "loi": "Keep undefined ratios distinct.|||Bạn phân biệt tỷ lệ chưa xác định."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A queue of cracked tiles",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tile plant ranks tiles for inspection. The report used hard decisions for AUC, hiding how well the raw scores sort cracked tiles ahead of intact ones.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>queue(rows, cutoff)</code> in <code>main.py</code>. Rows lists (crack flag 0 or 1, risk score from 0 to 1). Use roc_auc_score and average_precision_score on raw scores. AUC is the fraction of positive-negative pairs ranked correctly, with half credit for ties. Average precision sums precision times the increase in recall as the cutoff moves down over distinct scores. Return (AUC, average precision, false positive rate, true positive rate) as floats. For the rates, flag scores at least cutoff and divide the false and true alerts by the respective actual class sizes. Return None if either class is missing.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import queue; print(queue([(1,0.9),(0,0.8),(1,0.6),(0,0.2)], 0.7))\"</code>. Expect <code>(0.75, 0.833, 0.5, 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng gạch xếp hàng kiểm tra. Báo cáo dùng nhãn sau khi cắt ngưỡng để tính AUC nên che mất khả năng xếp gạch nứt lên trước gạch nguyên của điểm gốc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>queue(rows, cutoff)</code> trong <code>main.py</code>. rows gồm cặp cờ nứt 0 hoặc 1 và điểm rủi ro từ 0 đến 1. Bạn dùng roc_auc_score và average_precision_score trên điểm gốc. AUC là tỷ lệ cặp khác lớp xếp đúng, cặp hoà tính nửa điểm. Precision trung bình cộng các tích precision với phần recall tăng thêm khi hạ ngưỡng qua từng mức điểm khác nhau. Trả tuple AUC, precision trung bình, tỷ lệ dương nhầm và tỷ lệ dương đúng kiểu float. Khi tính hai tỷ lệ, báo nếu điểm từ cutoff trở lên rồi chia số báo nhầm và báo đúng cho số viên thật của lớp tương ứng. Thiếu một lớp trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import queue; print(queue([(1,0.9),(0,0.8),(1,0.6),(0,0.2)], 0.7))\"</code>. Kết quả cần thấy là <code>(0.75, 0.833, 0.5, 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "queue([(1,0.9),(0,0.8),(1,0.6),(0,0.2)], 0.7)",
+          "output": "(0.75, 0.833, 0.5, 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "queue([(0,0.4),(1,0.4)], 0.6)",
+          "output": "(0.5, 0.5, 0.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "queue([(1,0.8),(0,0.2)], 0.9)",
+          "output": "(1.0, 1.0, 0.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Only the last two numbers depend on the cutoff.|||Chỉ 2 số cuối phụ thuộc vào ngưỡng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def queue(rows, cutoff):\n    from sklearn.metrics import roc_auc_score, average_precision_score\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def queue(rows, cutoff):\n    from sklearn.metrics import roc_auc_score, average_precision_score\n    if len({y for y,s in rows})<2:\n        return None\n    truth,scores = zip(*rows)\n    def rate(label):\n        return sum(y==label and s>=cutoff for y,s in rows)/truth.count(label)\n    return tuple(round(float(v),3) for v in (roc_auc_score(truth,scores),average_precision_score(truth,scores),rate(0),rate(1)))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The ranking wins three of four pairs, while the cutoff catches half the cracks. The plant needs more batches before choosing a cutoff. Check precision at the number of tiles staff can inspect.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy xếp đúng 3 trong 4 cặp, còn ngưỡng hiện tại phát hiện được nửa số viên nứt. Xưởng cần thêm nhiều đợt để chọn ngưỡng. Quản lý nên tính precision tại số viên mà thợ kiểm kịp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "queue([(1,0.9),(0,0.8),(1,0.6),(0,0.2)], 0.7) · Only the last two numbers depend on the cutoff.",
+              "vi": "queue([(1,0.9),(0,0.8),(1,0.6),(0,0.2)], 0.7) · Chỉ 2 số cuối phụ thuộc vào ngưỡng."
+            },
+            "goi": "queue([(1,0.9),(0,0.8),(1,0.6),(0,0.2)], 0.7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.75, 0.833, 0.5, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "queue([(0,0.4),(1,0.4)], 0.6) · Only the last two numbers depend on the cutoff.",
+              "vi": "queue([(0,0.4),(1,0.4)], 0.6) · Chỉ 2 số cuối phụ thuộc vào ngưỡng."
+            },
+            "goi": "queue([(0,0.4),(1,0.4)], 0.6)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.5, 0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "queue([(1,0.8),(0,0.2)], 0.9) · Only the last two numbers depend on the cutoff.",
+              "vi": "queue([(1,0.8),(0,0.2)], 0.9) · Chỉ 2 số cuối phụ thuộc vào ngưỡng."
+            },
+            "goi": "queue([(1,0.8),(0,0.2)], 0.9)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 1.0, 0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "queue([(0,0.5)], 0.4) · Only the last two numbers depend on the cutoff.",
+              "vi": "queue([(0,0.5)], 0.4) · Chỉ 2 số cuối phụ thuộc vào ngưỡng."
+            },
+            "goi": "queue([(0,0.5)], 0.4)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "queue([], 0.5) · Only the last two numbers depend on the cutoff.",
+              "vi": "queue([], 0.5) · Chỉ 2 số cuối phụ thuộc vào ngưỡng."
+            },
+            "goi": "queue([], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the score ranking.|||Bạn giữ thứ tự điểm gốc."
+        },
+        {
+          "loi": "Divide by each actual class size.|||Bạn chia theo số viên thật của từng lớp."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

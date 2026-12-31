@@ -1,0 +1,350 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-5-4-data-leakage",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-5-4-data-leakage"
+  },
+  "exercises": [
+    {
+      "title": "An empty repair field",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A repair shop predicts whether a laptop will be scrapped. The invoice amount is filled only for repaired machines, after the decision. Each pair holds the amount and the scrap flag.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>flags</code>, <code>sum(flags)</code>, <code>sum(f==r[1] for f,r in zip(flags,rows))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm sửa máy dự đoán máy nào phải bỏ. Sau khi quyết định, thợ chỉ ghi tiền công cho máy sửa được. Mỗi cặp gồm tiền công và cờ bỏ máy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>flags</code>, <code>sum(flags)</code>, <code>sum(f==r[1] for f,r in zip(flags,rows))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check when the invoice becomes known.|||Bạn xem lúc nào mới biết tiền công.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rows = [(None,1),(20,0),(0,0),(None,1)]\nflags = [int(bill is None) for bill,y in rows]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rows = [(None,1),(20,0),(0,0),(None,1)]\nflags = [int(bill is None) for bill,y in rows]\n\ndef predict():\n    return ([1, 0, 0, 1], 2, 4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The blank flag copies all four labels. The shop must drop it before testing the model again. A fair comparison keeps the same machines for evaluation.</p>",
+      "solutionExplanationHtmlVi": "<p>Dấu ô trống chép đúng cả 4 nhãn. Tiệm cần bỏ dấu này trước khi chấm lại. Muốn so công bằng, thợ phải giữ nguyên các máy dùng để kiểm tra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · flags · Check when the invoice becomes known.",
+              "vi": "predict()[0] · flags · Bạn xem lúc nào mới biết tiền công."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[1, 0, 0, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(flags) · Check when the invoice becomes known.",
+              "vi": "predict()[1] · sum(flags) · Bạn xem lúc nào mới biết tiền công."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(f==r[1] for f,r in zip(flags,rows)) · Check when the invoice becomes known.",
+              "vi": "predict()[2] · sum(f==r[1] for f,r in zip(flags,rows)) · Bạn xem lúc nào mới biết tiền công."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check when the invoice becomes known.",
+              "vi": "predict() · Bạn xem lúc nào mới biết tiền công."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 0, 0, 1], 2, 4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A free repair still has a bill.|||Sửa miễn phí vẫn có hoá đơn."
+        },
+        {
+          "loi": "Count matches for both labels.|||Bạn đếm cả hai nhãn đoán đúng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The changing reference",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fish farm checks dissolved oxygen in mg per litre. A new pond should have no effect on the reference used for old ponds.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>oxygen(train, test)</code> in <code>main.py</code>. Train and test list readings. Fit StandardScaler on a one-column training table. Return (training mean in mg/litre, list of transformed training readings, list of transformed test readings) with floats. For a constant column the scale is 1. Empty train gives None and empty test gives an empty last list.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import oxygen; print(oxygen([4,6], [9,3]))\"</code>. Expect <code>(5.0, [-1.0, 1.0], [4.0, -2.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trại cá đo ôxy hoà tan theo mg/lít. Khi thêm hồ mới, mốc dùng để đọc số đo của hồ cũ phải giữ nguyên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>oxygen(train, test)</code> trong <code>main.py</code>. train và test là danh sách số đo. Bạn fit StandardScaler trên bảng học 1 cột. Trả tuple gồm trung bình tập học theo mg/lít, danh sách số đã đổi của tập học và danh sách số đã đổi của tập kiểm, tất cả kiểu float. Cột hằng dùng thang 1. train rỗng trả None, test rỗng thì danh sách cuối rỗng.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import oxygen; print(oxygen([4,6], [9,3]))\"</code>. Kết quả cần thấy là <code>(5.0, [-1.0, 1.0], [4.0, -2.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "oxygen([4,6], [9,3])",
+          "output": "(5.0, [-1.0, 1.0], [4.0, -2.0])",
+          "explanation": null
+        },
+        {
+          "input": "oxygen([3,3], [7])",
+          "output": "(3.0, [0.0, 0.0], [4.0])",
+          "explanation": null
+        },
+        {
+          "input": "oxygen([2,6], [])",
+          "output": "(4.0, [-1.0, 1.0], [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "The test readings should never change the first two outputs.|||Số đo kiểm tra phải giữ nguyên 2 đầu ra đầu tiên.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def oxygen(train, test):\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def oxygen(train, test):\n    from sklearn.preprocessing import StandardScaler\n    if not train:\n        return None\n    s = StandardScaler().fit([[v] for v in train])\n    def convert(values):\n        if not values:\n            return []\n        return s.transform([[v] for v in values]).ravel().round(3).tolist()\n    return round(float(s.mean_[0]),3), convert(train), convert(test)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The training mean is 5 and the first new reading is four standard deviations above it. The farm needs labelled outcomes before relying on this signal. Check whether the new sensor uses the same units.</p>",
+      "solutionExplanationHtmlVi": "<p>Mốc học là 5 mg/lít, số đo mới đầu tiên cao hơn 4 độ lệch chuẩn. Trại cần kết quả thực tế để đánh giá tín hiệu này. Kỹ sư cũng cần kiểm tra đơn vị của cảm biến mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oxygen([4,6], [9,3]) · The test readings should never change the first two outputs.",
+              "vi": "oxygen([4,6], [9,3]) · Số đo kiểm tra phải giữ nguyên 2 đầu ra đầu tiên."
+            },
+            "goi": "oxygen([4,6], [9,3])",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, [-1.0, 1.0], [4.0, -2.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oxygen([3,3], [7]) · The test readings should never change the first two outputs.",
+              "vi": "oxygen([3,3], [7]) · Số đo kiểm tra phải giữ nguyên 2 đầu ra đầu tiên."
+            },
+            "goi": "oxygen([3,3], [7])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, [0.0, 0.0], [4.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oxygen([2,6], []) · The test readings should never change the first two outputs.",
+              "vi": "oxygen([2,6], []) · Số đo kiểm tra phải giữ nguyên 2 đầu ra đầu tiên."
+            },
+            "goi": "oxygen([2,6], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, [-1.0, 1.0], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oxygen([], [5]) · The test readings should never change the first two outputs.",
+              "vi": "oxygen([], [5]) · Số đo kiểm tra phải giữ nguyên 2 đầu ra đầu tiên."
+            },
+            "goi": "oxygen([], [5])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The reference belongs to training.|||Mốc phải lấy từ tập học."
+        },
+        {
+          "loi": "Keep the same scale for new ponds.|||Bạn giữ thang cũ cho hồ mới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The column that knew tomorrow",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A courier selects a single signal for late deliveries. A colleague ranked columns on the full file, including future answers. One signal comes from past deliveries, so a history count must exclude outcomes recorded after dispatch. You must redo the selection and check the chosen signal on later trips.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>select(train, test)</code> in <code>main.py</code>. Each row in train and test is (signal A, signal B, late flag), all 0 or 1. Choose the signal with more matches to the flag on train, preferring A on a tie. Return (zero-based column index, number of correct test predictions) as ints. Empty train gives None. Empty test gives a count of 0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import select; print(select([(1,0,1),(0,0,0)], [(1,0,0),(0,1,1),(1,0,0)]))\"</code>. Expect <code>(0, 0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội giao hàng chọn 1 tín hiệu báo trễ. Đồng nghiệp đã xếp hạng các cột trên cả tệp, gồm cả đáp án tương lai. Một tín hiệu dựa trên lịch sử giao hàng nên khi đếm phải loại kết quả ghi sau lúc xe xuất phát. Bạn cần chọn lại rồi kiểm tín hiệu trên những chuyến sau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>select(train, test)</code> trong <code>main.py</code>. Mỗi dòng train và test gồm tín hiệu A, tín hiệu B và cờ trễ, đều nhận 0 hoặc 1. Chọn tín hiệu trùng cờ nhiều hơn trên train, ưu tiên A khi hoà. Trả tuple chỉ số cột từ 0 và số lần đoán đúng trên test, đều kiểu int. train rỗng trả None, test rỗng thì số đúng bằng 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import select; print(select([(1,0,1),(0,0,0)], [(1,0,0),(0,1,1),(1,0,0)]))\"</code>. Kết quả cần thấy là <code>(0, 0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "select([(1,0,1),(0,0,0)], [(1,0,0),(0,1,1),(1,0,0)])",
+          "output": "(0, 0)",
+          "explanation": null
+        },
+        {
+          "input": "select([(0,1,1)], [(1,0,0)])",
+          "output": "(1, 1)",
+          "explanation": null
+        },
+        {
+          "input": "select([(0,0,0)], [])",
+          "output": "(0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Separate the rows that choose the column from those that grade it.|||Bạn tách dòng chọn cột khỏi dòng chấm cột ấy.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def select(train, test):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def select(train, test):\n    if not train:\n        return None\n    def hits(rows, j):\n        return sum(row[j]==row[2] for row in rows)\n    j = int(hits(train,1)>hits(train,0))\n    return j, hits(test,j)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A wins on the training trips but misses all three later trips. The courier should hold back the alert. Check when the signals become available and validate on another period.</p>",
+      "solutionExplanationHtmlVi": "<p>A thắng trên tập học nhưng sai cả 3 chuyến sau. Đội giao hàng nên hoãn bật cảnh báo. Họ cần kiểm thời điểm có từng tín hiệu và thử lại trên đợt khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "select([(1,0,1),(0,0,0)], [(1,0,0),(0,1,1),(1,0,0)]) · Separate the rows that choose the column from those that grade it.",
+              "vi": "select([(1,0,1),(0,0,0)], [(1,0,0),(0,1,1),(1,0,0)]) · Bạn tách dòng chọn cột khỏi dòng chấm cột ấy."
+            },
+            "goi": "select([(1,0,1),(0,0,0)], [(1,0,0),(0,1,1),(1,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "select([(0,1,1)], [(1,0,0)]) · Separate the rows that choose the column from those that grade it.",
+              "vi": "select([(0,1,1)], [(1,0,0)]) · Bạn tách dòng chọn cột khỏi dòng chấm cột ấy."
+            },
+            "goi": "select([(0,1,1)], [(1,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "select([(0,0,0)], []) · Separate the rows that choose the column from those that grade it.",
+              "vi": "select([(0,0,0)], []) · Bạn tách dòng chọn cột khỏi dòng chấm cột ấy."
+            },
+            "goi": "select([(0,0,0)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "select([], []) · Separate the rows that choose the column from those that grade it.",
+              "vi": "select([], []) · Bạn tách dòng chọn cột khỏi dòng chấm cột ấy."
+            },
+            "goi": "select([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Select before looking at test labels.|||Bạn chọn trước khi xem nhãn kiểm tra."
+        },
+        {
+          "loi": "Report the later score.|||Bạn báo điểm đợt sau."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

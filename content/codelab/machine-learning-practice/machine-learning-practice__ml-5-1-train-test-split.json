@@ -1,0 +1,370 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-5-1-train-test-split",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-5-1-train-test-split"
+  },
+  "exercises": [
+    {
+      "title": "The perfect score",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A charger learns to flag failed sessions. The engineer compares its accuracy on familiar sessions and a later batch with the rule that predicts success every time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>score(train, train)</code>, <code>score(test, guess)</code>, <code>score(test, [0]*5)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm sạc dạy máy nhận ra lượt sạc lỗi. Kỹ sư so tỷ lệ đoán đúng trên các lượt đã học và đợt sau với cách luôn đoán sạc thành công.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>score(train, train)</code>, <code>score(test, guess)</code>, <code>score(test, [0]*5)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Match each prediction to its own session.|||Bạn ghép từng dự đoán với đúng lượt sạc.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "train = [1, 1, 0, 0, 0]\ntest = [0, 0, 1, 0, 0]\nguess = [1, 0, 1, 1, 0]\ndef score(y, pred):\n    return sum(a == b for a, b in zip(y, pred)) / len(y)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "train = [1, 1, 0, 0, 0]\ntest = [0, 0, 1, 0, 0]\nguess = [1, 0, 1, 1, 0]\ndef score(y, pred):\n    return sum(a == b for a, b in zip(y, pred)) / len(y)\n\ndef predict():\n    return (1.0, 0.6, 0.8)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model gets three later sessions right and the rule gets four. The station should keep the rule for accuracy. Before using alerts, check how many failures each method catches.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy đoán đúng 3 lượt ở đợt sau, còn luật đơn giản đúng 4 lượt. Nếu ưu tiên tỷ lệ đúng, trạm nên giữ luật cũ. Muốn dùng cảnh báo, kỹ sư cần đếm số lỗi mỗi cách phát hiện được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · score(train, train) · Match each prediction to its own session.",
+              "vi": "predict()[0] · score(train, train) · Bạn ghép từng dự đoán với đúng lượt sạc."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · score(test, guess) · Match each prediction to its own session.",
+              "vi": "predict()[1] · score(test, guess) · Bạn ghép từng dự đoán với đúng lượt sạc."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · score(test, [0]*5) · Match each prediction to its own session.",
+              "vi": "predict()[2] · score(test, [0]*5) · Bạn ghép từng dự đoán với đúng lượt sạc."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.8"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Match each prediction to its own session.",
+              "vi": "predict() · Bạn ghép từng dự đoán với đúng lượt sạc."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.6, 0.8)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check the later batch.|||Bạn xem đợt sau."
+        },
+        {
+          "loi": "Count the successful sessions.|||Bạn đếm lượt thành công."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Keep the labels attached",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A depot wants a repeatable exam for a sorter. Each parcel has a unique integer ID and a damage flag, with one damaged parcel in five.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>split(ids, y)</code> in <code>main.py</code>. Use train_test_split on the lists ids and y together, with test_size=0.25, stratify=y and random_state=17. Both lists have equal length, a multiple of 20 below 200, and y has exactly one fifth ones. Return (training size, test size, test positives, valid) as three ints and a bool. Valid means every ID appears once with its own label and a second split with the same settings gives the same four lists. Empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import split; print(split(list(range(20)), [0]*16+[1]*4))\"</code>. Expect <code>(15, 5, 1, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho hàng muốn đồng nghiệp chia được đúng cùng một bộ đề để thử máy phân loại. Mỗi kiện có mã nguyên riêng và cờ hư hại, cứ 5 kiện thì có 1 kiện hỏng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>split(ids, y)</code> trong <code>main.py</code>. Bạn dùng train_test_split chia cùng lúc 2 danh sách ids và y với test_size=0.25, stratify=y và random_state=17. Hai danh sách dài bằng nhau, là bội của 20 dưới 200, y chứa 0 hoặc 1 với đúng 1/5 số nhãn bằng 1. Trả tuple gồm số kiện học, số kiện kiểm, số kiện hỏng trong tập kiểm kiểu int và cờ hợp lệ kiểu bool. Hợp lệ khi mỗi mã xuất hiện đúng 1 lần với nhãn gốc và chia lại cùng cấu hình cho đúng 4 danh sách như trước. Rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import split; print(split(list(range(20)), [0]*16+[1]*4))\"</code>. Kết quả cần thấy là <code>(15, 5, 1, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "split(list(range(20)), [0]*16+[1]*4)",
+          "output": "(15, 5, 1, True)",
+          "explanation": null
+        },
+        {
+          "input": "split(list(range(40)), [1,0,0,0,0]*8)",
+          "output": "(30, 10, 2, True)",
+          "explanation": null
+        },
+        {
+          "input": "split(list(range(100)), [1]*20+[0]*80)",
+          "output": "(75, 25, 5, True)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the four outputs in pairs.|||Bạn đối chiếu 4 đầu ra theo từng cặp.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def split(ids, y):\n    from sklearn.model_selection import train_test_split\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def split(ids, y):\n    from sklearn.model_selection import train_test_split\n    if not ids:\n        return None\n    def draw():\n        return train_test_split(ids, y, test_size=0.25, stratify=y, random_state=17)\n    a, b, u, v = draw()\n    valid = sorted(zip(a+b, u+v)) == sorted(zip(ids, y)) and [a,b,u,v] == draw()\n    return len(a), len(b), sum(v), valid\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The five test parcels include one damaged item. This checks the split before training. The depot needs more damaged parcels to judge detection.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong 5 kiện để kiểm có 1 kiện hỏng. Phép thử này giúp kho kiểm tra cách chia trước khi học. Muốn đánh giá khả năng phát hiện hư hại, kho cần thêm nhiều kiện hỏng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split(list(range(20)), [0]*16+[1]*4) · Check the four outputs in pairs.",
+              "vi": "split(list(range(20)), [0]*16+[1]*4) · Bạn đối chiếu 4 đầu ra theo từng cặp."
+            },
+            "goi": "split(list(range(20)), [0]*16+[1]*4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(15, 5, 1, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split(list(range(40)), [1,0,0,0,0]*8) · Check the four outputs in pairs.",
+              "vi": "split(list(range(40)), [1,0,0,0,0]*8) · Bạn đối chiếu 4 đầu ra theo từng cặp."
+            },
+            "goi": "split(list(range(40)), [1,0,0,0,0]*8)",
+            "saiSo": 1e-8,
+            "mongDoi": "(30, 10, 2, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split(list(range(100)), [1]*20+[0]*80) · Check the four outputs in pairs.",
+              "vi": "split(list(range(100)), [1]*20+[0]*80) · Bạn đối chiếu 4 đầu ra theo từng cặp."
+            },
+            "goi": "split(list(range(100)), [1]*20+[0]*80)",
+            "saiSo": 1e-8,
+            "mongDoi": "(75, 25, 5, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split(list(range(20)), [1,0,0,0,0]*4) · Check the four outputs in pairs.",
+              "vi": "split(list(range(20)), [1,0,0,0,0]*4) · Bạn đối chiếu 4 đầu ra theo từng cặp."
+            },
+            "goi": "split(list(range(20)), [1,0,0,0,0]*4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(15, 5, 1, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split([], []) · Check the four outputs in pairs.",
+              "vi": "split([], []) · Bạn đối chiếu 4 đầu ra theo từng cặp."
+            },
+            "goi": "split([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the label proportions.|||Bạn giữ tỷ lệ nhãn."
+        },
+        {
+          "loi": "Keep the labels in order.|||Bạn giữ thứ tự nhãn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "New riders next week",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bike rental shop tests a return forecast on new riders. A rental can have separate lines for a bike and a helmet, so even unique line numbers can hide overlap.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>audit(train, test)</code> in <code>main.py</code>. Each list contains (day number, rental ID, rider ID) as ints. Return (last training day, first test day, shared rentals, shared riders, valid) with two ints, two sorted lists of distinct IDs and a bool. Valid requires all training days strictly earlier and both lists of shared IDs empty. Return None if either side is empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import audit; print(audit([(2,4,7),(1,3,6)], [(4,5,6),(3,4,7)]))\"</code>. Expect <code>(2, 3, [4], [6, 7], False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm thuê xe muốn thử dự báo trả xe trên khách mới. Một lượt thuê có thể ghi riêng xe và mũ, nên dù số dòng khác nhau vẫn có thể trùng lượt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>audit(train, test)</code> trong <code>main.py</code>. Mỗi danh sách gồm các bộ số nguyên ngày, mã lượt thuê và mã khách. Trả tuple ngày học cuối, ngày kiểm đầu kiểu int, danh sách mã lượt chung, danh sách mã khách chung và cờ hợp lệ bool. Hai danh sách mã tăng dần, bỏ trùng. Chỉ hợp lệ khi mọi ngày học đều sớm hơn ngày kiểm và cả hai danh sách mã chung đều rỗng. Một bên rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import audit; print(audit([(2,4,7),(1,3,6)], [(4,5,6),(3,4,7)]))\"</code>. Kết quả cần thấy là <code>(2, 3, [4], [6, 7], False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "audit([(2,4,7),(1,3,6)], [(4,5,6),(3,4,7)])",
+          "output": "(2, 3, [4], [6, 7], False)",
+          "explanation": null
+        },
+        {
+          "input": "audit([(4,2,1)], [(3,5,9)])",
+          "output": "(4, 3, [], [], False)",
+          "explanation": null
+        },
+        {
+          "input": "audit([(1,2,3)], [(2,4,3)])",
+          "output": "(1, 2, [], [3], False)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare the sets of IDs separately.|||Bạn so riêng từng tập mã.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def audit(train, test):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def audit(train, test):\n    if not train or not test:\n        return None\n    end = max(r[0] for r in train)\n    start = min(r[0] for r in test)\n    def shared(i):\n        return sorted({r[i] for r in train} & {r[i] for r in test})\n    rentals, riders = shared(1), shared(2)\n    return end, start, rentals, riders, end < start and not rentals and not riders\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rental 4 crosses the cut and both riders recur. The shop should rebuild the split before reporting accuracy. It also needs a later sample with genuinely new riders.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt thuê 4 nằm ở cả hai bên và cả hai khách đều quay lại. Tiệm cần chia lại trước khi báo điểm. Đợt kiểm sau đó phải có khách thực sự mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([(2,4,7),(1,3,6)], [(4,5,6),(3,4,7)]) · Compare the sets of IDs separately.",
+              "vi": "audit([(2,4,7),(1,3,6)], [(4,5,6),(3,4,7)]) · Bạn so riêng từng tập mã."
+            },
+            "goi": "audit([(2,4,7),(1,3,6)], [(4,5,6),(3,4,7)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 3, [4], [6, 7], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([(4,2,1)], [(3,5,9)]) · Compare the sets of IDs separately.",
+              "vi": "audit([(4,2,1)], [(3,5,9)]) · Bạn so riêng từng tập mã."
+            },
+            "goi": "audit([(4,2,1)], [(3,5,9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 3, [], [], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([(1,2,3)], [(2,4,3)]) · Compare the sets of IDs separately.",
+              "vi": "audit([(1,2,3)], [(2,4,3)]) · Bạn so riêng từng tập mã."
+            },
+            "goi": "audit([(1,2,3)], [(2,4,3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2, [], [3], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([(2,1,2)], [(3,2,1)]) · Compare the sets of IDs separately.",
+              "vi": "audit([(2,1,2)], [(3,2,1)]) · Bạn so riêng từng tập mã."
+            },
+            "goi": "audit([(2,1,2)], [(3,2,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 3, [], [], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([], []) · Compare the sets of IDs separately.",
+              "vi": "audit([], []) · Bạn so riêng từng tập mã."
+            },
+            "goi": "audit([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Inspect the latest training date.|||Bạn tìm ngày học muộn nhất."
+        },
+        {
+          "loi": "New riders need a separate check.|||Bạn kiểm cả mã khách."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

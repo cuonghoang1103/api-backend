@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-5-2-fit-predict",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-5-2-fit-predict"
+  },
+  "exercises": [
+    {
+      "title": "A reading at the dock",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tide gauge reports centimetres. Its transformer subtracts the training mean, then a model predicts minutes of delay from the centred value z.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>mean</code>, <code>z</code>, <code>delay</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm thuỷ triều báo mực nước theo cm. Bộ biến đổi trừ trung bình tập học, sau đó mô hình lấy số đã đổi z để dự đoán số phút phà trễ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>mean</code>, <code>z</code>, <code>delay</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Only the last step estimates time.|||Chỉ bước cuối ước lượng thời gian.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "train = [10, 14, 18]\nmean = sum(train)/len(train)\nz = 20 - mean\ndelay = 3 + 2*z\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "train = [10, 14, 18]\nmean = sum(train)/len(train)\nz = 20 - mean\ndelay = 3 + 2*z\n\ndef predict():\n    return (14.0, 6.0, 15.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The gauge reads 6 cm above the fitted mean and the forecast is 15 minutes. The crew needs errors on later trips before using this estimate. Rough weather may change the relation.</p>",
+      "solutionExplanationHtmlVi": "<p>Mực nước cao hơn mốc đã học 6 cm nên máy dự báo trễ 15 phút. Trước khi dùng con số này, đội phà cần đo lỗi trên chuyến sau. Thời tiết xấu có thể làm quan hệ ấy thay đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · mean · Only the last step estimates time.",
+              "vi": "predict()[0] · mean · Chỉ bước cuối ước lượng thời gian."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "14.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · z · Only the last step estimates time.",
+              "vi": "predict()[1] · z · Chỉ bước cuối ước lượng thời gian."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · delay · Only the last step estimates time.",
+              "vi": "predict()[2] · delay · Chỉ bước cuối ước lượng thời gian."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "15.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Only the last step estimates time.",
+              "vi": "predict() · Chỉ bước cuối ước lượng thời gian."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(14.0, 6.0, 15.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the training reference.|||Bạn giữ mốc tập học."
+        },
+        {
+          "loi": "Use the transformed value.|||Bạn dùng số đã đổi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The next print run",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A print shop estimates ink in grams from sheet counts. The operator wants both the transformed input and the forecast to check a new API.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>ink(train, new)</code> in <code>main.py</code>. Train lists (sheets, grams) with at least two distinct counts when nonempty. New lists counts. Build one-column tables, call StandardScaler.fit_transform on training counts and fit LinearRegression with an intercept on those values and grams. Transform new counts with the same scaler and predict. Return a list of float pairs (standard score, grams) in order. Either list empty gives [].</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import ink; print(ink([(2,5),(6,13)], [8,4]))\"</code>. Expect <code>[(2.0, 17.0), (0.0, 9.0)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng in ước lượng lượng mực theo gam từ số tờ. Khi thử API mới, thợ in cần xem cả đầu vào đã đổi lẫn dự báo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>ink(train, new)</code> trong <code>main.py</code>. train gồm các cặp số tờ và số gam, có ít nhất 2 mức số tờ nếu có dữ liệu. new là danh sách số tờ. Bạn tạo bảng 1 cột, gọi StandardScaler.fit_transform trên số tờ tập học rồi dùng kết quả và số gam để fit LinearRegression có hệ số chặn. Dùng lại bộ chuẩn hoá để transform số tờ mới rồi predict. Trả danh sách cặp float điểm chuẩn hoá và số gam theo thứ tự. Một bên rỗng trả [].</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import ink; print(ink([(2,5),(6,13)], [8,4]))\"</code>. Kết quả cần thấy là <code>[(2.0, 17.0), (0.0, 9.0)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "ink([(2,5),(6,13)], [8,4])",
+          "output": "[(2.0, 17.0), (0.0, 9.0)]",
+          "explanation": null
+        },
+        {
+          "input": "ink([(1,4),(3,4)], [1])",
+          "output": "[(-1.0, 4.0)]",
+          "explanation": null
+        },
+        {
+          "input": "ink([(2,9),(4,5)], [5])",
+          "output": "[(2.0, 3.0)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A single count still needs a row and a column.|||Một số tờ duy nhất vẫn cần cả hàng lẫn cột.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ink(train, new):\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ink(train, new):\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    if not train or not new:\n        return []\n    scale = StandardScaler()\n    z = scale.fit_transform([[x] for x,y in train])\n    model = LinearRegression().fit(z, [y for x,y in train])\n    fresh = scale.transform([[n] for n in new])\n    return [(round(float(row[0]),3), round(float(g),3)) for row,g in zip(fresh,model.predict(fresh))]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Eight sheets sit two standard deviations above the mean and need an estimated 17 g. The shop should test the forecast on fresh runs. A different paper stock may use more ink.</p>",
+      "solutionExplanationHtmlVi": "<p>Mẻ 8 tờ cao hơn trung bình 2 độ lệch chuẩn, dự kiến dùng 17 g. Xưởng cần kiểm tra dự báo trên những mẻ mới. Đổi loại giấy có thể làm lượng mực tăng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ink([(2,5),(6,13)], [8,4]) · A single count still needs a row and a column.",
+              "vi": "ink([(2,5),(6,13)], [8,4]) · Một số tờ duy nhất vẫn cần cả hàng lẫn cột."
+            },
+            "goi": "ink([(2,5),(6,13)], [8,4])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(2.0, 17.0), (0.0, 9.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ink([(1,4),(3,4)], [1]) · A single count still needs a row and a column.",
+              "vi": "ink([(1,4),(3,4)], [1]) · Một số tờ duy nhất vẫn cần cả hàng lẫn cột."
+            },
+            "goi": "ink([(1,4),(3,4)], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(-1.0, 4.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ink([(2,9),(4,5)], [5]) · A single count still needs a row and a column.",
+              "vi": "ink([(2,9),(4,5)], [5]) · Một số tờ duy nhất vẫn cần cả hàng lẫn cột."
+            },
+            "goi": "ink([(2,9),(4,5)], [5])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(2.0, 3.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ink([], [1]) · A single count still needs a row and a column.",
+              "vi": "ink([], [1]) · Một số tờ duy nhất vẫn cần cả hàng lẫn cột."
+            },
+            "goi": "ink([], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ink([(2,4),(3,5)], []) · A single count still needs a row and a column.",
+              "vi": "ink([(2,4),(3,5)], []) · Một số tờ duy nhất vẫn cần cả hàng lẫn cột."
+            },
+            "goi": "ink([(2,4),(3,5)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reuse the old scale.|||Bạn dùng lại thang đo cũ."
+        },
+        {
+          "loi": "Predict on transformed inputs.|||Bạn dự đoán trên đầu vào đã đổi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A changing quote",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A photo lab sends the same order alone and with other orders. The API should give the same quote both times, even when the batch changes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>drift(rows, tolerance)</code> in <code>main.py</code>. Each row gives an order ID as str and two quotes in thousands of đồng, alone and in a batch. Return the IDs in input order where the absolute difference exceeds tolerance in the same unit. IDs are unique, tolerance is nonnegative and empty rows give [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import drift; print(drift([('b',8,10),('a',10,7),('c',5,5)], 1))\"</code>. Expect <code>['b', 'a']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm ảnh gửi cùng một đơn lẻ rồi gửi lại cùng nhiều đơn khác. API cần báo cùng mức giá cho đơn ấy dù cả đợt đã thay đổi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>drift(rows, tolerance)</code> trong <code>main.py</code>. Mỗi dòng rows gồm mã đơn kiểu str và 2 giá tính theo nghìn đồng khi gửi riêng và gửi chung. Trả danh sách mã theo thứ tự đầu vào nếu chênh lệch tuyệt đối vượt tolerance cùng đơn vị. Mã duy nhất, tolerance không âm, rows rỗng trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import drift; print(drift([('b',8,10),('a',10,7),('c',5,5)], 1))\"</code>. Kết quả cần thấy là <code>['b', 'a']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "drift([('b',8,10),('a',10,7),('c',5,5)], 1)",
+          "output": "['b', 'a']",
+          "explanation": null
+        },
+        {
+          "input": "drift([('m',9,10)], 1)",
+          "output": "[]",
+          "explanation": null
+        },
+        {
+          "input": "drift([('p',3,3)], 0)",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare each order with itself.|||Bạn đối chiếu từng đơn với chính nó.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def drift(rows, tolerance):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def drift(rows, tolerance):\n    return [key for key,a,b in rows if abs(a-b)>tolerance]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both b and a change too much. The lab should pause the API rollout and check for fitting on each batch. Even stable quotes need a comparison with actual costs.</p>",
+      "solutionExplanationHtmlVi": "<p>Giá của cả b lẫn a đều lệch quá mức cho phép. Tiệm nên hoãn mở API để xem chương trình có học lại trên từng đợt không. Ngay cả giá ổn định cũng cần đối chiếu với chi phí thật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drift([('b',8,10),('a',10,7),('c',5,5)], 1) · Compare each order with itself.",
+              "vi": "drift([('b',8,10),('a',10,7),('c',5,5)], 1) · Bạn đối chiếu từng đơn với chính nó."
+            },
+            "goi": "drift([('b',8,10),('a',10,7),('c',5,5)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "['b', 'a']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drift([('m',9,10)], 1) · Compare each order with itself.",
+              "vi": "drift([('m',9,10)], 1) · Bạn đối chiếu từng đơn với chính nó."
+            },
+            "goi": "drift([('m',9,10)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drift([('p',3,3)], 0) · Compare each order with itself.",
+              "vi": "drift([('p',3,3)], 0) · Bạn đối chiếu từng đơn với chính nó."
+            },
+            "goi": "drift([('p',3,3)], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drift([], 1) · Compare each order with itself.",
+              "vi": "drift([], 1) · Bạn đối chiếu từng đơn với chính nó."
+            },
+            "goi": "drift([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Price can fall too.|||Giá cũng có thể giảm."
+        },
+        {
+          "loi": "Allow the stated tolerance.|||Bạn cho phép sai lệch trong mức đã nêu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -7,6 +7,7 @@
  * KHÔNG phải phân tích nghiệp vụ). privacy-data-law (Nhóm B) lo pháp lý dữ liệu cá nhân — ở đây chỉ nhắc ẩn danh hoá + trỏ.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './data-engineering/_da-soan.mjs';
 
 export default {
   category: { slug: 'databases', name: 'Cơ sở dữ liệu', icon: 'Database', sortOrder: 3 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'SQL vững (JOIN, GROUP BY, window function), Python cơ bản, Docker. Nên học trước khoá PostgreSQL và Python; biết Kafka là lợi thế cho chương streaming.',
     documentsNote: 'Tài liệu chính: "Fundamentals of Data Engineering" (Reis & Housley) • "The Data Warehouse Toolkit" (Kimball & Ross) • clickhouse.com/docs • docs.getdbt.com • airflow.apache.org/docs • docs.dagster.io • debezium.io/documentation • iceberg.apache.org • duckdb.org/docs • metabase.com/docs • superset.apache.org/docs.',
   },
-  sections: khung('dataeng', [
+  sections: daSoan(khung('dataeng', [
     ['Section 0 — Why data engineering exists', 'Mục 0 — Vì sao có data engineering', 'Dữ liệu cho phân tích là gì, lịch sử, và dựng phòng lab.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Data engineering in everyday words, its history, and data mistakes that made headlines', 'Bắt đầu tại đây (1/2) — Data engineering bằng lời đời thường, lịch sử, và những lỗi dữ liệu lên báo', 'Nhà bếp (OLTP) vs phòng kế toán (OLAP) · Kho dữ liệu: Inmon (1992), Kimball (1996) → MapReduce (2004) / Hadoop (2006) → Spark → Airflow (Airbnb, 2014–2015) → dbt (2016) → ClickHouse mã nguồn mở (2016) → lakehouse · Anh 10/2020: gần 16.000 ca COVID bị bỏ sót vì giới hạn dòng của định dạng Excel cũ · Báo cáo sai quyết định sai'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, and how to study it', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, và học thế nào', 'Vị trí: data engineer, analytics engineer, backend làm dữ liệu · Trả lời câu hỏi kinh doanh của chính sản phẩm mình · Lộ trình: postgresql + python → khoá này → (tuỳ) machine-learning · Cách học: một bộ dữ liệu xuyên suốt cả khoá'],
@@ -106,5 +107,5 @@ export default {
       ['van-hanh', 'Operate: costs, backups, data quality SLAs', 'Vận hành: chi phí, sao lưu, SLA chất lượng dữ liệu', 'Giới hạn RAM cho ClickHouse trên VPS · Sao lưu lên R2 · Báo cáo chất lượng hằng tuần'],
       ['tong-ket', 'Review and interview story', 'Tổng kết và câu chuyện phỏng vấn', 'Checklist cả khoá · Kể dự án dữ liệu trong phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

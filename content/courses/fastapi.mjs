@@ -7,6 +7,7 @@
 import { khung } from './_chung/khung.mjs';
 import { ghep } from './fastapi/_chung.mjs';
 import SOAN from './fastapi/_cac-chuong.mjs'; // bài đã soạn thật; bài còn lại hiện đề cương "Đang soạn". Xem fastapi/_KE-HOACH.md
+import { GIANG } from './fastapi/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -144,5 +145,5 @@ export default {
       ['phong-van', 'Twenty interview questions', 'Hai mươi câu hỏi phỏng vấn', 'Câu hỏi thật hay gặp · Trả lời bằng số đo của chính bạn · Câu hỏi nối tiếp'],
       ['de-cuoi-khoa', 'Final exam', 'Đề cuối khoá', '40 câu phủ cả khoá · Có giải thích từng câu'],
     ]],
-  ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)),
+  ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

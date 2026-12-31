@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The new screen looks seven times better on a slide about repeat bookings. The numbers in the source table look much closer, and a second slide shows two lines moving together on separate axes. You’ll reconstruct both pictures and audit the choices that control their apparent message.", "Nhìn slide về lượt đặt lại, ai cũng tưởng màn hình mới hiệu quả gấp bảy lần màn hình cũ. Số trong bảng nguồn trông gần nhau hơn nhiều, slide thứ hai có hai đường đi cùng nhau trên trục riêng. Bạn sẽ dựng lại hai hình rồi kiểm các lựa chọn chi phối thông điệp nhìn thấy."],
@@ -30,7 +30,28 @@ print("visible ratio", round((new - 20) / (old - 20), 2))`,
       `{'old': 20.5, 'new': 23.49}
 points 2.99 relative percent 14.61
 visible ratio 6.99`, "python"),
-    p("The grouped mean counts returning users as a fraction of assigned users. Multiplication by one hundred expresses that fraction as a percentage, and the explicit order puts the old screen first. The loop draws identical values twice, changing only the lower limit and its label.", "Trung bình theo nhóm tính người quay lại trên người được chia nhóm. Nhân một trăm đổi sang phần trăm, thứ tự rõ ràng đặt màn hình cũ trước. Vòng lặp vẽ giá trị giống nhau hai lần, chỉ đổi giới hạn dưới và nhãn."),
+    p("The grouped mean counts returning users as a fraction of assigned users. Multiplication by one hundred expresses that fraction as a percentage, and the explicit order puts the old screen first. The loop draws identical values twice, changing only the lower limit and its label. Check each baseline before comparing heights.", "Trung bình theo nhóm tính người quay lại trên người được chia nhóm. Nhân một trăm đổi sang phần trăm, thứ tự rõ ràng đặt màn hình cũ trước. Vòng lặp vẽ giá trị giống nhau hai lần, chỉ đổi giới hạn dưới và nhãn. Đọc mốc đáy trước khi so chiều cao."),
+    // Hai khung cùng chiều cao. Khung phải trải 6 điểm phần trăm trên 26 đơn vị vẽ.
+    hinh({ x: [0, 6], y: [-4, 33], soTruc: false, luoi: false, cao: 300, truc: ["", "", "Axis start (%)", "Mốc đáy (%)"], ve: [
+      { tai: [1.5, 30], chu: "0%", mau: "den" },
+      { doan: [[0.25, 0], [2.75, 0]], mau: "xam" },
+      { cot: [[1, 100 * 607 / 2961]], be: 0.7, mau: "xanh" },
+      { tai: [1, 22.2998], chu: ["20.50", "20,50"], mau: "den" },
+      { tai: [1, -2], chu: ["Old", "Cũ"], mau: "den" },
+      { cot: [[2, 100 * 714 / 3039]], be: 0.7, mau: "cam" },
+      { tai: [2, 25.2946], chu: ["23.49", "23,49"], mau: "den" },
+      { tai: [2, -2], chu: ["New", "Mới"], mau: "den" },
+      { tai: [4.5, 30], chu: "20%", mau: "den" },
+      { doan: [[3.25, 0], [5.75, 0]], mau: "xam" },
+      { cot: [[4, (100 * 607 / 2961 - 20) * 26 / 6]], be: 0.7, mau: "xanh" },
+      { tai: [4, 3.9659], chu: ["20.50", "20,50"], mau: "den" },
+      { tai: [4, -2], chu: ["Old", "Cũ"], mau: "den" },
+      { cot: [[5, (100 * 714 / 3039 - 20) * 26 / 6]], be: 0.7, mau: "cam" },
+      { tai: [5, 16.9431], chu: ["23.49", "23,49"], mau: "den" },
+      { tai: [5, -2], chu: ["New", "Mới"], mau: "den" }
+    ] },
+      "Same rebooking rates, both panels end at 26%.", "Cùng tỷ lệ đặt lại, cả hai khung dừng ở 26%."),
+    p("Which panel exaggerates the gain?", "Khung nào phóng đại mức tăng?"),
     p("On the left the bars reach 20.50% and 23.49%, so the increase looks modest. On the right the 20% baseline leaves only about 0.50 and 3.49 percentage points visible. Dividing the unrounded visible lengths gives 6.99, while the measured increase is 2.99 percentage points, or 14.61% relative to the original rate.", "Bên trái, hai cột cao 20,50% và 23,49% nên bạn nhìn ra ngay mức tăng khá nhỏ. Bên phải, trục bắt đầu ở 20%, thành ra phần nhìn thấy chỉ còn khoảng 0,50 và 3,49 điểm phần trăm. Chia hai chiều dài ấy trước khi làm tròn cho ra 6,99 lần, trong khi tỷ lệ đặt lại thực sự chỉ tăng 2,99 điểm phần trăm, tương đương 14,61% so với mức cũ."),
     p("Someone looking only at the right panel might expect nearly seventy returners for every ten on the old screen. For groups of equal size, the observed rates imply closer to eleven or twelve.", "Nếu người đọc chỉ thấy hình bên phải, họ có thể tin rằng cứ mười người quay lại ở màn hình cũ thì màn hình mới có gần bảy mươi người. Với hai nhóm cùng cỡ, số thực tế chỉ gần mười một hoặc mười hai."),
     h("Two rulers can manufacture a meeting point", "Hai thước có thể tạo điểm gặp"),
@@ -75,7 +96,20 @@ for first in [-9, 0, 9]:
 0 9 9.56
 9 9 74.67`, "python"),
     p("The offset measures calendar days from the first holiday date. The short panel takes eighteen days beginning there, while the lower panel displays the entire file. Both use the same vertical scale and show the actual observations in order.", "Độ lệch đo số ngày lịch từ ngày nghỉ đầu tiên. Khung ngắn lấy mười tám ngày từ đó, khung dưới hiện toàn tệp. Cả hai dùng cùng thang dọc và hiện quan sát thật theo thứ tự."),
-    p("The loop compares equal-length periods before, during and after the holiday. The short chart emphasizes the jump, whereas the long chart shows that the low period interrupted an existing weekly pattern. The two outside averages give context for interpreting the recovery.", "Vòng lặp so khoảng dài bằng nhau trước, trong và sau nghỉ. Hình ngắn nhấn cú nhảy, hình dài cho thấy kỳ thấp ngắt nhịp tuần sẵn có. Hai trung bình ngoài cho bối cảnh để hiểu phục hồi."),
+    p("The loop compares equal-length periods before, during and after the holiday. The short chart emphasizes the jump, whereas the long chart shows that the low period interrupted an existing weekly pattern. The two outside averages give context for interpreting the recovery. Compare the outer bars.", "Vòng lặp so khoảng dài bằng nhau trước, trong và sau nghỉ. Hình ngắn nhấn cú nhảy, hình dài cho thấy kỳ thấp ngắt nhịp tuần sẵn có. Hai trung bình ngoài cho bối cảnh để hiểu phục hồi. So hai cột ngoài."),
+    hinh({ x: [0, 3], y: [0, 95.5776], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Mean daily bookings", "Lượt đặt trung bình ngày"], ve: [
+      { cot: [[0.5, 72.67]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 79.3903], chu: ["72.67", "72,67"], mau: "den" },
+      { tai: [0.5, 90.3507], chu: ["Before", "Trước"], mau: "den" },
+      { cot: [[1.5, 9.56]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 16.2803], chu: ["9.56", "9,56"], mau: "den" },
+      { tai: [1.5, 90.3507], chu: ["Break", "Nghỉ"], mau: "den" },
+      { cot: [[2.5, 74.67]], be: 0.56, mau: "tim" },
+      { tai: [2.5, 81.3903], chu: ["74.67", "74,67"], mau: "den" },
+      { tai: [2.5, 90.3507], chu: ["After", "Sau"], mau: "den" }
+    ] },
+      "Three consecutive nine-day windows.", "Ba khoảng chín ngày liên tiếp."),
+    p("How much of the jump is recovery?", "Bao nhiêu phần của cú nhảy là phục hồi?"),
   ],
   tuKiem: [
     [["Why start bars at zero?", "Vì sao bắt đầu thanh từ 0?"], ["The visible length represents magnitude. A raised baseline changes the apparent ratio of lengths.", "Chiều dài nhìn thấy biểu thị độ lớn. Mốc nâng cao đổi tỷ số chiều dài nhìn thấy."]],

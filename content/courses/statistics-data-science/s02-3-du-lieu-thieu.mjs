@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["A LabFlow export arrives with blank error scores. The average drops after a colleague runs dropna, and the safety lead wants to announce an improvement. You’ll simulate three ways a score can go missing and decide how much of that apparent improvement might come from the blanks.", "Bản xuất LabFlow đến với điểm lỗi để trống. Trung bình giảm sau khi đồng nghiệp chạy dropna và trưởng nhóm muốn công bố cải thiện. Bạn sẽ mô phỏng ba cách điểm có thể bị thiếu rồi xem bao nhiêu phần cải thiện có thể do ô trống."],
@@ -32,7 +32,23 @@ MAR 803 0.268 6.12
 {0: 0.097, 1: 0.698}
 MNAR 884 0.295 5.658
 {0: 0.239, 1: 0.436}`, "python"),
-    p("The random numbers are reused so you can change the loss rule while keeping the underlying draws fixed. Each rule supplies a probability of hiding the score, and the mask replaces selected values with missing entries. The printouts give the count, overall fraction and observed mean, followed by missing fractions for ordinary and risky work.", "Dãy ngẫu nhiên dùng lại để bạn đổi luật mất mà giữ lượt rút nền. Mỗi luật cho xác suất giấu điểm, mặt nạ thay giá trị được chọn bằng ô thiếu. Kết quả in số đếm, phần thiếu chung và trung bình quan sát rồi phần thiếu ở việc thường và rủi ro."),
+    p("The random numbers are reused so you can change the loss rule while keeping the underlying draws fixed. Each rule supplies a probability of hiding the score, and the mask replaces selected values with missing entries. The printouts give the count, overall fraction and observed mean, followed by missing fractions for ordinary and risky work. Compare routine dots with high-risk crosses.", "Dãy ngẫu nhiên dùng lại để bạn đổi luật mất mà giữ lượt rút nền. Mỗi luật cho xác suất giấu điểm, mặt nạ thay giá trị được chọn bằng ô thiếu. Kết quả in số đếm, phần thiếu chung và trung bình quan sát rồi phần thiếu ở việc thường và rủi ro. So chấm việc thường với dấu nhân việc rủi ro."),
+    hinh({ x: [0, 80], y: [0, 4], truc: ["Missing (%)", "Thiếu (%)", "", ""], ve: [
+      { doan: [[29.8, 3], [30.4, 3]], mau: "xam" },
+      { diem: [[29.8, 3]], mau: "xanh", r: 6 },
+      { diem: [[30.4, 3]], mau: "cam", kieu: "x" },
+      { tai: [30.1, 3.38], chu: "MCAR", mau: "den" },
+      { doan: [[9.7, 2], [69.8, 2]], mau: "xam" },
+      { diem: [[9.7, 2]], mau: "xanh", r: 6 },
+      { diem: [[69.8, 2]], mau: "cam", kieu: "x" },
+      { tai: [39.75, 2.38], chu: "MAR", mau: "den" },
+      { doan: [[23.9, 1], [43.6, 1]], mau: "xam" },
+      { diem: [[23.9, 1]], mau: "xanh", r: 6 },
+      { diem: [[43.6, 1]], mau: "cam", kieu: "x" },
+      { tai: [33.75, 1.38], chu: "MNAR", mau: "den" }
+    ] },
+      "Missing scores under three simulated rules.", "Điểm thiếu theo ba luật mô phỏng."),
+    p("Which rule separates the groups most?", "Luật nào tách hai nhóm xa nhất?"),
     p("A difference between risk groups can challenge the idea of completely random loss. It cannot prove that the remaining loss is independent of the unseen score. Talk to the people who maintain the recording system and look for a second source of measurements.", "Khác biệt giữa nhóm rủi ro có thể thách thức ý tưởng mất hoàn toàn ngẫu nhiên. Nó không chứng minh phần mất còn lại độc lập với điểm chưa thấy. Bạn trao đổi với người quản lý hệ thống ghi và tìm nguồn đo thứ hai."),
     h("What can you put in the blank?", "Có thể điền gì vào ô trống?"),
     p("For a daily status report you might fill missing scores with the observed group average. That keeps the group mean unchanged, but all the invented scores sit at the center and make the spread look smaller. Filling every blank with the overall mean can also erase genuine differences between groups.", "Với báo cáo trạng thái, bạn có thể điền điểm thiếu bằng trung bình nhóm quan sát. Trung bình nhóm giữ nguyên nhưng mọi điểm dựng đều nằm ở tâm khiến độ phân tán trông nhỏ hơn. Điền mọi ô bằng trung bình chung còn có thể xoá khác biệt thật giữa nhóm."),
@@ -79,7 +95,15 @@ draws 6.495 0.023
 sensitivity 6.766`, "python"),
     p("The first lines recreate the risk-dependent loss. The group calculation supplies one observed mean for each missing entry, and the loop prints the number of known values, mean and standard deviation for three versions. Compare the last two spreads with the complete reference.", "Dòng đầu tạo lại việc mất phụ thuộc rủi ro. Phép tính nhóm cấp trung bình quan sát cho mỗi ô thiếu, vòng lặp in số giá trị biết, trung bình và độ lệch chuẩn cho ba phiên bản. Bạn so hai độ phân tán cuối với mốc đầy đủ."),
     p("Each repetition starts from the incomplete scores and samples observed donors from the same risk group with replacement. The printed spread describes variation across these thirty fills only. This teaching exercise holds the donor pool fixed and does not supply a formal interval for the population mean.", "Mỗi lần bắt đầu từ điểm thiếu rồi rút giá trị quan sát cùng nhóm rủi ro có hoàn lại. Độ phân tán in ra chỉ mô tả biến động qua ba mươi lần điền. Bài minh hoạ giữ nguồn giá trị cố định và chưa cung cấp khoảng suy luận chính thức cho trung bình tổng thể."),
-    p("The last line adds one only where the original score was missing. This sensitivity check asks what happens if the missing cases systematically differ from the observed ones. A decision that changes under a small shift deserves more investigation.", "Dòng cuối cộng một chỉ ở nơi điểm gốc thiếu. Phép kiểm độ nhạy hỏi chuyện gì xảy ra nếu ca thiếu khác ca quan sát có hệ thống. Quyết định đổi theo dịch chuyển nhỏ đáng điều tra thêm."),
+    p("The last line adds one only where the original score was missing. This sensitivity check asks what happens if the missing cases systematically differ from the observed ones. A decision that changes under a small shift deserves more investigation. Check each dot against 6.5.", "Dòng cuối cộng một chỉ ở nơi điểm gốc thiếu. Phép kiểm độ nhạy hỏi chuyện gì xảy ra nếu ca thiếu khác ca quan sát có hệ thống. Quyết định đổi theo dịch chuyển nhỏ đáng điều tra thêm. Đối chiếu từng chấm với 6,5."),
+    hinh({ x: [5.9, 7], y: [0, 4], truc: ["Mean score", "Điểm trung bình", "", ""], ve: [
+      { doan: [[6.5, 0], [6.5, 4]], mau: "xam", net: "dut" },
+      { diem: [[6.12, 3]], chu: ["Observed", "Quan sát"], mau: "xanh" },
+      { diem: [[6.498, 2]], chu: ["Filled 6.498", "Đã điền 6,498"], mau: "xanh" },
+      { diem: [[6.766, 1]], chu: "+1", mau: "cam" }
+    ] },
+      "Sensitivity of the mean to imputation.", "Độ nhạy của trung bình khi điền điểm."),
+    p("The middle dot is just below 6.5 before rounding.", "Trước khi làm tròn, chấm giữa vẫn dưới 6,5."),
   ],
   tuKiem: [
     [["Can MCAR still reduce precision?", "MCAR vẫn có thể làm giảm độ chính xác không?"], ["Yes, fewer observations remain. Even unbiased sampling can leave you with a noisier estimate.", "Có, còn ít quan sát hơn. Dù lấy mẫu không lệch bạn vẫn có ước lượng nhiễu hơn."]],

@@ -1,11 +1,18 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The booking export now spans years and your laptop runs out of memory while loading it. The team needs a total by screen and a closer look at rare cases. You’ll solve the first problem with small intermediate results and the second with a sample whose selection chances you can explain.", "Bản xuất đặt phòng giờ trải qua nhiều năm và laptop hết bộ nhớ khi nạp. Đội cần tổng theo màn hình và xem kỹ trường hợp hiếm. Bạn sẽ giải bài đầu bằng kết quả trung gian nhỏ và bài sau bằng mẫu có cơ hội chọn giải thích được."],
   noiDung: [
     h("What needs to fit on the desk?", "Thứ gì cần vừa mặt bàn?"),
     p("If your desk holds only one of a hundred ticket boxes, open one, add its count to a running total and put it away. By the last box you need only the total from the previous ninety-nine. Reading a file larger than memory works on the same principle when the calculation can be summarized that way.", "Nếu phải đếm vé trong một trăm hộp mà bàn chỉ đủ chỗ cho một hộp, bạn sẽ mở từng hộp, cộng số vé vào tổng rồi cất hộp đi. Đến hộp thứ một trăm, bạn chỉ cần nhớ tổng đã đếm qua 99 hộp đầu. Khi đọc tệp lớn hơn RAM, ta cũng giữ lại đúng phần thông tin cần cho phép tính tiếp theo."),
-    p("Suppose one box contains two visits of ten minutes each and the next holds eight visits of twenty minutes each. Averaging the two box means gives fifteen minutes, as if the boxes contained equal numbers of tickets. The first contributes twenty minutes and the second 160, giving eighteen minutes across ten visits. That is why a batch calculation needs both sums and counts.", "Giả sử hộp đầu chứa hai lượt, mỗi lượt 10 phút, còn hộp sau chứa tám lượt, mỗi lượt 20 phút. Nếu cứ lấy trung bình hai hộp, bạn sẽ báo 15 phút, như thể hai hộp có cùng số vé. Thực ra hộp đầu góp 20 phút, hộp sau góp 160 phút, nên cả 10 lượt trung bình 18 phút. Đây là lý do khi đọc dữ liệu theo lô ta phải giữ cả tổng lẫn số lượt."),
+    p("Suppose one box contains two visits of ten minutes each and the next holds eight visits of twenty minutes each. Averaging the two box means gives fifteen minutes, as if the boxes contained equal numbers of tickets. The first contributes twenty minutes and the second 160, giving eighteen minutes across ten visits. That is why a batch calculation needs both sums and counts. Give each ticket one dot.", "Giả sử hộp đầu chứa hai lượt, mỗi lượt 10 phút, còn hộp sau chứa tám lượt, mỗi lượt 20 phút. Nếu cứ lấy trung bình hai hộp, bạn sẽ báo 15 phút, như thể hai hộp có cùng số vé. Thực ra hộp đầu góp 20 phút, hộp sau góp 160 phút, nên cả 10 lượt trung bình 18 phút. Đây là lý do khi đọc dữ liệu theo lô ta phải giữ cả tổng lẫn số lượt. Mỗi chấm đại diện một vé."),
+    hinh({ x: [8, 22], y: [0, 10], truc: ["Minutes", "Phút", "", ""], ve: [
+      { diem: [[10, 1], [10, 2], [20, 1], [20, 2], [20, 3], [20, 4], [20, 5], [20, 6], [20, 7], [20, 8]], mau: "xanh" },
+      { doan: [[15, 0], [15, 9]], mau: "xam", net: "dut", chu: "15" },
+      { doan: [[18, 0], [18, 9]], mau: "cam", chu: "18" }
+    ] },
+      "Illustration of weighting by ticket count.", "Minh hoạ cách tính theo số vé."),
+    p("Why does the mean lean toward twenty?", "Vì sao trung bình nghiêng về hai mươi?"),
     p("For a manual audit, save the selected identifiers as well as the random seed. A later export may reorder the same users, and you want to know which records the reviewer actually examined.", "Khi kiểm thủ công, bạn lưu mã đã chọn cùng hạt giống. Bản xuất sau có thể đổi thứ tự cùng người dùng, bạn cần biết người kiểm đã xem bản ghi nào."),
     soDo("A[Read a bounded batch] --> B[Keep mergeable summaries]\n  B --> C[Verify the final totals]", "A[Đọc lô giới hạn] --> B[Giữ tóm tắt cộng được]\n  B --> C[Kiểm tổng cuối]"),
     h("Practice with a deliberately small limit", "Luyện với giới hạn nhỏ có chủ đích"),
@@ -76,7 +83,17 @@ for field in ["booked_again", "hours_after"]:
       `{0: 4679, 1: 1321} 40
 booked_again 0.5 0.2202 0.2202
 hours_after 7.585 7.5066 8.1754`, "python"),
-    p("The returning group contains 1,321 people and we draw only twenty, so each selected record represents 1,321 divided by twenty, or 66.05 people. Each sampled nonreturner represents 4,679 divided by twenty. To estimate mean hours, multiply each duration by its weight, add the products and divide by the total population represented by the sample.", "Nhóm đặt lại có 1.321 người mà ta chỉ rút 20, nên mỗi người được chọn đại diện cho 1.321 chia 20, tức 66,05 người. Nhóm còn lại đông hơn nên mỗi người trong mẫu đại diện cho 4.679 chia 20. Muốn tính giờ trung bình, ta nhân giờ của từng người với trọng số ấy, cộng lại rồi chia cho tổng số người trong tổng thể mà mẫu đại diện."),
+    p("The returning group contains 1,321 people and we draw only twenty, so each selected record represents 1,321 divided by twenty, or 66.05 people. Each sampled nonreturner represents 4,679 divided by twenty. To estimate mean hours, multiply each duration by its weight, add the products and divide by the total population represented by the sample. Compare the weights of two sampled users.", "Nhóm đặt lại có 1.321 người mà ta chỉ rút 20, nên mỗi người được chọn đại diện cho 1.321 chia 20, tức 66,05 người. Nhóm còn lại đông hơn nên mỗi người trong mẫu đại diện cho 4.679 chia 20. Muốn tính giờ trung bình, ta nhân giờ của từng người với trọng số ấy, cộng lại rồi chia cho tổng số người trong tổng thể mà mẫu đại diện. So trọng số hai người trong mẫu."),
+    hinh({ x: [0, 2], y: [0, 299.456], soTruc: false, luoi: false, cao: 218, truc: ["", "", "People per sampled user", "Số người mỗi người trong mẫu đại diện"], ve: [
+      { cot: [[0.5, 66.05]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 87.1055], chu: ["66.05", "66,05"], mau: "den" },
+      { tai: [0.5, 283.0795], chu: ["Returned", "Đặt lại"], mau: "den" },
+      { cot: [[1.5, 233.95]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 255.0055], chu: ["233.95", "233,95"], mau: "den" },
+      { tai: [1.5, 283.0795], chu: ["Other", "Còn lại"], mau: "den" }
+    ] },
+      "Each group contributes twenty sampled users.", "Mỗi nhóm góp hai mươi người vào mẫu."),
+    p("Who represents more people?", "Ai đại diện nhiều người hơn?"),
     p("The booking share is exact after weighting because the groups were defined by that flag. The hours estimate still varies because the sampled people can differ from others within each group. On a large file you could count groups in one pass and maintain a random sample within each group in another.", "Tỷ lệ đặt lại chính xác sau gán trọng số vì nhóm được định nghĩa bằng chính cờ đó. Ước lượng giờ vẫn biến động vì người được chọn có thể khác người khác cùng nhóm. Với tệp lớn, bạn có thể đếm nhóm lượt đầu rồi giữ mẫu ngẫu nhiên trong từng nhóm ở lượt khác."),
     p("Start the comparison with the new screen. All three methods count 3,039 people and report 8.3346 hours on average. If only one changes next time, inspect its reading and filtering steps first.", "Khi đối chiếu kết quả, bạn có thể bắt đầu từ nhóm màn hình mới. Ba cách cùng đếm 3.039 người và đều cho trung bình 8,3346 giờ, nên nếu lần sau chỉ một cách báo số khác, ta biết cần xem lại bước đọc hoặc lọc của cách ấy."),
   ],

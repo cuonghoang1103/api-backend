@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["The LabFlow safety team asks for a list of users who may need help. A second request arrives from the same team asking whether a guidance session reduces errors. You can use the same training records for both conversations, but the evidence that makes a good forecast can leave the second question unresolved.",
@@ -16,8 +16,18 @@ export default bai({
       "Một lần thử dự đoán"),
     p("To predict a numerical score we can fit a regression, a rule that describes how the expected score changes with the inputs. Here we use a straight-line rule with an additive contribution from each input. We will deliberately compare a model that knows only about attendance with one that also knows experience and whether the work is risky.",
       "Để dự đoán điểm dạng số ta có thể khớp hồi quy, quy tắc mô tả điểm kỳ vọng thay đổi thế nào theo đầu vào. Ở đây ta dùng quy tắc tuyến tính với phần đóng góp cộng thêm từ từng đầu vào. Ta chủ động so mô hình chỉ biết việc tham dự với mô hình còn biết kinh nghiệm và công việc có rủi ro không."),
-    p("The Machine Learning lesson on " + link("machine-learning", "ml-6-1-linear-regression", "Linear regression", "Hồi quy tuyến tính")[0] + " goes deeper into prediction. Suppose your first prediction misses by one point and the second by three. Squaring gives one and nine, averaging gives five and taking the square root brings us back to about 2.24 points. That is root mean squared error, or RMSE, which gives a three-point miss much more weight than a one-point miss.",
-      "Bài " + link("machine-learning", "ml-6-1-linear-regression", "Linear regression", "Hồi quy tuyến tính")[1] + " của khoá Machine Learning đi sâu vào cách đánh giá dự đoán. Ở đây, giả sử bạn dự đoán sai một điểm cho người đầu và ba điểm cho người thứ hai. Bình phương hai sai số được một và chín, lấy trung bình được năm rồi lấy căn để trở về đơn vị điểm, khoảng 2,24. Đó là RMSE, cách đo khiến lần đoán trượt ba điểm có sức nặng hơn hẳn lần trượt một điểm."),
+    p("The Machine Learning lesson on " + link("machine-learning", "ml-6-1-linear-regression", "Linear regression", "Hồi quy tuyến tính")[0] + " goes deeper into prediction. Suppose your first prediction misses by one point and the second by three. Squaring gives one and nine, averaging gives five and taking the square root brings us back to about 2.24 points. That is root mean squared error, or RMSE, which gives a three-point miss much more weight than a one-point miss. Compare contributions from errors of one and three.",
+      "Bài " + link("machine-learning", "ml-6-1-linear-regression", "Linear regression", "Hồi quy tuyến tính")[1] + " của khoá Machine Learning đi sâu vào cách đánh giá dự đoán. Ở đây, giả sử bạn dự đoán sai một điểm cho người đầu và ba điểm cho người thứ hai. Bình phương hai sai số được một và chín, lấy trung bình được năm rồi lấy căn để trở về đơn vị điểm, khoảng 2,24. Đó là RMSE, cách đo khiến lần đoán trượt ba điểm có sức nặng hơn hẳn lần trượt một điểm. So phần đóng góp của sai số một và ba."),
+    hinh({ x: [0, 2], y: [0, 11.52], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Squared error (points²)", "Bình phương sai số (điểm²)"], ve: [
+      { cot: [[0.5, 1]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 1.81], chu: "1", mau: "den" },
+      { tai: [0.5, 10.89], chu: ["1 point", "1 điểm"], mau: "den" },
+      { cot: [[1.5, 9]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 9.81], chu: "9", mau: "den" },
+      { tai: [1.5, 10.89], chu: ["3 points", "3 điểm"], mau: "den" }
+    ] },
+      "Illustration of squaring before averaging.", "Minh hoạ bình phương trước khi lấy trung bình."),
+    p("Which error supplies nine tenths of the sum?", "Sai số nào góp chín phần mười tổng?"),
     chay(`import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import root_mean_squared_error
@@ -35,8 +45,18 @@ for columns in (["trained"], ["trained", "semesters", "risky_work"]):
 3 1.463 -0.999`, 'python'),
     p("After reading the file we hold out users whose identifiers are divisible by five, giving both models the same exam. The loop takes first one and then three columns as inputs <code>x</code>, with the error score as the target <code>y</code>. The <code>fit</code> line learns only from users outside the test group, then <code>predict</code> uses the held-out inputs. The print statement gives the number of columns, test RMSE and the coefficient of the first column, attendance.",
       "Sau khi đọc tệp, ta giữ riêng những người có mã chia hết cho năm để cả hai mô hình cùng thi trên một đề. Vòng lặp lấy lần lượt một rồi ba cột làm đầu vào <code>x</code>, còn <code>y</code> là điểm lỗi cần đoán. Dòng <code>fit</code> chỉ học từ những người ngoài nhóm kiểm tra, rồi <code>predict</code> mới dùng đầu vào của nhóm giữ riêng. Dòng in cho biết số cột, RMSE trên nhóm ấy và hệ số của cột đầu tiên, tức việc tham dự."),
-    p("With attendance alone the model misses by 2.568 points on this scale. Adding experience and risk brings the error down to 1.463 and moves the attendance coefficient from −2.188 to −0.999. Why did both numbers change? With only one clue to go on, the model folded differences between beginners and experienced users into the contrast between attendees and nonattendees.",
-      "Chỉ biết ai dự hướng dẫn thì mô hình sai tới 2,568 điểm theo thước đo này. Thêm kinh nghiệm và mức rủi ro, sai số giảm còn 1,463 điểm, còn hệ số tham dự từ −2,188 về −0,999. Tại sao hai con số cùng đổi? Trước kia chỉ có một cột để đoán, nên sự khác nhau giữa người mới và người nhiều kinh nghiệm cũng bị gộp vào chênh lệch giữa người dự và người vắng."),
+    p("With attendance alone the model misses by 2.568 points on this scale. Adding experience and risk brings the error down to 1.463 and moves the attendance coefficient from −2.188 to −0.999. Why did both numbers change? With only one clue to go on, the model folded differences between beginners and experienced users into the contrast between attendees and nonattendees. Compare errors on the same people.",
+      "Chỉ biết ai dự hướng dẫn thì mô hình sai tới 2,568 điểm theo thước đo này. Thêm kinh nghiệm và mức rủi ro, sai số giảm còn 1,463 điểm, còn hệ số tham dự từ −2,188 về −0,999. Tại sao hai con số cùng đổi? Trước kia chỉ có một cột để đoán, nên sự khác nhau giữa người mới và người nhiều kinh nghiệm cũng bị gộp vào chênh lệch giữa người dự và người vắng. So sai số trên cùng nhóm người."),
+    hinh({ x: [0, 2], y: [0, 3.28704], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Test RMSE (points)", "RMSE kiểm tra (điểm)"], ve: [
+      { cot: [[0.5, 2.568]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 2.79912], chu: ["2.568", "2,568"], mau: "den" },
+      { tai: [0.5, 3.10728], chu: ["1 input", "1 đầu vào"], mau: "den" },
+      { cot: [[1.5, 1.463]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 1.69412], chu: ["1.463", "1,463"], mau: "den" },
+      { tai: [1.5, 3.10728], chu: ["3 inputs", "3 đầu vào"], mau: "den" }
+    ] },
+      "Prediction error on held-out records.", "Sai số dự đoán trên hồ sơ giữ riêng."),
+    p("Does a shorter bar explain why people attend?", "Cột thấp hơn có giải thích được vì sao người ta đi học không?"),
     h("What would count as an explanation?",
       "Thế nào là một lời giải thích?"),
     p("The comparison in the richer model asks how much the mean error score differs between people with the same semesters and risk category but different attendance. This is a conditional association, meaning the comparison is made at fixed values of the recorded variables. It would take further assumptions to identify the change that would follow from sending a particular person to the session.",

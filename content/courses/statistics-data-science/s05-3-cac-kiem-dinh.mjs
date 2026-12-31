@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, bang, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["The LabFlow analyst gets three tickets in one afternoon. The first asks about hours on two screens, the second about repeat bookings and the third about differences across experience levels. You’ll decide which tests answer those questions and learn when the same column calls for a different test because the observations are paired.",
@@ -24,10 +24,31 @@ paired = (pairs[:, :, 1] - pairs[:, :, 0]).mean(axis=1)
 separate = (pairs[:, :, 1] - before).mean(axis=1)
 print("spread", round(paired.std(), 3), round(separate.std(), 3))`,
 `spread 0.221 0.473`, 'python'),
-    p("After reading both hour columns for new users, we draw 1,000 piles of 80 complete records. Suppose two users go from two to three hours and from nine to ten. Each gains an hour, but pairing ten with two gives an eight-hour gain while pairing three with nine gives a six-hour loss. The <code>before</code> line deliberately draws previous hours separately so you can see what happens when the pairing changes.",
-      "Đọc hai cột giờ của nhóm mới xong, ta rút 1.000 chồng, mỗi chồng có 80 hồ sơ trọn vẹn. Chẳng hạn có hai người dùng phòng từ 2 lên 3 giờ và từ 9 lên 10 giờ, thì mỗi người đều tăng một giờ. Nhưng nếu ghép nhầm 10 với 2, ta thấy tăng tới 8 giờ, còn 3 ghép với 9 lại thành giảm 6 giờ. Dòng <code>before</code> cố tình rút riêng số giờ trước để bạn thấy cách ghép khác nhau làm kết quả dao động ra sao."),
-    p("The <code>paired</code> line subtracts each person’s earlier hours from their later hours, while <code>separate</code> substitutes an independently drawn earlier value. The pile averages have a standard deviation of 0.221 hours with the pairs intact, compared with 0.473 hours when separated. A paired t-test asks whether the mean of those within-person differences is zero.",
-      "Dòng <code>paired</code> lấy giờ sau trừ giờ trước của cùng người, còn <code>separate</code> thay giờ trước bằng số rút riêng. Trung bình từng chồng dao động với độ lệch chuẩn 0,221 giờ khi giữ cặp, so với 0,473 giờ khi tách ra. Kiểm định t theo cặp dùng chính các hiệu trong từng người để hỏi liệu trung bình của chúng có bằng không."),
+    p("After reading both hour columns for new users, we draw 1,000 piles of 80 complete records. Suppose two users go from two to three hours and from nine to ten. Each gains an hour, but pairing ten with two gives an eight-hour gain while pairing three with nine gives a six-hour loss. The <code>before</code> line deliberately draws previous hours separately so you can see what happens when the pairing changes. Trace solid pairs before dashed mismatches.",
+      "Đọc hai cột giờ của nhóm mới xong, ta rút 1.000 chồng, mỗi chồng có 80 hồ sơ trọn vẹn. Chẳng hạn có hai người dùng phòng từ 2 lên 3 giờ và từ 9 lên 10 giờ, thì mỗi người đều tăng một giờ. Nhưng nếu ghép nhầm 10 với 2, ta thấy tăng tới 8 giờ, còn 3 ghép với 9 lại thành giảm 6 giờ. Dòng <code>before</code> cố tình rút riêng số giờ trước để bạn thấy cách ghép khác nhau làm kết quả dao động ra sao. Dò cặp đúng nét liền rồi cặp sai nét đứt."),
+    hinh({ x: [0, 3], y: [0, 13], truc: ["", "", "Hours", "Giờ"], ve: [
+      { tai: [1, 12], chu: ["Before", "Trước"], mau: "den" },
+      { tai: [2, 12], chu: ["After", "Sau"], mau: "den" },
+      { doan: [[1, 2], [2, 10]], mau: "xam", net: "dut" },
+      { doan: [[1, 9], [2, 3]], mau: "xam", net: "dut" },
+      { doan: [[1, 2], [2, 3]], mau: "xanh", day: 3 },
+      { doan: [[1, 9], [2, 10]], mau: "xanh", day: 3 },
+      { diem: [[1, 2], [1, 9], [2, 3], [2, 10]], mau: "xanh" }
+    ] },
+      "Illustration of two one-hour increases.", "Minh hoạ hai người cùng tăng một giờ."),
+    p("Which pairing invents a decrease?", "Cách ghép nào tạo ra mức giảm giả?"),
+    p("The <code>paired</code> line subtracts each person’s earlier hours from their later hours, while <code>separate</code> substitutes an independently drawn earlier value. The pile averages have a standard deviation of 0.221 hours with the pairs intact, compared with 0.473 hours when separated. A paired t-test asks whether the mean of those within-person differences is zero. Compare the two spreads.",
+      "Dòng <code>paired</code> lấy giờ sau trừ giờ trước của cùng người, còn <code>separate</code> thay giờ trước bằng số rút riêng. Trung bình từng chồng dao động với độ lệch chuẩn 0,221 giờ khi giữ cặp, so với 0,473 giờ khi tách ra. Kiểm định t theo cặp dùng chính các hiệu trong từng người để hỏi liệu trung bình của chúng có bằng không. So hai độ phân tán."),
+    hinh({ x: [0, 2], y: [0, 0.60544], soTruc: false, luoi: false, cao: 218, truc: ["", "", "SD (hours)", "Độ lệch chuẩn (giờ)"], ve: [
+      { cot: [[0.5, 0.221]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 0.26357], chu: ["0.221", "0,221"], mau: "den" },
+      { tai: [0.5, 0.57233], chu: ["Paired", "Giữ cặp"], mau: "den" },
+      { cot: [[1.5, 0.473]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 0.51557], chu: ["0.473", "0,473"], mau: "den" },
+      { tai: [1.5, 0.57233], chu: ["Separate", "Tách rời"], mau: "den" }
+    ] },
+      "Spread of mean changes over 1,000 samples.", "Độ phân tán của thay đổi trung bình qua 1.000 mẫu."),
+    p("What information did separation lose?", "Tách cặp làm mất thông tin gì?"),
     h("A guide for the three tickets",
       "Cách chọn cho ba yêu cầu"),
     p("For two independent groups and a numerical outcome, start with Welch’s t-test if the target is a difference in means. Suppose the new group uses the rooms steadily and the old group mixes occasional visitors with daily users. Welch uses each group’s own spread and size to estimate the standard error of the difference and choose the reference t distribution. That makes it a safer default than the pooled t-test, which assumes the same population variance in both groups.",
@@ -90,6 +111,11 @@ SD [1.75, 1.94, 2.03, 1.85, 1.86, 1.87]
 Welch ANOVA 765.3`, 'python'),
     p("The first two selections take later hours from each group, then <code>ttest_ind</code> uses <code>equal_var=False</code> for Welch’s test. For repeat bookings, <code>crosstab</code> puts the new group before the old and nonreturners before returners. We print expected counts and compare the chi-square results with continuity correction off and then on.",
       "Hai dòng đầu lấy giờ sau của từng nhóm rồi <code>ttest_ind</code> dùng <code>equal_var=False</code> để tính theo Welch. Với lượt đặt lại, <code>crosstab</code> xếp nhóm mới trước nhóm cũ, cột không đặt lại trước cột đặt lại. Ta in số đếm kỳ vọng và kết quả chi bình phương hai lần, lần đầu tắt hiệu chỉnh liên tục, lần sau bật lên để xem hai cách tính khác nhau bao nhiêu."),
+    p("Read the expected counts in the last column.", "Nhìn số người kỳ vọng ở cột cuối."),
+    bang([["Screen", "Màn hình"], ["No return", "Không đặt lại"], ["Rebooked", "Đặt lại"]],
+      [["New", "Mới"], ["2369.9", "2369,9"], ["<strong>669.1</strong>", "<strong>669,1</strong>"]],
+      [["Old", "Cũ"], ["2309.1", "2309,1"], ["<strong>651.9</strong>", "<strong>651,9</strong>"]]),
+    p("Which group exceeded expectation with 714 returns?", "Nhóm nào vượt kỳ vọng với 714 người đặt lại?"),
     p("In the training file each entry of <code>groups</code> holds the scores for one semester count. The <code>SD</code> line shows standard deviations from 1.75 to 2.03 points, then the loop compares means with classical ANOVA and ranks with Kruskal–Wallis. The last line compares means again using Welch ANOVA, allowing the groups to have different spreads.",
       "Sang tệp hướng dẫn, mỗi phần tử trong <code>groups</code> chứa điểm lỗi của người có cùng số học kỳ. Dòng <code>SD</code> cho độ lệch chuẩn từ 1,75 đến 2,03 điểm, rồi vòng lặp lần lượt so trung bình bằng ANOVA cổ điển và so hạng bằng Kruskal–Wallis. Dòng cuối lại so trung bình nhưng dùng Welch ANOVA, cho phép độ phân tán khác nhau giữa các nhóm."),
     h("Read the reference calculation",

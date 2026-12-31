@@ -1,4 +1,4 @@
-import { bai, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["A safety report ranks user 900 above user 100 and calls a room rated four stars twice as good as one rated two. Both columns contain integers, so the spreadsheet happily does the arithmetic. You’ll learn which operations the values support and how a time zone can move a booking into another day.", "Báo cáo an toàn xếp người dùng 900 cao hơn người 100 và gọi phòng bốn sao tốt gấp đôi phòng hai sao. Cả hai cột chứa số nguyên nên bảng tính cứ thế làm phép toán. Bạn sẽ học phép tính nào có nghĩa và vì sao múi giờ có thể đẩy lượt đặt sang ngày khác."],
@@ -14,7 +14,15 @@ export const lesson = bai({
     p("A ratio scale has a meaningful zero. Zero hours means no elapsed time, so two hours really are twice as long as one. Converting to minutes multiplies both numbers by sixty and preserves the ratio.", "Thang tỷ lệ (ratio) có mốc 0 mang nghĩa thực. Không giờ nghĩa là chưa có thời gian trôi qua nên hai giờ thực sự dài gấp đôi một giờ. Đổi sang phút nhân cả hai số với sáu mươi và giữ nguyên tỷ số."),
     bang([["Field", "Trường"], ["Scale", "Thang"], ["Useful operation", "Phép tính hữu ích"]], ["user_id", ["Nominal", "Định danh"], ["Count distinct people", "Đếm người riêng biệt"]], ["stars", ["Ordinal", "Thứ bậc"], ["Count ratings of four or above", "Đếm lượt từ bốn sao"]], [["Temperature in Celsius", "Nhiệt độ theo độ C"], ["Interval", "Khoảng"], ["Compare changes", "So mức thay đổi"]], ["hours_after", ["Ratio", "Tỷ lệ"], ["Compare durations", "So thời lượng"]]),
     h("Try changing the labels", "Thử đổi nhãn"),
-    p("Two rooms each receive three ratings. The first gets one, five and five, while the second gets three, four and four. A manager wants to use the mean to choose the better room, so let’s see how much the ranking depends on the assigned scores.", "Hai phòng mỗi phòng nhận ba lượt chấm. Phòng đầu được một, năm và năm, phòng sau được ba, bốn và bốn. Quản lý muốn dùng trung bình để chọn phòng tốt hơn nên ta thử xem thứ hạng phụ thuộc cách gán điểm đến đâu."),
+    p("Two rooms each receive three ratings. The first gets one, five and five, while the second gets three, four and four. A manager wants to use the mean to choose the better room, so let’s see how much the ranking depends on the assigned scores. Count dots at each star level.", "Hai phòng mỗi phòng nhận ba lượt chấm. Phòng đầu được một, năm và năm, phòng sau được ba, bốn và bốn. Quản lý muốn dùng trung bình để chọn phòng tốt hơn nên ta thử xem thứ hạng phụ thuộc cách gán điểm đến đâu. Đếm chấm ở từng mức sao."),
+    hinh({ x: [0.5, 5.5], y: [0, 3], truc: ["Stars", "Sao", "", ""], ve: [
+      { diem: [[1, 2], [5, 2], [5, 2.25]], mau: "xanh" },
+      { diem: [[3, 1], [4, 1], [4, 1.25]], mau: "cam" },
+      { tai: [2, 2], chu: ["Room A", "Phòng A"], mau: "den" },
+      { tai: [2, 1], chu: ["Room B", "Phòng B"], mau: "den" }
+    ] },
+      "Illustration with one dot per rating.", "Minh hoạ mỗi lượt chấm bằng một chấm."),
+    p("Which room has both extremes?", "Phòng nào có cả hai mức cực đoan?"),
     chay(`from statistics import mean, median
 
 rooms = [[1, 5, 5], [3, 4, 4]]
@@ -26,7 +34,23 @@ for scale in ([1, 2, 3, 4, 5], [1, 2, 3, 4, 10]):
 3.67 4 2
 7 5 2
 3.67 4 2`, "python"),
-    p("Both rooms collect eleven stars across three reviews, so dividing by three gives a tie. Now suppose the team awards ten points for a five-star review. The first room receives one plus ten plus ten, giving twenty-one points, while the second still has eleven. Nobody changed their opinion of a room. The ranking changed because we changed the scoring rule.", "Cả hai phòng đều nhận tổng cộng 11 sao từ ba lượt chấm, nên chia 11 cho 3 thì hoà. Nhưng nếu đội quyết định lượt năm sao được tính 10 điểm, phòng đầu có 1 cộng 10 cộng 10, tức 21 điểm, còn phòng sau vẫn có 11 điểm. Chẳng ai đổi ý về căn phòng của mình, vậy mà thứ hạng đã đổi chỉ vì ta thay cách tính."),
+    p("Both rooms collect eleven stars across three reviews, so dividing by three gives a tie. Now suppose the team awards ten points for a five-star review. The first room receives one plus ten plus ten, giving twenty-one points, while the second still has eleven. Nobody changed their opinion of a room. The ranking changed because we changed the scoring rule. Compare rules 1 and 2 within each room.", "Cả hai phòng đều nhận tổng cộng 11 sao từ ba lượt chấm, nên chia 11 cho 3 thì hoà. Nhưng nếu đội quyết định lượt năm sao được tính 10 điểm, phòng đầu có 1 cộng 10 cộng 10, tức 21 điểm, còn phòng sau vẫn có 11 điểm. Chẳng ai đổi ý về căn phòng của mình, vậy mà thứ hạng đã đổi chỉ vì ta thay cách tính. So luật gốc (1) với luật thưởng (2) từng phòng."),
+    hinh({ x: [0, 4], y: [0, 26.88], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Total points", "Tổng điểm"], ve: [
+      { cot: [[0.5, 11]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 12.89], chu: "11", mau: "den" },
+      { tai: [0.5, 25.41], chu: "A · 1", mau: "den" },
+      { cot: [[1.5, 21]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 22.89], chu: "21", mau: "den" },
+      { tai: [1.5, 25.41], chu: "A · 2", mau: "den" },
+      { cot: [[2.5, 11]], be: 0.56, mau: "tim" },
+      { tai: [2.5, 12.89], chu: "11", mau: "den" },
+      { tai: [2.5, 25.41], chu: "B · 1", mau: "den" },
+      { cot: [[3.5, 11]], be: 0.56, mau: "la" },
+      { tai: [3.5, 12.89], chu: "11", mau: "den" },
+      { tai: [3.5, 25.41], chu: "B · 2", mau: "den" }
+    ] },
+      "Illustration of rescoring the same votes.", "Minh hoạ chấm lại cùng các lá phiếu."),
+    p("Only A gets the bonus.", "Chỉ A được cộng điểm."),
     p("The loop uses each rating as a position in the scoring list, subtracting one because indexing starts at zero. It prints the mean under that scoring rule, then the middle original rating and the number of high ratings. The original means tie, but rewarding the top category more heavily breaks the tie.", "Vòng lặp dùng số sao làm vị trí trong danh sách điểm, trừ một vì chỉ số bắt đầu từ 0. Nó in trung bình theo luật chấm ấy rồi in mức giữa ban đầu và số lượt cao. Hai trung bình gốc bằng nhau nhưng thưởng thêm cho mức cao nhất làm hai phòng hết hoà."),
     p("A mean can still serve as a business score when the team explicitly agrees on a scoring rule. For a reader choosing a room, the single low rating may matter more than the two top ratings. Showing the counts lets that reader make a different choice.", "Trung bình vẫn dùng được làm điểm nghiệp vụ khi cả đội thống nhất rõ luật chấm. Với người chọn phòng, một lượt thấp có thể quan trọng hơn hai lượt cao nhất. Hiện số đếm cho người ấy cơ hội chọn khác."),
     h("What does one row represent?", "Một dòng đại diện cho gì?"),

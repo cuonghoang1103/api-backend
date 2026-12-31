@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["LabFlow’s safety team can reach everyone who still opens the booking page. Their survey says most people are confident using the equipment, yet the help desk remembers several people who gave up entirely. You’ll reconstruct the path from an eligible user to a visible record and measure what disappears along the way.", "Đội an toàn LabFlow liên hệ được mọi người còn mở trang đặt phòng. Khảo sát cho thấy đa số tự tin dùng thiết bị, nhưng bộ phận hỗ trợ nhớ vài người đã bỏ cuộc hẳn. Bạn sẽ dựng lại đường đi từ người đủ điều kiện tới bản ghi nhìn thấy và đo phần biến mất dọc đường."],
@@ -34,7 +34,22 @@ for name, frame in [("roster", d), ("log", visible)]:
 log 2036 5.019
 50 5.041 0.246
 500 5.023 0.072`, "python"),
-    p("Within the log, increasing the sample from 50 to 500 cuts the standard deviation of sample means from 0.246 to 0.072. Repeated draws now agree more closely, but they still center near five points while the full roster averages 6.533. More invitations cannot bring back the 964 people already excluded.", "Nhìn riêng nhật ký, khi tăng cỡ mẫu từ 50 lên 500, độ lệch chuẩn của các trung bình mẫu giảm từ 0,246 xuống 0,072. Nghĩa là các lần rút cho kết quả sát nhau hơn, nhưng vẫn quanh 5 điểm trong khi cả danh sách có trung bình 6,533. Tăng số người hỏi không đưa được 964 người đã biến mất trở lại."),
+    p("Within the log, increasing the sample from 50 to 500 cuts the standard deviation of sample means from 0.246 to 0.072. Repeated draws now agree more closely, but they still center near five points while the full roster averages 6.533. More invitations cannot bring back the 964 people already excluded. Compare each span with the roster mean at the dashed line.", "Nhìn riêng nhật ký, khi tăng cỡ mẫu từ 50 lên 500, độ lệch chuẩn của các trung bình mẫu giảm từ 0,246 xuống 0,072. Nghĩa là các lần rút cho kết quả sát nhau hơn, nhưng vẫn quanh 5 điểm trong khi cả danh sách có trung bình 6,533. Tăng số người hỏi không đưa được 964 người đã biến mất trở lại. So mỗi đoạn với nét đứt chỉ trung bình cả danh sách."),
+    hinh({ x: [4.5, 7], y: [0.45, 2.55], cao: 237, truc: ["Mean score", "Điểm trung bình", "", ""], ve: [
+      { doan: [[6.533, 0.45], [6.533, 2.35]], mau: "xam", net: "dut" },
+      { doan: [[4.795, 2], [5.287, 2]], mau: "xanh", day: 4 },
+      { doan: [[4.795, 1.92], [4.795, 2.08]], mau: "xanh" },
+      { doan: [[5.287, 1.92], [5.287, 2.08]], mau: "xanh" },
+      { tai: [5.041, 2.26], chu: "n = 50", mau: "xanh" },
+      { diem: [[5.041, 2]], mau: "xanh" },
+      { doan: [[4.951, 1], [5.095, 1]], mau: "cam", day: 4 },
+      { doan: [[4.951, 0.92], [4.951, 1.08]], mau: "cam" },
+      { doan: [[5.095, 0.92], [5.095, 1.08]], mau: "cam" },
+      { tai: [5.023, 1.26], chu: "n = 500", mau: "cam" },
+      { diem: [[5.023, 1]], mau: "cam" }
+    ] },
+      "Log samples, mean ± one standard deviation of sample means.", "Các mẫu từ log, trung bình ± một độ lệch chuẩn của các trung bình mẫu."),
+    p("Does narrowing close the gap?", "Đoạn ngắn lại có xoá được độ lệch không?"),
     loi("A team doubles the number of invitations sent to active users because the result looks uncertain. The extra responses can reduce random variation while leaving former users completely absent. Ask for a roster from before anyone dropped out.", "Đội tăng gấp đôi lời mời gửi người còn hoạt động vì kết quả có vẻ bất định. Phản hồi thêm có thể giảm biến động ngẫu nhiên trong khi người đã bỏ vẫn vắng hẳn. Bạn xin danh sách có từ trước khi ai bỏ cuộc."),
     p("A useful way to explain the gap is to put yourself in the place of someone with a high score. Under the simulated rule, that person has no chance of appearing in the log. Giving each visible person a larger weight can change the importance of the records you have, but it cannot recover the missing scores from a group with no representation.", "Cách dễ giải thích khoảng cách là đặt mình vào vị trí người có điểm cao. Theo luật mô phỏng, người đó không có cơ hội xuất hiện trong log. Tăng trọng số mỗi người nhìn thấy có thể đổi tầm quan trọng của bản ghi hiện có nhưng không khôi phục được điểm thiếu từ nhóm vắng mặt hoàn toàn."),
     p("What could you say if the roster showed the missing count but nobody knew their scores? You could report the visible average and the fraction of the roster it covers. If the scoring system had a known upper limit, you could also calculate a range by assigning every missing case the lowest possible score and then the highest possible score.", "Nếu danh sách cho biết số người thiếu nhưng không ai biết điểm của họ thì bạn nói được gì? Bạn báo trung bình nhìn thấy và phần danh sách được bao phủ. Nếu hệ thống chấm có giới hạn trên đã biết, bạn còn tính được một khoảng bằng cách gán mọi ca thiếu điểm thấp nhất rồi điểm cao nhất có thể."),
@@ -64,7 +79,20 @@ print("unreachable", len(d) - len(log))`,
 2036 0.557
 1176 0.781
 unreachable 964`, "python"),
-    p("The random draw supplies one number between zero and one for each visible person. Attendees respond below 0.8 and others below 0.3, so response bias here favors attendees. Each printed mean is the fraction who attended within the corresponding list.", "Lượt rút cho mỗi người nhìn thấy một số từ 0 đến 1. Người đã học trả lời khi số dưới 0,8, người khác dưới 0,3 nên thiên lệch phản hồi ở đây nghiêng về người đã học. Mỗi trung bình in ra là phần đã học trong danh sách tương ứng."),
+    p("The random draw supplies one number between zero and one for each visible person. Attendees respond below 0.8 and others below 0.3, so response bias here favors attendees. Each printed mean is the fraction who attended within the corresponding list. Follow the share across stages.", "Lượt rút cho mỗi người nhìn thấy một số từ 0 đến 1. Người đã học trả lời khi số dưới 0,8, người khác dưới 0,3 nên thiên lệch phản hồi ở đây nghiêng về người đã học. Mỗi trung bình in ra là phần đã học trong danh sách tương ứng. Theo dõi tỷ lệ qua từng bước."),
+    hinh({ x: [0, 3], y: [0, 99.968], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Attended (%)", "Đã học (%)"], ve: [
+      { cot: [[0.5, 44.6]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 51.629], chu: ["44.6", "44,6"], mau: "den" },
+      { tai: [0.5, 94.501], chu: ["Roster", "Danh sách"], mau: "den" },
+      { cot: [[1.5, 55.7]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 62.729], chu: ["55.7", "55,7"], mau: "den" },
+      { tai: [1.5, 94.501], chu: ["Log", "Nhật ký"], mau: "den" },
+      { cot: [[2.5, 78.1]], be: 0.56, mau: "tim" },
+      { tai: [2.5, 85.129], chu: ["78.1", "78,1"], mau: "den" },
+      { tai: [2.5, 94.501], chu: ["Replies", "Trả lời"], mau: "den" }
+    ] },
+      "Attendance among those still visible.", "Tỷ lệ đã học trong số người còn thấy."),
+    p("Who disappears faster?", "Nhóm nào biến mất nhanh hơn?"),
     p("The final subtraction works because the roster exists independently of the log. In practice you might compare accounts created with first visits, then follow up with a random subset of missing users through an approved contact channel. Even that follow-up can miss people, so record its coverage separately.", "Phép trừ cuối làm được vì danh sách gốc tồn tại độc lập với log. Thực tế bạn có thể so tài khoản tạo mới với lượt đầu rồi liên hệ một mẫu ngẫu nhiên người bị thiếu qua kênh được phép. Ngay bước ấy vẫn có thể bỏ sót nên bạn ghi riêng mức bao phủ."),
     p("Start with everyone who attempted a booking and look for identifiers missing from the return log. In this simulation you can identify exactly 964 people who disappeared before the survey.", "Một cách kiểm rất cụ thể là lấy danh sách người bắt đầu đặt phòng rồi tìm những mã không xuất hiện trong nhật ký quay lại. Với bộ mô phỏng, bạn biết chính xác 964 người bị bỏ sót."),
   ],

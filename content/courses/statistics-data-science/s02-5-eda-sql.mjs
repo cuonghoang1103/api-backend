@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, mau, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, mau, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The operations lead wants to know whether bookings are rising or whether Friday simply looked busy. Your colleague has a database query and you have a daily file. You’ll agree on the boundaries of a histogram and a seven-day average, then reproduce both with DuckDB.", "Trưởng vận hành hỏi lượt đặt đang tăng hay thứ Sáu tình cờ đông. Đồng nghiệp có truy vấn cơ sở dữ liệu còn bạn có tệp theo ngày. Hai người sẽ thống nhất biên histogram và trung bình bảy ngày rồi bạn dựng lại cả hai bằng DuckDB."],
@@ -33,7 +33,12 @@ print(rows, sum(n for _, n in rows))`,
       `[(-1, 0), (0, 1), (29, 1), (30, 2), (149, 5), (150, 6)]
 [(1, 10), (2, 114), (3, 224), (4, 130), (5, 2)] 480`, "python"),
     p("The connection lives in the current Python process. The copy writes the CSV rows to a derived file, and the expression handles the two outside cases before rounding down the quotient for ordinary values. Adding one moves the first interval from zero to one.", "Kết nối sống trong tiến trình Python hiện tại. Lệnh copy ghi dòng CSV sang tệp dẫn xuất, biểu thức xử lý hai trường hợp ngoài trước khi làm tròn xuống thương số cho giá trị thường. Cộng một chuyển khoảng đầu từ 0 sang một."),
-    p("The first query tests the edges using six invented counts. The second reads the Parquet file and returns one row per occupied interval. The final sum should recover all 480 days, and an empty interval would need an explicit zero if you wanted to display it.", "Truy vấn đầu kiểm biên với sáu số đếm giả. Truy vấn sau đọc Parquet và trả mỗi khoảng có dữ liệu một dòng. Tổng cuối phải khôi phục đủ 480 ngày, khoảng trống cần số 0 rõ ràng nếu muốn hiển thị."),
+    p("The first query tests the edges using six invented counts. The second reads the Parquet file and returns one row per occupied interval. The final sum should recover all 480 days, and an empty interval would need an explicit zero if you wanted to display it. Locate the tallest bin.", "Truy vấn đầu kiểm biên với sáu số đếm giả. Truy vấn sau đọc Parquet và trả mỗi khoảng có dữ liệu một dòng. Tổng cuối phải khôi phục đủ 480 ngày, khoảng trống cần số 0 rõ ràng nếu muốn hiển thị. Tìm cột cao nhất."),
+    hinh({ x: [0, 150], y: [0, 257.6], truc: ["Bookings", "Lượt đặt", "Days", "Ngày"], ve: [
+      { cot: [[15.0, 10], [45.0, 114], [75.0, 224], [105.0, 130], [135.0, 2]], be: 30, mau: "xanh" }
+    ] },
+      "The five SQL buckets, each thirty bookings wide.", "Năm khoảng SQL, mỗi khoảng rộng ba mươi lượt."),
+    p("Does 90 belong to the tallest bin?", "90 có thuộc cột cao nhất không?"),
     h("A window that travels with each day", "Cửa sổ đi theo từng ngày"),
     p("Suppose Monday has 60 bookings, Tuesday 90 and Wednesday 120. For one average, add the counts to get 270 and divide by three to get 90. If the lead wants to see what changed between Tuesday and Wednesday, keep each day and add a running calculation beside it so the original counts remain available.", "Chẳng hạn thứ Hai có 60 lượt, thứ Ba 90 và thứ Tư 120. Nếu chỉ muốn biết ba ngày trung bình bao nhiêu, bạn cộng được 270 rồi chia ba, ra 90. Nhưng nếu trưởng nhóm cần xem nhu cầu đã đổi thế nào từ thứ Ba sang thứ Tư, ta phải giữ từng dòng và gắn thêm trung bình tính tới ngày đó."),
     p("A grouped average would collapse a week into one row. A window function keeps each day and looks at neighboring rows to calculate an extra value. Imagine sliding a ruler over seven calendar squares and writing the average on the last square each time.", "Trung bình theo nhóm sẽ gộp tuần thành một dòng. Hàm cửa sổ giữ từng ngày và nhìn các dòng lân cận để tính giá trị thêm. Bạn hình dung trượt thước qua bảy ô lịch rồi viết trung bình vào ô cuối mỗi lần."),
@@ -77,7 +82,14 @@ assert [r[2] for r in rows] == d.bookings.rolling(7).mean().round(2).tolist()[-3
       `[58.75, 79.0, 90.0]
 [('2026-12-24', 96, 89.86), ('2026-12-23', 107, 90.71), ('2026-12-22', 104, 90.57)]`, "python"),
     p("The date check demands a one-day gap between adjacent rows. The continuous quantile function interpolates between observations when necessary, and the first assertion checks the same three positions in pandas. The query then orders days and includes the current row plus six preceding ones.", "Phép kiểm ngày đòi khoảng cách một ngày giữa dòng kề. Hàm phân vị liên tục nội suy giữa quan sát khi cần, phép kiểm đầu so cùng ba vị trí trong pandas. Truy vấn sau sắp ngày rồi lấy dòng hiện tại cùng sáu dòng trước."),
-    p("The outer query selects the latest three dates only after calculating the averages. The last check reverses the pandas values to match descending SQL order. The last average includes the final date and its six calendar predecessors.", "Truy vấn ngoài chọn ba ngày muộn nhất sau khi tính trung bình. Phép kiểm cuối đảo giá trị pandas cho khớp thứ tự SQL giảm dần. Trung bình cuối gồm ngày cuối và sáu ngày lịch trước nó."),
+    p("The outer query selects the latest three dates only after calculating the averages. The last check reverses the pandas values to match descending SQL order. The last average includes the final date and its six calendar predecessors. Compare the last dot with the dashed mean.", "Truy vấn ngoài chọn ba ngày muộn nhất sau khi tính trung bình. Phép kiểm cuối đảo giá trị pandas cho khớp thứ tự SQL giảm dần. Trung bình cuối gồm ngày cuối và sáu ngày lịch trước nó. So chấm cuối với trung bình nét đứt."),
+    hinh({ x: [17, 25], y: [30, 120], truc: ["December 2026", "Tháng 12/2026", "Bookings", "Lượt đặt"], ve: [
+      { gay: [[18, 95], [19, 72], [20, 57], [21, 98], [22, 104], [23, 107], [24, 96]], mau: "xanh" },
+      { diem: [[18, 95], [19, 72], [20, 57], [21, 98], [22, 104], [23, 107], [24, 96]], mau: "xanh" },
+      { doan: [[18, 89.86], [24, 89.86]], mau: "cam", net: "dut", chu: ["89.86", "89,86"], lech: [95, -8] }
+    ] },
+      "Seven days behind the final SQL average.", "Bảy ngày tạo nên trung bình SQL cuối."),
+    p("Which days pull it down?", "Ngày nào kéo trung bình xuống?"),
   ],
   tuKiem: [
     [["Why check the exact upper boundary?", "Vì sao kiểm đúng biên trên?"], ["The upper endpoint belongs to overflow. Counting it in the final bin would change the histogram.", "Đầu trên thuộc nhóm vượt biên. Đếm vào khoảng cuối sẽ đổi histogram."]],

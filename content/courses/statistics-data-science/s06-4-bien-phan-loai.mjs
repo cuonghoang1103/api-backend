@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["The LabFlow team wants to know whether guidance helps equally across different kinds of work. A colleague puts a separate column for every category into a regression and gets a confusing table. You’ll choose a reference category, read a difference between differences and investigate why a coefficient can change sign when another variable appears.",
@@ -34,8 +34,14 @@ dtype: float64
 3.513`, 'python'),
     p("The first line groups error scores by semester count and gives six means ranging from 9.59 to 3.58. Writing <code>C(semesters)</code> tells the model to treat each count as a category, use zero semesters as the baseline and create five indicators. For example, the column for five semesters is one for someone with exactly five semesters and zero otherwise. This is a dummy variable.",
       "Dòng đầu gom điểm lỗi theo số học kỳ, cho sáu trung bình từ 9,59 đến 3,58. Khi viết <code>C(semesters)</code>, ta bảo máy coi mỗi mức là một nhóm riêng, lấy nhóm chưa có học kỳ nào làm mốc rồi tạo năm cột chỉ báo. Chẳng hạn cột cho học kỳ thứ năm bằng một nếu người đó đã dùng phòng đúng năm học kỳ, còn lại bằng không. Cột như thế gọi là biến giả (dummy variable)."),
-    p("Read down the coefficients and subtract 6.014 on the last row from 9.590 on the first to get 3.576 for five semesters. Without <code>C</code> the model must use the same decline for every extra semester, giving 3.513 instead. The final lines pass the same one-person pandas table to both models so we can check the arithmetic.",
-      "Đọc bảng hệ số, bạn lấy 9,590 ở dòng đầu rồi trừ 6,014 ở dòng cuối, được 3,576 cho nhóm năm học kỳ. Nếu bỏ chữ <code>C</code> thì máy phải dùng cùng một mức giảm cho mỗi học kỳ thêm vào, nên dự đoán còn 3,513. Hai dòng cuối đưa cùng một bảng pandas chỉ có một người vào cả hai mô hình để mình kiểm tra phép tính ấy."),
+    p("Read down the coefficients and subtract 6.014 on the last row from 9.590 on the first to get 3.576 for five semesters. Without <code>C</code> the model must use the same decline for every extra semester, giving 3.513 instead. The final lines pass the same one-person pandas table to both models so we can check the arithmetic. Compare dots to the straight fit.",
+      "Đọc bảng hệ số, bạn lấy 9,590 ở dòng đầu rồi trừ 6,014 ở dòng cuối, được 3,576 cho nhóm năm học kỳ. Nếu bỏ chữ <code>C</code> thì máy phải dùng cùng một mức giảm cho mỗi học kỳ thêm vào, nên dự đoán còn 3,513. Hai dòng cuối đưa cùng một bảng pandas chỉ có một người vào cả hai mô hình để mình kiểm tra phép tính ấy. So từng chấm với đường hồi quy."),
+    hinh({ x: [-0.5, 5.5], y: [2, 11], truc: ["Semesters", "Học kỳ", "Error score", "Điểm lỗi"], ve: [
+      { doan: [[0, 9.52], [5, 3.513]], mau: "cam" },
+      { diem: [[0, 9.59], [1, 8.27], [2, 7.07], [3, 5.96], [4, 4.64], [5, 3.58]], mau: "xanh" }
+    ] },
+      "Six group means versus a constant slope.", "Sáu trung bình nhóm so với đường có độ dốc cố định."),
+    p("Must the line hit every dot?", "Đường phải đi qua mọi chấm không?"),
     p("If you include an intercept and one indicator for every group, the indicators always sum to one. You could add a point to the intercept and subtract one from every group coefficient without changing any fitted score. Omitting the reference indicator gives the model a unique way to express these differences.",
       "Nếu đưa hệ số chặn và một chỉ báo cho mọi nhóm thì các chỉ báo luôn cộng thành một. Bạn có thể cộng một điểm vào hệ số chặn rồi trừ một ở mọi hệ số nhóm mà không đổi điểm khớp nào. Bỏ chỉ báo nhóm tham chiếu cho mô hình một cách duy nhất để biểu diễn các hiệu ấy."),
     h("When a difference depends on the group",
@@ -98,8 +104,28 @@ VIF 299.9`, 'python'),
       "Để thử chuyện đổi dấu, ta tạo một cột điểm giả định, cộng 1,5 điểm cho mỗi người dự rồi in số học kỳ trung bình theo nhóm. Vòng lặp so hệ số khi chỉ biết việc tham dự với khi biết thêm kinh nghiệm và rủi ro. Cuối cùng ta tạo bản sao có nhiễu, lấy bảng đầu vào <code>exog</code> gồm hệ số chặn, học kỳ và bản sao, nên chỉ số 2 chọn đúng cột thứ ba để tính VIF."),
     h("Read the sign change in the right order",
       "Đọc sự đổi dấu theo đúng thứ tự"),
-    p("For ordinary work the fitted score for attendees is 0.974 points lower, compared with 1.083 points lower for risky work. The difference between those contrasts is about −0.108 points, but its own interval runs from −0.345 to 0.129 and includes zero. We have insufficient evidence that guidance works differently across the two work types, and the generating rule includes no such interaction.",
-      "Với việc thường, người dự có điểm khớp thấp hơn 0,974 điểm, còn với việc rủi ro thì thấp hơn 1,083 điểm. Hiệu giữa hai mức chênh lệch vào khoảng −0,108 điểm, nhưng khoảng cho chính hiệu ấy chạy từ −0,345 đến 0,129, qua cả số không. Vậy chưa đủ bằng chứng rằng buổi hướng dẫn có tác dụng khác nhau giữa hai loại việc, và trong quy luật sinh dữ liệu cũng không có phần tương tác này."),
+    p("For ordinary work the fitted score for attendees is 0.974 points lower, compared with 1.083 points lower for risky work. The difference between those contrasts is about −0.108 points, but its own interval runs from −0.345 to 0.129 and includes zero. We have insufficient evidence that guidance works differently across the two work types, and the generating rule includes no such interaction. Check the bottom interval against zero.",
+      "Với việc thường, người dự có điểm khớp thấp hơn 0,974 điểm, còn với việc rủi ro thì thấp hơn 1,083 điểm. Hiệu giữa hai mức chênh lệch vào khoảng −0,108 điểm, nhưng khoảng cho chính hiệu ấy chạy từ −0,345 đến 0,129, qua cả số không. Vậy chưa đủ bằng chứng rằng buổi hướng dẫn có tác dụng khác nhau giữa hai loại việc, và trong quy luật sinh dữ liệu cũng không có phần tương tác này. So khoảng cuối với số không."),
+    hinh({ x: [-1.5, 0.5], y: [0.45, 3.55], cao: 293, truc: ["Score difference", "Chênh lệch điểm", "", ""], ve: [
+      { doan: [[0, 0.45], [0, 3.35]], mau: "xam", net: "dut" },
+      { doan: [[-1.109, 3], [-0.84, 3]], mau: "xanh", day: 4 },
+      { doan: [[-1.109, 2.92], [-1.109, 3.08]], mau: "xanh" },
+      { doan: [[-0.84, 2.92], [-0.84, 3.08]], mau: "xanh" },
+      { tai: [-0.9745, 3.26], chu: ["Routine", "Việc thường"], mau: "xanh" },
+      { diem: [[-0.974, 3]], mau: "xanh" },
+      { doan: [[-1.288, 2], [-0.878, 2]], mau: "cam", day: 4 },
+      { doan: [[-1.288, 1.92], [-1.288, 2.08]], mau: "cam" },
+      { doan: [[-0.878, 1.92], [-0.878, 2.08]], mau: "cam" },
+      { tai: [-1.083, 2.26], chu: ["Risky", "Rủi ro"], mau: "cam" },
+      { diem: [[-1.083, 2]], mau: "cam" },
+      { doan: [[-0.345, 1], [0.129, 1]], mau: "tim", day: 4 },
+      { doan: [[-0.345, 0.92], [-0.345, 1.08]], mau: "tim" },
+      { doan: [[0.129, 0.92], [0.129, 1.08]], mau: "tim" },
+      { tai: [-0.108, 1.26], chu: ["Interaction", "Tương tác"], mau: "tim" },
+      { diem: [[-0.108, 1]], mau: "tim" }
+    ] },
+      "Attendance differences and their difference.", "Hai chênh lệch tham dự và hiệu giữa chúng."),
+    p("Which interval crosses zero?", "Khoảng nào đi qua số không?"),
     p("The next line gives a clue to the reversal in the hypothetical score. Nonattendees have fewer than two semesters on average, while attendees have more than three. Since experience is associated with much lower error scores, the experienced group can look better overall even after we add a penalty to every attendee’s score.",
       "Dòng tiếp cho manh mối về đảo dấu ở điểm giả định. Người vắng có trung bình dưới hai học kỳ còn người dự có hơn ba. Vì kinh nghiệm liên hệ với điểm lỗi thấp hơn nhiều, nhóm giàu kinh nghiệm có thể trông tốt hơn chung cuộc ngay cả sau khi ta cộng điểm phạt cho mọi người dự."),
     p("Once the model compares people with the same experience and risk, the hypothetical attendance coefficient becomes positive. We deliberately created this outcome to make the reversal visible, and the actual error score still has a negative attendance coefficient in both models. A report should label the hypothetical calculation so nobody mistakes it for an observed effect.",

@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["Room 2 at LabFlow averages four stars, which sounds promising until you learn that just five visitors voted. How far might that average move if five different people rated the room tomorrow? We’ll try resampling the forty reviews of room 6 first, then return to room 2 to see what happens when the sample is tiny.",
@@ -8,8 +8,17 @@ export default bai({
       "Hộp chỉ chứa các phiếu đã nhận"),
     p("Imagine that a visitor handed you a card with five stars and another handed you three. If you put both cards in a box and draw two without returning the first, you always get an average of four. That procedure gives you no way to explore the possibility that both visitors might have given five stars.",
       "Bạn hình dung một khách đưa thẻ năm sao còn khách khác đưa thẻ ba sao. Bỏ cả hai vào hộp rồi rút hai lần mà không trả lại thẻ đầu thì bạn luôn được trung bình bốn. Cách ấy không cho bạn khảo sát khả năng cả hai khách cùng chấm năm sao."),
-    p("Return the first card before drawing again and now you can get three, four or five as the average. The middle result has two routes because either card can come first. This is the idea behind the bootstrap, introduced by Bradley Efron in 1979. It uses the observed sample as a stand-in for the population. For the original argument, consult Efron’s paper, whose title and year are the details checked here.",
-      "Bạn trả lại thẻ đầu trước khi rút tiếp thì trung bình có thể là ba, bốn hoặc năm. Kết quả ở giữa có hai cách xuất hiện vì thẻ nào cũng có thể được rút trước. Đó là ý tưởng của bootstrap, cách dùng mẫu đang có thay cho tổng thể mà Bradley Efron giới thiệu năm 1979. Nếu cần xem lập luận gốc, bạn tìm bài về bootstrap của Efron trong phần nguồn, vì ở đây mình mới đối chiếu tên bài và năm công bố."),
+    p("Return the first card before drawing again and now you can get three, four or five as the average. The middle result has two routes because either card can come first. This is the idea behind the bootstrap, introduced by Bradley Efron in 1979. It uses the observed sample as a stand-in for the population. For the original argument, consult Efron’s paper, whose title and year are the details checked here. Count paths to each mean.",
+      "Bạn trả lại thẻ đầu trước khi rút tiếp thì trung bình có thể là ba, bốn hoặc năm. Kết quả ở giữa có hai cách xuất hiện vì thẻ nào cũng có thể được rút trước. Đó là ý tưởng của bootstrap, cách dùng mẫu đang có thay cho tổng thể mà Bradley Efron giới thiệu năm 1979. Nếu cần xem lập luận gốc, bạn tìm bài về bootstrap của Efron trong phần nguồn, vì ở đây mình mới đối chiếu tên bài và năm công bố. Đếm cách rút cho từng trung bình."),
+    hinh({ x: [2, 6], y: [0, 3], truc: ["Mean stars", "Sao trung bình", "Ordered draws", "Số cách rút có thứ tự"], ve: [
+      { cot: [[3, 1], [4, 2], [5, 1]], be: 0.6, mau: "xanh" },
+      { tai: [3, 1.3], chu: "3 + 3", mau: "den" },
+      { tai: [4, 2.35], chu: "3 + 5", mau: "den" },
+      { tai: [4, 1.6], chu: "5 + 3", mau: "den" },
+      { tai: [5, 1.3], chu: "5 + 5", mau: "den" }
+    ] },
+      "Illustration with two cards and replacement.", "Minh hoạ rút hai thẻ có hoàn lại."),
+    p("Why is the middle bar twice as tall?", "Vì sao cột giữa cao gấp đôi?"),
     p("For the real exercise we use ratings.csv from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + " and keep one room at a time. Each resample contains as many cards as the original group, and we record its mean before starting again. A visitor can appear several times in one resample while another visitor may be absent entirely.",
       "Với bài thực hành ta dùng ratings.csv trong bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + " và xét từng phòng một. Mỗi mẫu rút lại có số thẻ bằng nhóm gốc, ta ghi trung bình rồi mới bắt đầu lượt khác. Một khách có thể xuất hiện nhiều lần trong một mẫu còn khách khác có thể vắng hẳn."),
     soDo("A[Observed cards] --> B[Draw with replacement]; B --> C[Save a mean]; C --> D[Read the tails]",
@@ -45,8 +54,23 @@ BCa [3.45 4.05]`, 'python'),
       "Điều gì đổi khi một phiếu có sức nặng lớn?"),
     p("Suppose most visitors give five stars and a single visitor gives one. A resample that leaves that visitor out will hit the ceiling, while several copies of the low score can pull the mean down. You can see why equal cuts at the two tails might behave differently when the estimate sits near a boundary.",
       "Giả sử hầu hết khách chấm năm sao và một người chỉ chấm một. Mẫu rút lại bỏ qua người ấy sẽ chạm trần, còn vài bản sao của điểm thấp có thể kéo trung bình xuống. Bạn thấy vì sao việc cắt đều hai đuôi có thể cho kết quả khác khi ước lượng ở sát biên."),
-    p("For room 6 the percentile interval begins at 3.475 and BCa begins at 3.45, while both end at 4.05. Why did the lower endpoint move? The bias-corrected and accelerated method looks at where the original mean falls among the resampled means, then leaves each review out in turn to see whether some change the estimate much more than others. It uses both clues to choose the cutoffs instead of always trimming 2.5% from each tail.",
-      "Với phòng 6, khoảng phân vị bắt đầu ở 3,475 còn BCa bắt đầu ở 3,45, dù cả hai cùng kết thúc ở 4,05. Vì sao đầu dưới dịch đi? Cách hiệu chỉnh độ chệch và gia tốc (BCa) nhìn xem trung bình gốc nằm ở đâu giữa các trung bình rút lại, rồi lần lượt bỏ từng phiếu để xem có phiếu nào làm ước lượng đổi mạnh hơn hẳn các phiếu khác. Từ hai thông tin ấy, nó chọn lại các mốc cắt thay vì luôn lấy 2,5% ở mỗi đuôi."),
+    p("For room 6 the percentile interval begins at 3.475 and BCa begins at 3.45, while both end at 4.05. Why did the lower endpoint move? The bias-corrected and accelerated method looks at where the original mean falls among the resampled means, then leaves each review out in turn to see whether some change the estimate much more than others. It uses both clues to choose the cutoffs instead of always trimming 2.5% from each tail. Compare the left ends.",
+      "Với phòng 6, khoảng phân vị bắt đầu ở 3,475 còn BCa bắt đầu ở 3,45, dù cả hai cùng kết thúc ở 4,05. Vì sao đầu dưới dịch đi? Cách hiệu chỉnh độ chệch và gia tốc (BCa) nhìn xem trung bình gốc nằm ở đâu giữa các trung bình rút lại, rồi lần lượt bỏ từng phiếu để xem có phiếu nào làm ước lượng đổi mạnh hơn hẳn các phiếu khác. Từ hai thông tin ấy, nó chọn lại các mốc cắt thay vì luôn lấy 2,5% ở mỗi đuôi. So hai đầu trái."),
+    hinh({ x: [3.3, 4.2], y: [0.45, 2.55], cao: 237, truc: ["Stars", "Sao", "", ""], ve: [
+      { doan: [[4, 0.45], [4, 2.35]], mau: "xam", net: "dut" },
+      { doan: [[3.475, 2], [4.05, 2]], mau: "xanh", day: 4 },
+      { doan: [[3.475, 1.92], [3.475, 2.08]], mau: "xanh" },
+      { doan: [[4.05, 1.92], [4.05, 2.08]], mau: "xanh" },
+      { tai: [3.7625, 2.26], chu: ["Percentile", "Phân vị"], mau: "xanh" },
+      { diem: [[3.775, 2]], mau: "xanh" },
+      { doan: [[3.45, 1], [4.05, 1]], mau: "cam", day: 4 },
+      { doan: [[3.45, 0.92], [3.45, 1.08]], mau: "cam" },
+      { doan: [[4.05, 0.92], [4.05, 1.08]], mau: "cam" },
+      { tai: [3.75, 1.26], chu: "BCa", mau: "cam" },
+      { diem: [[3.775, 1]], mau: "cam" }
+    ] },
+      "Room 6 intervals around the observed mean.", "Khoảng của phòng 6 quanh trung bình quan sát."),
+    p("Do both cross four stars?", "Cả hai có đi qua bốn sao không?"),
     p("The leave-one-out calculation is called the jackknife. For a mean it gives you an easy way to discover whether one card is doing most of the work. If all the cards show five stars, every resample and every leave-one-out mean is five, so the adjustment can become undefined and the percentile interval collapses to a point.",
       "Phép tính lần lượt bỏ một quan sát gọi là jackknife. Với trung bình, đó là cách dễ phát hiện một thẻ đang chi phối kết quả đến đâu. Nếu mọi thẻ đều ghi năm sao thì mọi mẫu rút lại và mọi trung bình khi bỏ một thẻ đều bằng năm, nên phần hiệu chỉnh có thể không xác định và khoảng phân vị co thành một điểm."),
     h("What the endpoints tell the operations lead",

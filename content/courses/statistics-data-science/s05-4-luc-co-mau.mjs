@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["The LabFlow team can recruit a few hundred people for a pilot or wait for several thousand. The designer expects an improvement of about twenty minutes per user and asks how many people would make a fair test. You’ll turn a practical target into a sample size and see why a successful small pilot can exaggerate the benefit.",
@@ -28,8 +28,18 @@ for n in (150, 2000):
 2000 0.961 0.358`, 'python'),
     p("The first line measures variation between people using last month’s standard deviation of hours. Starting with seed 55, we run 1,500 experiments with 150 people per group and then repeat with 2,000 per group. Both groups draw from normal distributions with the same spread, but the old mean is eight hours and the new mean is 8.35. Since we set the variances equal, we use a two-sided pooled t-test on each row.",
       "Dòng đầu lấy độ lệch chuẩn số giờ tháng trước làm thước đo mức khác nhau giữa người dùng. Từ hạt giống 55, ta tạo 1.500 thí nghiệm với 150 người mỗi nhóm, rồi làm lại với 2.000 người mỗi nhóm. Hai nhóm đều rút từ phân phối chuẩn có cùng độ lệch chuẩn, nhưng trung bình nhóm cũ là 8 giờ còn nhóm mới là 8,35 giờ. Vì đã đặt phương sai hai nhóm bằng nhau, ta dùng kiểm định t gộp hai phía trên từng hàng."),
-    p("The <code>found</code> line flags runs with p-values at most 0.05. Only 17.6% of the small trials pass, and looking only at those gives an average gain of 0.827 hours, more than twice the gain we built in. With 2,000 people per group the detection rate rises to 96.1% and the selected trials average 0.358 hours, much closer to the true gain.",
-      "Dòng <code>found</code> đánh dấu các lần có p-value không quá 0,05. Trong 1.500 lần thử nhỏ chỉ 17,6% vượt qua phép kiểm, và nếu chỉ xem các lần ấy thì mức tăng trung bình lên tận 0,827 giờ, hơn gấp đôi mức ta đã cài. Ở cỡ 2.000 người mỗi nhóm, tỷ lệ phát hiện lên 96,1% và trung bình các lần được chọn chỉ còn 0,358 giờ, gần mức thật hơn nhiều."),
+    p("The <code>found</code> line flags runs with p-values at most 0.05. Only 17.6% of the small trials pass, and looking only at those gives an average gain of 0.827 hours, more than twice the gain we built in. With 2,000 people per group the detection rate rises to 96.1% and the selected trials average 0.358 hours, much closer to the true gain. Compare detection rates.",
+      "Dòng <code>found</code> đánh dấu các lần có p-value không quá 0,05. Trong 1.500 lần thử nhỏ chỉ 17,6% vượt qua phép kiểm, và nếu chỉ xem các lần ấy thì mức tăng trung bình lên tận 0,827 giờ, hơn gấp đôi mức ta đã cài. Ở cỡ 2.000 người mỗi nhóm, tỷ lệ phát hiện lên 96,1% và trung bình các lần được chọn chỉ còn 0,358 giờ, gần mức thật hơn nhiều. So tỷ lệ phát hiện."),
+    hinh({ x: [0, 2], y: [0, 123.008], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Detected (%)", "Phát hiện (%)"], ve: [
+      { cot: [[0.5, 17.6]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 26.249], chu: ["17.6", "17,6"], mau: "den" },
+      { tai: [0.5, 116.281], chu: "n = 150", mau: "den" },
+      { cot: [[1.5, 96.1]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 104.749], chu: ["96.1", "96,1"], mau: "den" },
+      { tai: [1.5, 116.281], chu: "n = 2000", mau: "den" }
+    ] },
+      "1,500 simulated trials per group size.", "1.500 thí nghiệm mô phỏng mỗi cỡ nhóm."),
+    p("Which design usually misses the increase?", "Thiết kế nào thường bỏ lỡ mức tăng?"),
     h("What power means before the experiment",
       "Lực kiểm định có nghĩa gì trước thí nghiệm?"),
     p("Suppose eight out of ten trials detect a genuine gain of 0.35 hours. That leaves two misses. Statistical power is the probability that the planned test rejects the null at that particular alternative. Call the miss probability β, pronounced beta, and power is one minus β, here one minus 0.2, or 0.8. A larger effect is usually easier to detect with the same number of people, so a power figure needs a target attached to it.",
@@ -86,8 +96,18 @@ invitations 2545`, 'python'),
       "Vòng lặp lần lượt thử mức tăng 0,35 giờ, mức bằng nửa và tình huống số giờ dao động mạnh hơn 20%. Mỗi lần, <code>solve_power</code> nhận hiệu ứng đã chia cho độ lệch chuẩn, mức ý nghĩa 0,05 và lực 0,8. Vì <code>ratio=1</code> nghĩa là chia đều, ta làm tròn lên số người nhóm đầu bằng <code>ceil</code> rồi nhân đôi để có tổng. Dòng <code>power</code> tính ngược lại xem cỡ nguyên ấy đạt lực bao nhiêu."),
     h("Read the recruitment request back to the team",
       "Đọc lại yêu cầu tuyển người cho cả nhóm"),
-    p("The first plan calls for 1,145 people in each arm, giving a total of 2,290. With a target half as large, the plan grows to more than nine thousand people. A manager who can recruit only three thousand people now has a concrete choice between accepting lower sensitivity to small changes and finding a way to measure the outcome more precisely.",
-      "Kế hoạch đầu cần 1.145 người mỗi nhóm, tổng cộng 2.290. Khi mục tiêu giảm một nửa, kế hoạch tăng lên hơn chín nghìn người. Quản lý chỉ tuyển được ba nghìn người giờ có lựa chọn cụ thể giữa chấp nhận độ nhạy thấp hơn với thay đổi nhỏ và tìm cách đo kết quả chính xác hơn."),
+    p("The first plan calls for 1,145 people in each arm, giving a total of 2,290. With a target half as large, the plan grows to more than nine thousand people. A manager who can recruit only three thousand people now has a concrete choice between accepting lower sensitivity to small changes and finding a way to measure the outcome more precisely. Read the totals for equal variability.",
+      "Kế hoạch đầu cần 1.145 người mỗi nhóm, tổng cộng 2.290. Khi mục tiêu giảm một nửa, kế hoạch tăng lên hơn chín nghìn người. Quản lý chỉ tuyển được ba nghìn người giờ có lựa chọn cụ thể giữa chấp nhận độ nhạy thấp hơn với thay đổi nhỏ và tìm cách đo kết quả chính xác hơn. So hai tổng khi độ phân tán giữ nguyên."),
+    hinh({ x: [0, 2], y: [0, 11717.12], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Total people needed", "Tổng số người cần"], ve: [
+      { cot: [[0.5, 2290]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 3113.86], chu: "2290", mau: "den" },
+      { tai: [0.5, 11076.34], chu: ["0.35 h", "0,35 giờ"], mau: "den" },
+      { cot: [[1.5, 9154]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 9977.86], chu: "9154", mau: "den" },
+      { tai: [1.5, 11076.34], chu: ["0.175 h", "0,175 giờ"], mau: "den" }
+    ] },
+      "Recruitment for 80% power.", "Số người cần cho lực 80%."),
+    p("What does halving the target cost?", "Giảm nửa mục tiêu cần thêm bao nhiêu người?"),
     p("If only nine out of ten invitees provide usable data, divide 2,290 by 0.9 and round up to 2,545 invitations. For equal groups from the outset, invite 2,546. This covers the shortfall in numbers, but if people who encounter errors are more likely to leave, the remaining group may look unusually successful.",
       "Nếu cứ mời mười người thì chỉ chín người có kết quả dùng được, số cần mời là 2.290 chia 0,9, được hơn 2.544 người nên phải làm tròn lên thành 2.545. Nếu cần chia đều ngay từ lúc mời thì lấy 2.546 người. Cách bù này chỉ giải quyết chuyện thiếu số lượng, còn nếu người gặp lỗi hay bỏ cuộc hơn thì nhóm còn lại có thể cho kết quả quá đẹp."),
     p("For repeat bookings the target becomes three extra returns per hundred people, from 20 to 23. The final lines use <code>proportion_effectsize</code> to put the two proportions on a common scale and <code>NormalIndPower</code> for independent groups. At 80% power and a 5% significance level we need about 2,941 people per group, well above the 1,145 planned for hours.",

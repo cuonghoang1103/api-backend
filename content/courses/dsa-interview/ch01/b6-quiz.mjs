@@ -62,13 +62,13 @@ export default {
       },
       {
         question: 'What does this print in Node?\nconsole.log([10, 9, 1].sort())|||Đoạn này in ra gì trong Node?\nconsole.log([10, 9, 1].sort())',
-        options: ['[1, 9, 10]', '[1, 10, 9]', '[10, 9, 1]', 'TypeError: a comparator is required|||TypeError: cần truyền comparator'],
+        options: ['[1, 9, 10]', '[1, 10, 9]', '[10, 9, 1]', 'TypeError: a comparator is required|||TypeError vì thiếu hàm so sánh'],
         correctIndex: 1, points: 1,
         explanation: 'EN: Without a comparator, Array.prototype.sort converts elements to strings and compares them as text: "1" < "10" < "9". Our run printed [1,10,9]. The fix for numbers is .sort((a, b) => a - b). There is no error — that is what makes the bug survive small tests like [3, 1, 2].|||VI: Không có comparator, Array.prototype.sort đổi phần tử thành chuỗi rồi so như văn bản: "1" < "10" < "9". Chạy thật in ra [1,10,9]. Cách sửa cho số là .sort((a, b) => a - b). Không có lỗi nào văng ra — chính vì vậy lỗi sống sót qua các test nhỏ như [3, 1, 2].',
       },
       {
         question: 'Java:\nInteger[] xs = {2_000_000_000, -2_000_000_000, 0};\nArrays.sort(xs, (p, q) -> p - q);\nSystem.out.println(Arrays.toString(xs));\nWhat is printed?|||Java:\nInteger[] xs = {2_000_000_000, -2_000_000_000, 0};\nArrays.sort(xs, (p, q) -> p - q);\nSystem.out.println(Arrays.toString(xs));\nIn ra gì?',
-        options: ['[-2000000000, 0, 2000000000]', '[2000000000, 0, -2000000000]', 'ArithmeticException: integer overflow', '[2000000000, -2000000000, 0]'],
+        options: ['[-2000000000, 0, 2000000000]', '[2000000000, 0, -2000000000]', 'ArithmeticException: integer overflow|||ArithmeticException do tràn số', '[2000000000, -2000000000, 0]'],
         correctIndex: 3, points: 1,
         explanation: 'EN: 2,000,000,000 − (−2,000,000,000) overflows int and wraps to −294,967,296, so the comparator claims the big number is smaller; the order it produces is simply wrong — our run printed [2000000000, -2000000000, 0]. int subtraction never throws (only Math.subtractExact does). Use Integer.compare(p, q) — LC 452 is built to catch exactly this.|||VI: 2.000.000.000 − (−2.000.000.000) tràn int và quay vòng thành −294.967.296, nên comparator khẳng định số lớn là nhỏ hơn; thứ tự nó tạo ra đơn giản là sai — chạy thật in ra [2000000000, -2000000000, 0]. Phép trừ int không bao giờ ném lỗi (chỉ Math.subtractExact mới ném). Dùng Integer.compare(p, q) — đề LC 452 được dựng ra để bắt đúng lỗi này.',
       },
@@ -77,7 +77,7 @@ export default {
         options: [
           'The comparator should have compared names with localeCompare|||Comparator lẽ ra phải so tên bằng localeCompare',
           'JavaScript’s Array.prototype.sort is not stable|||Array.prototype.sort của JavaScript không ổn định',
-          'Selection sort is not stable: swapping An (index 0) with Chi (index 2) moved An past Bao|||Selection sort không ổn định: đổi chỗ An (chỉ số 0) với Chi (chỉ số 2) đẩy An vượt qua Bao',
+          'Swapping An with Chi moved An past Bao|||Đổi chỗ với Chi khiến An đứng sau Bao',
           'Equal scores end up in random order with every sorting algorithm|||Với mọi thuật toán sắp xếp, các điểm bằng nhau đều ra thứ tự ngẫu nhiên',
         ],
         correctIndex: 2, points: 1,
@@ -102,7 +102,7 @@ export default {
       },
       {
         question: 'What does this print in Node?\nconsole.log(2 ** 31 | 0)|||Đoạn này in ra gì trong Node?\nconsole.log(2 ** 31 | 0)',
-        options: ['2147483648', '-2147483648', '0', '2147483647'],
+        options: ['+2147483648|||+2147483648', '-2147483648', '0', '2147483647'],
         correctIndex: 1, points: 1,
         explanation: 'EN: Every bitwise operator in JavaScript first converts its operands to 32-bit SIGNED integers. 2³¹ does not fit; its bit pattern is a 1 followed by 31 zeros, which in two’s complement is −2³¹. Our run printed -2147483648. To keep unsigned 32-bit values use >>> 0 (−1 >>> 0 printed 4294967295) — the trick this website’s CIDR check (src/utils/cidr.ts) relies on.|||VI: Mọi toán tử bit trong JavaScript đều đổi toán hạng thành số nguyên 32 bit CÓ DẤU trước. 2³¹ không vừa; mẫu bit của nó là một số 1 theo sau 31 số 0, mà trong bù hai đó là −2³¹. Chạy thật in ra -2147483648. Muốn giữ giá trị 32 bit không dấu thì dùng >>> 0 (−1 >>> 0 in ra 4294967295) — đúng mẹo mà phần kiểm CIDR của trang này (src/utils/cidr.ts) dựa vào.',
       },
@@ -118,7 +118,7 @@ export default {
           'The values themselves are small, so they can be used as array indices|||Bản thân các giá trị nhỏ, nên dùng được làm chỉ số mảng',
           'A hash map keeps its keys ordered by how often they were inserted|||Hash map giữ các khoá theo thứ tự số lần được chèn',
           'A heap of size k sorts the counts in O(n) time|||Một heap cỡ k sắp các số đếm trong O(n)',
-          'Each count is an integer between 1 and n, so the count can be an array index|||Mỗi số đếm là số nguyên từ 1 tới n, nên chính số đếm làm được chỉ số mảng',
+          'Each count is between 1 and n, so the count can be used as an array index|||Mỗi tần suất nằm trong khoảng 1 đến n nên có thể dùng chính tần suất làm chỉ số',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: bucket[c] holds the values seen exactly c times, and c is always in 1..n — so n + 1 buckets suffice and no comparison is needed. The values can be huge or negative, so they cannot be indices. A Map keeps insertion order, not frequency order. A heap of size k gives O(n log k), a good alternative but not O(n).|||VI: bucket[c] chứa các giá trị xuất hiện đúng c lần, và c luôn nằm trong 1..n — nên n + 1 xô là đủ và không cần phép so sánh nào. Các giá trị có thể rất lớn hoặc âm, nên không làm chỉ số được. Map giữ thứ tự chèn, không phải thứ tự tần suất. Heap cỡ k cho O(n log k), một phương án tốt nhưng không phải O(n).',

@@ -50,7 +50,7 @@ export default {
         question: `An OA problem: read 10⁶ numbers, print the running sum after each. Your Java solution is O(n) and correct, but the largest test is Time Limit Exceeded (limit 4 s). It uses Scanner and System.out.println inside the loop. What is the best first fix?|||Một bài OA: đọc 10⁶ số, in tổng dồn sau mỗi số. Lời giải Java của bạn O(n) và đúng, nhưng test lớn nhất bị quá giờ (giới hạn 4 giây). Bạn dùng Scanner và System.out.println trong vòng lặp. Cách sửa đầu tiên tốt nhất là gì?`,
         options: [
           'Look for an O(log n) algorithm — O(n) must be too slow for 10⁶|||Tìm thuật toán O(log n) — O(n) chắc chắn quá chậm với 10⁶',
-          'Read with BufferedReader + StringTokenizer and print through one PrintWriter flushed at the end|||Đọc bằng BufferedReader + StringTokenizer và in qua một PrintWriter flush ở cuối',
+          'Buffer both input and output|||Dùng bộ đệm cho cả đầu vào lẫn đầu ra',
           'Increase the stack size with -Xss so the JVM runs faster|||Tăng kích thước stack bằng -Xss để JVM chạy nhanh hơn',
           'Store the sums in int instead of long to save time|||Lưu tổng bằng int thay vì long để đỡ tốn thời gian',
         ],
@@ -62,7 +62,7 @@ export default {
         options: [
           'sum=12 max=5 — Number() trims the spaces and the CR|||sum=12 max=5 — Number() tự bỏ dấu cách và CR',
           'A TypeError crash on the empty token|||Sập với TypeError ở token rỗng',
-          'sum=7 max=4 — the empty token became 0 and pushed the 5 out of the first n|||sum=7 max=4 — token rỗng thành 0 và đẩy số 5 ra khỏi n phần tử đầu',
+          'sum=7 max=4 — the empty token became 0|||sum=7 max=4 vì chuỗi rỗng thành 0',
           'sum=NaN max=NaN — every token is invalid because of the CR|||sum=NaN max=NaN — mọi token đều hỏng vì có CR',
         ],
         correctIndex: 2, points: 1,
@@ -91,9 +91,9 @@ export default {
         explanation: 'EN: The windows are [0,−4] = −4 and [−4,4] = 0. The fast version returned −4, the first window — exactly the off-by-one "s < n − k" that skips the last start. The brute force sums every window from scratch and is trusted by construction. In the real run the bug disagreed on 398 of 2,000 random tests; the fixed version on 0.|||VI: Các cửa sổ là [0,−4] = −4 và [−4,4] = 0. Bản nhanh trả −4, tức cửa sổ đầu — đúng lỗi lệch một "s < n − k" bỏ sót điểm bắt đầu cuối cùng. Bản vét cạn cộng lại từng cửa sổ từ đầu và đáng tin theo cách xây dựng. Lần chạy thật: bản lỗi lệch 398 trên 2.000 test ngẫu nhiên; bản đã sửa lệch 0.',
       },
       {
-        question: 'Your fixed-window solution returns 9 on the sample [2,1,5,1,3,2], k = 3 (correct). You suspect the loop bound s < n − k. Which ONE extra test exposes it?|||Lời giải cửa sổ cố định của bạn trả 9 với ví dụ mẫu [2,1,5,1,3,2], k = 3 (đúng). Bạn nghi điều kiện vòng lặp s < n − k. Test thêm nào (MỘT test) làm lộ lỗi?',
+        question: 'Assume the first window is already counted and the loop tests later starts s < n − k. Which input exposes the bug in the maximum sum?|||Giả sử đã tính cửa sổ đầu, vòng lặp xét các điểm bắt đầu tiếp theo s < n − k. Đầu vào nào làm lộ lỗi tính tổng lớn nhất?',
         options: [
-          '[1,2,3], k = 2 — the best window is the last one|||[1,2,3], k = 2 — cửa sổ tốt nhất là cửa sổ cuối',
+          '[1,2,3], k = 2 — best at the end|||[1,2,3], k = 2 — cuối là tốt nhất',
           '[5,5,5,5], k = 2 — all equal|||[5,5,5,5], k = 2 — toàn bằng nhau',
           '[4,-1,2], k = 3 — a single window|||[4,-1,2], k = 3 — chỉ có một cửa sổ',
           '[7], k = 1 — one element|||[7], k = 1 — một phần tử',
@@ -106,7 +106,7 @@ export default {
         options: [
           '"I have not seen this problem before and I don’t know the trick. Could you just tell me the approach so we can move on?"|||"Em chưa gặp bài này và không biết mẹo. Anh/chị nói luôn hướng giải để mình làm tiếp được không ạ?"',
           '"Sorry, I am a bit stuck here. Could you give me a hint about what to do next?"|||"Xin lỗi, em hơi bị kẹt ở đây. Anh/chị gợi ý giúp em nên làm gì tiếp được không ạ?"',
-          '"Each answer is a left product times a right product, but recomputing them is O(n²). Am I on the right track, or is there a structure I should reuse?"|||"Mỗi đáp án là tích trái nhân tích phải, nhưng tính lại chúng tốn O(n²). Em đi đúng hướng chưa, hay có cấu trúc nào em nên dùng lại?"',
+          '"I keep recomputing the left and right products. What could I reuse?"|||"Em cứ tính lại tích hai phía. Có thể dùng lại phần nào ạ?"',
           'Say nothing and keep thinking for as long as it takes, because any hint request is recorded as a minus on the scoring sheet|||Không nói gì, cứ nghĩ tiếp bao lâu cũng được, vì xin gợi ý nào cũng bị ghi điểm trừ trên phiếu chấm',
         ],
         correctIndex: 2, points: 1,
@@ -126,16 +126,16 @@ export default {
       {
         question: 'Java binary search: lo = 2,000,000,000 and hi = 2,100,000,000, both int. What does (lo + hi) / 2 print?|||Tìm kiếm nhị phân Java: lo = 2.000.000.000 và hi = 2.100.000.000, đều là int. (lo + hi) / 2 in ra gì?',
         options: [
-          '2050000000|||2050000000',
+          '2050000000 — the average fits in int|||2050000000 vì trung bình vừa kiểu int',
           '4100000000 — Java promotes the sum to long automatically|||4100000000 — Java tự nâng tổng lên long',
           'An ArithmeticException for overflow|||ArithmeticException vì tràn số',
-          '-97483648 — the sum wraps around past 2³¹ − 1|||-97483648 — tổng tràn qua 2³¹ − 1 và quay vòng',
+          '-97483648 — int overflow|||−97483648 do tràn int',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: 4.1·10⁹ does not fit in an int (max ≈ 2.147·10⁹); Java int arithmetic wraps silently, and the real run printed −97483648. lo + (hi − lo) / 2 and (lo + hi) >>> 1 both print 2050000000. Java never throws on int overflow (only Math.addExact does), and it does not promote to long by itself.|||VI: 4,1·10⁹ không vừa int (tối đa ≈ 2,147·10⁹); phép tính int của Java tràn và quay vòng âm thầm, lần chạy thật in −97483648. lo + (hi − lo) / 2 và (lo + hi) >>> 1 đều in 2050000000. Java không bao giờ ném lỗi khi int tràn (chỉ Math.addExact mới ném), và không tự nâng lên long.',
       },
       {
-        question: 'A 90-minute OA with three problems. At minute 60, problems 1 and 3 pass all tests; for problem 2 you have a correct O(n²) brute force but your O(n log n) idea still fails the samples. What should you do now?|||Bài OA 90 phút, ba bài. Phút thứ 60, bài 1 và 3 đã qua hết test; bài 2 bạn có bản vét cạn O(n²) đúng nhưng ý tưởng O(n log n) vẫn sai cả ví dụ mẫu. Giờ nên làm gì?',
+        question: 'An OA awards partial credit per test and keeps the last submission. At minute 60 of 90, problems 1 and 3 pass. For problem 2, brute force works but the faster version fails samples. What should you do?|||Bài OA tính điểm theo test và giữ lần nộp cuối. Phút 60 trong 90 phút, bài 1 và 3 đã qua. Bài 2 có bản vét cạn đúng nhưng bản nhanh sai ví dụ. Bạn nên làm gì?',
         options: [
           'Submit the brute force now for partial credit, then keep working on the fast version, resubmitting only if it passes|||Nộp ngay bản vét cạn để ăn điểm từng phần, rồi làm tiếp bản nhanh, chỉ nộp lại nếu nó qua',
           'Keep debugging the fast version and submit only when it is finished, so the brute force does not lower the score|||Gỡ lỗi tiếp bản nhanh và chỉ nộp khi xong, để bản vét cạn không kéo điểm xuống',

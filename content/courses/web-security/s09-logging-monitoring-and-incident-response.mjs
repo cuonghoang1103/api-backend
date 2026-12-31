@@ -7801,7 +7801,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (9.1): rest destructuring removes only the top-level password; mfa.otpCode stays nested, email is personal data, and req.url carries the query string with the key. Use an allowlist first and redaction as the safety net. B tempts because JSON feels 'safe', but JSON.stringify only escapes characters; it hides nothing.|||VI: C đúng (9.1): cú pháp ...safe chỉ bóc password ở tầng ngoài cùng; mfa.otpCode vẫn nằm lồng bên trong, email là dữ liệu cá nhân, còn req.url mang cả chuỗi sau dấu ? chứa khoá. Dùng danh sách cho phép trước, che đệ quy làm lưới đỡ. B hấp dẫn vì JSON nghe có vẻ an toàn, nhưng JSON.stringify chỉ thoát ký tự, không giấu gì."
+            "explanation": "EN: rest destructuring removes only the top-level password; mfa.otpCode stays nested, email is personal data, and req.url carries the query string with the key. Use an allowlist first and redaction as the safety net.|||VI: cú pháp ...safe chỉ bóc password ở tầng ngoài cùng; mfa.otpCode vẫn nằm lồng bên trong, email là dữ liệu cá nhân, còn req.url mang cả chuỗi sau dấu ? chứa khoá. Dùng danh sách cho phép trước, che đệ quy làm lưới đỡ."
           },
           {
             "question": "An Express API is reachable directly from the Internet (no proxy). It does: const requestId = req.headers['x-request-id'] || crypto.randomUUID(). A reviewer rejects the line. What is the right fix?|||Một API Express nhận request thẳng từ Internet (không qua proxy). Mã viết: const requestId = req.headers['x-request-id'] || crypto.randomUUID(). Người review không duyệt dòng này. Cách sửa đúng là gì?",
@@ -7813,7 +7813,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (9.1): with a direct client, the attacker can send the same ID thousands of times or a very long string and ruin tracing. Behind nginx, overwrite it with proxy_set_header X-Request-Id $request_id; a browser trace ID goes in a separate, regex-checked header (X-Client-Trace-Id). C tempts, but AsyncLocalStorage only carries a value through async calls; it does not validate it.|||VI: A đúng (9.1): client gọi thẳng thì kẻ xấu gửi cùng một mã hàng nghìn lần hoặc chuỗi rất dài, làm nát việc lần vết. Sau nginx thì ghi đè bằng proxy_set_header X-Request-Id $request_id; mã theo dõi từ trình duyệt đi header riêng (X-Client-Trace-Id) và kiểm bằng regex. C hấp dẫn, nhưng AsyncLocalStorage chỉ mang giá trị đi qua các hàm bất đồng bộ, không kiểm nó."
+            "explanation": "EN: with a direct client, the attacker can send the same ID thousands of times or a very long string and ruin tracing. Behind nginx, overwrite it with proxy_set_header X-Request-Id $request_id; a browser trace ID goes in a separate, regex-checked header (X-Client-Trace-Id).|||VI: client gọi thẳng thì kẻ xấu gửi cùng một mã hàng nghìn lần hoặc chuỗi rất dài, làm nát việc lần vết. Sau nginx thì ghi đè bằng proxy_set_header X-Request-Id $request_id; mã theo dõi từ trình duyệt đi header riêng (X-Client-Trace-Id) và kiểm bằng regex."
           },
           {
             "question": "Within one minute, one trusted IP gets 401 on 40 different accounts, exactly once per account. 'Lock after 5 failures' never fires. Which detection rule catches this?|||Trong một phút, một IP (lấy từ nguồn tin cậy) nhận 401 trên 40 tài khoản khác nhau, mỗi tài khoản đúng một lần. Luật 'khoá sau 5 lần sai' không hề kích hoạt. Luật phát hiện nào bắt được?",
@@ -7825,7 +7825,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (9.2): this is the password-spraying shape, one source and many accounts, so the signal is the number of distinct accounts per IP. B is the tempting one: the (IP, account) counter is for direct brute force, and here every pair has only 1 failure. If the attacker spreads over many IPs, add a system-wide 401 baseline.|||VI: D đúng (9.2): đây là hình dạng rải mật khẩu (password spraying), một nguồn đánh nhiều tài khoản, nên tín hiệu là SỐ TÀI KHOẢN KHÁC NHAU theo IP. B là bẫy: đếm theo cặp (IP, tài khoản) dùng cho dò trực diện (brute force), còn ở đây mỗi cặp chỉ sai 1 lần. Nếu kẻ xấu chia ra nhiều IP thì thêm ngưỡng tổng 401 toàn hệ thống."
+            "explanation": "EN: this is the password-spraying shape, one source and many accounts, so the signal is the number of distinct accounts per IP.|||VI: đây là hình dạng rải mật khẩu (password spraying), một nguồn đánh nhiều tài khoản, nên tín hiệu là SỐ TÀI KHOẢN KHÁC NHAU theo IP."
           },
           {
             "question": "nginx has only: proxy_set_header X-Real-IP $remote_addr; and Express has app.set('trust proxy', 1). An attacker adds a made-up X-Forwarded-For header to every request. What happens to rate limiting and alerts based on req.ip?|||nginx chỉ có: proxy_set_header X-Real-IP $remote_addr; còn Express đặt app.set('trust proxy', 1). Kẻ tấn công tự thêm header X-Forwarded-For bịa vào mỗi request. Giới hạn tốc độ và cảnh báo dựa trên req.ip sẽ ra sao?",
@@ -7837,7 +7837,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (9.2): Express req.ip reads X-Forwarded-For, never X-Real-IP, and nginx passes a client header through unless you set it. Use proxy_set_header X-Forwarded-For $remote_addr (or $proxy_add_x_forwarded_for with the exact hop count) and block direct access to the app port. D makes it worse: trusting every hop lets the client's leftmost value win.|||VI: B đúng (9.2): req.ip của Express đọc X-Forwarded-For, không đọc X-Real-IP; nginx lại chuyển nguyên header client gửi nếu bạn không đặt. Dùng proxy_set_header X-Forwarded-For $remote_addr (hoặc $proxy_add_x_forwarded_for với đúng số tầng proxy) và chặn đường vào thẳng cổng app. D làm tệ hơn: tin mọi chặng thì giá trị ngoài cùng bên trái do client bịa sẽ được chọn."
+            "explanation": "EN: Express req.ip reads X-Forwarded-For, never X-Real-IP, and nginx passes a client header through unless you set it. Use proxy_set_header X-Forwarded-For $remote_addr (or $proxy_add_x_forwarded_for with the exact hop count) and block direct access to the app port.|||VI: req.ip của Express đọc X-Forwarded-For, không đọc X-Real-IP; nginx lại chuyển nguyên header client gửi nếu bạn không đặt. Dùng proxy_set_header X-Forwarded-For $remote_addr (hoặc $proxy_add_x_forwarded_for với đúng số tầng proxy) và chặn đường vào thẳng cổng app."
           },
           {
             "question": "2 a.m.: a stolen session is exporting invoices through /api/invoices/export on your Docker VPS. The victim has other live sessions and the attacker can change IP. What should you do first?|||2 giờ sáng: một phiên bị đánh cắp đang rút hoá đơn qua /api/invoices/export trên VPS chạy Docker. Nạn nhân còn phiên khác đang sống và kẻ tấn công đổi được IP. Việc nên làm trước tiên là gì?",
@@ -7849,7 +7849,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (9.3): preserve evidence before changing state, then contain surgically: lock the account, raise sessionVersion (kills every session of that user), block the IP and switch off the export route while the rest of the site keeps working. B tempts because it is quick, but a second session and a new IP walk straight past it.|||VI: D đúng (9.3): giữ bằng chứng trước khi làm đổi trạng thái, rồi cách ly có mục tiêu: khoá tài khoản, tăng sessionVersion (giết mọi phiên của người đó), chặn IP, ngắt riêng tuyến xuất dữ liệu, phần còn lại của web vẫn chạy. B hấp dẫn vì nhanh, nhưng phiên thứ hai cộng IP mới đi qua dễ dàng."
+            "explanation": "EN: preserve evidence before changing state, then contain surgically: lock the account, raise sessionVersion (kills every session of that user), block the IP and switch off the export route while the rest of the site keeps working.|||VI: giữ bằng chứng trước khi làm đổi trạng thái, rồi cách ly có mục tiêu: khoá tài khoản, tăng sessionVersion (giết mọi phiên của người đó), chặn IP, ngắt riêng tuyến xuất dữ liệu, phần còn lại của web vẫn chạy."
           },
           {
             "question": "A teammate pushed .env, including the JWT signing key k1, to a public repository. Another proposes: 'Sign new tokens with k2 but keep verifying k1 for 24 hours so nobody gets logged out.' Your answer?|||Một bạn lỡ đẩy .env, có khoá ký JWT k1, lên kho công khai. Bạn khác đề xuất: 'Ký token mới bằng k2 nhưng vẫn chấp nhận k1 thêm 24 giờ cho người dùng khỏi bị đăng xuất.' Bạn trả lời thế nào?",
@@ -7861,7 +7861,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (9.3): a leaked key allows the attacker to sign any token, so keeping k1 for 24 hours keeps the door open for 24 hours. Users logging in again is the price. Dual-key overlap (A) is for planned rotation with no sign of leakage. Then rotate the other secrets in that file and check the logs for misuse.|||VI: C đúng (9.3): khoá đã lộ thì kẻ xấu tự ký được token bất kỳ, giữ k1 thêm 24 giờ là mở cửa thêm 24 giờ. Người dùng đăng nhập lại là cái giá chấp nhận. Chạy song song hai khoá (A) chỉ dành cho xoay định kỳ, chưa có dấu hiệu lộ. Sau đó xoay nốt các bí mật khác trong tệp và rà log xem có bị dùng chưa."
+            "explanation": "EN: a leaked key allows the attacker to sign any token, so keeping k1 for 24 hours keeps the door open for 24 hours. Users logging in again is the price. Dual-key overlap is for planned rotation with no sign of leakage. Then rotate the other secrets in that file and check the logs for misuse.|||VI: khoá đã lộ thì kẻ xấu tự ký được token bất kỳ, giữ k1 thêm 24 giờ là mở cửa thêm 24 giờ. Người dùng đăng nhập lại là cái giá chấp nhận."
           },
           {
             "question": "The nightly script on your VPS uploads encrypted dumps with new timestamped names to R2, using an 'Object Read & Write' token for that bucket. An attacker takes over the VPS. What protects the old backups from deletion?|||Script đêm trên VPS tải bản dump đã mã hoá, mỗi đêm một tên theo thời gian, lên R2 bằng token 'Object Read & Write' của bucket đó. Kẻ tấn công chiếm được VPS. Cái gì bảo vệ các bản cũ khỏi bị xoá?",
@@ -7873,7 +7873,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (9.4): that token can still overwrite and delete, so the protection must be a rule on the bucket that the token cannot change. Encryption (C) protects secrecy, not existence. A mirror with the same key copies the damage. Test it: with that exact key, try to delete and overwrite a test object.|||VI: A đúng (9.4): token đó vẫn ghi đè và xoá được, nên thứ chặn phải là luật đặt trên bucket mà token không sửa nổi. Mã hoá (C) giữ bí mật nội dung, không giữ cho tệp còn tồn tại. Bucket soi gương dùng chung khoá thì chép luôn cả thảm hoạ. Nhớ thử: dùng đúng khoá đó xoá và ghi đè một object thử."
+            "explanation": "EN: that token can still overwrite and delete, so the protection must be a rule on the bucket that the token cannot change.|||VI: token đó vẫn ghi đè và xoá được, nên thứ chặn phải là luật đặt trên bucket mà token không sửa nổi."
           },
           {
             "question": "Cron has run 'pg_dump shop | gzip > /backup/latest.sql.gz' (no pipefail) for months and always reports success. Which change gives real evidence that you can recover?|||Cron chạy 'pg_dump shop | gzip > /backup/latest.sql.gz' (không có pipefail) suốt nhiều tháng và lần nào cũng báo thành công. Thay đổi nào cho bạn bằng chứng thật là khôi phục được?",
@@ -7885,7 +7885,7 @@ SHA-256: 6790017d7eadd5202c3700557a0c23921d69bbd16fc813978a7b83e9a5aa9c63</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (9.4): without pipefail a failed pg_dump still exits 0 and gzip leaves a tiny valid file. Fix the exit code, stop overwriting one name, and run a restore drill that stops on the first error and checks row counts and the newest record against your RPO. A passes an empty-input gzip (it is not 0 bytes); a matching hash (C) only says the file did not change, even if it was rubbish from the start.|||VI: B đúng (9.4): thiếu pipefail thì pg_dump hỏng vẫn ra mã thoát 0, gzip để lại một tệp bé xíu hợp lệ. Sửa mã thoát, đừng ghi đè một tên, và diễn tập khôi phục: dừng ngay ở lỗi đầu, kiểm số dòng và bản ghi mới nhất so với RPO. Cách A cho qua tệp gzip rỗng ruột (nó không phải 0 byte); hash khớp (C) chỉ nói tệp không đổi, kể cả khi từ đầu đã là rác."
+            "explanation": "EN: without pipefail a failed pg_dump still exits 0 and gzip leaves a tiny valid file. Fix the exit code, stop overwriting one name, and run a restore drill that stops on the first error and checks row counts and the newest record against your RPO. A passes an empty-input gzip (it is not 0 bytes); a matching hash only says the file did not change, even if it was rubbish from the start.|||VI: thiếu pipefail thì pg_dump hỏng vẫn ra mã thoát 0, gzip để lại một tệp bé xíu hợp lệ. Sửa mã thoát, đừng ghi đè một tên, và diễn tập khôi phục: dừng ngay ở lỗi đầu, kiểm số dòng và bản ghi mới nhất so với RPO."
           }
         ]
       },

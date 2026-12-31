@@ -6539,7 +6539,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (8.1): severity is the same, so reachability decides, and (2) takes attacker input in production. (1) still needs fixing later because dev tools run on laptops and CI. --force is tempting but may jump major versions and break the app, and 'it starts' is not a test.|||VI: C đúng (8.1): mức độ như nhau thì khả năng chạm tới quyết định, và (2) đang nhận dữ liệu của kẻ xấu trên production. (1) vẫn phải vá sau vì công cụ dev chạy trên laptop và CI. --force nghe hấp dẫn nhưng có thể nhảy phiên bản major làm hỏng app, và 'khởi động được' không phải là test."
+            "explanation": "EN: severity is the same, so reachability decides, and (2) takes attacker input in production. (1) still needs fixing later because dev tools run on laptops and CI. --force is tempting but may jump major versions and break the app, and 'it starts' is not a test.|||VI: mức độ như nhau thì khả năng chạm tới quyết định, và (2) đang nhận dữ liệu của kẻ xấu trên production. (1) vẫn phải vá sau vì công cụ dev chạy trên laptop và CI. --force nghe hấp dẫn nhưng có thể nhảy phiên bản major làm hỏng app, và 'khởi động được' không phải là test."
           },
           {
             "question": "config-loader@1.0.0 depends on exactly \"mini-merge\": \"1.2.0\" (vulnerable). The patch 1.2.1 exists, but config-loader has no new release. Which fix actually changes the installed version?|||config-loader@1.0.0 khai đúng cứng \"mini-merge\": \"1.2.0\" (có lỗ hổng). Đã có bản vá 1.2.1 nhưng config-loader chưa ra bản mới. Cách nào thật sự đổi được phiên bản đang cài?",
@@ -6551,7 +6551,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (8.1): the parent pins an exact version, so only overrides can force 1.2.1; verify with npm ls and tests, and remove the override once the parent catches up. B tempts because npm update often works with a ^ range, but it cannot break an exact pin.|||VI: A đúng (8.1): gói cha ghim cứng một phiên bản nên chỉ overrides ép được 1.2.1; kiểm lại bằng npm ls và test, và gỡ override khi gói cha cập nhật. B hấp dẫn vì npm update thường được việc khi dải có dấu ^, nhưng nó không phá được một bản ghim cứng."
+            "explanation": "EN: the parent pins an exact version, so only overrides can force 1.2.1; verify with npm ls and tests, and remove the override once the parent catches up.|||VI: gói cha ghim cứng một phiên bản nên chỉ overrides ép được 1.2.1; kiểm lại bằng npm ls và test, và gỡ override khi gói cha cập nhật."
           },
           {
             "question": "You typed a wrong name, and the package ran a postinstall script on your laptop, which holds a .env and an npm token. Ten minutes later you ran npm uninstall; you never imported it, and it is confirmed malicious. What now?|||Bạn gõ nhầm tên, gói đó đã chạy script postinstall trên laptop đang có tệp .env và token npm. Mười phút sau bạn npm uninstall; chưa hề import nó, và gói được xác nhận là độc. Giờ làm gì?",
@@ -6563,7 +6563,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (8.2): install scripts run during installation with your own permissions, so removing the package takes nothing back. Also remove the package and inspect the machine. C tempts because ignore-scripts is a good defence, but only for future installs.|||VI: D đúng (8.2): script cài đặt chạy ngay lúc cài với đúng quyền của bạn, nên gỡ gói không lấy lại được gì. Vẫn gỡ gói và kiểm tra máy. C hấp dẫn vì ignore-scripts là phòng thủ tốt, nhưng chỉ cho các lần cài sau."
+            "explanation": "EN: install scripts run during installation with your own permissions, so removing the package takes nothing back. Also remove the package and inspect the machine.|||VI: script cài đặt chạy ngay lúc cài với đúng quyền của bạn, nên gỡ gói không lấy lại được gì. Vẫn gỡ gói và kiểm tra máy."
           },
           {
             "question": "The Dockerfile has: COPY package.json ./ and RUN npm install. package.json says \"tiny-date\": \"^1.2.3\". You fear a hijacked new patch release reaching the next build. Which change addresses this best?|||Dockerfile có: COPY package.json ./ và RUN npm install. package.json ghi \"tiny-date\": \"^1.2.3\". Bạn sợ một bản vá mới bị chiếm quyền lọt vào lần build sau. Sửa nào giải quyết tốt nhất?",
@@ -6575,7 +6575,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (8.2): npm ci installs exactly the locked versions with their integrity hashes, transitive ones included, and ignore-scripts blocks install hooks; packages that truly need a build step must then be run explicitly. A tempts, but transitive ranges still float. npm audit only knows published advisories.|||VI: B đúng (8.2): npm ci cài đúng các phiên bản đã khoá kèm mã băm toàn vẹn, gồm cả gói bắc cầu, còn ignore-scripts chặn script cài đặt; gói nào thật sự cần bước build thì phải gọi đích danh sau đó. A hấp dẫn, nhưng dải của gói bắc cầu vẫn trôi. npm audit chỉ biết cảnh báo đã công bố."
+            "explanation": "EN: npm ci installs exactly the locked versions with their integrity hashes, transitive ones included, and ignore-scripts blocks install hooks; packages that truly need a build step must then be run explicitly.|||VI: npm ci cài đúng các phiên bản đã khoá kèm mã băm toàn vẹn, gồm cả gói bắc cầu, còn ignore-scripts chặn script cài đặt; gói nào thật sự cần bước build thì phải gọi đích danh sau đó."
           },
           {
             "question": "A deploy job holds an SSH key and contains: uses: vendor/changed-files@v45. Which change protects it against the maintainer's account being taken over and the tag being moved?|||Một job deploy đang giữ khoá SSH và có dòng: uses: vendor/changed-files@v45. Sửa nào bảo vệ nó khi tài khoản người bảo trì bị chiếm và tag bị dời sang chỗ khác?",
@@ -6587,7 +6587,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (8.3): a full commit SHA does not follow a moved tag; also narrow permissions. The limits: a bad SHA stays bad, nested actions or downloads are not frozen, and SHA-pinned actions get no Dependabot alerts. B tempts, but a full version number in a tag name does not by itself stop the tag from being moved. Cooldown delays bot proposals, not the runner.|||VI: A đúng (8.3): commit SHA đầy đủ không chạy theo tag bị dời; nhớ siết thêm permissions. Giới hạn: SHA độc vẫn là độc, action con hay tệp tải lúc chạy không bị đóng băng, và action ghim SHA không có Dependabot alerts. B hấp dẫn, nhưng tên tag ghi đủ số phiên bản tự nó không ngăn được việc dời tag. Cooldown chỉ làm chậm đề xuất của bot, không làm chậm runner."
+            "explanation": "EN: a full commit SHA does not follow a moved tag; also narrow permissions. The limits: a bad SHA stays bad, nested actions or downloads are not frozen, and SHA-pinned actions get no Dependabot alerts.|||VI: commit SHA đầy đủ không chạy theo tag bị dời; nhớ siết thêm permissions. Giới hạn: SHA độc vẫn là độc, action con hay tệp tải lúc chạy không bị đóng băng, và action ghim SHA không có Dependabot alerts."
           },
           {
             "question": "Friday night, Log4Shell (CVE-2021-44228). You search the SBOM archive for the exact string log4j-core@2.14.1 and find one service. Your lead says the search is not finished. Why?|||Tối thứ Sáu, Log4Shell (CVE-2021-44228). Bạn tìm trong kho SBOM đúng chuỗi log4j-core@2.14.1 và thấy một dịch vụ. Trưởng nhóm nói chưa tìm xong. Vì sao?",
@@ -6599,7 +6599,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (8.3): versions such as 2.14.0 or 2.13.3 are affected too and an exact match silently misses them. Tools such as Dependency-Track, Grype or osv-scanner match ranges. VEX tempts, but it records whether a present component is exploitable; it is not needed to search.|||VI: D đúng (8.3): các bản như 2.14.0 hay 2.13.3 cũng dính, tìm đúng chuỗi sẽ âm thầm bỏ sót. Công cụ như Dependency-Track, Grype hay osv-scanner khớp theo dải. VEX nghe hấp dẫn, nhưng nó ghi một thành phần đang có mặt có khai thác được không; tra cứu không cần tới nó."
+            "explanation": "EN: versions such as 2.14.0 or 2.13.3 are affected too and an exact match silently misses them. Tools such as Dependency-Track, Grype or osv-scanner match ranges. VEX tempts, but it records whether a present component is exploitable; it is not needed to search.|||VI: các bản như 2.14.0 hay 2.13.3 cũng dính, tìm đúng chuỗi sẽ âm thầm bỏ sót. Công cụ như Dependency-Track, Grype hay osv-scanner khớp theo dải. VEX nghe hấp dẫn, nhưng nó ghi một thành phần đang có mặt có khai thác được không; tra cứu không cần tới nó."
           },
           {
             "question": "A feature needs a random UUID v4 and must render HTML typed by users. A teammate says: \"fewer dependencies, so write both ourselves\". What is the best plan on Node.js 22?|||Một tính năng cần sinh UUID v4 ngẫu nhiên và hiển thị HTML do người dùng nhập. Bạn cùng nhóm bảo: \"ít phụ thuộc, nên tự viết cả hai\". Trên Node.js 22, phương án nào tốt nhất?",
@@ -6611,7 +6611,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (8.4): the platform already makes UUIDs, while HTML sanitising has too many edge cases to hand-write. A tempts as 'zero dependencies', but a regex lets payloads like <img onerror> through, and Math.random is not meant for security.|||VI: B đúng (8.4): nền tảng đã có sẵn việc sinh UUID, còn làm sạch HTML có quá nhiều ca biên để tự viết. A hấp dẫn vì '0 phụ thuộc', nhưng regex để lọt payload kiểu <img onerror>, và Math.random không dành cho việc bảo mật."
+            "explanation": "EN: the platform already makes UUIDs, while HTML sanitising has too many edge cases to hand-write.|||VI: nền tảng đã có sẵn việc sinh UUID, còn làm sạch HTML có quá nhiều ca biên để tự viết."
           },
           {
             "question": "Your project needs to turn titles into URL slugs. A search result says: npm install slugfiy-lite. It has high weekly downloads and a teammate says npm audit reports 0 for it. What do you do before installing?|||Dự án cần đổi tiêu đề thành slug (đoạn chữ dùng trên URL). Một kết quả tìm kiếm bảo: npm install slugfiy-lite. Gói có lượt tải tuần cao, bạn cùng nhóm nói npm audit báo 0 cho nó. Trước khi cài, bạn làm gì?",
@@ -6623,7 +6623,7 @@ SCORE 9/9 (+1 point for your written report)</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (8.4): vet before npm install. Check the spelling letter by letter (here 'slugfiy', not 'slugify') and that the npm page points to the real repository; then maintainers and release rhythm, unpatched advisories, lifecycle scripts, the number of transitive dependencies and the licence. npm view shows much of this without installing. Also ask whether a few lines of your own would do. A is tempting, but downloads measure popularity, not safety, and audit 0 only means no known advisory has been published. B is too late: an install script may already have run.|||VI: C đúng (8.4): soi gói trước khi npm install. Kiểm chính tả từng chữ (ở đây là 'slugfiy', không phải 'slugify') và trang npm có trỏ về đúng repo thật không; rồi người bảo trì và nhịp phát hành, cảnh báo chưa vá, lifecycle script (script tự chạy lúc cài), số gói bắc cầu và giấy phép. Lệnh npm view cho xem nhiều mục này mà không cần cài. Cũng nên hỏi: tự viết vài dòng có đủ không. A hấp dẫn, nhưng lượt tải đo độ phổ biến chứ không đo độ an toàn, còn audit báo 0 chỉ nghĩa là chưa có cảnh báo nào được công bố. B thì quá muộn: script cài đặt có thể đã chạy rồi."
+            "explanation": "EN: vet before npm install. Check the spelling letter by letter (here 'slugfiy', not 'slugify') and that the npm page points to the real repository; then maintainers and release rhythm, unpatched advisories, lifecycle scripts, the number of transitive dependencies and the licence. npm view shows much of this without installing. Also ask whether a few lines of your own would do.|||VI: soi gói trước khi npm install. Kiểm chính tả từng chữ (ở đây là 'slugfiy', không phải 'slugify') và trang npm có trỏ về đúng repo thật không; rồi người bảo trì và nhịp phát hành, cảnh báo chưa vá, lifecycle script (script tự chạy lúc cài), số gói bắc cầu và giấy phép. Lệnh npm view cho xem nhiều mục này mà không cần cài. Cũng nên hỏi: tự viết vài dòng có đủ không."
           }
         ]
       },

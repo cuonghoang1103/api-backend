@@ -64,7 +64,7 @@ export default {
       },
       {
         question: 'Java Coin Change: you initialise dp[a] = Integer.MAX_VALUE for a ≥ 1 and write dp[a] = Math.min(dp[a], dp[a - c] + 1). For coins = [2], amount = 3 (impossible), what does the real run print where −1 was expected?|||Coin Change bằng Java: bạn khởi tạo dp[a] = Integer.MAX_VALUE với a ≥ 1 và viết dp[a] = Math.min(dp[a], dp[a - c] + 1). Với coins = [2], amount = 3 (không đổi được), lần chạy thật in gì ở chỗ lẽ ra là −1?',
-        options: ['-2147483648', '-1', '2147483647', '0'],
+        options: ['-2147483648', '-1', '+2147483647|||+2147483647', '0'],
         correctIndex: 0,
         points: 1,
         explanation: 'EN: dp[1] stays MAX_VALUE, then dp[3] = min(MAX_VALUE, dp[1] + 1) and MAX_VALUE + 1 silently wraps to −2,147,483,648, which wins the min. The final "if dp[amount] == MAX_VALUE return −1" no longer fires. −1 is the tempting option because on coins = [5, 10], amount = 3 the wrong version happens to print −1 (no coin ever fits, so no +1 is executed). Fix: use amount + 1 as "infinity".|||VI: dp[1] giữ nguyên MAX_VALUE, rồi dp[3] = min(MAX_VALUE, dp[1] + 1) và MAX_VALUE + 1 lặng lẽ quay vòng thành −2.147.483.648, thắng luôn phép min. Câu "if dp[amount] == MAX_VALUE return −1" ở cuối không còn kích hoạt. −1 là phương án hấp dẫn vì với coins = [5, 10], amount = 3 bản sai tình cờ in −1 (không đồng nào vừa nên chẳng có phép +1 nào chạy). Cách sửa: dùng amount + 1 làm "vô cực".',
@@ -130,7 +130,7 @@ export default {
         explanation: 'EN: Target = 8 / 2 = 4. Going upwards, dp[2] is set by x = 2 and then read again by dp[4] in the same pass — the 2 is used twice, so the real run says true while the answer is false (no subset of {1,2,5} sums to 4). Downwards, dp[j − x] is still the previous item’s row. [2,2] really is true and the up version also says true, so it does not expose the bug; j − x ≥ 0 because j starts at x.|||VI: Target = 8 / 2 = 4. Khi chạy lên, dp[2] được x = 2 bật lên rồi bị dp[4] đọc lại ngay trong cùng lượt — số 2 bị dùng hai lần, nên lần chạy thật nói true trong khi đáp án là false (không tập con nào của {1,2,5} có tổng 4). Khi chạy xuống, dp[j − x] vẫn là hàng của món trước. [2,2] thật sự là true và bản chạy lên cũng nói true, nên nó không làm lộ lỗi; j − x ≥ 0 vì j bắt đầu từ x.',
       },
       {
-        question: 'A login page shows "Did you mean …?" using edit distance ≤ 2 against every account name; typing cuonghoag shows "Did you mean cuonghoang?". Why is this dangerous, and what does jql.ts do differently?|||Một trang đăng nhập hiện "Did you mean …?" bằng khoảng cách sửa ≤ 2 so với mọi tên tài khoản; gõ cuonghoag thì hiện "Did you mean cuonghoang?". Vì sao nguy hiểm, và jql.ts làm khác thế nào?',
+        question: 'A login page suggests "minhmai" when a visitor types "minhma", using edit distance ≤ 2 over all usernames. Why is this dangerous, and how does jql.ts differ?|||Trang đăng nhập gợi ý "minhmai" khi khách gõ "minhma", dựa trên khoảng cách sửa ≤ 2 với mọi tên tài khoản. Vì sao nguy hiểm và jql.ts khác ở đâu?',
         options: [
           'Edit distance is O(n·m) per name, so the page times out once there are many accounts.|||Khoảng cách sửa là O(n·m) mỗi tên, nên trang quá giờ khi có nhiều tài khoản.',
           'Plain Levenshtein ignores swapped letters, so it suggests the wrong account.|||Levenshtein thường bỏ qua chữ đảo chỗ, nên nó gợi ý nhầm tài khoản.',
@@ -145,7 +145,7 @@ export default {
         question: 'A top-down 2D DP with memo key `${i},${j}` passes small tests but times out at n = m = 5,000. Measured at L = 1,000 in Node: string keys 412.0 ms, numeric Map 107.5 ms, Int32Array 16.8 ms, bottom-up 3.3 ms. Best fix?|||Một DP 2 chiều từ trên xuống với khoá memo `${i},${j}` qua test nhỏ nhưng quá giờ ở n = m = 5.000. Đo ở L = 1.000 trên Node: khoá chuỗi 412,0 ms, Map khoá số 107,5 ms, Int32Array 16,8 ms, từ dưới lên 3,3 ms. Cách sửa tốt nhất?',
         options: [
           'Keep the string keys and raise the stack size, since the time is lost in recursion.|||Giữ khoá chuỗi và nâng kích thước ngăn xếp, vì thời gian mất ở đệ quy.',
-          'Index states as i * (m + 1) + j in a typed array, or go bottom-up: same O(n·m), far smaller constant.|||Đánh chỉ số i * (m + 1) + j vào mảng có kiểu, hoặc đi từ dưới lên: cùng O(n·m), hằng số nhỏ hơn nhiều.',
+          'Use a typed array indexed by i * (m + 1) + j, or switch to bottom-up DP to reduce overhead.|||Dùng typed array với chỉ số i * (m + 1) + j hoặc chuyển sang bottom-up.',
           'Use a plain object {} as the memo, which is faster than a Map for string keys.|||Dùng object thường {} làm memo, vốn nhanh hơn Map với khoá chuỗi.',
           'Nothing in the code: a timeout here proves the problem needs a lower complexity.|||Không sửa gì trong code: quá giờ ở đây chứng tỏ đề cần độ phức tạp thấp hơn.',
         ],

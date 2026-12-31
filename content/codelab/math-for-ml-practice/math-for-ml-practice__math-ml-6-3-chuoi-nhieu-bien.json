@@ -1,0 +1,354 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-6-3-chuoi-nhieu-bien",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-6-3-chuoi-nhieu-bien"
+  },
+  "exercises": [
+    {
+      "title": "One river, two arms, one sea",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A river x splits into two arms and both reach the same sea: <code>a = 3·x</code>, <code>b = x²</code>, and <code>out = a·b</code>. When x rises a little, the water takes both ways. So the total slope is the sum over all paths, and along one path you multiply the slopes.</p>\n<p>Going backwards from the sea is the clever order: first how <code>out</code> reacts to a and b, then on to x.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>(a, b, out)</code>, <code>(through_a, through_b)</code>, <code>through_a + through_b</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con sông x tách làm hai nhánh và cả hai cùng đổ ra một biển: <code>a = 3·x</code>, <code>b = x²</code>, và <code>out = a·b</code>. Khi x dâng một chút, nước đi theo cả hai đường. Vì vậy độ dốc tổng là tổng qua mọi đường đi, còn dọc một đường thì nhân các độ dốc.</p>\n<p>Đi ngược từ biển lên là thứ tự khôn ngoan: trước tiên xem <code>out</code> phản ứng với a và b ra sao, rồi mới tới x.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>(a, b, out)</code>, <code>(through_a, through_b)</code>, <code>through_a + through_b</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "First walk forward and note a, b, out. Then walk back.|||Bạn đi xuôi trước, ghi a, b, out. Sau đó mới đi ngược.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "x = 2\na = 3 * x\nb = x**2\nout = a * b\n\nd_a = b            # how out reacts to a\nd_b = a            # how out reacts to b\nthrough_a = d_a * 3\nthrough_b = d_b * 2 * x\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "x = 2\na = 3 * x\nb = x**2\nout = a * b\n\nd_a = b            # how out reacts to a\nd_b = a            # how out reacts to b\nthrough_a = d_a * 3\nthrough_b = d_b * 2 * x\n\ndef predict():\n    return ((6, 4, 24), (12, 24), 36)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Through a: 4 × 3 = 12. Through b: 6 × 4 = 24. Together 36. Check with the short formula: out = 3x³ has the slope 9x², which is 36 at x = 2.</p>\n<p>Where this lives in a real model: frameworks add gradients that arrive at the same place. That is also why PyTorch needs zero_grad: without it, the sum continues into the next batch.</p>",
+      "solutionExplanationHtmlVi": "<p>Qua a: 4 × 3 = 12. Qua b: 6 × 4 = 24. Cộng lại là 36. Thử lại bằng công thức gọn: out = 3x³ có độ dốc 9x², tại x = 2 là 36.</p>\n<p>Trong một mô hình thật: thư viện cộng dồn các gradient cùng về một chỗ. Cũng vì thế PyTorch cần zero_grad: thiếu nó thì tổng cứ cộng tiếp sang lô sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (a, b, out) · First walk forward and note a, b, out. Then walk back.",
+              "vi": "predict()[0] · (a, b, out) · Bạn đi xuôi trước, ghi a, b, out. Sau đó mới đi ngược."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, 4, 24)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (through_a, through_b) · First walk forward and note a, b, out. Then walk back.",
+              "vi": "predict()[1] · (through_a, through_b) · Bạn đi xuôi trước, ghi a, b, out. Sau đó mới đi ngược."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(12, 24)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · through_a + through_b · First walk forward and note a, b, out. Then walk back.",
+              "vi": "predict()[2] · through_a + through_b · Bạn đi xuôi trước, ghi a, b, out. Sau đó mới đi ngược."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "36"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((6, 4, 24), (12, 24), 36)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "b is 2 squared.|||b là 2 bình phương."
+        },
+        {
+          "loi": "The slope of out for a is b, and the other way around.|||Độ dốc của out theo a là b, và ngược lại."
+        },
+        {
+          "loi": "Both arms count. Do not keep only the last one.|||Cả hai nhánh đều tính. Đừng chỉ giữ nhánh sau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Backwards through the kite workshop",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The price of a kite is computed in steps from cloth x and rods y: <code>u = x·y</code>, <code>v = x + y</code>, <code>price = u·v</code>. The owner asks how the price reacts to each of the four numbers x, y, u, v. Do it once by hand, backwards, in the way every library does it.</p>\n<p>Start at the end with the slope 1. Go back step by step. When two ways lead to the same number, add what arrives; never overwrite it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>kite_price(x, y)</code> in <code>main.py</code>.</li>\n  <li><code>x</code> and <code>y</code> are ints.</li>\n  <li>Return <code>(price, slopes)</code>. <code>slopes</code> is a dict with the keys <code>u</code>, <code>v</code>, <code>x</code>, <code>y</code>: how fast price changes when this number moves a little.</li>\n  <li>Backwards: the slope for u is v, the slope for v is u. x reaches the price through u (with slope y) and through v (with slope 1); y reaches it through u (with slope x) and through v (with slope 1).</li>\n  <li>All results are ints.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import kite_price; print(kite_price(2, 3)[0])\"</code>. You should see <code>30</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giá một con diều được tính qua nhiều bước từ vải x và nan y: <code>u = x·y</code>, <code>v = x + y</code>, <code>price = u·v</code>. Chủ xưởng hỏi giá phản ứng ra sao với từng con số trong bốn số x, y, u, v. Bạn làm bằng tay một lần, đi ngược, đúng như mọi thư viện vẫn làm.</p>\n<p>Bắt đầu ở cuối với độ dốc 1. Lùi từng bước. Khi hai đường cùng dẫn về một con số thì cộng những gì về tới, đừng ghi đè.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>kite_price(x, y)</code> trong <code>main.py</code>.</li>\n  <li><code>x</code> và <code>y</code> là số nguyên.</li>\n  <li>Bạn trả <code>(price, slopes)</code>. <code>slopes</code> là dict có các khoá <code>u</code>, <code>v</code>, <code>x</code>, <code>y</code>: price đổi nhanh cỡ nào khi con số đó nhích một chút.</li>\n  <li>Đi ngược: độ dốc theo u là v, theo v là u. x tới được price qua u (với độ dốc y) và qua v (với độ dốc 1); y tới được price qua u (với độ dốc x) và qua v (với độ dốc 1).</li>\n  <li>Mọi kết quả là số nguyên.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import kite_price; print(kite_price(2, 3)[0])\"</code>. Màn hình phải hiện <code>30</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "kite_price(2, 3)",
+          "output": "(30, {'u': 5, 'v': 6, 'x': 21, 'y': 16})",
+          "explanation": null
+        },
+        {
+          "input": "kite_price(1, 0)",
+          "output": "(0, {'u': 1, 'v': 0, 'x': 0, 'y': 1})",
+          "explanation": null
+        },
+        {
+          "input": "kite_price(4, -1)",
+          "output": "(-12, {'u': 3, 'v': -4, 'x': -7, 'y': 8})",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the forward lines first. Then read them from the last one to the first.|||Bạn viết các dòng đi xuôi trước. Sau đó đọc chúng từ dòng cuối lên dòng đầu.",
+        "Compare with the central difference of price = x·y·(x + y).|||Bạn so với sai phân trung tâm của price = x·y·(x + y)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def kite_price(x, y):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def kite_price(x, y):\n    u = x * y\n    v = x + y\n    price = u * v\n    slope_u = v\n    slope_v = u\n    slope_x = slope_u * y + slope_v * 1\n    slope_y = slope_u * x + slope_v * 1\n    return price, {'u': slope_u, 'v': slope_v, 'x': slope_x, 'y': slope_y}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One walk backwards gives all four slopes, because the work for u and v is reused for x and y. Going forwards you would need a separate walk for every input. With one output and a million inputs, backwards is the only sensible order.</p>\n<p>Where this lives in a real model: loss.backward() does this walk over a recorded list of steps. Each step only has to know its own small slopes.</p>",
+      "solutionExplanationHtmlVi": "<p>Một lượt đi ngược cho cả bốn độ dốc, vì công tính cho u và v được dùng lại cho x và y. Đi xuôi thì mỗi đầu vào cần một lượt riêng. Khi có một đầu ra mà cả triệu đầu vào, đi ngược là thứ tự hợp lý duy nhất.</p>\n<p>Trong một mô hình thật: loss.backward() đi đúng lượt này trên danh sách các bước đã ghi lại. Mỗi bước chỉ cần biết các độ dốc nhỏ của riêng nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "kite_price(2, 3) · For x: 5 × 3 through u plus 6 × 1 through v.",
+              "vi": "kite_price(2, 3) · Với x: 5 × 3 qua u cộng 6 × 1 qua v."
+            },
+            "goi": "kite_price(2, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(30, {'u': 5, 'v': 6, 'x': 21, 'y': 16})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "kite_price(1, 0) · The price is 0 and still reacts to y.",
+              "vi": "kite_price(1, 0) · Giá bằng 0 mà vẫn phản ứng với y."
+            },
+            "goi": "kite_price(1, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, {'u': 1, 'v': 0, 'x': 0, 'y': 1})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "kite_price(4, -1) · Write the forward lines first. Then read them from the last one to the first.",
+              "vi": "kite_price(4, -1) · Bạn viết các dòng đi xuôi trước. Sau đó đọc chúng từ dòng cuối lên dòng đầu."
+            },
+            "goi": "kite_price(4, -1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-12, {'u': 3, 'v': -4, 'x': -7, 'y': 8})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "kite_price(5, 5) · Write the forward lines first. Then read them from the last one to the first.",
+              "vi": "kite_price(5, 5) · Bạn viết các dòng đi xuôi trước. Sau đó đọc chúng từ dòng cuối lên dòng đầu."
+            },
+            "goi": "kite_price(5, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(250, {'u': 10, 'v': 25, 'x': 75, 'y': 75})"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both ways count. Add them.|||Cả hai đường đều tính. Bạn cộng lại."
+        },
+        {
+          "loi": "price = u·v, so the slope for u is v, not u.|||price = u·v nên độ dốc theo u là v, đừng lấy u."
+        },
+        {
+          "loi": "u reacts to x with the slope y, not x.|||u phản ứng với x theo độ dốc y, đừng lấy x."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Whose fault is the noise?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Sound passes through several filter boxes, one after the other. At the end you know for each output how much it bothers the listener, a list <code>e</code>. Now send this blame back through the boxes until it reaches the inputs.</p>\n<p>Every box has a Jacobian J: row i is output i, column j is input j. The blame of input j collects from all outputs it touches: <code>Σ over i of J[i][j]·e[i]</code>. That is \"J flipped, times e\".</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>send_back(boxes, e)</code> in <code>main.py</code>.</li>\n  <li><code>boxes</code> is a list of Jacobians in the order in which the sound passes them. Each is a list of rows of ints. The outputs of one box are the inputs of the next.</li>\n  <li><code>e</code> is a list of ints, one per output of the last box.</li>\n  <li>Go from the last box to the first. For each box: new e[j] = Σ over i of J[i][j] · e[i].</li>\n  <li>Return the list of all blames, starting with e itself, then after the last box, and so on up to the inputs of the first box. No boxes gives <code>[e]</code>.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import send_back; print(send_back([[[2, 0, 1], [0, 3, 1]]], [1, 10]))\"</code>. You should see <code>[[1, 10], [2, 30, 11]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Âm thanh đi qua nhiều hộp lọc nối tiếp nhau. Ở cuối, bạn biết từng đầu ra làm người nghe khó chịu bao nhiêu, một danh sách <code>e</code>. Giờ hãy gửi phần lỗi này ngược qua các hộp cho tới khi về tới đầu vào.</p>\n<p>Mỗi hộp có một Jacobian J: hàng i là đầu ra i, cột j là đầu vào j. Lỗi của đầu vào j gom từ mọi đầu ra mà nó chạm tới: <code>Σ theo i của J[i][j]·e[i]</code>, trong đó Σ là cộng dồn. Đó là \"J lật lại, nhân với e\".</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>send_back(boxes, e)</code> trong <code>main.py</code>.</li>\n  <li><code>boxes</code> là danh sách các Jacobian theo thứ tự âm thanh đi qua. Mỗi cái là danh sách các hàng số nguyên. Đầu ra của hộp này là đầu vào của hộp kế.</li>\n  <li><code>e</code> là danh sách số nguyên, mỗi đầu ra của hộp cuối một con số.</li>\n  <li>Bạn đi từ hộp cuối về hộp đầu. Với mỗi hộp: e[j] mới = Σ theo i của J[i][j] · e[i].</li>\n  <li>Bạn trả danh sách mọi phần lỗi, bắt đầu bằng chính e, rồi sau hộp cuối, cứ thế cho tới đầu vào của hộp đầu. Không có hộp nào thì trả <code>[e]</code>.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import send_back; print(send_back([[[2, 0, 1], [0, 3, 1]]], [1, 10]))\"</code>. Màn hình phải hiện <code>[[1, 10], [2, 30, 11]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "send_back([[[2, 0, 1], [0, 3, 1]]], [1, 10])",
+          "output": "[[1, 10], [2, 30, 11]]",
+          "explanation": null
+        },
+        {
+          "input": "send_back([[[1, 2], [0, 1]], [[3, 0], [1, 1]]], [1, 2])",
+          "output": "[[1, 2], [5, 2], [5, 12]]",
+          "explanation": null
+        },
+        {
+          "input": "send_back([[[1], [2], [3]], [[1, 0, 1]]], [4])",
+          "output": "[[4], [4, 0, 4], [16]]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Do one box on paper. Your new list must be as long as the number of columns of J.|||Bạn làm một hộp trên giấy. Danh sách mới phải dài bằng số cột của J.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def send_back(boxes, e):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def send_back(boxes, e):\n    trail = [e]\n    for J in reversed(boxes):\n        e = [sum(J[i][j] * e[i] for i in range(len(J))) for j in range(len(J[0]))]\n        trail.append(e)\n    return trail\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The sizes guide you: a box with 2 outputs and 3 inputs turns 2 blames into 3. Only a vector travels back, never a product of two big tables. That keeps the cost of the way back close to the cost of the way forward.</p>\n<p>Where this lives in a real model: this list of vectors is what backpropagation computes for the outputs of every layer. The slopes of the weights are made from it in one more small step.</p>",
+      "solutionExplanationHtmlVi": "<p>Kích thước dẫn đường cho bạn: hộp có 2 đầu ra và 3 đầu vào biến 2 phần lỗi thành 3. Đi về chỉ có một vector, không bao giờ phải nhân hai bảng lớn với nhau. Nhờ vậy lượt về chỉ tốn xấp xỉ lượt đi.</p>\n<p>Trong một mô hình thật: danh sách vector này chính là thứ backpropagation tính ra cho đầu ra của từng tầng. Độ dốc của trọng số được làm ra từ nó bằng thêm một bước nhỏ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "send_back([[[2, 0, 1], [0, 3, 1]]], [1, 10]) · Input 2 touches both outputs: 1 × 1 + 1 × 10.",
+              "vi": "send_back([[[2, 0, 1], [0, 3, 1]]], [1, 10]) · Đầu vào 2 chạm cả hai đầu ra: 1 × 1 + 1 × 10."
+            },
+            "goi": "send_back([[[2, 0, 1], [0, 3, 1]]], [1, 10])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1, 10], [2, 30, 11]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "send_back([[[1, 2], [0, 1]], [[3, 0], [1, 1]]], [1, 2]) · The second box comes first on the way back.",
+              "vi": "send_back([[[1, 2], [0, 1]], [[3, 0], [1, 1]]], [1, 2]) · Trên đường về, hộp thứ hai được đi qua trước."
+            },
+            "goi": "send_back([[[1, 2], [0, 1]], [[3, 0], [1, 1]]], [1, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1, 2], [5, 2], [5, 12]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "send_back([[[1], [2], [3]], [[1, 0, 1]]], [4]) · The sizes change from 1 to 3 and back to 1.",
+              "vi": "send_back([[[1], [2], [3]], [[1, 0, 1]]], [4]) · Kích thước đi từ 1 sang 3 rồi về 1."
+            },
+            "goi": "send_back([[[1], [2], [3]], [[1, 0, 1]]], [4])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[4], [4, 0, 4], [16]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "send_back([], [7]) · Do one box on paper. Your new list must be as long as the number of columns of J.",
+              "vi": "send_back([], [7]) · Bạn làm một hộp trên giấy. Danh sách mới phải dài bằng số cột của J."
+            },
+            "goi": "send_back([], [7])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[7]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Going back uses the columns of J, that is J flipped.|||Đường về dùng các cột của J, tức J đã lật."
+        },
+        {
+          "loi": "Walk from the last box to the first.|||Bạn đi từ hộp cuối về hộp đầu."
+        },
+        {
+          "loi": "Blame that arrives by several ways is added, not overwritten.|||Lỗi về theo nhiều đường thì cộng lại, đừng ghi đè."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

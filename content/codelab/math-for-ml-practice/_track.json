@@ -170,6 +170,30 @@
       "name": "5.5 Integrals as area and expectation (intuition only)",
       "level": "INTERMEDIATE",
       "description": "Đếm khách nhà kính bằng diện tích · Thùng hứng mưa và cảm biến lười · Người ngắm sao chổi ngủ gật lúc nào? · Hộp đen của đoàn tàu chạy thử"
+    },
+    {
+      "slug": "math-ml-6-1-dao-ham-rieng",
+      "name": "6.1 Partial derivatives and the gradient vector",
+      "level": "INTERMEDIATE",
+      "description": "Hai vòi nước, một nhiệt độ bồn tắm · Nhích từng núm của cây đàn điện tử · Dù lượn tìm đường xuống thung lũng"
+    },
+    {
+      "slug": "math-ml-6-2-jacobian-hessian",
+      "name": "6.2 Jacobian and Hessian matrices",
+      "level": "INTERMEDIATE",
+      "description": "Ba núm xoay điều khiển hai cây kim · Cần cẩu đặt tấm gương · Đèo này là thung lũng hay yên ngựa?"
+    },
+    {
+      "slug": "math-ml-6-3-chuoi-nhieu-bien",
+      "name": "6.3 The multivariable chain rule and computational graphs",
+      "level": "INTERMEDIATE",
+      "description": "Một con sông, hai nhánh, một biển · Đi ngược qua xưởng làm diều · Tiếng ồn là do đâu?"
+    },
+    {
+      "slug": "math-ml-6-4-backprop-tay",
+      "name": "6.4 Backpropagation by hand for a tiny network",
+      "level": "INTERMEDIATE",
+      "description": "Hai người giúp việc trên cầu kéo · Giật dây con rối · Những người gác bảo tàng ngủ mãi · Robot bắn cung chỉnh lại đường ngắm"
     }
   ]
 }

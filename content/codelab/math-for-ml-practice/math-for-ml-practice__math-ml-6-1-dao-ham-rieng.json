@@ -1,0 +1,364 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-6-1-dao-ham-rieng",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-6-1-dao-ham-rieng"
+  },
+  "exercises": [
+    {
+      "title": "Two taps, one bath temperature",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The comfort of a bath depends on two taps x and y: <code>f(x, y) = x² + 3·x·y</code>. With two inputs there are two slopes. The partial derivative for x asks: if only x moves and y stays frozen, how fast does f change? Treat y like a plain number and you get <code>2x + 3y</code>. Freeze x instead and the slope for y is <code>3x</code>.</p>\n<p>Both slopes together form a list, the gradient. It points in the direction where f grows fastest.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>gradient(2, 1)</code>, <code>f(3, 1) - f(2, 1)</code>, <code>moved &lt; f(2, 1)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Độ dễ chịu của bồn tắm phụ thuộc vào hai vòi x và y: <code>f(x, y) = x² + 3·x·y</code>. Có hai đầu vào thì có hai độ dốc. Đạo hàm riêng theo x hỏi: nếu chỉ x nhích, còn y đứng yên, thì f đổi nhanh cỡ nào? Bạn coi y như một con số thường và được <code>2x + 3y</code>. Ngược lại, giữ yên x thì độ dốc theo y là <code>3x</code>.</p>\n<p>Hai độ dốc gộp thành một danh sách, gọi là gradient. Nó chỉ về hướng làm f tăng nhanh nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>gradient(2, 1)</code>, <code>f(3, 1) - f(2, 1)</code>, <code>moved &lt; f(2, 1)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "For the second line compute f(3, 1) and f(2, 1) one after the other.|||Với câu thứ hai, bạn tính lần lượt f(3, 1) và f(2, 1).",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def f(x, y):\n    return x**2 + 3 * x * y\n\ndef gradient(x, y):\n    return [2 * x + 3 * y, 3 * x]\n\nstep = 0.01\ng = gradient(2, 1)\nmoved = f(2 - step * g[0], 1 - step * g[1])\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def f(x, y):\n    return x**2 + 3 * x * y\n\ndef gradient(x, y):\n    return [2 * x + 3 * y, 3 * x]\n\nstep = 0.01\ng = gradient(2, 1)\nmoved = f(2 - step * g[0], 1 - step * g[1])\n\ndef predict():\n    return ([7, 6], 8, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The slope 7 for x is true for tiny moves only. A whole step gives 18 - 10 = 8, because the curve bends. Walking a little against the gradient lowers f, which is the whole idea of gradient descent.</p>\n<p>Where this lives in a real model: a model with a million weights has a million partial derivatives, one per weight. The list is as long as the list of weights, always.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ dốc 7 theo x chỉ đúng với những cái nhích rất nhỏ. Bước cả một đơn vị thì được 18 - 10 = 8 vì đường cong uốn đi. Bước một chút ngược hướng gradient thì f giảm, đó là toàn bộ ý tưởng của gradient descent.</p>\n<p>Trong một mô hình thật: mô hình có một triệu trọng số thì có một triệu đạo hàm riêng, mỗi trọng số một cái. Danh sách đó luôn dài đúng bằng danh sách trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · gradient(2, 1) · For the second line compute f(3, 1) and f(2, 1) one after the other.",
+              "vi": "predict()[0] · gradient(2, 1) · Với câu thứ hai, bạn tính lần lượt f(3, 1) và f(2, 1)."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[7, 6]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · f(3, 1) - f(2, 1) · For the second line compute f(3, 1) and f(2, 1) one after the other.",
+              "vi": "predict()[1] · f(3, 1) - f(2, 1) · Với câu thứ hai, bạn tính lần lượt f(3, 1) và f(2, 1)."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "8"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · moved < f(2, 1) · For the second line compute f(3, 1) and f(2, 1) one after the other.",
+              "vi": "predict()[2] · moved < f(2, 1) · Với câu thứ hai, bạn tính lần lượt f(3, 1) và f(2, 1)."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([7, 6], 8, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "2 × 2 + 3 × 1, and 3 × 2.|||2 × 2 + 3 × 1, và 3 × 2."
+        },
+        {
+          "loi": "A whole step of 1 is large: 9 + 9 minus 4 + 6.|||Bước cả 1 đơn vị là lớn: 9 + 9 trừ đi 4 + 6."
+        },
+        {
+          "loi": "We step against the gradient, so f goes down.|||Ta bước ngược hướng gradient nên f giảm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Nudging the knobs of a synthesizer",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A synthesizer has many knobs, and a function scores how harsh the sound is. The formula is a secret. You still want to know what each knob does. So nudge one knob up a little, then down a little, divide the change by the distance, put it back, go to the next. The list of answers is the gradient, measured instead of derived.</p>\n<p>Two knobs may be linked, for example when the same knob appears twice in the formula. You do not have to care; the measurement sees the total effect.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>nudge_all(f, x)</code> in <code>main.py</code>.</li>\n  <li><code>f</code> takes a list of numbers and returns a number. <code>x</code> is the list of knob positions, at least one.</li>\n  <li>For position i compute (f with x[i] + h minus f with x[i] - h) / (2h), with h = 0.0001 and all other knobs at their place.</li>\n  <li>Return <code>(gradient, strongest)</code>: the list of slopes, each rounded with <code>round(value, 4)</code>, and the position of the slope with the largest size without sign. On a tie take the smaller position. Compare the rounded values.</li>\n  <li><code>x</code> must be unchanged at the end.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import nudge_all; print(nudge_all(lambda v: v[0]**2 + 3*v[0]*v[1], [2.0, 1.0]))\"</code>. You should see <code>([7.0, 6.0], 0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cây đàn điện tử có nhiều núm vặn, và một hàm chấm xem tiếng gắt tới mức nào. Công thức thì giữ kín. Bạn vẫn muốn biết từng núm làm gì. Vậy hãy nhích một núm lên một chút, rồi xuống một chút, lấy thay đổi chia cho quãng nhích, trả nó về, sang núm kế tiếp. Danh sách đáp số chính là gradient, đo ra chứ không cần suy ra.</p>\n<p>Có khi một núm xuất hiện hai lần trong công thức. Bạn khỏi phải lo; phép đo thấy trọn tác động.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>nudge_all(f, x)</code> trong <code>main.py</code>.</li>\n  <li><code>f</code> nhận một danh sách số và trả về một con số. <code>x</code> là danh sách vị trí các núm, có ít nhất một núm.</li>\n  <li>Với vị trí i, bạn tính (f khi x[i] + h trừ f khi x[i] - h) / (2h), với h = 0.0001 và mọi núm khác ở nguyên chỗ.</li>\n  <li>Bạn trả <code>(gradient, strongest)</code>: danh sách độ dốc, mỗi số làm tròn bằng <code>round(value, 4)</code>, và vị trí của độ dốc có độ lớn lớn nhất khi bỏ dấu. Bằng nhau thì lấy vị trí nhỏ hơn. Bạn so các số đã làm tròn.</li>\n  <li>Xong việc thì <code>x</code> phải còn nguyên như cũ.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import nudge_all; print(nudge_all(lambda v: v[0]**2 + 3*v[0]*v[1], [2.0, 1.0]))\"</code>. Màn hình phải hiện <code>([7.0, 6.0], 0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "nudge_all(lambda v: v[0]**2 + 3*v[0]*v[1], [2.0, 1.0])",
+          "output": "([7.0, 6.0], 0)",
+          "explanation": null
+        },
+        {
+          "input": "nudge_all(lambda v: 5*v[0] - 8*v[1] + v[2]*v[2], [1.0, 1.0, 3.0])",
+          "output": "([5.0, -8.0, 6.0], 1)",
+          "explanation": null
+        },
+        {
+          "input": "nudge_all(lambda v: (v[0] + 1) * (v[0] + 2), [3.0])",
+          "output": "([9.0], 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Start from a fresh copy of x for every knob.|||Với mỗi núm, bạn bắt đầu từ một bản chép mới của x.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def nudge_all(f, x):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def nudge_all(f, x):\n    h = 0.0001\n    gradient = []\n    for i in range(len(x)):\n        up, down = list(x), list(x)\n        up[i] += h\n        down[i] -= h\n        gradient.append(round((f(up) - f(down)) / (2 * h), 4))\n    sizes = [abs(g) for g in gradient]\n    return gradient, sizes.index(max(sizes))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This needs two calls of f per knob, so a million knobs cost two million calls. Backpropagation gives the same list for the price of about two calls in total. The measurement remains useful as a check on a small example.</p>\n<p>Where this lives in a real model: shared weights, such as one filter used at every place of a photo, also add up their slopes. A framework does it for you, handwritten code often forgets it.</p>",
+      "solutionExplanationHtmlVi": "<p>Cách này cần gọi f hai lần cho mỗi núm, một triệu núm là hai triệu lần gọi. Backpropagation cho ra đúng danh sách đó mà tổng cộng chỉ tốn cỡ hai lần gọi. Phép đo vẫn có ích để kiểm trên một ví dụ nhỏ.</p>\n<p>Trong một mô hình thật: trọng số dùng chung, như một bộ lọc quét khắp tấm ảnh, cũng cộng dồn các độ dốc lại. Thư viện tự làm việc đó, còn mã viết tay thì hay quên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nudge_all(lambda v: v[0]**2 + 3*v[0]*v[1], [2.0, 1.0]) · Start from a fresh copy of x for every knob.",
+              "vi": "nudge_all(lambda v: v[0]**2 + 3*v[0]*v[1], [2.0, 1.0]) · Với mỗi núm, bạn bắt đầu từ một bản chép mới của x."
+            },
+            "goi": "nudge_all(lambda v: v[0]**2 + 3*v[0]*v[1], [2.0, 1.0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([7.0, 6.0], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nudge_all(lambda v: 5*v[0] - 8*v[1] + v[2]*v[2], [1.0, 1.0, 3.0]) · Knob 1 is the strongest although its slope is negative.",
+              "vi": "nudge_all(lambda v: 5*v[0] - 8*v[1] + v[2]*v[2], [1.0, 1.0, 3.0]) · Núm 1 mạnh nhất dù độ dốc của nó âm."
+            },
+            "goi": "nudge_all(lambda v: 5*v[0] - 8*v[1] + v[2]*v[2], [1.0, 1.0, 3.0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([5.0, -8.0, 6.0], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nudge_all(lambda v: (v[0] + 1) * (v[0] + 2), [3.0]) · The same knob appears twice, both effects add up: 5 + 4.",
+              "vi": "nudge_all(lambda v: (v[0] + 1) * (v[0] + 2), [3.0]) · Một núm xuất hiện hai lần, hai tác động cộng lại: 5 + 4."
+            },
+            "goi": "nudge_all(lambda v: (v[0] + 1) * (v[0] + 2), [3.0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([9.0], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nudge_all(lambda v: v[0]*v[1]*v[2], [2.0, 3.0, 4.0]) · Start from a fresh copy of x for every knob.",
+              "vi": "nudge_all(lambda v: v[0]*v[1]*v[2], [2.0, 3.0, 4.0]) · Với mỗi núm, bạn bắt đầu từ một bản chép mới của x."
+            },
+            "goi": "nudge_all(lambda v: v[0]*v[1]*v[2], [2.0, 3.0, 4.0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([12.0, 8.0, 6.0], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "(lambda x: (nudge_all(lambda v: 2*v[0] + 2*v[1], x), x))([1.0, 4.0]) · The second part is your list x after the call. It must stay the same.",
+              "vi": "(lambda x: (nudge_all(lambda v: 2*v[0] + 2*v[1], x), x))([1.0, 4.0]) · Phần thứ hai là danh sách x của bạn sau lời gọi. Nó phải còn nguyên."
+            },
+            "goi": "(lambda x: (nudge_all(lambda v: 2*v[0] + 2*v[1], x), x))([1.0, 4.0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(([2.0, 2.0], 0), [1.0, 4.0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Every knob must go back before the next one moves.|||Núm nào cũng phải về chỗ cũ rồi mới nhích núm kế."
+        },
+        {
+          "loi": "Compare the sizes without sign.|||Bạn so độ lớn đã bỏ dấu."
+        },
+        {
+          "loi": "One knob at a time. Moving all of them mixes the effects.|||Mỗi lần chỉ một núm. Nhích hết cùng lúc thì các tác động lẫn vào nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A paraglider looks for the valley",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In thick fog a paraglider feels only the slope under the wings. The rule: go against the gradient, new position = position - step · gradient. But a step that is too long flies over the valley and lands higher on the other side.</p>\n<p>A careful pilot therefore checks. If the new place is not lower, halve the step and try again from the old place.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>glide(f, grad, x, step)</code> in <code>main.py</code>.</li>\n  <li><code>f</code> takes a list of numbers and returns the height. <code>grad</code> takes the same list and returns the gradient as a list. <code>x</code> is the start, <code>step</code> a positive number.</li>\n  <li>Try new = x - step · grad(x), number by number. If f(new) &lt; f(x), accept it. If not, halve the step and try again from x, with at most 20 tries in total.</li>\n  <li>Return <code>(new, used)</code>: the accepted position as a list of floats, and the step that was used. If no try was accepted, for example because the gradient is 0, return <code>(x, 0)</code>.</li>\n  <li>By hand: f = x², x = 3, gradient 6, step 0.5: new = 3 - 0.5 · 6 = 0, which is lower.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import glide; print(glide(lambda v: v[0]**2, lambda v: [2*v[0]], [3.0], 0.5))\"</code>. You should see <code>([0.0], 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong sương mù dày, người bay dù lượn chỉ cảm được độ dốc dưới cánh. Luật là: đi ngược hướng gradient, vị trí mới = vị trí - bước · gradient. Nhưng bước quá dài thì bay vọt qua thung lũng rồi đáp ở chỗ cao hơn bên kia.</p>\n<p>Phi công cẩn thận vì vậy luôn kiểm lại. Chỗ mới mà không thấp hơn thì chia đôi bước rồi thử lại từ chỗ cũ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>glide(f, grad, x, step)</code> trong <code>main.py</code>.</li>\n  <li><code>f</code> nhận một danh sách số và trả về độ cao. <code>grad</code> nhận cũng danh sách đó và trả về gradient dạng danh sách. <code>x</code> là chỗ xuất phát, <code>step</code> là số dương.</li>\n  <li>Bạn thử new = x - step · grad(x), từng con số một. Nếu f(new) &lt; f(x) thì nhận. Nếu không thì chia đôi bước và thử lại từ x, tổng cộng nhiều nhất 20 lần thử.</li>\n  <li>Bạn trả <code>(new, used)</code>: vị trí được nhận dạng danh sách số thực, và bước đã dùng. Khi mọi lần thử đều hỏng, ví dụ vì gradient bằng 0, bạn trả <code>(x, 0)</code>.</li>\n  <li>Tính tay: f = x², x = 3, gradient 6, bước 0,5: vị trí mới = 3 - 0,5 · 6 = 0, thấp hơn thật.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import glide; print(glide(lambda v: v[0]**2, lambda v: [2*v[0]], [3.0], 0.5))\"</code>. Màn hình phải hiện <code>([0.0], 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [3.0], 0.5)",
+          "output": "([0.0], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [4.0], 4)",
+          "output": "([0.0], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "glide(lambda v: v[0]**2 + 10*v[1]**2, lambda v: [2*v[0], 20*v[1]], [8.0, 1.0], 0.25)",
+          "output": "([6.0, -1.5], 0.125)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the gradient once, at the start. Only the step changes between the tries.|||Bạn tính gradient một lần lúc đầu. Giữa các lần thử chỉ có bước là đổi.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def glide(f, grad, x, step):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def glide(f, grad, x, step):\n    g = grad(x)\n    for _ in range(20):\n        new = [float(a - step * b) for a, b in zip(x, g)]\n        if f(new) < f(x):\n            return new, step\n        step = step / 2\n    return x, 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The gradient gives the direction, not the right distance. For x² from 4, the step 1 jumps to -4, equally high, and would bounce forever. In the third call the steep second direction decides how long the step may be.</p>\n<p>Where this lives in a real model: the step is the learning rate. A loss that rises or turns into nan in the first minutes nearly always means that it is too large.</p>",
+      "solutionExplanationHtmlVi": "<p>Gradient cho biết hướng, còn đi bao xa thì nó không nói. Với x² xuất phát từ 4, bước 1 nhảy sang -4, cao y như cũ, và cứ thế nảy qua nảy lại mãi. Ở lời gọi thứ ba, chính hướng thứ hai rất dốc quyết định bước được dài bao nhiêu.</p>\n<p>Trong một mô hình thật: bước chính là tốc độ học. Mất mát tăng lên hoặc thành nan trong vài phút đầu thì gần như chắc chắn là nó quá lớn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [3.0], 0.5) · Compute the gradient once, at the start. Only the step changes between the tries.",
+              "vi": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [3.0], 0.5) · Bạn tính gradient một lần lúc đầu. Giữa các lần thử chỉ có bước là đổi."
+            },
+            "goi": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [3.0], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [4.0], 4) · Steps 4, 2 and 1 are all too long. With 1 you land at -4, exactly as high.",
+              "vi": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [4.0], 4) · Các bước 4, 2 và 1 đều quá dài. Với bước 1 bạn đáp ở -4, cao y như cũ."
+            },
+            "goi": "glide(lambda v: v[0]**2, lambda v: [2*v[0]], [4.0], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "glide(lambda v: v[0]**2 + 10*v[1]**2, lambda v: [2*v[0], 20*v[1]], [8.0, 1.0], 0.25) · One direction is much steeper than the other.",
+              "vi": "glide(lambda v: v[0]**2 + 10*v[1]**2, lambda v: [2*v[0], 20*v[1]], [8.0, 1.0], 0.25) · Một hướng dốc hơn hướng kia rất nhiều."
+            },
+            "goi": "glide(lambda v: v[0]**2 + 10*v[1]**2, lambda v: [2*v[0], 20*v[1]], [8.0, 1.0], 0.25)",
+            "saiSo": 1e-8,
+            "mongDoi": "([6.0, -1.5], 0.125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "glide(lambda v: v[0]**2 + 7, lambda v: [2*v[0]], [0.0], 1) · Already at the bottom.",
+              "vi": "glide(lambda v: v[0]**2 + 7, lambda v: [2*v[0]], [0.0], 1) · Đã ở đáy rồi."
+            },
+            "goi": "glide(lambda v: v[0]**2 + 7, lambda v: [2*v[0]], [0.0], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0], 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Go against the gradient, not along it.|||Bạn đi ngược hướng gradient, đừng đi theo nó."
+        },
+        {
+          "loi": "A place of the same height is no progress.|||Chỗ cao bằng cũ thì chưa phải là tiến bộ."
+        },
+        {
+          "loi": "Check the height before you accept the step.|||Bạn kiểm độ cao rồi mới nhận bước."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

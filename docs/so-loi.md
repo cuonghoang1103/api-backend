@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá học — 9 khoá và bản đồ học còn dạy Nghị định 13/2023 đã hết hiệu lực (WEB-140)
+- **Triệu chứng:** bài học ghi Nghị định 13/2023/NĐ-CP là quy định dữ liệu cá nhân đang áp dụng, trong khi từ 01/01/2026 đã là Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.
+- **Nguyên nhân:** đợt cập nhật tháng 10 chỉ sửa khoá Luật dữ liệu và các trang chính sách, không quét các khoá khác có nhắc tới.
+- **Cách sửa:** thay ở agile-teamwork, cloud-aws, debug, đọc code cũ, mongodb, web-security, AI đa phương thức và `roadmapData.ts` (commit cùng mục này); mốc 72 giờ ghi đúng Điều 23, tính từ lúc phát hiện.
+- **Ảnh hưởng:** người học có thể trích sai văn bản khi viết tài liệu hoặc đi phỏng vấn. Các môn Academy còn nhắc nghị định cũ, để đợt riêng vì phải theo giáo trình của trường.
+- **Bài học:** văn bản luật đổi thì quét cả kho theo số hiệu, không chỉ sửa ở khoá nói về luật.
+
 ### 31/12/2026 — Web — Khoá Docker: hai chỗ sai ở bài 14.1 và 16.3 (WEB-104)
 - **Triệu chứng:** Bài 16.3 bảo hai lần push sẽ "xếp hàng", người học hiểu là lượt deploy nào cũng tới phiên. Thật ra có push thứ ba thì lượt đang chờ bị huỷ. Bài 14.1 bảo `.import` của SQLite lưu cột kiểu TEXT nên 6 lọt qua `>= 7`; cột TEXT thật thì không lọt.
 - **Nguyên nhân:** `content/courses/docker/s16-du-an-cuoi-khoa.mjs`, bảng giải thích workflow: viết theo tên gọi, không đọc kỹ tài liệu. Mỗi nhóm mặc định chỉ có một lượt chạy và một lượt chờ. `s14-moi-viec.mjs`: output đúng nhưng lý do đoán, thật ra cột không có kiểu, và SQLite bản khác tạo cột khác.

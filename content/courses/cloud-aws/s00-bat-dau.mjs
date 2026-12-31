@@ -1044,7 +1044,7 @@ ${OUT_TRE}
 
 <h3>Four questions to choose a region</h3>
 <ol>
-  <li><strong>Law and data residency.</strong> Some data must stay in a country or region (personal data, banking, government). Vietnam's personal-data rules (Decree 13/2023 and the 2025 Personal Data Protection Law) put conditions on transferring data abroad — at work, the legal team decides, not the developer.</li>
+  <li><strong>Law and data residency.</strong> Some data must stay in a country or region (personal data, banking, government). Vietnam's personal-data rules (the Personal Data Protection Law 91/2025/QH15 and Decree 356/2025, in force from 1 January 2026) put conditions on transferring data abroad — at work, the legal team decides, not the developer.</li>
   <li><strong>Latency to your users.</strong> Measure, as above. For Vietnam, Singapore is the usual default.</li>
   <li><strong>Service and instance availability.</strong> New services and instance types appear in large regions first; check the region list of the service before you design around it.</li>
   <li><strong>Price.</strong> The same t3.micro is 0.0104 USD/hour in us-east-1 and 0.0132 USD/hour in Singapore — about 27% more. For a demo that is nothing; for a fleet it is real money.</li>
@@ -1142,7 +1142,7 @@ ${OUT_TRE}
 
 <h3>Bốn câu hỏi để chọn region</h3>
 <ol>
-  <li><strong>Luật và nơi lưu dữ liệu.</strong> Có loại dữ liệu bắt buộc ở lại trong một nước hay một vùng (dữ liệu cá nhân, ngân hàng, cơ quan nhà nước). Quy định về dữ liệu cá nhân của Việt Nam (Nghị định 13/2023 và Luật Bảo vệ dữ liệu cá nhân 2025) đặt điều kiện khi chuyển dữ liệu ra nước ngoài — đi làm thì bộ phận pháp chế quyết, không phải lập trình viên.</li>
+  <li><strong>Luật và nơi lưu dữ liệu.</strong> Có loại dữ liệu bắt buộc ở lại trong một nước hay một vùng (dữ liệu cá nhân, ngân hàng, cơ quan nhà nước). Quy định về dữ liệu cá nhân của Việt Nam (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025, hiệu lực từ 01/01/2026) đặt điều kiện khi chuyển dữ liệu ra nước ngoài — đi làm thì bộ phận pháp chế quyết, không phải lập trình viên.</li>
   <li><strong>Độ trễ tới người dùng.</strong> Đo như trên. Với Việt Nam, Singapore là lựa chọn mặc định thường gặp.</li>
   <li><strong>Dịch vụ và loại máy có sẵn không.</strong> Dịch vụ mới và loại máy mới thường có ở region lớn trước; xem danh sách region của dịch vụ trước khi thiết kế dựa vào nó.</li>
   <li><strong>Giá.</strong> Cùng một máy t3.micro: 0,0104 USD/giờ ở us-east-1 và 0,0132 USD/giờ ở Singapore — đắt hơn khoảng 27%. Với một bản demo thì chẳng đáng gì; với cả đội máy thì là tiền thật.</li>

@@ -93,7 +93,7 @@ ${lenh('s04-4-dac', 14)}
 </div>
 
 <h3>💼 At work: TTL for data retention</h3>
-<p>Personal-data rules (Vietnam's Decree 13/2023 on personal data protection, GDPR for EU customers) and plain cost push teams to keep logs, sessions, verification codes and tracking events only as long as needed. A TTL index is the simplest retention mechanism: <code>createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 86400 })</code> keeps 90 days. Write the retention period in the design document, and remember that deleting millions of expired documents is real write load — on a large collection, add the TTL index outside peak hours and watch the first deletions.</p>
+<p>Personal-data rules (Vietnam's Personal Data Protection Law 91/2025/QH15, GDPR for EU customers) and plain cost push teams to keep logs, sessions, verification codes and tracking events only as long as needed. A TTL index is the simplest retention mechanism: <code>createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 86400 })</code> keeps 90 days. Write the retention period in the design document, and remember that deleting millions of expired documents is real write load — on a large collection, add the TTL index outside peak hours and watch the first deletions.</p>
 
 <h3>🎤 What an interviewer will ask</h3>
 <ul>
@@ -215,7 +215,7 @@ ${lenh('s04-4-dac', 14)}
 </div>
 
 <h3>💼 Đi làm: TTL để giữ dữ liệu đúng hạn</h3>
-<p>Quy định về dữ liệu cá nhân (Nghị định 13/2023 của Việt Nam về bảo vệ dữ liệu cá nhân, GDPR với khách hàng châu Âu) và chuyện chi phí đơn thuần buộc các nhóm chỉ giữ log, phiên đăng nhập, mã xác minh và sự kiện theo dõi trong thời gian cần thiết. Index TTL là cơ chế giữ hạn đơn giản nhất: <code>createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 86400 })</code> giữ 90 ngày. Hãy ghi thời hạn lưu vào tài liệu thiết kế, và nhớ rằng xoá hàng triệu tài liệu hết hạn là tải ghi thật — trên collection lớn, hãy thêm index TTL ngoài giờ cao điểm và theo dõi các đợt xoá đầu tiên.</p>
+<p>Quy định về dữ liệu cá nhân (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 của Việt Nam, GDPR với khách hàng châu Âu) và chuyện chi phí đơn thuần buộc các nhóm chỉ giữ log, phiên đăng nhập, mã xác minh và sự kiện theo dõi trong thời gian cần thiết. Index TTL là cơ chế giữ hạn đơn giản nhất: <code>createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 86400 })</code> giữ 90 ngày. Hãy ghi thời hạn lưu vào tài liệu thiết kế, và nhớ rằng xoá hàng triệu tài liệu hết hạn là tải ghi thật — trên collection lớn, hãy thêm index TTL ngoài giờ cao điểm và theo dõi các đợt xoá đầu tiên.</p>
 
 <h3>🎤 Phỏng vấn viên sẽ hỏi</h3>
 <ul>

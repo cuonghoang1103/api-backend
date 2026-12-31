@@ -198,7 +198,7 @@ export const THAP: TangThap[] = [
         dongGop: 'Cloudflare WAF + rate limit, giấu IP máy gốc, playbook "đang bị tấn công" cho cuongthai mini.' },
       { slug: 'devsecops', ten: 'DevSecOps', khung: true, viSao: 'Đưa các kiểm tra bảo mật vào CI để không phải nhớ làm tay.',
         dongGop: 'Pipeline CI có quét bí mật, SAST, SCA thư viện và quét image cho cuongthai mini và LabFlow.' },
-      { slug: 'privacy-data-law', ten: 'Privacy & Data Protection Law', khung: true, viSao: 'App giữ dữ liệu cá nhân thì phải theo luật (Nghị định 13/2023, GDPR).',
+      { slug: 'privacy-data-law', ten: 'Privacy & Data Protection Law', khung: true, viSao: 'App giữ dữ liệu cá nhân thì phải theo luật (Luật 91/2025/QH15, GDPR).',
         dongGop: 'Thông báo quyền riêng tư, cookie consent và chức năng xoá tài khoản đúng luật cho cuongthai mini.' },
       { slug: 'blue-team-siem', ten: 'Blue Team: Detection & SIEM', khung: true, viSao: 'Chặn chưa đủ — phải NHÌN THẤY khi có người đang tấn công.',
         dongGop: 'SOC mini cho hệ thống của bạn: gom log về SIEM, luật Sigma phát hiện dò mật khẩu và quét lỗ hổng.' },
@@ -841,7 +841,7 @@ export const KHOA: Record<string, ThongTinKhoa> = {
     'Siết chính đường ống CI, policy as code và quản lý lỗ hổng',
   ] },
   'privacy-data-law': { tuan: 1, lamDuoc: [
-    'Hiểu dữ liệu cá nhân theo GDPR và pháp luật Việt Nam (Nghị định 13/2023)',
+    'Hiểu dữ liệu cá nhân theo GDPR và pháp luật Việt Nam (Luật 91/2025/QH15)',
     'Áp dụng privacy by design, cookie và sự đồng ý',
     'Viết code xử lý yêu cầu xem/xoá dữ liệu của người dùng',
     'Chuẩn bị và thông báo khi lộ dữ liệu',

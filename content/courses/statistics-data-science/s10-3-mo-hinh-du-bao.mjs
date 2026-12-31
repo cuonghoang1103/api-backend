@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The desk wants seven daily forecasts before the first shift on Monday. A colleague has proposed a sophisticated model, but the manager wants to know what it buys over copying last week’s sheet. You’ll put both on the same calendar and give the manager a range for each day.","Quầy muốn có dự báo từng ngày cho cả tuần trước ca đầu thứ Hai. Đồng nghiệp đề xuất mô hình phức tạp, còn quản lý muốn biết nó hơn việc chép bảng tuần rồi ở đâu. Bạn sẽ đặt hai cách lên cùng lịch và đưa cho quản lý một khoảng cho mỗi ngày."],
@@ -31,6 +32,17 @@ export const lesson = bai({
       "Sau khi kiểm lịch và nạp hai mô hình, ta giữ bảy ngày cuối trong test để chấm, còn asfreq cho mô hình biết mỗi dòng cách nhau một ngày. Từ điển forecasts giữ số ngày cuối và cả tuần cuối làm hai mốc so. ETS học mức nền, xu hướng và nhịp bảy ngày theo cách cộng, còn ARIMA dùng hai bộ bậc vừa đọc ở trên. Cả hai đều dự báo trọn tuần trước khi vòng lặp tính sai số tuyệt đối trung bình (MAE), tức lấy độ lệch từng ngày bất kể thừa hay thiếu rồi chia tổng cho bảy."),
     p("The seasonal copy misses by 4.71 bookings on average, compared with 14.14 for copying the last day. ETS improves on the weekly copy here, while ARIMA falls behind it. These seven dates start on a Friday, so the result tests a Friday planning origin. Repeat the exercise with Sunday cutoffs before using it to plan Monday shifts.",
       "Bản chép tuần lệch trung bình 4,71 lượt, so với 14,14 khi chép ngày cuối. ETS cải thiện so với chép tuần ở đây, còn ARIMA kém hơn. Bảy ngày này bắt đầu thứ Sáu nên kết quả kiểm mốc lập kế hoạch vào thứ Sáu. Bạn lặp bài với mốc cắt Chủ nhật trước khi dùng để xếp ca thứ Hai."),
+    p('Look where both lines meet on Sunday.', 'Nhìn chỗ hai đường gặp nhau Chủ nhật.'),
+    hinh({
+      x: [17, 25], y: [40, 120], truc: ['December 2026', 'Tháng 12/2026', 'Bookings', 'Lượt đặt'],
+      ve: [
+        { gay: daySo([103, 58, 57, 100, 106, 106, 102], 18), net: 'dut', mau: 'cam', chu: ['Last week', 'Tuần trước'], nhanO: 0 },
+        { gay: daySo([95, 72, 57, 98, 104, 107, 96], 18), chu: ['Actual', 'Thực tế'], nhanO: 1, lech: [0, 21] },
+        { diem: [[20, 57]], chu: '57', lech: [0, 20] },
+      ],
+    },
+      'Seven forecasts copied from the previous week versus actual counts.', 'Bảy dự báo chép tuần trước so với số thực.'),
+    p('The weekly copy catches the dip exactly on the 20th.', 'Bản chép tuần trúng đáy ngày 20.'),
     p("To plan spare shifts, imagine replaying next week with different surprise visits and cancellations each time. For each day, trimming five percent of the scenarios from either end gives a central 90 percent prediction interval. The final line uses alpha=.1 to trim a tenth in total and prints the first and seventh days. Seven individual intervals offer no guarantee that the entire week will fall inside them together.",
       "Muốn biết nên dự phòng bao nhiêu người trực, bạn thử hình dung LabFlow diễn lại tuần tới nhiều lần, mỗi lần lại có một lớp đến bất ngờ hoặc huỷ lịch. Với từng ngày, bỏ năm phần trăm kịch bản ở mỗi đầu thì còn khoảng dự báo 90 phần trăm. Dòng cuối dùng alpha=.1 để bỏ tổng cộng một phần mười rồi in ngày đầu và ngày thứ bảy. Bảy khoảng riêng như thế không bảo đảm cả tuần cùng nằm gọn bên trong."),
     p("Count how often past observations fell inside the interval before you trust its label. Across twelve forecast origins, ARIMA’s nominal 90 percent intervals covered 96 percent of days and averaged 41 bookings wide. The February break inflated the estimated variability. Training only from 8 March 2026 narrowed the average width to 26 bookings with 93 percent coverage, though discarding that break also loses a valuable example if another closure is coming.",
@@ -65,6 +77,10 @@ export const lesson = bai({
       "Lần này ta dự báo cả bốn tuần một lượt, nên số liệu mới của tuần đầu không được dùng để sửa tuần sau. Nếu quầy cập nhật mỗi tuần thì câu hỏi lại khác. Khi diễn lại 12 tuần cuối, mỗi tuần chốt một lần, ETS chỉ thắng cách chép tuần ở 8 trên 12 mốc."),
     p("Across those twelve origins the average misses are 15.38 bookings for the last day, 6.40 for the last week, 5.46 for ETS and 6.65 for ARIMA. The four-week median from lesson 10.4 comes in at 4.58, beating both models with a calculation the desk can do in a spreadsheet. That answers the manager’s question even though the final week alone favoured ETS.",
       "Tính trung bình qua 12 mốc, chép ngày cuối lệch 15,38 lượt, chép tuần lệch 6,40, ETS lệch 5,46 và ARIMA lệch 6,65. Cách lấy trung vị bốn tuần ở bài 10.4 chỉ lệch 4,58 lượt, nghĩa là quầy có thể làm ngay trên bảng tính mà vẫn thắng cả hai mô hình. Đó là câu trả lời cho quản lý, dù tuần cuối riêng lẻ từng khiến ta muốn chọn ETS."),
+    p('Find the shortest bar across twelve origins.', 'Tìm cột thấp nhất khi gộp mười hai mốc.'),
+    hinh(cotSo(['MAE (bookings)', 'MAE (lượt)'], [[['Last day', 'Ngày cuối'], 15.38], [['Week', 'Tuần'], 6.4], ['ETS', 5.46], ['ARIMA', 6.65], [['Median', 'Trung vị'], 4.58]]),
+      'Average errors across twelve forecast origins.', 'Sai số trung bình qua mười hai mốc dự báo.'),
+    p('The four-week median beats ETS.', 'Trung vị bốn tuần còn tốt hơn ETS.'),
   ],
   tuKiem: [
     [["Why repeat a whole week?","Vì sao lặp cả tuần?"],["The desk knows the weekday in advance. Repeating the week preserves the observed weekend drop.","Quầy biết trước thứ trong tuần. Lặp cả tuần giữ được mức hụt cuối tuần đã thấy."]],

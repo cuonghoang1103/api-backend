@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["A teacher has offered to move a class out of the busiest hour. The manager wants to know how often reserved slots go unused and whether one room deserves special attention. Your deliverable is a short exploratory report with a peak-hour chart, a justified comparison and a way to handle the quietest room.","Giảng viên đề nghị chuyển lớp khỏi giờ bận nhất. Quản lý muốn biết chỗ đã giữ bị bỏ trống thường tới đâu và phòng nào cần chú ý riêng. Bạn nộp báo cáo khám phá ngắn có biểu đồ giờ cao điểm, phép so có lý do và cách xử lý phòng ít dữ liệu nhất."],
@@ -21,6 +22,16 @@ export const lesson = bai({
       "Giả sử bạn nhận danh sách năm lượt của một người và mỗi người trong năm người khác có một lượt. Nửa số dòng đến từ một khách. Phép so sẽ thế nào nếu người đó luôn chọn phòng nhỏ nhất? Bạn ghi cách kiểm xem một người có chi phối kết quả không."),
     p("A comparison between rooms can also reflect the mix of hours requested. If one room hosts mostly early sessions, its raw absence rate may be answering a question about time. Inspect the distribution of hours in each room and decide whether a second comparison within the same time block would help the desk.",
       "Phép so phòng cũng có thể phản ánh cơ cấu giờ yêu cầu. Nếu một phòng chủ yếu mở ca sớm thì tỷ lệ vắng thô có thể đang trả lời câu hỏi về thời gian. Bạn xem phân phối giờ từng phòng rồi quyết định phép so thứ hai trong cùng khung giờ có giúp quầy không."),
+    p('Find the highest dot and the highest cross.', 'Tìm chấm và dấu chéo cao nhất.'),
+    hinh({
+      x: [7, 18], y: [0, 40], truc: ['Hour', 'Giờ', 'Share of requests (%)', 'Tỷ trọng yêu cầu (%)'],
+      ve: [
+        { diem: [[8, 15.46], [10, 30.41], [13, 24.98], [15, 19.24], [17, 9.91]], chu: ['Room 1', 'Phòng 1'], lech: [-24, 23] },
+        { diem: [[8, 8.33], [10, 22.22], [13, 27.78], [17, 11.11], [15, 30.56]], kieu: 'x', mau: 'cam', chu: ['Room 4', 'Phòng 4'] },
+      ],
+    },
+      'Within-room shares by requested hour, rooms 1 and 4.', 'Tỷ trọng từng giờ trong yêu cầu của phòng 1 và 4.'),
+    p('The peaks differ. How stable is the peak from 36 requests?', 'Hai đỉnh khác giờ. Đỉnh từ 36 yêu cầu ổn định đến đâu?'),
     p("The equipment register can help explain capacity, but joining it by room alone repeats each booking for every machine in that room. Sketch one room with two devices and three bookings, and ask what the resulting six rows would mean. Keep a note of the unit of every table you use.",
       "Danh mục thiết bị giúp giải thích sức chứa, nhưng chỉ nối theo phòng sẽ lặp mỗi lượt cho từng máy trong phòng ấy. Bạn phác phòng hai máy ba lượt đặt rồi hỏi sáu dòng kết quả có nghĩa gì. Giữ ghi chú đơn vị từng bảng dùng."),
     h("A reservation that nobody used",
@@ -33,6 +44,10 @@ export const lesson = bai({
       "['absent', 'arrived', 'cancelled', 'unknown']\n[8, 10, 13, 15, 17]\n5981", 'python'),
     p("The three reads parse dates in the request and sensor files, while the equipment register needs no date conversion. The assertion catches duplicate booking IDs before you count absences. The next two prints list observed statuses and hours, and the last counts 5,981 distinct people. Since there are fewer people than bookings, repeated visits deserve attention when you construct intervals.",
       "Ba dòng đọc tệp đưa ngày đặt và ngày đo về cùng kiểu ngày tháng, còn danh mục máy chỉ cần đọc như bảng thường. Lệnh assert bắt trường hợp một mã lượt xuất hiện hai lần trước khi bạn đếm người vắng. Hai dòng in tiếp cho biết những trạng thái và khung giờ nào có mặt, còn dòng cuối đếm 5.981 người riêng biệt. Vì số người ít hơn số lượt nên bạn cần xét chuyện một người quay lại nhiều lần khi dựng khoảng."),
+    p('Locate the two bars after absent.', 'Tìm hai cột sau cột Vắng.'),
+    hinh(cotSo(['Requests', 'Yêu cầu'], [[['Arrived', 'Đã đến'], 27974], [['Absent', 'Vắng'], 4250], [['Cancelled', 'Đã huỷ'], 2856], [['Unknown', 'Chưa rõ'], 728]]),
+      'All requests grouped by the four recorded statuses.', 'Mọi yêu cầu theo bốn trạng thái trong tệp.'),
+    p('Should cancellations and unknowns enter the absence denominator?', 'Mẫu số tỷ lệ vắng có tính lượt huỷ và chưa rõ không?'),
     loi("A regular visitor who often misses appointments can leave the same pattern across many rows. Treating each booking as a fresh visitor and resampling rows separately can produce an interval narrow enough to convince the manager that rooms differ sharply. Check whether that visitor books across rooms before deciding which records should stay together.",
       "Giả sử một khách quen thường xuyên lỡ hẹn, bạn sẽ thấy cùng thói quen ấy xuất hiện ở nhiều dòng. Nếu coi mỗi lượt như một người mới rồi rút lại từng dòng, khoảng ước lượng có thể hẹp đến mức khiến quản lý tin rằng phòng này khác hẳn phòng kia. Hãy xem khách ấy có đặt ở nhiều phòng không trước khi quyết định đơn vị nào cần đi cùng nhau khi lấy mẫu lại."),
     h("How much evidence does a small room have?",

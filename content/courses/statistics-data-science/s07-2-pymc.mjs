@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { thuoc, daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["A colleague has added a second booking screen and wants to model both screens together. Before you trust a computer to handle the more complex version, you need a case where you already know the answer. You will build that test case in PyMC, examine two runs with ArviZ and decide whether the samples are good enough to report.","Đồng nghiệp vừa thêm một màn hình đặt phòng và muốn mô hình hoá cả hai màn hình cùng lúc. Trước khi giao bài toán phức tạp cho máy, bạn cần một trường hợp đã biết đáp án. Bạn sẽ dựng trường hợp ấy bằng PyMC, xem hai chuỗi kết quả với ArviZ rồi quyết định mẫu đã đủ tốt để báo cáo chưa."],
@@ -49,6 +50,16 @@ rate  0.234  0.007     0.223     0.245   383.432   603.886  1.005        0.0    
       "Trong mô hình, rate là đại lượng chưa biết có tên và dùng tiên nghiệm Beta như trước. Dòng Binomial cho biết tổng quan sát đến từ len(y) lần thử độc lập với xác suất thành công rate. Chuyển tổng thành số nguyên giúp truyền đúng số đếm quan sát."),
     p("The sampling call asks for two chains, each with 500 retained draws after 500 tuning steps. During tuning the sampler learns how to move through the plausible region. One core runs the chains in sequence, and the seed lets you repeat the experiment on the same setup.",
       "Lệnh lấy mẫu yêu cầu hai chuỗi, mỗi chuỗi giữ 500 mẫu sau 500 bước tinh chỉnh. Trong lúc tinh chỉnh, bộ lấy mẫu học cách di chuyển qua vùng giá trị hợp lý. Một nhân chạy hai chuỗi nối tiếp và hạt giống giúp bạn lặp lại thí nghiệm trên cùng môi trường."),
+    p('Trace each line from left to right.', 'Dò từng đường từ trái qua phải.'),
+    hinh({
+      x: [0, 30], y: [21, 27], truc: ['Draw', 'Lượt rút', 'Rate (%)', 'Tỷ lệ (%)'],
+      ve: [
+        { gay: daySo([23.25, 25.13, 25.01, 24.18, 24.33, 23.96, 23.11, 23.09, 22.63, 24.97, 22.59, 25.26, 22.55, 23.72, 23.75, 24.5, 24.63, 23.51, 23.55, 23.55, 22.99, 23.25, 22.9, 22.84, 22.83, 23.88, 24.56, 24.07, 24.07, 23.64]), chu: ['Chain 1', 'Chuỗi 1'], nhanO: .06, lech: [0, -16] },
+        { gay: daySo([24.29, 23.93, 23.6, 21.82, 21.82, 23.38, 22.98, 23.23, 23.23, 23.01, 23.01, 21.99, 22.64, 23.5, 22.49, 22.58, 23.19, 24.02, 24.38, 24.55, 23.75, 23.75, 23.95, 23.95, 23.95, 24.41, 24.02, 24.2, 23.71, 25.75]), mau: 'cam', net: 'dut', chu: ['Chain 2', 'Chuỗi 2'], nhanO: .12, lech: [0, 20] },
+      ],
+    },
+      'First 30 retained rates per chain with seed 72.', 'Ba mươi tỷ lệ đầu giữ lại mỗi chuỗi với hạt giống 72.'),
+    p('They cross often. Can thirty draws establish convergence?', 'Hai đường cắt nhau nhiều lần. Ba mươi lượt đã đủ kết luận hội tụ chưa?'),
     p("PyMC reports which sampler it chose, NUTS in this case, and warns that two chains are too few for a thorough check. NUTS uses the slope of the probability landscape to guide its steps. The elapsed time is one machine’s measurement rounded to seconds, while the advice to run at least four chains addresses the risk of both walkers missing the same room.",
       "Ngay khi bắt đầu, PyMC báo đã chọn NUTS, bộ lấy mẫu dựa vào độ dốc để tìm đường qua những vùng có nhiều xác suất. Dòng báo thời gian làm tròn đến giây trên máy chạy ví dụ, còn dòng cuối nhắc rằng hai chuỗi là quá ít để kiểm tra kỹ. Cả hai người đi bộ trong câu chuyện lúc nãy có thể cùng bỏ sót một phòng, nên khi làm thật ta cần ít nhất bốn chuỗi."),
     h("What the summary actually tells you",
@@ -89,6 +100,10 @@ print(int(trace.sample_stats["diverging"].values.sum()))`,
       "Dòng đầu nạp NumPy, dòng sau lấy mảng từ nhóm hậu nghiệm. Kích thước cho biết có hai hàng, mỗi hàng 500 mẫu, nên lấy trung bình theo trục một cho trung bình từng chuỗi. Chênh lệch chưa tới một phần mười điểm phần trăm."),
     p("The quantiles use both chains together after that comparison. The direct calculation adds 714 returns and 2,325 misses to the prior settings, giving 716 and 2,333. The two intervals agree to within about a tenth of a percentage point at either end.",
       "Sau khi so hai chuỗi, bạn lấy phân vị trên mẫu gộp. Phép tính trực tiếp cộng 714 người quay lại và 2.325 người vắng vào tiên nghiệm để được 716 và 2.333. Hai khoảng khớp nhau trong phạm vi khoảng một phần mười điểm phần trăm ở mỗi đầu."),
+    p('Compare the ends of the two segments.', 'So hai đầu của mỗi đoạn.'),
+    hinh(thuoc([21, 26], ['Rate (%)', 'Tỷ lệ (%)'], [['PyMC', 23.4, 21.99, 24.93], ['Beta', 23.48, 22, 25]]),
+      'Posterior means and central 95% intervals.', 'Trung bình hậu nghiệm và khoảng giữa 95%.'),
+    p('The upper ends differ by just 0.07 points.', 'Hai đầu trên chỉ lệch 0,07 điểm phần trăm.'),
     p("Summing the divergence flags gives zero. I would accept the rehearsal and retain the direct answer as a check for later changes. For a consequential decision I would also inspect the paths over time and run more chains in a suitable environment.",
       "Cộng cờ phân kỳ cho số không. Tôi sẽ chấp nhận lần tập này và giữ đáp án trực tiếp để kiểm những thay đổi về sau. Với quyết định quan trọng, tôi còn xem đường đi theo thời gian và chạy thêm chuỗi trong môi trường thích hợp.")
   ],

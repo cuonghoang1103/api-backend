@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The interviewer writes “repeat bookings down 10%” on the board and waits. A teammate immediately suggests sending reminders. You have twenty minutes to find out what actually fell and design a test that could distinguish a useful reminder from an extra interruption.","Người phỏng vấn viết “đặt lại giảm 10%” lên bảng rồi chờ. Đồng đội lập tức đề nghị gửi nhắc lịch. Bạn có hai mươi phút tìm xem thực ra thứ gì giảm rồi thiết kế phép thử phân biệt lời nhắc hữu ích với một lần làm phiền."],
@@ -7,6 +8,10 @@ export const lesson = bai({
       "Cho con số một mẫu số"),
     p("If the desk served 200 returning people last week and 180 this week, the count fell by ten percent. If both weeks had a thousand eligible people, the rate fell from 20 to 18 percent, a drop of two percentage points. Now suppose only 900 people were eligible this week. You have exactly the same drop in count with no change in rate.",
       "Nếu quầy phục vụ 200 người quay lại tuần trước và 180 tuần này, số đếm giảm mười phần trăm. Nếu cả hai tuần có nghìn người đủ điều kiện, tỷ lệ giảm từ 20 xuống 18 phần trăm, tức hai điểm phần trăm. Giờ giả sử tuần này chỉ có 900 người đủ điều kiện. Bạn có cùng mức giảm số đếm mà tỷ lệ giữ nguyên."),
+    p('Read both fractions starting with 180.', 'Đọc hai phân số bắt đầu bằng 180.'),
+    hinh(cotSo(['Return rate (%)', 'Tỷ lệ quay lại (%)'], [['200/1000', 20], ['180/1000', 18], ['180/900', 20]]),
+      'Illustration of two possible denominators this week.', 'Minh hoạ hai mẫu số có thể có tuần này.'),
+    p('Which denominator leaves the rate unchanged?', 'Mẫu số nào giữ nguyên tỷ lệ?'),
     p("Ask the interviewer to define eligibility and the observation window. A person who first booked yesterday has had less time to return than someone who booked a month ago. For a seven-day outcome, compare groups whose full seven days have elapsed, using the same time zone and the same definition of a successful booking.",
       "Bạn hỏi người phỏng vấn định nghĩa đủ điều kiện và cửa sổ quan sát. Người đặt lần đầu hôm qua có ít thời gian quay lại hơn người đặt tháng trước. Với kết quả bảy ngày, bạn so nhóm đã trôi đủ bảy ngày, cùng múi giờ và cùng định nghĩa đặt thành công."),
     h("Draw a tree that adds up",
@@ -17,6 +22,17 @@ export const lesson = bai({
       "A[Người quay lại] --> B[Người đủ điều kiện theo thiết bị]; B --> C[Tỷ lệ quay lại từng thiết bị]; C --> D[Kiểm thay đổi cơ cấu]"),
     p("Imagine phones have a return rate of ten percent and desktops have 30 percent. With equal numbers, the combined rate is 20 percent. Move a tenth of the entire population from desktop to phone and it becomes 18 percent even though both device rates stay fixed. The desk would investigate the source of new traffic before redesigning a screen.",
       "Bạn hình dung điện thoại có tỷ lệ quay lại mười phần trăm, máy tính 30 phần trăm. Hai nhóm bằng nhau cho tỷ lệ chung 20 phần trăm. Chuyển một phần mười toàn bộ người từ máy tính sang điện thoại thì còn 18 phần trăm dù hai tỷ lệ giữ nguyên. Quầy sẽ điều tra nguồn khách mới trước khi đổi giao diện."),
+    p('Move from 50% to 60% mobile.', 'Dò từ 50% tới 60% di động.'),
+    hinh({
+      x: [0, 100], y: [0, 35], truc: ['Mobile share (%)', 'Tỷ trọng di động (%)', 'Return rate (%)', 'Tỷ lệ quay lại (%)'],
+      ve: [
+        { ham: x => 30 - .2 * x },
+        { diem: [[50, 20]], chu: '20%', lech: [0, -15] },
+        { diem: [[60, 18]], chu: '18%', lech: [0, 23], mau: 'cam' },
+      ],
+    },
+      'Illustrative weighted rate with device rates fixed at 10% and 30%.', 'Minh hoạ trung bình có trọng số khi hai tỷ lệ giữ ở 10% và 30%.'),
+    p('Changing the mix alone lowers the total rate.', 'Chỉ đổi cơ cấu cũng làm tỷ lệ chung giảm.'),
     chay("import pandas as pd\nd = pd.read_csv(\"experiment.csv\")\nassert d.user_id.is_unique and d.booked_again.isin([0, 1]).all()\ng = d.groupby(\"device\").booked_again.agg([\"mean\", \"size\"])\nprint(g.round(4))\nfor population in [g[\"size\"], g[\"size\"] * .9]:\n    print(population.sum(), round((population * g[\"mean\"]).sum(), 1))",
       "           mean  size\ndevice               \ndesktop  0.2242  3600\nmobile   0.2142  2400\n6000 1321.0\n5400.0 1188.9", 'python'),
     p("After checking IDs and return flags we group by device and print the rates and counts in g. The loop uses the original population first, then multiplies each group size by 0.9 while keeping rates fixed. As the population drops from 6,000 to 5,400, expected returns fall from 1,321 to 1,188.9. The file lacks dates, so this is a scenario for testing your reasoning on the board.",

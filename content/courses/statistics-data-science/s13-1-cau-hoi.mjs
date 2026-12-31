@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["A teacher wants a reliable slot for a practical class. The lab manager wants evidence before reserving machines that other groups might need. Your first deliverable is a written analysis plan that both can read, together with a checked local copy of the data you will use for the rest of the project.","Giảng viên muốn có ca ổn định cho buổi thực hành. Quản lý phòng cần bằng chứng trước khi giữ máy mà nhóm khác có thể cần. Sản phẩm đầu tiên của bạn là kế hoạch phân tích cả hai cùng đọc được, kèm bản dữ liệu cục bộ đã kiểm để dùng suốt dự án."],
@@ -23,12 +24,31 @@ export const lesson = bai({
       "35808 24 11520\n2025-09-01 2026-12-24", 'python'),
     p("After importing pandas and NumPy we read the dates in daily.csv and set seed 1301 to reproduce the draws. A day with three bookings becomes three rows through repeat, and reset_index gives us a fresh order for booking IDs from one through n. The generator draws users, rooms, hours, equipment types and statuses. Room 4 has probability 0.001, so it receives very few requests. Finally to_csv writes requests.csv without an extra index column.",
       "Sau khi nạp pandas và NumPy, ta đọc ngày trong daily.csv rồi đặt seed 1301 để lần sau rút lại đúng chuỗi số. Nếu một ngày có ba lượt, repeat tạo ba dòng mang ngày ấy, còn reset_index đánh lại số dòng để ta cấp mã lượt đặt từ một đến n. Bộ sinh chọn người, phòng, giờ, loại máy và trạng thái, trong đó phòng 4 chỉ nhận xác suất 0,001 nên sẽ có rất ít lượt. Cuối cùng to_csv ghi requests.csv mà không thêm cột chỉ mục."),
+    p('Find room four at the baseline.', 'Tìm phòng bốn sát đáy.'),
+    hinh(cotSo(['Requests', 'Yêu cầu'], [['1', 16515], ['2', 12036], ['3', 7221], ['4', 36]]),
+      'Requests per room from the seed 1301 simulation.', 'Yêu cầu từng phòng từ mô phỏng seed 1301.'),
+    p('The tiny bar still represents 36 requests.', 'Cột rất thấp vẫn ứng với 36 yêu cầu.'),
     p("This simulation accepts every request, even when a slot already has more requests than machines. Five people asking for three machines at once represent demand unconstrained by capacity. To find out how many machines the desk actually allocated, you would need a scheduling record.",
       "Mô phỏng này nhận mọi yêu cầu, kể cả khi ca đã có nhiều yêu cầu hơn số máy. Vì vậy nếu thấy năm người muốn dùng ba máy cùng lúc, bạn đang nhìn nhu cầu chưa bị giới hạn bởi sức chứa. Muốn biết quầy thực sự phân được bao nhiêu máy thì cần thêm thông tin về cách xếp lịch."),
     p("The register numbers 24 machines, cycles through four rooms and assigns scope to the first twelve and meter to the rest. Every third machine gets the target flag before the register is saved. The cross join pairs every day with every machine, and service turns on only for target machines from 1 June 2026 onward.",
       "Danh mục đánh số 24 máy, chia lần lượt cho bốn phòng rồi gán loại scope cho 12 máy đầu và meter cho số còn lại. Cứ máy thứ ba được đánh dấu target trước khi lưu danh mục. Phép nối chéo ghép mỗi ngày với mọi máy, còn service chỉ bật khi máy thuộc nhóm đích và ngày đã từ 01/06/2026 trở đi."),
     p("Temperatures vary around 24 degrees and are rounded to one decimal place. Picture six failures per hundred ordinary machine-days, three more for the target group, one more in the later period and four fewer under maintenance. The risk line turns those changes into probabilities, then a random draw determines the failure flag. We hide about three percent of temperatures, save sensor.csv and print the sizes and date boundaries.",
       "Nhiệt độ được sinh quanh 24 độ rồi làm tròn một chữ số. Cứ hình dung một trăm ngày máy bình thường có khoảng sáu ngày hỏng, nhóm đích thêm ba, giai đoạn sau thêm một, còn bảo trì bớt bốn. Dòng risk đổi các mức ấy thành xác suất rồi so với số ngẫu nhiên để ghi cờ hỏng. Sau khi giấu khoảng ba phần trăm số đo nhiệt độ, ta lưu sensor.csv và in kích thước cùng hai ngày biên để kiểm đầu vào."),
+    p('Follow the solid target line across June 1.', 'Dò đường liền nhóm đích qua mốc 1/6.'),
+    hinh({
+      x: [-.4, 1.4], y: [3, 10], soTruc: false, luoi: false, truc: ['', '', 'Failure risk (%)', 'Nguy cơ hỏng (%)'],
+      ve: [
+        { chu: ['Before', 'Trước'], tai: [0, 3.6] },
+        { chu: ['After', 'Sau'], tai: [1, 3.6] },
+        { gay: [[0, 9], [1, 6]] },
+        { gay: [[0, 6], [1, 7]], mau: 'cam', net: 'dut' },
+        ...[[9, 6], [6, 7]].flatMap((pair, i) => pair.map((v, j) => ({
+          diem: [[j, v]], chu: String(v), lech: [j ? 28 : -28, 5], mau: i ? 'cam' : 'xanh',
+        }))),
+      ],
+    },
+      'Generator probabilities for target and other machines (dashed).', 'Xác suất đặt trong bộ sinh cho nhóm đích và máy khác (nét đứt).'),
+    p('Why does a four-point reduction produce a three-point fall?', 'Vì sao bảo trì bớt bốn điểm mà đường chỉ giảm ba?'),
     h("Your project folder",
       "Thư mục dự án"),
     p("The four files from lesson 0.1 are a starting point. For this project, use the synthetic extension introduced in lesson 13.1. Its requests file describes one intended one-hour slot per booking, even when the visitor cancelled or did not arrive. An identifier is local to this simulation, so matching a user number to the experiment or training file would create a fictitious link.",

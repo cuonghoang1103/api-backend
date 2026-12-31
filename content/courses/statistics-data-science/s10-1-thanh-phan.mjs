@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The desk has just seen a quiet Sunday. The manager wants to cut Monday staffing, but you remember the same dip last weekend. You’ll separate the weekly rhythm from a genuine change in demand and decide which dates deserve a call to the desk.","Quầy vừa trải qua một Chủ nhật vắng khách. Quản lý muốn bớt người trực thứ Hai, nhưng bạn nhớ cuối tuần trước cũng vắng như vậy. Bạn sẽ tách nhịp tuần khỏi thay đổi thật về nhu cầu và chọn ngày cần gọi hỏi quầy."],
@@ -33,8 +34,34 @@ export const lesson = bai({
       "442 63.14\n[11.6, 12.3, 13.0, 10.9, 6.8, -23.6, -31.0]\n['2026-05-20', '2026-10-07']", 'python'),
     p("The reader parses day as a date and uses it to label the counts in y. The assertion catches missing or duplicated dates before we mistake seven rows for a week. After importing STL and the plotting library, resample totals each week ending on Sunday and rolling averages the last seven days. The first print lets you check that 442 divided by seven rounds to 63.14.",
       "Dòng đọc tệp biến day thành ngày tháng rồi dùng nó làm nhãn cho từng số lượt trong y. Nếu thiếu một ngày hoặc có hai dòng cùng ngày, assert sẽ dừng trước khi ta nhầm bảy dòng với một tuần. Sau khi nạp STL và thư viện vẽ, ta cộng từng tuần kết thúc Chủ nhật bằng resample rồi lấy trung bình trượt bằng rolling. Lệnh in cho thấy 442 lượt tuần đầu chia bảy đúng bằng 63,14 sau khi làm tròn."),
+    p('Follow the four weekend dips.', 'Dò bốn đáy cuối tuần.'),
+    hinh({
+      x: [0, 29], y: [20, 95], truc: ['September 2025', 'Tháng 9/2025', 'Bookings', 'Lượt đặt'],
+      ve: [
+        { gay: daySo([73, 76, 72, 76, 68, 45, 32, 72, 74, 72, 80, 65, 34, 27, 69, 69, 70, 77, 61, 36, 35, 75, 73, 73, 73, 72, 40, 31]), chu: ['Daily', 'Ngày'], nhanO: .37 },
+        { gay: daySo([63.14, 63, 62.71, 62.71, 63.29, 62.86, 61.29, 60.57, 60.14, 59.43, 59.14, 58.71, 58.14, 58.43, 59.57, 60.43, 61, 61.43, 60.86, 62.43, 63, 62.43], 7), net: 'dut', chu: ['7 days', '7 ngày'], lech: [0, 21], mau: 'cam' },
+      ],
+    },
+      'Daily counts and trailing means for the first four weeks.', 'Số lượt từng ngày và trung bình trượt lùi bốn tuần đầu.'),
+    p('Why does the dashed line begin on day seven?', 'Vì sao đường đứt bắt đầu ở ngày thứ bảy?'),
     p("With period=7, STL looks for a weekly cycle, and robust=True limits the influence of unusual spikes. The first print after fitting gives the average contribution of each weekday starting with Monday. The next ranks residuals and points us to 20 May and 7 October 2026. The final lines draw the raw series faintly behind the rolling average and save bookings.png, where both the weekend dips and the February break stand out.",
       "Với period=7, STL tìm nhịp lặp sau mỗi bảy ngày, còn robust=True giúp hai ngày tăng đột biến ít kéo lệch đường xu hướng. Lệnh in đầu sau fit cho biết mỗi thứ thường góp thêm hay bớt bao nhiêu lượt, bắt đầu từ thứ Hai. Lệnh tiếp theo xếp phần dư để tìm hai ngày cần tra sổ, 20/05 và 07/10/2026. Ba dòng cuối vẽ đường gốc mờ bên dưới đường trung bình rồi lưu vào bookings.png, nơi bạn thấy rõ đáy cuối tuần và cả đợt nghỉ tháng Hai."),
+    p('Find the bars below zero.', 'Tìm những cột dưới số không.'),
+    hinh({
+      x: [1, 9], y: [-46, 20], soTruc: false, luoi: false, truc: ['', '', 'Seasonal bookings', 'Lượt do mùa vụ'],
+      ve: [
+        { cot: daySo([11.6, 12.3, 13, 10.9, 6.8], 2) },
+        { cot: [[7, -23.6], [8, -31]], mau: 'cam' },
+        ...[11.6, 12.3, 13, 10.9, 6.8, -23.6, -31].map((v, i) => ({
+          chu: String(v), tai: [i + 2, v + Math.sign(v) * 4], mau: v > 0 ? 'xanh' : 'cam',
+        })),
+        ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((en, i) => ({
+          chu: [en, i === 6 ? 'CN' : 'T' + (i + 2)], tai: [i + 2, -42], mau: 'den',
+        })),
+      ],
+    },
+      'Mean STL seasonal contribution by weekday across the file.', 'Đóng góp mùa vụ STL trung bình theo thứ trên cả tệp.'),
+    p('Sunday subtracts 31 bookings from trend on average.', 'Chủ nhật trung bình bớt 31 lượt so với xu hướng.'),
     loi("A colleague uses a centred weekly average as a feature available on Monday because it carries Monday’s date. It includes the next three days, so a forecast tested this way gets a preview of the answer. Keep centred smoothing for retrospective descriptions and use a trailing window at closing time.",
       "Đồng nghiệp dùng trung bình tuần đặt giữa làm biến đầu vào cho thứ Hai vì nhãn ghi thứ Hai. Nó chứa ba ngày tiếp theo nên dự báo được xem trước đáp án. Bạn dùng cách đặt giữa để mô tả quá khứ, còn khi chốt số cuối ngày thì lấy cửa sổ lùi."),
     h("When the sensor calls more often",

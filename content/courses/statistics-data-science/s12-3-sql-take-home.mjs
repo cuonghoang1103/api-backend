@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The interviewer asks for seven-day retention and hands you a table with several rows per user. Your first query looks plausible until a second visit on the same day changes the denominator. You’ll build a small event table, defend the grain of each query and prepare a take-home submission that someone else can rerun.","Người phỏng vấn hỏi tỷ lệ giữ chân sau bảy ngày rồi đưa bảng nhiều dòng mỗi người. Truy vấn đầu trông hợp lý đến khi lượt thứ hai cùng ngày làm mẫu số đổi. Bạn sẽ dựng bảng sự kiện nhỏ, bảo vệ đơn vị từng truy vấn rồi chuẩn bị bài nộp người khác chạy lại được."],
@@ -45,6 +46,18 @@ export const lesson = bai({
       "Giả sử người phỏng vấn giờ hỏi quay lại trong bảy ngày thay cho đúng ngày thứ bảy. Người quay lại trong bảng giả lập đều trở lại đúng ngày bảy. Vì thế hai định nghĩa cho cùng đáp án trên bảng ấy. Bạn cần thêm ca thử để chứng minh logic thực sự đổi."),
     p("Sketch a user with a first visit on Monday and a return on Thursday. Decide whether the starting day itself counts and whether the boundary includes the following Monday. If the interviewer asks for a rolling interval of 168 hours, a table with calendar dates alone cannot distinguish someone arriving at nine from someone arriving at five.",
       "Bạn phác một người ghé đầu thứ Hai rồi quay lại thứ Năm. Quyết định ngày đầu có tính không và biên có gồm thứ Hai kế không. Nếu người phỏng vấn hỏi khoảng trượt 168 giờ, bảng chỉ có ngày lịch không phân biệt người đến lúc chín với người đến lúc năm."),
+    p('Count forward from day zero.', 'Đếm từ ngày không.'),
+    hinh({
+      x: [-1, 8], y: [0, 2], cao: 160, luoi: false, soTruc: false,
+      ve: [
+        { doan: [[0, 1], [7, 1]] },
+        { diem: [[0, 1]], chu: ['Mon · 0', 'Thứ Hai · 0'] },
+        { diem: [[3, 1]], chu: ['Thu · 3', 'Thứ Năm · 3'], mau: 'cam', lech: [0, 24] },
+        { diem: [[7, 1]], chu: ['Mon · 7', 'Thứ Hai · 7'] },
+      ],
+    },
+      'Illustrative Thursday return and next Monday boundary.', 'Minh hoạ lượt về thứ Năm và biên thứ Hai kế tiếp.'),
+    p('Thursday qualifies within seven days but misses day seven.', 'Thứ Năm nằm trong bảy ngày nhưng không đúng ngày bảy.'),
     p("In a live SQL round you may have to work without running the query. Walk through this tiny example aloud, naming the grain of each intermediate result. When a join creates two rows for one person, show where you collapse the rows again and what information that collapse discards.",
       "Trong vòng SQL trực tiếp, bạn có thể phải làm khi chưa chạy được truy vấn. Bạn đi qua ví dụ nhỏ này thành tiếng, nêu đơn vị từng kết quả trung gian. Khi phép nối tạo hai dòng cho một người, chỉ chỗ bạn gom dòng lại và thông tin bị mất khi gom."),
     p("For the take-home version, put the boundary examples beside the expected counts. A reviewer should be able to tell whether you deliberately included day seven and excluded the starting day. That small test can save a long exchange about the meaning of retention.",
@@ -61,6 +74,10 @@ export const lesson = bai({
       "(8642, 6000)\n(2642, 1321)", 'python'),
     p("After rebuilding visits, the subquery f finds each person’s first day. The insertion joins on user ID and copies exactly the visits seven days after that date. The first print shows 8,642 rows but still only 6,000 people. Repeating the join in the final query reveals that 2,642 return visits belong to just 1,321 people.",
       "Sau khi tạo lại bảng lượt ghé, truy vấn con f tìm ngày đầu của từng người. Lệnh INSERT nối theo mã người rồi chép thêm đúng các lượt cách ngày đầu bảy ngày. Lệnh in đầu cho thấy bảng đã có 8.642 dòng nhưng vẫn chỉ có 6.000 người. Khi lặp phép nối trong truy vấn cuối, ta thấy 2.642 lượt quay lại chỉ thuộc về 1.321 người."),
+    p('Compare events with distinct IDs.', 'So lượt với mã người phân biệt.'),
+    hinh(cotSo(['Day seven', 'Ngày thứ bảy'], [[['Visits', 'Lượt'], 2642], [['People', 'Người'], 1321]]),
+      'Day-seven counts after copying visits.', 'Số đếm ngày bảy sau khi sao chép lượt ghé.'),
+    p('Which count belongs in the retention numerator?', 'Tử số giữ chân cần số đếm nào?'),
     p("The larger return count reflects repeated events. In a submission, give the reader a short run order and say which dates were invented. Include the independent check against the original flag and explain what would change if the source omitted earlier visits.",
       "Số lượt quay lại lớn hơn phản ánh sự kiện lặp. Trong bài nộp, bạn đưa thứ tự chạy ngắn và nói ngày nào được tạo giả. Kèm phép kiểm độc lập với cờ gốc rồi giải thích chuyện gì đổi nếu nguồn thiếu lượt trước."),
   ],

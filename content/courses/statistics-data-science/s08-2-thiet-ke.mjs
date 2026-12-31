@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["A designer wants to ship the shorter booking form if it gets more clicks. The room manager wants more hours of actual use, and support wants fewer failed reservations. You have a meeting before the first visitor arrives to agree on a decision rule. You will turn those competing requests into a test plan, calculate the audience it needs and review the resulting evidence.","Nhà thiết kế muốn triển khai mẫu đặt phòng ngắn nếu nó tăng lượt nhấp. Quản lý phòng muốn tăng giờ sử dụng thật, còn đội hỗ trợ muốn giảm số lần đặt thất bại. Bạn có một buổi họp trước khi khách đầu tiên đến để thống nhất quy tắc quyết định. Bạn sẽ biến các yêu cầu ấy thành kế hoạch thử, tính số người cần và xem xét bằng chứng thu được."],
@@ -58,6 +59,10 @@ print(round(plan.solve_power(nobs1=3000, alpha=.05, power=.8) * 3, 3))`,
       "Dòng nạp cung cấp bộ tính lực cho kiểm định t hai nhóm. Dòng tiếp theo tạo bộ tính, còn lời gọi đầu hỏi cỡ mẫu với mức tăng đã chuẩn hoá, alpha và lực kiểm định. Phép tính mặc định dùng kiểm định hai phía và chia đều."),
     p("The first print gives 1,154.26 people per group, which means rounding up to 1,155 in each. The final call reverses the question by giving it 3,000 people per group. Multiplying the returned standardized effect by three converts it back to hours, about 0.217.",
       "Dòng in đầu cho 1.154,26 người mỗi nhóm, nên bạn làm tròn lên 1.155 người mỗi nhóm. Lời gọi cuối đảo câu hỏi bằng cách cho trước 3.000 người mỗi nhóm. Nhân hiệu ứng chuẩn hoá thu được với ba để đổi về giờ, khoảng 0,217."),
+    p('Read accounts per arm under each bar.', 'Đọc số tài khoản mỗi nhóm dưới cột.'),
+    hinh(cotSo(['Detectable hours', 'Số giờ có thể phát hiện'], [['1155', .35], ['3000', .217]]),
+      'Planning targets at 80% power, rounded up to 1,155 accounts for 0.35 hours.', 'Mục tiêu với lực 80%, làm tròn lên 1.155 tài khoản cho 0,35 giờ.'),
+    p('More accounts let us detect a smaller gain.', 'Thêm tài khoản giúp phát hiện mức tăng nhỏ hơn.'),
     loi("Teams sometimes use the observed difference to choose a sample size after looking at the trial. An early lucky gain can make them stop too soon and overstate the benefit. Set the target from the decision and the spread from independent information before starting.",
       "Có đội dùng chênh lệch quan sát để chọn cỡ mẫu sau khi xem thí nghiệm. Một mức tăng may mắn lúc đầu có thể khiến họ dừng quá sớm và phóng đại lợi ích. Bạn cần chọn mục tiêu từ quyết định và độ phân tán từ nguồn độc lập trước khi bắt đầu.")
   ],
@@ -91,6 +96,10 @@ old       2961  8.0120   0.2050
       "Cả hai nhóm đều vượt mức tối thiểu dự kiến. Hai phép chọn truyền số giờ vào kiểm định Welch, dòng cuối làm tròn xác suất dưới giả thuyết trung bình bằng nhau. Giá trị 0,000029 ủng hộ có khác biệt, với mức tăng quan sát khoảng 0,323 giờ."),
     p("Is the gain worth the work? The 95% confidence interval of 0.171 to 0.474 hours supports a gain but spans both sides of 0.35. The planned 80% power concerns detecting a difference from zero when the true gain is 0.35 hours. I would report that the business threshold remains uncertain and ask for the latency, failure and cancellation records.",
       "Vậy có đáng triển khai không? Khoảng tin cậy 95% từ 0,171 đến 0,474 giờ ủng hộ có tăng nhưng vẫn chứa cả mức thấp hơn lẫn cao hơn 0,35 giờ. Lực 80% trong kế hoạch là khả năng phát hiện khác biệt với số không khi mức tăng thật là 0,35, nên chưa thể lấy nó làm bằng chứng đã vượt ngưỡng đáng công. Tôi sẽ báo kết quả ấy cùng yêu cầu bổ sung nhật ký độ trễ, lỗi và huỷ đăng ký."),
+    p('Find the dashed target beside the dot.', 'Tìm vạch mục tiêu cạnh chấm.'),
+    hinh(thuoc([0, .6], ['Hours', 'Giờ'], [['Welch', .323, .171, .474]], .35),
+      'Estimated gain and 95% interval in hours.', 'Ước lượng mức tăng và khoảng tin cậy 95% theo giờ.'),
+    p('The estimate falls short, but the interval extends past the target.', 'Ước lượng còn thiếu, nhưng khoảng vươn qua mục tiêu.'),
     p("Every account needs its full thirty days, including the last Friday’s arrivals. Closing the file on Friday would give late arrivals less opportunity to use a room. Record the final enrollment time and wait for the last window to mature.",
       "Mỗi tài khoản cần đủ ba mươi ngày, kể cả những người vào thứ Sáu cuối cùng. Đóng tệp ngay thứ Sáu sẽ cho người vào muộn ít cơ hội dùng phòng hơn. Bạn ghi thời điểm nhận người cuối và chờ hết cửa sổ theo dõi của họ.")
   ],

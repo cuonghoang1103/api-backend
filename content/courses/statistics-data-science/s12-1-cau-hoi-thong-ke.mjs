@@ -1,4 +1,4 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
 
 const practice = [
   [["What is a p-value?","P-value là gì?"],
@@ -83,6 +83,10 @@ const practice = [
     ["A rise in cancellations could outweigh the return gain. I would ask for that measure before expanding.","Tăng lượt huỷ có thể lấn mức tăng đặt lại. Em sẽ xin số đo ấy trước khi mở rộng."]],
 ];
 
+const phi = x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+const pooled = 1321 / 6000;
+const z = (714 / 3039 - 607 / 2961) / Math.sqrt(pooled * (1 - pooled) * (1 / 3039 + 1 / 2961));
+
 export const lesson = bai({
   lead: ["An interviewer asks for a p-value and then hands you a table of bookings. You know the definition, but the follow-up is about what you would tell the desk. You’ll practise forty questions in short rounds and use actual calculations to support your answers.","Người phỏng vấn hỏi p-value rồi đưa bảng đặt phòng. Bạn biết định nghĩa, nhưng câu hỏi tiếp là bạn sẽ nói gì với quầy. Trong bài này, bạn sẽ luyện bốn mươi câu theo vòng ngắn và dùng phép tính thật để đỡ câu trả lời."],
   noiDung: [
@@ -92,6 +96,17 @@ export const lesson = bai({
       "Giả sử LabFlow tung đồng xu để chia khách cho hai màn hình giống hệt nhau. Mỗi nhóm có mười người, nhưng bên này có ba người đặt lại còn bên kia chỉ có một, lệch hai người. Nếu xáo lại hai chồng thẻ kết quả cả trăm lần mà vẫn giữ mỗi bên mười thẻ, bao nhiêu lần ta thấy chênh ít nhất hai người theo một trong hai chiều?"),
     p("That fraction estimates a two-sided permutation p-value under the assumption that the screen affects nobody. With thousands of people, the code below approximates a test of equal rates.",
       "Tỷ lệ ấy ước lượng p-value hoán vị hai phía khi giả sử màn hình không tác động tới ai. Với hàng nghìn người, đoạn mã dưới đây dùng xấp xỉ cho giả thuyết hai tỷ lệ bằng nhau."),
+    p('Count the bars at least two people from zero.', 'Đếm cột cách số không ít nhất hai người.'),
+    hinh({
+      x: [-5, 5], y: [0, 50], truc: ['Difference in people', 'Chênh số người', 'Probability (%)', 'Xác suất (%)'],
+      ve: [
+        { cot: [[-4, 4.33], [-2, 24.77], [2, 24.77], [4, 4.33]], be: 1.3, mau: 'cam' },
+        { cot: [[0, 41.8]], be: 1.3 },
+        { chu: '41.8%', tai: [0, 46] },
+      ],
+    },
+      'Exact reshuffle probabilities for four returns among twenty people, rounded.', 'Xác suất xáo thẻ tính chính xác rồi làm tròn cho bốn lượt trong hai mươi người.'),
+    p('All but ties count, about 58.2% of shuffles.', 'Chỉ loại trường hợp hoà, còn khoảng 58,2% số lần xáo.'),
     soDo("A[State the question] --> B[Explain the experiment]; B --> C[Give the estimate]; C --> D[Name a limitation]",
       "A[Nêu câu hỏi] --> B[Kể thí nghiệm]; B --> C[Đưa ước lượng]; C --> D[Nêu giới hạn]"),
     chay("import pandas as pd\nd = pd.read_csv(\"experiment.csv\")\nassert d.user_id.is_unique and d.booked_again.isin([0, 1]).all()\nfrom scipy.stats import norm, chi2_contingency\ng = d.groupby(\"variant\").booked_again.agg([\"size\", \"sum\", \"mean\"])\npooled = d.booked_again.mean()\nse = (pooled * (1 - pooled) * (1 / g[\"size\"]).sum()) ** .5\ndiff = g.loc[\"new\", \"mean\"] - g.loc[\"old\", \"mean\"]\nprint(g.round(4))\nprint(f\"{diff * 100:.2f} pp, p={2 * norm.sf(abs(diff / se)):.4f}\")\ntable = pd.DataFrame({\"yes\": g[\"sum\"], \"no\": g[\"size\"] - g[\"sum\"]})\nprint(f\"corrected p={chi2_contingency(table, correction=True).pvalue:.4f}\")",
@@ -100,6 +115,22 @@ export const lesson = bai({
       "Sau khi kiểm dữ liệu và nạp SciPy, ta đếm người, số đặt lại và tỷ lệ từng nhóm. Nếu hai nhóm có cùng xác suất, pooled dùng cả hai để ước lượng tỷ lệ chung. Dòng se lấy căn của phương sai theo cách đã tính ở bài 11.1, lần này dùng tỷ lệ chung cho cả hai nhóm."),
     p("The diff line subtracts old from new. After printing the group table we express the gain in percentage points, then use norm.sf for one tail and double it for both directions. The yes and no table lets the chi-square test apply a continuity correction for counts that jump in whole units. That explains the slightly different p-values.",
       "Dòng diff lấy mới trừ cũ. Sau bảng nhóm, ta in mức tăng theo điểm phần trăm rồi dùng norm.sf tính xác suất ở một đuôi, nhân đôi để xét cả hai chiều. Bảng yes và no cho phép kiểm chi bình phương tính thêm hiệu chỉnh liên tục vì số đếm nhảy từng đơn vị. Vì thế hai p-value hơi khác nhau."),
+    p('Look near the baseline beyond each dashed line.', 'Nhìn sát đáy ngoài hai vạch đứt.'),
+    hinh({
+      x: [-4, 4], y: [0, .45], truc: ['z', 'z', 'Density', 'Mật độ'],
+      ve: [
+        { ham: phi },
+        ...[-1, 1].flatMap(sign => [
+          { vung: [[sign * z, 0], ...Array.from({ length: 41 }, (_, i) => {
+            const x = sign * (z + (4 - z) * i / 40);
+            return [x, phi(x)];
+          }), [sign * 4, 0]], mau: 'cam' },
+          { doan: [[sign * z, 0], [sign * z, .15]], net: 'dut', mau: 'cam', chu: (sign * z).toFixed(2), lech: [0, -35] },
+        ]),
+      ],
+    },
+      'Standard normal approximation with two tiny tails, shown to ±4.', 'Xấp xỉ chuẩn tắc với hai đuôi nhỏ, vẽ tới ±4.'),
+    p('Both tails together give p ≈ 0.0051.', 'Cộng cả hai đuôi được p ≈ 0,0051.'),
     p("Close the file and try answering before opening the cards below.",
       "Thử đóng tệp và trả lời trước khi mở các thẻ bên dưới."),
     loi("A candidate hears “95 percent” and says there is a 95 percent chance that this fixed interval contains the true value. That confuses the procedure with its single result. Describe repeated trials and say what range this particular calculation produced.",

@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The desk has a new alert that fires whenever bookings exceed 100. It keeps interrupting staff on ordinary weekdays and misses a surprising Sunday. You’ll replay earlier decisions, measure forecasting errors and design an alert that looks at what was expected that day.","Quầy vừa đặt cảnh báo khi lượt đặt vượt 100. Nó liên tục làm phiền nhân viên vào ngày thường mà bỏ sót một Chủ nhật bất ngờ. Bạn sẽ diễn lại các quyết định cũ, đo sai số dự báo rồi dựng cảnh báo dựa trên mức kỳ vọng từng ngày."],
@@ -17,6 +18,10 @@ export const lesson = bai({
       "Giả sử bạn đoán 30 lượt Chủ nhật và 90 lượt thứ Hai. Thực tế là 25 và 95, nên hai sai số triệt tiêu nếu lấy trung bình có dấu. Quầy vẫn dư năm chỗ một ngày và gặp thêm năm yêu cầu ngày kia. Lấy trị tuyệt đối trước giúp bạn thấy cả hai lần lệch."),
     p("Mean absolute error, or MAE, adds those magnitudes and divides by the number of forecasts. Here it gives five bookings. A manager can compare that with a shift’s spare capacity, but an average hides whether the largest misses all occur on the same weekday. Keep a separate breakdown by day and by distance from the forecast date.",
       "Sai số tuyệt đối trung bình (MAE) cộng độ lớn rồi chia cho số dự báo. Ở đây kết quả là năm lượt. Quản lý có thể so với sức chứa dự phòng của một ca, nhưng trung bình che việc sai lệch lớn nhất có cùng rơi vào một thứ hay không. Bạn giữ bảng riêng theo thứ và khoảng cách từ ngày dự báo."),
+    p('Measure both distances to zero.', 'Đo cả hai khoảng cách tới số không.'),
+    hinh(thuoc([-8, 8], ['Forecast − actual', 'Dự báo − thực tế'], [[['Sunday', 'Chủ nhật'], 5], [['Monday', 'Thứ Hai'], -5]], 0),
+      'Illustrative signed errors for two shifts.', 'Minh hoạ sai số có dấu của hai ca.'),
+    p('The signs cancel. The distances add to ten.', 'Hai dấu triệt tiêu. Hai khoảng cách cộng thành mười.'),
     p("Now divide each miss by its actual count before averaging and multiply by 100. This gives mean absolute percentage error, or MAPE. Five missed bookings count as 20 percent on Sunday and about 5.3 percent on Monday. If a closure leaves zero bookings, the division is undefined, and a single booking can give a small miss overwhelming influence.",
       "Giờ bạn chia từng mức lệch cho số thực tế trước khi lấy trung bình rồi nhân 100. Ta có sai số phần trăm tuyệt đối trung bình (MAPE). Lệch năm lượt chiếm 20 phần trăm Chủ nhật và khoảng 5,3 phần trăm thứ Hai. Nếu đóng cửa khiến lượt bằng 0 thì phép chia không xác định, còn một lượt duy nhất có thể khiến sai số nhỏ chi phối kết quả."),
     h("One calendar for both contenders",
@@ -69,6 +74,20 @@ export const lesson = bai({
       "Dòng in đầu cho ngưỡng 11,05 và 39 cảnh báo trong 353 ngày, tức khoảng 11 lần trên trăm ngày, hơn gấp đôi mức năm lần mà phân vị 95 gợi ra. Hai cú tăng lớn nhất đều rơi vào lúc quầy mở lại, nên hai dòng in sau lần lượt xem riêng rồi bỏ qua giai đoạn 14/02–01/03. Ngay cả khi bỏ đợt ấy vẫn còn 25 cảnh báo."),
     p("The jump of 44 on 20 May triggered a false alert for a drop of 40 on 27 May. The same thing happened with a rise of 42 on 7 October and a fall of 41 on 14 October because the spike became next week’s baseline. Try the median of four matching weekdays instead and recalibrate the threshold using the new errors.",
       "Ngày 20/05 tăng 44 lượt, đến 27/05 lại báo giảm 40. Chuyện ấy lặp lại với 07/10 tăng 42 và 14/10 giảm 41, vì quầy vừa lấy ngày đột biến làm chuẩn cho tuần sau. Để tránh hai lần báo giả này, ta có thể lấy trung vị bốn tuần cùng thứ rồi hiệu chỉnh lại ngưỡng trên những sai số mới."),
+    p('Read each pair one week apart.', 'Đọc từng cặp cách nhau một tuần.'),
+    hinh({
+      x: [0, 5], y: [-60, 60], soTruc: false, luoi: false, truc: ['', '', 'Weekly change', 'Chênh lệch tuần'],
+      ve: [
+        ...[11.05, -11.05].map(y => ({ doan: [[.2, y], [4.8, y]], net: 'dut', mau: 'xam' })),
+        ...[44, -40, 42, -41].flatMap((v, i) => [
+          { cot: [[i + 1, v]], be: .5, mau: v > 0 ? 'xanh' : 'cam' },
+          { chu: ['20/05', '27/05', '07/10', '14/10'][i], tai: [i + 1, v > 0 ? -24 : 24] },
+          { chu: String(v), tai: [i + 1, v + Math.sign(v) * 10] },
+        ]),
+      ],
+    },
+      'Four 2026 alerts beyond ±11.05 bookings.', 'Bốn cảnh báo năm 2026 vượt biên ±11,05 lượt.'),
+    p('Which spike becomes the next baseline?', 'Đỉnh nào thành mốc so kế tiếp?'),
   ],
   tuKiem: [
     [["Why score a whole forecast week together?","Vì sao chấm cả tuần dự báo cùng lúc?"],["The desk commits to its rota before Monday. Updating with Tuesday’s result would give later days an advantage the desk lacks.","Quầy chốt lịch trực trước thứ Hai. Cập nhật bằng kết quả thứ Ba sẽ cho các ngày sau lợi thế mà quầy không có."]],

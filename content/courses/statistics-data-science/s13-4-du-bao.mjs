@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The manager must decide how many devices to reserve for the next semester before the next timetable is final. You have a history of requests and a register of machines. Your task is to forecast demand by type, show how uncertain the busiest slots are and describe what evidence would justify buying another device.","Quản lý phải quyết định giữ bao nhiêu máy cho học kỳ tới trước khi lịch mới chốt. Bạn có lịch sử yêu cầu và danh mục máy. Nhiệm vụ là dự báo nhu cầu theo loại, cho thấy độ bất định ở ca bận nhất rồi mô tả bằng chứng nào đủ để mua thêm máy."],
@@ -7,12 +8,20 @@ export const lesson = bai({
       "Mười hai lượt đặt khác mười hai máy thế nào?"),
     p("Picture a room with three machines and twelve requests. On one day those requests are spread across four shifts, with three in each. On another day six people arrive together at ten. Both days have the same total, but the purchasing question changes because a machine can serve different people at different times.",
       "Bạn hình dung phòng có ba máy và mười hai yêu cầu. Một ngày yêu cầu trải đều bốn ca, mỗi ca ba. Ngày khác sáu người đến cùng lúc mười giờ. Hai ngày có cùng tổng nhưng câu hỏi mua máy thay đổi vì một máy có thể phục vụ nhiều người vào giờ khác nhau."),
+    p('Compare peak loads to the three machines.', 'So đỉnh nhu cầu với ba máy.'),
+    hinh(cotSo(['Peak requests', 'Yêu cầu ở ca đông nhất'], [[['Even', 'Chia đều'], 3], ['10:00', 6]], 3),
+      'Illustration of two twelve-request days with different peaks.', 'Minh hoạ hai ngày cùng mười hai yêu cầu nhưng khác đỉnh.'),
+    p('Which schedule requires shifting requests for exclusive use?', 'Nếu mỗi người dùng riêng máy, lịch nào cần chuyển ca?'),
     p("Ask whether a request is for exclusive use of one machine and whether a class can move to a nearby room. The project data give the intended slot and equipment type, but no record of sharing or waiting lists. Document your assumptions and compare a strict schedule with one that allows the desk to move requests.",
       "Bạn hỏi mỗi yêu cầu có cần dùng riêng một máy và lớp có thể chuyển sang phòng gần đó không. Dữ liệu dự án cho ca dự kiến và loại máy nhưng thiếu hồ sơ dùng chung hay danh sách chờ. Bạn ghi giả định rồi so lịch cố định với cách cho phép quầy chuyển yêu cầu."),
     p("A real desk may stop accepting bookings once a room fills, leaving some demand unrecorded. This LabFlow simulation accepts every request, even when a slot already has more requests than machines. Treat the counts as unconstrained demand. To estimate how many people actually had to wait, you would need the desk’s allocation rules.",
       "Ngoài đời, khi quầy ngừng nhận đặt lúc phòng kín, số lượt ghi được có thể thấp hơn số người muốn dùng máy. Trong mô phỏng LabFlow thì ngược lại, mọi yêu cầu đều được ghi nhận kể cả khi ca đã vượt số máy. Vì thế ta đang dự báo nhu cầu chưa bị chặn, còn muốn biết bao nhiêu người thực sự phải chờ thì cần thêm cách quầy phân máy."),
     p("Each room has three machines of each type, yet the busiest slot has 15 requests for one type at the same hour. In room 1, count all 4,800 date, type and hour combinations, including empty slots. About 43 percent exceed three requests, rising to 73 percent at ten o’clock. Before changing a join or proposing five times as many machines, check how many people actually arrive and how many classes could move.",
       "Mỗi phòng có ba máy mỗi loại, vậy mà ô đông nhất có tới 15 yêu cầu cùng giờ cùng loại. Riêng phòng 1, khi tính đủ 4.800 ô theo ngày, loại máy và giờ, kể cả ô trống, ta thấy khoảng 43 phần trăm số ô có hơn ba yêu cầu. Nếu chỉ xét ca mười giờ thì tỷ lệ ấy lên tới 73 phần trăm. Nếu gặp những số này, bạn đừng vội sửa phép nối hay đề nghị mua gấp năm lần số máy. Hãy xem có bao nhiêu người thực sự đến và bao nhiêu lớp có thể chuyển ca."),
+    p('Compare ten with seventeen o’clock.', 'So mười giờ với mười bảy giờ.'),
+    hinh(cotSo(['Slots over capacity (%)', 'Ca vượt sức chứa (%)'], [['08:00', 28.02], ['10:00', 72.92], ['13:00', 59.38], ['15:00', 42.5], ['17:00', 10.31]]),
+      'Room 1 slots above three requests, counting 960 slots per hour including empty ones.', 'Ca phòng 1 vượt ba yêu cầu, tính đủ 960 ô mỗi giờ kể cả ô trống.'),
+    p('Which hour is worth asking about for a class move?', 'Nên hỏi về giờ nào để chuyển lớp?'),
     soDo("A[Define the slot] --> B[Map the teaching calendar]; B --> C[Replay forecasts]; C --> D[Compare capacity]",
       "A[Định nghĩa ca] --> B[Ánh xạ lịch học]; B --> C[Diễn lại dự báo]; C --> D[So sức chứa]"),
     h("What the register can tell you",

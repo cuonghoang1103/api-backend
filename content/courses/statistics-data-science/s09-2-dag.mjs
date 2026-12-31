@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The safety team offers you a spreadsheet with twenty columns and asks you to adjust for all of them. One column records whether an instructor reviewed the visitor’s work after the briefing. You suspect that adding it could make the result worse. You will draw the proposed causes, choose a defensible adjustment set and see how much the answer changes.","Đội an toàn đưa bạn bảng tính hai mươi cột và đề nghị điều chỉnh theo tất cả. Một cột ghi việc người hướng dẫn có xem lại thao tác của khách sau buổi hướng dẫn không. Bạn nghi rằng thêm cột ấy có thể khiến kết quả tệ đi. Bạn sẽ vẽ các nguyên nhân giả định, chọn tập điều chỉnh có căn cứ rồi xem đáp án thay đổi bao nhiêu."],
@@ -38,6 +39,10 @@ export const lesson = bai({
       "Bạn hình dung bốn khách đại diện cho mọi tổ hợp giữa được hướng dẫn và phạm lỗi nghiêm trọng. Mỗi tổ hợp có một khách, nên một nửa nhóm được hướng dẫn và một nửa nhóm kia mắc lỗi. Người hướng dẫn xem lại thao tác của mọi người đã tham dự hoặc đã phạm lỗi nghiêm trọng."),
     p("Among reviewed visitors, both trained people appear but only the untrained person with a mistake appears. Now half the trained visitors and all the untrained visitors have mistakes. The review rule has created an apparent benefit from nothing.",
       "Trong nhóm được xem lại, cả hai người đã tham dự đều có mặt nhưng nhóm kia chỉ còn người mắc lỗi. Giờ một nửa nhóm được hướng dẫn và toàn bộ nhóm chưa được hướng dẫn mắc lỗi. Quy tắc xem lại đã tạo ra lợi ích tưởng như có thật từ con số không."),
+    p('Compare the bars with the original 50% line.', 'So hai cột với vạch 50% ban đầu.'),
+    hinh(cotSo(['Mistakes among reviewed visitors (%)', 'Tỷ lệ mắc lỗi trong nhóm được xem lại (%)'], [[['Trained', 'Đã học'], 50], [['Untrained', 'Chưa học'], 100]], 50),
+      'Illustration of selection through review.', 'Minh hoạ cách chọn người qua bước xem lại.'),
+    p('Which absent visitor would restore equal rates?', 'Thêm lại khách nào thì hai tỷ lệ bằng nhau?'),
     p("Review is a <strong>collider</strong>, a variable where two arrows meet head-on. The path from training through review to errors is blocked until you select on review or adjust for it. That selection can open the path and introduce a misleading association.",
       "Việc xem lại là <strong>biến va chạm</strong> (collider), nơi hai mũi tên cùng chĩa vào. Đường từ hướng dẫn qua xem lại tới lỗi bị chặn cho đến khi bạn chọn mẫu theo việc xem lại hoặc điều chỉnh theo nó. Lựa chọn ấy có thể mở đường và đưa vào một liên hệ gây hiểu lầm."),
     loi("A team analyzes only reviewed cases because the instructor has checked their records carefully. That choice favors a group in which untrained users are included mainly because they made mistakes. Keep the eligible population intact and examine the review process separately.",
@@ -96,6 +101,10 @@ trained + semesters + risky_work -1.005 [-1.124, -0.887]`, 'python'),
       "Dòng nạp cung cấp giao diện công thức. Mỗi lượt tạo công thức với error_score ở bên trái và các biến giải thích đã chọn ở bên phải. Tuỳ chọn HC3 ước lượng độ bất định có hiệu chỉnh cho phương sai phần dư không đều và quan sát có ảnh hưởng lớn."),
     p("The print extracts the attendance coefficient and the corresponding interval. Experience alone moves the estimate from minus 2.195 to minus 0.730, since participants tend to have more practice. Adding risk brings it to minus 1.005 because risk is also more common among participants and increases mistakes.",
       "Dòng in lấy hệ số tham dự cùng khoảng tương ứng. Riêng kinh nghiệm đưa ước lượng từ âm 2,195 về âm 0,730 vì người tham dự thường có nhiều thực hành hơn. Thêm rủi ro đưa kết quả về âm 1,005 vì công việc rủi ro cũng phổ biến hơn trong nhóm tham dự và làm tăng lỗi."),
+    p('Track the dots as controls enter.', 'Dò các chấm khi thêm biến điều chỉnh.'),
+    hinh(thuoc([-2.6, 0], ['Error score', 'Điểm lỗi'], [[['Raw', 'Thô'], -2.195, -2.379, -2.01], [['Experience', 'Kinh nghiệm'], -.73, -.877, -.584], [['Both', 'Cả hai'], -1.005, -1.124, -.887]], -1),
+      'Attendance coefficients and 95% intervals versus the simulated −1.', 'Hệ số tham dự và khoảng tin cậy 95% so với mốc mô phỏng −1.'),
+    p('Only the last interval contains the reference.', 'Chỉ khoảng cuối chứa mốc tham chiếu.'),
     p("The final interval from minus 1.124 to minus 0.887 contains the simulated effect. I would report an estimated one-point reduction assuming the two background variables suffice, the linear mean model fits and people’s outcomes are independent. Review comes after the decision and could select visitors based on both attendance and errors.",
       "Khoảng cuối từ âm 1,124 đến âm 0,887 chứa hiệu ứng mô phỏng. Tôi sẽ báo mức giảm ước lượng một điểm với giả định hai biến nền là đủ, mô hình trung bình tuyến tính phù hợp và kết quả giữa người dùng độc lập. Việc xem lại diễn ra sau quyết định và có thể chọn khách dựa trên cả tham dự lẫn lỗi.")
   ],

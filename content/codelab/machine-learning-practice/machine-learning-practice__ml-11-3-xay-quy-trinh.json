@@ -1,0 +1,368 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-11-3-xay-quy-trinh",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-11-3-xay-quy-trinh"
+  },
+  "exercises": [
+    {
+      "title": "The upside-down call list",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A ghost tour ranks bookings by the chance that nobody shows up. The program took the first probability column, and the staff spent an evening calling the most reliable guests.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>auc([p[column] for p in proba])</code>, <code>auc([p[0] for p in proba])</code>, <code>auc([0.3, 0.3, 0.3])</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tour kể chuyện ma xếp các phiếu theo khả năng khách vắng. Chương trình lấy cột xác suất đầu tiên, thế là nhân viên mất cả buổi tối gọi cho những khách đáng tin nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>auc([p[column] for p in proba])</code>, <code>auc([p[0] for p in proba])</code>, <code>auc([0.3, 0.3, 0.3])</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the three scores used in each call.|||Bạn ghi ra ba điểm số dùng trong mỗi lần gọi.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "classes = [\"came\", \"missed\"]\nproba = [[0.9, 0.1], [0.2, 0.8], [0.6, 0.4]]\nreal = [0, 1, 0]          # 1 means missed\ndef auc(score):\n    pairs = [(a, b) for a, r in zip(score, real) if r for b, s in zip(score, real) if not s]\n    return sum(1.0 if a > b else 0.5 if a == b else 0.0 for a, b in pairs)/len(pairs)\ncolumn = classes.index(\"missed\")\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "classes = [\"came\", \"missed\"]\nproba = [[0.9, 0.1], [0.2, 0.8], [0.6, 0.4]]\nreal = [0, 1, 0]          # 1 means missed\ndef auc(score):\n    pairs = [(a, b) for a, r in zip(score, real) if r for b, s in zip(score, real) if not s]\n    return sum(1.0 if a > b else 0.5 if a == b else 0.0 for a, b in pairs)/len(pairs)\ncolumn = classes.index(\"missed\")\n\ndef predict():\n    return (1.0, 0.0, 0.5)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The same model scores 1.0 or 0.0 depending on one column number, and no error appears. A constant score gives 0.5, the line that every model must beat. Find the column by its class name, and test it on a booking that clearly should rank high.</p>",
+      "solutionExplanationHtmlVi": "<p>Cùng một mô hình mà điểm là 1,0 hay 0,0 chỉ vì một số thứ tự cột, và chẳng lỗi nào hiện ra. Điểm cố định cho 0,5, đó là vạch mà mọi mô hình phải vượt. Bạn nên tìm cột theo tên lớp và thử trên một phiếu chắc chắn phải đứng cao.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · auc([p[column] for p in proba]) · Write the three scores used in each call.",
+              "vi": "predict()[0] · auc([p[column] for p in proba]) · Bạn ghi ra ba điểm số dùng trong mỗi lần gọi."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · auc([p[0] for p in proba]) · Write the three scores used in each call.",
+              "vi": "predict()[1] · auc([p[0] for p in proba]) · Bạn ghi ra ba điểm số dùng trong mỗi lần gọi."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · auc([0.3, 0.3, 0.3]) · Write the three scores used in each call.",
+              "vi": "predict()[2] · auc([0.3, 0.3, 0.3]) · Bạn ghi ra ba điểm số dùng trong mỗi lần gọi."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Write the three scores used in each call.",
+              "vi": "predict() · Bạn ghi ra ba điểm số dùng trong mỗi lần gọi."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.0, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The first column is the chance of coming.|||Cột đầu là khả năng khách tới."
+        },
+        {
+          "loi": "Equal scores count as half a win.|||Điểm bằng nhau được tính nửa lần thắng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Every ticket gets one score",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tree-climbing park joins model scores back to its tickets. The number of rows looked right, yet one ticket had two scores and another had none.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>score_join(tickets, scores)</code> in <code>main.py</code>. tickets is a list of different ticket ids. scores is a list of (ticket id, score) and may contain repeated or unknown ids.</li>\n  <li>Return (ready, missing, repeated, unknown). missing lists tickets that have no score. repeated lists ids that appear more than once in scores, even with equal scores. unknown lists ids in scores that are not in tickets.</li>\n  <li>Each of the three lists holds different ids in alphabetical order. An id may be in both repeated and unknown. ready is True exactly when all three lists are empty.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import score_join; print(score_join(['T3','T1','T2'], [('T1',0.4),('T3',0.2),('T3',0.2)]))\"</code>. Expect <code>(False, ['T2'], ['T3'], [])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công viên leo cây ghép điểm của mô hình trở lại các vé. Số dòng nhìn thì đúng, vậy mà có vé mang 2 điểm còn vé khác chưa có điểm nào.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>score_join(tickets, scores)</code> trong <code>main.py</code>. tickets là danh sách các mã vé khác nhau. scores là danh sách cặp (mã vé, điểm), có thể chứa mã lặp lại hoặc mã lạ.</li>\n  <li>Trả tuple (sẵn sàng, thiếu, lặp, lạ). Thiếu gồm các vé chưa có điểm. Lặp gồm các mã xuất hiện hơn 1 lần trong scores, kể cả khi điểm giống nhau. Lạ gồm các mã trong scores mà tickets chưa có.</li>\n  <li>Mỗi danh sách trong ba danh sách gồm các mã khác nhau, xếp theo bảng chữ cái. Một mã có thể vừa lặp vừa lạ. Cờ sẵn sàng là True đúng khi cả ba danh sách đều rỗng.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import score_join; print(score_join(['T3','T1','T2'], [('T1',0.4),('T3',0.2),('T3',0.2)]))\"</code>. Kết quả cần thấy là <code>(False, ['T2'], ['T3'], [])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "score_join(['T3','T1','T2'], [('T1',0.4),('T3',0.2),('T3',0.2)])",
+          "output": "(False, ['T2'], ['T3'], [])",
+          "explanation": null
+        },
+        {
+          "input": "score_join(['a','b'], [('b',0.1),('a',0.9)])",
+          "output": "(True, [], [], [])",
+          "explanation": null
+        },
+        {
+          "input": "score_join(['a'], [('a',0.1),('z',0.5),('z',0.6),('y',0.3)])",
+          "output": "(False, [], ['z'], ['y', 'z'])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare ids, not the number of rows.|||Bạn so mã vé, đừng so số dòng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def score_join(tickets, scores):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def score_join(tickets, scores):\n    import pandas as pd\n    s = pd.Series([i for i, _ in scores], dtype=object)\n    missing = sorted(set(tickets)-set(s))\n    repeated = sorted(set(s[s.duplicated()]))\n    unknown = sorted(set(s)-set(tickets))\n    return not (missing or repeated or unknown), missing, repeated, unknown\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three tickets and three scores look fine, but T2 has none and T3 has two. Such a mistake can hide behind a good score because most rows are still right. Run this check after every join and stop the report when it fails.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba vé và 3 điểm nhìn thì ổn, nhưng T2 chưa có điểm còn T3 có tới 2. Lỗi kiểu này dễ nấp sau một con số đẹp vì phần lớn các dòng vẫn đúng. Công viên nên chạy phép kiểm này sau mỗi lần ghép và dừng báo cáo khi nó báo hỏng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "score_join(['T3','T1','T2'], [('T1',0.4),('T3',0.2),('T3',0.2)]) · Compare ids, not the number of rows.",
+              "vi": "score_join(['T3','T1','T2'], [('T1',0.4),('T3',0.2),('T3',0.2)]) · Bạn so mã vé, đừng so số dòng."
+            },
+            "goi": "score_join(['T3','T1','T2'], [('T1',0.4),('T3',0.2),('T3',0.2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, ['T2'], ['T3'], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "score_join(['a','b'], [('b',0.1),('a',0.9)]) · Compare ids, not the number of rows.",
+              "vi": "score_join(['a','b'], [('b',0.1),('a',0.9)]) · Bạn so mã vé, đừng so số dòng."
+            },
+            "goi": "score_join(['a','b'], [('b',0.1),('a',0.9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, [], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "score_join(['a'], [('a',0.1),('z',0.5),('z',0.6),('y',0.3)]) · Compare ids, not the number of rows.",
+              "vi": "score_join(['a'], [('a',0.1),('z',0.5),('z',0.6),('y',0.3)]) · Bạn so mã vé, đừng so số dòng."
+            },
+            "goi": "score_join(['a'], [('a',0.1),('z',0.5),('z',0.6),('y',0.3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, [], ['z'], ['y', 'z'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "score_join(['b','a'], []) · Compare ids, not the number of rows.",
+              "vi": "score_join(['b','a'], []) · Bạn so mã vé, đừng so số dòng."
+            },
+            "goi": "score_join(['b','a'], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, ['a', 'b'], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "score_join(['a'], [('a',0.1),('c',0.2)]) · Compare ids, not the number of rows.",
+              "vi": "score_join(['a'], [('a',0.1),('c',0.2)]) · Bạn so mã vé, đừng so số dòng."
+            },
+            "goi": "score_join(['a'], [('a',0.1),('c',0.2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, [], [], ['c'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "score_join([], []) · Compare ids, not the number of rows.",
+              "vi": "score_join([], []) · Bạn so mã vé, đừng so số dòng."
+            },
+            "goi": "score_join([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, [], [], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Equal row counts prove nothing.|||Số dòng bằng nhau chưa chứng minh được gì."
+        },
+        {
+          "loi": "The same id twice is a problem even with equal scores.|||Mã lặp lại vẫn là vấn đề dù điểm bằng nhau."
+        },
+        {
+          "loi": "Look for ids that came from another batch.|||Bạn tìm cả các mã đến từ đợt khác."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which columns help the chess school?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A chess school predicts who will leave next term. Two teachers bring two sets of columns, and the school wants both judged on the same later pupils, with a fair rule written before the scores appear.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>pick_columns(X, y, options, size)</code> in <code>main.py</code>. X is a list of rows of numbers in time order, y holds 0 or 1. options is a nonempty list of (name, columns), where columns is a list of column positions. size is a positive int.</li>\n  <li>Use TimeSeriesSplit(n_splits=3, test_size=size). For every option and every split, fit make_pipeline(StandardScaler(), LogisticRegression()) on the training rows with only the chosen columns, and compute roc_auc_score on the test rows with the probability of class 1.</li>\n  <li>Return (sizes, means, winner). sizes lists the three numbers of training rows. means lists the mean of the three AUC values per option, in the order of options. winner is the name of the option with the highest unrounded mean, the earlier option on a tie.</li>\n  <li>In all test data every training part and every test part contains both classes.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round only the mean values with round(x, 3) at the end. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import pick_columns; print(pick_columns([[i%5, (i*7)%11] for i in range(40)], [int((i*7)%11 &gt; 5) for i in range(40)], [('visits',[0]),('losses',[1])], 8))\"</code>. Expect <code>([16, 24, 32], [0.446, 1.0], 'losses')</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trường cờ đoán ai sẽ nghỉ ở kỳ sau. Hai thầy mang tới hai bộ cột, và trường muốn chấm cả hai trên cùng những học sinh về sau, theo luật công bằng viết sẵn trước khi thấy điểm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>pick_columns(X, y, options, size)</code> trong <code>main.py</code>. X là danh sách các hàng số theo thứ tự thời gian, y gồm 0 hoặc 1. options là danh sách không rỗng gồm các cặp (tên, các cột), trong đó các cột là danh sách vị trí cột. size là số nguyên dương.</li>\n  <li>Bạn dùng TimeSeriesSplit(n_splits=3, test_size=size). Với mỗi lựa chọn và mỗi lần chia, học make_pipeline(StandardScaler(), LogisticRegression()) trên các hàng học, chỉ với các cột đã chọn, rồi tính roc_auc_score trên các hàng kiểm bằng xác suất của lớp 1.</li>\n  <li>Trả tuple (số hàng học, các trung bình, bên thắng). Số hàng học gồm 3 số, mỗi lần chia một số. Các trung bình là trung bình ba giá trị AUC của từng lựa chọn, theo thứ tự của options. Bên thắng là tên lựa chọn có trung bình chưa làm tròn cao nhất, bằng nhau thì lấy lựa chọn đứng trước.</li>\n  <li>Trong dữ liệu chấm, phần học và phần kiểm nào cũng có đủ cả hai lớp.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn chỉ làm tròn các trung bình bằng round(x, 3) ở bước cuối rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import pick_columns; print(pick_columns([[i%5, (i*7)%11] for i in range(40)], [int((i*7)%11 &gt; 5) for i in range(40)], [('visits',[0]),('losses',[1])], 8))\"</code>. Kết quả cần thấy là <code>([16, 24, 32], [0.446, 1.0], 'losses')</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pick_columns([[i%5, (i*7)%11] for i in range(40)], [int((i*7)%11 > 5) for i in range(40)], [('visits',[0]),('losses',[1])], 8)",
+          "output": "([16, 24, 32], [0.446, 1.0], 'losses')",
+          "explanation": null
+        },
+        {
+          "input": "pick_columns([[i%4, i%3] for i in range(30)], [int(i%4 > 1) for i in range(30)], [('b',[0,1]),('a',[0])], 6)",
+          "output": "([12, 18, 24], [1.0, 1.0], 'b')",
+          "explanation": null
+        },
+        {
+          "input": "pick_columns([[(i*3)%7, i] for i in range(36)], [int((i*3)%7+(i%5) > 5) for i in range(36)], [('day',[1]),('score',[0])], 7)",
+          "output": "([15, 22, 29], [0.378, 0.917], 'score')",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print the row numbers of each split before fitting.|||Bạn in số thứ tự hàng của từng lần chia trước khi học.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def pick_columns(X, y, options, size):\n    import numpy as np\n    from sklearn.linear_model import LogisticRegression\n    from sklearn.metrics import roc_auc_score\n    from sklearn.model_selection import TimeSeriesSplit\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def pick_columns(X, y, options, size):\n    import numpy as np\n    from sklearn.linear_model import LogisticRegression\n    from sklearn.metrics import roc_auc_score\n    from sklearn.model_selection import TimeSeriesSplit\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    X, y = np.array(X, float), np.array(y)\n    folds = list(TimeSeriesSplit(n_splits=3, test_size=size).split(X))\n    means = []\n    for _, cols in options:\n        A, scores = X[:, cols], []\n        for tr, te in folds:\n            model = make_pipeline(StandardScaler(), LogisticRegression()).fit(A[tr], y[tr])\n            scores.append(roc_auc_score(y[te], model.predict_proba(A[te])[:, 1]))\n        means.append(float(np.mean(scores)))\n    winner = options[means.index(max(means))][0]\n    return [len(tr) for tr, _ in folds], [round(m, 3) for m in means], winner\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Counting losses separates the leavers and counting visits does no better than a coin. Both options were judged on the same pupils, so the comparison is fair. Keep one final group of pupils unseen, and report the winner on it exactly once.</p>",
+      "solutionExplanationHtmlVi": "<p>Số trận thua tách được người sắp nghỉ, còn số buổi tới lớp chẳng hơn gì tung đồng xu. Hai lựa chọn được chấm trên cùng các học sinh nên phép so công bằng. Trường nên giữ lại một nhóm cuối chưa ai xem và báo điểm của bên thắng trên nhóm đó đúng một lần.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick_columns([[i%5, (i*7)%11] for i in range(40)], [int((i*7)%11 > 5) for i in range(40)], [('visits',[0]),('losses',[1])], 8) · Print the row numbers of each split before fitting.",
+              "vi": "pick_columns([[i%5, (i*7)%11] for i in range(40)], [int((i*7)%11 > 5) for i in range(40)], [('visits',[0]),('losses',[1])], 8) · Bạn in số thứ tự hàng của từng lần chia trước khi học."
+            },
+            "goi": "pick_columns([[i%5, (i*7)%11] for i in range(40)], [int((i*7)%11 > 5) for i in range(40)], [('visits',[0]),('losses',[1])], 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "([16, 24, 32], [0.446, 1.0], 'losses')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick_columns([[i%4, i%3] for i in range(30)], [int(i%4 > 1) for i in range(30)], [('b',[0,1]),('a',[0])], 6) · Print the row numbers of each split before fitting.",
+              "vi": "pick_columns([[i%4, i%3] for i in range(30)], [int(i%4 > 1) for i in range(30)], [('b',[0,1]),('a',[0])], 6) · Bạn in số thứ tự hàng của từng lần chia trước khi học."
+            },
+            "goi": "pick_columns([[i%4, i%3] for i in range(30)], [int(i%4 > 1) for i in range(30)], [('b',[0,1]),('a',[0])], 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "([12, 18, 24], [1.0, 1.0], 'b')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick_columns([[(i*3)%7, i] for i in range(36)], [int((i*3)%7+(i%5) > 5) for i in range(36)], [('day',[1]),('score',[0])], 7) · Print the row numbers of each split before fitting.",
+              "vi": "pick_columns([[(i*3)%7, i] for i in range(36)], [int((i*3)%7+(i%5) > 5) for i in range(36)], [('day',[1]),('score',[0])], 7) · Bạn in số thứ tự hàng của từng lần chia trước khi học."
+            },
+            "goi": "pick_columns([[(i*3)%7, i] for i in range(36)], [int((i*3)%7+(i%5) > 5) for i in range(36)], [('day',[1]),('score',[0])], 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "([15, 22, 29], [0.378, 0.917], 'score')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the probability of class 1.|||Bạn dùng xác suất của lớp 1."
+        },
+        {
+          "loi": "Judge on later pupils, never on the training rows.|||Bạn chấm trên học sinh về sau, không chấm trên hàng đã học."
+        },
+        {
+          "loi": "Each option may see only its own columns.|||Mỗi lựa chọn chỉ được thấy cột của mình."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

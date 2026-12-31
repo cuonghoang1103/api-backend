@@ -1,0 +1,356 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-11-1-feature-engineering",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-11-1-feature-engineering"
+  },
+  "exercises": [
+    {
+      "title": "A new hall at the planetarium",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A planetarium learned its scale and its list of halls from old bookings. Today one group is larger than any before, another picks a hall that did not exist, and two guests have never missed a show.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>scale(40)</code>, <code>one_hot(\"roof\")</code>, <code>(missed_rate(0, 0), missed_rate(0, 9), missed_rate(2, 3))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà thiên văn học thang số và danh sách phòng từ các phiếu cũ. Hôm nay có đoàn đông hơn mọi đoàn trước, có đoàn chọn phòng chưa từng có, và hai vị khách chưa lần nào vắng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>scale(40)</code>, <code>one_hot(\"roof\")</code>, <code>(missed_rate(0, 0), missed_rate(0, 9), missed_rate(2, 3))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use the smallest and largest old sizes, not today’s group.|||Bạn dùng cỡ nhỏ nhất và lớn nhất cũ, không dùng đoàn hôm nay.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "sizes = [10, 20, 30]\nhalls = [\"dome\", \"lab\"]\ndef scale(x):\n    return (x - min(sizes))/(max(sizes) - min(sizes))\ndef one_hot(hall):\n    return [int(hall == h) for h in halls]\ndef missed_rate(missed, booked):\n    return missed/(booked + 1)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "sizes = [10, 20, 30]\nhalls = [\"dome\", \"lab\"]\ndef scale(x):\n    return (x - min(sizes))/(max(sizes) - min(sizes))\ndef one_hot(hall):\n    return [int(hall == h) for h in halls]\ndef missed_rate(missed, booked):\n    return missed/(booked + 1)\n\ndef predict():\n    return (1.5, [0, 0], (0.0, 0.0, 0.5))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>All three helpers answer without crashing, but the last one hides something: a brand-new guest and a loyal one both get 0.0. Add a flag for guests without history. Before release, also count how often new halls and huge groups appear.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả ba hàm đều trả lời êm xuôi, nhưng hàm cuối giấu một chuyện: khách mới tinh và khách quen đều nhận 0,0. Bạn nên thêm cờ cho khách chưa có lịch sử. Trước khi dùng thật, hãy đếm xem phòng mới và đoàn quá đông xuất hiện bao nhiêu lần.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · scale(40) · Use the smallest and largest old sizes, not today’s group.",
+              "vi": "predict()[0] · scale(40) · Bạn dùng cỡ nhỏ nhất và lớn nhất cũ, không dùng đoàn hôm nay."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · one_hot(\"roof\") · Use the smallest and largest old sizes, not today’s group.",
+              "vi": "predict()[1] · one_hot(\"roof\") · Bạn dùng cỡ nhỏ nhất và lớn nhất cũ, không dùng đoàn hôm nay."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (missed_rate(0, 0), missed_rate(0, 9), missed_rate(2, 3)) · Use the smallest and largest old sizes, not today’s group.",
+              "vi": "predict()[2] · (missed_rate(0, 0), missed_rate(0, 9), missed_rate(2, 3)) · Bạn dùng cỡ nhỏ nhất và lớn nhất cũ, không dùng đoàn hôm nay."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use the smallest and largest old sizes, not today’s group.",
+              "vi": "predict() · Bạn dùng cỡ nhỏ nhất và lớn nhất cũ, không dùng đoàn hôm nay."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5, [0, 0], (0.0, 0.0, 0.5))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The scale can go above 1 for a larger group.|||Đoàn đông hơn có thể vượt quá 1."
+        },
+        {
+          "loi": "An unknown hall switches on no column.|||Phòng chưa biết thì chẳng cột nào được bật."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two misses are not always equal",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A puppet theatre calls guests who may not come. A guest with 2 misses in 3 bookings is not like one with 2 misses in 30, and the evening program must score one booking at a time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>booking_features(bookings, first, last)</code> in <code>main.py</code>. Each booking is (past, missed, hour): the number of earlier bookings, how many of those were missed, and the start hour, all ints. first and last are the opening and closing hours.</li>\n  <li>For a valid booking build [missed/(past + 1), new guest flag, edge flag]. new guest flag is 1 when past is 0, otherwise 0. edge flag is 1 when hour equals first or last exactly, otherwise 0.</li>\n  <li>A booking with missed &gt; past or with a negative count contradicts itself, so its result is None.</li>\n  <li>Return the list of results in the order of bookings. The result of one booking must not depend on the others.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import booking_features; print(booking_features([(3,2,7),(30,2,12),(0,0,19),(1,2,9)], 7, 19))\"</code>. Expect <code>[[0.5, 0, 1], [0.06451612903225806, 0, 0], [0.0, 1, 1], None]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp múa rối gọi trước cho khách có thể vắng. Người vắng 2 lần trong 3 phiếu khác hẳn người vắng 2 lần trong 30 phiếu, và chương trình buổi tối phải tính cho từng phiếu một.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>booking_features(bookings, first, last)</code> trong <code>main.py</code>. Mỗi phiếu là (past, missed, hour): số phiếu trước đó, trong đó bao nhiêu phiếu bị vắng, và giờ bắt đầu, đều là int. first và last là giờ mở cửa và giờ đóng cửa.</li>\n  <li>Với phiếu hợp lệ, bạn dựng [missed/(past + 1), cờ khách mới, cờ giờ biên]. Cờ khách mới là 1 khi past bằng 0, ngược lại là 0. Cờ giờ biên là 1 khi hour bằng đúng first hoặc last, ngược lại là 0.</li>\n  <li>Phiếu có missed &gt; past hoặc có số đếm âm là tự mâu thuẫn, nên kết quả của nó là None.</li>\n  <li>Trả danh sách kết quả theo thứ tự của bookings. Kết quả của một phiếu không được phụ thuộc các phiếu khác.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import booking_features; print(booking_features([(3,2,7),(30,2,12),(0,0,19),(1,2,9)], 7, 19))\"</code>. Kết quả cần thấy là <code>[[0.5, 0, 1], [0.06451612903225806, 0, 0], [0.0, 1, 1], None]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "booking_features([(3,2,7),(30,2,12),(0,0,19),(1,2,9)], 7, 19)",
+          "output": "[[0.5, 0, 1], [0.06451612903225806, 0, 0], [0.0, 1, 1], None]",
+          "explanation": null
+        },
+        {
+          "input": "booking_features([(9,0,8)], 7, 19)",
+          "output": "[[0.0, 0, 0]]",
+          "explanation": null
+        },
+        {
+          "input": "booking_features([(0,0,8)], 7, 19)",
+          "output": "[[0.0, 1, 0]]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write a function for one booking and call it for the whole list.|||Bạn viết hàm cho một phiếu rồi gọi nó cho cả danh sách.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def booking_features(bookings, first, last):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def booking_features(bookings, first, last):\n    result = []\n    for past, missed, hour in bookings:\n        if past < 0 or missed < 0 or missed > past:\n            result.append(None)\n            continue\n        result.append([missed/(past+1), int(past == 0), int(hour in (first, last))])\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first guest gets 0.5 and the second about 0.065, which matches what the staff feel. The fourth booking claims more misses than bookings and must go back to the source. Check that these counts were already known when the booking was made.</p>",
+      "solutionExplanationHtmlVi": "<p>Vị khách đầu nhận 0,5 còn vị thứ hai khoảng 0,065, đúng như cảm nhận của nhân viên. Phiếu thứ tư ghi số lần vắng nhiều hơn số phiếu nên phải trả về nơi ghi. Bạn cần kiểm các số đếm này đã có sẵn lúc khách đặt chỗ hay chưa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "booking_features([(3,2,7),(30,2,12),(0,0,19),(1,2,9)], 7, 19) · Write a function for one booking and call it for the whole list.",
+              "vi": "booking_features([(3,2,7),(30,2,12),(0,0,19),(1,2,9)], 7, 19) · Bạn viết hàm cho một phiếu rồi gọi nó cho cả danh sách."
+            },
+            "goi": "booking_features([(3,2,7),(30,2,12),(0,0,19),(1,2,9)], 7, 19)",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.5, 0, 1], [0.06451612903225806, 0, 0], [0.0, 1, 1], None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "booking_features([(9,0,8)], 7, 19) · Write a function for one booking and call it for the whole list.",
+              "vi": "booking_features([(9,0,8)], 7, 19) · Bạn viết hàm cho một phiếu rồi gọi nó cho cả danh sách."
+            },
+            "goi": "booking_features([(9,0,8)], 7, 19)",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.0, 0, 0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "booking_features([(0,0,8)], 7, 19) · Write a function for one booking and call it for the whole list.",
+              "vi": "booking_features([(0,0,8)], 7, 19) · Bạn viết hàm cho một phiếu rồi gọi nó cho cả danh sách."
+            },
+            "goi": "booking_features([(0,0,8)], 7, 19)",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.0, 1, 0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "booking_features([(1,1,18),(-1,-2,7)], 7, 19) · Write a function for one booking and call it for the whole list.",
+              "vi": "booking_features([(1,1,18),(-1,-2,7)], 7, 19) · Bạn viết hàm cho một phiếu rồi gọi nó cho cả danh sách."
+            },
+            "goi": "booking_features([(1,1,18),(-1,-2,7)], 7, 19)",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.5, 0, 0], None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "booking_features([], 7, 19) · Write a function for one booking and call it for the whole list.",
+              "vi": "booking_features([], 7, 19) · Bạn viết hàm cho một phiếu rồi gọi nó cho cả danh sách."
+            },
+            "goi": "booking_features([], 7, 19)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A new guest needs a visible flag.|||Khách mới cần một cờ nhìn thấy được."
+        },
+        {
+          "loi": "Only the exact edge hours count.|||Chỉ đúng hai giờ biên mới được tính."
+        },
+        {
+          "loi": "Contradicting counts must be sent back.|||Số đếm mâu thuẫn phải được trả lại."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Ready for a llama nobody met",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A llama trek turns wool type and weight into model columns. Each morning the old script learned the columns again from today’s animals, so the column order kept changing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>llama_table(train, new)</code> in <code>main.py</code>. train and new are nonempty lists of (wool, weight). train has at least two different weights.</li>\n  <li>Learn two transformers on train only: OneHotEncoder(handle_unknown='ignore', sparse_output=False) for wool and MinMaxScaler() for weight.</li>\n  <li>Return (columns, table, unseen). columns is the list of wool names in the encoder’s order followed by 'weight'. table has one list of floats per row of new: the one-hot values, then the scaled weight, which may leave the range from 0 to 1.</li>\n  <li>unseen is the alphabetical list of different wool names in new that train does not have.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import llama_table; print(llama_table([('silky',100),('curly',140),('silky',120)], [('curly',150),('woolly',100),('silky',130)]))\"</code>. Expect <code>(['curly', 'silky', 'weight'], [[1.0, 0.0, 1.25], [0.0, 0.0, 0.0], [0.0, 1.0, 0.75]], ['woolly'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội đi bộ cùng lạc đà đổi kiểu lông và cân nặng thành cột cho mô hình. Sáng nào đoạn mã cũ cũng học lại cột từ đàn hôm đó, nên thứ tự cột cứ đổi liên tục.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>llama_table(train, new)</code> trong <code>main.py</code>. train và new là danh sách không rỗng gồm các cặp (kiểu lông, cân nặng). train có ít nhất 2 mức cân nặng khác nhau.</li>\n  <li>Bạn cho hai bộ biến đổi học chỉ trên train: OneHotEncoder(handle_unknown='ignore', sparse_output=False) cho kiểu lông và MinMaxScaler() cho cân nặng.</li>\n  <li>Trả tuple (tên cột, bảng, kiểu lạ). Tên cột là danh sách kiểu lông theo thứ tự của bộ mã hoá, rồi tới 'weight'. Bảng có một danh sách float cho mỗi dòng của new: các số one-hot, rồi cân nặng đã đổi thang, số này có thể ra ngoài khoảng từ 0 tới 1.</li>\n  <li>Kiểu lạ là danh sách các kiểu lông khác nhau có trong new mà train chưa có, xếp theo bảng chữ cái.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import llama_table; print(llama_table([('silky',100),('curly',140),('silky',120)], [('curly',150),('woolly',100),('silky',130)]))\"</code>. Kết quả cần thấy là <code>(['curly', 'silky', 'weight'], [[1.0, 0.0, 1.25], [0.0, 0.0, 0.0], [0.0, 1.0, 0.75]], ['woolly'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "llama_table([('silky',100),('curly',140),('silky',120)], [('curly',150),('woolly',100),('silky',130)])",
+          "output": "(['curly', 'silky', 'weight'], [[1.0, 0.0, 1.25], [0.0, 0.0, 0.0], [0.0, 1.0, 0.75]], ['woolly'])",
+          "explanation": null
+        },
+        {
+          "input": "llama_table([('b',0),('a',8)], [('b',4)])",
+          "output": "(['a', 'b', 'weight'], [[0.0, 1.0, 0.5]], [])",
+          "explanation": null
+        },
+        {
+          "input": "llama_table([('m',10),('n',14)], [('z',12),('k',6),('z',14)])",
+          "output": "(['m', 'n', 'weight'], [[0.0, 0.0, 0.5], [0.0, 0.0, -1.0], [0.0, 0.0, 1.0]], ['k', 'z'])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Call fit twice, both times with train.|||Bạn gọi fit hai lần, lần nào cũng với train.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def llama_table(train, new):\n    from sklearn.preprocessing import MinMaxScaler, OneHotEncoder\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def llama_table(train, new):\n    from sklearn.preprocessing import MinMaxScaler, OneHotEncoder\n    enc = OneHotEncoder(handle_unknown='ignore', sparse_output=False).fit([[w] for w, _ in train])\n    scaler = MinMaxScaler().fit([[k] for _, k in train])\n    left = enc.transform([[w] for w, _ in new]).tolist()\n    right = scaler.transform([[k] for _, k in new]).tolist()\n    known = [str(w) for w in enc.categories_[0]]\n    table = [a+b for a, b in zip(left, right)]\n    return known+['weight'], table, sorted({w for w, _ in new}-set(known))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The heavy llama gets 1.25 and the woolly one gets two zeros, yet the column order never moves. The program keeps running, which is not the same as understanding a woolly llama. Log the unseen list each morning and retrain when it stops being rare.</p>",
+      "solutionExplanationHtmlVi": "<p>Con lạc đà nặng nhận 1,25, con lông xù nhận 2 số 0, còn thứ tự cột không đổi. Chương trình vẫn chạy, nhưng chạy được chưa có nghĩa là hiểu con lông xù. Mỗi sáng đội nên ghi lại danh sách kiểu lạ và dạy lại mô hình khi chúng hết hiếm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "llama_table([('silky',100),('curly',140),('silky',120)], [('curly',150),('woolly',100),('silky',130)]) · Call fit twice, both times with train.",
+              "vi": "llama_table([('silky',100),('curly',140),('silky',120)], [('curly',150),('woolly',100),('silky',130)]) · Bạn gọi fit hai lần, lần nào cũng với train."
+            },
+            "goi": "llama_table([('silky',100),('curly',140),('silky',120)], [('curly',150),('woolly',100),('silky',130)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['curly', 'silky', 'weight'], [[1.0, 0.0, 1.25], [0.0, 0.0, 0.0], [0.0, 1.0, 0.75]], ['woolly'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "llama_table([('b',0),('a',8)], [('b',4)]) · Call fit twice, both times with train.",
+              "vi": "llama_table([('b',0),('a',8)], [('b',4)]) · Bạn gọi fit hai lần, lần nào cũng với train."
+            },
+            "goi": "llama_table([('b',0),('a',8)], [('b',4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['a', 'b', 'weight'], [[0.0, 1.0, 0.5]], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "llama_table([('m',10),('n',14)], [('z',12),('k',6),('z',14)]) · Call fit twice, both times with train.",
+              "vi": "llama_table([('m',10),('n',14)], [('z',12),('k',6),('z',14)]) · Bạn gọi fit hai lần, lần nào cũng với train."
+            },
+            "goi": "llama_table([('m',10),('n',14)], [('z',12),('k',6),('z',14)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['m', 'n', 'weight'], [[0.0, 0.0, 0.5], [0.0, 0.0, -1.0], [0.0, 0.0, 1.0]], ['k', 'z'])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The columns must come from train.|||Các cột phải đến từ train."
+        },
+        {
+          "loi": "The scale must come from train too.|||Thang số cũng phải đến từ train."
+        },
+        {
+          "loi": "Report wool names the model has never seen.|||Bạn báo các kiểu lông mô hình chưa từng thấy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 - **Nguyên nhân:** bài lấy ví dụ Spring 3.x làm chuẩn, gộp hai module Testcontainers và suy từ cấu hình mẫu ra mặc định của connector. Một số bảng và lời giải quiz vẫn dùng quy tắc cũ.
 - **Cách sửa:** cập nhật hai bản ngôn ngữ, mã, YAML, lab và quiz theo [Kafka 4.4](https://kafka.apache.org/44/operations/basic-kafka-operations/), [Schema Registry](https://docs.confluent.io/platform/8.4/schema-registry/fundamentals/serdes-develop/index.html), [Spring Kafka 4.2](https://docs.spring.io/spring-kafka/reference/whats-new.html) và [hướng dẫn chuyển KafkaJS](https://github.com/confluentinc/confluent-kafka-javascript/blob/master/MIGRATION.md). Tách ảnh Java và Node.js, sửa cấu hình Debezium 3.8 và phân biệt `insert` với `upsert` trên [Elasticsearch Sink](https://docs.confluent.io/kafka-connectors/elasticsearch/current/configuration_options.html).
 - **Ảnh hưởng:** người học có thể gặp lỗi biên dịch, không khởi động được broker test, chọn thư viện ngừng bảo trì hoặc xử lý sai bản ghi xoá và bản ghi cũ phát lại. Mã tích hợp chưa chạy trên cụm thật.
+- **Sửa tiếp (31/12/2026):** Chương 8–11 đã đối chiếu và sửa cùng cách (share group, ELR, `BACKWARD_TRANSITIVE`, trần WAL của Debezium, chi phí nhân bản, bộ chấm lab 10.5).
 - **Bài học:** khi nâng phiên bản, cần đối chiếu cả API, ảnh container, chế độ ghi và mặc định của từng thư viện. Kiểm tra ví dụ theo đúng ngôn ngữ và loại client trước khi đưa vào lab.
 
 ### 31/12/2026 — Web — Khoá học kể sự cố vận hành riêng của trang (WEB-144)

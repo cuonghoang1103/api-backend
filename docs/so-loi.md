@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Kafka: bài 5.2–7.4 lệch phiên bản thư viện, cấu hình và ảnh test (WEB-108)
+- **Triệu chứng:** bài chữ thiếu cách đọc lùi theo thời gian và GUID trong header. Mã Spring còn dùng tên lớp và thuộc tính cũ, bài khuyên cân nhắc KafkaJS cho dự án mới, test Node.js dùng ảnh Apache, bài CDC ghi sai plugin mặc định và cách xử lý lệnh xoá.
+- **Nguyên nhân:** bài lấy ví dụ Spring 3.x làm chuẩn, gộp hai module Testcontainers và suy từ cấu hình mẫu ra mặc định của connector. Một số bảng và lời giải quiz vẫn dùng quy tắc cũ.
+- **Cách sửa:** cập nhật hai bản ngôn ngữ, mã, YAML, lab và quiz theo [Kafka 4.4](https://kafka.apache.org/44/operations/basic-kafka-operations/), [Schema Registry](https://docs.confluent.io/platform/8.4/schema-registry/fundamentals/serdes-develop/index.html), [Spring Kafka 4.2](https://docs.spring.io/spring-kafka/reference/whats-new.html) và [hướng dẫn chuyển KafkaJS](https://github.com/confluentinc/confluent-kafka-javascript/blob/master/MIGRATION.md). Tách ảnh Java và Node.js, sửa cấu hình Debezium 3.8 và phân biệt `insert` với `upsert` trên [Elasticsearch Sink](https://docs.confluent.io/kafka-connectors/elasticsearch/current/configuration_options.html).
+- **Ảnh hưởng:** người học có thể gặp lỗi biên dịch, không khởi động được broker test, chọn thư viện ngừng bảo trì hoặc xử lý sai bản ghi xoá và bản ghi cũ phát lại. Mã tích hợp chưa chạy trên cụm thật.
+- **Bài học:** khi nâng phiên bản, cần đối chiếu cả API, ảnh container, chế độ ghi và mặc định của từng thư viện. Kiểm tra ví dụ theo đúng ngôn ngữ và loại client trước khi đưa vào lab.
+
 ### 31/12/2026 — Web — Khoá học kể sự cố vận hành riêng của trang (WEB-144)
 - **Triệu chứng:** nhiều bài công khai kể sự cố, ngày giờ và cấu hình máy chủ thật của trang làm ví dụ.
 - **Nguyên nhân:** bài soạn từ sổ lỗi nội bộ, không có bước đổi thành tình huống giả định trước khi đăng.

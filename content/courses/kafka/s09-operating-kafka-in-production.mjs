@@ -406,7 +406,7 @@ management:
 <span class="tok-comment">#   kafka_producer_record_error_rate / kafka_producer_buffer_available_bytes</span></code></pre>
 
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS) — instrument processing duration, errors, and lifecycle events</span>
-<span class="tok-comment">// Note: verify KafkaJS maintenance activity on GitHub/npm or consider @confluentinc/kafka-javascript for new projects</span>
+<span class="tok-comment">// Legacy KafkaJS example. For new projects use @confluentinc/kafka-javascript.</span>
 consumer.on(consumer.events.GROUP_JOIN, ({ payload }) =&gt; {
   rebalanceCounter.inc({ group: 'labflow-notify' });
   logger.info('consumer joined group', { memberId: payload.memberId, assignment: payload.memberAssignment });
@@ -929,7 +929,7 @@ management:
 <span class="tok-comment">#   kafka_producer_record_error_rate / kafka_producer_buffer_available_bytes</span></code></pre>
 
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS) — đo thời gian xử lý, lỗi và sự kiện vòng đời consumer</span>
-<span class="tok-comment">// Lưu ý: kiểm hoạt động bảo trì của KafkaJS trên GitHub/npm hoặc cân nhắc @confluentinc/kafka-javascript cho dự án mới</span>
+<span class="tok-comment">// Ví dụ KafkaJS cho dự án cũ. Dự án mới dùng @confluentinc/kafka-javascript.</span>
 consumer.on(consumer.events.GROUP_JOIN, ({ payload }) =&gt; {
   rebalanceCounter.inc({ group: 'labflow-notify' });
   logger.info('consumer joined group', { memberId: payload.memberId, assignment: payload.memberAssignment });
@@ -1462,7 +1462,7 @@ spring:
       ssl.endpoint.identification.algorithm: https</code></pre>
 
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS) — SASL_SSL + SCRAM-SHA-512 with strict CA verification</span>
-<span class="tok-comment">// Note: check KafkaJS maintenance activity on GitHub/npm or evaluate @confluentinc/kafka-javascript for new apps</span>
+<span class="tok-comment">// Legacy KafkaJS example. For new projects use @confluentinc/kafka-javascript.</span>
 import fs from 'node:fs';
 import { Kafka } from 'kafkajs';
 
@@ -1986,7 +1986,7 @@ spring:
       ssl.endpoint.identification.algorithm: https</code></pre>
 
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS) — SASL_SSL + SCRAM-SHA-512 có xác minh CA nghiêm ngặt</span>
-<span class="tok-comment">// Lưu ý: kiểm hoạt động bảo trì của KafkaJS trên GitHub/npm hoặc cân nhắc @confluentinc/kafka-javascript cho dự án mới</span>
+<span class="tok-comment">// Ví dụ KafkaJS cho dự án cũ. Dự án mới dùng @confluentinc/kafka-javascript.</span>
 import fs from 'node:fs';
 import { Kafka } from 'kafkajs';
 
@@ -2465,7 +2465,7 @@ spring:
       properties:
         partition.assignment.strategy: org.apache.kafka.clients.consumer.CooperativeStickyAssignor</code></pre>
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS) — multiple seed brokers + retry window covering leader handoff</span>
-<span class="tok-comment">// (Check KafkaJS maintenance activity on GitHub/npm or consider @confluentinc/kafka-javascript for new Node.js projects)</span>
+<span class="tok-comment">// Legacy KafkaJS example. For new projects use @confluentinc/kafka-javascript.</span>
 import { Kafka, CompressionTypes } from 'kafkajs';
 
 const kafka = new Kafka({
@@ -2945,7 +2945,7 @@ spring:
       properties:
         partition.assignment.strategy: org.apache.kafka.clients.consumer.CooperativeStickyAssignor</code></pre>
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS) — nhiều broker mồi + cửa sổ retry vượt qua lúc chuyển leader</span>
-<span class="tok-comment">// (Nhớ kiểm hoạt động bảo trì của KafkaJS trên GitHub/npm hoặc cân nhắc @confluentinc/kafka-javascript cho dự án mới)</span>
+<span class="tok-comment">// Ví dụ KafkaJS cho dự án cũ. Dự án mới dùng @confluentinc/kafka-javascript.</span>
 import { Kafka, CompressionTypes } from 'kafkajs';
 
 const kafka = new Kafka({
@@ -3455,7 +3455,7 @@ spring:
       acks: all
       compression-type: zstd</code></pre>
 
-<p><strong>3) Node.js / TypeScript portable client factory (KafkaJS):</strong> One 20-line factory works identically against local Docker KRaft (<a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>), Confluent Cloud, Redpanda Cloud, and Amazon MSK SCRAM — just swap environment variables. <em>(Maintenance note: check the GitHub/npm maintenance activity of <code>kafkajs</code> before adopting it on a new production service; for heavy workloads or official Confluent support, also evaluate <code>@confluentinc/kafka-javascript</code>, which wraps <code>librdkafka</code> and exposes a KafkaJS-compatible API.)</em></p>
+<p><strong>3) Node.js / TypeScript portable client factory (KafkaJS):</strong> One 20-line factory works identically against local Docker KRaft (<a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>), Confluent Cloud, Redpanda Cloud, and Amazon MSK SCRAM — just swap environment variables. <em>(This example maintains existing KafkaJS code. For a new service, use <code>@confluentinc/kafka-javascript</code>, which wraps <code>librdkafka</code> and exposes a KafkaJS-compatible API.)</em></p>
 <pre><code class="language-typescript"><span class="tok-comment">// src/kafka/createKafkaClient.ts — zero vendor lock-in across local, Confluent, Redpanda, MSK</span>
 import { Kafka, logLevel, type SASLOptions } from 'kafkajs';
 
@@ -3958,7 +3958,7 @@ spring:
       acks: all
       compression-type: zstd</code></pre>
 
-<p><strong>3) Hàm tạo client Node.js / TypeScript di động (KafkaJS):</strong> Cùng một hàm 20 dòng chạy được với Docker KRaft cục bộ (<a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>), Confluent Cloud, Redpanda Cloud và Amazon MSK SCRAM — chỉ đổi biến môi trường. <em>(Lưu ý bảo trì: kiểm hoạt động gần đây của dự án <code>kafkajs</code> trên GitHub/npm trước khi chọn cho dự án mới; với tải lớn hoặc cần hỗ trợ chính thức từ Confluent, cân nhắc <code>@confluentinc/kafka-javascript</code> bọc <code>librdkafka</code> với API tương thích KafkaJS.)</em></p>
+<p><strong>3) Hàm tạo client Node.js / TypeScript di động (KafkaJS):</strong> Cùng một hàm 20 dòng chạy được với Docker KRaft cục bộ (<a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>), Confluent Cloud, Redpanda Cloud và Amazon MSK SCRAM — chỉ đổi biến môi trường. <em>(Ví dụ dành cho mã KafkaJS cũ. Với dịch vụ mới, hãy dùng <code>@confluentinc/kafka-javascript</code> bọc <code>librdkafka</code> với API tương thích KafkaJS.)</em></p>
 <pre><code class="language-typescript"><span class="tok-comment">// src/kafka/createKafkaClient.ts — dùng chung cho local, Confluent, Redpanda, MSK không khoá hãng</span>
 import { Kafka, logLevel, type SASLOptions } from 'kafkajs';
 
@@ -4591,7 +4591,7 @@ kafka-metadata-quorum.sh --bootstrap-server kafka-1:9093 --command-config admin.
 <span class="tok-comment"># Run ONLY after 24-72h clean soak (one-way gate for rollback):</span>
 kafka-features.sh --bootstrap-server kafka-1:9093 --command-config admin.properties upgrade --release-version 4.4</code></pre>
 
-<p><strong>Production Blueprint 3 — Portable Node.js + Spring Boot Client Config (TLS/SASL + <code>zstd</code> + KIP-392 <code>client.rack</code>)</strong> <em>(not executed in this lesson — requires a real Kafka broker and client packages; check maintenance status of <code>kafkajs</code> on GitHub/npm or consider <code>@confluentinc/kafka-javascript</code> for new Node.js production services)</em>:</p>
+<p><strong>Production Blueprint 3 — Portable Node.js + Spring Boot Client Config (TLS/SASL + <code>zstd</code> + KIP-392 <code>client.rack</code>)</strong> <em>(not executed in this lesson — requires a real Kafka broker and client packages; use <code>@confluentinc/kafka-javascript</code> for new Node.js production services)</em>:</p>
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS / portable factory — zero vendor lock-in)</span>
 import { Kafka, CompressionTypes } from 'kafkajs';
 import fs from 'node:fs';
@@ -5183,7 +5183,7 @@ kafka-metadata-quorum.sh --bootstrap-server kafka-1:9093 --command-config admin.
 <span class="tok-comment"># CHỈ chạy sau 24-72 giờ ngâm sạch lỗi (chốt một chiều đóng cửa quay lui):</span>
 kafka-features.sh --bootstrap-server kafka-1:9093 --command-config admin.properties upgrade --release-version 4.4</code></pre>
 
-<p><strong>Bản mẫu Production 3 — Cấu hình client di động Node.js + Spring Boot (TLS/SASL + <code>zstd</code> + KIP-392 <code>client.rack</code>)</strong> <em>(đoạn này không chạy trong bài — cần broker Kafka và thư viện client thật; hãy kiểm tra tình trạng bảo trì của <code>kafkajs</code> trên GitHub/npm hoặc cân nhắc <code>@confluentinc/kafka-javascript</code> cho dịch vụ Node.js production mới)</em>:</p>
+<p><strong>Bản mẫu Production 3 — Cấu hình client di động Node.js + Spring Boot (TLS/SASL + <code>zstd</code> + KIP-392 <code>client.rack</code>)</strong> <em>(đoạn này không chạy trong bài — cần broker Kafka và thư viện client thật; hãy dùng <code>@confluentinc/kafka-javascript</code> cho dịch vụ Node.js production mới)</em>:</p>
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js (KafkaJS / factory di động — tránh khoá chặt nhà cung cấp)</span>
 import { Kafka, CompressionTypes } from 'kafkajs';
 import fs from 'node:fs';

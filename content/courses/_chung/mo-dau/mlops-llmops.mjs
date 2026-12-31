@@ -10,7 +10,7 @@ export default {
       lead: 'Welcome. You can already train a model in a notebook and call an LLM from an app. This course is about what happens <em>after</em> that: keeping models alive, correct and affordable while real users depend on them. No commands in this lesson — just what MLOps and LLMOps are, where they came from, and the real failures that made them necessary.',
       picture: { body: '<p>Inventing one great dish in your own kitchen is not the same as running a <strong>restaurant</strong> that serves it every day. The restaurant needs a written recipe anyone can repeat, ingredients from known suppliers, a way to notice when today’s fish is not as fresh as yesterday’s, someone tasting plates before they leave the kitchen, a cost per plate, and a plan for when the chef is ill.</p><p>A model in a notebook is the dish. <strong>MLOps</strong> is running the restaurant: reproducible training, versioned data and models, safe deployment, monitoring when real data drifts away from the training data, and rollback when a new model is worse. <strong>LLMOps</strong> is the same discipline for large language models, with its own problems: GPU serving, prompts that change, answers that must be traced and evaluated, and a bill per token.</p>' },
       oneLine: 'MLOps is the set of practices and tools that take a model from an experiment to a service that stays reproducible, monitored and safe to change in production; LLMOps applies the same idea to LLM features — serving, tracing, evaluation, prompt versions and cost.',
-      what: '<p>In 2015 Google engineers published "Hidden Technical Debt in Machine Learning Systems" at NeurIPS (Sculley et al.). Its famous figure shows the model code as a tiny box surrounded by much larger boxes: data collection, feature extraction, configuration, serving, monitoring. That paper is the usual starting point of the field. In 2017 Uber described <strong>Michelangelo</strong>, its internal platform covering the whole path from data to serving. Google open-sourced <strong>Kubeflow</strong> at the end of 2017, and Databricks launched <strong>MLflow</strong> in 2018 for experiment tracking and model packaging. Google Cloud later described MLOps "maturity levels" 0 to 2, from manual scripts to automated pipelines.</p><p>LLMs added new problems. In 2023 the <strong>vLLM</strong> project introduced PagedAttention (Kwon et al., arXiv 2309.06180), a way to manage GPU memory that made serving many LLM requests at once far more efficient, and the word <strong>LLMOps</strong> became common the same year for the tooling around LLM apps: tracing, evaluation, prompt management and cost control.</p>',
+      what: '<p>In 2015 Google engineers published "Hidden Technical Debt in Machine Learning Systems" at NeurIPS (Sculley et al.). Its famous figure shows the model code as a tiny box surrounded by much larger boxes: data collection, feature extraction, configuration, serving, monitoring. That paper is the usual starting point of the field. In 2017 Uber described <strong>Michelangelo</strong>, its internal platform covering the whole path from data to serving. Google open-sourced <strong>Kubeflow</strong> in December 2017, with version 0.1 following in 2018, and Databricks launched <strong>MLflow</strong> in June 2018 for experiment tracking and model packaging. Google Cloud later described MLOps "maturity levels" 0 to 2, from manual scripts to automated pipelines.</p><p>LLMs added new problems. In 2023 the <strong>vLLM</strong> project introduced PagedAttention (Kwon et al., arXiv 2309.06180), a way to waste less memory on the KV cache so more requests fit in a batch, and the word <strong>LLMOps</strong> became common the same year for the tooling around LLM apps: tracing, evaluation, prompt management and cost control.</p>',
       neighbors: [
         { k: 'DevOps', v: 'Ships <em>code</em>: build, test, deploy, monitor. MLOps adds two moving parts that DevOps does not have: <em>data</em> (which changes on its own) and <em>models</em> (which can get worse without any code change).' },
         { k: 'Data engineering', v: 'Builds pipelines that move and clean data (the Spark & Lakehouse course). MLOps consumes that data to train, version and serve models.' },
@@ -25,9 +25,9 @@ export default {
         { name: 'This website', v: 'cuongthai.com sends every AI call through one gateway module with a fallback chain (if one provider fails, the next one answers in the same request) and daily cost caps, and does heavy GPU work on a home machine while a VPS serves the site — the hybrid setup discussed in Chapter 11.' },
       ],
       withoutIt: [
-        { title: 'Microsoft Tay (2016).', body: 'A chatbot that learned from conversations on Twitter was taken offline within about a day after users taught it to post offensive messages. No input filtering, no monitoring of outputs, no fast kill switch.' },
+        { title: 'Microsoft Tay (2016).', body: 'Tay had filters for some topics, but a coordinated group found a way around them and the bot posted offensive messages. Microsoft took it offline after about 16 hours. Test adversarial inputs before launch, watch outputs and rehearse shutdown.' },
         { title: 'Amazon’s recruiting model (reported by Reuters, 2018).', body: 'Amazon dropped an experimental CV-ranking tool after finding it penalised CVs associated with women — it had learned from years of historical hiring data. A bias audit before deployment is now a standard governance step (Chapter 10).' },
-        { title: 'Zillow Offers (2021).', body: 'Zillow shut down its home-buying business, which relied on price forecasts, after large losses; the company said it could not forecast home prices accurately enough. Models trained on one market regime can fail quietly when the market changes — that is drift (Chapter 8).' },
+        { title: 'Zillow Offers (2021).', body: 'Zillow shut down its home-buying business, which relied on price forecasts, after large losses; the company said it could not forecast home prices accurately enough. Public information cannot separate the effects of the model, bidding decisions and the market. That makes tracking errors over time worthwhile (Chapter 8).' },
         { title: 'Air Canada’s chatbot (2024).', body: 'In <em>Moffatt v. Air Canada</em>, a Canadian tribunal held the airline responsible for wrong refund information its website chatbot gave a customer. For LLM features, tracing what was answered, and evaluating it, is not optional.' },
       ],
       outcomes: [
@@ -40,7 +40,7 @@ export default {
       ],
       terms: [
         { k: 'Experiment tracking', v: 'Recording parameters, metrics and artifacts of every training run so it can be compared and repeated.' },
-        { k: 'Model registry', v: 'A catalogue of model versions with stages/aliases (e.g. "staging", "production").' },
+        { k: 'Model registry', v: 'A catalogue of model versions with aliases (e.g. "champion", "challenger").' },
         { k: 'Training–serving skew', v: 'When features are computed differently at training time and at prediction time.' },
         { k: 'Drift', v: 'Live data (or the relationship between data and labels) moving away from what the model was trained on.' },
         { k: 'TTFT / TPOT', v: 'Time to first token / time per output token — the two latency numbers of LLM serving.' },
@@ -49,7 +49,7 @@ export default {
       summary: [
         'The model is the small box; data, serving, monitoring and change control are the big ones (Google, NeurIPS 2015).',
         'MLOps grew from platforms like Uber Michelangelo, Kubeflow and MLflow; LLMOps added GPU serving (vLLM 2023), tracing, evals and token cost.',
-        'Tay, Amazon’s recruiting model, Zillow Offers and Air Canada show what happens when models run without monitoring, audits or traceability.',
+        'The Tay, Amazon, Zillow Offers and Air Canada cases raise different questions about output monitoring, bias, forecast accuracy and accountability.',
       ],
       next: '"Start here" part 2 — the jobs this leads to, where the course sits in the AI engineer roadmap, and how to study it.',
     },
@@ -57,7 +57,7 @@ export default {
       lead: 'Chào bạn. Bạn đã huấn luyện được model trong notebook và gọi được LLM từ ứng dụng. Khoá này nói về chuyện xảy ra <em>sau đó</em>: giữ cho model sống, đúng và không quá đắt trong khi người dùng thật đang dựa vào nó. Bài này chưa có lệnh nào — chỉ là MLOps, LLMOps là gì, từ đâu ra, và những sự cố thật khiến chúng trở nên cần thiết.',
       picture: { body: '<p>Nghĩ ra một món ngon trong bếp nhà mình khác hẳn việc vận hành một <strong>nhà hàng</strong> bán món đó mỗi ngày. Nhà hàng cần công thức viết ra để ai cũng nấu lại được, nguyên liệu từ nhà cung cấp rõ ràng, cách nhận ra con cá hôm nay không tươi bằng hôm qua, người nếm thử trước khi đĩa rời bếp, giá vốn từng đĩa, và phương án khi bếp trưởng ốm.</p><p>Model trong notebook là món ăn. <strong>MLOps</strong> là vận hành nhà hàng: huấn luyện tái lập được, đánh phiên bản dữ liệu và model, triển khai an toàn, giám sát khi dữ liệu thật trôi xa dữ liệu huấn luyện, và quay lui khi model mới tệ hơn. <strong>LLMOps</strong> là cùng kỷ luật đó cho mô hình ngôn ngữ lớn, với những bài toán riêng: phục vụ trên GPU, prompt thay đổi liên tục, câu trả lời phải được trace và chấm điểm, và hoá đơn tính theo token.</p>' },
       oneLine: 'MLOps là tập hợp cách làm và công cụ đưa một model từ thí nghiệm thành dịch vụ luôn tái lập được, được giám sát và an toàn khi thay đổi trên production; LLMOps áp cùng ý tưởng cho tính năng LLM — phục vụ, tracing, đánh giá, phiên bản prompt và chi phí.',
-      what: '<p>Năm 2015 các kỹ sư Google công bố bài "Hidden Technical Debt in Machine Learning Systems" tại NeurIPS (Sculley và cộng sự). Hình nổi tiếng trong bài vẽ code model là một ô rất nhỏ, xung quanh là những ô lớn hơn nhiều: thu thập dữ liệu, trích đặc trưng, cấu hình, phục vụ, giám sát. Bài báo đó thường được coi là điểm khởi đầu của lĩnh vực. Năm 2017 Uber mô tả <strong>Michelangelo</strong>, nền tảng nội bộ phủ cả đường đi từ dữ liệu tới phục vụ. Google mở mã <strong>Kubeflow</strong> cuối năm 2017, và Databricks ra mắt <strong>MLflow</strong> năm 2018 để theo dõi thí nghiệm và đóng gói model. Sau đó Google Cloud mô tả các "mức trưởng thành" MLOps từ 0 tới 2, từ script chạy tay tới pipeline tự động.</p><p>LLM mang tới bài toán mới. Năm 2023 dự án <strong>vLLM</strong> giới thiệu PagedAttention (Kwon và cộng sự, arXiv 2309.06180), một cách quản lý bộ nhớ GPU giúp phục vụ nhiều request LLM cùng lúc hiệu quả hơn hẳn, và chữ <strong>LLMOps</strong> trở nên phổ biến cùng năm đó cho bộ công cụ quanh ứng dụng LLM: tracing, đánh giá, quản lý prompt và kiểm soát chi phí.</p>',
+      what: '<p>Năm 2015 các kỹ sư Google công bố bài "Hidden Technical Debt in Machine Learning Systems" tại NeurIPS (Sculley và cộng sự). Hình nổi tiếng trong bài vẽ code model là một ô rất nhỏ, xung quanh là những ô lớn hơn nhiều: thu thập dữ liệu, trích đặc trưng, cấu hình, phục vụ, giám sát. Bài báo đó thường được coi là điểm khởi đầu của lĩnh vực. Năm 2017 Uber mô tả <strong>Michelangelo</strong>, nền tảng nội bộ phủ cả đường đi từ dữ liệu tới phục vụ. Google mở mã <strong>Kubeflow</strong> tháng 12/2017 (bản 0.1 ra năm 2018), và Databricks ra mắt <strong>MLflow</strong> tháng 6/2018 để theo dõi thí nghiệm và đóng gói model. Sau đó Google Cloud mô tả các "mức trưởng thành" MLOps từ 0 tới 2, từ script chạy tay tới pipeline tự động.</p><p>LLM mang tới bài toán mới. Năm 2023 dự án <strong>vLLM</strong> giới thiệu PagedAttention (Kwon và cộng sự, arXiv 2309.06180), cách giảm lãng phí bộ nhớ KV cache để ghép thêm yêu cầu vào một lô, và chữ <strong>LLMOps</strong> trở nên phổ biến cùng năm đó cho bộ công cụ quanh ứng dụng LLM: tracing, đánh giá, quản lý prompt và kiểm soát chi phí.</p>',
       neighbors: [
         { k: 'DevOps', v: 'Đưa <em>code</em> lên: build, test, deploy, giám sát. MLOps thêm hai thứ chuyển động mà DevOps không có: <em>dữ liệu</em> (tự thay đổi) và <em>model</em> (có thể tệ đi dù không ai sửa dòng code nào).' },
         { k: 'Data engineering', v: 'Dựng pipeline di chuyển và làm sạch dữ liệu (khoá Spark & Lakehouse). MLOps dùng dữ liệu đó để huấn luyện, đánh phiên bản và phục vụ model.' },
@@ -72,9 +72,9 @@ export default {
         { name: 'Chính trang web này', v: 'cuongthai.com cho mọi lời gọi AI đi qua một module gateway có chuỗi dự phòng (nhà cung cấp này hỏng thì nhà kế tiếp trả lời ngay trong cùng request) và trần chi phí theo ngày, còn việc nặng cần GPU chạy ở máy nhà trong khi VPS phục vụ trang — đúng kiến trúc lai bàn ở Chương 11.' },
       ],
       withoutIt: [
-        { title: 'Microsoft Tay (2016).', body: 'Một chatbot học từ hội thoại trên Twitter bị gỡ xuống chỉ sau khoảng một ngày, khi người dùng dạy nó đăng những câu xúc phạm. Không lọc đầu vào, không giám sát đầu ra, không có công tắc tắt nhanh.' },
+        { title: 'Microsoft Tay (2016).', body: 'Tay đã lọc một số chủ đề nhưng người dùng phối hợp tìm ra chỗ bộ lọc bỏ sót, khiến bot đăng lời xúc phạm. Microsoft tắt bot sau khoảng 16 giờ. Trước khi mở công khai, đội cần thử đầu vào đối kháng, theo dõi đầu ra và tập cách dừng dịch vụ.' },
         { title: 'Model tuyển dụng của Amazon (Reuters đưa tin năm 2018).', body: 'Amazon bỏ một công cụ thử nghiệm xếp hạng CV sau khi phát hiện nó đánh tụt các CV gắn với phụ nữ — nó học từ dữ liệu tuyển dụng nhiều năm trước. Kiểm toán thiên lệch trước khi triển khai giờ là một bước quản trị tiêu chuẩn (Chương 10).' },
-        { title: 'Zillow Offers (2021).', body: 'Zillow đóng mảng mua nhà dựa trên dự báo giá sau khi thua lỗ lớn; công ty nói họ không dự báo giá nhà đủ chính xác. Model học trên một giai đoạn thị trường có thể hỏng âm thầm khi thị trường đổi chiều — đó là drift (Chương 8).' },
+        { title: 'Zillow Offers (2021).', body: 'Zillow đóng mảng mua nhà dựa trên dự báo giá sau khi thua lỗ lớn; công ty nói họ không dự báo giá nhà đủ chính xác. Người ngoài thiếu số liệu để tách phần do model, cách đặt giá mua và thị trường. Vì vậy ta cần theo dõi sai số theo thời gian (Chương 8).' },
         { title: 'Chatbot của Air Canada (2024).', body: 'Trong vụ <em>Moffatt v. Air Canada</em>, một cơ quan tài phán ở Canada buộc hãng chịu trách nhiệm cho thông tin hoàn tiền sai mà chatbot trên website đưa cho khách. Với tính năng LLM, trace lại đã trả lời gì và chấm điểm nó không phải là việc tuỳ chọn.' },
       ],
       outcomes: [
@@ -87,7 +87,7 @@ export default {
       ],
       terms: [
         { k: 'Experiment tracking', v: 'Ghi lại tham số, chỉ số và artifact của mọi lượt huấn luyện để so sánh và chạy lại được.' },
-        { k: 'Model registry', v: 'Danh mục các phiên bản model kèm giai đoạn/bí danh (ví dụ "staging", "production").' },
+        { k: 'Model registry', v: 'Danh mục các phiên bản model kèm bí danh (ví dụ "champion", "challenger").' },
         { k: 'Training–serving skew', v: 'Khi đặc trưng được tính khác nhau lúc huấn luyện và lúc dự đoán.' },
         { k: 'Drift (trôi dạt)', v: 'Dữ liệu thật (hoặc quan hệ giữa dữ liệu và nhãn) dịch xa khỏi thứ model đã học.' },
         { k: 'TTFT / TPOT', v: 'Thời gian tới token đầu / thời gian mỗi token ra — hai con số độ trễ của phục vụ LLM.' },
@@ -96,7 +96,7 @@ export default {
       summary: [
         'Model là ô nhỏ; dữ liệu, phục vụ, giám sát và kiểm soát thay đổi là những ô lớn (Google, NeurIPS 2015).',
         'MLOps lớn lên từ các nền tảng như Uber Michelangelo, Kubeflow, MLflow; LLMOps thêm phục vụ GPU (vLLM 2023), tracing, eval và chi phí token.',
-        'Tay, model tuyển dụng của Amazon, Zillow Offers và Air Canada cho thấy chuyện gì xảy ra khi model chạy mà không giám sát, không kiểm toán, không truy vết.',
+        'Các vụ Tay, Amazon, Zillow Offers và Air Canada đặt ra những câu hỏi khác nhau về giám sát đầu ra, thiên lệch, độ chính xác dự báo và trách nhiệm với câu trả lời.',
       ],
       next: '"Bắt đầu tại đây" phần 2 — học xong làm việc gì, khoá nằm ở đâu trong lộ trình AI engineer, và cách học.',
     },
@@ -122,7 +122,7 @@ export default {
       jobs: '<p>Three job titles map directly onto this course. An <strong>MLOps engineer</strong> builds training pipelines, registries, deployment and monitoring for a data-science team. An <strong>ML platform engineer</strong> builds the shared platform (often on Kubernetes) that many teams train and serve on, including GPU scheduling and cost. An <strong>AI engineer working on LLM infrastructure</strong> runs gateways, self-hosted models, tracing and evaluation for LLM features. Interviews mix ML system design ("design a recommendation/ranking/fraud system end to end"), operations ("your model’s accuracy dropped last week — how do you find out why?") and LLM serving ("how would you serve an open model to many users on one GPU?"). Chapter 12 covers these, plus certifications that actually exist.</p><p>Where it sits in the roadmap: <code>math-for-ml → machine-learning → deep-learning → llm-apps → rag-vector-search / ai-agents → mlops-llmops</code>, with the infrastructure track <code>docker → kubernetes → observability-monitoring</code> alongside. In the LabFlow storyline, data arrives from the lakehouse (Spark & Lakehouse course), features come from the data-science work (Statistics & Data Science course), and the system is deployed to the cloud in the Cloud Architecture course.</p>',
       roadmap: true,
       studyPlan: [
-        'Start the lab from lesson 0.1 (MLflow, MinIO, PostgreSQL, Prometheus/Grafana in Docker Compose) and keep it running all course: each chapter adds one real service to it.',
+        'Start the lab from lesson 0.1 (MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana in Docker Compose) and keep it running all course: each chapter adds one real service to it.',
         'Use one small model you trained yourself (from the Machine Learning or Deep Learning course) as the "patient" for every chapter — track it, register it, serve it, monitor it.',
         'After each chapter, write a short runbook entry: how to deploy, how to tell it is broken, how to roll back.',
         'No NVIDIA GPU? Use a small model on CPU or rent a GPU by the hour, and switch it off when the lab is done — Chapter 11 is about exactly that discipline.',
@@ -147,7 +147,7 @@ export default {
         'Add practices when the pain appears: level 0 is fine for a class project, and calling an API often beats self-hosting.',
         'Learn ML, Deep Learning, LLM Apps and Docker first (Kubernetes and Observability before Chapters 5, 8, 9); keep one lab and one model through the whole course.',
       ],
-      next: 'Lesson 0.1 — setting up the lab: Docker Compose with MLflow, MinIO, PostgreSQL, Prometheus/Grafana, and a GPU if you have one.',
+      next: 'Lesson 0.1 — The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one',
     },
     vi: {
       lead: 'Phần 1 giải thích MLOps và LLMOps là gì và vì sao chúng tồn tại. Phần này nói về bạn: khoá chuẩn bị cho vị trí việc nào, cần học gì trước, nó nối với các khoá AI và hạ tầng khác ra sao, và học thế nào để lab thật sự đọng lại.',
@@ -168,7 +168,7 @@ export default {
       jobs: '<p>Ba chức danh khớp thẳng với khoá này. <strong>MLOps engineer</strong> dựng pipeline huấn luyện, registry, triển khai và giám sát cho một nhóm data science. <strong>ML platform engineer</strong> dựng nền tảng dùng chung (thường trên Kubernetes) mà nhiều nhóm huấn luyện và phục vụ trên đó, gồm cả lập lịch GPU và chi phí. <strong>AI engineer làm hạ tầng LLM</strong> vận hành gateway, model tự host, tracing và đánh giá cho tính năng LLM. Phỏng vấn trộn thiết kế hệ thống ML ("thiết kế hệ gợi ý/xếp hạng/phát hiện gian lận từ đầu tới cuối"), vận hành ("độ chính xác model tụt từ tuần trước — bạn tìm nguyên nhân thế nào?") và phục vụ LLM ("phục vụ một model mở cho nhiều người dùng trên một GPU thế nào?"). Chương 12 đi qua các câu này, cùng những chứng chỉ có thật.</p><p>Vị trí trong lộ trình: <code>math-for-ml → machine-learning → deep-learning → llm-apps → rag-vector-search / ai-agents → mlops-llmops</code>, song song với nhánh hạ tầng <code>docker → kubernetes → observability-monitoring</code>. Trong chuỗi LabFlow, dữ liệu đến từ lakehouse (khoá Spark & Lakehouse), đặc trưng đến từ phần việc Data Scientist (khoá Statistics & Data Science), và hệ thống được đưa lên cloud ở khoá Cloud Architecture.</p>',
       roadmap: true,
       studyPlan: [
-        'Dựng lab từ bài 0.1 (MLflow, MinIO, PostgreSQL, Prometheus/Grafana trong Docker Compose) và giữ nó chạy suốt khoá: mỗi chương thêm vào một service thật.',
+        'Dựng lab từ bài 0.1 (MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana trong Docker Compose) và giữ nó chạy suốt khoá: mỗi chương thêm vào một service thật.',
         'Dùng một model nhỏ chính bạn đã huấn luyện (từ khoá Machine Learning hoặc Deep Learning) làm "bệnh nhân" cho mọi chương — theo dõi, đăng ký, phục vụ, giám sát nó.',
         'Học xong mỗi chương viết một mục runbook ngắn: triển khai thế nào, biết nó hỏng bằng cách nào, quay lui ra sao.',
         'Không có GPU NVIDIA? Dùng model nhỏ trên CPU hoặc thuê GPU theo giờ, và tắt ngay khi xong lab — Chương 11 nói đúng về kỷ luật đó.',
@@ -193,7 +193,7 @@ export default {
         'Thêm cách làm khi cái đau xuất hiện: mức 0 là đủ cho đồ án, và gọi API thường tốt hơn tự host.',
         'Học trước ML, Deep Learning, LLM Apps và Docker (Kubernetes, Observability trước Chương 5, 8, 9); giữ một lab và một model suốt khoá.',
       ],
-      next: 'Bài 0.1 — dựng phòng lab: Docker Compose gồm MLflow, MinIO, PostgreSQL, Prometheus/Grafana, và GPU nếu có.',
+      next: 'Bài 0.1 — Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có',
     },
   },
 };

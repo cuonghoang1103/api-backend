@@ -8,5 +8,14 @@ export default {
   defaultVideoTrack: 'VI',
   lessons: {
     'kafka-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/00-vi-sao-co-kafka/00-01-kafka-la-gi-a2abb270.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-0-2-cai-dat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/00-vi-sao-co-kafka/00-04-chay-kafka-tren-may-d30c09fc.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-0-3-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/00-vi-sao-co-kafka/00-05-lab-cuu-luong-su-kien-4341bc6e.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-0-9-bat-dau-khi-nao-can': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/00-vi-sao-co-kafka/00-02-co-can-kafka-khong-c5023fa2.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-1-2-broker-cluster': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/01-khai-niem-cot-loi/01-02-broker-cum-kraft-bfb6f9bd.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-1-3-replication': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/01-khai-niem-cot-loi/01-03-ban-sao-isr-a2a90043.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-1-4-luu-tru': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/01-khai-niem-cot-loi/01-04-kafka-luu-tren-dia-576df629.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/01-khai-niem-cot-loi/01-05-lab-kiem-toan-cum-7fe5f7d2.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-2-1-producer-co-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/02-producer/02-01-producer-gui-mot-tin-1e6d55cc.mp4' }, defaultVideoTrack: 'VI' },
+    'kafka-2-2-key-partition': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kafka/02-producer/02-02-khoa-va-partition-9915ebf2.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

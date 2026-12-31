@@ -2554,7 +2554,7 @@ PASS  API9 Inventory         old unversioned path announces its end
           {
             question: "An’s JWT payload is {\"iss\":\"labflow\",\"sub\":\"usr_1\",\"role\":\"STUDENT\",…}. What is true?|||Payload JWT của An là {\"iss\":\"labflow\",\"sub\":\"usr_1\",\"role\":\"STUDENT\",…}. Điều nào đúng?",
             options: [
-              "Anyone can read it; it is signed, not encrypted — never put secrets in it|||Ai cũng đọc được; nó được ký chứ không mã hoá — không bao giờ đặt bí mật vào đó",
+              "Anyone holding the token can read its payload|||Ai có token cũng đọc được payload",
               "Only the server can read it because it is encrypted with HS256|||Chỉ server đọc được vì nó được mã hoá bằng HS256",
               "The client can change role safely because the server re-reads the database|||Client đổi role được an toàn vì server đọc lại cơ sở dữ liệu",
               "It must contain the password hash to be verified|||Nó phải chứa bản băm mật khẩu để được kiểm",
@@ -2578,9 +2578,9 @@ PASS  API9 Inventory         old unversioned path announces its end
           {
             question: "Why does LabFlow answer a wrong password and an unknown email with the same INVALID_CREDENTIALS?|||Vì sao LabFlow trả cùng INVALID_CREDENTIALS cho sai mật khẩu và email không tồn tại?",
             options: [
-              "So the login cannot be used to find out which emails have accounts|||Để không ai dùng màn đăng nhập dò xem email nào có tài khoản",
+              "To avoid revealing which email addresses have accounts|||Để tránh lộ địa chỉ email nào đã đăng ký tài khoản",
               "Because the server cannot tell them apart|||Vì server không phân biệt được hai trường hợp",
-              "To save one database query|||Để tiết kiệm một câu truy vấn",
+              "To avoid reading the user record on failed logins|||Để khỏi đọc bản ghi user khi đăng nhập lỗi",
               "Because RFC 7519 requires it|||Vì RFC 7519 bắt buộc như vậy",
             ],
             correctIndex: 0,
@@ -2590,9 +2590,9 @@ PASS  API9 Inventory         old unversioned path announces its end
           {
             question: "Lan typed 5 wrong passwords, then her correct one, and got 429. What does that show?|||Cô Lan gõ sai 5 lần, rồi gõ đúng, và nhận 429. Điều đó cho thấy gì?",
             options: [
-              "The limiter counts attempts per (IP, email) and blocks for a while, correct or not|||Bộ giới hạn đếm lần thử theo (IP, email) và chặn một lúc, đúng hay sai đều vậy",
+              "The limiter counts attempts even with a valid password|||Limiter vẫn đếm lượt thử dù mật khẩu đúng",
               "Her password was changed by the attacker|||Mật khẩu của cô đã bị kẻ tấn công đổi",
-              "The server is overloaded|||Server đang quá tải",
+              "The server temporarily rejects logins for every user|||Server tạm từ chối đăng nhập của mọi user",
               "JWTs cannot be issued twice|||JWT không cấp được hai lần",
             ],
             correctIndex: 0,
@@ -2600,7 +2600,7 @@ PASS  API9 Inventory         old unversioned path announces its end
             explanation: "EN: Retry-After 180 — the bucket refills slowly. Keying on (IP, email) limits guessing without letting one attacker lock out everybody.|||VI: Retry-After 180 — xô được rót lại chậm. Khoá theo (IP, email) hạn chế dò mà không để một kẻ tấn công khoá được tất cả mọi người.",
           },
           {
-            question: "With the quick receipt endpoint, Bin read bk_1 (An’s) by changing the id. Which OWASP risk is that?|||Với endpoint biên nhận viết nhanh, Bin đọc được bk_1 (của An) bằng cách đổi id. Đó là rủi ro OWASP nào?",
+            question: "In a demo, a signed-in user reads someone else's booking receipt by changing the ID. Which OWASP risk is this?|||Trong bản demo, người đã đăng nhập đọc biên nhận của người khác bằng cách đổi ID. Đây là rủi ro OWASP nào?",
             options: [
               "API5 Broken Function Level Authorization|||API5 Broken Function Level Authorization",
               "API1 Broken Object Level Authorization|||API1 Broken Object Level Authorization",
@@ -2616,7 +2616,7 @@ PASS  API9 Inventory         old unversioned path announces its end
             options: [
               "404 is required by HTTP for every forbidden resource|||HTTP bắt buộc 404 cho mọi tài nguyên bị cấm",
               "403 would be cached by browsers|||403 sẽ bị trình duyệt cache",
-              "So the caller cannot even learn that the booking exists|||Để người gọi không biết được cả việc lượt đặt đó tồn tại",
+              "To hide whether the booking exists|||Để giấu việc lịch đặt có tồn tại hay không",
               "Because the booking is deleted for that user|||Vì lượt đặt bị xoá với người đó",
             ],
             correctIndex: 2,
@@ -2627,8 +2627,8 @@ PASS  API9 Inventory         old unversioned path announces its end
             question: "In the vulnerable audit, API5 and API6 also failed although nothing was switched off for them. Why?|||Trong lần kiểm có lỗ hổng, API5 và API6 cũng hỏng dù không có gì bị tắt cho chúng. Vì sao?",
             options: [
               "The audit script has bugs in those checks|||Script kiểm có lỗi ở hai phép kiểm đó",
-              "API3 let An make herself a manager, and managers may patch devices and have no booking cap|||API3 cho An tự thành quản lý, mà quản lý thì được sửa thiết bị và không bị giới hạn lượt đặt",
-              "Rate limits were exceeded|||Đã vượt giới hạn tần suất",
+              "A role change gave the user unrestricted manager privileges|||Đổi role đã cấp quyền quản lý không giới hạn cho user",
+              "The audit exceeded the same rate limit on both routes|||Audit vượt cùng giới hạn tần suất ở cả hai route",
               "Those risks cannot be fixed in Express|||Những rủi ro đó không vá được trong Express",
             ],
             correctIndex: 1,
@@ -2640,8 +2640,8 @@ PASS  API9 Inventory         old unversioned path announces its end
             options: [
               "http://127.0.0.1:4000/health|||http://127.0.0.1:4000/health",
               "https://169.254.169.254/latest/meta-data/|||https://169.254.169.254/latest/meta-data/",
-              "https://localhost/manual.pdf|||https://localhost/manual.pdf",
-              "A public https URL whose host resolves only to public addresses|||Một URL https công khai mà tên miền chỉ phân giải ra địa chỉ công khai",
+              "https://localhost/manual.pdf?download=true",
+              "A public HTTPS URL resolving only to public IPs|||URL HTTPS công khai chỉ phân giải ra IP public",
             ],
             correctIndex: 3,
             points: 1,
@@ -2651,8 +2651,8 @@ PASS  API9 Inventory         old unversioned path announces its end
             question: "A page on http://localhost:5174 (not allowed) did GET /v2/labs. What happened?|||Một trang ở http://localhost:5174 (không được phép) GET /v2/labs. Chuyện gì đã xảy ra?",
             options: [
               "The request never left the browser|||Request không bao giờ rời trình duyệt",
-              "The server received and answered it; the browser hid the response from the page|||Server nhận và trả lời; trình duyệt giấu response khỏi trang",
-              "The server answered 403|||Server trả 403",
+              "The browser hid the server's response from the page|||Trình duyệt giấu phản hồi từ server với trang",
+              "The server rejected the request with HTTP 403|||Server từ chối request bằng HTTP 403",
               "The server blocked the IP address|||Server chặn địa chỉ IP",
             ],
             correctIndex: 1,
@@ -2663,8 +2663,8 @@ PASS  API9 Inventory         old unversioned path announces its end
             question: "Why is LabFlow not exposed to classic CSRF?|||Vì sao LabFlow không bị CSRF kinh điển?",
             options: [
               "Because CORS blocks all cross-site requests|||Vì CORS chặn mọi request liên trang",
-              "Because it uses HTTPS|||Vì nó dùng HTTPS",
-              "Because the token travels in the Authorization header, which browsers never attach automatically|||Vì token đi trong header Authorization, thứ trình duyệt không bao giờ tự gắn",
+              "HTTPS prevents other sites from sending requests|||HTTPS ngăn site khác gửi request",
+              "Browsers do not attach the bearer token automatically|||Trình duyệt không tự gắn bearer token",
               "Because every endpoint is a GET|||Vì mọi endpoint đều là GET",
             ],
             correctIndex: 2,

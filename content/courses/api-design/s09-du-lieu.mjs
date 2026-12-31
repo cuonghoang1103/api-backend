@@ -2096,7 +2096,7 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
           {
             question: "Express answered 304 to If-None-Match on 100 bookings, yet throughput stayed ~1,033 req/s. Why?|||Express trả 304 cho If-None-Match trên 100 lượt đặt, nhưng thông lượng vẫn ~1.033 req/s. Vì sao?",
             options: [
-              "Its ETag is a hash of the body, so the query and JSON still run before comparing|||ETag của nó là băm của body, nên truy vấn và JSON vẫn chạy trước khi so",
+              "Express still builds the body before comparing ETags|||Express vẫn tạo body trước khi so ETag",
               "304 responses are not supported by autocannon|||autocannon không hỗ trợ response 304",
               "Weak ETags are always ignored by clients|||Client luôn bỏ qua ETag yếu",
               "The rate limit slowed down the conditional requests|||Giới hạn tần suất làm chậm các request có điều kiện",
@@ -2108,9 +2108,9 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
           {
             question: "Through a shared cache, Bình received An’s bookings. What caused it?|||Qua cache dùng chung, Bình nhận được lượt đặt của An. Nguyên nhân là gì?",
             options: [
-              "The per-user list was marked Cache-Control: public, max-age=60|||Danh sách riêng bị ghi Cache-Control: public, max-age=60",
+              "The personalized list was marked public|||Danh sách riêng được đánh dấu public",
               "An’s JWT had expired|||JWT của An đã hết hạn",
-              "The ETag did not include the user id|||ETag không chứa id người dùng",
+              "The response used a weak rather than strong ETag|||Response dùng ETag yếu thay vì mạnh",
               "The cache ignored the Vary header|||Cache bỏ qua header Vary",
             ],
             correctIndex: 0,
@@ -2121,9 +2121,9 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
             question: "The stats key expired while 50 requests arrived. With plain Redis cache-aside the database was queried 32 times. What brings it to 1?|||Khoá stats hết hạn đúng lúc 50 request tới. Với cache-aside Redis thường, CSDL bị hỏi 32 lần. Cái gì đưa nó về 1?",
             options: [
               "A longer TTL|||TTL dài hơn",
-              "A bigger connection pool|||Pool kết nối lớn hơn",
-              "Single-flight: concurrent misses share one load|||Single-flight: các lần trượt đồng thời dùng chung một lần nạp",
-              "Deleting the key on every write|||Xoá khoá ở mỗi lệnh ghi",
+              "A bigger connection pool for concurrent requests|||Pool kết nối lớn hơn cho request đồng thời",
+              "Single-flight loading for concurrent misses|||Gộp các cache miss đồng thời bằng single-flight",
+              "A cache delete at the end of every database write|||Xoá cache sau mỗi lần ghi database",
             ],
             correctIndex: 2,
             points: 1,
@@ -2133,8 +2133,8 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
             question: "Why is the TTL of stats:labs:v1 11 seconds when the code asks for 10?|||Vì sao TTL của stats:labs:v1 là 11 giây khi code xin 10?",
             options: [
               "Redis rounds TTLs up|||Redis làm tròn TTL lên",
-              "Up to 10% jitter so keys written together do not expire together|||Tới 10% jitter để các khoá ghi cùng lúc không hết hạn cùng lúc",
-              "The first request took one second|||Request đầu tốn một giây",
+              "Jitter spreads expiration times across keys|||Jitter rải thời điểm hết hạn giữa các key",
+              "The database query added a second to the TTL|||Truy vấn database cộng thêm một giây vào TTL",
               "node-redis adds one second by default|||node-redis mặc định cộng thêm một giây",
             ],
             correctIndex: 1,
@@ -2145,9 +2145,9 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
             question: "Lan posted a note; an immediate GET returned 404, and 2.5 s later 200. What is the cause?|||Cô Lan đăng một ghi chú; GET ngay sau đó trả 404, 2,5 giây sau ra 200. Nguyên nhân là gì?",
             options: [
               "The POST failed and was retried|||POST hỏng và được thử lại",
-              "The HTTP cache stored the 404|||Cache HTTP đã lưu 404",
+              "The proxy cached the missing response for two seconds|||Proxy cache phản hồi thiếu dữ liệu trong hai giây",
               "The note id was wrong|||Id ghi chú sai",
-              "The read went to a replica that had not applied the commit yet|||Lần đọc đi tới replica chưa áp dụng commit",
+              "The read replica had not yet applied the committed note|||Replica đọc chưa áp dụng ghi chú đã commit",
             ],
             correctIndex: 3,
             points: 1,
@@ -2156,7 +2156,7 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
           {
             question: "A GET carries LabFlow-Consistency: 0/12025438 while the replica is 2 s behind. What does LabFlow do?|||Một GET mang LabFlow-Consistency: 0/12025438 trong khi replica chậm 2 giây. LabFlow làm gì?",
             options: [
-              "Waits up to 300 ms for the replica, then reads the primary|||Chờ replica tối đa 300 ms, rồi đọc primary",
+              "Waits 300 ms, then reads from the primary|||Chờ 300 ms rồi đọc từ primary",
               "Answers 503 until the replica catches up|||Trả 503 cho tới khi replica đuổi kịp",
               "Reads the replica and returns 404|||Đọc replica và trả 404",
               "Ignores the header for GET requests|||Bỏ qua header với GET",
@@ -2168,10 +2168,10 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
           {
             question: "Each of two shards ran OFFSET 19980 LIMIT 20 and the results were merged. The page was…|||Mỗi mảnh trong hai mảnh chạy OFFSET 19980 LIMIT 20 rồi gộp kết quả. Trang nhận được…",
             options: [
-              "correct but slow|||đúng nhưng chậm",
-              "wrong — the newest 19,980 overall are not 19,980 from each shard|||sai — 19.980 dòng mới nhất của cả bảng không phải 19.980 dòng của mỗi mảnh",
-              "correct and fast|||đúng và nhanh",
-              "empty|||rỗng",
+              "Correct, because each shard keeps its local order|||Đúng vì mỗi shard giữ thứ tự cục bộ",
+              "Wrong, because the offset applies to the merged list|||Sai vì offset áp dụng cho danh sách đã gộp",
+              "Correct, because merging restores the missing rows|||Đúng vì khi gộp sẽ khôi phục dòng thiếu",
+              "Empty, because an offset cannot span multiple shards|||Rỗng vì offset không thể trải qua nhiều shard",
             ],
             correctIndex: 1,
             points: 1,
@@ -2202,12 +2202,12 @@ Server-Timing: etag;dur=0.52, total;dur=0.86</div>
             explanation: "EN: Lesson 9.5. 0.17 vs 0.24 ms — the stored shape is the response. Cross-lab query 8.3 vs 0.25 ms, device update 0.45 vs 0.10 ms, 20,000 embedded issues an 8.9 ms read.|||VI: Bài 9.5. 0,17 so với 0,24 ms — hình dạng lưu chính là response. Truy vấn xuyên phòng 8,3 so với 0,25 ms, sửa thiết bị 0,45 so với 0,10 ms, 20.000 báo hỏng nhúng là một lần đọc 8,9 ms.",
           },
           {
-            question: "In Lab 9, why does the notes feed send Vary: LabFlow-Consistency?|||Ở Lab 9, vì sao luồng ghi chú gửi Vary: LabFlow-Consistency?",
+            question: "In Lab 9, why does the notes feed send Vary: LabFlow-Consistency?|||Trong Lab 9, vì sao feed ghi chú gửi Vary: LabFlow-Consistency?",
             options: [
-              "So a request carrying a consistency token is not served the shared 5-second-old copy|||Để request mang token nhất quán không bị phục vụ bằng bản dùng chung cũ 5 giây",
+              "To separate cached responses by consistency token|||Để tách bản cache theo consistency token",
               "To compress responses differently per user|||Để nén response khác nhau cho từng người",
               "Because Express requires it for custom headers|||Vì Express bắt buộc với header tự đặt",
-              "To make the ETag weak|||Để làm ETag thành ETag yếu",
+              "To force clients to use weak ETags for the notes feed|||Để buộc client dùng ETag yếu cho feed ghi chú",
             ],
             correctIndex: 0,
             points: 1,

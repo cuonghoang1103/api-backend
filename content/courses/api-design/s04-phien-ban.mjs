@@ -2434,13 +2434,13 @@ test at test/contract-v1.test.mjs:23:1
             question: "LabFlow renamed startAt/endAt to start/end. What did the unchanged client-v1.mjs do?|||LabFlow đổi tên startAt/endAt thành start/end. client-v1.mjs không sửa gì đã làm gì?",
             options: [
               "Crashed with TypeError on the first booking|||Sập với TypeError ở lượt đặt đầu tiên",
-              "Printed “Invalid Date–Invalid Date” for every booking and threw nothing|||In “Invalid Date–Invalid Date” cho mọi lượt đặt và không ném lỗi nào",
+              "Printed “Invalid Date–Invalid Date” without throwing|||In “Invalid Date–Invalid Date” mà không ném lỗi",
               "Got 400 from the server|||Nhận 400 từ server",
               "Kept working because JSON ignores renamed members|||Vẫn chạy vì JSON bỏ qua trường bị đổi tên",
             ],
             correctIndex: 1,
             points: 1,
-            explanation: "EN: new Date(undefined) is an Invalid Date, not an exception — a silent break that no error tracker reports (lesson 4.1). Option A is what the new enum value caused.|||VI: new Date(undefined) là Invalid Date chứ không phải ngoại lệ — vỡ lặng lẽ, không hệ thống báo lỗi nào bắt được (bài 4.1). Phương án A là chuyện do giá trị enum mới gây ra.",
+            explanation: "EN: Reading a missing property yields undefined. new Date(undefined) produces Invalid Date without throwing, so the client prints a broken interval.|||VI: Đọc thuộc tính thiếu trả về undefined. new Date(undefined) cho Invalid Date mà không ném lỗi, nên client in khoảng thời gian sai.",
           },
           {
             question: "capacity changed from the number 30 to the string \"30\". The client’s sum of three labs became …|||capacity đổi từ số 30 sang chuỗi \"30\". Tổng chỗ ba phòng của client thành …",
@@ -2457,8 +2457,8 @@ test at test/contract-v1.test.mjs:23:1
           {
             question: "Adding the member floor to labs broke client-strict.mjs but not client-v1.mjs. What makes “adding is non-breaking” true?|||Thêm trường floor cho phòng làm hỏng client-strict.mjs nhưng không hỏng client-v1.mjs. Điều gì làm “thêm là không phá” trở thành đúng?",
             options: [
-              "Documenting the tolerant-reader rule: clients must ignore unknown members|||Ghi rõ luật tolerant reader: client phải bỏ qua trường lạ",
-              "Adding members only on Fridays, when traffic is low|||Chỉ thêm trường vào thứ Sáu, lúc ít người dùng",
+              "Clients must ignore unrecognized response members|||Client phải bỏ qua trường chưa biết trong phản hồi",
+              "The server sends new members only to newer browsers|||Server chỉ gửi trường mới cho trình duyệt mới",
               "Putting new members at the end of the object|||Đặt trường mới ở cuối object",
               "Using strictObject on the server’s responses|||Dùng strictObject cho response của server",
             ],
@@ -2470,7 +2470,7 @@ test at test/contract-v1.test.mjs:23:1
             question: "Which of these LabFlow changes is NOT breaking?|||Thay đổi nào sau đây của LabFlow KHÔNG phá vỡ?",
             options: [
               "Changing the default limit from 20 to 10|||Đổi limit mặc định từ 20 xuống 10",
-              "Accepting purpose up to 500 characters instead of 200|||Nhận purpose dài tới 500 ký tự thay vì 200",
+              "Raising the purpose length limit to 500|||Tăng giới hạn độ dài purpose lên 500",
               "Renaming the error code BOOKING_CONFLICT|||Đổi tên mã lỗi BOOKING_CONFLICT",
               "Making purpose required in POST /bookings|||Bắt buộc purpose trong POST /bookings",
             ],
@@ -2482,8 +2482,8 @@ test at test/contract-v1.test.mjs:23:1
             question: "How does LabFlow serve /v1 and /v2 without two copies of the routes?|||LabFlow phục vụ /v1 và /v2 mà không có hai bản sao route bằng cách nào?",
             options: [
               "A bookings_v2 table and a second router|||Một bảng bookings_v2 và một router thứ hai",
-              "Redirecting /v1 to /v2 with 301|||Chuyển hướng /v1 sang /v2 bằng 301",
-              "One router; req.apiVersion picks the schema at the input and the view at the output|||Một router; req.apiVersion chọn lược đồ ở mép vào và view ở mép ra",
+              "One router redirects all v1 calls to the v2 paths|||Một router redirect mọi lời gọi v1 sang đường dẫn v2",
+              "One router selects schemas and views by version|||Một router chọn schema và view theo phiên bản",
               "Running two servers on different ports|||Chạy hai server ở hai cổng khác nhau",
             ],
             correctIndex: 2,
@@ -2503,7 +2503,7 @@ test at test/contract-v1.test.mjs:23:1
             explanation: "EN: Same URL, different body depending on a request header ⇒ caches must key on that header. Without Vary a cache can serve the v1 body to a v2 client (lesson 4.2). Content-Version is not a standard header.|||VI: Cùng URL, body khác tuỳ header của request ⇒ cache phải dùng header đó làm khoá. Thiếu Vary, cache có thể trả body v1 cho client v2 (bài 4.2). Content-Version không phải header chuẩn.",
           },
           {
-            question: "Which pair of headers is correct for the old paths (deprecated 1 Nov 2026, retired 1 May 2027)?|||Cặp header nào đúng cho đường cũ (khai tử 1/11/2026, ngừng 1/5/2027)?",
+            question: "The old paths were deprecated at 00:00 UTC on 1 Nov 2026 and retired at 00:00 UTC on 1 May 2027. Which headers match?|||Đường dẫn cũ bị deprecate lúc 00:00 UTC ngày 1/11/2026 và ngừng phục vụ lúc 00:00 UTC ngày 1/5/2027. Cặp header nào khớp?",
             options: [
               "Deprecation: @1793491200 and Sunset: Sat, 01 May 2027 00:00:00 GMT|||Deprecation: @1793491200 và Sunset: Sat, 01 May 2027 00:00:00 GMT",
               "Deprecation: true and Sunset: 2027-05-01|||Deprecation: true và Sunset: 2027-05-01",
@@ -2518,7 +2518,7 @@ test at test/contract-v1.test.mjs:23:1
             question: "After the sunset date, what should GET /bookings (the retired path) answer?|||Sau ngày sunset, GET /bookings (đường đã ngừng) nên trả gì?",
             options: [
               "404 Not Found — the route no longer exists|||404 Not Found — route không còn nữa",
-              "410 Gone with a problem document naming the successor /v1/bookings|||410 Gone kèm problem document nêu đường thay thế /v1/bookings",
+              "410 Gone with a link to /v1/bookings|||410 Gone kèm liên kết tới /v1/bookings",
               "301 to /v1/bookings, silently|||301 sang /v1/bookings, lặng lẽ",
               "200 with a warning in the body|||200 kèm cảnh báo trong body",
             ],
@@ -2531,8 +2531,8 @@ test at test/contract-v1.test.mjs:23:1
             options: [
               "Because Express matches routes alphabetically|||Vì Express khớp route theo bảng chữ cái",
               "So that the config can be cached longer|||Để cấu hình được cache lâu hơn",
-              "Because the guard is slow|||Vì chốt chặn chạy chậm",
-              "A too-old app must still be able to read it to learn that it must update|||App quá cũ vẫn phải đọc được nó để biết mình cần cập nhật",
+              "The guard needs the config to choose a cache lifetime|||Guard cần config để chọn thời hạn cache",
+              "Old clients need the config to learn they must update|||Client cũ cần config để biết phải cập nhật",
             ],
             correctIndex: 3,
             points: 1,
@@ -2543,7 +2543,7 @@ test at test/contract-v1.test.mjs:23:1
             options: [
               "It asks every v1 user to update first|||Yêu cầu mọi người dùng v1 cập nhật trước",
               "It sends CHECKED_IN to v1 with a Warning header|||Gửi CHECKED_IN cho v1 kèm header Warning",
-              "The v1 view maps CHECKED_IN to PENDING and check-in exists only in v2|||View v1 ánh xạ CHECKED_IN về PENDING và check-in chỉ có ở v2",
+              "The v1 view maps CHECKED_IN to PENDING|||View v1 ánh xạ CHECKED_IN thành PENDING",
               "It adds CHECKED_IN to v1 and raises minVersion|||Thêm CHECKED_IN vào v1 và nâng minVersion",
             ],
             correctIndex: 2,

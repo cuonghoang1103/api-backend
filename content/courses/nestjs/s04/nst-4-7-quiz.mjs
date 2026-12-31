@@ -45,10 +45,10 @@ export default {
       {
         question: 'A handler is create(@Body(new ValidationPipe()) dto: CreateBookingInterface), where CreateBookingInterface is a TypeScript interface. The client sends {"roomId":"gì cũng được","hack":true}. What happens?|||Handler là create(@Body(new ValidationPipe()) dto: CreateBookingInterface), trong đó CreateBookingInterface là interface TypeScript. Client gửi {"roomId":"gì cũng được","hack":true}. Chuyện gì xảy ra?',
         options: [
-          '201 — the body is accepted unchanged; nothing was validated|||201 — thân được nhận nguyên vẹn; không có gì được kiểm',
+          '201 with the unchanged body|||201 với body nguyên vẹn',
           '400 — roomId must be a number|||400 — roomId phải là số',
           '400 — property hack should not exist|||400 — property hack should not exist',
-          'The build fails: interfaces cannot be used with @Body()|||Build lỗi: không dùng interface với @Body() được',
+          '500 because ValidationPipe cannot instantiate the interface|||500 vì ValidationPipe không tạo được instance từ interface',
         ],
         correctIndex: 0, points: 1,
         explanation: 'EN: Lesson 4.1, /iface returned 201 with the body as sent. An interface is erased; design:paramtypes records Object, which ValidationPipe skips. TypeScript compiles it happily.|||VI: Bài 4.1, /iface trả 201 với thân y như đã gửi. Interface bị xoá; design:paramtypes ghi Object, thứ ValidationPipe bỏ qua. TypeScript vẫn biên dịch vui vẻ.',
@@ -65,12 +65,12 @@ export default {
         explanation: 'EN: Lesson 4.1, /import-type returned 201 for the bad body; the compiled file had design:paramtypes [Function] instead of [CreateBookingDto]. A type-only import has no runtime value. DTOs must be imported as values.|||VI: Bài 4.1, /import-type trả 201 cho thân xấu; tệp biên dịch ghi design:paramtypes [Function] thay vì [CreateBookingDto]. Nhập chỉ-kiểu không có giá trị lúc chạy. DTO phải nhập như giá trị.',
       },
       {
-        question: 'class A { @IsInt() @Min(1) roomId } validated with stopAtFirstError: true and roomId = "1" (a string). Which single message is returned?|||class A { @IsInt() @Min(1) roomId } được kiểm với stopAtFirstError: true và roomId = "1" (chuỗi). Thông báo duy nhất trả về là gì?',
+        question: 'In the lesson, class A has @IsInt() @Min(1) roomId. With stopAtFirstError: true and roomId = "1" as a string, what message appears?|||Trong bài, class A có @IsInt() @Min(1) roomId. Với stopAtFirstError: true và roomId là chuỗi "1", thông báo nào xuất hiện?',
         options: [
           'roomId must be an integer number|||roomId must be an integer number',
           'roomId must not be less than 1|||roomId must not be less than 1',
-          'Both messages — stopAtFirstError stops between fields, not within one|||Cả hai câu — stopAtFirstError dừng giữa các trường, không dừng trong một trường',
-          'No message — "1" is converted to 1 automatically|||Không có câu nào — "1" được tự đổi thành 1',
+          'Both validation messages|||Cả hai thông báo validation',
+          'No validation message|||Không có thông báo validation',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: Lesson 4.1, thutu.ts: class A gave {"min":…}, class B (@Min(1) @IsInt()) gave {"isInt":…}. Decorators apply bottom-up, so the one closest to the property name runs first. Put the type check next to the name.|||VI: Bài 4.1, thutu.ts: class A cho {"min":…}, class B (@Min(1) @IsInt()) cho {"isInt":…}. Decorator áp từ dưới lên, cái sát tên thuộc tính chạy trước. Đặt kiểm kiểu sát tên.',
@@ -87,12 +87,12 @@ export default {
         explanation: 'EN: Lesson 4.2, /transform: keys ["name","email"] and the user lost the email. With ES2022+ class field semantics the DTO instance owns email: undefined, and Object.assign copies it. Copy only fields that were sent.|||VI: Bài 4.2, /transform: keys ["name","email"] và người dùng mất email. Với cách ES2022+ khai trường class, instance DTO có sẵn email: undefined, và Object.assign chép nó sang. Chỉ chép trường đã gửi.',
       },
       {
-        question: 'To fix the previous bug a teammate adds transformOptions: { exposeUnsetFields: false } but keeps transform: true. Does the email survive?|||Để sửa lỗi câu trước, một đồng đội thêm transformOptions: { exposeUnsetFields: false } nhưng vẫn giữ transform: true. Email còn không?',
+        question: 'With the same ES2023 DTO and Object.assign, does exposeUnsetFields: false preserve email while transform stays true?|||Với cùng DTO ES2023 và Object.assign, exposeUnsetFields: false có giữ email khi transform vẫn true không?',
         options: [
           'Yes — that option removes unset fields in every mode|||Còn — tuỳ chọn đó gỡ trường chưa đặt ở mọi chế độ',
-          'No — with transform the handler gets the instance itself, which still has email: undefined|||Không — có transform thì handler nhận chính instance, vẫn còn email: undefined',
-          'Yes, but only for nested objects|||Còn, nhưng chỉ với object lồng',
-          'The pipe throws an error: the two options conflict|||Pipe ném lỗi: hai tuỳ chọn xung đột',
+          'No, the transformed instance still has email: undefined|||Không, instance sau transform vẫn có email: undefined',
+          'Yes, class-transformer deletes every unset property|||Có, class-transformer xoá mọi thuộc tính chưa gán',
+          'No, the pipe rejects the two options as incompatible|||Không, pipe từ chối hai tuỳ chọn vì xung đột',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: Lesson 4.2: /wl-expose (no transform) kept the email, /tf-expose (with transform) still erased it. exposeUnsetFields affects classToPlain, which the pipe uses only when transform is off. The reliable fix is explicit copying (/map).|||VI: Bài 4.2: /wl-expose (không transform) giữ được email, /tf-expose (có transform) vẫn xoá. exposeUnsetFields tác động lên classToPlain, thứ pipe chỉ dùng khi tắt transform. Cách sửa chắc chắn là chép tường minh (/map).',
@@ -120,12 +120,12 @@ export default {
         explanation: 'EN: Lesson 4.2, /tim-ngam?conTrong=false returned "conTrong":true. Implicit conversion calls Boolean("false"), and any non-empty string is true. Convert explicitly with @Transform (or ParseBoolPipe), as q.ts does.|||VI: Bài 4.2, /tim-ngam?conTrong=false trả "conTrong":true. Chuyển ngầm gọi Boolean("false"), mà chuỗi không rỗng nào cũng là true. Chuyển tường minh bằng @Transform (hoặc ParseBoolPipe), như q.ts.',
       },
       {
-        question: 'UserEntity has @Exclude() passwordHash, the controller uses ClassSerializerInterceptor, and the handler returns prismaRow as UserEntity (a plain object from Prisma). Is passwordHash in the response?|||UserEntity có @Exclude() passwordHash, controller dùng ClassSerializerInterceptor, và handler trả prismaRow as UserEntity (object thường từ Prisma). passwordHash có trong phản hồi không?',
+        question: 'UserEntity has @Exclude() passwordHash. With ClassSerializerInterceptor and no explicit serialization type, a handler returns a plain object containing passwordHash cast as UserEntity. Is passwordHash exposed?|||UserEntity có @Exclude() passwordHash. Với ClassSerializerInterceptor không chỉ định kiểu serialize, handler trả object thường chứa passwordHash rồi ép kiểu UserEntity. passwordHash có bị lộ không?',
         options: [
           'No — the cast makes the interceptor apply UserEntity\'s decorators|||Không — ép kiểu khiến interceptor áp decorator của UserEntity',
           'No — Prisma never returns passwordHash|||Không — Prisma không bao giờ trả passwordHash',
-          'Yes — decorators apply only to class instances; a cast changes nothing at runtime|||Có — decorator chỉ áp lên instance của class; ép kiểu không đổi gì lúc chạy',
-          'The interceptor throws because the object is not an instance|||Interceptor ném lỗi vì object không phải instance',
+          'Yes, the cast leaves the plain object unchanged at runtime|||Có, ép kiểu giữ nguyên object thường lúc chạy',
+          'No, the interceptor strips any field named passwordHash|||Không, interceptor bỏ mọi trường tên passwordHash',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: Lesson 4.3, /users/entity-thuong leaked passwordHash and resetToken exactly like returning the row. Use an allow-list response DTO with @SerializeOptions({ type }) or plainToInstance.|||VI: Bài 4.3, /users/entity-thuong lộ passwordHash và resetToken y như trả thẳng bản ghi. Dùng DTO trả về theo danh sách cho phép với @SerializeOptions({ type }) hoặc plainToInstance.',
@@ -145,9 +145,9 @@ export default {
         question: 'Lab 4.5: you remove forbidNonWhitelisted AND @Type(() => ThietBiDto). The negative test only checks expect(r.status).toBe(400). The "status: APPROVED" case (its body also contains thietBi) — what happens?|||Lab 4.5: bạn gỡ forbidNonWhitelisted VÀ @Type(() => ThietBiDto). Test phủ định chỉ kiểm expect(r.status).toBe(400). Ca "status: APPROVED" (thân của nó cũng có thietBi) — chuyện gì xảy ra?',
         options: [
           'It fails, because status is now stripped and the request returns 201|||Nó đỏ, vì status giờ bị gỡ và request trả 201',
-          'It fails with 413|||Nó đỏ với 413',
+          'It fails because the body now exceeds the parser limit|||Test lỗi vì body vượt giới hạn parser',
           'The whole test file crashes at import|||Cả tệp test sập lúc import',
-          'It stays green — the request is still 400, but because of the nested thietBi, not status|||Nó vẫn xanh — request vẫn 400, nhưng vì thietBi lồng, không vì status',
+          'It passes because the nested thietBi still causes a 400|||Test đạt vì thietBi lồng bên trong vẫn gây lỗi 400',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 4.5, "break it": the status-only version had 1 failed / 13 passed; the status case passed for the wrong reason (forbidUnknownValues rejected the nested plain objects). With reason patterns, 3 tests failed — every real regression showed.|||VI: Bài 4.5, "thử phá": bản chỉ kiểm mã có 1 đỏ / 13 xanh; ca status xanh vì lý do sai (forbidUnknownValues từ chối các object lồng thường). Có mẫu lý do thì 3 test đỏ — mọi chỗ thoái lui thật đều hiện ra.',

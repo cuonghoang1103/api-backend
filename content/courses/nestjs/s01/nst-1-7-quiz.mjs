@@ -42,12 +42,12 @@ export default {
     timeLimitSeconds: 900,
     questions: [
       {
-        question: 'A class has two methods decorated with @Ghi(...) and the class itself is decorated too. When do the decorators run?|||Một class có hai phương thức mang @Ghi(...) và chính class cũng mang decorator. Các decorator chạy lúc nào?',
+        question: 'With legacy TypeScript decorators, when do @Ghi(...) decorators on two methods and their class run?|||Với decorator TypeScript kiểu cũ, @Ghi(...) trên hai phương thức và class chạy khi nào?',
         options: [
-          'Every time a method is called|||Mỗi lần một phương thức được gọi',
+          'Each time the decorated methods are invoked|||Mỗi lần gọi các phương thức có decorator',
           'When new MonAn() is called, class decorator first|||Khi gọi new MonAn(), decorator của class trước',
-          'Once, when the class is defined: the method decorators first, then the class decorator|||Một lần, lúc class được định nghĩa: decorator phương thức trước, rồi tới decorator class',
-          'Only when Nest starts the application|||Chỉ khi Nest khởi động ứng dụng',
+          'When defining the class, methods first and the class last|||Khi định nghĩa class, method trước rồi đến class',
+          'At Nest startup, after constructing providers|||Khi Nest khởi động, sau khi tạo provider',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: In lesson 1.1 (thu-tu.ts) every decorator line printed before "4. class đã định nghĩa xong" and new MonAn() printed nothing from decorators. Member decorators ran top to bottom, then the class decorator. Nest only reads what they recorded, at startup.|||VI: Ở bài 1.1 (thu-tu.ts), mọi dòng của decorator in ra trước "4. class đã định nghĩa xong", còn new MonAn() không in gì từ decorator. Decorator thành viên chạy từ trên xuống, rồi tới decorator class. Nest chỉ đọc những gì chúng đã ghi, lúc khởi động.',
@@ -67,9 +67,9 @@ export default {
         question: 'emitDecoratorMetadata is on. A class with a constructor parameter has NO decorator at all. What does Reflect.getMetadata("design:paramtypes", TheClass) return?|||emitDecoratorMetadata đang bật. Một class có tham số constructor nhưng KHÔNG mang decorator nào. Reflect.getMetadata("design:paramtypes", TheClass) trả gì?',
         options: [
           'The parameter types, as for any class|||Kiểu các tham số, như mọi class khác',
-          'An empty array|||Một mảng rỗng',
+          'An empty array because the constructor has no decorator|||Mảng rỗng vì constructor không có decorator',
           'It throws "metadata not found"|||Nó ném lỗi "metadata not found"',
-          'undefined — TypeScript only emits metadata for decorated declarations|||undefined — TypeScript chỉ ghi metadata cho khai báo có decorator',
+          'undefined because the class has no decorator|||undefined vì class không có decorator',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: khong-deco.ts printed "không decorator trên class → undefined". This is why every Nest service carries @Injectable(): the decorator triggers the metadata that DI reads.|||VI: khong-deco.ts in "không decorator trên class → undefined". Vì thế service nào của Nest cũng mang @Injectable(): decorator là cò súng sinh ra metadata mà DI đọc.',
@@ -77,10 +77,10 @@ export default {
       {
         question: 'You copy a tsconfig from another project and compile a Nest controller. The compiler says TS1206 "Decorators are not valid here." on @Body(). What is the most likely cause?|||Bạn chép tsconfig từ dự án khác sang rồi biên dịch một controller Nest. Trình biên dịch báo TS1206 "Decorators are not valid here." ở @Body(). Nguyên nhân khả dĩ nhất?',
         options: [
-          '@Body() must be imported from express|||@Body() phải import từ express',
-          'experimentalDecorators is off, so TypeScript uses standard decorators, which have no parameter decorators|||experimentalDecorators đang tắt, nên TypeScript dùng decorator chuẩn, loại không có decorator tham số',
-          'The DTO class is missing @Injectable()|||Class DTO thiếu @Injectable()',
-          'Node 22 does not support decorators|||Node 22 không hỗ trợ decorator',
+          'The controller uses the wrong import for @Body()|||Controller import @Body() từ sai module',
+          'experimentalDecorators is disabled|||experimentalDecorators đang tắt',
+          'The DTO class lacks its @Injectable() decorator|||Class DTO thiếu decorator @Injectable()',
+          'The Node runtime cannot parse emitted metadata|||Node không đọc được metadata đã sinh',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: In lesson 1.1, compiling with experimentalDecorators: false gave exactly meta.ts(12,7): error TS1206 on the parameter decorator. Nest 12 still needs the legacy mode. Node never sees decorators — tsc compiles them away.|||VI: Ở bài 1.1, biên dịch với experimentalDecorators: false cho đúng meta.ts(12,7): error TS1206 ở decorator tham số. Nest 12 vẫn cần chế độ cũ. Node không bao giờ thấy decorator — tsc đã biên dịch chúng thành lời gọi hàm.',
@@ -88,10 +88,10 @@ export default {
       {
         question: 'The app starts without any error, but GET /notes returns 404 and the startup log has no line "NotesController {/notes}". What do you check first?|||Ứng dụng khởi động không báo lỗi gì, nhưng GET /notes trả 404 và log khởi động không có dòng "NotesController {/notes}". Bạn kiểm gì trước tiên?',
         options: [
-          'Whether NotesService is in providers|||NotesService có trong providers chưa',
-          'Whether the port is already in use|||Cổng có đang bị chiếm không',
-          'Whether NotesController is in the module\'s controllers, and that module is imported by AppModule|||NotesController có trong controllers của module chưa, và module đó có được AppModule import không',
-          'Whether the handler is async|||Handler có phải async không',
+          'The service\'s registration in the providers array|||Đăng ký service trong mảng providers',
+          'The port and host configured in the bootstrap function|||Cổng và host cấu hình trong hàm bootstrap',
+          'The controller registration and module imports|||Đăng ký controller và các module được import',
+          'The return type of the async route handler|||Kiểu trả về của handler route async',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: Lesson 1.2: removing the controller from its module gave a silent start and {"message":"Cannot GET /notes",…,"statusCode":404}. A missing provider is different: it fails loudly at startup ("Nest can\'t resolve dependencies…", exit 1).|||VI: Bài 1.2: bỏ controller khỏi module cho ra khởi động im lặng và {"message":"Cannot GET /notes",…,"statusCode":404}. Thiếu provider thì khác: đổ ầm ĩ lúc khởi động ("Nest can\'t resolve dependencies…", exit 1).',
@@ -100,17 +100,17 @@ export default {
         question: 'Your team switched to nest build -b swc to speed up CI. A pull request with const x: number = "chuoi" passed CI. What is the right fix?|||Nhóm bạn chuyển sang nest build -b swc cho CI nhanh hơn. Một pull request có const x: number = "chuoi" vẫn qua CI. Sửa thế nào là đúng?',
         options: [
           'Go back to tsc and accept the slower build everywhere|||Quay lại tsc và chịu build chậm ở mọi nơi',
-          'Keep SWC but add --type-check or a separate npx tsc --noEmit step in CI|||Giữ SWC nhưng thêm --type-check hoặc một bước npx tsc --noEmit riêng trong CI',
+          'Add a separate npx tsc --noEmit check in CI|||Thêm bước npx tsc --noEmit riêng trong CI',
           'Nothing; SWC already reported the error but CI ignored the log|||Không cần gì; SWC đã báo lỗi nhưng CI bỏ qua log',
-          'Turn on strict mode in tsconfig|||Bật strict trong tsconfig',
+          'Enable strict mode without changing the build command|||Bật strict mà giữ nguyên lệnh build',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: Measured in lesson 1.2: tsc exit=1 with TS2322; SWC "Successfully compiled" exit=0; with --type-check exit=1. SWC strips types without checking them. Strict mode does not help if nothing checks types.|||VI: Đo ở bài 1.2: tsc exit=1 kèm TS2322; SWC "Successfully compiled" exit=0; có --type-check thì exit=1. SWC bóc kiểu mà không kiểm. Bật strict cũng vô ích nếu không có gì kiểm kiểu.',
       },
       {
-        question: 'GET /users/me returns {"id":"me"} instead of the current user. The controller has @Get(\'users/:id\') then @Get(\'users/me\'). Why?|||GET /users/me trả {"id":"me"} thay vì người dùng hiện tại. Controller khai @Get(\'users/:id\') rồi mới tới @Get(\'users/me\'). Vì sao?',
+        question: 'With the Express adapter, @Get(\'users/:id\') comes before @Get(\'users/me\'). Why does GET /users/me return {"id":"me"}?|||Với adapter Express, @Get(\'users/:id\') đứng trước @Get(\'users/me\'). Vì sao GET /users/me trả {"id":"me"}?',
         options: [
-          'Routes are tried in declaration order and :id matched "me" first|||Route được thử theo thứ tự khai báo và :id đã khớp "me" trước',
+          'The first route matches "me" as an ID|||Route đầu khớp "me" như một ID',
           'Nest sorts routes alphabetically|||Nest sắp route theo bảng chữ cái',
           'The me route needs @HttpCode(200)|||Route me cần @HttpCode(200)',
           'Express 5 does not allow fixed segments after parameters|||Express 5 không cho đoạn cố định đứng sau tham số',
@@ -121,10 +121,10 @@ export default {
       {
         question: 'A handler takes @Res() res and calls res.json(...) only inside an if. For other requests it returns an object. What does the client get on those requests?|||Một handler nhận @Res() res và chỉ gọi res.json(...) trong một nhánh if. Với các request khác nó return một object. Client nhận gì ở những request đó?',
         options: [
-          'The returned object, as usual|||Object được return, như thường',
+          'The object is serialized by Nest as usual|||Nest serialize object như thường lệ',
           'A 500 Internal server error|||Lỗi 500 Internal server error',
           'An empty 200 response|||Phản hồi 200 rỗng',
-          'Nothing: the request hangs until the client gives up|||Không gì cả: request treo tới khi client bỏ cuộc',
+          'The client waits until its timeout expires|||Client chờ đến khi hết thời gian chờ',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: With @Res() Nest ignores the return value. In lesson 1.3, curl -m 3 on /demo/res-quen ended with exit=28 (timeout). Use @Res({ passthrough: true }) if you only need to add a cookie or header.|||VI: Có @Res() là Nest bỏ qua giá trị trả về. Ở bài 1.3, curl -m 3 gọi /demo/res-quen kết thúc với exit=28 (hết giờ). Chỉ cần thêm cookie hay header thì dùng @Res({ passthrough: true }).',
@@ -133,9 +133,9 @@ export default {
         question: 'A guard returns false for a request. Which layers still run for that request?|||Guard trả false cho một request. Những lớp nào vẫn chạy với request đó?',
         options: [
           'Interceptor, pipe and handler, then the response is replaced by 403|||Interceptor, pipe và handler, rồi phản hồi bị thay bằng 403',
-          'The pipe only, to validate the input|||Chỉ pipe, để kiểm đầu vào',
-          'Only what came before the guard (middleware) and then the exception filter with a 403|||Chỉ những gì đứng trước guard (middleware), rồi exception filter với 403',
-          'Nothing at all, not even middleware|||Không gì cả, kể cả middleware',
+          'The pipe and the exception filter|||Pipe và exception filter',
+          'The middleware and then the exception filter for the 403|||Middleware rồi exception filter xử lý mã 403',
+          'The interceptor and the route handler|||Interceptor và handler của route',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: In lesson 1.4 the header x-chan: 1 produced: 1. middleware, 2. guard → CHẶN, 3. filter bắt 403 Forbidden resource. Interceptor, pipe and handler never ran — a cheap rejection.|||VI: Ở bài 1.4, header x-chan: 1 cho ra: 1. middleware, 2. guard → CHẶN, 3. filter bắt 403 Forbidden resource. Interceptor, pipe và handler không hề chạy — từ chối rất rẻ.',

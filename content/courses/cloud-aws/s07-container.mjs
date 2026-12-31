@@ -1207,15 +1207,15 @@ const Q = (question, options, correctIndex, explanation) => {
 };
 const QUIZ7 = [
   Q('Someone pushed a new image to the existing tag v1 in a MUTABLE repository. What does a task pulling :v1 now run?|||Có người đẩy ảnh mới vào đúng tag v1 của một repository MUTABLE. Task kéo :v1 bây giờ chạy gì?', [
-    'The old image — tags never move|||Ảnh cũ — tag không bao giờ dời',
-    'The new image; only pulling by the old digest still gets the old one|||Ảnh mới; chỉ kéo theo digest cũ mới ra ảnh cũ',
+    'The first image ever pushed under v1|||Image đầu tiên từng được push với tag v1',
+    'The new image that now carries the v1 tag|||Image mới hiện mang tag v1',
     'Nothing — the push fails with ImageTagAlreadyExistsException|||Không gì cả — lệnh đẩy hỏng với ImageTagAlreadyExistsException',
     'Both images, chosen at random|||Cả hai ảnh, chọn ngẫu nhiên',
   ], 1),
-  Q('A Dockerfile does COPY .env then RUN rm .env. Is the secret in the pushed image?|||Dockerfile có COPY .env rồi RUN rm .env. Bí mật còn trong ảnh đã đẩy không?', [
+  Q('In a single-stage build, COPY .env is followed by RUN rm .env. Is the file in the pushed image\'s layers?|||Trong build một stage, COPY .env rồi RUN rm .env. File còn trong các layer của image đã push không?', [
     'No, rm deletes it before the push|||Không, rm đã xoá trước khi đẩy',
-    'Yes, it stays in the layer created by COPY|||Có, nó nằm lại trong lớp do COPY tạo',
-    'Only if the repository is MUTABLE|||Chỉ khi repository là MUTABLE',
+    'Yes, in the original COPY layer|||Có, trong layer COPY ban đầu',
+    'No, the registry squashes layers during push|||Không, registry gộp layer khi push',
     'Only on ARM64 images|||Chỉ với ảnh ARM64',
   ], 1),
   Q('How long is the Docker password from aws ecr get-login-password valid?|||Mật khẩu Docker lấy từ aws ecr get-login-password dùng được bao lâu?', [
@@ -1230,41 +1230,41 @@ const QUIZ7 = [
     'The ECS service-linked role only|||Chỉ service-linked role của ECS',
     'The IAM user who ran update-service|||IAM user đã chạy update-service',
   ], 1),
-  Q('Code inside a Fargate task calls AWS with no keys in its environment. Where do its credentials come from?|||Mã trong một task Fargate gọi AWS mà biến môi trường không có khoá nào. Khoá đến từ đâu?', [
+  Q('A Fargate task uses the AWS SDK with a task role and no static keys. Where does it obtain credentials?|||Task Fargate dùng AWS SDK với task role và không có key tĩnh. Nó lấy thông tin xác thực ở đâu?', [
     'From the EC2 instance profile of the host|||Từ instance profile của máy chủ EC2 bên dưới',
-    'From 169.254.170.2 plus the GUID path in AWS_CONTAINER_CREDENTIALS_RELATIVE_URI|||Từ 169.254.170.2 cộng đường dẫn có GUID trong AWS_CONTAINER_CREDENTIALS_RELATIVE_URI',
+    'From the container credentials endpoint|||Từ endpoint cấp thông tin xác thực cho container',
     'From ~/.aws/credentials baked into the image|||Từ ~/.aws/credentials đóng sẵn trong ảnh',
-    'From the ALB|||Từ ALB',
-  ], 1),
-  Q('A task keeps stopping with exit code 137. The most likely cause?|||Một task cứ dừng với mã thoát 137. Nguyên nhân khả dĩ nhất?', [
+    'From the ECS execution role\'s environment variables|||Từ biến môi trường của ECS execution role',
+  ], 1, 'EN: The SDK uses AWS_CONTAINER_CREDENTIALS_RELATIVE_URI to request temporary credentials for the task role from the container endpoint.|||VI: SDK dùng AWS_CONTAINER_CREDENTIALS_RELATIVE_URI để lấy thông tin xác thực tạm cho task role từ endpoint của container.'),
+  Q('An ECS task hits its memory limit and stops with exit code 137. What most likely happened?|||Task ECS chạm giới hạn bộ nhớ rồi dừng với exit code 137. Điều gì có khả năng xảy ra nhất?', [
     'The image tag is immutable|||Tag ảnh đang bất biến',
-    'It ran out of its memory limit and was killed|||Nó vượt giới hạn bộ nhớ và bị giết',
-    'The security group blocks port 8080|||Security group chặn cổng 8080',
+    'The process was killed after exceeding its memory limit|||Tiến trình bị kill sau khi vượt giới hạn bộ nhớ',
+    'The load balancer timed out on its first health check|||Load balancer hết thời gian chờ ở lần health check đầu',
     'The log group has no retention|||Log group chưa đặt thời hạn giữ',
   ], 1),
   Q('With desiredCount 2, minimumHealthyPercent 100 and maximumPercent 200, what does a rolling update do first?|||Với desiredCount 2, minimumHealthyPercent 100 và maximumPercent 200, cập nhật cuốn chiếu làm gì trước?', [
     'Stops both old tasks, then starts new ones|||Dừng cả hai task cũ, rồi mới chạy task mới',
-    'Starts new tasks, waits until they are healthy, then drains and stops the old ones|||Chạy task mới, chờ khoẻ, rồi mới xả và dừng task cũ',
+    'Starts new tasks before stopping old ones|||Chạy task mới trước khi dừng task cũ',
     'Stops one old task, then starts one new task|||Dừng một task cũ, rồi chạy một task mới',
-    'Creates a new cluster|||Tạo một cluster mới',
+    'Creates a new cluster for the updated task definition|||Tạo cluster mới cho task definition đã cập nhật',
   ], 1),
-  Q('You changed the DB password in Secrets Manager. Running ECS tasks still use the old one. What fixes it?|||Bạn đổi mật khẩu DB trong Secrets Manager. Task ECS đang chạy vẫn dùng mật khẩu cũ. Cách sửa?', [
+  Q('ECS injects a secret as an environment variable at startup. You rotated the password. How do you refresh running tasks?|||ECS nạp secret vào biến môi trường lúc khởi động. Bạn vừa đổi mật khẩu. Làm sao cập nhật các task đang chạy?', [
     'Wait 5 minutes — ECS refreshes secrets automatically|||Chờ 5 phút — ECS tự làm mới bí mật',
-    'Force a new deployment so new tasks read the secret at start|||Force new deployment để task mới đọc bí mật lúc khởi động',
-    'Restart the ALB|||Khởi động lại ALB',
+    'Force a new deployment|||Buộc deploy lại',
+    'Restart the ALB to refresh the task environment|||Khởi động lại ALB để cập nhật môi trường task',
     'Make the repository IMMUTABLE|||Đặt repository thành IMMUTABLE',
   ], 1),
-  Q('For desiredCount 2, after how many failed tasks does the default deployment circuit breaker fail the deployment?|||Với desiredCount 2, circuit breaker mặc định đánh hỏng lượt deploy sau bao nhiêu task hỏng?', [
-    '1|||1',
-    '3 (50 % of desired, but at least 3)|||3 (50 % desired, nhưng tối thiểu 3)',
-    '2|||2',
-    'Never — it retries forever|||Không bao giờ — thử lại mãi',
-  ], 1),
-  Q('Which is true in November 2026?|||Điều nào đúng vào tháng 11/2026?', [
-    'EKS has no control-plane charge|||EKS không thu phí control plane',
-    'App Runner is closed to new customers; AWS recommends ECS Express Mode|||App Runner đóng với khách mới; AWS khuyên dùng ECS Express Mode',
-    'Fargate supports GPU tasks|||Fargate chạy được task GPU',
-    'Fargate is always cheaper than EC2|||Fargate luôn rẻ hơn EC2',
+  Q('With the ECS deployment circuit breaker enabled and desiredCount 2, how many failed tasks reach its threshold?|||Khi bật ECS deployment circuit breaker và desiredCount là 2, bao nhiêu task lỗi thì chạm ngưỡng?', [
+    'One failure|||Một lần lỗi',
+    'Three failures|||Ba lần lỗi',
+    'Two failures|||Hai lần lỗi',
+    'Four failures|||Bốn lần lỗi',
+  ], 1, 'EN: The threshold is half the desired count rounded up, with a minimum of three. For two tasks the minimum applies.|||VI: Ngưỡng bằng một nửa số task mong muốn làm tròn lên, tối thiểu là ba. Với hai task, áp dụng mức tối thiểu.'),
+  Q('According to the comparison in the lesson, which constraint affects a new App Runner customer?|||Theo bảng so sánh trong bài, giới hạn nào ảnh hưởng khách hàng mới của App Runner?', [
+    'App Runner requires an existing EKS cluster|||App Runner yêu cầu có sẵn cluster EKS',
+    'App Runner is closed to new customers|||App Runner đã ngừng nhận khách hàng mới',
+    'App Runner only supports GPU workloads|||App Runner chỉ hỗ trợ workload GPU',
+    'App Runner requires a self-managed EC2 fleet|||App Runner yêu cầu tự quản lý cụm EC2',
   ], 1),
 ];
 

@@ -1670,47 +1670,47 @@ const Q = (question, options, correctIndex, explanation) => {
   return { question, options: opts, correctIndex: t, points: 1, ...(explanation ? { explanation } : {}) };
 };
 const QUIZ5 = [
-  Q('Both targets in tg-api fail their health check. What does the ALB answer?|||Cả hai máy trong tg-api trượt health check. ALB trả lời gì?', [
+  Q('In the lesson\'s HAProxy simulation, both tg-api targets fail health checks. What does curl receive?|||Trong mô phỏng HAProxy của bài, cả hai target tg-api đều trượt health check. curl nhận gì?', [
     '502 Bad Gateway|||502 Bad Gateway',
     '503 Service Unavailable|||503 Service Unavailable',
-    'It keeps sending traffic to the less broken one|||Vẫn gửi cho máy đỡ hỏng hơn',
+    '504 Gateway Timeout|||504 Gateway Timeout',
     '404 Not Found|||404 Not Found',
+  ], 1, 'EN: HAProxy returned 503 after both targets went down in the simulation. A real ALB can fail open and route to unhealthy registered targets when all fail their checks.|||VI: Trong mô phỏng, HAProxy trả 503 khi cả hai target ngừng phục vụ. ALB thật có thể fail open và chuyển request tới target đã đăng ký nhưng không khoẻ khi tất cả đều trượt health check.'),
+  Q('For a standard regional ALB, why select two subnets in different AZs?|||Với ALB tiêu chuẩn theo region, vì sao chọn hai subnet ở hai AZ khác nhau?', [
+    'To give each listener a separate address|||Để mỗi listener có địa chỉ riêng',
+    'To keep serving if one AZ fails|||Để tiếp tục phục vụ khi một AZ gặp lỗi',
+    'To isolate HTTP and HTTPS traffic by subnet|||Để tách lưu lượng HTTP và HTTPS theo subnet',
+    'To allow one target group per subnet|||Để mỗi subnet có một target group',
   ], 1),
-  Q('Why must an ALB be placed in at least two subnets?|||Vì sao ALB phải đặt ở ít nhất hai subnet?', [
-    'To get two public IPs for the same price|||Để có hai IP public cùng giá',
-    'Two subnets in two different AZs, so it survives an AZ failure|||Hai subnet ở hai AZ khác nhau, để sống sót khi mất một AZ',
-    'One subnet for HTTP, one for HTTPS|||Một subnet cho HTTP, một cho HTTPS',
-    'It is only a Moto requirement|||Đó chỉ là yêu cầu của Moto',
-  ], 1),
-  Q('An attacker sends "X-Forwarded-For: 1.2.3.4". Which value should your app trust as the client IP behind one ALB?|||Kẻ tấn công gửi "X-Forwarded-For: 1.2.3.4". Đứng sau một ALB, app nên tin giá trị nào là IP khách?', [
+  Q('One ALB in append mode receives X-Forwarded-For: 1.2.3.4 from a direct client. Which entry identifies the peer seen by the ALB?|||Một ALB ở chế độ append nhận X-Forwarded-For: 1.2.3.4 từ client kết nối trực tiếp. Mục nào là địa chỉ peer mà ALB thấy?', [
     'The first value, 1.2.3.4|||Giá trị đầu, 1.2.3.4',
-    'The last value, added by the ALB|||Giá trị cuối, do ALB thêm vào',
-    'Any value, they are all equal|||Giá trị nào cũng được',
+    'The last entry appended by the ALB|||Mục cuối do ALB thêm',
+    'The first private address in the list|||Địa chỉ riêng đầu tiên trong danh sách',
     'The ALB address 10.145.0.10|||Địa chỉ ALB 10.145.0.10',
   ], 1),
   Q('Your app process crashed but the VM still runs. The ASG never replaces it. Most likely cause?|||Tiến trình app chết nhưng máy ảo vẫn chạy. ASG không bao giờ thay nó. Nguyên nhân khả dĩ nhất?', [
-    'Max size is too small|||Max quá nhỏ',
-    'The health check type is EC2 instead of ELB|||Health check type là EC2 thay vì ELB',
+    'The group has reached its maximum capacity|||Nhóm đã đạt dung lượng tối đa',
+    'The ASG checks EC2 health only|||ASG chỉ kiểm tra sức khoẻ EC2',
     'Target tracking is set to 50%|||Target tracking đặt 50%',
     'The launch template uses IMDSv2|||Launch template bật IMDSv2',
   ], 1),
-  Q('In the asg.sh run, 196 requests/s with a target of 15 per machine gave desired = 4. Why not 14?|||Trong lần chạy asg.sh, 196 yêu cầu/giây với mục tiêu 15 mỗi máy cho desired = 4. Vì sao không phải 14?', [
+  Q('In the asg.sh simulation with 196 requests/s and a target of 15 per machine, why was desired = 4 rather than 14?|||Trong mô phỏng asg.sh với 196 request/s và mục tiêu 15 mỗi máy, vì sao desired = 4 thay vì 14?', [
     'Because of the cooldown|||Vì thời gian nghỉ',
-    'Because max = 4 caps it — max is also the cost cap|||Vì max = 4 chặn lại — max cũng là trần chi phí',
+    'The maximum size is set to 4|||Kích thước tối đa đặt là 4',
     'Because only two AZs exist|||Vì chỉ có hai AZ',
-    'Because HAProxy limits connections|||Vì HAProxy giới hạn kết nối',
-  ], 1),
+    'The load balancer limits the number of open connections|||Load balancer giới hạn số kết nối đang mở',
+  ], 1, 'EN: The load suggests rounding 196 ÷ 15 up to 14 instances. The configured maximum caps the desired count at four.|||VI: Tải gợi ý làm tròn 196 ÷ 15 lên 14 instance. Giới hạn tối đa trong cấu hình chặn số lượng mong muốn ở bốn.'),
   Q('Where can a CNAME NOT be placed?|||CNAME KHÔNG được đặt ở đâu?', [
     'At www.labflow.example|||Ở www.labflow.example',
-    'At the zone apex labflow.example — use an alias record there|||Ở đỉnh zone labflow.example — ở đó dùng bản ghi alias',
-    'In a private hosted zone|||Trong hosted zone private',
+    'At the DNS zone apex labflow.example|||Ở đỉnh zone DNS labflow.example',
+    'At an internal name in a private hosted zone|||Tại tên nội bộ trong private hosted zone',
     'For an ACM validation record|||Cho bản ghi xác thực ACM',
   ], 1),
   Q('You changed an A record with TTL 30. Right after the change the resolver still answers the old IP. What happens next?|||Bạn sửa một bản ghi A có TTL 30. Ngay sau đó resolver vẫn trả IP cũ. Chuyện gì xảy ra tiếp?', [
     'It keeps the old IP for 48 hours|||Giữ IP cũ 48 giờ',
-    'It switches to the new IP when the cached answer\'s TTL runs out|||Đổi sang IP mới khi TTL của câu trả lời trong cache hết',
+    'The resolver refreshes after the cached TTL expires|||Resolver làm mới khi TTL của bản cache hết hạn',
     'You must invalidate the DNS cache in Route 53|||Phải invalidate cache DNS trong Route 53',
-    'Route 53 rejects the change until the TTL ends|||Route 53 từ chối thay đổi tới khi hết TTL',
+    'Route 53 holds the change until every resolver expires its cache|||Route 53 giữ thay đổi đến khi mọi resolver hết hạn cache',
   ], 1),
   Q('You use an ACM certificate on CloudFront. Which region must the certificate be in?|||Bạn dùng chứng chỉ ACM trên CloudFront. Chứng chỉ phải ở region nào?', [
     'The region of your ALB|||Region của ALB',
@@ -1720,16 +1720,16 @@ const QUIZ5 = [
   ], 1),
   Q('In the edge-cache lab, the origin shipped version 2 but app.css still showed version 1. Which fix also avoids the problem next time?|||Trong lab edge cache, origin đã lên bản 2 mà app.css vẫn hiện bản 1. Cách sửa nào còn tránh được lần sau?', [
     'Lower max-age to 0 for everything|||Hạ max-age về 0 cho mọi thứ',
-    'Put a content hash in asset file names; invalidate only HTML|||Gắn mã băm nội dung vào tên tệp tài nguyên; chỉ invalidate HTML',
+    'Use hashed asset filenames and invalidate HTML|||Dùng tên file chứa hash rồi invalidate HTML',
     'Add ?v=2 while the cache key ignores query strings|||Thêm ?v=2 trong khi khoá cache bỏ qua query string',
     'Restart the origin|||Khởi động lại origin',
   ], 1),
   Q('Five bots each sent 15 requests and all 75 passed the per-IP rate limit of 20 per 10 s. What does this show?|||Năm bot mỗi con gửi 15 yêu cầu và cả 75 lọt qua giới hạn 20 yêu cầu/10 giây theo IP. Điều này cho thấy gì?', [
-    'The rate rule was in Count mode|||Luật tần suất đang ở chế độ Count',
-    'Per-IP limits do not stop distributed attacks; layer reputation lists, bot challenges, caching and Shield|||Giới hạn theo IP không chặn được tấn công phân tán; phải chồng danh sách IP xấu, thử thách bot, cache và Shield',
+    'The rule counts requests only after the first ten seconds|||Rule chỉ đếm request sau mười giây đầu',
+    'Each IP stayed below its own limit|||Từng IP đều dưới ngưỡng riêng',
     'WAF cannot inspect HTTP|||WAF không đọc được HTTP',
-    'Shield Advanced is required for any rate limit|||Muốn giới hạn tần suất phải có Shield Advanced',
-  ], 1),
+    'The limit applies only to bots with identical headers|||Giới hạn chỉ áp dụng với bot có header giống nhau',
+  ], 1, 'EN: Each source sent 15 requests, below the limit of 20. The aggregate of 75 would matter to a shared limit, but each IP has a separate counter.|||VI: Mỗi nguồn gửi 15 request, thấp hơn ngưỡng 20. Tổng 75 request chỉ có ý nghĩa với giới hạn chung, còn ở đây mỗi IP có bộ đếm riêng.'),
 ];
 
 export default {

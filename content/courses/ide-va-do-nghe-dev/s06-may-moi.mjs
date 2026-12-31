@@ -961,15 +961,15 @@ ${tl('https://docs.github.com/en/codespaces/setting-your-user-preferences/person
 const QUIZ6 = [
   Q('ide-6-1', 'Which file belongs in a public dotfiles repository?|||Tệp nào được phép nằm trong repo dotfiles công khai?', [
     '~/.npmrc with the registry token|||~/.npmrc có token của registry',
-    '~/.ssh/config.example with host aliases and IdentitiesOnly, no keys|||~/.ssh/config.example có bí danh host và IdentitiesOnly, không có khoá',
+    '~/.ssh/config.example with placeholder hosts|||~/.ssh/config.example với host mẫu',
     '~/.zsh_history, so your useful commands follow you|||~/.zsh_history, để các lệnh hay đi theo bạn',
     '~/.m2/settings.xml with the company Nexus password|||~/.m2/settings.xml có mật khẩu Nexus của công ty',
   ], 1, 'EN: Configuration describes how you work; tokens, passwords and history (which contains typed secrets, lesson 3.3) never go in (lesson 6.1).|||VI: Cấu hình mô tả bạn làm việc thế nào; token, mật khẩu và lịch sử shell (chứa bí mật từng gõ, bài 3.3) không bao giờ vào repo (bài 6.1).'),
   Q('ide-6-2', 'You ran sed -i on ~/.bashrc (a symlink into ~/dotfiles). git -C ~/dotfiles status shows nothing. Why?|||Bạn chạy sed -i trên ~/.bashrc (symlink vào ~/dotfiles). git -C ~/dotfiles status không hiện gì. Vì sao?', [
-    'sed -i failed silently|||sed -i lỗi mà không báo',
+    'sed -i changed the target but Git cached its contents|||sed -i sửa file đích nhưng Git giữ nội dung trong cache',
     'Git ignores files edited through a link|||Git bỏ qua tệp sửa qua liên kết',
-    'sed -i wrote a new file and renamed it over the link: ~/.bashrc is now a plain file outside the repo|||sed -i ghi tệp mới rồi đổi tên đè lên liên kết: ~/.bashrc giờ là tệp thường nằm ngoài repo',
-    'The repository needs git add first|||Repo cần git add trước',
+    'sed -i replaced the symlink with a regular file|||sed -i thay symlink bằng file thường',
+    'Git only detects changes after you stage the file|||Git chỉ phát hiện thay đổi sau khi stage file',
   ], 2, 'EN: Measured in lesson 6.1: after plain sed -i the file showed -rw-r--r--; install.sh backed it up and relinked; --follow-symlinks writes into the target.|||VI: Đo ở bài 6.1: sau sed -i thường, tệp hiện -rw-r--r--; install.sh sao lưu rồi nối lại; --follow-symlinks ghi vào đúng đích.'),
   Q('ide-6-3', 'A token was committed, then deleted in the next commit. Which scan finds it?|||Một token bị commit, rồi bị xoá ở commit kế. Phép quét nào tìm ra nó?', [
     'gitleaks dir on the working tree|||gitleaks dir trên thư mục làm việc',
@@ -978,45 +978,45 @@ const QUIZ6 = [
     'None — deleting it removed it|||Không cái nào — xoá là hết',
   ], 2, 'EN: In lesson 6.1 gitleaks dir said “no leaks found”, gitleaks git found it in the earlier commit. First revoke the token, then rewrite history.|||VI: Ở bài 6.1, gitleaks dir báo “no leaks found”, gitleaks git tìm ra ở commit trước. Việc đầu tiên là thu hồi token, rồi mới viết lại lịch sử.'),
   Q('ide-6-4', 'What makes bootstrap.sh idempotent?|||Điều gì làm bootstrap.sh luỹ đẳng?', [
-    'It uses sudo|||Nó dùng sudo',
-    'Each stage checks the current state and acts only on the difference, so a second run changes nothing|||Mỗi chặng kiểm trạng thái hiện tại và chỉ làm phần chênh, nên lần chạy hai không đổi gì',
-    'It deletes everything and reinstalls|||Nó xoá hết rồi cài lại',
-    'It runs with set -e|||Nó chạy với set -e',
+    'It runs every installation step as root|||Script chạy mọi bước cài đặt bằng quyền root',
+    'It checks state before making changes|||Script kiểm tra trạng thái trước khi sửa',
+    'It deletes and reinstalls every package on each run|||Script xoá rồi cài lại từng gói mỗi lần chạy',
+    'It stops on the first error with set -e|||Script dừng ở lỗi đầu tiên nhờ set -e',
   ], 1, 'EN: Measured: first run 24 s, second run under 1 s with nothing installed. set -e is about stopping at the first error, not about repeating safely.|||VI: Đo thật: lần đầu 24 giây, lần hai dưới 1 giây và không cài gì. set -e là để dừng ở lỗi đầu tiên, không phải để lặp lại an toàn.'),
-  Q('ide-6-5', 'A project has .nvmrc = 24.11.0 and engines ">=24.11.0", without engine-strict. You run npm install with Node 22. What happens?|||Dự án có .nvmrc = 24.11.0 và engines ">=24.11.0", không có engine-strict. Bạn chạy npm install với Node 22. Chuyện gì xảy ra?', [
+  Q('ide-6-5', 'With .nvmrc = 24.11.0, engines ">=24.11.0" and engine-strict off, how does npm handle the mismatch on Node 22?|||Với .nvmrc = 24.11.0, engines ">=24.11.0" và engine-strict tắt, npm xử lý lệch phiên bản thế nào trên Node 22?', [
     'npm switches to Node 24 automatically|||npm tự chuyển sang Node 24',
     'npm fails with EBADENGINE|||npm lỗi EBADENGINE',
-    'npm prints an EBADENGINE warning and exits 0|||npm in cảnh báo EBADENGINE rồi thoát 0',
+    'It warns with EBADENGINE|||npm cảnh báo EBADENGINE',
     'Node refuses to start because of .nvmrc|||Node từ chối chạy vì .nvmrc',
   ], 2, 'EN: Measured in lesson 6.2. Node never reads .nvmrc; only version managers do. engine-strict=true turns the warning into an error.|||VI: Đo ở bài 6.2. Node không bao giờ đọc .nvmrc; chỉ trình quản lý phiên bản đọc. engine-strict=true biến cảnh báo thành lỗi.'),
-  Q('ide-6-6', 'Your company has 30,000 employees. Can you install Docker Desktop with your free personal account on the company laptop?|||Công ty bạn có 30.000 nhân viên. Bạn có được cài Docker Desktop bằng tài khoản miễn phí cá nhân lên laptop công ty?', [
-    'Yes, Docker Desktop is open source|||Được, Docker Desktop là mã nguồn mở',
-    'Yes, if you only use it for learning at work|||Được, nếu chỉ dùng để học trong giờ làm',
-    'No: free use is for under 250 employees AND under USD 10M revenue; ask IT for a licensed option|||Không: miễn phí chỉ cho dưới 250 nhân viên VÀ dưới 10 triệu USD doanh thu; hỏi IT lựa chọn có giấy phép',
-    'No, Docker only runs on Linux|||Không, Docker chỉ chạy trên Linux',
+  Q('ide-6-6', 'Under the Docker Desktop terms discussed in the lesson, can a 30,000-person company use the free tier for commercial development?|||Theo điều khoản Docker Desktop trong bài, công ty 30.000 nhân viên được dùng bản miễn phí để phát triển sản phẩm thương mại không?', [
+    'Yes, because the Docker Engine is open source|||Có, vì Docker Engine là mã nguồn mở',
+    'Yes, if each developer uses a personal account|||Có, nếu mỗi lập trình viên dùng tài khoản cá nhân',
+    'No, the company exceeds the headcount limit|||Không, công ty vượt ngưỡng nhân viên',
+    'No, commercial use always requires a paid plan|||Không, dùng cho thương mại luôn cần gói trả phí',
   ], 2, 'EN: Docker Subscription Service Agreement (since 31/08/2021). Docker Engine itself is open source; alternatives: company seat, Engine in WSL2, Podman/Rancher Desktop (lesson 6.2).|||VI: Docker Subscription Service Agreement (từ 31/08/2021). Bản thân Docker Engine là mã nguồn mở; lựa chọn khác: suất của công ty, Engine trong WSL2, Podman/Rancher Desktop (bài 6.2).'),
-  Q('ide-6-7', 'Both your SSH keys are in the agent. git clone git@github.com:congty/gear.git says “Repository not found”, though you are in the organisation. Most likely cause?|||Cả hai khoá SSH đều trong agent. git clone git@github.com:congty/gear.git báo “Repository not found”, dù bạn ở trong organization. Nguyên nhân khả dĩ nhất?', [
-    'The repository was deleted|||Repo đã bị xoá',
-    'The personal key was offered first and accepted, so you are authenticated as the personal account|||Khoá cá nhân được đưa trước và được chấp nhận, nên bạn được xác thực là tài khoản cá nhân',
-    'Your passphrase is wrong|||Passphrase sai',
-    'GitHub needs HTTPS for organisations|||GitHub bắt organization dùng HTTPS',
+  Q('ide-6-7', 'Both SSH keys are loaded. A private repo exists and your work account can read it. Why might cloning via git@github.com return “Repository not found”?|||Agent đã nạp hai SSH key. Repo riêng tư có thật và tài khoản công việc có quyền đọc. Vì sao clone qua git@github.com có thể báo “Repository not found”?', [
+    'GitHub requires a separate agent per organisation|||GitHub yêu cầu từng tổ chức dùng agent riêng',
+    'GitHub accepted your personal key first|||GitHub nhận key cá nhân trước',
+    'The agent needs the passphrase on every clone|||Agent cần mật khẩu mỗi lần clone',
+    'GitHub disables SSH for private repositories|||GitHub tắt SSH cho repo riêng tư',
   ], 1, 'EN: GitHub picks the account from the first accepted key and hides private repos you cannot see. Fix: Host github-congty + IdentityFile + IdentitiesOnly yes (lesson 6.3).|||VI: GitHub chọn tài khoản theo khoá đầu tiên được chấp nhận và giấu repo riêng tư bạn không có quyền. Sửa: Host github-congty + IdentityFile + IdentitiesOnly yes (bài 6.3).'),
   Q('ide-6-8', 'gitconfig has [includeIf "gitdir:~/work/"] path = ~/.config/git/congty.inc. Where does git config user.email return the company email?|||gitconfig có [includeIf "gitdir:~/work/"] path = ~/.config/git/congty.inc. Ở đâu git config user.email trả về email công ty?', [
-    'In ~/work itself, which is not a repository|||Ngay trong ~/work, vốn không phải repo',
+    'Only in the first repository cloned under |||/work/~Chỉ trong repo đầu tiên clone vào ~/work/',
     'In any repository whose .git is somewhere below ~/work/|||Trong mọi repo có .git nằm đâu đó dưới ~/work/',
     'Everywhere, once the file exists|||Ở mọi nơi, miễn tệp tồn tại',
     'Only after git config --global includeIf.enable true|||Chỉ sau khi chạy git config --global includeIf.enable true',
   ], 1, 'EN: gitdir: tests the location of the .git folder; the trailing slash means “anything below”. In ~/work itself the run in lesson 6.3 returned the personal email.|||VI: gitdir: kiểm vị trí thư mục .git; dấu gạch chéo cuối nghĩa là “mọi thứ bên dưới”. Ngay trong ~/work, lần chạy ở bài 6.3 trả về email cá nhân.'),
-  Q('ide-6-9', 'On PowerShell 7 for Linux, which command checks whether TCP port 8080 on localhost is open?|||Trên PowerShell 7 chạy Linux, lệnh nào kiểm cổng TCP 8080 trên localhost có mở không?', [
+  Q('ide-6-9', 'In PowerShell 7 on Linux, which command tests TCP connectivity to 127.0.0.1:8080?|||Trong PowerShell 7 trên Linux, lệnh nào kiểm tra kết nối TCP tới 127.0.0.1:8080?', [
     'Test-NetConnection localhost -Port 8080|||Test-NetConnection localhost -Port 8080',
     'Test-Connection -TargetName 127.0.0.1 -TcpPort 8080|||Test-Connection -TargetName 127.0.0.1 -TcpPort 8080',
     'Get-NetTCPConnection -LocalPort 8080|||Get-NetTCPConnection -LocalPort 8080',
-    'curl localhost:8080 (alias of Invoke-WebRequest)|||curl localhost:8080 (alias của Invoke-WebRequest)',
+    'Test-Connection -TargetName 127.0.0.1 -Count 1',
   ], 1, 'EN: Measured in lesson 6.4: Test-NetConnection and Get-NetTCPConnection are Windows-only; Test-Connection -TcpPort returned False, then True once a listener started. PowerShell 7 has no curl alias.|||VI: Đo ở bài 6.4: Test-NetConnection và Get-NetTCPConnection chỉ có trên Windows; Test-Connection -TcpPort trả False, rồi True khi đã có tiến trình nghe. PowerShell 7 không có alias curl.'),
   Q('ide-6-10', 'On Windows with WSL2, where should the Spring and Node projects you build every day live?|||Trên Windows có WSL2, các dự án Spring và Node bạn build hằng ngày nên nằm ở đâu?', [
     'C:\\Users\\you\\projects, opened from WSL as /mnt/c/…|||C:\\Users\\bạn\\projects, mở từ WSL qua /mnt/c/…',
-    'In the Linux file system of the distribution, e.g. ~/work, opened with the IDE’s WSL support|||Trong hệ thống tệp Linux của bản phân phối, ví dụ ~/work, mở bằng tính năng WSL của IDE',
-    'On a USB drive shared by both|||Trên ổ USB dùng chung cho cả hai',
+    'In WSL\'s Linux filesystem, such as ~/work|||Trong hệ thống file Linux của WSL, ví dụ ~/work',
+    'On a shared drive mounted under /mnt for both systems|||Trên ổ dùng chung gắn vào /mnt cho cả hai hệ',
     'It makes no difference|||Không khác gì nhau',
   ], 1, 'EN: Crossing the Windows/Linux boundary is many times slower for thousands of small files (measured in linux-bash 15.3; Microsoft docs say the same). VS Code WSL and IntelliJ both support projects inside WSL.|||VI: Đi qua ranh giới Windows/Linux chậm hơn nhiều lần với hàng nghìn tệp nhỏ (đã đo ở linux-bash 15.3; tài liệu Microsoft cũng nói vậy). VS Code WSL và IntelliJ đều hỗ trợ dự án nằm trong WSL.'),
 ];

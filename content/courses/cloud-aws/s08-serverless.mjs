@@ -1114,9 +1114,9 @@ const Q = (question, options, correctIndex, explanation) => {
 const QUIZ8 = [
   Q('A counter declared outside the handler shows 1, 2, 3 on three calls, then 1 again. Why?|||Một biến đếm khai báo ngoài handler cho ra 1, 2, 3 ở ba lần gọi, rồi lại 1. Vì sao?', [
     'Lambda resets module variables every third call|||Lambda xoá biến module sau mỗi ba lần gọi',
-    'The fourth call ran in a new execution environment (cold start)|||Lần gọi thứ tư chạy trong một môi trường thực thi mới (cold start)',
+    'The fourth call used a new environment|||Lời gọi thứ tư dùng môi trường mới',
     'The handler threw an error|||Handler đã ném lỗi',
-    'Environment variables changed|||Biến môi trường đã đổi',
+    'Lambda clears all module variables when a call ends|||Lambda xoá biến module khi kết thúc mỗi lần gọi',
   ], 1),
   Q('At what memory size does a Lambda function get the equivalent of one vCPU?|||Ở mức bộ nhớ nào hàm Lambda có tương đương một vCPU?', [
     '128 MB|||128 MB',
@@ -1126,52 +1126,52 @@ const QUIZ8 = [
   ], 1),
   Q('A function needs 5 seconds but its timeout is 3. What happens?|||Hàm cần 5 giây nhưng timeout là 3. Chuyện gì xảy ra?', [
     'Lambda extends the timeout automatically|||Lambda tự kéo dài timeout',
-    'It is stopped with "Task timed out after 3.00 seconds" and you pay for 3 seconds|||Nó bị dừng với "Task timed out after 3.00 seconds" và bạn trả tiền 3 giây',
-    'It finishes, but the response is dropped and nothing is billed|||Nó chạy xong, nhưng phản hồi bị bỏ và không bị tính tiền',
+    'Lambda stops it after 3 seconds and bills that runtime|||Lambda dừng sau 3 giây và tính phí thời gian đó',
+    'Lambda drops the response but bills all 5 seconds|||Lambda bỏ phản hồi nhưng tính phí đủ 5 giây',
     'It is moved to Fargate|||Nó được chuyển sang Fargate',
   ], 1),
   Q('Which feature does a REST API have that an HTTP API does not?|||Tính năng nào REST API có mà HTTP API không có?', [
-    'Lambda proxy integration|||Tích hợp Lambda proxy',
-    'API keys with usage plans and per-client throttling|||API key kèm usage plan và throttling theo từng khách',
-    'JWT authorizers|||JWT authorizer',
+    'Lambda proxy integration for routes|||Tích hợp Lambda proxy cho route',
+    'API keys and per-client usage plans|||API key và usage plan cho từng client',
+    'JWT authorizers for protected routes|||JWT authorizer cho route cần bảo vệ',
     'Custom domain names|||Tên miền riêng',
   ], 1),
-  Q('On LocalStack community, an API with a Lambda authorizer answered 200 without any token. What is the right conclusion?|||Trên LocalStack community, một API có Lambda authorizer trả 200 khi không có token. Kết luận đúng là gì?', [
+  Q('In the lesson\'s LocalStack Community test, a Lambda authorizer allowed a request without a token. What should you infer?|||Trong phép thử LocalStack Community của bài, request thiếu token vẫn qua Lambda authorizer. Nên kết luận gì?', [
     'The authorizer code is wrong|||Mã authorizer bị sai',
-    'The emulator does not enforce authorizers; test 401/403 on real AWS|||Trình giả lập không thực thi authorizer; phải thử 401/403 trên AWS thật',
-    'Authorizers only work with REST APIs|||Authorizer chỉ chạy với REST API',
-    'The API is safe because the authorizer is attached|||API an toàn vì authorizer đã được gắn',
-  ], 1),
+    'The emulator skipped the check in this test|||Trình giả lập bỏ qua bước kiểm trong phép thử này',
+    'The result proves Lambda authorizers require REST APIs|||Kết quả chứng minh Lambda authorizer cần REST API',
+    'The result confirms production will reject missing tokens|||Kết quả xác nhận production sẽ từ chối request thiếu token',
+  ], 1, 'EN: The emulator\'s response establishes only what happened in that test. Verify the real deployment separately with missing and invalid credentials.|||VI: Phản hồi của trình giả lập chỉ cho biết kết quả phép thử đó. Cần kiểm tra riêng bản triển khai thật khi thiếu thông tin xác thực hoặc thông tin không hợp lệ.'),
   Q('Why add --source-arn to lambda add-permission for API Gateway?|||Vì sao thêm --source-arn vào lambda add-permission cho API Gateway?', [
-    'It makes the function faster|||Để hàm chạy nhanh hơn',
-    'So only that API, method and path can invoke the function|||Để chỉ đúng API, phương thức và đường dẫn đó được gọi hàm',
+    'To set the function\'s execution role for API calls|||Để đặt execution role của hàm khi API gọi',
+    'To limit invocation to the specified API source|||Để giới hạn quyền gọi theo nguồn API đã chỉ định',
     'It is required to enable CloudWatch Logs|||Nó bắt buộc để bật CloudWatch Logs',
-    'It sets the stage name|||Nó đặt tên stage',
+    'To select the deployment stage for the API|||Để chọn stage triển khai cho API',
   ], 1),
-  Q('In the measurement on AWS runtime images at one vCPU, which cold start was longest?|||Trong phép đo trên ảnh runtime của AWS ở một vCPU, cold start nào lâu nhất?', [
-    'Node.js 22|||Node.js 22',
-    'Spring Cloud Function, about 1.6 seconds|||Spring Cloud Function, khoảng 1,6 giây',
-    'Plain Java 21|||Java 21 thuần',
-    'All the same|||Đều như nhau',
-  ], 1),
+  Q('In the lesson\'s one-vCPU runtime image comparison, which cold start was longest?|||Trong phép so sánh image runtime một vCPU của bài, cold start nào lâu nhất?', [
+    'Node.js 22 runtime|||Runtime Node.js 22',
+    'Spring Cloud Function with Java 21|||Spring Cloud Function với Java 21',
+    'Plain Java 21 runtime|||Runtime Java 21 thuần',
+    'All three tied|||Cả ba bằng nhau',
+  ], 1, 'EN: Spring Cloud Function took about 1.6 seconds in the lesson\'s comparison. The result depends on the tested image and runtime configuration.|||VI: Spring Cloud Function mất khoảng 1,6 giây trong phép so sánh của bài. Kết quả phụ thuộc image và cấu hình runtime được thử.'),
   Q('What can go wrong if initialization generates a random token and SnapStart is enabled?|||Điều gì có thể sai nếu phần khởi tạo sinh một token ngẫu nhiên và SnapStart đang bật?', [
     'Nothing, snapshots never contain memory|||Không gì cả, snapshot không chứa bộ nhớ',
-    'Every restored environment starts with the same "random" token|||Mọi môi trường khôi phục đều bắt đầu với cùng một token "ngẫu nhiên"',
+    'Restored environments may reuse the same token|||Các môi trường khôi phục có thể dùng lại token',
     'The function can no longer use Java 21|||Hàm không còn dùng được Java 21',
-    'SnapStart doubles the price for Java|||SnapStart làm giá Java tăng gấp đôi',
+    'The snapshot forces a fresh token on every invocation|||Snapshot buộc tạo token mới mỗi lần gọi',
   ], 1),
-  Q('A function writes thumbnails into the bucket that triggers it. What stops the spending fastest?|||Một hàm ghi ảnh thu nhỏ vào chính bucket kích hoạt nó. Cách nào dừng chi tiêu nhanh nhất?', [
-    'Wait for the Budget e-mail|||Chờ email cảnh báo Budget',
-    'Set the function\'s reserved concurrency to 0|||Đặt reserved concurrency của hàm về 0',
+  Q('A Lambda writes thumbnails into its trigger bucket, causing a loop. Which action blocks new invocations immediately?|||Lambda ghi ảnh thu nhỏ vào bucket kích hoạt chính nó, gây vòng lặp. Thao tác nào chặn lượt gọi mới ngay?', [
+    'Wait for the AWS Budget to stop invocations|||Chờ AWS Budget dừng các lượt gọi',
+    'Set reserved concurrency to 0|||Đặt reserved concurrency về 0',
     'Increase the timeout|||Tăng timeout',
-    'Switch the function to arm64|||Đổi hàm sang arm64',
+    'Reduce the function\'s memory allocation|||Giảm bộ nhớ cấp cho hàm',
   ], 1),
   Q('With the lesson\'s assumptions, below roughly how many requests per month is Lambda + HTTP API cheaper than two Fargate tasks + ALB?|||Với giả định của bài, dưới khoảng bao nhiêu yêu cầu mỗi tháng thì Lambda + HTTP API rẻ hơn hai task Fargate + ALB?', [
-    '1 million|||1 triệu',
-    'About 42 million (≈ 16 per second on average)|||Khoảng 42 triệu (trung bình ≈ 16 mỗi giây)',
-    '1 billion|||1 tỷ',
-    'Lambda is always cheaper|||Lambda luôn rẻ hơn',
-  ], 1),
+    'About 1 million|||Khoảng 1 triệu',
+    'About 42 million|||Khoảng 42 triệu',
+    'About 1 billion|||Khoảng 1 tỷ',
+    'No break-even point|||Không có điểm hoà vốn',
+  ], 1, 'EN: The lesson\'s cost assumptions put the crossover near 42 million monthly requests, about 16 per second on average. A different duration or price changes that point.|||VI: Với giả định chi phí trong bài, điểm giao khoảng 42 triệu request mỗi tháng, trung bình khoảng 16 request mỗi giây. Thời gian chạy hay mức giá khác sẽ làm điểm này thay đổi.'),
 ];
 
 export default {

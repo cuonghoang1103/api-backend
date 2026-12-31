@@ -3030,7 +3030,7 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
             options: [
               "200 OK with an empty CSV that fills in later|||200 OK kèm CSV rỗng sẽ được điền sau",
               "201 Created with the CSV file as soon as it is ready|||201 Created kèm file CSV ngay khi xong",
-              "202 Accepted, Location: /v2/jobs/{id}, Retry-After and the job's status|||202 Accepted, Location: /v2/jobs/{id}, Retry-After và trạng thái của việc",
+              "202 Accepted with a job URL and Retry-After|||202 Accepted kèm URL job và Retry-After",
               "303 See Other pointing to a page that refreshes itself|||303 See Other trỏ tới một trang tự làm mới",
             ],
             correctIndex: 2,
@@ -3041,7 +3041,7 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
             question: "With LABFLOW_JOBS=memory, the API restarts during an export. What does GET /v2/jobs/job_1 return?|||Với LABFLOW_JOBS=memory, API khởi động lại giữa lúc xuất. GET /v2/jobs/job_1 trả về gì?",
             options: [
               "running at the same percent, because the job resumes|||running ở đúng phần trăm cũ, vì việc tiếp tục",
-              "404 JOB_NOT_FOUND — the job and its work lived only in that process|||404 JOB_NOT_FOUND — việc và công sức chỉ sống trong tiến trình đó",
+              "404 JOB_NOT_FOUND because the process lost the job|||404 JOB_NOT_FOUND vì tiến trình mất job",
               "failed with the reason RESTART|||failed với lý do RESTART",
               "queued, waiting for the new process to pick it up|||queued, chờ tiến trình mới nhận lại",
             ],
@@ -3050,12 +3050,12 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
             explanation: "EN: Lessons 10.1–10.2. A promise made with 202 must outlive the process; in-memory jobs do not. A BullMQ queue in Redis kept the job when the API was killed.|||VI: Bài 10.1–10.2. Lời hứa bằng 202 phải sống lâu hơn tiến trình; việc trong RAM thì không. Hàng đợi BullMQ trong Redis giữ được việc khi API bị giết.",
           },
           {
-            question: "A worker is killed with kill -9 at 37%. What happens with BullMQ (lockDuration 15 s)?|||Một worker bị kill -9 ở 37%. Với BullMQ (lockDuration 15 s) chuyện gì xảy ra?",
+            question: "In the BullMQ test, a worker is killed with kill -9 at 37%. With lockDuration 15 s, another worker available and no checkpoints, what happens?|||Trong phép thử BullMQ, worker bị kill -9 ở 37%. Với lockDuration 15 giây, có worker khác và không lưu checkpoint, chuyện gì xảy ra?",
             options: [
               "The job fails immediately and the client sees failed|||Việc hỏng ngay và client thấy failed",
               "The job continues from 37% on the next worker|||Việc chạy tiếp từ 37% trên worker kế tiếp",
               "Nothing until someone restarts the same worker by name|||Không gì cả cho tới khi ai đó khởi động lại đúng worker đó",
-              "Its lock expires, a stalled check returns it to waiting, another worker runs it from 0%|||Khoá hết hạn, lượt kiểm việc bỏ dở đưa nó về hàng chờ, worker khác chạy lại từ 0%",
+              "The job stalls and another worker starts it over|||Job bị stalled và worker khác chạy lại từ đầu",
             ],
             correctIndex: 3,
             points: 1,
@@ -3064,21 +3064,21 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
           {
             question: "A consumer receives thin booking events and calls GET /v2/bookings/{id} for each. 100 of 200 bookings were cancelled right after creation. What did the measurement show?|||Một consumer nhận sự kiện lượt đặt mỏng và gọi GET /v2/bookings/{id} cho từng cái. 100 trên 200 lượt bị huỷ ngay sau khi tạo. Phép đo cho thấy gì?",
             options: [
-              "200 call-backs, and 100 'booking created' emails read the current state CANCELLED|||200 lần gọi ngược, và 100 email “đã đặt” đọc phải trạng thái hiện tại CANCELLED",
+              "200 callbacks and 100 emails showing CANCELLED|||200 lượt gọi lại và 100 email hiện CANCELLED",
               "Thin events were larger than fat events because of the extra call-backs|||Sự kiện mỏng lớn hơn sự kiện dày vì có thêm lời gọi ngược",
               "No difference: both kinds of events produced the same emails|||Không khác gì: cả hai loại sự kiện tạo ra cùng các email",
               "The thin consumer was blocked by the booking rate limit|||Consumer mỏng bị chặn bởi giới hạn tần suất đặt phòng",
             ],
             correctIndex: 0,
             points: 1,
-            explanation: "EN: Lesson 10.3. A thin event says that something changed; reading now gives today's state. Fat events carry the state at event time (330 vs 203 B) with no call-backs.|||VI: Bài 10.3. Sự kiện mỏng chỉ nói có gì đó đổi; đọc lúc này cho trạng thái của bây giờ. Sự kiện dày mang trạng thái lúc xảy ra (330 so với 203 B) và không gọi ngược.",
+            explanation: "EN: A thin event identifies the booking. The consumer fetches the current state and may see a later cancellation. A full event carries the state at publication time, which avoids this extra read.|||VI: Event gọn chỉ định danh lượt đặt. Consumer đọc trạng thái hiện tại nên có thể thấy lượt đặt đã bị huỷ sau đó. Event đầy đủ mang trạng thái lúc phát nên tránh được lượt đọc thêm.",
           },
           {
             question: "A consumer first inserts the event id into processed_events (autocommit), then sends the email, then XACKs. It sometimes crashes. Result?|||Một consumer chèn id sự kiện vào processed_events trước (tự commit), rồi gửi email, rồi XACK. Thỉnh thoảng nó sập. Kết quả?",
             options: [
               "Exactly one email per event, because the id is recorded|||Đúng một email mỗi sự kiện, vì id đã được ghi",
               "More emails than events, because Redis redelivers|||Nhiều email hơn số sự kiện, vì Redis giao lại",
-              "Some events never get an email: a crash after the mark loses them (21 of 1,000)|||Có sự kiện không bao giờ được gửi email: sập sau khi đánh dấu là mất (21 trên 1.000)",
+              "A crash after marking can lose the email|||Crash sau khi đánh dấu có thể làm mất email",
               "Redis refuses to redeliver marked events|||Redis từ chối giao lại sự kiện đã đánh dấu",
             ],
             correctIndex: 2,
@@ -3089,7 +3089,7 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
             question: "Redis is unreachable for 1.5 s while 1,000 bookings are saved. Which approach lost no events?|||Redis không với tới được trong 1,5 s lúc lưu 1.000 lượt đặt. Cách nào không mất sự kiện nào?",
             options: [
               "Saving the booking, then XADD with a retry inside the request|||Lưu lượt đặt rồi XADD có thử lại ngay trong request",
-              "Writing the event to an outbox table in the same transaction, published later by a relay|||Ghi sự kiện vào bảng outbox trong cùng transaction, relay phát đi sau",
+              "Writing the event into an outbox within the booking transaction|||Ghi event vào outbox trong cùng transaction đặt lịch",
               "Publishing to Redis Pub/Sub instead of a Stream|||Phát qua Redis Pub/Sub thay vì Stream",
               "XADD first, then saving the booking|||XADD trước, rồi mới lưu lượt đặt",
             ],
@@ -3103,7 +3103,7 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
               "Browsers do not support text/event-stream over HTTP/1.1|||Trình duyệt không hỗ trợ text/event-stream qua HTTP/1.1",
               "The browser needs a WebSocket instead|||Trình duyệt cần WebSocket thay vì SSE",
               "Last-Event-ID is missing on the first connection|||Thiếu Last-Event-ID ở lần nối đầu tiên",
-              "gzip buffers the small writes; without res.flush() nothing reaches a client that sends Accept-Encoding|||gzip giữ đệm các lần viết nhỏ; thiếu res.flush() thì không gì tới được client gửi Accept-Encoding",
+              "gzip buffers small writes without res.flush()|||gzip đệm các lần ghi nhỏ nếu thiếu res.flush()",
             ],
             correctIndex: 3,
             points: 1,
@@ -3113,7 +3113,7 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
             question: "A webhook receiver takes 3 s per event; LabFlow times out after 2 s and retries. Receiver has no deduplication. What happened?|||Bên nhận webhook mất 3 s mỗi sự kiện; LabFlow hết giờ sau 2 s và thử lại. Bên nhận không chống trùng. Chuyện gì đã xảy ra?",
             options: [
               "One email, because the sender stops after the first timeout|||Một email, vì bên gửi dừng sau lần hết giờ đầu",
-              "Five attempts, five emails, and the message was finally marked failed|||Năm lần thử, năm email, và cuối cùng thông điệp bị đánh dấu hỏng",
+              "Five attempts and five emails, then failure|||Năm lần thử và năm email rồi báo thất bại",
               "No email, because a timed-out request is rolled back|||Không email nào, vì request hết giờ sẽ bị huỷ bỏ",
               "Two emails, because BullMQ allows one retry|||Hai email, vì BullMQ cho thử lại một lần",
             ],
@@ -3126,7 +3126,7 @@ Server-Timing: validate;dur=1.43, total;dur=16.09</div>
             options: [
               "Process events in arrival order; the sender guarantees order|||Xử lý theo thứ tự tới; bên gửi đảm bảo thứ tự",
               "Reject events older than 5 minutes|||Từ chối sự kiện cũ hơn 5 phút",
-              "Apply an event only if its data.version is newer than the stored one|||Chỉ áp dụng sự kiện có data.version mới hơn bản đang giữ",
+              "Apply only events with a newer data.version|||Chỉ áp dụng event có data.version mới hơn",
               "Use the event's time field, which is unique per second|||Dùng trường time của sự kiện, vốn duy nhất theo từng giây",
             ],
             correctIndex: 2,

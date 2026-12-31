@@ -861,30 +861,30 @@ ${giai(en ? 'Reference solution' : 'Lời giải mẫu', LAB_DAP(en))}
 
 /* ═════════════ 1.6 — Quiz ═════════════ */
 const QUIZ1 = [
-  Q('ide-1-1', 'Before changing the parameters of findUserById in a plain JavaScript project, you need every caller. What is the most reliable approach?|||Trước khi đổi tham số của findUserById trong một dự án JavaScript thuần, bạn cần mọi chỗ gọi. Cách đáng tin nhất là gì?', [
+  Q('ide-1-1', 'In plain JS, how do you find direct callers of findUserById before changing its signature?|||Trong JS thuần, làm sao tìm các chỗ gọi trực tiếp findUserById trước khi đổi chữ ký hàm?', [
     'Ctrl+Shift+F / ⇧⌘F for "findUserById" with Regex turned on|||Ctrl+Shift+F / ⇧⌘F tìm "findUserById" có bật Regex',
-    'Shift+F12 / ⇧F12 on the name, then a whole-word text search to catch calls the language server cannot see|||Shift+F12 / ⇧F12 trên tên hàm, rồi tìm chữ bật nguyên từ để bắt những lời gọi language server không thấy',
+    'Use Shift+F12, then check whole-word matches|||Dùng Shift+F12 rồi kiểm tra kết quả tìm nguyên từ',
     'Ctrl+Shift+L / ⇧⌘L on the name in user.service.js|||Ctrl+Shift+L / ⇧⌘L trên tên hàm trong user.service.js',
     'Ctrl+P / ⌘P and open each service file in turn|||Ctrl+P / ⌘P rồi mở lần lượt từng file service',
-  ], 1, 'EN: References are exact for what the language server can infer; in plain JS dynamic calls (obj[name]()) are invisible, so a whole-word text search completes the list. Regex alone adds nothing here and still mixes in comments.|||VI: References chính xác với những gì language server suy ra được; trong JS thuần, lời gọi động (obj[name]()) nó không thấy, nên tìm chữ nguyên từ để bổ sung. Chỉ bật Regex không thêm được gì và vẫn lẫn chú thích.'),
+  ], 1, 'EN: References follow the symbol where the language server can resolve it. Check text matches for missed calls and filter out comments. For obj[name](), trace the value of name separately.|||VI: References lần theo symbol khi language server nhận diện được. Tìm thêm theo chữ để rà lời gọi bị sót và loại chú thích. Với obj[name](), bạn cần lần theo giá trị của name.'),
   Q('ide-1-2', 'You select the word name in a file and press Ctrl+Shift+L / ⇧⌘L, then type username. What changed?|||Bạn chọn chữ name trong một file, bấm Ctrl+Shift+L / ⇧⌘L rồi gõ username. Cái gì đã đổi?', [
     'The symbol name in every file of the project, imports included|||Symbol name trong mọi file của dự án, kể cả import',
     'Only the occurrence under the cursor|||Chỉ chỗ đang đặt con trỏ',
     'Only occurrences that are variables, not those in comments|||Chỉ những chỗ là biến, không đụng chú thích',
-    'Every occurrence of that text in this file only — including inside comments and strings|||Mọi chỗ có đúng chữ đó trong riêng file này — kể cả trong chú thích và chuỗi',
+    'Even occurrences of name in comments and strings in this file|||Cả những chỗ có chữ name trong chú thích và chuỗi ở file này',
   ], 3, 'EN: Select-all-occurrences is a text tool limited to the current file. To rename a symbol across files use F2.|||VI: Chọn-mọi-lần-xuất-hiện là công cụ chữ, chỉ trong file hiện tại. Đổi tên symbol trên nhiều file thì dùng F2.'),
-  Q('ide-1-3', 'Every pull request in your SWP391 team shows hundreds of lines changed only by indentation. Where should "editor.tabSize": 2 and the default formatter go?|||Pull request nào của nhóm SWP391 cũng hiện hàng trăm dòng đổi chỉ vì thụt lề. "editor.tabSize": 2 và formatter mặc định nên đặt ở đâu?', [
-    'In .vscode/settings.json, committed to the repository|||Trong .vscode/settings.json, commit vào repo',
-    'In each member’s User settings, agreed in a chat message|||Trong User settings của từng người, thống nhất qua tin nhắn',
+  Q('ide-1-3', 'Your team keeps seeing indentation-only changes in pull requests. Where should you commit "editor.tabSize": 2 and the default formatter for VS Code?|||Nhóm bạn liên tục thấy pull request chỉ đổi thụt lề. Nên commit "editor.tabSize": 2 và formatter mặc định của VS Code vào đâu?', [
+    'In .vscode/settings.json|||Trong .vscode/settings.json',
+    'In the team\'s shared .vscode/extensions.json|||Trong .vscode/extensions.json dùng chung của nhóm',
     'In keybindings.json|||Trong keybindings.json',
     'In launch.json, under env|||Trong launch.json, mục env',
   ], 0, 'EN: Anything that changes committed files belongs to Workspace settings in Git; User settings are personal and drift. Ideally a Prettier config and a CI check enforce it too.|||VI: Thứ gì làm đổi file commit thì thuộc Workspace settings trong Git; User settings là của riêng từng người và sẽ lệch. Tốt nhất có thêm file cấu hình Prettier và bước kiểm CI.'),
   Q('ide-1-4', 'On a MacBook, pressing F12 in VS Code turns the volume up instead of going to the definition. What do you do?|||Trên MacBook, bấm F12 trong VS Code lại tăng âm lượng thay vì đi tới định nghĩa. Bạn làm gì?', [
     'Reinstall VS Code|||Cài lại VS Code',
-    'Use Ctrl+F12, which is the Mac shortcut|||Dùng Ctrl+F12, đó là phím của Mac',
-    'Press fn+F12, or turn on “Use F1, F2, etc. keys as standard function keys” in System Settings|||Bấm fn+F12, hoặc bật “Use F1, F2, etc. keys as standard function keys” trong System Settings',
-    'Go to Definition does not exist on macOS|||Go to Definition không có trên macOS',
-  ], 2, 'EN: The top row sends media keys by default on Mac laptops. ⌘Click also works. ⌘F12 (not Ctrl+F12) is Go to Implementation.|||VI: Hàng phím trên cùng của laptop Mac mặc định là phím media. ⌘Click cũng được. ⌘F12 (không phải Ctrl+F12) là Go to Implementation.'),
+    'Press Ctrl+F12 to bypass the volume control|||Bấm Ctrl+F12 để bỏ qua phím chỉnh âm lượng',
+    'Press fn+F12 to send the function key|||Bấm fn+F12 để gửi phím chức năng',
+    'Change the keyboard layout to US English|||Đổi bố cục bàn phím sang tiếng Anh Mỹ',
+  ], 2, 'EN: On a Mac with media keys enabled, fn+F12 sends F12 to VS Code. You can also switch the function keys to standard mode in System Settings.|||VI: Trên Mac dùng phím điều khiển đa phương tiện, fn+F12 gửi F12 tới VS Code. Bạn cũng có thể đổi hàng phím chức năng sang chế độ chuẩn trong System Settings.'),
   Q('ide-1-5', 'In Quick Open (Ctrl+P / ⌘P), which prefix searches symbols across the whole workspace?|||Trong Quick Open (Ctrl+P / ⌘P), tiền tố nào tìm symbol trên toàn dự án?', [
     '>',
     '#',
@@ -892,33 +892,33 @@ const QUIZ1 = [
     ':',
   ], 1, 'EN: # = workspace symbols (same as Ctrl+T / ⌘T). @ is symbols in the current file, > is commands, : is go to line.|||VI: # = symbol cả dự án (giống Ctrl+T / ⌘T). @ là symbol trong file hiện tại, > là lệnh, : là đi tới dòng.'),
   Q('ide-1-6', 'A “recruiter” sends you a GitHub repo as a take-home test and asks you to open it in VS Code tonight. What is the safest way?|||Một “nhà tuyển dụng” gửi repo GitHub làm bài test ở nhà và bảo bạn mở bằng VS Code ngay tối nay. Cách an toàn nhất là gì?', [
-    'Open it in Restricted Mode, read .vscode/ and the package.json scripts first, and run it only inside a container or VM|||Mở ở Restricted Mode, đọc .vscode/ và script trong package.json trước, và chỉ chạy trong container hoặc máy ảo',
+    'Open in Restricted Mode and review the project\'s scripts first|||Mở ở Restricted Mode rồi kiểm tra các script của dự án',
     'Click “Trust” — the repo is on GitHub, so it has been scanned|||Bấm “Trust” — repo trên GitHub nên đã được quét',
-    'Trust it but uninstall all extensions first|||Tin nó nhưng gỡ hết extension trước',
-    'Open it and run npm install quickly before the deadline|||Mở và chạy npm install cho kịp hạn',
-  ], 0, 'EN: Trusting enables tasks with runOn: folderOpen, and npm install runs lifecycle scripts — both are used in real “Contagious Interview” attacks. Removing extensions does not stop tasks.|||VI: Tin tưởng là bật task runOn: folderOpen, còn npm install chạy script vòng đời — cả hai đều được dùng trong các vụ “Contagious Interview” thật. Gỡ extension không chặn được task.'),
+    'Trust the folder after disabling third-party extensions|||Tin cậy thư mục sau khi tắt extension bên thứ ba',
+    'Run npm install in a separate terminal before opening it|||Chạy npm install ở terminal riêng trước khi mở',
+  ], 0, 'EN: Restricted Mode limits automatic execution. Check .vscode and package.json scripts before trusting the repository. Use an isolated environment for any trial run.|||VI: Restricted Mode hạn chế thực thi tự động. Hãy đọc .vscode và script trong package.json trước khi tin cậy repo. Khi chạy thử, dùng môi trường cô lập.'),
   Q('ide-1-7', 'You want Prettier. The search shows two results with the same display name “Prettier - Code formatter”. How do you pick the real one?|||Bạn muốn cài Prettier. Kết quả tìm có hai mục cùng tên hiển thị “Prettier - Code formatter”. Chọn bản thật thế nào?', [
-    'The one at the top of the search results|||Bản đứng đầu kết quả tìm',
-    'The one with the nicer icon|||Bản có biểu tượng đẹp hơn',
-    'The one updated most recently|||Bản cập nhật gần nhất',
-    'Compare the extension ID (esbenp.prettier-vscode) letter by letter with the official docs, and check installs and the source repository|||So ID extension (esbenp.prettier-vscode) từng chữ với tài liệu chính thức, kiểm số lượt cài và repo mã nguồn',
-  ], 3, 'EN: Display names and icons can be copied (Aqua Nautilus, 2023: espenp.pretier-vscode got 1,000+ installs in 48 hours). The ID is the identity.|||VI: Tên hiển thị và biểu tượng chép được (Aqua Nautilus 2023: espenp.pretier-vscode có hơn 1.000 lượt cài trong 48 giờ). ID mới là danh tính.'),
+    'Compare the publisher name with the display name|||So tên nhà phát hành với tên hiển thị',
+    'Pick the result with the most installs|||Chọn kết quả có nhiều lượt cài nhất',
+    'Pick the most recently updated result|||Chọn kết quả vừa cập nhật gần đây nhất',
+    'Compare the extension ID with the official documentation|||Đối chiếu ID extension với tài liệu chính thức',
+  ], 3, 'EN: The display name can be copied. Match the extension ID esbenp.prettier-vscode in the lesson against the official documentation and check its publisher.|||VI: Tên hiển thị có thể bị sao chép. Hãy đối chiếu ID esbenp.prettier-vscode trong bài với tài liệu chính thức và kiểm tra nhà phát hành.'),
   Q('ide-1-8', 'tasks.json has a task with "group": { "kind": "test", "isDefault": true }. How do you run it?|||tasks.json có một task với "group": { "kind": "test", "isDefault": true }. Chạy nó bằng cách nào?', [
     'Ctrl+Shift+B / ⇧⌘B|||Ctrl+Shift+B / ⇧⌘B',
     'F5|||F5',
-    'Command Palette → Tasks: Run Test Task (no default shortcut — bind one in keybindings.json)|||Command Palette → Tasks: Run Test Task (không có phím mặc định — tự gán trong keybindings.json)',
-    'It runs automatically on every save|||Nó tự chạy mỗi lần lưu',
+    'Use Tasks: Run Test Task in the Command Palette|||Chạy Tasks: Run Test Task trong Command Palette',
+    'Save the current file to trigger the default test task|||Lưu file hiện tại để kích hoạt task test mặc định',
   ], 2, 'EN: Ctrl+Shift+B runs the default BUILD task; F5 starts a launch configuration. The default test task has no key until you bind workbench.action.tasks.test.|||VI: Ctrl+Shift+B chạy task BUILD mặc định; F5 chạy một cấu hình launch. Task test mặc định không có phím cho tới khi bạn gán workbench.action.tasks.test.'),
   Q('ide-1-9', 'In Run and Debug you selected “labflow-mini: server”. What is the difference between Ctrl+F5 / ⌃F5 and F5?|||Trong Run and Debug bạn đã chọn “labflow-mini: server”. Ctrl+F5 / ⌃F5 khác F5 thế nào?', [
-    'Ctrl+F5 runs the configuration without the debugger; F5 runs it with the debugger attached|||Ctrl+F5 chạy cấu hình không kèm debugger; F5 chạy có gắn debugger',
+    'Ctrl+F5 runs without a debugger, F5 attaches the debugger|||Ctrl+F5 chạy thường, F5 gắn debugger',
     'Ctrl+F5 runs the tests; F5 runs the server|||Ctrl+F5 chạy test; F5 chạy server',
     'Ctrl+F5 restarts the server; F5 stops it|||Ctrl+F5 khởi động lại server; F5 dừng nó',
-    'They are identical on every OS|||Hai phím giống hệt nhau trên mọi hệ điều hành',
+    'Both start debugging, but Ctrl+F5 skips breakpoints|||Cả hai chạy debug nhưng Ctrl+F5 bỏ qua điểm dừng',
   ], 0, 'EN: Same launch.json entry, with or without the debugger. Stop is Shift+F5, restart Ctrl+Shift+F5 / ⇧⌘F5.|||VI: Cùng một mục trong launch.json, có hoặc không có debugger. Dừng là Shift+F5, chạy lại là Ctrl+Shift+F5 / ⇧⌘F5.'),
   Q('ide-1-10', 'From markTaskDone in web/src/api.js, F12 does not take you to the Express route that handles PATCH /tasks/:id/done. Why, and what do you do?|||Từ markTaskDone trong web/src/api.js, F12 không đưa bạn tới route Express xử lý PATCH /tasks/:id/done. Vì sao, và làm gì?', [
-    'The TypeScript server crashed; restart VS Code|||TypeScript server bị treo; khởi động lại VS Code',
-    'The browser calls the server over HTTP, so there is no symbol link; search the text /done across the project|||Trình duyệt gọi server qua HTTP nên không có liên kết symbol; tìm chữ /done trên toàn dự án',
-    'You must convert the project to TypeScript first|||Phải chuyển dự án sang TypeScript trước',
+    'Restart the language server to rebuild the route index|||Khởi động lại language server để lập lại chỉ mục route',
+    'Follow the HTTP path by searching for /done|||Tìm /done để lần theo đường dẫn HTTP',
+    'Enable TypeScript to link client calls to server routes|||Bật TypeScript để nối lời gọi phía client với route trên server',
     'Use Ctrl+Shift+L / ⇧⌘L on markTaskDone|||Dùng Ctrl+Shift+L / ⇧⌘L trên markTaskDone',
   ], 1, 'EN: Go to Definition follows imports, not network calls. Text search on the URL path is the bridge between front end and back end — TypeScript would not change that.|||VI: Go to Definition đi theo import, không đi theo lời gọi mạng. Tìm chữ theo đường dẫn URL là cây cầu giữa frontend và backend — có TypeScript cũng vậy.'),
 ];

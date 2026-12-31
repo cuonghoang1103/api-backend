@@ -1299,53 +1299,53 @@ const Q = (question, options, correctIndex, explanation) => {
   return { question, options: opts, correctIndex: t, points: 1, ...(explanation ? { explanation } : {}) };
 };
 const QUIZ9 = [
-  Q('Right after receiving a message, a second receive on the same queue returns nothing. Why?|||Ngay sau khi nhận một tin, lần nhận thứ hai trên cùng hàng đợi không được gì. Vì sao?', [
-    'Receiving deleted the message|||Lệnh nhận đã xoá tin',
-    'The message is hidden for the visibility timeout; it is not deleted until DeleteMessage|||Tin bị giấu trong khoảng visibility timeout; chỉ DeleteMessage mới xoá',
+  Q('A queue contains one message. You receive it but do not delete it. Why is an immediate second poll empty?|||Queue có một message. Bạn nhận nhưng chưa xoá. Vì sao poll ngay lần hai lại rỗng?', [
+    'Receiving a message automatically deletes it|||Nhận message sẽ tự động xoá nó',
+    'The visibility timeout temporarily hides the message|||Visibility timeout tạm ẩn message',
     'Standard queues deliver each message only once|||Hàng standard chỉ giao mỗi tin một lần',
-    'Long polling was not enabled|||Chưa bật long polling',
-  ], 1),
-  Q('A queue has maxReceiveCount = 3. A message fails three times and is never deleted. What happens next?|||Một hàng có maxReceiveCount = 3. Một tin lỗi ba lần và không bao giờ được xoá. Chuyện gì xảy ra tiếp?', [
+    'The queue requires long polling for redelivery|||Queue yêu cầu long polling để giao lại',
+  ], 1, 'EN: Receiving a message starts its visibility timeout. DeleteMessage removes it. If processing fails and the timeout expires, the message can be delivered again.|||VI: Khi nhận message, thời hạn ẩn bắt đầu. DeleteMessage mới xoá message. Nếu xử lý lỗi và thời hạn ẩn hết, message có thể được giao lại.'),
+  Q('A queue has a dead-letter queue with maxReceiveCount = 3. A message fails three times and is never deleted. What happens on the next delivery attempt?|||Queue có dead-letter queue với maxReceiveCount = 3. Một message lỗi ba lần và chưa bị xoá. Lần giao tiếp theo xảy ra gì?', [
     'It stays in the queue until the 4-day retention ends|||Nó nằm trong hàng tới khi hết hạn giữ 4 ngày',
     'SQS moves it to the dead-letter queue|||SQS chuyển nó sang dead-letter queue',
     'SQS deletes it and sends an email|||SQS xoá nó và gửi email',
     'The queue stops delivering all messages|||Hàng đợi ngừng giao mọi tin',
   ], 1),
-  Q('In a FIFO queue you send a message with the same deduplication id twice within 5 minutes. Result?|||Trong hàng FIFO bạn gửi một tin cùng deduplication id hai lần trong 5 phút. Kết quả?', [
-    'The second send fails with an error|||Lần gửi thứ hai báo lỗi',
-    'The second send succeeds but the message is delivered only once|||Lần gửi thứ hai báo thành công nhưng tin chỉ được giao một lần',
-    'Both are delivered, in order|||Cả hai được giao, đúng thứ tự',
-    'The queue turns into a standard queue|||Hàng đợi chuyển thành hàng standard',
+  Q('Two successful FIFO sends use the same deduplication ID within five minutes. With no consumer failures, what happens?|||Hai lần gửi FIFO thành công dùng cùng deduplication ID trong năm phút. Consumer không gặp lỗi. Kết quả thế nào?', [
+    'The second message replaces the first in the queue|||Message thứ hai thay message đầu trong queue',
+    'Only the first message is delivered|||Chỉ message đầu tiên được giao',
+    'Both messages are delivered in send order|||Cả hai message được giao theo thứ tự gửi',
+    'Both messages are held until the window expires|||Cả hai message bị giữ đến khi hết cửa sổ',
   ], 1),
   Q('FIFO: a message of group phong-A101 is in flight. Another A101 message is waiting. A receive returns only a B202 message. Why?|||FIFO: một tin của nhóm phong-A101 đang xử lý. Một tin A101 khác đang chờ. Lệnh nhận chỉ trả tin B202. Vì sao?', [
-    'B202 has higher priority|||B202 được ưu tiên hơn',
-    'A group with an in-flight message is locked, to keep order inside the group|||Nhóm đang có tin xử lý bị khoá để giữ thứ tự trong nhóm',
+    'B202 gets priority because its group ID sorts later|||B202 ưu tiên vì ID nhóm xếp sau',
+    'A101 is blocked until its in-flight message clears|||A101 phải chờ xử lý xong message đang giao',
     'The A101 message was deduplicated|||Tin A101 đã bị bỏ vì trùng',
-    'Receive returns messages at random|||Lệnh nhận trả tin ngẫu nhiên',
+    'FIFO picks the next group by message priority|||FIFO chọn nhóm kế theo độ ưu tiên message',
   ], 1),
-  Q('The same booking DP-103 arrives twice in a standard queue. What makes the consumer send only one email?|||Cùng đặt phòng DP-103 tới hai lần trong hàng standard. Điều gì khiến consumer chỉ gửi một email?', [
+  Q('Two messages with different SQS IDs describe booking DP-103. How do you suppress duplicate emails from concurrent workers?|||Hai message có SQS ID khác nhau cùng mô tả lượt đặt DP-103. Làm sao ngăn worker đồng thời gửi email trùng?', [
     'Using the SQS MessageId as the key|||Dùng MessageId của SQS làm khoá',
-    'A conditional write keyed on the booking id before sending|||Ghi có điều kiện theo mã đặt phòng trước khi gửi',
+    'Claim the booking ID with a conditional write|||Dùng ghi có điều kiện để giữ quyền xử lý ID lượt đặt',
     'A longer visibility timeout|||Visibility timeout dài hơn',
-    'Switching to short polling|||Chuyển sang short polling',
-  ], 1),
+    'Store each receipt handle before sending the email|||Lưu từng receipt handle trước khi gửi email',
+  ], 1, 'EN: The booking ID stays the same across separate messages. An atomic conditional write lets only one worker claim that ID. Handling a crash after claiming needs a separate recovery strategy.|||VI: ID lượt đặt giữ nguyên qua các message khác nhau. Ghi có điều kiện nguyên tử chỉ cho một worker nhận ID đó. Nếu worker sập sau khi nhận, cần cơ chế phục hồi riêng.'),
   Q('On AWS, SNS publishes succeed but the subscribed SQS queue stays empty. Most likely cause?|||Trên AWS, SNS phát thành công nhưng hàng SQS đã đăng ký vẫn rỗng. Nguyên nhân hay gặp nhất?', [
     'SNS needs raw delivery to reach SQS|||SNS cần bật raw delivery mới tới được SQS',
-    'The queue policy does not allow sns.amazonaws.com (with the topic as aws:SourceArn)|||Queue policy không cho sns.amazonaws.com (với aws:SourceArn là topic)',
-    'The queue is a standard queue|||Hàng đợi là hàng standard',
-    'Long polling is enabled|||Đang bật long polling',
+    'The queue policy lacks permission for SNS to send messages|||Queue policy thiếu quyền gửi message cho SNS',
+    'The queue uses standard rather than FIFO delivery|||Queue dùng cơ chế giao standard thay vì FIFO',
+    'The consumer configured long polling on the queue|||Consumer cấu hình long polling trên queue',
   ], 1),
-  Q('Without raw message delivery, where is the published payload in the SQS message body?|||Không bật raw message delivery, nội dung đã phát nằm ở đâu trong thân tin SQS?', [
+  Q('Without raw message delivery, where is the published payload in the SQS message body?|||Khi tắt raw message delivery, payload đã publish ở đâu trong body message SQS?', [
     'In MessageAttributes|||Trong MessageAttributes',
-    'As a string in the "Message" field of the SNS JSON envelope|||Là một chuỗi trong trường "Message" của phong bì JSON của SNS',
+    'In the SNS envelope\'s Message field|||Trong trường Message của gói SNS',
     'In the receipt handle|||Trong receipt handle',
-    'It is dropped; only metadata arrives|||Bị bỏ; chỉ siêu dữ liệu tới nơi',
+    'In the SQS envelope\'s message ID field|||Trong trường message ID của gói SQS',
   ], 1),
   Q('Pattern: phong prefix "A" and soNguoi numeric >= 30. Which event matches?|||Mẫu: phong prefix "A" và soNguoi số >= 30. Sự kiện nào khớp?', [
     'B202 with 40 people|||B202 với 40 người',
     'A101 with 30 people|||A101 với 30 người',
     'A102 with 29 people|||A102 với 29 người',
-    'Any event, because put-events returned FailedEntryCount 0|||Mọi sự kiện, vì put-events trả FailedEntryCount 0',
+    'Any event with a room ID starting with A|||Mọi event có ID phòng bắt đầu bằng A',
   ], 1),
   Q('You need "every day at 07:00 Vietnam time". Which is the right tool?|||Bạn cần "07:00 hằng ngày theo giờ Việt Nam". Công cụ nào đúng?', [
     'An EventBridge rule cron, which always uses the local time of the Region|||Luật EventBridge dạng cron, luôn dùng giờ địa phương của Region',
@@ -1353,11 +1353,11 @@ const QUIZ9 = [
     'An SQS message with DelaySeconds = 86400|||Một tin SQS với DelaySeconds = 86400',
     'An SNS topic with a filter policy|||Một topic SNS có filter policy',
   ], 1),
-  Q('An SQS-triggered Lambda processes a batch of 5; one image is corrupt. With ReportBatchItemFailures, what is retried?|||Một Lambda kích hoạt bởi SQS xử lý lô 5 tin; một ảnh bị hỏng. Có ReportBatchItemFailures thì cái gì được thử lại?', [
+  Q('A Lambda returns one failed ID in batchItemFailures for a batch of five with ReportBatchItemFailures enabled. What is retried?|||Lambda trả một ID lỗi trong batchItemFailures cho batch năm message khi bật ReportBatchItemFailures. Phần nào được thử lại?', [
     'The whole batch of 5|||Cả lô 5 tin',
-    'Only the message the function reported in batchItemFailures|||Chỉ tin mà hàm báo trong batchItemFailures',
+    'Only the reported message|||Chỉ message được báo lỗi',
     'Nothing; failed messages are deleted|||Không gì cả; tin lỗi bị xoá',
-    'The S3 object is uploaded again|||Object S3 được tải lên lại',
+    'Only the original S3 upload that triggered the batch|||Chỉ lượt upload S3 đã kích hoạt batch',
   ], 1),
 ];
 

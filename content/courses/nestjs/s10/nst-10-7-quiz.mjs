@@ -43,9 +43,9 @@ export default {
       {
         question: 'A gateway handler throws new Error("db down"). The client called await socket.emitWithAck("loi", x) with no timeout. What does the client get?|||Handler của gateway ném new Error("db down"). Client gọi await socket.emitWithAck("loi", x) không đặt timeout. Client nhận gì?',
         options: [
-          'An ack containing { error: "db down" }|||Một ack chứa { error: "db down" }',
-          'An ack containing { status: "error", message: "Internal server error" }|||Một ack chứa { status: "error", message: "Internal server error" }',
-          'An "exception" event with "Internal server error" — and the awaited ack never arrives, so the await hangs|||Sự kiện "exception" mang "Internal server error" — còn ack không bao giờ tới, nên await treo mãi',
+          'An ack with the original database error|||Ack kèm lỗi database ban đầu',
+          'An ack with a generic internal error|||Ack kèm lỗi nội bộ chung',
+          'An exception event but no ack|||Event exception nhưng không có ack',
           'The socket is disconnected by the server|||Server ngắt socket',
         ],
         correctIndex: 2, points: 1,
@@ -54,8 +54,8 @@ export default {
       {
         question: 'A 4-developer team wants to move the rooms module into a TCP microservice "for clean architecture". Measured on one machine: 0.3 µs per call in process, 57–107 µs p50 over localhost TCP. What is the best advice?|||Đội 4 người muốn chuyển module phòng thành microservice TCP "cho kiến trúc sạch". Đo trên một máy: 0,3 µs mỗi lời gọi trong tiến trình, p50 57–107 µs qua TCP localhost. Lời khuyên tốt nhất?',
         options: [
-          'Keep it a module that exports only an abstract contract; split later by swapping one provider if a measured need appears|||Giữ là module chỉ export một hợp đồng trừu tượng; tách sau bằng cách đổi một provider nếu xuất hiện nhu cầu đo được',
-          'Split now — 100 µs is negligible, so there is no cost|||Tách ngay — 100 µs không đáng kể nên chẳng tốn gì',
+          'Keep the module behind an abstract contract for now|||Tạm giữ module sau hợp đồng trừu tượng',
+          'Split now because localhost networking adds no cost|||Tách ngay vì mạng localhost không phát sinh chi phí',
           'Split, but use Redis transport so two replicas share the load|||Tách, nhưng dùng transport Redis để hai bản chia tải',
           'Merge rooms into the bookings module so there is no boundary to maintain|||Gộp phòng vào module đặt lịch để khỏi phải giữ ranh giới',
         ],
@@ -68,7 +68,7 @@ export default {
           'connect_error — class-level guards run on the handshake|||connect_error — guard gắn ở lớp chạy lúc bắt tay',
           'It connects but receives nothing until it sends a valid message|||Nối được nhưng không nhận gì cho tới khi gửi một tin hợp lệ',
           'It connects, then is disconnected by the guard after the first broadcast|||Nối được, rồi bị guard ngắt sau tin phát đầu tiên',
-          'It connects and receives all three broadcasts; only its own messages are rejected|||Nối được và nhận đủ ba tin phát; chỉ tin nó gửi đi mới bị chặn',
+          'It connects and receives all three broadcasts|||Client kết nối và nhận đủ ba broadcast',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 10.2, section 1 (b102g): "đã nhận 3 thông báo phát cho mọi người", then exception "Chưa đăng nhập" for its message. Guards run per message, never on connect.|||VI: Bài 10.2, mục 1 (b102g): "đã nhận 3 thông báo phát cho mọi người", rồi exception "Chưa đăng nhập" cho tin nó gửi. Guard chạy theo từng tin, không bao giờ lúc kết nối.',
@@ -77,9 +77,9 @@ export default {
         question: 'JWT verification plus a 100 ms "is the account locked?" DB lookup runs inside handleConnection; on failure it calls client.disconnect(true). The server broadcasts every 5 ms. A locked user with a valid token connects. What happens?|||Kiểm JWT cộng 100 ms tra DB "tài khoản bị khoá chưa?" chạy trong handleConnection; sai thì gọi client.disconnect(true). Server phát tin mỗi 5 ms. Một người bị khoá nhưng token còn hợp lệ nối vào. Chuyện gì xảy ra?',
         options: [
           'connect_error immediately, nothing received|||connect_error ngay, không nhận gì',
-          'The client sees connect, receives broadcasts for about 100 ms (21 in the lab), then is disconnected|||Client thấy connect, nhận tin phát khoảng 100 ms (21 tin trong lab), rồi bị ngắt',
-          'The client is connected but Socket.IO buffers broadcasts until handleConnection returns|||Client đã nối nhưng Socket.IO giữ tin phát lại cho tới khi handleConnection xong',
-          'The server crashes because disconnect is called inside a lifecycle hook|||Server sập vì disconnect được gọi trong lifecycle hook',
+          'It receives broadcasts before disconnection|||Client nhận broadcast trước khi bị ngắt',
+          'It connects but broadcasts wait for the account check|||Client kết nối nhưng broadcast chờ kiểm tra tài khoản',
+          'It connects but receives no messages until the check ends|||Client kết nối nhưng không nhận tin đến khi kiểm tra xong',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: Lesson 10.2, section 2: "SV 9 bị khoá nhận 21". server.use() in afterInit runs before acceptance ⇒ connect_error, 0 messages.|||VI: Bài 10.2, mục 2: "SV 9 bị khoá nhận 21". server.use() trong afterInit chạy trước khi nhận ⇒ connect_error, 0 tin.',
@@ -87,8 +87,8 @@ export default {
       {
         question: 'A gateway has cors: { origin: ["http://localhost:5173"] } and nothing else about origins. A client sends Origin: http://evil.example with transports: ["websocket"]. Result?|||Gateway có cors: { origin: ["http://localhost:5173"] } và không gì khác về origin. Một client gửi Origin: http://evil.example với transports: ["websocket"]. Kết quả?',
         options: [
-          'Rejected with a CORS error during the upgrade|||Bị từ chối với lỗi CORS lúc nâng cấp kết nối',
-          'It connects — CORS does not apply to the websocket transport; allowRequest must check Origin|||Nối được — CORS không áp cho transport websocket; phải kiểm Origin trong allowRequest',
+          'The CORS policy blocks the WebSocket upgrade|||CORS chặn bước nâng cấp lên WebSocket',
+          'The connection succeeds because CORS covers polling|||Kết nối thành công vì CORS áp dụng cho polling',
           'It connects, but the server drops every message from it|||Nối được, nhưng server bỏ mọi tin từ nó',
           'Rejected only if the client also sends cookies|||Chỉ bị từ chối nếu client gửi kèm cookie',
         ],
@@ -98,9 +98,9 @@ export default {
       {
         question: 'Two app instances, default IoAdapter. SV 7 (instance 1) and the admin (instance 2) both joined room lich:1. An HTTP request on instance 1 calls server.to("lich:1").emit(...). What happens?|||Hai bản ứng dụng, IoAdapter mặc định. SV 7 (bản 1) và admin (bản 2) đều đã vào phòng lich:1. Một request HTTP ở bản 1 gọi server.to("lich:1").emit(...). Chuyện gì xảy ra?',
         options: [
-          'SV 7 receives it; the admin receives nothing, and no error is logged anywhere|||SV 7 nhận; admin không nhận gì, và không nơi nào ghi lỗi',
+          'Only the client on instance 1 receives it|||Chỉ client trên instance 1 nhận được',
           'Both receive it — rooms are stored in the socket handshake|||Cả hai nhận — room lưu trong handshake của socket',
-          'Instance 1 throws "room has members on another node"|||Bản 1 ném "room has members on another node"',
+          'The server rejects a room spanning two instances|||Server từ chối room trải trên hai instance',
           'Nobody receives it until sticky sessions are enabled|||Không ai nhận cho tới khi bật sticky session',
         ],
         correctIndex: 0, points: 1,
@@ -111,8 +111,8 @@ export default {
         options: [
           'Handles it; the reply is discarded|||Xử lý; câu trả lời bị bỏ',
           'Handles it twice because the client retries|||Xử lý hai lần vì client thử lại',
-          'Logs "no subscriber" and ignores it|||Ghi "no subscriber" rồi bỏ qua',
-          'Nothing — send() returns a cold Observable; no message is sent until someone subscribes|||Không gì cả — send() trả Observable lạnh; chưa ai subscribe thì không có message nào được gửi',
+          'The server receives the request but drops the reply|||Server nhận request nhưng bỏ phản hồi',
+          'No message is sent until someone subscribes|||Không gửi message đến khi có người subscribe',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 10.3, section 1: /phong-quen/L2 returned daGoi:true but the service log has no "phong.lay L2". emit() by contrast is hot: lich.da-duyet 7 ran.|||VI: Bài 10.3, mục 1: /phong-quen/L2 trả daGoi:true nhưng log dịch vụ không có "phong.lay L2". Ngược lại emit() là nóng: lich.da-duyet 7 có chạy.',
@@ -120,10 +120,10 @@ export default {
       {
         question: 'A room service uses Transport.REDIS and runs as two replicas. The API calls send("phong.lay", "L1") once. How many times does the handler run?|||Dịch vụ phòng dùng Transport.REDIS và chạy hai bản. API gọi send("phong.lay", "L1") một lần. Handler chạy mấy lần?',
         options: [
-          'Once — Redis load-balances between subscribers|||Một — Redis chia tải giữa các subscriber',
-          'Once on each replica in turn (round robin)|||Mỗi lần một bản, luân phiên',
-          'Twice — both replicas receive every message; the client takes the first reply|||Hai — cả hai bản nhận mọi message; client lấy câu trả lời đầu',
-          'Zero — the second replica fails with EADDRINUSE|||Không lần nào — bản thứ hai lỗi EADDRINUSE',
+          'Once, on a single selected replica|||Một lần trên replica được chọn',
+          'Once, on the next replica in round-robin order|||Một lần trên replica kế theo vòng luân phiên',
+          'Twice, once on each subscribed replica|||Hai lần, mỗi replica đã subscribe một lần',
+          'Zero times because the second replica cannot bind|||Không lần nào vì replica thứ hai không bind được',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: Lesson 10.3, section 5: both logs show "phong.lay L1" and "lich.da-duyet 7". EADDRINUSE is the TCP case. For competing consumers use NATS queue groups, RabbitMQ or Kafka.|||VI: Bài 10.3, mục 5: cả hai log đều có "phong.lay L1" và "lich.da-duyet 7". EADDRINUSE là ca TCP. Muốn consumer cạnh tranh thì dùng nhóm queue của NATS, RabbitMQ hoặc Kafka.',
@@ -132,9 +132,9 @@ export default {
         question: 'A hybrid app calls app.useGlobalPipes(new ValidationPipe({ transform: true })) and app.connectMicroservice(T) with default options. A message handler receives { soCho: "3" } for a DTO with @IsInt(). What happens?|||Ứng dụng lai gọi app.useGlobalPipes(new ValidationPipe({ transform: true })) và app.connectMicroservice(T) với tuỳ chọn mặc định. Handler message nhận { soCho: "3" } cho DTO có @IsInt(). Chuyện gì xảy ra?',
         options: [
           'Rejected with a 400-style RpcException|||Bị từ chối bằng RpcException kiểu 400',
-          'Accepted as the string "3" — global pipes do not apply to microservice handlers unless inheritAppConfig: true|||Được nhận dưới dạng chuỗi "3" — pipe toàn cục không áp cho handler microservice trừ khi inheritAppConfig: true',
+          'Accepted as the string "3"|||Chấp nhận dưới dạng chuỗi "3"',
           'Converted to the number 3 by transform|||Được transform đổi thành số 3',
-          'The app refuses to start: global pipes conflict with microservices|||Ứng dụng không chịu khởi động: pipe toàn cục xung đột với microservice',
+          'Rejected because the service requires a global pipe|||Từ chối vì service yêu cầu global pipe',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: Lesson 10.3, section 6: {"daGiu":"3","kieu":"string"} without inheritAppConfig; with it, every message passed the global pipe (and its HTTP exception became "Internal server error").|||VI: Bài 10.3, mục 6: {"daGiu":"3","kieu":"string"} khi không có inheritAppConfig; có nó thì mọi message qua pipe toàn cục (và exception HTTP của pipe thành "Internal server error").',
@@ -142,8 +142,8 @@ export default {
       {
         question: 'An app registers JwtAuthGuard (written for HTTP: reads req.headers.authorization) with APP_GUARD, then adds a gateway that authenticates in handshake middleware. A logged-in socket sends watch-room. What happens?|||Ứng dụng đăng ký JwtAuthGuard (viết cho HTTP: đọc req.headers.authorization) bằng APP_GUARD, rồi thêm một gateway xác thực ở middleware bắt tay. Một socket đã đăng nhập gửi watch-room. Chuyện gì xảy ra?',
         options: [
-          'The global guard also runs for the WebSocket handler, crashes on undefined headers, and the client gets "Internal server error" with no ack — fix with ctx.getType() !== "http"|||Guard toàn cục cũng chạy cho handler WebSocket, sập vì headers undefined, client nhận "Internal server error" và không có ack — sửa bằng ctx.getType() !== "http"',
-          'Nothing special — APP_GUARD applies to controllers only|||Không có gì đặc biệt — APP_GUARD chỉ áp cho controller',
+          'The global guard fails when it reads the missing HTTP headers|||Global guard lỗi khi đọc header HTTP không tồn tại',
+          'The guard skips the socket because it only protects HTTP|||Guard bỏ qua socket vì chỉ bảo vệ HTTP',
           'The guard reads the token from handshake.auth automatically|||Guard tự đọc token từ handshake.auth',
           'Nest refuses to start: an HTTP guard cannot be global when a gateway exists|||Nest không khởi động: guard HTTP không được toàn cục khi có gateway',
         ],

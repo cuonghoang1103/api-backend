@@ -54,10 +54,10 @@ export default {
         explanation: 'EN: Lesson 6.1, experiment 1: "ba service dùng chung một PrismaService? false" and 15 connections; with one global PrismaModule: true and 5.|||VI: Bài 6.1, thí nghiệm 1: "ba service dùng chung một PrismaService? false" và 15 kết nối; với một PrismaModule global: true và 5.',
       },
       {
-        question: 'DATABASE_URL points to a port with no database. PrismaService has NO onModuleInit. What happens?|||DATABASE_URL trỏ vào một cổng không có DB. PrismaService KHÔNG có onModuleInit. Chuyện gì xảy ra?',
+        question: 'PrismaService has no onModuleInit and the database port is closed. What happens on startup and the first query in the lesson?|||PrismaService không có onModuleInit và cổng database đóng. Trong bài, lúc khởi động và truy vấn đầu xảy ra gì?',
         options: [
           'The app refuses to start and exits with code 1|||Ứng dụng từ chối khởi động và thoát mã 1',
-          'The app starts and listens; the first request gets 500 (P1001)|||Ứng dụng khởi động và nghe cổng; request đầu tiên nhận 500 (P1001)',
+          'The app starts, then the first query fails with P1001|||Ứng dụng khởi động rồi truy vấn đầu lỗi P1001',
           'Prisma retries forever and the app never listens|||Prisma thử lại mãi và ứng dụng không bao giờ nghe cổng',
           'The first request gets 503 Service Unavailable automatically|||Request đầu tự động nhận 503 Service Unavailable',
         ],
@@ -68,8 +68,8 @@ export default {
         question: 'Prisma 7: you run "prisma migrate dev --name init" successfully. What is still missing before the app can import the client?|||Prisma 7: bạn chạy "prisma migrate dev --name init" thành công. Còn thiếu gì trước khi ứng dụng import được client?',
         options: [
           'Nothing — migrate dev also generates the client|||Không thiếu gì — migrate dev sinh luôn client',
-          'Running prisma db push|||Chạy prisma db push',
-          'Running prisma generate — migrate dev no longer does it|||Chạy prisma generate — migrate dev không còn làm việc này',
+          'Running prisma db push to sync the schema|||Chạy prisma db push để đồng bộ schema',
+          'Running prisma generate|||Chạy prisma generate',
           'Downloading the query engine binary|||Tải tệp nhị phân query engine',
         ],
         correctIndex: 2, points: 1,
@@ -80,8 +80,8 @@ export default {
         options: [
           'Nothing — everything rolled back|||Không có gì — mọi thứ đã rollback',
           'The booking and the notify row|||Booking và dòng notify',
-          'Only the booking|||Chỉ booking',
-          'Only the notify row — for a booking that does not exist|||Chỉ dòng notify — cho một booking không tồn tại',
+          'Only the booking and audit rows|||Chỉ dòng đặt lịch và audit',
+          'Only the notification row written separately|||Chỉ dòng thông báo ghi riêng',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 6.2, run cls-ro-ri: "Booking 0 hàng · AuditLog [{"action":"NOTIFY","detail":"đã gửi email cho booking #1"}]" — the direct PrismaService write ran on another connection and committed.|||VI: Bài 6.2, lần chạy cls-ro-ri: "Booking 0 hàng · AuditLog [{"action":"NOTIFY","detail":"đã gửi email cho booking #1"}]" — lệnh ghi qua PrismaService trực tiếp chạy trên kết nối khác và đã commit.',
@@ -89,21 +89,21 @@ export default {
       {
         question: 'Inside prisma.$transaction you insert a row, call an email API that takes 6 s, then insert another row. Defaults unchanged. Result?|||Trong prisma.$transaction bạn chèn một dòng, gọi API email mất 6 s, rồi chèn dòng nữa. Giữ mặc định. Kết quả?',
         options: [
-          'P2028 after ~6 s, both rows rolled back — but the email was already sent|||P2028 sau ~6 s, cả hai dòng rollback — nhưng email đã gửi đi rồi',
+          'Both database writes roll back but the email was already sent|||Cả hai thao tác ghi rollback nhưng email đã được gửi',
           'Both rows committed; transactions have no timeout|||Cả hai dòng commit; transaction không có timeout',
           'The first row is committed, the second fails|||Dòng đầu commit, dòng sau hỏng',
-          'The email call is automatically cancelled at 5 s|||Lời gọi email tự bị huỷ ở giây thứ 5',
+          'The email call is cancelled when the transaction expires|||Lời gọi email bị huỷ khi transaction hết hạn',
         ],
         correctIndex: 0, points: 1,
         explanation: 'EN: Lesson 6.2: "[6.0 s] lỗi P2028 … The timeout for this transaction was 5000 ms, however 6033 ms passed"; the table was empty afterwards. External side effects do not roll back.|||VI: Bài 6.2: "[6.0 s] lỗi P2028 … The timeout for this transaction was 5000 ms, however 6033 ms passed"; sau đó bảng trống. Tác dụng bên ngoài không rollback được.',
       },
       {
-        question: 'TypeORM with synchronize: true. Rooms have floor = 3 and 2. You change @Column floor from integer to smallint and restart. What happens?|||TypeORM với synchronize: true. Các phòng có floor = 3 và 2. Bạn đổi @Column floor từ integer sang smallint rồi khởi động lại. Chuyện gì xảy ra?',
+        question: 'In the lesson\'s TypeORM test with synchronize: true, floor changes from integer to smallint. What happens to values 3 and 2 on restart?|||Trong phép thử TypeORM của bài với synchronize: true, floor đổi từ integer sang smallint. Khi khởi động lại, giá trị 3 và 2 thế nào?',
         options: [
           'ALTER COLUMN TYPE smallint; data kept|||ALTER COLUMN TYPE smallint; dữ liệu giữ nguyên',
           'Startup fails with a schema mismatch error|||Khởi động hỏng vì lỗi lệch lược đồ',
           'Nothing; synchronize only creates new tables|||Không có gì; synchronize chỉ tạo bảng mới',
-          'DROP COLUMN then ADD COLUMN; floors become 0 and 0, no warning|||DROP COLUMN rồi ADD COLUMN; tầng thành 0 và 0, không cảnh báo',
+          'The column is rebuilt and both values become 0|||Cột được tạo lại và cả hai giá trị thành 0',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 6.3: "ALTER TABLE "rooms" DROP COLUMN "floor"", "ADD "floor" smallint NOT NULL DEFAULT \'0\'", rooms printed with floor 0. A rename (only { name }) was kept as RENAME.|||VI: Bài 6.3: "ALTER TABLE "rooms" DROP COLUMN "floor"", "ADD "floor" smallint NOT NULL DEFAULT \'0\'", phòng in ra floor 0. Chỉ đổi tên ({ name }) thì TypeORM 1.1 dùng RENAME, giữ dữ liệu.',
@@ -111,8 +111,8 @@ export default {
       {
         question: 'A global filter returns { error: e.message } with status 500. A client creates a room with an existing code. What does the client learn?|||Một filter toàn cục trả { error: e.message } với mã 500. Client tạo phòng với mã đã có. Client biết được gì?',
         options: [
-          'Only "Internal server error"|||Chỉ "Internal server error"',
-          'The ORM call and the constraint name Room_code_key — internals an attacker can use|||Lời gọi ORM và tên ràng buộc Room_code_key — nội tình kẻ tấn công dùng được',
+          'A generic 500 message with no internal details|||Thông báo 500 chung không có chi tiết nội bộ',
+          'The ORM call and constraint name Room_code_key|||Lời gọi ORM và tên constraint Room_code_key',
           'A clean 409 with code UNIQUE_VIOLATION|||Một 409 sạch với code UNIQUE_VIOLATION',
           'The full SQL statement with parameter values|||Toàn bộ câu SQL kèm giá trị tham số',
         ],
@@ -120,12 +120,12 @@ export default {
         explanation: 'EN: Lesson 6.4, run ngay-tho: "POST /rooms → 500 {"error":"\\nInvalid `prisma.room.create()` invocation: … Unique constraint failed on the constraint: `Room_code_key`"}" — OWASP API8 verbose errors.|||VI: Bài 6.4, lần ngay-tho: "POST /rooms → 500 {"error":"\\nInvalid `prisma.room.create()` invocation: … Unique constraint failed on the constraint: `Room_code_key`"}" — thông báo lỗi chi tiết của OWASP API8.',
       },
       {
-        question: 'Check-then-insert wrapped in prisma.$transaction (Read Committed, pool 10). 50 truly concurrent requests for the same slot. How many bookings end up in the table?|||Kiểm-rồi-chèn bọc trong prisma.$transaction (Read Committed, pool 10). 50 request thật sự đồng thời cho cùng một khung giờ. Cuối cùng bảng có bao nhiêu booking?',
+        question: 'In the lesson\'s Read Committed trial with pool size 10, 50 requests check then insert the same slot. How many bookings remained?|||Trong phép thử Read Committed của bài với pool 10, 50 request cùng kiểm tra rồi insert một khung giờ. Còn bao nhiêu lượt đặt?',
         options: [
-          '1 — the transaction makes the check atomic|||1 — transaction làm lần kiểm thành nguyên tử',
-          '50|||50',
-          '10 — one per concurrent transaction, the pool size|||10 — mỗi transaction đồng thời một bản, bằng cỡ pool',
-          '0 — all transactions deadlock|||0 — mọi transaction đều deadlock',
+          '1 booking|||1 lượt đặt',
+          '50 bookings|||50 lượt đặt',
+          '10 bookings|||10 lượt đặt',
+          '0 bookings|||0 lượt đặt',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: Lesson 6.5: CACH=tx gave {"201":10,"409":40} three times out of three. Without a transaction: 49. With the exclusion constraint: 1.|||VI: Bài 6.5: CACH=tx ra {"201":10,"409":40} cả ba lần. Không transaction: 49. Có exclusion constraint: 1.',
@@ -133,21 +133,21 @@ export default {
       {
         question: 'Exclusion constraint EXCLUDE USING gist (roomId WITH =, tstzrange(start, "end", \'[)\') WITH &&). Booking A is 7:30–9:30. Which new booking for the same room is accepted?|||Exclusion constraint EXCLUDE USING gist (roomId WITH =, tstzrange(start, "end", \'[)\') WITH &&). Booking A là 7:30–9:30. Booking mới nào cho cùng phòng được chấp nhận?',
         options: [
-          '9:30–11:00 — half-open ranges touch but do not overlap|||9:30–11:00 — khoảng nửa mở chạm nhau nhưng không giao',
+          '9:30–11:00',
           '9:00–10:00|||9:00–10:00',
           '7:00–7:31|||7:00–7:31',
-          'None until A is deleted|||Không cái nào cho tới khi xoá A',
+          '7:30–9:30',
         ],
         correctIndex: 0, points: 1,
         explanation: 'EN: Lab 6.6: "chạm mép không phải trùng: 9:30 kết thúc, 9:30 bắt đầu ⇒ 201" passes; with \'[]\' the same test fails "expected 201, got 409". A REJECTED booking also frees the slot (WHERE status <> \'REJECTED\').|||VI: Lab 6.6: test "chạm mép không phải trùng: 9:30 kết thúc, 9:30 bắt đầu ⇒ 201" xanh; đổi thành \'[]\' thì cùng test đó đỏ "expected 201, got 409". Booking REJECTED cũng nhả khung giờ (WHERE status <> \'REJECTED\').',
       },
       {
-        question: 'A catch-all @Catch() filter handles booking conflicts and does "throw e" for every other error (e.g. a ConflictException from a service). What does the client get for that ConflictException?|||Một filter @Catch() bắt-tất-cả xử lý xung đột booking và "throw e" với mọi lỗi khác (ví dụ ConflictException từ service). Client nhận gì cho ConflictException đó?',
+        question: 'In the lesson\'s Express development setup, a catch-all filter rethrows a ConflictException. What reaches the client?|||Trong môi trường dev Express của bài, filter bắt mọi lỗi rồi ném lại ConflictException. Client nhận gì?',
         options: [
           'The normal Nest JSON body — the next filter handles it|||Thân JSON bình thường của Nest — filter tiếp theo xử lý',
           'A 500 Internal server error JSON|||Một JSON 500 Internal server error',
           'The request hangs until timeout|||Request treo tới khi hết giờ',
-          'An Express HTML error page with the stack trace and file paths|||Trang lỗi HTML của Express kèm stack trace và đường dẫn tệp',
+          'An Express HTML error page with a stack trace|||Trang lỗi HTML của Express kèm stack trace',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lab 6.6: "BODY text/html … <pre>ConflictException: Conflict Exception<br> at BookingsService.doiTrangThai (/home/sv/app/src/lab66/bookings.ts:27:28)". Fix: extend BaseExceptionFilter and call super.catch().|||VI: Lab 6.6: "BODY text/html … <pre>ConflictException: Conflict Exception<br> at BookingsService.doiTrangThai (/home/sv/app/src/lab66/bookings.ts:27:28)". Sửa: kế thừa BaseExceptionFilter và gọi super.catch().',

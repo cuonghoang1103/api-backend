@@ -1772,50 +1772,50 @@ const Q = (question, options, correctIndex, explanation) => ({ question, options
 const QUIZ2 = [
   Q('In the console you see a folder "uploads/" in a bucket. What is it really?|||Trên console bạn thấy thư mục "uploads/" trong bucket. Thực chất nó là gì?', [
     'A directory object that holds its children|||Một đối tượng thư mục chứa các con',
-    'A common prefix of flat keys, grouped by the "/" delimiter|||Tiền tố chung của các key phẳng, gom theo dấu phân cách "/"',
+    'A shared prefix of the objects\' flat keys|||Tiền tố chung trong key phẳng của object',
     'A separate bucket linked to the parent|||Một bucket riêng gắn với bucket cha',
-    'An EFS mount point|||Một điểm gắn EFS',
+    'An access point mapped to the bucket root|||Access point trỏ tới gốc bucket',
   ], 1),
   Q('A 20 MB file uploaded with the CLI has an ETag ending in "-3". Why?|||Tệp 20 MB tải bằng CLI có ETag đuôi "-3". Vì sao?', [
     'The object has three versions|||Object có ba phiên bản',
-    'It was a multipart upload in three parts, so the ETag is not the MD5 of the file|||Nó được tải multipart ba phần, nên ETag không phải MD5 của tệp',
-    'The upload was retried three times|||Lượt tải được thử lại ba lần',
+    'The CLI uploaded three parts|||CLI upload thành ba phần',
+    'The CLI retried the same upload three times|||CLI thử lại cùng lượt upload ba lần',
     'It is stored in three AZs|||Nó được lưu ở ba AZ',
-  ], 1),
-  Q('Your Node.js code works with AWS S3. What must change to use Cloudflare R2?|||Mã Node.js của bạn chạy với AWS S3. Cần đổi gì để dùng Cloudflare R2?', [
+  ], 1, 'EN: In the lesson, the CLI used a multipart upload. The suffix counts the three parts, so the ETag differs from the MD5 of the whole file.|||VI: Trong bài, CLI dùng multipart upload. Hậu tố đếm ba phần nên ETag khác MD5 của toàn bộ file.'),
+  Q('For the lesson\'s S3-compatible PutObject example in Node.js, what changes when switching to R2?|||Với ví dụ PutObject tương thích S3 trong Node.js của bài, khi chuyển sang R2 cần đổi gì?', [
     'Rewrite it with the Cloudflare SDK|||Viết lại bằng SDK của Cloudflare',
-    'Only the client config: endpoint, region (auto) and credentials|||Chỉ cấu hình client: endpoint, region (auto) và khoá',
-    'Switch from SigV4 to OAuth|||Chuyển từ SigV4 sang OAuth',
+    'The endpoint, region and credentials|||Endpoint, region và thông tin xác thực',
+    'The signing protocol from SigV4 to OAuth|||Giao thức ký từ SigV4 sang OAuth',
     'Nothing; R2 reads AWS credentials directly|||Không gì cả; R2 đọc thẳng khoá AWS',
   ], 1),
-  Q('A bucket policy allows s3:GetObject to Principal * on uploads/*, but anonymous requests still get 403. Most likely cause?|||Bucket policy cho Principal * quyền s3:GetObject trên uploads/*, nhưng yêu cầu ẩn danh vẫn 403. Khả năng cao nhất?', [
-    'Block Public Access (RestrictPublicBuckets / BlockPublicPolicy) is on|||Block Public Access (RestrictPublicBuckets / BlockPublicPolicy) đang bật',
-    'The objects are encrypted with SSE-S3|||Object được mã hoá SSE-S3',
-    'Versioning is enabled|||Đã bật versioning',
-    'CORS is not configured|||Chưa cấu hình CORS',
-  ], 0),
-  Q('A teammate grants Principal * the actions s3:GetObject and s3:ListBucket on the bucket and bucket/*. What is the worst consequence?|||Một đồng đội cấp cho Principal * quyền s3:GetObject và s3:ListBucket trên bucket và bucket/*. Hậu quả tệ nhất?', [
-    'Strangers can upload files|||Người lạ tải tệp lên được',
-    'Strangers can list every key and download any object, including secrets|||Người lạ liệt kê được mọi key và tải mọi object, kể cả bí mật',
-    'The bucket gets deleted|||Bucket bị xoá',
-    'Only the console shows a warning|||Chỉ là console hiện cảnh báo',
+  Q('An existing public bucket policy allows s3:GetObject on uploads/*. Which setting can still block anonymous reads via curl?|||Bucket policy công khai đã có cho phép s3:GetObject trên uploads/*. Thiết lập nào vẫn có thể chặn đọc ẩn danh bằng curl?', [
+    'RestrictPublicBuckets is enabled|||Đã bật RestrictPublicBuckets',
+    'The bucket uses SSE-S3 encryption|||Bucket dùng mã hoá SSE-S3',
+    'The bucket has versioning enabled|||Bucket đã bật versioning',
+    'The bucket has no CORS rule for the site|||Bucket thiếu rule CORS cho site',
+  ], 0, 'EN: RestrictPublicBuckets can limit access even with an existing public policy. BlockPublicPolicy instead rejects attempts to install a public policy.|||VI: RestrictPublicBuckets có thể hạn chế truy cập dù đã có policy công khai. BlockPublicPolicy chặn thao tác đặt policy công khai.'),
+  Q('With Block Public Access off and no other restrictions, what does granting Principal * s3:GetObject and s3:ListBucket on the bucket and bucket/* allow?|||Khi tắt Block Public Access và không có hạn chế khác, cấp cho Principal * quyền s3:GetObject và s3:ListBucket trên bucket và bucket/* cho phép làm gì?', [
+    'Anyone can overwrite an existing object|||Ai cũng có thể ghi đè object có sẵn',
+    'Anyone can list keys and read objects|||Ai cũng có thể liệt kê key và đọc object',
+    'Anyone can delete the bucket and its contents|||Ai cũng có thể xoá bucket và nội dung',
+    'Anyone can change the bucket\'s access policy|||Ai cũng có thể sửa policy truy cập bucket',
   ], 1),
   Q('Presigned URLs signed by an ECS task role stop working after about an hour, although expiresIn is 24 hours. Why?|||URL ký sẵn do task role ECS ký hỏng sau khoảng một giờ dù expiresIn là 24 giờ. Vì sao?', [
-    'S3 caps every URL at one hour|||S3 giới hạn mọi URL ở một giờ',
-    'A URL cannot outlive the temporary credentials that signed it|||URL không sống lâu hơn khoá tạm đã ký nó',
-    'CORS expired|||CORS hết hạn',
+    'S3 limits all presigned URLs to one hour|||S3 giới hạn mọi presigned URL trong một giờ',
+    'The signing credentials expired first|||Thông tin xác thực dùng để ký hết hạn trước',
+    'The browser cached the CORS response for an hour|||Trình duyệt cache phản hồi CORS một giờ',
     'The object moved to Glacier|||Object đã chuyển sang Glacier',
   ], 1),
-  Q('How do you stop a presigned PUT from storing text/html on your media domain?|||Làm sao để PUT ký sẵn không lưu được text/html lên tên miền media của bạn?', [
-    'Set ContentType in the command only|||Chỉ đặt ContentType trong lệnh',
-    'Include content-type in the signed headers so another type breaks the signature|||Đưa content-type vào header được ký để loại khác làm hỏng chữ ký',
-    'Add a CORS rule|||Thêm luật CORS',
-    'Enable SSE-KMS|||Bật SSE-KMS',
-  ], 1),
+  Q('How do you bind a presigned PUT to the declared Content-Type image/jpeg?|||Làm sao ràng buộc presigned PUT với Content-Type đã khai báo là image/jpeg?', [
+    'Set the type only in the browser\'s file picker|||Chỉ đặt loại file trong hộp chọn file của trình duyệt',
+    'Include content-type in the signed headers|||Đưa content-type vào các header được ký',
+    'Add image/jpeg to the bucket\'s CORS origins|||Thêm image/jpeg vào danh sách origin CORS của bucket',
+    'Set the bucket\'s default encryption to SSE-KMS|||Đặt mã hoá mặc định của bucket thành SSE-KMS',
+  ], 1, 'EN: Including the content-type header in the signature makes a changed header fail verification. Inspect the stored bytes separately to verify the actual file format.|||VI: Đưa header content-type vào chữ ký khiến header bị đổi không qua xác minh. Cần kiểm tra riêng nội dung file đã lưu để xác nhận định dạng thật.'),
   Q('In a versioned bucket you run "aws s3 rm s3://b/noi-quy.txt". What happens?|||Trong bucket có versioning bạn chạy "aws s3 rm s3://b/noi-quy.txt". Điều gì xảy ra?', [
-    'All versions are deleted permanently|||Mọi phiên bản bị xoá vĩnh viễn',
-    'A delete marker becomes the latest version; older versions stay and can be restored|||Một dấu xoá thành phiên bản mới nhất; phiên bản cũ còn và khôi phục được',
-    'The command fails|||Lệnh thất bại',
+    'S3 permanently deletes every version of the key|||S3 xoá vĩnh viễn mọi phiên bản của key',
+    'S3 adds a delete marker and keeps older versions|||S3 thêm delete marker và giữ phiên bản cũ',
+    'S3 rejects the command without a version ID|||S3 từ chối lệnh nếu thiếu version ID',
     'Only the oldest version is deleted|||Chỉ phiên bản cũ nhất bị xoá',
   ], 1),
   Q('Which lifecycle action prevents paying for parts of uploads that never finished?|||Hành động vòng đời nào tránh trả tiền cho các phần của lượt tải không bao giờ xong?', [
@@ -1824,12 +1824,12 @@ const QUIZ2 = [
     'Transition to GLACIER|||Chuyển sang GLACIER',
     'ExpiredObjectDeleteMarker|||ExpiredObjectDeleteMarker',
   ], 1),
-  Q('An installer script is downloaded nightly from a bucket that your team deleted months ago. What is the risk and the best fix?|||Một script cài đặt được tải mỗi đêm từ một bucket mà nhóm bạn đã xoá vài tháng trước. Rủi ro và cách sửa tốt nhất?', [
-    'No risk: deleted buckets return 404 forever|||Không rủi ro: bucket đã xoá trả 404 mãi mãi',
-    'Anyone can re-create the name and serve code; verify checksums/signatures and use ExpectedBucketOwner|||Ai cũng tạo lại được tên và phát mã; kiểm checksum/chữ ký và dùng ExpectedBucketOwner',
-    'AWS blocks re-creating deleted names|||AWS chặn tạo lại tên đã xoá',
-    'Only a cost risk from failed requests|||Chỉ là rủi ro chi phí từ request lỗi',
-  ], 1),
+  Q('A script fetches an installer from a deleted S3 bucket name. What risk should the team address?|||Script tải bộ cài từ tên bucket S3 đã xoá. Nhóm cần xử lý rủi ro nào?', [
+    'The old owner still pays for every failed download|||Chủ cũ vẫn trả tiền cho mọi lượt tải thất bại',
+    'A new owner may serve a different installer|||Chủ mới có thể phục vụ bộ cài khác',
+    'S3 restores the deleted installer on the next request|||S3 khôi phục bộ cài đã xoá ở request tiếp theo',
+    'The old bucket policy follows the name to a new owner|||Policy cũ theo tên bucket sang chủ mới',
+  ], 1, 'EN: A released name may be reused. Check the expected bucket owner and verify the installer\'s signature or a trusted checksum before running it.|||VI: Tên đã trả lại có thể được dùng lại. Hãy kiểm tra chủ bucket dự kiến và xác minh chữ ký hoặc checksum đáng tin cậy của bộ cài trước khi chạy.'),
 ];
 
 export default {

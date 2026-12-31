@@ -1741,19 +1741,19 @@ ${giai(en ? 'Model answers' : 'Gợi ý trả lời', DAP_PV(en))}
 
 /* ═════════════ 2.8 (slug ide-2-7-quiz) — Kiểm tra ═════════════ */
 const QUIZ2 = [
-  Q('ide-2-1', 'A teammate’s project shows “release version 21 not supported” when building in IntelliJ. pom.xml says java.version 21. What is the right fix?|||Dự án của bạn cùng nhóm báo “release version 21 not supported” khi build trong IntelliJ. pom.xml ghi java.version 21. Cách sửa đúng là gì?', [
+  Q('ide-2-1', 'The project must target Java 21. IntelliJ\'s Maven build reports “release version 21 not supported” with JDK 17. What should you change?|||Dự án phải build cho Java 21. Maven trong IntelliJ báo “release version 21 not supported” khi dùng JDK 17. Cần đổi gì?', [
     'Change java.version to 17 in pom.xml|||Đổi java.version thành 17 trong pom.xml',
-    'Set the Project SDK (or Maven runner JRE) to a JDK 21 or newer|||Đặt Project SDK (hoặc JRE chạy Maven) là JDK 21 trở lên',
-    'Invalidate Caches and restart|||Invalidate Caches rồi khởi động lại',
-    'Delete the .idea folder and reopen|||Xoá thư mục .idea rồi mở lại',
-  ], 1, 'EN: The compiler is older than what the project requires. Change the JDK, not the project (that changes it for the whole team); caches are unrelated.|||VI: Trình biên dịch cũ hơn mức dự án yêu cầu. Đổi JDK, đừng đổi dự án (làm vậy là đổi cho cả nhóm); bộ nhớ đệm không liên quan.'),
+    'Set the Maven runner JRE to JDK 21|||Chọn JDK 21 cho Maven runner JRE',
+    'Set the editor language level to 21|||Đặt language level của editor thành 21',
+    'Set the application run configuration to JDK 21|||Chọn JDK 21 cho cấu hình chạy ứng dụng',
+  ], 1, 'EN: The Maven compiler needs a JDK that supports release 21. The IDE language level alone does not change the JDK used by Maven.|||VI: Compiler của Maven cần JDK hỗ trợ release 21. Chỉ đổi language level trong IDE không đổi JDK Maven đang dùng.'),
   Q('ide-2-2', 'You get a “take-home test” repository from an unknown recruiter. What should IntelliJ do when you open it?|||Bạn nhận repo “bài test làm ở nhà” từ một nhà tuyển dụng lạ. Mở bằng IntelliJ thì nên chọn gì?', [
     'Trust Project, so Maven can download dependencies|||Trust Project để Maven tải thư viện',
-    'Trust Project but do not press Run|||Trust Project nhưng không bấm Run',
-    'Preview in Safe Mode, read the build scripts first|||Preview in Safe Mode, đọc script build trước',
+    'Trust Project and disable automatic test runs|||Chọn Trust Project rồi tắt chạy test tự động',
+    'Preview in Safe Mode and inspect build scripts|||Xem ở Safe Mode rồi đọc script build',
     'Open only the src folder|||Chỉ mở thư mục src',
   ], 2, 'EN: Importing executes build.gradle and Maven plugins before you press Run (lesson 2.1 showed a script running at import). Safe Mode imports nothing.|||VI: Import là chạy build.gradle và plugin Maven trước cả khi bấm Run (bài 2.1 cho thấy script chạy lúc import). Safe Mode không import gì.'),
-  Q('ide-2-3', 'Ctrl+B / ⌘B on repo.findById(id) opens GearRepository, an interface with no body. Which key takes you to the code that actually runs?|||Ctrl+B / ⌘B trên repo.findById(id) mở GearRepository — interface không có thân hàm. Phím nào đưa tới mã thực sự chạy?', [
+  Q('ide-2-3', 'In IntelliJ, Ctrl+B / ⌘B opens a method declaration on an interface. Which shortcut lists implementations?|||Trong IntelliJ, Ctrl+B / ⌘B mở khai báo phương thức trên interface. Phím nào liệt kê các bản triển khai?', [
     'Ctrl+Alt+B / ⌥⌘B (Go to Implementation)|||Ctrl+Alt+B / ⌥⌘B (Go to Implementation)',
     'Ctrl+U / ⌘U (Go to Super Method)|||Ctrl+U / ⌘U (Go to Super Method)',
     'Ctrl+H / ⌃H (Type Hierarchy)|||Ctrl+H / ⌃H (Type Hierarchy)',
@@ -1761,21 +1761,21 @@ const QUIZ2 = [
   ], 0, 'EN: Go to Implementation lists implementing classes/methods; Type Hierarchy shows them too but does not jump to the method.|||VI: Go to Implementation liệt kê lớp/method cài đặt; Type Hierarchy cũng hiện chúng nhưng không nhảy tới method.'),
   Q('ide-2-4', 'Text search for "available()" in gear-mini gives 6 lines; Find Usages on GearService.available gives 2. Why?|||Tìm chữ "available()" trong gear-mini ra 6 dòng; Find Usages trên GearService.available ra 2. Vì sao?', [
     'Find Usages skips test files by default|||Find Usages mặc định bỏ qua file test',
-    'Text search counts comments twice|||Tìm chữ đếm chú thích hai lần',
-    'The index is not finished|||Chỉ mục chưa xong',
-    'Three different methods share the name; Find Usages follows only this one|||Ba method khác nhau trùng tên; Find Usages chỉ theo đúng method này',
-  ], 3, 'EN: Gear.available, GearService.available and GearController.available are different methods. Find Usages resolves the reference; text search cannot.|||VI: Gear.available, GearService.available và GearController.available là ba method khác nhau. Find Usages phân giải tham chiếu; tìm chữ thì không.'),
+    'Text search also counts the declaration and import lines|||Tìm theo chữ tính cả dòng khai báo và dòng import',
+    'Find Usages only searches the currently open module|||Find Usages chỉ tìm trong module đang mở',
+    'Find Usages tracks one of three methods with that name|||Find Usages chỉ theo một trong ba method trùng tên',
+  ], 3, 'EN: A text search sees characters in every matching line. Find Usages follows references to GearService.available specifically, so similarly named methods are excluded.|||VI: Tìm theo chữ trả mọi dòng có chuỗi khớp. Find Usages lần theo tham chiếu tới GearService.available nên bỏ qua các method khác cùng tên.'),
   Q('ide-2-5', 'You add a parameter to borrow() used in 14 places and want the build to stay green during the change. Which refactoring?|||Bạn thêm một tham số cho borrow() đang được gọi ở 14 chỗ và muốn build vẫn xanh trong lúc đổi. Dùng phép refactor nào?', [
-    'Rename (Shift+F6 / ⇧F6)|||Rename (Shift+F6 / ⇧F6)',
-    'Change Signature (Ctrl+F6 / ⌘F6) with a default value|||Change Signature (Ctrl+F6 / ⌘F6) kèm giá trị mặc định',
-    'Extract Parameter on each call site|||Extract Parameter ở từng chỗ gọi',
-    'Find in Files and Replace|||Find in Files rồi Replace',
+    'Use Rename with a new parameter name|||Dùng Rename với tên tham số mới',
+    'Use Change Signature with a default value for the new parameter|||Dùng Change Signature với giá trị mặc định cho tham số mới',
+    'Use Extract Parameter on each of the 14 calls|||Dùng Extract Parameter ở từng chỗ trong 14 lời gọi',
+    'Use Replace in Files on every mention of borrow|||Dùng Replace in Files cho mọi chỗ có chữ borrow',
   ], 1, 'EN: Change Signature updates every call with the default value in one step; then you adjust callers one by one.|||VI: Change Signature cập nhật mọi lời gọi với giá trị mặc định trong một bước; sau đó bạn sửa dần từng chỗ.'),
   Q('ide-2-6', 'What does typing g.available().if then Tab produce?|||Gõ g.available().if rồi Tab thì ra gì?', [
     'if (g.available()) { }|||if (g.available()) { }',
     'boolean available = g.available();|||boolean available = g.available();',
     'if (g == null) { }|||if (g == null) { }',
-    'A live template list|||Danh sách live template',
+    'Show a list of matching live templates|||Hiện danh sách live template khớp',
   ], 0, 'EN: Postfix completion wraps the expression before the dot; .var would create the variable.|||VI: Postfix completion bọc biểu thức đứng trước dấu chấm; .var mới tạo biến.'),
   Q('ide-2-7', 'application-dev.properties sets gear.max-loans=5; the run configuration has -Dspring.profiles.active=dev and environment GEAR_MAX_LOANS=4. What does gear-mini print?|||application-dev.properties đặt gear.max-loans=5; run configuration có -Dspring.profiles.active=dev và biến môi trường GEAR_MAX_LOANS=4. gear-mini in ra gì?', [
     'max-loans=2|||max-loans=2',
@@ -1783,22 +1783,22 @@ const QUIZ2 = [
     'max-loans=4|||max-loans=4',
     'Startup fails: two values for one key|||Khởi động lỗi vì một khoá có hai giá trị',
   ], 2, 'EN: Measured in lesson 2.4: environment variables outrank profile files; only command-line arguments would beat them.|||VI: Đo ở bài 2.4: biến môi trường đứng trên file profile; chỉ tham số dòng lệnh mới thắng nó.'),
-  Q('ide-2-8', 'Coverage shows GearService 13/13 lines and GearController 3/7. What is the most useful conclusion?|||Độ phủ cho thấy GearService 13/13 dòng và GearController 3/7. Kết luận hữu ích nhất là gì?', [
-    'GearService has no bugs|||GearService không còn lỗi',
-    'Coverage is too low; the build should fail|||Độ phủ thấp quá; build phải hỏng',
-    'Delete the untested exception handlers|||Xoá các handler lỗi chưa được test',
-    'The 404/409 error responses are never exercised — write controller tests for them|||Các phản hồi lỗi 404/409 chưa được chạy lần nào — viết test controller cho chúng',
+  Q('ide-2-8', 'Coverage marks the 404 and 409 branches in GearController red. GearService shows 13/13 lines. What should you test next?|||Coverage tô đỏ nhánh 404 và 409 trong GearController. GearService đạt 13/13 dòng. Nên test gì tiếp?', [
+    'Repeat the service tests with a larger dataset|||Chạy lại test service với bộ dữ liệu lớn hơn',
+    'Raise the coverage threshold for the whole build|||Tăng ngưỡng coverage cho toàn bộ bản build',
+    'Add more tests for successful controller responses|||Thêm test cho các phản hồi thành công của controller',
+    'Exercise both error responses|||Gọi thử cả hai nhánh lỗi',
   ], 3, 'EN: Coverage tells you where tests never went, not that covered code is correct.|||VI: Độ phủ chỉ chỗ test chưa đi tới, không chứng minh mã đã phủ là đúng.'),
-  Q('ide-2-9', 'You connect DBeaver/IntelliJ to the shared staging database to check one value. Which setting protects you most from a GitLab-2017-style mistake?|||Bạn nối DBeaver/IntelliJ vào cơ sở dữ liệu staging dùng chung để xem một giá trị. Cài đặt nào bảo vệ bạn nhất khỏi kiểu nhầm như GitLab 2017?', [
-    'Read-only connection with a warning colour (and manual commit)|||Kết nối chỉ đọc có màu cảnh báo (và commit thủ công)',
-    'Auto-commit on, so nothing is left half-done|||Bật auto-commit để không có gì làm dở',
-    'Use the application’s own database account|||Dùng tài khoản cơ sở dữ liệu của ứng dụng',
-    'Save the password in the shared project settings|||Lưu mật khẩu trong cài đặt dự án dùng chung',
+  Q('ide-2-9', 'You only need to read a value from a shared staging database. Which account setting best prevents accidental writes?|||Bạn chỉ cần đọc một giá trị từ database staging dùng chung. Quyền nào giúp ngăn ghi nhầm tốt nhất?', [
+    'Grant read-only access|||Chỉ cấp quyền đọc',
+    'Grant write access with manual commit|||Cấp quyền ghi với chế độ commit thủ công',
+    'Use the application\'s account with its existing privileges|||Dùng tài khoản ứng dụng với quyền hiện có',
+    'Use a separate admin account for each developer|||Dùng tài khoản admin riêng cho mỗi lập trình viên',
   ], 0, 'EN: Read-only plus a visible colour stops the wrong-window mistake; manual commit gives a rollback chance. Auto-commit and shared app accounts make it worse.|||VI: Chỉ đọc cộng màu dễ thấy chặn được lỗi nhầm cửa sổ; commit thủ công cho cơ hội rollback. Auto-commit và tài khoản ứng dụng dùng chung làm mọi thứ tệ hơn.'),
   Q('ide-2-10', 'Your project allows only the company’s enterprise AI assistant. A connection error mentions the production DB host and password. What do you do?|||Dự án chỉ cho dùng trợ lý AI bản doanh nghiệp của công ty. Một lỗi kết nối có ghi host và mật khẩu cơ sở dữ liệu production. Bạn làm gì?', [
-    'Paste it into your personal ChatGPT, which is faster|||Dán vào ChatGPT cá nhân cho nhanh',
+    'Paste the error into a personal assistant in private mode|||Dán lỗi vào trợ lý cá nhân ở chế độ riêng tư',
     'Run gitleaks; if it reports 0 leaks, paste it as is|||Chạy gitleaks; báo 0 rò rỉ thì dán nguyên văn',
-    'Replace host, database, user and password with placeholders, then ask the approved tool|||Thay host, tên CSDL, tài khoản và mật khẩu bằng chỗ giữ chỗ rồi hỏi công cụ được duyệt',
+    'Redact sensitive data and use the approved tool|||Che dữ liệu nhạy cảm rồi dùng công cụ đã duyệt',
     'Add the file to .aiignore and paste it anyway|||Thêm file vào .aiignore rồi vẫn dán',
   ], 2, 'EN: Lesson 2.6 showed gitleaks missing the plain password and internal host. Redact by hand and use only the approved tool; .aiignore does not stop copy-paste.|||VI: Bài 2.6 cho thấy gitleaks bỏ sót mật khẩu thường và host nội bộ. Tự che bằng tay và chỉ dùng công cụ được duyệt; .aiignore không chặn được copy-paste.'),
 ];

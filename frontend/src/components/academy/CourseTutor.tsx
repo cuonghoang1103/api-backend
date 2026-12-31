@@ -26,6 +26,7 @@ import { ID_GIA_SU_CUOI_BAI, moGiaSuBai, useGiaSuBaiStore } from '@/store/giaSuB
 import { cauHoiSlide, docSlide, khoaCacheSlide, type Slide } from '@/components/academy/docSlide';
 import TinNhanGiaSu from '@/components/academy/giaSu/TinNhanGiaSu';
 import KhungSoanGiaSu from '@/components/academy/giaSu/KhungSoanGiaSu';
+import GopYTrongChat from '@/components/courses/gop-y/GopYTrongChat';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import ChonModel, { useModelCuongMini } from '@/components/cuongmini/ChonModel';
 import { HetLuot } from '@/components/cuongmini/NoiRieng';
@@ -67,8 +68,11 @@ function usePhimTatGiaSu(lessonId: number, bat: boolean, chu: ChuGiaSu) {
   }, [lessonId, bat, chu]);
 }
 
-export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, noiDungHtml, locale, quizContext, autoAsk }: {
-  lessonId: number; courseCode?: string; courseTitle?: string; lessonTitle?: string;
+export function CourseTutor({ lessonId, courseSlug, courseCode, courseTitle, lessonTitle, noiDungHtml, locale, quizContext, autoAsk }: {
+  lessonId: number;
+  /** Có ⇒ hiện nút "Góp ý bài này" trong chat (cả ở đây lẫn robot). */
+  courseSlug?: string;
+  courseCode?: string; courseTitle?: string; lessonTitle?: string;
   /** HTML của bài — để đọc ra danh sách slide. Không truyền thì mục hỏi-theo-slide ẩn. */
   noiDungHtml?: string;
   /** Ngôn ngữ đang đọc bài — tên slide lấy ở đúng khối của ngôn ngữ đó. */
@@ -115,6 +119,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
     datBai({
       lessonId,
       ...(slides.length ? { slides } : {}),
+      ...(courseSlug ? { courseSlug } : {}),
       ...(courseCode ? { courseCode } : {}),
       ...(courseTitle ? { courseTitle } : {}),
       ...(lessonTitle ? { lessonTitle } : {}),
@@ -125,7 +130,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
       const dang = useGiaSuBaiStore.getState().bai;
       if (dang?.lessonId === lessonId) datBai(null);
     };
-  }, [inQuiz, lessonId, courseCode, courseTitle, lessonTitle, slides, datBai]);
+  }, [inQuiz, lessonId, courseSlug, courseCode, courseTitle, lessonTitle, slides, datBai]);
 
   usePhimTatGiaSu(lessonId, !inQuiz, chu);
 
@@ -147,6 +152,8 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
     if (c) c.scrollTop = c.scrollHeight;
   }, [turns]);
 
+  const datGopY = useGiaSuBaiStore((s) => s.datGopY);
+  const coGopY = isAuthed && !inQuiz && !!courseSlug;
   const video = g.videoBai;
   const label = [courseCode, courseTitle].filter(Boolean).join(' · ') || chu.khoaHoc;
 
@@ -190,6 +197,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
               onTiengAnh={askEnglish}
               onHoiLaiMoi={askFresh}
               onHuy={g.huyHoi}
+              onGopY={coGopY ? (cauHoi) => datGopY({ lessonId, noi: 'cuoiBai', ...(cauHoi ? { cauHoi } : {}) }) : undefined}
             />
           </div>
         )}
@@ -253,6 +261,9 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
             />
           </>
         )}
+
+        {/* Góp ý — NGOÀI cổng Pro: ai đăng nhập cũng báo được chỗ chưa hiểu. */}
+        {coGopY && <GopYTrongChat courseSlug={courseSlug!} lessonId={lessonId} noi="cuoiBai" />}
 
         {/* "Câu hỏi thường gặp" — NGOÀI cổng Pro có chủ đích. */}
         {isAuthed && (

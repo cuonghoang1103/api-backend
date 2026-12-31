@@ -4,6 +4,7 @@
  * Mount trong course.routes.ts (`router.use('/:slug/suggestions', …)`) và admin.routes.ts — KHÔNG đụng src/index.ts:
  *
  *   GET   /api/v1/courses/:slug/suggestions             công khai (ẩn AN; admin thấy hết), lọc trangThai/loai/lessonId, phân trang
+ *   GET   /api/v1/courses/tat-ca/suggestions            gộp mọi khoá ĐANG CÔNG KHAI (cùng dữ liệu, khỏi hỏi từng khoá)
  *   GET   /api/v1/courses/:slug/suggestions/dem         số góp ý theo trạng thái (nút ở hero + bộ lọc)
  *   GET   /api/v1/courses/:slug/suggestions/:id         một góp ý (link sâu ?id= từ thông báo admin)
  *   POST  /api/v1/courses/:slug/suggestions             cần đăng nhập — trần 5 góp ý/giờ/người, chặn nội dung trùng;
@@ -12,6 +13,7 @@
  *   POST  /api/v1/courses/:slug/suggestions/:id/vote    cần đăng nhập — bật/tắt "Tôi cũng thấy cần"
  *
  *   GET   /api/v1/admin/course-suggestions?trangThai=MOI   mọi khoá
+ *   GET   /api/v1/admin/course-suggestions/tong-quan       đếm theo trạng thái + khoá còn góp ý chờ
  *   PATCH /api/v1/admin/course-suggestions/:id             trangThai, ketQuaDoiChieu, bangChung, nguoiDoiChieu
  */
 import { Router, type Request, type Response, type NextFunction } from 'express';
@@ -21,7 +23,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import type { ApiResponse } from '../types/index.js';
 import {
   bau, chuanHoa, danhSach, demTheoTrangThai, ghiDoiChieu, laAdmin, layMot, parse, schemaDoiChieu, schemaLoc,
-  schemaTao, tachTrangThai, tao, timKhoa,
+  schemaTao, tachTrangThai, tao, timKhoa, tongQuanAdmin,
 } from '../services/courseSuggestion.service.js';
 
 /** mergeParams ⇒ đọc được `:slug` của router cha. */
@@ -45,6 +47,9 @@ const tranBau = rateLimit({
   message: { success: false, message: 'Bấm hơi nhanh — đợi một chút nhé.', code: 'GOP_Y_KHOA_RATE_LIMIT' },
 });
 
+/** Slug giữ chỗ: danh sách gộp của mọi khoá công khai. */
+const MOI_KHOA = 'tat-ca';
+
 function soId(v: unknown): number {
   const n = Number(v);
   if (!Number.isInteger(n) || n <= 0) throw new AppError('id không hợp lệ', 400, 'VALIDATION');
@@ -54,10 +59,11 @@ function soId(v: unknown): number {
 courseSuggestionRouter.get('/', optionalAuth, async (req: Request, res: Response<ApiResponse>, next: NextFunction) => {
   try {
     const admin = await laAdmin(req.userId);
-    const khoa = await timKhoa(String(req.params.slug), !admin);
+    const gop = req.params.slug === MOI_KHOA;
+    const khoa = gop ? null : await timKhoa(String(req.params.slug), !admin);
     const q = parse(schemaLoc, req.query);
     const data = await danhSach({
-      courseId: khoa.id,
+      ...(khoa ? { courseId: khoa.id } : { chiKhoaCongKhai: true }),
       trangThai: tachTrangThai(q.trangThai),
       loai: q.loai,
       lessonId: q.lessonId,
@@ -124,6 +130,14 @@ courseSuggestionRouter.post('/:id/vote', tranBau, authenticate, async (req: Requ
 
 adminCourseSuggestionRouter.use(requireAdmin());
 
+adminCourseSuggestionRouter.get('/tong-quan', async (_req: Request, res: Response<ApiResponse>, next: NextFunction) => {
+  try {
+    res.json({ success: true, data: await tongQuanAdmin() });
+  } catch (e) {
+    next(e);
+  }
+});
+
 adminCourseSuggestionRouter.get('/', async (req: Request, res: Response<ApiResponse>, next: NextFunction) => {
   try {
     const q = parse(schemaLoc, req.query);
@@ -150,7 +164,7 @@ adminCourseSuggestionRouter.patch('/:id', async (req: Request, res: Response<Api
   try {
     const d = parse(schemaDoiChieu, req.body ?? {});
     const nguoi = req.user?.username ? `admin:${req.user.username}` : 'admin';
-    res.json({ success: true, data: await ghiDoiChieu(soId(req.params.id), d, nguoi) });
+    res.json({ success: true, data: await ghiDoiChieu(soId(req.params.id), d, nguoi, req.userId ?? null) });
   } catch (e) {
     next(e);
   }

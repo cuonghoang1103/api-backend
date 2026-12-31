@@ -621,6 +621,16 @@ export async function nhacChungChi(userId: number, adminId: number | null, title
   void dayRaNgoaiApp(row);
 }
 
+/** Góp ý bài học đã có kết luận (31/12/2026) ⇒ báo người gửi; bấm vào mở đúng góp ý. Cùng kiểu với `nhacChungChi`. */
+export async function baoGopYKhoaDaXuLy(userId: number, senderId: number, p: { title: string; body: string; url: string }): Promise<void> {
+  const row = await prisma.socialNotification.create({
+    data: { receiverId: userId, senderId, type: 'ADMIN_ANNOUNCEMENT', payload: { ...p, loai: 'GOP_Y_KHOA_KET_QUA' } },
+    include: { sender: { select: { id: true, username: true, fullName: true, displayName: true, avatarUrl: true, kind: true } } },
+  });
+  registerSocketEmitter()?.emit('social:notification' as any, { id: row.id, type: row.type, entityId: null, secondaryEntityId: null, payload: row.payload, isRead: false, createdAt: row.createdAt, receiverId: userId, sender: row.sender });
+  void dayRaNgoaiApp(row);
+}
+
 /* ─── Email-only admin alerts (unchanged contract) ─────────── */
 
 /** Hộp thư quản trị nhận các thư báo dưới (giữ nguyên như trước). */

@@ -106,9 +106,14 @@ export interface BaiDangHoc {
   courseCode?: string;
   courseTitle?: string;
   lessonTitle?: string;
+  /** Có ⇒ chat hiện nút "Góp ý bài này" (góp ý gắn khoá + bài). */
+  courseSlug?: string;
   /** Đường dẫn trang học — robot dùng để mời quay lại đúng chỗ. */
   duongDan?: string;
 }
+
+/** Vỏ gia sư: robot nổi hay mục cuối bài. */
+export type NoiGiaSu = 'robot' | 'cuoiBai';
 
 /** Khoá của một cuộc. Đề luyện tách riêng khỏi bài — xem chú thích đầu file. */
 export function khoaGiaSu(lessonId: number, trongDe = false): string {
@@ -145,6 +150,10 @@ interface GiaSuBaiState {
   datCauCho: (c: { lessonId: number; cau: string; cacheKey?: string } | null) => void;
   layCauCho: (lessonId: number) => { lessonId: number; cau: string; cacheKey?: string } | null;
 
+  /** Form góp ý bài học đang mở ở vỏ nào, kèm câu vừa hỏi / đoạn bôi đen (31/12/2026). */
+  gopY: { lessonId: number; noi: NoiGiaSu; cauHoi?: string; trich?: string } | null;
+  datGopY: (g: GiaSuBaiState['gopY']) => void;
+
   cuoc: Record<string, LuotGiaSu[]>;
   /** Cập nhật một cuộc. Nhận hàm để mọi chỗ ghi đều thuần và không giẫm nhau. */
   datCuoc: (khoa: string, f: (cu: LuotGiaSu[]) => LuotGiaSu[]) => void;
@@ -180,6 +189,9 @@ export const useGiaSuBaiStore = create<GiaSuBaiState>((set, get) => ({
     return c;
   },
 
+  gopY: null,
+  datGopY: (g) => set({ gopY: g }),
+
   cuoc: {},
   datCuoc: (khoa, f) => set((s) => ({ cuoc: { ...s.cuoc, [khoa]: f(s.cuoc[khoa] ?? []) } })),
   xoaCuoc: (khoa) => set((s) => {
@@ -202,5 +214,12 @@ export const ID_GIA_SU_CUOI_BAI = 'gia-su-bai';
 export function moGiaSuBai(lessonId: number, nguCanh?: NguCanhHoi | null): void {
   const s = useGiaSuBaiStore.getState();
   if (nguCanh) s.datGhim(khoaGiaSu(lessonId), nguCanh);
+  s.yeuCauMo();
+}
+
+/** Mở form góp ý từ ngoài khung chat ("Góp ý đoạn này" khi bôi đen): đúng vỏ đang dùng được, rồi mở/cuộn tới nó. */
+export function moGopYBai(lessonId: number, kem?: { trich?: string; cauHoi?: string }): void {
+  const s = useGiaSuBaiStore.getState();
+  s.datGopY({ lessonId, noi: s.robotSan ? 'robot' : 'cuoiBai', ...kem });
   s.yeuCauMo();
 }

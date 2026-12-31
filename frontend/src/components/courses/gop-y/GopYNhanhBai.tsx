@@ -19,7 +19,7 @@ import { toast } from 'sonner';
 import { ChevronDown, ChevronUp, Clock, Loader2, MessageSquareText, RotateCcw, Send, X } from 'lucide-react';
 import { courseSuggestionsApi } from '@/lib/api';
 import {
-  CHU_GOP_Y, CHU_GOP_Y_NHANH, LOAI_NHANH, dinhDangMoc, docMoc,
+  CHU_GOP_Y, CHU_GOP_Y_NHANH, LOAI_NHANH, SU_KIEN_GOP_Y_MOI, dinhDangMoc, docMoc,
   type GopYKhoa, type LoaiGopY, type NguonVideoGopY, type TrangThaiGopY,
   docTrangGopY,
 } from '@/lib/gopYKhoa';
@@ -130,6 +130,18 @@ export default function GopYNhanhBai({
     setLoai(null); setMoc(''); setMocTay(false); setTuSai(''); setNenDoc(''); setNoiDung(''); setMoHet(false); setVuaGui(false);
     void taiDs(1);
   }, [taiDs]);
+
+  // Góp ý vừa gửi từ chat CuongMini ⇒ thêm ngay vào danh sách này.
+  useEffect(() => {
+    const nghe = (e: Event) => {
+      const d = (e as CustomEvent<{ lessonId: number; gopY: GopYKhoa }>).detail;
+      if (d?.lessonId !== lessonId || !d.gopY) return;
+      setDs((cu) => (cu.some((x) => x.id === d.gopY.id) ? cu : [d.gopY, ...cu]));
+      setTong((n) => n + 1);
+    };
+    window.addEventListener(SU_KIEN_GOP_Y_MOI, nghe);
+    return () => window.removeEventListener(SU_KIEN_GOP_Y_MOI, nghe);
+  }, [lessonId]);
 
   const batMoc = useCallback(() => {
     if (!coVideo) return;

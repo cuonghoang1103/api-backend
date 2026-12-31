@@ -7,7 +7,24 @@
 export const VAI_TRO = ['HOC_VIEN', 'THAY_CO', 'CHUYEN_GIA', 'AI_AGENT'] as const;
 export const LOAI = ['THIEU_KIEN_THUC', 'SAI_SOT', 'LIEN_TUONG', 'NANG_CAP', 'KHAC', 'DOC_SAI', 'KHONG_HIEU'] as const;
 /** Loại hiện thành CHIP trong ô góp ý nhanh dưới video (trang học) — thứ tự = thứ tự chip. */
-export const LOAI_NHANH = ['DOC_SAI', 'KHONG_HIEU', 'THIEU_KIEN_THUC', 'KHAC'] as const;
+export const LOAI_NHANH = ['KHONG_HIEU', 'THIEU_KIEN_THUC', 'SAI_SOT', 'DOC_SAI', 'NANG_CAP', 'KHAC'] as const;
+/** Loại trong form góp ý ở chat CuongMini (đọc sai giọng thì dùng ô dưới video, có sẵn ô "từ bị đọc sai"). */
+export const LOAI_CHAT = ['KHONG_HIEU', 'THIEU_KIEN_THUC', 'SAI_SOT', 'NANG_CAP'] as const;
+/** Bắn khi vừa gửi góp ý từ chat ⇒ danh sách dưới bài thêm ngay, khỏi tải lại. */
+export const SU_KIEN_GOP_Y_MOI = 'gop-y-bai:moi';
+/** Trần chữ người học tự gõ; máy chủ nhận tối đa 2000 cho góp ý nhanh, phần còn lại dành cho đoạn trích + câu hỏi. */
+export const GOP_Y_NOI_TOI_DA = 1000;
+
+const rutGon = (s: string, n: number) => { const g = s.replace(/\s+/g, ' ').trim(); return g.length > n ? `${g.slice(0, n - 1)}…` : g; };
+
+/** Nội dung gửi đi: lời người học, rồi đoạn trích trong bài, rồi câu đã hỏi CuongMini. Luôn ≤ 2000 ký tự. */
+export function ghepNoiDungGopY(chu: string, kem: { trich?: string; cauHoi?: string }): string {
+  return [
+    chu.trim().slice(0, GOP_Y_NOI_TOI_DA),
+    kem.trich ? `Đoạn trong bài: “${rutGon(kem.trich, 420)}”` : '',
+    kem.cauHoi ? `Câu đã hỏi CuongMini: “${rutGon(kem.cauHoi, 420)}”` : '',
+  ].filter(Boolean).join('\n\n');
+}
 export type NguonVideoGopY = 'VI' | 'EN' | 'YT';
 export const TRANG_THAI = [
   'MOI', 'DANG_DOI_CHIEU', 'DA_CO', 'NEN_BO_SUNG', 'DA_LEN_KE_HOACH', 'DA_BO_SUNG', 'KHONG_CHINH_XAC', 'TRUNG', 'AN',
@@ -50,6 +67,14 @@ export interface GopYKhoa {
   course: { slug: string; title: string; courseCode: string | null; academyType: string };
   lesson: { id: number; slug: string | null; title: string } | null;
   nguoiGui: { id: number; username: string; ten: string; avatarUrl: string | null } | null;
+}
+
+/** Bảng tổng ở /admin/gop-y?muc=bai-hoc. */
+export interface TongQuanGopYKhoa {
+  tong: number;
+  chuaXuLy: number;
+  theoTrangThai: Partial<Record<TrangThaiGopY, number>>;
+  khoaConCho: { slug: string; title: string; so: number }[];
 }
 
 export interface TrangGopYKhoa {
@@ -274,7 +299,7 @@ export const CHU_GOP_Y_NHANH = {
   vi: {
     tieuDe: 'Góp ý nhanh cho bài này',
     moTa: 'Thấy chỗ nào đọc sai, vấp, khó hiểu hay thiếu — bấm một nút, mốc video tự điền.',
-    chip: { DOC_SAI: '🔊 Đọc sai / vấp', KHONG_HIEU: '🤔 Chưa hiểu chỗ này', THIEU_KIEN_THUC: '➕ Cần bổ sung', KHAC: '🐞 Lỗi khác' } as Record<string, string>,
+    chip: { DOC_SAI: '🔊 Đọc sai / vấp', KHONG_HIEU: '🤔 Chưa hiểu chỗ này', THIEU_KIEN_THUC: '➕ Cần bổ sung', SAI_SOT: '❗ Sai kiến thức', NANG_CAP: '💡 Ý tưởng hay', KHAC: '🐞 Lỗi khác' } as Record<string, string>,
     moc: 'Mốc video',
     mocGoiY: 'mm:ss',
     layLai: 'Lấy lại thời điểm hiện tại',
@@ -289,6 +314,8 @@ export const CHU_GOP_Y_NHANH = {
       DOC_SAI: 'Ghi thêm nếu cần (tuỳ chọn)…',
       KHONG_HIEU: 'Chỗ nào chưa hiểu? Hỏi cụ thể giúp mình bổ sung đúng chỗ…',
       THIEU_KIEN_THUC: 'Cần bổ sung gì ở chỗ này?…',
+      SAI_SOT: 'Câu nào sai? Đúng ra phải là gì, có nguồn thì dán link…',
+      NANG_CAP: 'Thêm gì để bài dễ học hơn? (hình, ví dụ, bài tập, liên hệ thực tế…)',
       KHAC: 'Lỗi gì? (hình, chữ trên slide, âm thanh, code…)',
     } as Record<string, string>,
     phimTat: 'Enter để gửi · Shift+Enter xuống dòng',
@@ -313,7 +340,7 @@ export const CHU_GOP_Y_NHANH = {
   en: {
     tieuDe: 'Quick feedback on this lesson',
     moTa: 'Mispronounced word, a stumble, something unclear or missing? Tap a button — the video time fills in itself.',
-    chip: { DOC_SAI: '🔊 Mispronounced', KHONG_HIEU: '🤔 Not clear here', THIEU_KIEN_THUC: '➕ Needs more', KHAC: '🐞 Other issue' } as Record<string, string>,
+    chip: { DOC_SAI: '🔊 Mispronounced', KHONG_HIEU: '🤔 Not clear here', THIEU_KIEN_THUC: '➕ Needs more', SAI_SOT: '❗ Something is wrong', NANG_CAP: '💡 An idea', KHAC: '🐞 Other issue' } as Record<string, string>,
     moc: 'Video time',
     mocGoiY: 'mm:ss',
     layLai: 'Use the current time',
@@ -328,6 +355,8 @@ export const CHU_GOP_Y_NHANH = {
       DOC_SAI: 'Anything to add (optional)…',
       KHONG_HIEU: 'What is unclear? Ask precisely so the right spot gets fixed…',
       THIEU_KIEN_THUC: 'What should be added here?…',
+      SAI_SOT: 'Which sentence is wrong? What should it say? Paste a source if you have one…',
+      NANG_CAP: 'What would make this lesson easier? (a picture, an example, an exercise…)',
       KHAC: 'What is wrong? (picture, slide text, audio, code…)',
     } as Record<string, string>,
     phimTat: 'Enter to send · Shift+Enter for a new line',
@@ -348,5 +377,61 @@ export const CHU_GOP_Y_NHANH = {
     moRong: 'Open',
     ketQua: 'Result',
     xemThem: (n: number) => `Show ${n} more`,
+  },
+};
+
+/** Form góp ý trong chat CuongMini. */
+export const CHU_GOP_Y_CHAT = {
+  vi: {
+    nut: 'Góp ý bài này',
+    nutTitle: 'Báo chỗ chưa hiểu, chỗ sai hoặc phần cần bổ sung của bài',
+    nutTraLoi: 'Vẫn chưa rõ? Góp ý',
+    nutBoiDen: 'Góp ý đoạn này',
+    tieuDe: 'Góp ý cho bài này',
+    loaiNhan: 'Loại góp ý',
+    loai: { KHONG_HIEU: 'Chưa hiểu', THIEU_KIEN_THUC: 'Cần bổ sung', SAI_SOT: 'Có chỗ sai', NANG_CAP: 'Ý tưởng hay' } as Record<string, string>,
+    goiY: {
+      KHONG_HIEU: 'Bạn vướng ở đâu? Ví dụ: chưa rõ vì sao phải dùng lệnh này…',
+      THIEU_KIEN_THUC: 'Bài nên có thêm gì? Ví dụ: thêm trường hợp file quá lớn…',
+      SAI_SOT: 'Câu nào sai, đúng ra là gì? Có nguồn thì dán link…',
+      NANG_CAP: 'Thêm gì để dễ học hơn? Hình, ví dụ, bài tập…',
+    } as Record<string, string>,
+    noiDung: 'Nội dung góp ý',
+    trich: 'Đoạn trong bài',
+    cauHoi: 'Câu đã hỏi CuongMini',
+    moc: 'Mốc video',
+    bo: 'Không gửi kèm',
+    congKhai: 'Góp ý hiện công khai dưới bài.',
+    gui: 'Gửi góp ý',
+    dangGui: 'Đang gửi…',
+    dong: 'Đóng góp ý',
+    xong: 'Đã gửi góp ý. Có kết quả bạn sẽ nhận thông báo.',
+    loi: 'Chưa gửi được. Thử lại nhé.',
+  },
+  en: {
+    nut: 'Feedback on this lesson',
+    nutTitle: 'Report something unclear, wrong or missing in this lesson',
+    nutTraLoi: 'Still unclear? Send feedback',
+    nutBoiDen: 'Feedback on this passage',
+    tieuDe: 'Feedback on this lesson',
+    loaiNhan: 'Type of feedback',
+    loai: { KHONG_HIEU: 'Not clear', THIEU_KIEN_THUC: 'Needs more', SAI_SOT: 'Something is wrong', NANG_CAP: 'An idea' } as Record<string, string>,
+    goiY: {
+      KHONG_HIEU: 'Where are you stuck? E.g. why this command is needed…',
+      THIEU_KIEN_THUC: 'What should the lesson add? E.g. what happens with a very large file…',
+      SAI_SOT: 'Which sentence is wrong, and what should it say? Paste a source if you have one…',
+      NANG_CAP: 'What would make it easier to learn? A picture, an example, an exercise…',
+    } as Record<string, string>,
+    noiDung: 'Your feedback',
+    trich: 'Passage',
+    cauHoi: 'Question asked to CuongMini',
+    moc: 'Video time',
+    bo: 'Do not include',
+    congKhai: 'Feedback is public under the lesson.',
+    gui: 'Send feedback',
+    dangGui: 'Sending…',
+    dong: 'Close feedback',
+    xong: 'Feedback sent. You will be notified of the outcome.',
+    loi: 'Could not send. Please try again.',
   },
 };

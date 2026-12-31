@@ -1422,6 +1422,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
               {course && !xemThu && (
                 <CourseTutor
                   lessonId={currentLesson.id}
+                  courseSlug={slug}
                   courseCode={course.courseCode ?? undefined}
                   courseTitle={pickLang(course.title, locale)}
                   lessonTitle={pickLang(currentLesson.title, locale)}

@@ -810,6 +810,7 @@ export function NoiDungBaiV2({
         <SoTayTuKiem lessonId={currentLesson.id} />
         <CourseTutor
           lessonId={currentLesson.id}
+          courseSlug={slug}
           courseCode={course.courseCode ?? undefined}
           courseTitle={giaiMa(pickLang(course.title, locale))}
           lessonTitle={tenBai}

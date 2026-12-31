@@ -21,6 +21,8 @@ import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
 import { baoAdmin } from './thongBaoAdmin.service.js';
+import { baoGopYKhoaDaXuLy } from './notification.service.js';
+import { CO_VAI_QUAN_TRI } from '../utils/vaiTroQuanTri.js';
 
 export const VAI_TRO = ['HOC_VIEN', 'THAY_CO', 'CHUYEN_GIA', 'AI_AGENT'] as const;
 /** DOC_SAI (giọng đọc sai/vấp) + KHONG_HIEU (chưa hiểu chỗ này) — thêm 14/11/2026 cho ô góp ý nhanh trong trang học. */
@@ -45,6 +47,19 @@ export const TRAN_GOP_Y_MOI_GIO = 5;
 export const TRAN_GOP_Y_NHANH_MOI_GIO = 20;
 /** Mốc video tối đa: 24 giờ (giây). */
 export const MOC_TOI_DA_GIAY = 86400;
+
+/** Còn nợ người gửi một câu trả lời. */
+const CHUA_XU_LY = ['MOI', 'DANG_DOI_CHIEU'] as const;
+
+/** Trạng thái đáng báo cho người gửi, và câu mở đầu của thông báo. `AN`/`MOI`/`DANG_DOI_CHIEU` không báo. */
+const LOI_BAO: Partial<Record<TrangThaiGopYKhoa, string>> = {
+  DA_CO: 'Phần này đã có trong bài',
+  NEN_BO_SUNG: 'Góp ý đúng, bài sẽ được bổ sung',
+  DA_LEN_KE_HOACH: 'Đã xếp lịch bổ sung bài',
+  DA_BO_SUNG: 'Bài đã được sửa theo góp ý của bạn',
+  KHONG_CHINH_XAC: 'Đã kiểm lại góp ý của bạn',
+  TRUNG: 'Góp ý này trùng một góp ý khác đang xử lý',
+};
 
 const TEN_LOAI: Record<LoaiGopYKhoa, string> = {
   THIEU_KIEN_THUC: 'Thiếu kiến thức',
@@ -329,6 +344,8 @@ export type GopYKhoaRa = ReturnType<typeof chuanHoa>;
 
 export interface LocDanhSach {
   courseId?: number;
+  /** true ⇒ chỉ góp ý của khoá đang hiện công khai (danh sách gộp mọi khoá cho người ngoài). */
+  chiKhoaCongKhai?: boolean;
   trangThai?: TrangThaiGopYKhoa[];
   loai?: LoaiGopYKhoa;
   lessonId?: number;
@@ -343,6 +360,7 @@ export interface LocDanhSach {
 export async function danhSach(loc: LocDanhSach) {
   const where: Prisma.CourseSuggestionWhereInput = {
     ...(loc.courseId ? { courseId: loc.courseId } : {}),
+    ...(loc.chiKhoaCongKhai ? { course: { isPublished: true, status: { notIn: ['COMING_SOON', 'ADMIN_ONLY', 'DRAFT'] } } } : {}),
     ...(loc.loai ? { loai: loc.loai } : {}),
     ...(loc.lessonId ? { lessonId: loc.lessonId } : {}),
   };
@@ -395,6 +413,32 @@ export async function demTheoTrangThai(courseId: number, thayAn: boolean) {
   return { tong, theoTrangThai: theo };
 }
 
+/** Bảng tổng cho trang admin: đếm theo trạng thái của MỌI khoá + các khoá còn góp ý chưa xử lý (nhiều nhất trước). */
+export async function tongQuanAdmin() {
+  const [theo, cho] = await Promise.all([
+    prisma.courseSuggestion.groupBy({ by: ['trangThai'], _count: { _all: true } }),
+    prisma.courseSuggestion.groupBy({
+      by: ['courseId'],
+      where: { trangThai: { in: [...CHUA_XU_LY] } },
+      _count: { _all: true },
+      orderBy: { _count: { courseId: 'desc' } },
+      take: 100,
+    }),
+  ]);
+  const khoa = await prisma.course.findMany({ where: { id: { in: cho.map((c) => c.courseId) } }, select: { id: true, slug: true, title: true } });
+  const tra = new Map(khoa.map((k) => [k.id, k]));
+  const theoTrangThai = Object.fromEntries(theo.map((n) => [n.trangThai, n._count._all])) as Record<string, number>;
+  return {
+    tong: theo.reduce((t, n) => t + n._count._all, 0),
+    chuaXuLy: CHUA_XU_LY.reduce((t, k) => t + (theoTrangThai[k] ?? 0), 0),
+    theoTrangThai,
+    khoaConCho: cho.flatMap((c) => {
+      const k = tra.get(c.courseId);
+      return k ? [{ slug: k.slug, title: k.title, so: c._count._all }] : [];
+    }),
+  };
+}
+
 export async function layMot(id: number) {
   const r = await prisma.courseSuggestion.findUnique({ where: { id }, select: CHON });
   if (!r) throw new AppError('Không tìm thấy góp ý', 404, 'SUGGESTION_NOT_FOUND');
@@ -429,9 +473,9 @@ export async function tao(khoa: KhoaGon, duLieu: DuLieuTao, nguon: NguonTao) {
     }
   }
 
-  // Vân tay: góp ý có mốc / từ đọc sai ⇒ gồm cả bài + mốc + từ, để "chỗ này khó hiểu" ở 2 chỗ khác nhau không bị coi là
-  // trùng. Góp ý thường giữ đúng vân tay cũ (chỉ nội dung) ⇒ dữ liệu đã có vẫn chặn trùng như trước.
-  const coDinhVi = duLieu.thoiDiemGiay != null || !!duLieu.tuSai;
+  // Vân tay: góp ý nhanh (luôn gắn bài) / có mốc / từ đọc sai ⇒ gồm cả bài + mốc + từ, để "chỗ này khó hiểu" ở 2 bài
+  // hoặc 2 chỗ khác nhau không bị coi là trùng. Góp ý thường giữ đúng vân tay cũ (chỉ nội dung) ⇒ dữ liệu đã có vẫn chặn trùng như trước.
+  const coDinhVi = duLieu.nhanh || duLieu.thoiDiemGiay != null || !!duLieu.tuSai;
   const vt = vanTay(
     coDinhVi
       ? `${duLieu.noiDung}\n#bai:${lessonId ?? ''}#t:${duLieu.thoiDiemGiay ?? ''}#v:${duLieu.nguonVideo ?? ''}#tu:${duLieu.tuSai ?? ''}`
@@ -514,9 +558,12 @@ export async function bau(id: number, userId: number) {
   });
 }
 
-/** Ghi kết quả đối chiếu / đổi trạng thái (admin + đường máy). */
-export async function ghiDoiChieu(id: number, d: DuLieuDoiChieu, macDinhNguoi: string) {
-  await layMot(id);
+/**
+ * Ghi kết quả đối chiếu / đổi trạng thái (admin + đường máy). Có kết luận mới ⇒ báo chuông cho người gửi.
+ * `nguoiLamId`: admin đang thao tác (đường máy = null) — tự xử lý góp ý của chính mình thì không tự báo.
+ */
+export async function ghiDoiChieu(id: number, d: DuLieuDoiChieu, macDinhNguoi: string, nguoiLamId: number | null = null) {
+  const cu = await layMot(id);
   const coNoiDungDoiChieu = d.ketQuaDoiChieu !== undefined || d.bangChung !== undefined;
   const r = await prisma.courseSuggestion.update({
     where: { id },
@@ -534,5 +581,23 @@ export async function ghiDoiChieu(id: number, d: DuLieuDoiChieu, macDinhNguoi: s
     },
     select: CHON,
   });
+  const loiBao = LOI_BAO[r.trangThai as TrangThaiGopYKhoa];
+  const coMoi = r.trangThai !== cu.trangThai || (r.ketQuaDoiChieu !== cu.ketQuaDoiChieu && !!r.ketQuaDoiChieu);
+  if (loiBao && coMoi && r.user && r.user.id !== nguoiLamId) {
+    void baoNguoiGui(r, loiBao, nguoiLamId).catch((err: unknown) =>
+      logger.warn('[gop-y-khoa] báo người gửi hỏng (kết quả vẫn đã lưu)', { id, error: String(err) }));
+  }
   return chuanHoa(r);
+}
+
+async function baoNguoiGui(r: HangGopY, loiBao: string, nguoiLamId: number | null) {
+  const guiBoi = nguoiLamId
+    ?? (await prisma.user.findFirst({ where: CO_VAI_QUAN_TRI, orderBy: { id: 'asc' }, select: { id: true } }))?.id
+    ?? r.user!.id;
+  const noi = tieuDeVi(r.lesson?.title ?? r.course.title);
+  await baoGopYKhoaDaXuLy(r.user!.id, guiBoi, {
+    title: `${loiBao}: ${noi}`.slice(0, 190),
+    body: (r.ketQuaDoiChieu || r.noiDung).slice(0, 300),
+    url: `/courses/${r.course.slug}/gop-y?id=${r.id}`,
+  });
 }

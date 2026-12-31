@@ -8,48 +8,57 @@ export default bai({
     p("For the first run you need Python with pandas and scikit-learn in an isolated environment. The examples use Python 3.13 and scikit-learn 1.10. Later labs also use NumPy, PyYAML, MLflow, DuckDB and PyArrow. Keep the files in one fresh directory so a previous experiment cannot quietly supply an old CSV.", "Lần đầu bạn cần Python có pandas và scikit-learn trong môi trường riêng. Ví dụ dùng Python 3.13 và scikit-learn 1.10. Các bài sau còn dùng NumPy, PyYAML, MLflow, DuckDB và PyArrow. Đặt tệp trong một thư mục mới để thí nghiệm cũ khỏi âm thầm đưa vào bản CSV đã lỗi thời."),
     soDo("A[Booking records] --> B[Training on CPU] --> C[Trial report] --> D[Shared tracking server]", "A[Lượt đặt phòng] --> B[Huấn luyện trên CPU] --> C[Báo cáo thử nghiệm] --> D[Máy chủ theo dõi chung]"),
     h("What happens to the results?", "Kết quả đi đâu?"),
-    p("A training run produces small facts such as the depth of a tree and larger files such as a fitted model. MLflow keeps the facts searchable in a database and calls the files artifacts. PostgreSQL holds those facts in the shared setup, while MinIO stores files as objects under names in a bucket.", "Một lượt huấn luyện sinh ra những thông tin nhỏ như độ sâu của cây và các tệp lớn hơn như model đã học xong. MLflow giữ thông tin trong cơ sở dữ liệu để tra cứu và gọi các tệp là artifact. Khi dùng chung, PostgreSQL giữ phần thông tin, còn MinIO lưu từng tệp thành đối tượng có tên trong một kho gọi là bucket."),
+    p("When you ask which tree depth won, MLflow can look up the answer in PostgreSQL. When you ask for the fitted model, it retrieves a file called an artifact from the object store. SeaweedFS speaks the S3 protocol, so MLflow can use the same client with a different endpoint and credentials.", "Khi bạn hỏi cây sâu bao nhiêu thì thắng, MLflow tra được câu trả lời trong PostgreSQL. Khi bạn xin model đã học, nó lấy một tệp gọi là artifact từ kho đối tượng. SeaweedFS dùng giao thức S3 nên MLflow chỉ cần đổi địa chỉ và thông tin truy cập để dùng cùng thư viện kết nối."),
     p("A second question comes up when the service starts answering requests. How long is it taking, and is it still responding? Prometheus collects measurements from a running service and Grafana draws charts from them. A chart of response times cannot tell you which training dataset produced the model, so keep the run record as well.", "Khi dịch vụ bắt đầu nhận yêu cầu, bạn lại muốn biết mỗi lần trả lời mất bao lâu và máy còn đáp ứng không. Prometheus thu thập số đo từ dịch vụ đang chạy, Grafana vẽ biểu đồ từ đó. Nhìn biểu đồ thời gian phản hồi thì chẳng biết model học từ bộ dữ liệu nào, nên vẫn cần hồ sơ lượt chạy."),
     h("One Compose file for the course", "Một tệp Compose cho cả khoá"),
     p("The shared setup below is for reading, untested with live services. Save the first file as compose.yaml and the second as prometheus.yml. The sample passwords are public placeholders for an isolated laptop lab. The published ports bind only to the local machine.", "Cấu hình dùng chung dưới đây để đọc hiểu, chưa chạy với dịch vụ thật. Lưu tệp đầu thành compose.yaml và tệp thứ hai thành prometheus.yml. Mật khẩu mẫu được công khai để dùng trong lab riêng trên laptop. Các cổng công bố chỉ nhận kết nối từ máy cục bộ."),
     mau('yaml', `services:
   db:
-    image: postgres:16
+    image: postgres:16.16
     environment:
       POSTGRES_USER: lab
       POSTGRES_PASSWORD: local-demo-only
       POSTGRES_DB: tracking
     volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab", "-d", "tracking"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   objects:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
+    image: chrislusf/seaweedfs:4.60
     environment:
-      MINIO_ROOT_USER: lab
-      MINIO_ROOT_PASSWORD: local-demo-only
+      AWS_ACCESS_KEY_ID: lab
+      AWS_SECRET_ACCESS_KEY: local-demo-only
+      S3_BUCKET: labflow
     volumes: ["objects:/data"]
-    ports: ["127.0.0.1:9001:9001"]
   tracking:
     build:
       context: .
       dockerfile_inline: |
         FROM python:3.13-slim
-        RUN pip install mlflow==3.19.0 psycopg2-binary boto3
+        RUN pip install mlflow==3.19.0 psycopg2-binary==2.9.11 boto3==1.40.0
     environment:
-      MLFLOW_S3_ENDPOINT_URL: http://objects:9000
+      MLFLOW_S3_ENDPOINT_URL: http://objects:8333
       AWS_ACCESS_KEY_ID: lab
       AWS_SECRET_ACCESS_KEY: local-demo-only
     command: >-
       mlflow server --host 0.0.0.0 --port 5000
+      --allowed-hosts "tracking:5000,localhost:5000,127.0.0.1:5000"
       --backend-store-uri postgresql://lab:local-demo-only@db/tracking
       --artifacts-destination s3://labflow
-    depends_on: [db, objects]
+    depends_on:
+      db:
+        condition: service_healthy
+      objects:
+        condition: service_started
     ports: ["127.0.0.1:5000:5000"]
   metrics:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.17.0
     volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
     ports: ["127.0.0.1:9090:9090"]
   charts:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     environment:
       GF_SECURITY_ADMIN_PASSWORD: local-demo-only
     ports: ["127.0.0.1:3000:3000"]
@@ -60,9 +69,12 @@ volumes:
   - job_name: metrics
     static_configs:
       - targets: ["localhost:9090"]`),
-    p("The first two services reserve named volumes so their data survives container replacement. The tracking service builds a Python image with a PostgreSQL driver and an object storage client. Inside that network the names db and objects resolve to the other services. The server handles file transfers on behalf of clients, using the destination named in its command.", "Hai dịch vụ đầu dành riêng các volume có tên để dữ liệu còn đó khi thay container. Dịch vụ tracking dựng ảnh Python có trình kết nối PostgreSQL và thư viện truy cập kho đối tượng. Trong mạng này, tên db và objects trỏ tới hai dịch vụ kia. Máy chủ chuyển tệp thay khách hàng tới đích ghi trong lệnh khởi động."),
-    p("On a machine with images and dependencies available, the intended sequence is docker compose up -d db objects, then create the labflow bucket in the MinIO console on port 9001. Once the database accepts connections, use docker compose up -d to start the rest. Startup order alone does not guarantee readiness, so inspect the tracking logs if port 5000 stays quiet.", "Trên máy có sẵn ảnh và thư viện, trình tự dự kiến là chạy docker compose up -d db objects rồi tạo bucket labflow trong giao diện MinIO ở cổng 9001. Khi cơ sở dữ liệu đã nhận kết nối, chạy docker compose up -d để mở các dịch vụ còn lại. Thứ tự khởi động chưa đảm bảo dịch vụ đã sẵn sàng, nên nếu cổng 5000 im lặng thì xem nhật ký tracking."),
+    p("Read down from db. PostgreSQL 16 keeps its files under /var/lib/postgresql/data, so the named volume survives container replacement. The health check asks pg_isready whether the database accepts connections. If you upgrade to PostgreSQL 18, check the official image guide because the mount moves to /var/lib/postgresql.", "Bạn đọc từ db xuống. PostgreSQL 16 giữ tệp dưới /var/lib/postgresql/data nên volume có tên giúp dữ liệu còn nguyên khi thay container. Phép kiểm dùng pg_isready hỏi cơ sở dữ liệu đã nhận kết nối chưa. Nếu nâng lên PostgreSQL 18, bạn xem hướng dẫn ảnh chính thức vì điểm gắn chuyển sang /var/lib/postgresql."),
+    p("The objects service reads the example credentials and creates the labflow bucket from S3_BUCKET at startup. Only tracking uses it, so the internal address objects:8333 is enough. The tracking image installs MLflow, a database driver and an S3 client. The pinned package versions are proposed for this lab and still need a build check.", "Dịch vụ objects đọc thông tin truy cập mẫu rồi tạo sẵn bucket labflow theo S3_BUCKET lúc khởi động. Chỉ tracking dùng kho nên địa chỉ nội bộ objects:8333 là đủ. Ảnh tracking cài MLflow, trình kết nối cơ sở dữ liệu và thư viện S3. Hai phiên bản thư viện ghim trong ví dụ còn cần kiểm khi dựng ảnh."),
+    p("The server listens on port 5000. MLflow 3 checks the requested host name, so allowed-hosts includes tracking for other containers and the two local addresses for your browser. The backend URI points to PostgreSQL and the artifact destination names the bucket. Run docker compose up -d once, since depends_on waits for db to become healthy. If the first upload fails, check whether the object store was ready when tracking started.", "Máy chủ nghe cổng 5000. MLflow 3 kiểm tên máy trong yêu cầu nên allowed-hosts có tracking cho container khác và hai địa chỉ cục bộ cho trình duyệt. URI chỉ tới PostgreSQL, còn đích artifact ghi tên bucket. Bạn chạy docker compose up -d một lần vì depends_on đợi db báo khoẻ. Nếu lần tải tệp đầu thất bại, bạn kiểm kho đối tượng đã sẵn sàng lúc tracking khởi động chưa."),
+    p("The metrics service mounts prometheus.yml read-only so Prometheus can read the collection job without changing the file. Its port mapping makes the dashboard available on the laptop. The charts service starts Grafana with the sample administrator password. The final volumes section declares the two stores used by db and objects above.", "Dịch vụ metrics gắn prometheus.yml ở chế độ chỉ đọc để Prometheus đọc công việc thu thập mà không sửa tệp. Ánh xạ cổng cho phép mở bảng theo dõi trên laptop. Dịch vụ charts khởi động Grafana với mật khẩu quản trị mẫu. Mục volumes cuối khai báo hai nơi lưu trữ mà db và objects đã dùng bên trên."),
     p("Prometheus initially checks itself on port 9090. In Grafana on port 3000 add a Prometheus data source pointing to http://metrics:9090 and try the query up. For a real model service you would add its own metrics endpoint. The Docker lesson linked below covers NVIDIA Container Toolkit on Linux for GPU workloads. This exercise runs on a CPU, and a short rental is another option for later experiments with large models.", "Ban đầu Prometheus tự kiểm tra mình ở cổng 9090. Trong Grafana ở cổng 3000, bạn thêm nguồn Prometheus trỏ tới http://metrics:9090 rồi thử truy vấn up. Khi có dịch vụ model, bạn thêm địa chỉ lấy số đo của nó. Bài Docker bên dưới hướng dẫn NVIDIA Container Toolkit trên Linux khi cần GPU. Bài này chạy bằng CPU, còn khi thử model lớn bạn có thể thuê GPU theo giờ."),
+    p("Older tutorials often use MinIO, whose open-source project is no longer maintained. For your first training run, leave the shared services off and use the local files below. You can then distinguish a training failure from a problem reaching the storage service.", "Nhiều tài liệu cũ dùng MinIO, dự án mã mở đã ngừng bảo trì. Lần đầu huấn luyện, bạn cứ để các dịch vụ dùng chung tắt và dùng tệp cục bộ bên dưới. Nhờ vậy bạn phân biệt được lỗi huấn luyện với lỗi kết nối kho lưu trữ."),
     p("The following local check reads both YAML files with PyYAML. It lists the services, checks each published address and prints the first collection job. This catches a misplaced port binding before anyone starts a container.", "Phép kiểm cục bộ dưới đây đọc hai tệp YAML bằng PyYAML. Nó liệt kê dịch vụ, kiểm tra từng địa chỉ công bố rồi in tên công việc thu thập đầu tiên. Nhờ vậy bạn phát hiện được cổng mở sai địa chỉ trước khi bật container."),
     chay(`import yaml
 with open("compose.yaml") as f:
@@ -74,7 +86,6 @@ for name, service in services.items():
         print(name, port)
 with open("prometheus.yml") as f:
     print(yaml.safe_load(f)["scrape_configs"][0]["job_name"])`, `db objects tracking metrics charts
-objects 127.0.0.1:9001:9001
 tracking 127.0.0.1:5000:5000
 metrics 127.0.0.1:9090:9090
 charts 127.0.0.1:3000:3000
@@ -111,7 +122,8 @@ with open("noshow.csv", "w", newline="", encoding="utf-8") as f:
     w.writerow(["booking_id", "booked_at", "user_id", "lead_hours", "start_hour", "weekday", "minutes", "reminded", "past_bookings", "past_no_show_rate", "no_show"])
     w.writerows(rows)
 print("noshow.csv", len(rows), "rows,", sum(x[-1] for x in rows), "no-shows")`, `noshow.csv 12000 rows, 3183 no-shows`, "python"),
-    p("Read the loop from the booking time down to the update of seen. The lead time is drawn in hours, and the booking window expands from seven to thirty days on October 1. The formula for z raises the chance of absence for long waits and lowers it for a reminder. The final draw turns that chance into a binary label, the outcome the model will learn to predict.", "Bạn đọc vòng lặp từ ngày giờ đặt tới lúc cập nhật seen. Thời gian đặt trước được lấy theo giờ, từ 01/10 cửa sổ đặt mở rộng từ bảy lên ba mươi ngày. Công thức z tăng khả năng vắng khi phải chờ lâu và giảm khi có lời nhắc. Lần rút cuối biến xác suất ấy thành nhãn nhị phân, tức kết quả model sẽ học cách đoán."),
+    p("Why start with a fixed seed of 2027? The generator draws a habit for each of 400 people before it creates bookings, so a different random sequence would change the very people we are studying. The dictionary seen starts their counts at zero. Each trip through the loop advances the clock by fifteen minutes, picks a person and draws a wait from the booking window in force that day.", "Vì sao bắt đầu bằng seed cố định 2027? Bộ sinh rút thói quen cho từng người trong 400 người trước khi tạo lượt đặt, nên đổi chuỗi ngẫu nhiên là đổi ngay nhóm người ta đang nghiên cứu. Từ điển seen khởi tạo số đếm bằng không. Mỗi vòng lặp đẩy đồng hồ thêm mười lăm phút, chọn một người rồi rút thời gian chờ trong cửa sổ đặt đang áp dụng hôm ấy."),
+    p("On October 1 that window grows from seven to thirty days. The code rounds the session start down to the hour, picks its duration and flips a coin for the reminder. The expression for z makes absence more likely for a long wait and less likely with a reminder. One last random draw produces the label, and the CSV writer saves the rows in the order the model will read them.", "Ngày 01/10 cửa sổ ấy tăng từ bảy lên ba mươi ngày. Mã làm tròn giờ bắt đầu xuống đầu giờ, chọn thời lượng rồi tung đồng xu quyết định có nhắc hay không. Biểu thức z làm khả năng vắng tăng khi chờ lâu và giảm khi có nhắc. Lần rút cuối tạo nhãn, rồi trình ghi CSV lưu các dòng theo thứ tự model sẽ đọc."),
     p("The history counters are read before the current label is added. This is a useful shortcut for a simulation, but a real attendance record arrives after the room session. In Chapter 3 you will account for that delay. For now, treat reminded as a decision already recorded before scoring.", "Chương trình đọc bộ đếm lịch sử trước khi cộng nhãn hiện tại. Cách giản lược này tiện cho mô phỏng, nhưng ngoài đời phải đợi buổi sử dụng phòng kết thúc mới có kết quả điểm danh. Sang Chương 3 bạn sẽ tính cả độ trễ đó. Ở đây coi việc có nhắc hay không đã được quyết định trước lúc chấm điểm."),
     h("Train once and read both reports", "Huấn luyện một lần rồi đọc hai báo cáo"),
     p("Save the following file as train.py and run python train.py. The imports load the table, two estimators and a ranking metric. The seven columns describe the wait, the session, reminders and past behavior. The July and August rows teach the models, September checks them, and later rows show what the rule change does.", "Lưu tệp sau thành train.py rồi chạy python train.py. Các dòng import nạp bảng dữ liệu, hai thuật toán ước lượng và một chỉ số xếp hạng. Bảy cột mô tả thời gian chờ, buổi đặt, lời nhắc và hành vi trước đây. Dữ liệu tháng 7–8 để học, tháng 9 để kiểm tra, phần sau cho thấy tác động của quy định mới."),

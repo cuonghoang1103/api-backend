@@ -542,11 +542,6 @@ terraform destroy                                <span class="tok-comment"># typ
 <p>Afterwards run <code>unset CLOUDFLARE_API_TOKEN TF_VAR_zone_id</code>.</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Cloudflare account and downloads no provider) — on your machine you should see:</strong> <code>state list</code> prints the address <code>cloudflare_dns_record.api</code>; <code>state show</code> prints the arguments you declared plus attributes returned by Cloudflare, including the record's <code>id</code>. <strong>Done when:</strong> you can match the record in the dashboard to that address, and after <code>terraform destroy</code> the test record is gone.</p></div>
 
-<h3>What about cuongthai.com, and when you do not need this yet</h3>
-<p>cuongthai.com runs one VPS with Docker Compose and deploys with a script. Its "ledger" is currently scattered: the compose file, <code>.env</code> on the VPS, the Cloudflare dashboard and memory. Docker Compose also recognises its own containers, but through labels on the containers, so it needs no separate ledger file. Terraform needs one because it manages many things that cannot be labelled that way.</p>
-<p>A real story in the same spirit: on 23/09/2026 the deploy script pushed whatever <code>HEAD</code> was at push time instead of the commit actually deployed, so 26 undeployed commits reached GitHub. The fix was to pin the commit hash at the start. Every system needs an exact record of "what I did to which thing".</p>
-<p><strong>When it is worth it:</strong> when you have several DNS records, buckets or machines that must be rebuildable, or two or more people changing them. With one VPS and a few records that rarely change, a script plus documentation is still enough; adding Terraform adds one more thing to protect and back up.</p>
-
 <h3>How it is done at work</h3>
 <ul>
 <li>State does <strong>not live on a laptop</strong>; it sits in a remote backend (the place state is stored) with locking, encryption, versioning and few readers.</li>
@@ -1151,11 +1146,6 @@ terraform destroy                                <span class="tok-comment"># gõ
 <p>Xong thì <code>unset CLOUDFLARE_API_TOKEN TF_VAR_zone_id</code>.</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Cloudflare và không tải provider) — trên máy bạn, cần thấy:</strong> <code>state list</code> in địa chỉ <code>cloudflare_dns_record.api</code>; <code>state show</code> in các đối số bạn khai cùng những thuộc tính do Cloudflare trả về, trong đó có <code>id</code> của bản ghi. <strong>Đạt khi:</strong> bạn đối chiếu được bản ghi trên dashboard với đúng địa chỉ đó, và <code>terraform destroy</code> xong thì bản ghi thử biến mất.</p></div>
 
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com chạy một VPS + Docker Compose, deploy bằng script. "Sổ" hiện tại nằm rải rác: tệp compose, <code>.env</code> trên VPS, dashboard Cloudflare và trí nhớ. Docker Compose cũng nhận ra container của mình, nhưng nhờ nhãn gắn trên container nên không cần tệp sổ riêng. Terraform phải có sổ vì nó quản nhiều thứ không đánh nhãn được kiểu đó.</p>
-<p>Một chuyện thật cùng tinh thần: ngày 23/09/2026, script deploy đẩy <code>HEAD</code> tại thời điểm đẩy thay vì đúng commit đã deploy, nên 26 commit chưa deploy lọt lên GitHub. Cách sửa là ghi chốt mã commit ngay từ đầu. Hệ thống nào cũng cần một ghi chép chính xác "tôi đã làm gì với cái nào".</p>
-<p><strong>Khi nào đáng:</strong> khi có vài bản ghi DNS, bucket, máy phải dựng lại được, hoặc từ hai người trở lên cùng sửa. Nếu chỉ có một VPS, vài bản ghi hiếm khi đổi, thì script + tài liệu vẫn đủ; thêm Terraform nghĩa là thêm một thứ phải giữ an toàn và sao lưu.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>State <strong>không nằm trên laptop</strong> mà ở backend (nơi cất state) từ xa, có khoá, mã hoá, giữ phiên bản và ít người đọc được.</li>
@@ -1511,7 +1501,6 @@ Outputs:
 release = "v3"</div>
 <p>Binh waited, then planned <strong>after</strong> An had written, so the plan saw <code>v2b</code>. The ledger is intact. But look closely: the <code>v2b</code> that had just gone up was replaced by Binh's <code>v3</code>, and <code>-auto-approve</code> meant nobody read the plan.</p>
 <div class="callout warn"><p><strong>A lock only queues people; it does not judge who is right.</strong> If Binh's code is older, after waiting Binh still overwrites An's work. Preventing that is the job of Git and process: merge the main branch first, apply from a single place, have someone read the plan.</p></div>
-<p>cuongthai.com has met this kind of problem without any Terraform. On 19–20/08/2026, while releasing the desktop app, several working sessions all pressed release; GitHub Actions <code>concurrency:</code> only <em>queues</em> runs, it does not <em>block</em> duplicates. The fix was one single script that checks "no build is currently running" and "this version number has never been published".</p>
 
 <h3>What if there is no lock: a change disappears</h3>
 <p>The <code>http</code> backend only locks when you declare <code>lock_address</code>. Leave it out and you have a store without locking. Create this <code>main.tf</code> and put it in two folders, <code>nl-an</code> and <code>nl-binh</code>:</p>
@@ -1573,7 +1562,7 @@ terraform_data.record["www"]</div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Binh writes {www, docs}</div><div class="lz-nsub">Finishes first.</div></div></div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">An writes {www, api}</div><div class="lz-nsub">Overwrites the whole ledger. docs is forgotten.</div></div></div>
 </div>
-<p>This is called a <strong>lost update</strong>. On 03/07/2026 cuongthai.com met the real-world version of "two runs racing": two deploy processes started automatically on a push to <code>main</code>, and the feed returned 500 errors because the database schema lagged behind the new image. On 06/07 they raced again; the backend container died with <code>Exited (137)</code> and orphan containers were left. The fix was to remove deploy-on-push and deploy only through one manually run script with a fixed order, which creates "one at a time" by hand.</p>
+<p>A lost update occurs when two writers start from the same version and the last write hides the earlier one. Lock the state before changing it.</p>
 
 <h3>A stuck lock: the run died and the sign stayed</h3>
 <p>A laptop runs out of battery, a CI job is cancelled, a process is killed: nobody takes the sign down. The authoring machine staged it by letting An run <code>release=v4</code> for 40 seconds and killing it halfway (<code>kill -9</code>). The last lines An managed to print:</p>
@@ -2003,10 +1992,6 @@ $ ls -l ../backup | awk 'NR&gt;1 {print $1, $NF}'
 <p>Whoever gets the R2 key pair or the <code>PG_CONN_STR</code> string can <em>read</em> every secret in state and <em>write</em> a forged ledger so that your next apply deletes the wrong thing. Where would they find it? A <code>.terraform/</code> folder packaged by mistake, shell history, and CI logs. In March 2025 the action <code>tj-actions/changed-files</code> (a popular reusable block for GitHub Actions) had code injected that leaked secrets into CI logs (CVE-2025-30066).</p>
 <p>Defences: a token that opens only the state bucket; different tokens for dev and prod; keys read from environment variables; actions pinned by SHA (the full commit hash); and if it leaks, revoke the token, then rotate every secret that was ever in state.</p>
 
-<h3>What about cuongthai.com, and when you do not need this yet</h3>
-<p>cuongthai.com is one VPS running Docker Compose, one operator, deployed by a script; images and video live on R2. If DNS and buckets move into Terraform, the lightest choice is to add <em>one dedicated R2 bucket</em> for state, since R2 is already familiar and no extra server needs care. Never share the bucket or the key with web data: on 10/10/2026, running tests on a personal machine with real R2 keys left junk in the production bucket, and 98 files had to be cleaned up by hand.</p>
-<p><strong>Not needed yet:</strong> you are learning alone, resources are fake as in this lesson, and losing them is harmless. Local state is enough, as long as you do not commit it. <strong>Needed at once when:</strong> a second person appears, CI runs apply, or rebuilding after losing the ledger would hurt. A SWP391 team project where two people change infrastructure already qualifies.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>State lives in a remote backend with locking, encryption, history and narrow read access. Each environment and each layer has its own ledger (different <code>key</code> or workspace).</li>
@@ -2356,7 +2341,6 @@ Outputs:
 release = "v3"</div>
 <p>Bình chờ, rồi lập plan <strong>sau khi</strong> An ghi xong, nên plan thấy <code>v2b</code>. Sổ không hỏng. Nhưng nhìn kỹ: bản <code>v2b</code> vừa lên đã bị <code>v3</code> của Bình thay mất, và <code>-auto-approve</code> khiến không ai đọc plan.</p>
 <div class="callout warn"><p><strong>Khoá chỉ xếp hàng, không phân xử đúng sai.</strong> Code của Bình cũ hơn thì sau khi chờ, Bình vẫn đè lên việc của An. Chống chuyện đó là việc của Git và quy trình: gộp nhánh chính trước, apply từ một chỗ duy nhất, có người đọc plan.</p></div>
-<p>cuongthai.com từng gặp đúng loại này, dù không dính Terraform. Ngày 19–20/08/2026, khi phát hành app desktop, nhiều phiên làm việc cùng bấm phát hành; <code>concurrency:</code> của GitHub Actions chỉ <em>xếp hàng</em> chứ không <em>chặn</em> việc trùng. Cách sửa là một script duy nhất kiểm "không có lượt dựng nào đang chạy" và "số phiên bản chưa từng công bố".</p>
 
 <h3>Nếu không có khoá thì sao: một thay đổi biến mất</h3>
 <p>Backend <code>http</code> chỉ khoá khi bạn khai <code>lock_address</code>. Bỏ nó đi, ta có một kho không khoá. Tạo <code>main.tf</code> sau, chép vào hai thư mục <code>nl-an</code> và <code>nl-binh</code>:</p>
@@ -2418,7 +2402,7 @@ terraform_data.record["www"]</div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Bình ghi {www, docs}</div><div class="lz-nsub">Xong trước.</div></div></div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">An ghi {www, api}</div><div class="lz-nsub">Đè cả cuốn sổ. docs mất dấu.</div></div></div>
 </div>
-<p>Đây gọi là <strong>lost update</strong> (mất cập nhật). Ngày 03/07/2026, cuongthai.com gặp bản đời thật của chuyện "hai lượt chạy đua nhau": hai quy trình deploy tự chạy khi push lên <code>main</code>, feed trả lỗi 500 vì schema CSDL đi sau ảnh mới. Ngày 06/07 lại đua, container backend chết <code>Exited (137)</code> và còn container mồ côi. Cách sửa là bỏ deploy-khi-push, chỉ deploy bằng một script chạy tay theo trình tự cố định, tức là tự tạo ra "mỗi lúc một người".</p>
+<p>Mất cập nhật xảy ra khi hai người cùng đọc một phiên bản rồi lần ghi sau che mất lần ghi trước. Hãy khoá state trước khi sửa.</p>
 
 <h3>Khoá kẹt: lượt chạy chết mà biển còn treo</h3>
 <p>Laptop sập pin, job CI bị huỷ, tiến trình bị giết: không ai gỡ biển. Máy soạn giả cảnh đó bằng cách cho An chạy <code>release=v4</code> mất 40 giây rồi giết ngang (<code>kill -9</code>) giữa chừng. Dòng cuối An kịp in:</p>
@@ -2847,10 +2831,6 @@ $ ls -l ../backup | awk 'NR&gt;1 {print $1, $NF}'
 <h3>Góc kẻ xấu: khoá vào kho sổ là chìa vào cả hạ tầng</h3>
 <p>Ai lấy được cặp khoá R2 hay chuỗi <code>PG_CONN_STR</code> thì <em>đọc</em> được mọi bí mật trong state, và <em>ghi</em> được sổ giả để lượt apply sau của bạn xoá nhầm. Họ lấy ở đâu? Thư mục <code>.terraform/</code> bị đóng gói nhầm, lịch sử shell, và log CI. Tháng 3/2025, action <code>tj-actions/changed-files</code> (một khối dùng lại phổ biến của GitHub Actions) bị chèn mã làm lộ bí mật trong log CI (CVE-2025-30066).</p>
 <p>Cách phòng: token chỉ mở đúng bucket state; dev và prod hai token khác nhau; đọc khoá từ biến môi trường; ghim action theo SHA (mã commit đầy đủ); lộ thì thu hồi token rồi đổi mọi bí mật từng nằm trong state.</p>
-
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com là một VPS chạy Docker Compose, một người vận hành, deploy bằng script; ảnh và video trên R2. Nếu đưa DNS và bucket vào Terraform, lựa chọn nhẹ nhất là thêm <em>một bucket R2 riêng</em> cho state, vì đã quen R2 và không phải nuôi thêm máy chủ. Đừng dùng chung bucket hay chung khoá với dữ liệu web: ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 thật đã để rác trên bucket production, phải dọn tay 98 tệp.</p>
-<p><strong>Khi nào chưa cần:</strong> đang học một mình, tài nguyên giả như bài này, mất cũng không sao. State cục bộ là đủ, miễn không commit. <strong>Cần ngay khi:</strong> có người thứ hai, có CI chạy apply, hoặc dựng lại mất sổ sẽ đau. Đồ án SWP391 mà hai bạn cùng sửa hạ tầng là đã đủ điều kiện.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3725,10 +3705,6 @@ if the log kept only status &lt; 400: 0 of 3 refusals visible</div>
 <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Fix the cause and report</span><span class="lz-d">Tell the owner at once, do not hide it; repair the hole.</span></div>
 </div>
 
-<h3>What about cuongthai.com, and when you do not need this yet</h3>
-<p>cuongthai.com keeps its secrets in <code>/opt/…/.env</code> on the VPS, builds images on a home machine and deploys with a script. That is already a rough form of the reference pattern: secrets stay where the program runs and do not travel with the code. If DNS and R2 buckets move into Terraform, keep the same rule: do not copy the contents of <code>.env</code> into Terraform variables.</p>
-<p><strong>Enough for one person:</strong> state in a separate, non-public bucket, an Object Read &amp; Write token limited to that bucket, encrypted backups. <strong>Add client-side encryption when</strong> the state must contain real secrets, or many people or machines can read the bucket, or a client requires it. The price is one more key to keep; a solo operator who loses it locks themselves out.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Remote state, encrypted at rest (often with a dedicated KMS key), public access blocked, versioned, read access only for the CI role and one emergency role. Prod state often sits in a separate account or project.</li>
@@ -4589,10 +4565,6 @@ if the log kept only status &lt; 400: 0 of 3 refusals visible</div>
 <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Vá nguyên nhân và báo</span><span class="lz-d">Báo người phụ trách ngay, đừng tự giấu; sửa chỗ để lọt.</span></div>
 </div>
 
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com giữ bí mật trong tệp <code>/opt/…/.env</code> trên VPS, build ảnh ở máy nhà, deploy bằng script. Đó đã là mẫu tham chiếu ở dạng thô: bí mật nằm tại chỗ chạy, không đi theo code. Nếu đưa DNS và bucket R2 vào Terraform, nguyên tắc nên giữ y như vậy: đừng chép nội dung <code>.env</code> thành biến Terraform.</p>
-<p><strong>Mức đủ cho một người:</strong> state ở bucket riêng không công khai, token Object Read &amp; Write chỉ mở đúng bucket đó, bản sao đã mã hoá. <strong>Đáng thêm mã hoá phía client khi</strong> state buộc phải chứa bí mật thật, hoặc nhiều người/máy đọc được bucket, hoặc khách hàng yêu cầu. Cái giá là thêm một chìa phải giữ; một người mà để mất chìa thì tự khoá mình ngoài cửa.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>State từ xa, mã hoá khi lưu (thường dùng khoá KMS riêng), chặn công khai, có versioning, quyền đọc chỉ cho vai CI và một vai khẩn cấp. State prod thường ở tài khoản hoặc project tách riêng.</li>
@@ -4701,7 +4673,6 @@ if the log kept only status &lt; 400: 0 of 3 refusals visible</div>
 <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Operate</span><span class="lz-d">Apply the plan you read, or run the command.</span></div>
 <div class="lz-step"><span class="lz-k">Step 5</span><span class="lz-t">Prove it</span><span class="lz-d">Another <code>plan</code> must say "No changes" (or show exactly the change you intend).</span></div>
 </div>
-<p>Step 1 is not ceremony. On cuongthai.com, on 06/07/2026, two deploy processes raced while recreating the backend container: it died with <code>Exited (137)</code> and left an orphan container. That was a deploy, not Terraform, but the lesson is identical: two hands changing one thing give a result nobody can predict.</p>
 
 <h3>Preparing the table: two fake "buckets" you can see</h3>
 <p>As in lesson 4.1, <code>terraform_data</code> creates a file in <code>cloud/</code> to play the real object (a lab trick; in real life the provider does this). This time a destroy-time command (<code>when = destroy</code>) is added to remove that file.</p>
@@ -5154,7 +5125,7 @@ v004.tfstate  serial=5  backups,logs,uploads</div>
 aws s3api list-object-versions --bucket "$BUCKET" --prefix "$KEY" --query "Versions[?Key=='$KEY'].[VersionId,LastModified,IsLatest]" --output table
 aws s3api get-object --bucket "$BUCKET" --key "$KEY" --version-id "$VERSION_ID" ~/state-backup/old.tfstate</code></pre>
 <p><code>--prefix</code> matches every object whose name <em>starts with</em> <code>KEY</code>, including the lock file <code>KEY.tflock</code> when <code>use_lockfile</code> is on (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>). The <code>Versions[?Key==…]</code> part of <code>--query</code> keeps only versions whose name is exactly <code>KEY</code>. The outer double quotes let the shell replace <code>$KEY</code> with its real value.</p>
-<p>With the file in hand, proceed as above: raise <code>serial</code>, <code>push</code>, <code>plan</code>. R2 is different: it has no bucket versioning (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>), so you <strong>only have the copies you made yourself</strong> before each apply or surgery. If you plan to keep cuongthai.com's state on R2, make this command part of the routine from the start:</p>
+<p>With the file in hand, proceed as above: raise <code>serial</code>, <code>push</code>, <code>plan</code>. R2 is different: it has no bucket versioning (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>), so you <strong>only have the copies you made yourself</strong> before each apply or surgery. If you plan to keep LabFlow's state on R2, make this command part of the routine from the start:</p>
 <pre><code class="language-bash">(umask 077; mkdir -p ~/state-backup; terraform state pull &gt; ~/state-backup/before-$(date -u +%Y%m%dT%H%M%SZ).tfstate)</code></pre>
 <p>The parentheses run the command in a subshell, so you can paste this one line into a new terminal: it creates the directory itself, only you can read the new file, and the <code>umask</code> of your current shell stays as it was.</p>
 
@@ -5280,10 +5251,6 @@ removed {
 <h3>Attacker's view: editing state is a way to hide things</h3>
 <p>Whoever can write the state store, or merge code, can: add <code>removed</code> so an object leaves management (plan then stops reporting changes to it); push a fake state so the next apply destroys the wrong thing; or <code>state push -force</code> to wipe history in a store without versions. Defences: state write access only for the pipeline and a few people; a store with versions and access logs (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-3-bao-mat">lesson 4.3</a>); a second reader for any pull request containing <code>removed</code> or <code>destroy</code>.</p>
 
-<h3>What about cuongthai.com, and when you do not need this</h3>
-<p>cuongthai.com is today one VPS running Docker Compose, deployed by script; there is no state to operate on. "Renaming" a service means editing the Compose file and handling the rest by hand. Once DNS and the R2 bucket move into Terraform, <code>moved</code> and <code>removed</code> become real work: the image/video bucket must never be destroyed because of a rename.</p>
-<p><strong>Not needed when:</strong> throwaway resources, rebuilt in minutes, holding no data. Just destroy and apply. <strong>Needed as soon as:</strong> an object holds data, has an address others point to, or recreating it causes an outage.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Refactors are their own pull request with a plan showing <code>0 to destroy</code>; the reviewer reads every "has moved" line.</li>
@@ -5374,7 +5341,6 @@ removed {
 <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Mổ</span><span class="lz-d">Apply bản plan đã đọc, hoặc chạy lệnh.</span></div>
 <div class="lz-step"><span class="lz-k">Bước 5</span><span class="lz-t">Chứng minh</span><span class="lz-d"><code>plan</code> lại phải ra "No changes" (hoặc đúng thay đổi bạn định làm).</span></div>
 </div>
-<p>Bước 1 không phải hình thức. Trên cuongthai.com, ngày 06/07/2026, hai quy trình deploy đua nhau khi tạo lại container backend làm container chết <code>Exited (137)</code> và để lại container mồ côi. Đó là deploy chứ không phải Terraform, nhưng bài học giống hệt: hai bàn tay cùng sửa một thứ thì kết quả không ai đoán được.</p>
 
 <h3>Chuẩn bị bàn mổ: hai "bucket" giả mà nhìn thấy được</h3>
 <p>Như bài 4.1, ta cho <code>terraform_data</code> tạo một tệp trong <code>cloud/</code> để đóng vai vật thật (mẹo lab, ngoài đời provider làm việc đó). Lần này thêm một lệnh chạy lúc huỷ (<code>when = destroy</code>) để xoá tệp đó.</p>
@@ -5827,7 +5793,7 @@ v004.tfstate  serial=5  backups,logs,uploads</div>
 aws s3api list-object-versions --bucket "$BUCKET" --prefix "$KEY" --query "Versions[?Key=='$KEY'].[VersionId,LastModified,IsLatest]" --output table
 aws s3api get-object --bucket "$BUCKET" --key "$KEY" --version-id "$VERSION_ID" ~/state-backup/old.tfstate</code></pre>
 <p><code>--prefix</code> khớp mọi object có tên <em>bắt đầu bằng</em> <code>KEY</code>, gồm cả tệp khoá <code>KEY.tflock</code> khi bật <code>use_lockfile</code> (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>). Phần <code>Versions[?Key==…]</code> trong <code>--query</code> chỉ giữ phiên bản có tên đúng bằng <code>KEY</code>. Nháy kép bao ngoài để shell thay <code>$KEY</code> bằng giá trị thật.</p>
-<p>Có tệp rồi thì làm như trên: tăng <code>serial</code>, <code>push</code>, <code>plan</code>. R2 thì khác: nó không có bucket versioning (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>), nên bạn <strong>chỉ có những bản tự sao</strong> trước mỗi lần apply hoặc mổ. Nếu định để state của cuongthai.com trên R2, đưa lệnh này vào quy trình ngay từ đầu:</p>
+<p>Có tệp rồi thì làm như trên: tăng <code>serial</code>, <code>push</code>, <code>plan</code>. R2 thì khác: nó không có bucket versioning (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>), nên bạn <strong>chỉ có những bản tự sao</strong> trước mỗi lần apply hoặc mổ. Nếu định để state của LabFlow trên R2, đưa lệnh này vào quy trình ngay từ đầu:</p>
 <pre><code class="language-bash">(umask 077; mkdir -p ~/state-backup; terraform state pull &gt; ~/state-backup/before-$(date -u +%Y%m%dT%H%M%SZ).tfstate)</code></pre>
 <p>Cặp ngoặc đơn chạy lệnh trong một shell con, nên dán riêng dòng này vào một cửa sổ mới cũng được: nó tự tạo thư mục, tệp mới chỉ mình bạn đọc được, còn <code>umask</code> của shell đang dùng không đổi.</p>
 
@@ -5953,10 +5919,6 @@ removed {
 <h3>Góc kẻ xấu: sửa sổ là một cách giấu đồ</h3>
 <p>Ai ghi được vào kho state, hoặc merge được code, có thể: thêm <code>removed</code> để một vật rời khỏi tầm quản lý (từ đó plan không còn báo khi nó bị sửa); đẩy một sổ giả để lượt apply sau huỷ nhầm; hoặc <code>state push -force</code> đè mất lịch sử ở kho không có phiên bản. Cách phòng: quyền ghi state chỉ cho pipeline và vài người; kho giữ phiên bản và nhật ký truy cập (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-3-bao-mat">bài 4.3</a>); PR có <code>removed</code> hoặc <code>destroy</code> phải được người thứ hai đọc.</p>
 
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com hiện là một VPS chạy Docker Compose, deploy bằng script; không có state nào để mổ. "Đổi tên" một service nghĩa là sửa tệp Compose và tự lo phần còn lại bằng tay. Khi đưa DNS và bucket R2 vào Terraform, <code>moved</code> và <code>removed</code> mới thành việc thật: bucket ảnh/video là thứ tuyệt đối không được huỷ vì một lần đổi tên.</p>
-<p><strong>Khi nào chưa cần:</strong> tài nguyên thử, dựng lại trong vài phút, không có dữ liệu. Cứ destroy rồi apply lại cho nhanh. <strong>Cần ngay khi:</strong> vật có dữ liệu, có địa chỉ người khác đang trỏ vào, hoặc tạo lại gây gián đoạn.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Refactor đi bằng PR riêng, đính kèm plan có <code>0 to destroy</code>; người review đọc từng dòng "has moved".</li>
@@ -6067,7 +6029,7 @@ removed {
 <li>PR 4: run <code>./tai-nan.sh</code>, then bring the state back so that <code>node cham.mjs</code> prints <code>6/6 checks pass</code>.</li>
 <li>Read the plan before every apply. No state file, plan file or secret file goes into Git.</li>
 </ol>
-<p><strong>Limits:</strong> no cloud, no network. <code>terraform_data</code> is a built-in resource that only records values in state; here it plays the database, the buckets (file containers) and the DNS records. So “not destroyed” is checked through the IDs in the state, not by looking at a real bucket. <code>labflow.example</code> and <code>203.0.113.20</code> are a name and address reserved for documentation. The lab passwords are fake strings.</p>
+<p><strong>Limits:</strong> no cloud, no network. <code>terraform_data</code> is a built-in resource that only records values in state; here it plays the database, the buckets (file containers) and the DNS records. So “not destroyed” is checked through the IDs in the state, not by looking at a real bucket. <code>LabFlow</code> and <code>203.0.113.20</code> are a name and address reserved for documentation. The lab passwords are fake strings.</p>
 
 <h3>Setup</h3>
 <p>You need the lab from <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>, plus Node 22 or later and <code>jq</code> (a JSON reader). On Windows, work inside WSL2 (Linux running inside Windows). The outputs below come from macOS arm64 with this Terraform version; your IDs, times and some line order will differ.</p>
@@ -6432,10 +6394,6 @@ Plan: 0 to add, 2 to change, 1 to destroy.
 <li>Outsourcing projects (work done for a client): you often take over Terraform someone else wrote. Ask first: where is the state, who can read it, does it keep versions, who do I call for a stuck lock.</li>
 <li>Your first intern week: most likely you may only read plans and the state of the dev environment. If you see “to add” or “to destroy” and cannot explain it, stop and ask; do not apply.</li>
 </ul>
-<h3>What about cuongthai.com, and when you do not need this yet</h3>
-<p>cuongthai.com is one VPS running Docker Compose behind Cloudflare, deployed with a script, with secrets in a <code>.env</code> file on the VPS. There is no state to store there yet. If DNS and the R2 buckets (Cloudflare’s object storage) moved into Terraform, this lab would be the first-day to-do list: a separate remote store, a narrow token, and never turning the contents of <code>.env</code> into Terraform variables. You do not need it yet when there are a few records that almost never change and one person edits them: the dashboard plus a notes file is enough.</p>
-<div class="note-ct"><p>“Record the IDs before you edit” is the same idea as a real lesson cuongthai.com learned on 23/09/2026: the deploy script pushed <code>HEAD</code> <em>as it was at push time</em> instead of the commit that was deployed, and 26 undeployed commits reached GitHub; the fix was to pin the commit ID at the very start. Before doing something dangerous, record where you started.</p></div>
-
 <h3>What the interviewer will ask</h3>
 <p><strong>1. (Intern/fresher) “The project keeps its state on one person’s machine. How would you move it to a shared store?”</strong><br>Model answer: “Agree with the team to stop applying, back up the state, write the backend block, run <code>init -migrate-state</code>, check the plan says No changes, test the lock, then deal with the <code>.backup</code> file left on the machine.” Follow-up: “Why is ‘to add’ a bad sign?” — Terraform is reading an empty record. Common mistake: running <code>init -reconfigure</code> and applying, which skips copying the old state.</p>
 <p><strong>2. (Fresher → 1 year) “You removed the password from the code and the current state is clean. Done?”</strong><br>Model answer: “No. Old state versions, backup files, plan files, Git history and CI logs may still have it. Rotate the password.” Follow-up: “Can we just delete all old versions?” — you lose your way back and cannot be sure you counted every copy; only rotation makes the old value useless. Common mistake: “adding <code>sensitive = true</code> fixes it”.</p>
@@ -6775,7 +6733,7 @@ Error message: HTTP remote state already locked:
 <li>PR 4: chạy <code>./tai-nan.sh</code>, rồi đưa sổ về đúng, <code>node cham.mjs</code> in <code>6/6 checks pass</code>.</li>
 <li>Đọc plan trước mỗi lần apply. Không tệp state, tệp plan hay tệp bí mật nào vào Git.</li>
 </ol>
-<p><strong>Giới hạn:</strong> không cần cloud, không cần mạng. <code>terraform_data</code> là tài nguyên dựng sẵn chỉ ghi giá trị vào state, ở đây đóng vai CSDL, bucket (ngăn chứa tệp) và bản ghi DNS. Vì thế "vật không bị huỷ" được kiểm bằng ID trong sổ, không phải bằng việc nhìn một bucket thật. <code>labflow.example</code> và <code>203.0.113.20</code> là tên, địa chỉ dành cho tài liệu. Mật khẩu trong lab là chuỗi giả.</p>
+<p><strong>Giới hạn:</strong> không cần cloud, không cần mạng. <code>terraform_data</code> là tài nguyên dựng sẵn chỉ ghi giá trị vào state, ở đây đóng vai CSDL, bucket (ngăn chứa tệp) và bản ghi DNS. Vì thế "vật không bị huỷ" được kiểm bằng ID trong sổ, không phải bằng việc nhìn một bucket thật. <code>LabFlow</code> và <code>203.0.113.20</code> là tên, địa chỉ dành cho tài liệu. Mật khẩu trong lab là chuỗi giả.</p>
 
 <h3>Chuẩn bị</h3>
 <p>Cần lab dựng ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>, thêm Node 22 trở lên và <code>jq</code> (công cụ đọc JSON). Trên Windows làm trong WSL2 (Linux chạy bên trong Windows). Output dưới đây chạy trên macOS arm64 với bản Terraform này; ID, giờ và vài thứ tự dòng của bạn sẽ khác.</p>
@@ -7140,10 +7098,6 @@ Plan: 0 to add, 2 to change, 1 to destroy.
 <li>Dự án outsourcing (làm thuê cho khách): bạn thường nhận lại Terraform người khác viết. Hỏi trước: state ở đâu, ai đọc được, có phiên bản không, khoá kẹt thì gọi ai.</li>
 <li>Tuần đầu intern: nhiều khả năng bạn chỉ được đọc plan và state của môi trường dev. Thấy "to add" hay "to destroy" mà không giải thích được thì dừng và hỏi, đừng apply.</li>
 </ul>
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com là một VPS chạy Docker Compose sau Cloudflare, deploy bằng script, bí mật nằm trong tệp <code>.env</code> trên VPS. Ở đó chưa có state nào để cất. Nếu đưa DNS và bucket R2 (kho tệp của Cloudflare) vào Terraform thì lab này là danh sách việc phải làm ngay ngày đầu: kho từ xa riêng, token hẹp, không đưa nội dung <code>.env</code> thành biến Terraform. Chưa cần khi chỉ có vài bản ghi hầu như không đổi và một người sửa: trang quản trị cộng một tệp ghi chú vẫn đủ.</p>
-<div class="note-ct"><p>Việc "chụp ID trước khi sửa" cùng một ý với bài học thật ngày 23/09/2026 của cuongthai.com: script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt mã commit ngay lúc bắt đầu. Làm việc nguy hiểm thì ghi lại điểm xuất phát trước.</p></div>
-
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "Dự án đang để state trên máy một người. Em chuyển lên kho chung thế nào?"</strong><br>Trả lời mẫu: "Hẹn cả đội ngừng apply, sao một bản state, viết khối backend, chạy <code>init -migrate-state</code>, kiểm plan ra No changes, thử khoá, rồi xử lý bản <code>.backup</code> còn trên máy." Đào sâu: "Vì sao plan ra 'to add' là dấu hiệu xấu?" — Terraform đang đọc một sổ trống. Lỗi hay gặp: chạy <code>init -reconfigure</code> rồi apply, tức bỏ qua việc chép sổ cũ.</p>
 <p><strong>2. (Fresher → 1 năm) "Em đã bỏ mật khẩu khỏi code và state hiện tại sạch. Xong chưa?"</strong><br>Trả lời mẫu: "Chưa. Bản cũ của state, tệp backup, tệp plan, lịch sử Git và log CI có thể còn. Phải xoay mật khẩu." Đào sâu: "Xoá hết bản cũ cho sạch được không?" — mất đường lùi, và không chắc đã đếm đủ bản sao; xoay mới làm giá trị cũ vô dụng. Lỗi hay gặp: "thêm <code>sensitive = true</code> là được".</p>
@@ -7480,7 +7434,7 @@ Error message: HTTP remote state already locked:
 <div class="lz-step"><span class="lz-k">4.5</span><span class="lz-t">Prove it</span><span class="lz-d">Move state to a locked store, take the password out, refactor and recover without recreating anything.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — reaching for the override flag.</strong> force-unlock, -lock=false, -force and "just apply again" all make the message go away. None of them tells you who else was writing or what was already changed. Stop, copy the current state, find the cause, and only then choose a command. You are done when plan shows what you expect, usually No changes.</p></div>
-<div class="callout warn"><p><strong>In a real project.</strong> In your first intern week, ask where state lives, what you may read, and who handles a stuck lock; do not run state commands on shared state by yourself. A common interview question is "what happens if two people apply at the same time": answer with the lock, then add what the lock does not check. For cuongthai.com (one VPS, Docker Compose, a deploy script), there is no Terraform state to protect yet; remote locked state becomes worth it with a second person, an apply from CI, or objects that would hurt to recreate.</p></div>
+<div class="callout warn"><p><strong>In a real project.</strong> In your first intern week, ask where state lives, what you may read, and who handles a stuck lock; do not run state commands on shared state by yourself. A common interview question is "what happens if two people apply at the same time": answer with the lock, then add what the lock does not check.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/state/locking" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — state locking</span><span class="lc-sub">What locking covers, force-unlock and why the lock ID is required.</span></span>
@@ -7513,7 +7467,7 @@ Error message: HTTP remote state already locked:
 <div class="lz-step"><span class="lz-k">4.5</span><span class="lz-t">Chứng minh</span><span class="lz-d">Đưa sổ lên kho có khoá, rút mật khẩu, dời cấu trúc và cứu sổ mà không tạo lại vật nào.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — vớ ngay lấy cờ bỏ qua.</strong> force-unlock (gỡ khoá), -lock=false, -force và "apply lại phát nữa" đều làm thông báo biến mất. Không cái nào cho bạn biết ai khác đang ghi, hay cái gì đã bị đổi rồi. Dừng lại, chép bản state hiện tại, tìm nguyên nhân, rồi mới chọn lệnh. Xong việc là khi plan ra đúng điều bạn chờ đợi, thường là No changes.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập, hãy hỏi state nằm đâu, mình được đọc gì, khoá kẹt thì ai xử lý; đừng tự chạy lệnh state trên sổ chung. Câu phỏng vấn hay gặp là "hai người apply cùng lúc thì sao": trả lời về khoá, rồi nói thêm điều khoá không kiểm. Với cuongthai.com (một VPS, Docker Compose, script deploy), hiện chưa có state Terraform nào phải giữ; state từ xa có khoá đáng công khi có người thứ hai, có CI (máy chạy tự động) chạy apply, hoặc có thứ mà tạo lại sẽ đau.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập, hãy hỏi state nằm đâu, mình được đọc gì, khoá kẹt thì ai xử lý; đừng tự chạy lệnh state trên sổ chung. Câu phỏng vấn hay gặp là "hai người apply cùng lúc thì sao": trả lời về khoá, rồi nói thêm điều khoá không kiểm.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/state/locking" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — khoá state</span><span class="lc-sub">Khoá che những gì, force-unlock và vì sao phải đưa đúng ID của khoá.</span></span>
@@ -7621,7 +7575,7 @@ Error message: HTTP remote state already locked:
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "v3 matches the code. Pushed unchanged it is refused (\"cannot import state with serial 3 over newer state with serial 4\"), so raise the serial in a copy; the plan then shows No changes. v1 looks most complete and is the trap: it brings reports back, and the plan wants to destroy the other team's object and create logs again. Apply would create second copies of db and web. Save the broken version first and do not use -force.|||v3 khớp với code. Đẩy nguyên thì bị từ chối (\"cannot import state with serial 3 over newer state with serial 4\"), nên chép ra rồi tăng serial (số thứ tự bản ghi); sau đó plan báo No changes. v1 trông đầy đủ nhất và chính là cái bẫy: nó mang reports về sổ, và plan đòi huỷ vật của đội khác, đồng thời tạo lại logs. Còn apply sẽ tạo bản thứ hai của db và web. Nhớ giữ lại bản đang hỏng trước, và đừng dùng -force."
+            "explanation": "V3 matches the code. Pushed unchanged it is refused (\"cannot import state with serial 3 over newer state with serial 4\"), so raise the serial in a copy; the plan then shows No changes. v1 looks most complete and is the trap: it brings reports back, and the plan wants to destroy the other team's object and create logs again. Apply would create second copies of db and web. Save the broken version first and do not use -force.|||V3 khớp với code. Đẩy nguyên thì bị từ chối (\"cannot import state with serial 3 over newer state with serial 4\"), nên chép ra rồi tăng serial (số thứ tự bản ghi); sau đó plan báo No changes. v1 trông đầy đủ nhất và chính là cái bẫy: nó mang reports về sổ, và plan đòi huỷ vật của đội khác, đồng thời tạo lại logs. Còn apply sẽ tạo bản thứ hai của db và web. Nhớ giữ lại bản đang hỏng trước, và đừng dùng -force."
           }
         ]
       },

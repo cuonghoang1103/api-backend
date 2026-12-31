@@ -469,7 +469,7 @@ for (const k of ['globalUntrustedLibraries', 'globalLibraries'])
 <div class="out">shellcheck smoke.sh: 0 cảnh báo
 unclassified.globalUntrustedLibraries: labflow-lib
 unclassified.globalLibraries: company-deploy</div>
-<p>Treating 401 as green is deliberate: a route asking for login is a <em>route that is mounted</em>. A real cuongthai.com story: on 02/07/2026 production ran an old build that had not mounted <code>/api/v1/gifs</code> and returned 404; the project then added a smoke test that blocks on 404. <code>labflowSmoke</code> packages that kind of check so every repository has it.</p>
+<p>A 401 can show that the route is mounted and requires authentication. Check its expected status and test the authenticated response separately.</p>
 <p><strong>Level 2</strong>: <strong>JenkinsPipelineUnit</strong> is a testing library that runs pipeline code as ordinary Groovy, with each step replaced by a fake (mock). File <code>labflow-lib/test/groovy/LabflowSmokeTest.groovy</code>:</p>
 <pre><code class="language-text">import com.lesfurets.jenkins.unit.BasePipelineTest
 import org.junit.jupiter.api.BeforeEach
@@ -560,9 +560,6 @@ git push -u origin main v1.0.0</code></pre>
 </table>
 <p>The official documentation warns plainly: with a trusted library, <em>anyone able to push commits to that repository could obtain unlimited access to Jenkins</em>. An attacker need not attack Jenkins at all: taking over one Git account that can push to the library, then waiting for the next build of a project following <code>main</code>, is enough. Defences: protected main branch and tags, mandatory review, few people with push rights, two-factor login, SHA pins for important projects. A trusted library that allows version override also lets a Jenkinsfile editor pick an unreviewed ref of that repository, so consider turning <code>allowVersionOverride</code> off.</p>
 <p>One more thing: do not use <code>@Grab</code> (downloading Java libraries at run time) in a shared library. The documentation does not recommend it; if you need an external tool, install it on the agent and call it with <code>sh</code>. Permissions come in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-5-quyen">lesson 5.5</a>. GitLab solves sharing with <code>include</code> and components, covered later in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-3-tai-su-dung">lesson 7.3</a>.</p>
-
-<h3>What about cuongthai.com?</h3>
-<div class="note-ct"><p><strong>Not needed yet.</strong> The project has one VPS and a deploy script run by hand; the smoke test that blocks on 404 is already part of that process. "Shared" only needs to be a script file in the repository. A shared library pays off when there are <em>many</em> repositories and people on one Jenkins and you have copied the same block a third time — for instance an outsourcing team with separate API, web and IoT services. The 23/09/2026 lesson (the deploy script pushed <code>HEAD</code> at push time instead of the commit it had deployed) applies too: lock the exact SHA, do not follow a moving name.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -1161,7 +1158,7 @@ for (const k of ['globalUntrustedLibraries', 'globalLibraries'])
 <div class="out">shellcheck smoke.sh: 0 cảnh báo
 unclassified.globalUntrustedLibraries: labflow-lib
 unclassified.globalLibraries: company-deploy</div>
-<p>Test 401 vẫn xanh là cố ý: route đòi đăng nhập tức là <em>route đã được gắn</em>. Chuyện thật của cuongthai.com: ngày 02/07/2026 production chạy một bản build cũ không gắn route <code>/api/v1/gifs</code>, trả 404; sau đó dự án thêm smoke test chặn 404. Bước <code>labflowSmoke</code> gói đúng loại kiểm đó để repo nào cũng có.</p>
+<p>Mã 401 có thể cho thấy tuyến đã được gắn và cần xác thực. Hãy kiểm tra mã mong đợi rồi thử riêng phản hồi sau đăng nhập.</p>
 <p><strong>Tầng 2</strong>: <strong>JenkinsPipelineUnit</strong> là thư viện test chạy pipeline bằng Groovy thường, mỗi step được thay bằng bản giả (mock). Tệp <code>labflow-lib/test/groovy/LabflowSmokeTest.groovy</code>:</p>
 <pre><code class="language-text">import com.lesfurets.jenkins.unit.BasePipelineTest
 import org.junit.jupiter.api.BeforeEach
@@ -1252,9 +1249,6 @@ git push -u origin main v1.0.0</code></pre>
 </table>
 <p>Tài liệu chính thức cảnh báo thẳng: với thư viện trusted, <em>ai đẩy được commit vào repo đó có thể có quyền không giới hạn trên Jenkins</em>. Kẻ xấu không cần tấn công Jenkins: chỉ cần chiếm một tài khoản Git có quyền đẩy vào repo thư viện, rồi chờ build tiếp theo của dự án đang theo <code>main</code>. Phòng: nhánh chính và tag được bảo vệ, bắt buộc review, ít người có quyền đẩy, bật xác thực hai lớp, dự án quan trọng ghim SHA. Thư viện trusted mà cho đè phiên bản thì người sửa Jenkinsfile còn chọn được ref chưa review của repo đó, nên cân nhắc tắt <code>allowVersionOverride</code>.</p>
 <p>Thêm một điều: đừng dùng <code>@Grab</code> (tải thư viện Java ngay lúc chạy) trong shared library. Tài liệu không khuyến nghị; cần công cụ ngoài thì cài trên agent và gọi bằng <code>sh</code>. Chi tiết phân quyền ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-5-quyen">bài 5.5</a>. GitLab giải bài toán dùng chung bằng <code>include</code> và component, sẽ học kỹ ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-3-tai-su-dung">bài 7.3</a>.</p>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<div class="note-ct"><p><strong>Chưa cần.</strong> Dự án có một VPS và một script deploy chạy tay; smoke test chặn 404 đã nằm trong quy trình đó. Phần "dùng chung" chỉ cần là một tệp script trong repo. Shared library đáng dùng khi có <em>nhiều</em> repo, nhiều người, cùng chạy trên một Jenkins và bạn đã chép cùng một đoạn tới lần thứ ba — ví dụ đúng tình cảnh một đội outsourcing có API, web và dịch vụ IoT riêng. Bài học 23/09/2026 (script deploy đẩy <code>HEAD</code> lúc đẩy thay vì đúng commit đã deploy) cũng áp vào đây: chốt đúng SHA, đừng đi theo một tên đang di chuyển.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -1992,9 +1986,6 @@ for (const [k, v] of that) if (!git.has(k)) console.log(&#96;  &#36;{k} = &#36;{
 <li><strong>What is the GitLab equivalent?</strong> The closest thing to the controller is the GitLab server. Self-managed GitLab (Linux package) declares server configuration in <code>/etc/gitlab/gitlab.rb</code> and applies it with <code>sudo gitlab-ctl reconfigure</code>. Some settings still live in the database, changed on the Admin page or through the API, so keeping <code>gitlab.rb</code> alone is not enough to rebuild. Runner configuration lives separately in <code>config.toml</code>. Jobs are already in each repository's <code>.gitlab-ci.yml</code>, so no seed job is needed. With SaaS GitHub Actions there is no controller for you to build.</li>
 </ul>
 
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com has no Jenkins, so it <strong>does not need JCasC</strong>. Part of the idea is already there: Docker Compose describes the services, secrets sit in a <code>.env</code> file on the VPS, and deployment is the <code>deploy-nha.sh</code> script. The question worth asking is the same as in this lesson: if the VPS is lost, which files in Git can rebuild the machine, and what lives only on the VPS disk (PostgreSQL data, <code>.env</code>, things typed by hand)? A Jenkins is worth building only with many repositories, many people, or a customer who requires it; once you do build one, starting with JCasC costs less than turning hand-clicked configuration into files later.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>The YAML, <code>plugins.txt</code> and Dockerfile live in a platform team repository; changes go through reviewed merge requests.</li>
@@ -2642,9 +2633,6 @@ for (const [k, v] of that) if (!git.has(k)) console.log(&#96;  &#36;{k} = &#36;{
 <li><strong>GitLab tương ứng cái gì?</strong> Gần với controller nhất là máy chủ GitLab. GitLab tự host (gói Linux) khai cấu hình máy chủ trong <code>/etc/gitlab/gitlab.rb</code> rồi áp bằng <code>sudo gitlab-ctl reconfigure</code>. Một phần cài đặt vẫn nằm trong cơ sở dữ liệu, chỉnh ở trang Admin hoặc qua API, nên chỉ giữ <code>gitlab.rb</code> là chưa đủ để dựng lại. Cấu hình runner nằm riêng trong <code>config.toml</code>. Còn job thì <code>.gitlab-ci.yml</code> đã nằm trong repo sẵn, không cần seed job. GitHub Actions bản SaaS thì không có controller để bạn dựng.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com không có Jenkins nên <strong>không cần JCasC</strong>. Một phần ý này đã có: Docker Compose mô tả các dịch vụ, bí mật nằm ở tệp <code>.env</code> trên VPS, triển khai bằng script <code>deploy-nha.sh</code>. Câu hỏi đáng tự hỏi giống hệt bài này: nếu VPS mất, tệp nào trong Git dựng lại được máy, thứ gì chỉ nằm trên đĩa VPS (dữ liệu PostgreSQL, <code>.env</code>, những gì đã gõ tay)? Một Jenkins chỉ đáng dựng khi có nhiều repo, nhiều người, hoặc khách hàng yêu cầu; khi đã dựng thì dựng bằng JCasC ngay từ đầu rẻ hơn gỡ cấu hình bấm tay về sau.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>YAML, <code>plugins.txt</code> và Dockerfile nằm trong một repo của đội nền tảng; thay đổi đi qua merge request có người duyệt.</li>
@@ -3271,7 +3259,6 @@ docker rm -f jenkins-thu && docker volume rm jgc-thu_home</code></pre>
 cat moi/plugins.txt</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine may not use Docker) — on your machine you should see:</strong> the lab Jenkins stops briefly and starts again; the copy opens at <code>127.0.0.1:8082</code>, accepts your old account, and the UI says Jenkins is preparing to shut down (so it takes no builds). The log shows no plugin failing to load. If you do not see the shutdown state, stop the copy immediately. Note: if <code>assembla</code> is in the volume it is still in the copy, because the two variables only upgrade and never remove. <strong>Done when:</strong> on the copy, the version of every plugin listed in <code>moi/plugins.txt</code> is <strong>not lower</strong> than the version pinned there.</p></div>
 <div class="callout danger"><p><strong>A copy of production is not a toy.</strong> It carries real credentials, real agent settings and scheduled jobs. Unblocked, a "test copy" could deploy by itself. The shutdown state only blocks new builds; a build that was half-done when you copied may resume, so copy only when nothing is running. The script above also does <strong>not</strong> block outbound network: for a production copy, isolate the network yourself, let few people in, delete it when done. Backing up and upgrading the whole controller is covered in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">lesson 10.1</a>.</p></div>
-<p>A lesson from cuongthai.com itself (18 August 2026): the backend image built green and pushed green, then the container restarted endlessly and the API was down for about seven minutes. Jenkins is the same: <strong>a new image that builds is not a Jenkins that starts</strong>. Start it and look.</p>
 
 <h3>The attacker's view: where they look</h3>
 <ul>
@@ -3289,9 +3276,6 @@ cat moi/plugins.txt</code></pre>
 <li>Upgrades are rehearsed on staging before production, in an announced window.</li>
 <li>Outsourcing projects: the controller is often the client's. An intern <strong>does not press update</strong>; your job is a table of "plugin, running version, advisory, fixed version, impact" for the person who decides.</li>
 </ul>
-
-<h3>Does cuongthai.com need this?</h3>
-<p>cuongthai.com runs no Jenkins: GitHub Actions only runs lint/typecheck, images are built on a home machine, deployment is a manually run script. No controller means no Jenkins plugin to patch. That is a real advantage. The equivalent work there is keeping npm packages and base images current. Running Jenkins is only worth it when a project or client requires it, and when someone owns regular patching; one more unattended service on the same VPS is one more open door.</p>
 
 <h3>The interviewer will ask</h3>
 <p><strong>1 (intern). "What is a Jenkins plugin, and why not install many?"</strong> Sample: "An extension loaded into the controller that provides pipeline steps and integrations. Each brings dependencies, more attack surface and more upgrade work." Follow-up: "Why is a plugin flaw worse than a flaw in one job?" — it runs in the controller, which holds all secrets. Common mistake: answering "because of disk space".</p>
@@ -3913,7 +3897,6 @@ docker rm -f jenkins-thu && docker volume rm jgc-thu_home</code></pre>
 cat moi/plugins.txt</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không được dùng Docker) — trên máy bạn, cần thấy:</strong> Jenkins lab tắt một lúc rồi bật lại; bản sao mở ở <code>127.0.0.1:8082</code>, đăng nhập bằng tài khoản cũ, giao diện báo Jenkins đang chuẩn bị tắt (nên không nhận build). Log không có dòng báo plugin nào nạp hỏng. Nếu không thấy trạng thái chuẩn bị tắt, dừng bản sao ngay. Lưu ý: <code>assembla</code> nếu có trong volume thì vẫn còn trong bản chép, vì hai biến trên chỉ nâng chứ không gỡ. <strong>Đạt khi:</strong> trên bản sao, phiên bản của mỗi plugin khai trong <code>moi/plugins.txt</code> <strong>không thấp hơn</strong> bản ghim ở đó.</p></div>
 <div class="callout danger"><p><strong>Bản sao của production không phải đồ chơi.</strong> Nó mang theo credential thật, cấu hình agent thật, job có lịch chạy. Nếu không chặn, "bản thử" có thể tự deploy. Trạng thái chuẩn bị tắt chỉ chặn build mới; build đang dở lúc bạn chép có thể được chạy tiếp, nên chỉ chép khi không còn build nào chạy. Script trên cũng <strong>chưa</strong> chặn mạng đi ra: với bản sao production phải tự cô lập mạng, chỉ cho ít người vào, xoá khi xong. Cách sao lưu và nâng cấp cả controller học kỹ ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">bài 10.1</a>.</p></div>
-<p>Một bài học từ chính cuongthai.com (18/08/2026): ảnh backend build xanh, đẩy xanh, rồi container khởi động lại liên tục và API chết khoảng bảy phút. Với Jenkins cũng vậy: <strong>dựng được ảnh mới không có nghĩa là Jenkins khởi động được</strong>. Phải bật nó lên và nhìn.</p>
 
 <h3>Góc kẻ xấu: họ nhìn vào đâu</h3>
 <ul>
@@ -3931,9 +3914,6 @@ cat moi/plugins.txt</code></pre>
 <li>Nâng cấp thử trên staging (môi trường tập dượt) rồi mới lên production, trong khung giờ đã báo.</li>
 <li>Dự án outsourcing: controller thường của khách hàng. Intern <strong>không tự bấm cập nhật</strong>; việc của bạn là lập bảng "plugin, bản đang chạy, advisory, bản sửa, ảnh hưởng" để người có quyền quyết.</li>
 </ul>
-
-<h3>cuongthai.com có cần cái này không?</h3>
-<p>cuongthai.com không chạy Jenkins: GitHub Actions chỉ chạy lint/typecheck, ảnh build ở máy nhà, deploy bằng script chạy tay. Không có controller thì không có plugin Jenkins nào để vá. Đó là một lợi thế thật. Việc tương tự ở đó là giữ gói npm và ảnh nền cập nhật. Dựng Jenkins chỉ đáng khi dự án hoặc khách hàng đòi, và khi có người nhận việc vá nó đều đặn; thêm một dịch vụ lên cùng VPS mà không ai chăm là thêm một cửa để mở.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1 (intern). "Plugin Jenkins là gì, vì sao không nên cài thật nhiều?"</strong> Trả lời mẫu: "Là phần mở rộng nạp vào controller, cung cấp bước pipeline và tích hợp. Mỗi plugin kéo theo phụ thuộc, thêm bề mặt tấn công và thêm việc khi nâng cấp." Đào sâu: "Vì sao lỗi plugin nguy hiểm hơn lỗi trong một job?" — nó chạy trong controller, nơi giữ mọi bí mật. Lỗi hay gặp: trả lời "vì tốn đĩa".</p>
@@ -4578,7 +4558,7 @@ chạy lại từ "Deploy" · preserveStashes=5 · lượt xong mới nhất #47
   mã vẫn là commit c07, tham số như lượt #41
   unstash 'goi': KHÔNG CÒN — stage hỏng ngay</div>
 <p>The simulation applies only the rules stated above; it ignores agents, workspaces, permissions and how real Jenkins cleans up stashes. (<code>chọn được</code> = selectable, <code>KHÔNG CÒN</code> = gone.) Two lines to remember: without <code>preserveStashes</code>, <code>unstash</code> in the restarted run has nothing to take; and "the code is still commit c07" even if the main branch has moved far ahead.</p>
-<div class="callout danger"><p><strong>Restarting the Deploy stage of an old run ships old code.</strong> That may be a deliberate rollback. If it is not deliberate, you have just overwritten the new version with the old one. Before clicking, read that run's commit and compare it with what is running. cuongthai.com once hit a related bug (23 September 2026): the deploy script pushed to GitHub whatever <code>HEAD</code> (the newest commit checked out) was at push time, instead of the deployed commit, so 26 commits that had not been deployed slipped through. The fix was to pin the SHA (commit id) at the very start and push exactly that SHA. It is related because the commit you think you are using and the commit actually used are different ones.</p></div>
+<div class="callout danger"><p><strong>Restarting the Deploy stage of an old run ships old code.</strong> That may be a deliberate rollback. If it is not deliberate, you have just overwritten the new version with the old one. The fix was to pin the SHA (commit id) at the very start and push exactly that SHA. It is related because the commit you think you are using and the commit actually used are different ones.</p></div>
 <p>GitHub Actions also reruns with the same commit and ref as the first time, within 30 days, at most 50 times, and with the privileges of the <em>original</em> actor. GitLab lets you Retry a finished job: the new job gets a new ID and runs with the same parameters and variables as the original.</p>
 
 <h3>Do it on your lab Jenkins</h3>
@@ -4624,9 +4604,6 @@ git push -u origin b54</code></pre>
 <li><strong>Attaching the log to email</strong> (<code>attachLog</code>) takes the log out of Jenkins. Logs may hold things that should not leave the server. Send a link, not the log.</li>
 <li><strong>A notification plugin is still a plugin.</strong> The Email Extension plugin page lists an arbitrary file read advisory published on 27 May 2026 for older versions. Update it like any other plugin.</li>
 </ul>
-
-<h3>How cuongthai.com does it, and when it is worth it</h3>
-<p>cuongthai.com deploys with a script run by hand, so the person who pressed it is watching: a red smoke test (calling the core routes) is seen immediately. "Notify only on change" is not needed there yet. Scheduled work, such as the weekly disk cleanup job, is the kind that fails silently: nobody is watching, so one message on failure is worth it. This lesson's style of notification pays off when pipelines run with nobody waiting, or several people push to one branch.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -5264,7 +5241,7 @@ chạy lại từ "Deploy" · preserveStashes=5 · lượt xong mới nhất #47
   mã vẫn là commit c07, tham số như lượt #41
   unstash 'goi': KHÔNG CÒN — stage hỏng ngay</div>
 <p>Mô phỏng chỉ áp các câu quy tắc nêu trên; nó bỏ qua agent, workspace, quyền, và cách Jenkins thật dọn stash. Hai dòng đáng nhớ: không đặt <code>preserveStashes</code> thì <code>unstash</code> ở lượt chạy lại không có gì để lấy; và "mã vẫn là commit c07" dù nhánh chính có thể đã đi xa hơn.</p>
-<div class="callout danger"><p><strong>Chạy lại stage Deploy của một lượt cũ là đưa mã cũ lên.</strong> Đó có thể là rollback (quay lui) có chủ ý. Nếu không chủ ý, bạn vừa ghi đè bản mới bằng bản cũ. Trước khi bấm, đọc commit của lượt đó và so với commit đang chạy. cuongthai.com từng gặp một lỗi họ hàng (23/09/2026): script deploy đẩy lên GitHub <code>HEAD</code> (commit mới nhất đang đứng) tại lúc đẩy, thay vì commit đã deploy, làm 26 commit chưa deploy lọt lên. Sửa bằng cách chốt SHA (mã commit) ngay lúc bắt đầu và chỉ đẩy đúng SHA đó. Họ hàng ở chỗ: "commit mình tưởng" và "commit thật sự được dùng" là hai commit khác nhau.</p></div>
+<div class="callout danger"><p><strong>Chạy lại stage Deploy của một lượt cũ là đưa mã cũ lên.</strong> Đó có thể là rollback (quay lui) có chủ ý. Nếu không chủ ý, bạn vừa ghi đè bản mới bằng bản cũ. Sửa bằng cách chốt SHA (mã commit) ngay lúc bắt đầu và chỉ đẩy đúng SHA đó. Họ hàng ở chỗ: "commit mình tưởng" và "commit thật sự được dùng" là hai commit khác nhau.</p></div>
 <p>GitHub Actions cũng chạy lại với cùng commit và ref của lần đầu, trong vòng 30 ngày, tối đa 50 lần, và dùng quyền của người kích hoạt <em>ban đầu</em>. GitLab cho Retry một job đã xong: job mới có ID mới, chạy cùng tham số và biến như job gốc.</p>
 
 <h3>Làm trên Jenkins lab của bạn</h3>
@@ -5310,9 +5287,6 @@ git push -u origin b54</code></pre>
 <li><strong>Đính kèm log vào email</strong> (<code>attachLog</code>) gửi log ra khỏi Jenkins. Log có thể chứa thứ không nên rời máy chủ. Gửi link, đừng gửi log.</li>
 <li><strong>Plugin thông báo cũng là plugin.</strong> Trang plugin Email Extension liệt kê một cảnh báo đọc tệp tuỳ ý công bố ngày 27/05/2026 cho các bản cũ. Cập nhật nó như mọi plugin khác.</li>
 </ul>
-
-<h3>cuongthai.com đang làm thế nào, và khi nào mới đáng</h3>
-<p>cuongthai.com deploy bằng một script chạy tay, nên người bấm đang ngồi nhìn kết quả: smoke test (gọi các route cốt lõi) đỏ là thấy ngay. Chỗ đó chưa cần "chỉ báo khi đổi". Việc chạy theo lịch, như job dọn đĩa hằng tuần, mới là loại hỏng âm thầm: không ai ngồi nhìn, nên một tin khi hỏng là đáng. Thông báo kiểu bài này đáng làm khi pipeline chạy mà không ai chờ, hoặc nhiều người cùng đẩy vào một nhánh.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5989,9 +5963,6 @@ docker compose -f b55-lab/compose.yaml exec jenkins sh -c 'tail -n 20 /var/jenki
 <p>Note: an administrator (<code>Overall/Administer</code>) can still approve even when not listed in <code>submitter</code>. Someone with <code>Job/Cancel</code> can still abort. And since whoever can edit the Jenkinsfile can also delete <code>submitter</code>, this gate has to go together with code review.</p>
 <p>↪ A human as an approval gate was covered in <a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions 9.4</a>. The GitLab side is studied in depth in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a> and <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-4-bao-mat-gitlab">8.4</a>.</p>
 
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com has no Jenkins: one VPS, Docker Compose, deployment by a script run by hand. "Who may deploy" is currently decided by who can get into the machine and push images. With a single operator that is still enough; a matrix and SSO would only add things to patch. With a second and third person releasing it is different: you need separate accounts, permissions per task and a record of who pressed. During the desktop app releases of 19–20/08/2026, several working sessions pressed release at once, which shows that "who may press, and when" has to be enforced by the system rather than by memory. Authorization only answers "who"; preventing duplicates still needs its own guard.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Login through the company's SSO/LDAP; no sign-up; <code>anonymous</code> has no permissions.</li>
@@ -6646,9 +6617,6 @@ docker compose -f b55-lab/compose.yaml exec jenkins sh -c 'tail -n 20 /var/jenki
 <p>Lưu ý: quản trị viên (<code>Overall/Administer</code>) vẫn duyệt được dù không nằm trong <code>submitter</code>. Người có <code>Job/Cancel</code> vẫn bấm huỷ được. Và vì người sửa được Jenkinsfile cũng xoá được <code>submitter</code>, chốt này phải đi cùng review mã.</p>
 <p>↪ Con người làm chốt duyệt đã học ở <a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions 9.4</a>. Phía GitLab sẽ học kỹ ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a> và <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-4-bao-mat-gitlab">8.4</a>.</p>
 
-<h3>Còn cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com không có Jenkins: một VPS, Docker Compose, deploy bằng script chạy tay. "Ai được deploy" hiện được quyết định bởi ai vào được máy và có quyền đẩy ảnh. Với một người vận hành, như vậy vẫn đủ; dựng matrix và SSO chỉ thêm thứ phải vá. Khi có người thứ hai, thứ ba cùng phát hành thì khác: cần tài khoản riêng, quyền theo việc và sổ ghi ai bấm. Đợt phát hành app desktop 19–20/08/2026, nhiều phiên làm việc cùng bấm phát hành, cho thấy "ai được bấm, bấm lúc nào" phải do hệ thống chốt chứ không dựa vào trí nhớ. Phân quyền chỉ trả lời "ai"; việc chặn trùng vẫn cần chốt riêng.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Đăng nhập qua SSO/LDAP của công ty; không mở đăng ký; <code>anonymous</code> không có quyền.</li>
@@ -6936,9 +6904,9 @@ phân quyền: loggedInUsersCanDoAnything
 thư viện labflow-lib: globalLibraries, bản mặc định main</div>
 <p>Block by block:</p>
 <ul>
-<li>Block 1: route <code>/api/phong</code> returned 404, yet the script wrote <code>OK</code> and exited with 0. Jenkins only looks at the exit code, so the stage stays green. cuongthai.com met exactly this shape on 02/07/2026: production ran a half-finished build with a missing route that returned 404; since then the check after deploy treats 404 as failure.</li>
+<li>Block 1 returns success despite a 404. Make the script exit nonzero for an unexpected response.</li>
 <li>Block 2: <code>000</code> is what curl prints when it cannot connect. The app is completely down and the script still says "OK".</li>
-<li>Block 3: ten builds, ten messages. After a week nobody reads that channel.</li>
+<li>Block 1 returns success despite a 404. Make the script exit nonzero for an unexpected response.</li>
 <li>Block 4: the controller runs builds itself, anyone can sign up, any logged-in user can do everything, and a trusted library (runs outside the sandbox) comes from branch <code>main</code>. Put the four lines together: a stranger who creates an account can run code on the controller itself.</li>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Trap — shellcheck is green, so the script is correct.</strong> On the authoring machine shellcheck reported nothing for either handover script, although both behave completely wrongly. shellcheck finds shell writing mistakes; it does not know that you <em>want</em> a 404 to be red. Avoid it: every script that decides green or red needs a test that feeds it bad input and expects a non-zero exit code.</p></div>
@@ -7416,9 +7384,6 @@ Tổng: 10/10
 <li><strong>The chat channel is down?</strong> A failed message must not change the build result (lesson 5.4).</li>
 <li><strong>The volume is damaged?</strong> Git returns the configuration, not the history. Back up <code>JENKINS_HOME</code> and <em>test the restore</em>; the GitLab.com incident of 31/01/2017 showed that unrehearsed backups may turn out to be unusable. Details in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">lesson 10.1</a>.</li>
 </ul>
-
-<h3>And cuongthai.com?</h3>
-<p>cuongthai.com does not use Jenkins: GitHub Actions checks the code, and deployment is a hand-run script, <code>deploy-nha.sh</code>. There is no controller to rebuild and no plugin to patch. One VPS (virtual server) and one operator: adding Jenkins there means one more server to look after. Yet two criteria of this lab already live in the project: the check after deploy treats 404 as failure (after 02/07/2026), and on 18/08/2026 a backend image built green, was swapped in and then restarted forever, with the API down for about seven minutes. The lesson matches steps C and D: "green" is not "runs"; you have to try what you just built. A Jenkins like this is worth it when many teams and repositories share one way of building and the company or client requires self-hosting.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -7994,9 +7959,9 @@ phân quyền: loggedInUsersCanDoAnything
 thư viện labflow-lib: globalLibraries, bản mặc định main</div>
 <p>Đọc từng khối:</p>
 <ul>
-<li>Khối 1: route <code>/api/phong</code> trả 404 mà script ghi <code>OK</code>, mã thoát 0. Jenkins chỉ nhìn mã thoát, nên stage sẽ xanh. cuongthai.com từng gặp đúng dạng này ngày 02/07/2026: production chạy một bản build dựng dở, thiếu route, trả 404; từ đó cửa kiểm sau deploy coi 404 là hỏng.</li>
+<li>Khối 1 báo thành công dù nhận 404. Hãy để script thoát với mã khác 0 khi phản hồi sai dự kiến.</li>
 <li>Khối 2: <code>000</code> là mã curl in ra khi không nối được. App chết hẳn mà vẫn "OK".</li>
-<li>Khối 3: mười lượt build, mười tin. Sau một tuần không ai đọc kênh đó nữa.</li>
+<li>Khối 1 báo thành công dù nhận 404. Hãy để script thoát với mã khác 0 khi phản hồi sai dự kiến.</li>
 <li>Khối 4: controller tự chạy build, ai cũng tự đăng ký được, đăng nhập là làm được mọi thứ, thư viện trusted (chạy ngoài sandbox) lấy từ nhánh <code>main</code>. Ghép bốn dòng lại: người lạ tự tạo tài khoản là có thể chạy mã trên chính controller.</li>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — shellcheck xanh nên script đúng.</strong> Ở máy soạn, shellcheck không báo gì cho cả hai script bàn giao, dù chúng sai hoàn toàn về hành vi. shellcheck soát lỗi viết shell, không biết bạn <em>muốn</em> 404 là đỏ. Tránh: mỗi script quyết định xanh đỏ phải có phép thử "đưa đầu vào xấu, chờ mã thoát khác 0".</p></div>
@@ -8475,9 +8440,6 @@ Tổng: 10/10
 <li><strong>Nếu volume hỏng?</strong> Git trả lại cấu hình, không trả lại lịch sử. Sao lưu <code>JENKINS_HOME</code> và <em>thử phục hồi</em>; sự cố GitLab.com ngày 31/01/2017 cho thấy sao lưu chưa diễn tập có thể không dùng được. Chi tiết ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">bài 10.1</a>.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com không dùng Jenkins: GitHub Actions kiểm mã, deploy bằng script chạy tay <code>deploy-nha.sh</code>. Không có controller nào để dựng lại, không có plugin nào để vá. Một VPS (máy chủ ảo), một người vận hành: dựng Jenkins ở đó là nhận thêm một máy chủ phải chăm. Nhưng hai tiêu chí của lab đã nằm trong dự án: cửa kiểm sau deploy coi 404 là hỏng (sau ngày 02/07/2026), và ngày 18/08/2026 một ảnh backend build xanh, tráo xong thì khởi động lại vô tận, API chết khoảng bảy phút. Bài học giống bước C và D: "xanh" chưa phải "chạy được", phải chạy thử thứ vừa dựng. Jenkins kiểu này đáng dùng khi nhiều đội, nhiều repo cùng một cách build, và công ty hay khách hàng bắt tự host.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Controller được xem như thứ thay được: ảnh có phiên bản, cấu hình trong Git, bí mật ở kho ngoài Git, volume có sao lưu.</li>
@@ -8872,7 +8834,6 @@ Tổng: 9/10</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "I changed the file in Git, so the running Jenkins is what the file says".</strong> This is the idea most likely to cost points here. A file states what you intend. The volume may keep an old plugin, a load may be aborted so the old settings remain, someone may have clicked a change on the screen, and a job may still follow a moving branch of the library. For each situation, ask how you would check what is really running.</p></div>
 <p>Questions often used on interns: "what is a shared library and why pin it?", "if the controller dies, how do you get it back?", "how do you stop team A seeing team B's jobs?". Practise each answer aloud in two parts: what happens, then why.</p>
-<p>cuongthai.com has no Jenkins: GitHub Actions only runs lint and type checks, images are built on a home machine and deployment is a script started by hand. With one person and one VPS (a rented virtual server), a script in the repository is usually enough. A shared library, JCasC and a permission matrix are worth their upkeep when several repositories and several people share one Jenkins, or a customer requires it. One habit applies today: write down what exists only on the server's disk.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/shared-libraries/" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Extending with Shared Libraries</span><span class="lc-sub">After the quiz, reread the parts on trusted libraries and on library versions.</span></span>
@@ -8914,7 +8875,6 @@ Tổng: 9/10</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "em đã sửa tệp trong Git, vậy Jenkins đang chạy đúng như tệp ghi".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Tệp chỉ nói điều bạn muốn. Volume có thể còn giữ plugin cũ, một lần nạp có thể bị huỷ nên cấu hình cũ vẫn chạy, ai đó có thể đã bấm sửa trên giao diện, và một job vẫn có thể đang đi theo nhánh trôi của thư viện. Với mỗi tình huống, hãy hỏi: kiểm cách nào để biết thứ gì đang chạy thật.</p></div>
 <p>Câu hay dùng để hỏi intern: "shared library (thư viện pipeline dùng chung) là gì, ghim phiên bản để làm gì?", "controller chết thì em lấy lại bằng cách nào?", "làm sao để đội A không thấy job của đội B?". Hãy tập trả lời thành tiếng mỗi câu trong hai ý: chuyện gì xảy ra, rồi vì sao.</p>
-<p>cuongthai.com không có Jenkins: GitHub Actions chỉ chạy lint/typecheck (soát lỗi viết mã và kiểu), ảnh build ở máy nhà, deploy (đưa bản mới lên chạy) bằng script bấm tay. Với một người và một VPS (máy chủ ảo thuê), một script nằm trong repo thường là đủ. Shared library, JCasC và bảng quyền matrix đáng công nuôi khi nhiều repo, nhiều người dùng chung một Jenkins, hoặc khách hàng yêu cầu. Một thói quen áp dụng được ngay: ghi ra thứ gì chỉ nằm trên đĩa của máy chủ.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/shared-libraries/" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Extending with Shared Libraries</span><span class="lc-sub">Làm xong thì đọc lại phần thư viện trusted và phần phiên bản thư viện.</span></span>
@@ -8950,7 +8910,7 @@ Tổng: 9/10</div>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "globalLibraries means trusted: the code runs outside the sandbox (the fence that blocks dangerous calls), so whoever can push there can act almost like a Jenkins administrator. Moving builds to agents is the tempting answer and is good practice, but the library's Groovy is still executed by the controller. Use globalUntrustedLibraries, or protect the branch and tags and keep very few pushers.|||globalLibraries nghĩa là trusted (tin cậy): mã chạy ngoài sandbox (hàng rào chặn lời gọi nguy hiểm), nên ai đẩy được vào đó gần như có quyền quản trị Jenkins. Chuyển build sang agent là phương án hấp dẫn và vốn là việc nên làm, nhưng mã Groovy của thư viện vẫn do controller (máy điều phối) thực thi. Hãy dùng globalUntrustedLibraries, hoặc bảo vệ nhánh, tag và chỉ cho rất ít người đẩy."
+            "explanation": "GlobalLibraries means trusted: the code runs outside the sandbox (the fence that blocks dangerous calls), so whoever can push there can act almost like a Jenkins administrator. Moving builds to agents is the tempting answer and is good practice, but the library's Groovy is still executed by the controller. Use globalUntrustedLibraries, or protect the branch and tags and keep very few pushers.|||GlobalLibraries nghĩa là trusted (tin cậy): mã chạy ngoài sandbox (hàng rào chặn lời gọi nguy hiểm), nên ai đẩy được vào đó gần như có quyền quản trị Jenkins. Chuyển build sang agent là phương án hấp dẫn và vốn là việc nên làm, nhưng mã Groovy của thư viện vẫn do controller (máy điều phối) thực thi. Hãy dùng globalUntrustedLibraries, hoặc bảo vệ nhánh, tag và chỉ cho rất ít người đẩy."
           },
           {
             "question": "A JCasC jobs: script contains echo ${BUILD_NUMBER}, meant to be filled in when the job runs. CASC_STRICT_SECRET_RESOLUTION=true and no such variable exists at load time. What happens, and what is the fix?|||Script trong khối jobs: của JCasC có echo ${BUILD_NUMBER}, định để điền lúc job chạy. CASC_STRICT_SECRET_RESOLUTION=true và lúc nạp không có biến đó. Chuyện gì xảy ra, sửa thế nào?",
@@ -8998,7 +8958,7 @@ Tổng: 9/10</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "fixed runs only when this build is SUCCESS and the previous completed build was FAILURE or UNSTABLE. #35 is ABORTED, so the team saw “broken” and never sees “fixed”. The first option is how people expect it to behave, which is why it is tempting. If you need that behaviour, walk back with currentBuild.previousBuild past the aborted runs yourself.|||fixed chỉ chạy khi lượt này SUCCESS và lượt đã xong liền trước là FAILURE hoặc UNSTABLE. #35 là ABORTED (bị huỷ), nên đội đã nhận tin “hỏng” mà không bao giờ nhận tin “đã sửa”. Phương án đầu là điều người ta tưởng nó làm, nên mới hấp dẫn. Cần đúng hành vi đó thì tự lùi qua các lượt bị huỷ bằng currentBuild.previousBuild."
+            "explanation": "Fixed runs only when this build is SUCCESS and the previous completed build was FAILURE or UNSTABLE. #35 is ABORTED, so the team saw “broken” and never sees “fixed”. The first option is how people expect it to behave, which is why it is tempting. If you need that behaviour, walk back with currentBuild.previousBuild past the aborted runs yourself.|||Fixed chỉ chạy khi lượt này SUCCESS và lượt đã xong liền trước là FAILURE hoặc UNSTABLE. #35 là ABORTED (bị huỷ), nên đội đã nhận tin “hỏng” mà không bao giờ nhận tin “đã sửa”. Phương án đầu là điều người ta tưởng nó làm, nên mới hấp dẫn. Cần đúng hành vi đó thì tự lùi qua các lượt bị huỷ bằng currentBuild.previousBuild."
           },
           {
             "question": "Strategy is Project-based Matrix. Globally, authenticated has Overall/Read and Job/Read. The web folder inherits permissions and grants Job/Read to doi-web. minh, of the mobile team, can see web jobs. Only doi-web and admins should. What is the fix?|||Chiến lược là Project-based Matrix. Cấp toàn cục, nhóm authenticated có Overall/Read và Job/Read. Folder web kế thừa quyền và cấp Job/Read cho doi-web. minh thuộc đội mobile vẫn thấy job của web. Chỉ doi-web và admin được thấy. Sửa thế nào?",

@@ -467,8 +467,8 @@ Có needs (DAG):
 </ul>
 <div class="note-ct"><p><strong>Ask four questions in your first week:</strong> (1) which file or which screen holds the pipeline; (2) who may deploy to production; (3) where secrets are stored and who can change them; (4) whom to tell when the CI platform is down.</p></div>
 
-<h3>What about cuongthai.com — and when you do NOT need this</h3>
-<p>cuongthai.com runs on one VPS with Docker Compose. Images are built on a home machine and pushed to a registry; the VPS only pulls them and swaps containers. GitHub Actions does the checking; deployment is a script run by hand. Earlier, on 3 July 2026, two deploy-on-push workflows raced and the feed returned 500 errors, and on 6 July 2026 they raced again and the backend container died. So the project dropped deploy-on-push.</p>
+<h3>When two jobs target one environment</h3>
+<p>Suppose LabFlow has separate jobs for a feature and a hotfix. Both pass their tests. The hotfix goes live first, then the feature job replaces it with an older image. Check the running revision and serialize writes to the environment.</p>
 <table><thead><tr><th>Done by hand / by script today</th><th>Mechanism this course teaches</th></tr></thead><tbody>
 <tr><td>Run the deploy script and remember not to overlap runs</td><td>Allow one deploy at a time (GitLab resource_group; on Jenkins, lock from the Lockable Resources plugin)</td></tr>
 <tr><td>Smoke test (calling a few routes after deploying)</td><td>A stage/job after deploy that turns the pipeline red on failure</td></tr>
@@ -1202,8 +1202,8 @@ Có needs (DAG):
 </ul>
 <div class="note-ct"><p><strong>Tuần đầu ở dự án, hỏi bốn câu:</strong> (1) pipeline nằm ở tệp nào hay trên giao diện nào; (2) ai được bấm deploy production; (3) bí mật lưu ở đâu, ai đổi được; (4) khi nền CI hỏng thì báo ai.</p></div>
 
-<h3>Với cuongthai.com thì sao — và khi nào KHÔNG cần</h3>
-<p>cuongthai.com chạy trên một VPS bằng Docker Compose. Ảnh được build ở máy nhà rồi đẩy lên registry, VPS chỉ kéo về và tráo container. GitHub Actions lo việc kiểm tra; deploy chạy bằng một script bấm tay. Trước đó, ngày 03/07/2026 hai quy trình tự deploy khi push đã đua nhau làm feed lỗi 500, và 06/07/2026 lại đua lần nữa khiến container backend chết. Vì vậy dự án bỏ deploy-khi-push.</p>
+<h3>Khi hai job cùng nhắm một môi trường</h3>
+<p>Giả sử LabFlow có hai job, một cho tính năng mới và một cho bản vá. Cả hai đều qua kiểm thử. Bản vá lên trước, rồi job tính năng thay nó bằng ảnh cũ hơn. Hãy kiểm tra phiên bản đang chạy và tuần tự hoá các lượt ghi vào môi trường.</p>
 <table><thead><tr><th>Việc đang làm tay / bằng script</th><th>Cơ chế khoá này dạy</th></tr></thead><tbody>
 <tr><td>Chạy script deploy, tự nhớ không chạy chồng</td><td>Khoá một deploy mỗi lúc (resource_group của GitLab; lock của plugin Lockable Resources trên Jenkins)</td></tr>
 <tr><td>Smoke test (gọi thử vài route sau deploy)</td><td>Một stage/job sau deploy, hỏng thì pipeline đỏ</td></tr>
@@ -1862,14 +1862,6 @@ Safe to rerun? : yes / no / unclear — why</code></pre>
 <li><strong>You see a password sitting in plain text in the configuration?</strong> Do not copy it or put it in your notes. Tell the owner privately so they can change it.</li>
 </ul>
 
-<h3>cuongthai.com: a team of one also has unwritten pipelines</h3>
-<p>cuongthai.com runs on one VPS with Docker Compose; images are built on a home machine, deployment is a manually run script, <code>deploy-nha.sh</code>, and GitHub Actions only runs lint and typecheck. There is a single owner, yet it met exactly this kind of problem: behaviour inside a script that the person pressing the button was not thinking about.</p>
-<ul>
-<li><strong>18 August 2026:</strong> the backend image was built with the wrong Dockerfile. Build green, push green, swap green, then the backend restarted endlessly and the API returned 502 for about seven minutes. Lesson: green only says that <em>what was checked</em> passed. Defence: a check on the image before pushing was added.</li>
-<li><strong>23 September 2026:</strong> the script pushed <code>HEAD</code> as it was <em>at push time</em>, not the deployed commit, so 26 undeployed commits reached GitHub. Fix: record the commit id at the very start.</li>
-</ul>
-<p><strong>When you do NOT need another CI platform:</strong> one person, one VPS, a script in Git and a smoke test (calling a few routes after deploying) is still enough. The thing to do now is not install Jenkins but write the pipeline record for that script. A CI platform earns its place when several people deploy, you must know who did, approvals are needed, or the client requires it.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li><code>Jenkinsfile</code> and <code>.gitlab-ci.yml</code> live in the repository and are reviewed like code. Old freestyle jobs are migrated gradually, production-touching ones first.</li>
@@ -2380,14 +2372,6 @@ Chạy lại an toàn? : có / không / chưa rõ — vì sao</code></pre>
 <li><strong>Bạn thấy một mật khẩu nằm nguyên trong cấu hình?</strong> Không chép lại, không đưa vào ghi chú. Báo riêng cho người phụ trách để họ đổi mật khẩu đó.</li>
 </ul>
 
-<h3>cuongthai.com: pipeline "không ai viết ra" cũng có ở một mình</h3>
-<p>cuongthai.com chạy trên một VPS bằng Docker Compose; ảnh build ở máy nhà, deploy bằng script bấm tay <code>deploy-nha.sh</code>, GitHub Actions chỉ chạy lint và typecheck. Chủ dự án chỉ có một người, nhưng vẫn gặp đúng kiểu vấn đề của bài này: hành vi nằm trong script mà người bấm không nghĩ tới.</p>
-<ul>
-<li><strong>18/08/2026:</strong> dựng ảnh backend bằng nhầm Dockerfile. Build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại vô tận và API trả 502 khoảng bảy phút. Bài học: xanh chỉ nói rằng <em>những gì được kiểm</em> đã qua. Cách phòng: đã thêm chốt kiểm ảnh trước khi đẩy.</li>
-<li><strong>23/09/2026:</strong> script đẩy <code>HEAD</code> tại <em>lúc đẩy</em> chứ không phải commit đã deploy, nên 26 commit chưa deploy lọt lên GitHub. Cách sửa: chốt mã commit ngay lúc bắt đầu.</li>
-</ul>
-<p><strong>Khi nào KHÔNG cần thêm nền CI:</strong> một người, một VPS, script nằm trong Git, có smoke test (gọi thử vài đường dẫn sau deploy) thì vẫn đủ. Cái nên làm ngay không phải là cài Jenkins mà là viết trang "hồ sơ pipeline" cho script đó. Nền CI đáng giá khi nhiều người cùng bấm deploy, cần biết ai bấm, cần người duyệt, hoặc khách hàng bắt buộc.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><code>Jenkinsfile</code> và <code>.gitlab-ci.yml</code> nằm trong kho mã và được review như mã. Job freestyle cũ được chuyển dần, ưu tiên job đụng production.</li>
@@ -2818,7 +2802,7 @@ mã thoát: 0
 SMOKE HONG
 mã thoát: 1</div>
 <p>The old build still answers <code>200</code> on <code>/health</code>. Checking only <code>/health</code> would have let it through. (On your machine run <code>node 02-smoke.mjs</code>; the demo uses ports 20410 and 20411.)</p>
-<div class="note-ct"><p>A true story from cuongthai.com: on 02/07/2026 production was running an old, half-built image that had not mounted the route <code>/api/v1/gifs</code>, so it returned 404. Since then every deploy is followed by a smoke test that calls the core GET routes and treats a 404 as a failed deploy.</p></div>
+<p>Suppose LabFlow adds a search route. The build passes, but the first request returns 404 because the running image lacks the route. Check the version and call the new endpoint before marking the release complete.</p>
 
 <h3>Create the GitLab.com project and push LabFlow</h3>
 <p>On GitLab.com create a new blank project named <code>labflow</code>, set it to <strong>Private</strong>, and untick the README option. Replace <code>TEN_CUA_BAN</code> with your GitLab username (namespace), both in the <code>git remote add</code> command and in the Jenkins Repository URL field (the first-job section below). For example, for the username <code>an-nguyen</code> the address is <code>https://gitlab.com/an-nguyen/labflow.git</code>. Then inside <code>jgc-lab/labflow</code>:</p>
@@ -3100,10 +3084,6 @@ docker compose exec agent cat /etc/ssh/ssh_host_ed25519_key.pub   <span class="t
 <p><strong>docker.sock</strong> is the door for giving Docker orders. Whoever controls it can create a container that mounts the Docker host's disk directly. In the lab only the <code>runner</code> container holds it; job containers do not get the socket unless you add it in <code>config.toml</code>, and <code>privileged</code> mode must stay off. GitLab Runner's security documentation warns that with privileged mode on, whoever runs a job could gain full root access to the host.</p>
 <p>And whoever can write <code>.gitlab-ci.yml</code> can write commands that will run on your machine. So: private project, a runner attached to that project only, no strangers invited, and never use the runner on your personal laptop for a team or company project. The same theme is in <a href="/courses/github-actions/learn?lessonSlug=ga-13-3-bao-mat-self-hosted">GitHub Actions 13.3</a>.</p>
 <p>Jenkins has a real example: <strong>CVE-2024-23897</strong> (security advisory of 24/01/2024): Jenkins's built-in CLI allowed reading arbitrary files on the controller, which could lead to remote code execution; LTS 2.426.2 and earlier were affected. The lesson for the lab: pinning a version does not mean leaving it forever — watch the advisory page and raise the number; and listen on <code>127.0.0.1</code> only, so an unpatched hole cannot be reached from outside.</p>
-
-<h3>cuongthai.com: when you should NOT set this up</h3>
-<p>Your site is one VPS running Docker Compose, images built on the home machine, deployed by a hand-run script, with GitHub Actions only linting and type-checking. There is no reason to add Jenkins there: one more service to patch and back up, competing for RAM on the machine that runs production (that machine has run out of RAM during builds before). <em>Do not install this lab on the VPS.</em></p>
-<p>A separate CI server is worth thinking about when: several people push and need one shared place to check; code may not leave the company network; or the customer already requires Jenkins/GitLab. This lab is for <em>learning</em> the third case, which you may well meet during an internship.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -3486,7 +3466,7 @@ mã thoát: 0
 SMOKE HONG
 mã thoát: 1</div>
 <p>Bản cũ vẫn trả <code>200</code> ở <code>/health</code>. Chỉ kiểm <code>/health</code> thì đã cho qua. (Trên máy bạn gọi <code>node 02-smoke.mjs</code>; demo dùng cổng 20410 và 20411.)</p>
-<div class="note-ct"><p>Chuyện thật của cuongthai.com: ngày 02/07/2026 production chạy một bản build cũ, dựng dở, không gắn route <code>/api/v1/gifs</code> nên trả 404. Từ đó sau mỗi lần deploy có một smoke test gọi các route GET cốt lõi và coi 404 là deploy hỏng.</p></div>
+<p>Giả sử LabFlow thêm tuyến tìm kiếm. Build xanh nhưng yêu cầu đầu tiên trả 404 vì ảnh đang chạy thiếu tuyến này. Kiểm tra phiên bản và gọi tuyến mới trước khi đánh dấu phát hành xong.</p>
 
 <h3>Tạo project GitLab.com và đẩy LabFlow lên</h3>
 <p>Trên GitLab.com: tạo project mới kiểu trống (blank project), tên <code>labflow</code>, chọn <strong>Private</strong> (riêng tư), bỏ ô tạo README. Thay <code>TEN_CUA_BAN</code> bằng tên người dùng (namespace) GitLab của bạn, ở cả lệnh <code>git remote add</code> và ô Repository URL của Jenkins (phần job đầu tiên bên dưới). Ví dụ tên người dùng là <code>an-nguyen</code> thì địa chỉ là <code>https://gitlab.com/an-nguyen/labflow.git</code>. Rồi trong thư mục <code>jgc-lab/labflow</code>:</p>
@@ -3768,10 +3748,6 @@ docker compose exec agent cat /etc/ssh/ssh_host_ed25519_key.pub   <span class="t
 <p><strong>docker.sock</strong> là cửa ra lệnh cho Docker. Ai điều khiển được nó thì tạo được container gắn thẳng ổ đĩa của máy chủ Docker. Trong lab, chỉ container <code>runner</code> cầm nó; container chạy job không được gắn socket nếu bạn không khai thêm trong <code>config.toml</code>, và <code>privileged</code> (chế độ đặc quyền) phải để tắt. Tài liệu bảo mật của GitLab Runner cảnh báo: bật privileged thì người chạy job có thể chiếm toàn quyền máy chủ.</p>
 <p>Còn ai viết được <code>.gitlab-ci.yml</code> thì viết được lệnh sẽ chạy trên máy bạn. Vì vậy: project riêng tư, runner gắn riêng cho project, không mời người lạ, không dùng runner trên laptop cá nhân cho dự án nhóm hay công ty. Xem lại cùng chủ đề ở <a href="/courses/github-actions/learn?lessonSlug=ga-13-3-bao-mat-self-hosted">GitHub Actions 13.3</a>.</p>
 <p>Phía Jenkins có một ví dụ thật: <strong>CVE-2024-23897</strong> (advisory — thông báo bảo mật — ngày 24/01/2024): CLI (giao diện dòng lệnh) tích hợp của Jenkins cho phép đọc tệp tuỳ ý trên controller, có thể dẫn tới chạy mã từ xa; ảnh hưởng LTS 2.426.2 trở về trước. Bài học cho lab: ghim phiên bản không có nghĩa là để mãi — theo dõi trang advisory và nâng số lên; và chỉ nghe ở <code>127.0.0.1</code> để một lỗ hổng chưa vá không bị người ngoài gọi tới.</p>
-
-<h3>cuongthai.com: khi nào KHÔNG cần dựng thứ này</h3>
-<p>Trang của bạn là một VPS chạy Docker Compose, ảnh build ở máy nhà, deploy bằng script chạy tay, GitHub Actions chỉ lint và typecheck. Không có lý do gì thêm Jenkins vào đó: thêm một dịch vụ phải vá, sao lưu, và chiếm RAM của máy đang chạy production (máy đó từng hết RAM khi build). <em>Không cài lab này lên VPS.</em></p>
-<p>Đáng nghĩ tới một máy CI riêng khi: nhiều người cùng đẩy mã và cần một nơi chung chạy kiểm; mã không được rời mạng công ty; hoặc khách hàng đã bắt dùng Jenkins/GitLab. Lab này là để <em>học</em> cho trường hợp thứ ba, thứ rất có thể gặp khi OJT.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -4355,10 +4331,6 @@ git push</code></pre>
 <p>Sample answer: only that nothing matched the enabled rules. I still check variables with sensitive names, check history, and have a rotation procedure. Follow-up: "you find it did leak, what first?" Rotate first, clean history afterwards. Common mistake: "delete the line, commit, done".</p>
 <p><strong>4 (3+ years). "You inherit a pipeline that is always green. What do you check, in what order?"</strong></p>
 <p>Sample answer: read commands and deploy targets first; try to make it red on a branch that cannot deploy; check error-swallowing steps, test reports, permissions and secrets; fix in small changes, each with evidence. Follow-up: "after the fix many jobs turn red?" Old faults are now visible; agree a deadline with the team and do not quietly restore <code>|| true</code>. Common mistake: proposing a rewrite or a new tool straight away.</p>
-
-<h3>cuongthai.com: when a script is still enough</h3>
-<p>The web part of cuongthai.com is deployed with a script, <code>deploy-nha.sh</code>, run by hand; for that part GitHub Actions only lints and typechecks. "Wait for a person" already exists there: whoever runs the script is the button. With one person and one VPS there is no need to add Jenkins just to get that button. What is worth taking home from this lab is the habit: break something to learn whether the check complains.</p>
-<p>A real event to remember about overlapping runs. On 19–20/08/2026, while releasing the desktop app, several working sessions pressed release at once; one version was built twice on top of the same release. The <code>concurrency:</code> setting of GitHub Actions only queues, it does not stop duplicate work. The fix was a single release script that checks before and after, plus a guard inside the workflow. If your team uses <code>resource_group</code>, remember it is also of the "queueing" kind.</p>
 
 <h3>🚀 Extra challenges</h3>
 <ol>
@@ -5020,10 +4992,6 @@ git push</code></pre>
 <p><strong>4 (3 năm trở lên). "Nhận một pipeline kế thừa luôn xanh, bạn kiểm gì và theo thứ tự nào?"</strong></p>
 <p>Trả lời mẫu: đọc lệnh và đích deploy trước; thử làm đỏ trên nhánh không deploy; kiểm bước nuốt lỗi, báo cáo test, quyền và bí mật; sửa từng thay đổi nhỏ, mỗi cái có bằng chứng. Đào sâu: "sửa xong mà cả loạt job đỏ thì sao?" Đó là lỗi cũ lộ ra; thống nhất với đội thời hạn sửa, không bật lại <code>|| true</code> trong im lặng. Lỗi hay gặp: đề xuất viết lại hết hoặc đổi công cụ ngay.</p>
 
-<h3>cuongthai.com: khi nào một script vẫn đủ</h3>
-<p>Phần web của cuongthai.com deploy bằng script <code>deploy-nha.sh</code> chạy tay; với phần đó GitHub Actions chỉ lint và typecheck. Ở đó "chờ người bấm" đã có sẵn: người chạy script chính là nút bấm. Với một người và một VPS (máy chủ ảo thuê), không cần thêm Jenkins chỉ để có nút đó. Thứ đáng mang từ lab này về là thói quen: làm hỏng thử để biết chốt kiểm có kêu không.</p>
-<p>Một chuyện thật để nhớ về khoá chạy chồng. Ngày 19–20/08/2026, lúc phát hành app desktop, nhiều phiên làm việc cùng bấm phát hành; một phiên bản bị dựng hai lượt chồng lên cùng một bản phát hành. <code>concurrency:</code> của GitHub Actions chỉ xếp hàng chứ không chặn việc trùng. Cách sửa là một script phát hành duy nhất tự kiểm trước và sau, kèm một chốt trong workflow. Nếu đội bạn dùng <code>resource_group</code>, hãy nhớ nó cũng thuộc loại "xếp hàng".</p>
-
 <h3>🚀 Thử thách thêm</h3>
 <ol>
 <li><strong>Lừa bộ chấm rồi vá nó.</strong> Bỏ route <code>/api/trung</code> khỏi vòng lặp trong <code>smoke.sh</code> đã sửa: tiêu chí 2 vẫn được 2/2 (đã thử trên máy soạn). Thêm vào <code>02-cham.mjs</code> một máy chủ giả thứ hai chỉ thiếu đúng <code>/api/trung</code>.</li>
@@ -5244,7 +5212,6 @@ mã thoát: 1
 <div class="lz-step"><span class="lz-k">0.2</span><span class="lz-t">Proof</span><span class="lz-d">Make the pipeline fail on purpose, then fix it. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-0-2-lab">Lab 0</a>.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "it is green, so it worked".</strong> This is the habit that costs the most points here and at work. Green, "online" and "no leaks found" each answer one narrow question. Before choosing, ask what exactly was checked, and what was never checked.</p></div>
-<p>For cuongthai.com (one VPS, Docker Compose and a deploy script run by hand), none of this requires installing Jenkins. The habit still applies: break something on purpose and see whether your check complains.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">GitLab CI/CD YAML syntax</span><span class="lc-sub">Look up stages, needs, tags, when and allow_failure after the quiz.</span></span>
@@ -5276,7 +5243,6 @@ mã thoát: 1
 <div class="lz-step"><span class="lz-k">0.2</span><span class="lz-t">Chứng minh</span><span class="lz-d">Cố ý làm cho pipeline đỏ, rồi sửa. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-0-2-lab">Lab chương 0</a>.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "xanh rồi nên chắc là được".</strong> Đây là thói quen làm mất điểm nhiều nhất, cả ở đây lẫn khi đi làm. "Xanh", "online" và "no leaks found" (không thấy rò rỉ) mỗi thứ chỉ trả lời một câu hỏi hẹp. Trước khi chọn, hãy hỏi: chính xác cái gì đã được kiểm, và cái gì chưa hề được kiểm.</p></div>
-<p>Với cuongthai.com (một VPS, Docker Compose và script deploy chạy tay), những câu này không có nghĩa là phải cài Jenkins. Thói quen thì vẫn dùng được: cố ý làm hỏng một thứ rồi xem chốt kiểm của bạn có kêu không.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">GitLab CI/CD YAML syntax</span><span class="lc-sub">Làm xong thì tra lại stages, needs, tags, when và allow_failure.</span></span>
@@ -5312,7 +5278,7 @@ mã thoát: 1
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "needs lets build-api start as soon as test-api finishes (minute 2, done at 5). build-web has no needs, so it waits for the whole test stage (minute 8) and ends at 9. Minute 5 is tempting, but it is only when build-api ends, not the pipeline.|||needs cho build-api chạy ngay khi test-api xong (phút 2, xong phút 5). build-web không có needs nên chờ cả stage test (phút 8) và xong ở phút 9. Đáp án \"phút 5\" dễ chọn nhầm: đó chỉ là lúc build-api xong, không phải cả pipeline."
+            "explanation": "Needs lets build-api start as soon as test-api finishes (minute 2, done at 5). build-web has no needs, so it waits for the whole test stage (minute 8) and ends at 9. Minute 5 is tempting, but it is only when build-api ends, not the pipeline.|||Needs cho build-api chạy ngay khi test-api xong (phút 2, xong phút 5). build-web không có needs nên chờ cả stage test (phút 8) và xong ở phút 9. Đáp án \"phút 5\" dễ chọn nhầm: đó chỉ là lúc build-api xong, không phải cả pipeline."
           },
           {
             "question": "A Jenkinsfile step is: sh './ci/check.sh'. The file has execute permission and three lines: #!/bin/sh, then npm test, then echo \"report done\". The test fails. What does Jenkins show for this step?|||Jenkinsfile có bước: sh './ci/check.sh'. Tệp đã có quyền chạy và gồm ba dòng: #!/bin/sh, rồi npm test, rồi echo \"report done\". Test hỏng. Bước này hiện gì trên Jenkins?",

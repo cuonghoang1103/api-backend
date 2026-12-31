@@ -330,12 +330,9 @@ for (const c of kiemKe.filter((x) =&gt; !dangDung.has(x.id))) console.log(&#96; 
 <li><strong>What if</strong> someone can push a branch to a repository built by a multibranch pipeline (a job that creates builds per branch)? They edit the Jenkinsfile, call any ID that job can see, and do what <code>buoc-xau.sh</code> does. Defence: do not place production credentials where branch jobs can see them (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">lesson 3.3</a>, 4.2).</li>
 <li><strong>What if</strong> a token expires at midnight? You change that credential's value in the store, keep the ID, and edit no Jenkinsfile. That is the real benefit of calling by name.</li>
 <li><strong>What if</strong> <code>master.key</code> is lost? Jobs remain, secrets cannot be decrypted and must be entered again. The inventory tells you what to request, and from whom.</li>
-<li><strong>What if</strong> a test build uses a production key by accident? On cuongthai.com on 10 October 2026, running tests and development on a personal machine with the real R2 key left test junk in the production bucket (file storage), and 98 files had to be cleaned by hand. That was not CI, but the same mistake returns if a test pipeline is given a production credential. Name by environment and grant only what is needed.</li>
+<li>Suppose a test email reaches a student. The test inherited a live credential. Give the job a local mailbox and deny access to the production sender. </li>
 </ul>
 <div class="callout danger"><p><strong>The attacker's view:</strong> they do not need to break the encryption. They aim where the secret is already open: one line in a Jenkinsfile, a poisoned library running during tests, or the controller itself (CVE-2024-23897, arbitrary file read through the CLI, see <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-1-3-jenkins-home">lesson 1.3</a>). Defence: review every change to the Jenkinsfile and <code>ci/</code>, give few secrets to few stages, patch the controller and plugins.</p></div>
-
-<h3>And on cuongthai.com?</h3>
-<div class="note-ct"><p>Today the run-time secrets of cuongthai.com sit in a <code>.env</code> file on the VPS, deployment is a script run by hand, and GitHub Actions mainly handles lint and type checks. The application secrets do not have to pass through CI. For one person running one VPS that is still enough: the fewer production keys CI holds, the less can leak from CI. Even so, the scheduled VPS disk cleanup job on GitHub Actions is a place where CI reaches the server, so the access it uses deserves a line in the inventory too. A Jenkins credentials store is worth it when a pipeline must deploy by itself; when several people or repositories need one key without seeing its value; when a key must be changed in one place; when you need to know which job may use which key.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -725,12 +722,9 @@ for (const c of kiemKe.filter((x) =&gt; !dangDung.has(x.id))) console.log(&#96; 
 <li><strong>Nếu</strong> ai đó đẩy được một nhánh vào repo mà multibranch pipeline (job tự tạo build cho từng nhánh) đang xây? Họ sửa Jenkinsfile và gọi bất kỳ ID nào job đó nhìn thấy, rồi làm như <code>buoc-xau.sh</code>. Phòng: credential production không đặt ở chỗ job nhánh nhìn thấy (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">bài 3.3</a>, 4.2).</li>
 <li><strong>Nếu</strong> token hết hạn lúc nửa đêm? Bạn đổi giá trị của credential đó trong kho, giữ nguyên ID, không phải sửa Jenkinsfile nào. Đây là lợi ích thật của việc gọi theo tên.</li>
 <li><strong>Nếu</strong> mất <code>master.key</code>? Job còn, bí mật không giải mã được, phải nhập lại. Bản kiểm kê cho bạn biết phải xin lại những gì từ ai.</li>
-<li><strong>Nếu</strong> build thử vô tình dùng khoá production? Trên cuongthai.com ngày 10/10/2026, chạy test và dev ở máy cá nhân với khoá R2 thật đã để rác test trên bucket (thùng lưu tệp) production, phải dọn tay 98 tệp. Đó không phải CI, nhưng cùng một lỗi sẽ lặp lại nếu pipeline test được cấp credential production. Đặt tên theo môi trường và chỉ cấp đúng cái cần.</li>
+<li>Giả sử sinh viên nhận được thư thử. Job đã dùng nhầm quyền gửi thư thật. Hãy cấp hộp thư cục bộ và chặn quyền gửi qua dịch vụ production. </li>
 </ul>
 <div class="callout danger"><p><strong>Góc kẻ xấu:</strong> kẻ tấn công không cần phá mã hoá. Họ nhắm vào chỗ bí mật đã được mở: một dòng trong Jenkinsfile, một thư viện bị cài mã độc chạy trong lúc test, hoặc chính controller (CVE-2024-23897, đọc tệp tuỳ ý qua CLI, xem <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-1-3-jenkins-home">bài 1.3</a>). Phòng: review mọi thay đổi Jenkinsfile và <code>ci/</code>, cấp ít bí mật cho ít stage, vá controller và plugin.</p></div>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<div class="note-ct"><p>Hiện nay bí mật lúc chạy của cuongthai.com nằm trong tệp <code>.env</code> trên VPS, deploy bằng một script chạy tay, GitHub Actions chủ yếu lo lint và kiểm kiểu. Bí mật của ứng dụng không phải đi qua CI. Với một người vận hành một VPS, cách đó vẫn đủ: CI cầm càng ít khoá production thì càng ít thứ lộ được từ CI. Dù vậy, job dọn đĩa VPS chạy theo lịch trên GitHub Actions là một chỗ CI chạm tới máy chủ, nên quyền nó dùng cũng đáng được ghi vào bản kiểm kê. Kho credentials của Jenkins đáng dùng khi: pipeline phải tự deploy; nhiều người hoặc nhiều repo cần chung một khoá mà không được xem giá trị; cần đổi khoá ở một chỗ; cần biết job nào được dùng khoá nào.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -1224,9 +1218,6 @@ printf 'APP_KEY=gia-tri-bia-ra&#92;nMODE=lab&#92;n' &gt; labflow.env</code></pre
 <li><strong>What if</strong> the agent runs Windows? Reading variables in <code>bat</code> or <code>powershell</code> differs from <code>sh</code>. Use the Snippet Generator and the step documentation; do not copy the <code>sh</code> lines.</li>
 </ul>
 
-<h3>And cuongthai.com?</h3>
-<div class="note-ct"><p>Today the secrets of cuongthai.com live in a <code>.env</code> file on the VPS; images are built on the home machine, deployment is a script run by hand, and GitHub Actions mostly does lint and type checks. If that work ever moved to Jenkins, you now know the translation: the image push account is Username with password, the key into the VPS is a dedicated deploy SSH key, and the <code>.env</code> file (if the pipeline really had to hold it) is a Secret file. But for one person and one VPS, leaving <code>.env</code> on the server and never giving it to CI is still the leaner choice. Scopes and folders pay off when there are many people, many teams, and some who must not touch production.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>One folder per customer or project; inside it, <code>prod</code> is separated from build and test. In an outsourcing company, one customer's keys must not be visible to another customer's jobs.</li>
@@ -1710,9 +1701,6 @@ printf 'APP_KEY=gia-tri-bia-ra&#92;nMODE=lab&#92;n' &gt; labflow.env</code></pre
 <li><strong>Nếu</strong> mỗi môi trường một khoá? Đặt hai folder <code>staging</code> và <code>prod</code>, hoặc hai ID có hậu tố môi trường. Hai folder rõ hơn vì sai chỗ là thấy ngay.</li>
 <li><strong>Nếu</strong> agent chạy Windows? Cú pháp đọc biến trong <code>bat</code> hoặc <code>powershell</code> khác <code>sh</code>. Dùng Snippet Generator và tài liệu của step, đừng chép nguyên dòng <code>sh</code>.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<div class="note-ct"><p>Hiện nay bí mật của cuongthai.com nằm trong tệp <code>.env</code> trên VPS; ảnh được build ở máy nhà, deploy bằng script chạy tay, GitHub Actions chủ yếu lo lint và kiểm kiểu. Nếu một ngày đưa việc đó lên Jenkins, bạn đã biết cách dịch: tài khoản đẩy ảnh là Username with password, khoá để vào VPS là khoá SSH riêng cho deploy, tệp <code>.env</code> (nếu pipeline thật sự phải cầm) là Secret file. Nhưng với một người, một VPS thì để <code>.env</code> nằm yên trên máy chủ và không đưa cho CI vẫn là cách gọn hơn. Phạm vi và folder đáng công khi có nhiều người, nhiều đội, và có người không được chạm production.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2452,9 +2440,6 @@ try {
 <li><strong>What if</strong> the script starts with <code>#!/bin/bash</code>? Then there is no automatic <code>-xe</code>: no trace, but also no "stop on error". Write <code>set -euo pipefail</code> yourself.</li>
 </ul>
 
-<h3>What about cuongthai.com?</h3>
-<div class="note-ct"><p>cuongthai.com has no Jenkins: secrets sit in a <code>.env</code> file on the VPS, images are built on a home machine, deployment is a script run by hand. So there is no Script Console to worry about. But leak path 2 can still happen in exactly the same way: if a script loads <code>.env</code> and you debug it with <code>bash -x</code>, every value shows on screen and in whatever log file catches it. The "master key" role there is whoever can SSH into the VPS. Moving to Jenkins is only worth it when several people need to deploy without holding SSH; you then take on a new master key to guard.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Jenkinsfiles are reviewed like code: double-quoted strings in <code>sh</code>, <code>cat</code> on a secret file and <code>curl -v</code> get sent back.</li>
@@ -3191,9 +3176,6 @@ try {
 <li><strong>Nếu</strong> script có dòng <code>#!/bin/bash</code>? Khi đó không còn <code>-xe</code> tự động: hết vết, nhưng cũng hết "gặp lỗi thì dừng". Tự viết <code>set -euo pipefail</code>.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao?</h3>
-<div class="note-ct"><p>cuongthai.com không có Jenkins: bí mật nằm trong tệp <code>.env</code> trên VPS, ảnh build ở máy nhà, deploy bằng script chạy tay. Vì vậy không có Script Console để lo. Nhưng đường rò số 2 vẫn có thể xảy ra y hệt: nếu một script nạp <code>.env</code> mà bạn gỡ lỗi bằng <code>bash -x</code>, từng giá trị sẽ hiện trên màn hình và trong bất cứ tệp log nào hứng nó. Vai "chìa vạn năng" ở đó là ai SSH được vào VPS. Chuyển sang Jenkins chỉ đáng khi nhiều người cần deploy mà không nên cầm SSH; lúc ấy bạn nhận thêm một chìa vạn năng mới phải giữ.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Review Jenkinsfile như review mã: chuỗi nháy kép trong <code>sh</code>, <code>cat</code> secret file, <code>curl -v</code> là các dòng bị trả lại.</li>
@@ -3874,7 +3856,6 @@ aws sts get-caller-identity</code></pre>
 <p>A real incident: in 2021 <strong>Codecov</strong>'s Bash Uploader script was altered to send CI environment variables outside, and customers were told to rotate all their CI secrets (per Codecov's security update page). The link to this lesson: a stolen long-lived value works until someone changes it; a temporary token of a few minutes narrows that window. Malicious code running <em>while</em> the token is alive can still use it, so this limits damage rather than granting immunity.</p>
 
 <h3>When it is worth it, and when it is not</h3>
-<p>For <strong>cuongthai.com</strong>: one VPS, Docker Compose, images built on a home machine, deployment by a script run by hand, secrets in an <code>.env</code> file on the VPS. Adding Vault means one more stateful service to unseal, back up and upgrade, on the same 6 GB machine that runs the database. If the machine dies, store and app die together. Not worth it yet. Cheaper work worth doing first: very narrow read permission on <code>.env</code>, separate keys per environment (the 10/10/2026 incident was testing on a personal machine with the real R2 key, leaving junk in the production bucket), and a list of "which secret is changed where".</p>
 <table>
 <thead><tr><th>Sign</th><th>What to do</th></tr></thead>
 <tbody>
@@ -4553,7 +4534,6 @@ aws sts get-caller-identity</code></pre>
 <p>Sự cố thật: năm 2021, script Bash Uploader của <strong>Codecov</strong> bị sửa để gửi biến môi trường trong CI ra ngoài, và khách hàng được yêu cầu xoay toàn bộ bí mật CI (theo trang security-update của Codecov). Bài học nối sang bài này: một giá trị sống lâu bị lấy đi thì còn dùng được tới khi có người đổi; một token tạm vài phút thu hẹp cửa sổ đó. Nhưng mã độc chạy <em>ngay trong lúc</em> token còn sống thì vẫn dùng được, nên đây là giảm thiệt hại, không phải miễn nhiễm.</p>
 
 <h3>Khi nào đáng làm, khi nào không</h3>
-<p>Với <strong>cuongthai.com</strong>: một VPS, Docker Compose, build ảnh ở máy nhà, deploy bằng một script chạy tay, bí mật nằm trong tệp <code>.env</code> trên VPS. Dựng Vault ở đây là thêm một dịch vụ giữ trạng thái phải mở niêm phong, sao lưu, nâng cấp, trên cùng một máy 6 GB RAM đang chạy cả cơ sở dữ liệu. Máy đó chết thì kho và app chết cùng. Chưa đáng. Việc rẻ hơn mà đáng làm trước: quyền đọc <code>.env</code> thật hẹp, khoá riêng cho từng môi trường (sự cố 10/10/2026 là test ở máy cá nhân dùng khoá R2 thật, để rác lên bucket production), và có danh sách "bí mật nào đổi ở đâu".</p>
 <table>
 <thead><tr><th>Dấu hiệu</th><th>Nên làm gì</th></tr></thead>
 <tbody>
@@ -5323,10 +5303,6 @@ bỏ hết dấu cách trong log rồi dò lại: token deploy</div>
 <div class="lz-flow"><div class="lz-step"><span class="lz-k">Build 1: ci</span><span class="lz-t">Unreviewed code runs on the agent</span><span class="lz-d">For example it drops a fake <code>curl</code> into a directory on that user's <code>PATH</code>.</span></div><div class="lz-step"><span class="lz-k">Left on the machine</span><span class="lz-t">A tampered tool</span><span class="lz-d">Cleaning the workspace does not remove what lives outside it.</span></div><div class="lz-step"><span class="lz-k">Build 2: deploy</span><span class="lz-t">Calls the fake tool</span><span class="lz-d">It receives the token on standard input, exactly as the solution sends it.</span></div></div>
 <p>So folders only block <em>calling a credential by ID</em>. Production deployment must run on its own agent (a different label, ideally a single-use agent: created for one build, then thrown away), and untrusted builds must not run there. A different label alone is not enough: a label only picks a machine, and whoever can edit the <code>ci</code> Jenkinsfile can write that label too, so the ban has to live in Jenkins configuration, out of the pipeline author's reach. See <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">lesson 3.3 — agent security</a>. The lab uses one <code>linux</code> agent for both jobs <strong>only to keep things simple</strong>; neither the simulator nor the grader checks this.</p>
 <p><strong>A real incident:</strong> Codecov, 2021. The Bash Uploader script that many pipelines downloaded and ran had been modified to send CI environment variables (holding secrets) elsewhere, and customers had to rotate all their CI secrets. None of them wrote <code>echo</code> of a token. The lesson for this lab: everything running <em>inside</em> a <code>withCredentials</code> block can read the value, so keep that block short and do not run downloaded scripts in it.</p>
-
-<h3>What about cuongthai.com</h3>
-<p>cuongthai.com does not use Jenkins today: GitHub Actions checks code with lint and typecheck, deployment is a hand-run script <code>deploy-nha.sh</code>, and application secrets live in an <code>.env</code> file on the VPS (virtual private server). The code checks need no production secret, and CI cannot leak what it does not hold. One VPS, one operator: that is still enough. The place worth auditing is the weekly scheduled disk-cleanup job on GitHub Actions, because it does touch the VPS: ask what access it holds and what it prints.</p>
-<p>Criterion 8, however, is something the project paid to learn. On 10 October 2026, running tests and dev on a personal machine with the real R2 (image/video storage) key left test junk in the production bucket, and 98 files had to be removed by hand. Same shape as job <code>ci</code> in this lab: a place for trying things holding the key to real things. The project's fix was a separate "sandbox" whenever not in production. Folder-scoped credentials are how Jenkins does the same job. It becomes worth it when several people edit pipelines, or when the pipeline starts deploying by itself.</p>
 
 <h3>How it is done at a company</h3>
 <ul>
@@ -6263,10 +6239,6 @@ bỏ hết dấu cách trong log rồi dò lại: token deploy</div>
 <p>Vì vậy folder chỉ chặn <em>việc gọi credential theo ID</em>. Deploy production phải chạy trên agent riêng (label khác, tốt nhất là agent dùng một lần: tạo mới cho một build rồi bỏ), và build không tin cậy không được chạy ở đó. Đổi label thôi chưa đủ: label chỉ chọn máy, người sửa được Jenkinsfile của <code>ci</code> cũng viết được label đó, nên việc cấm phải nằm trong cấu hình Jenkins, ngoài tầm tay người viết pipeline. Xem <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">bài 3.3 — bảo mật agent</a>. Lab dùng một agent <code>linux</code> cho cả hai job <strong>chỉ cho đơn giản</strong>; bộ mô phỏng và bộ chấm không kiểm điều này.</p>
 <p><strong>Sự cố có thật:</strong> Codecov năm 2021. Script Bash Uploader mà nhiều pipeline tải về chạy đã bị sửa để gửi biến môi trường của CI (chứa bí mật) ra ngoài, và khách hàng phải xoay toàn bộ bí mật CI. Không ai trong số đó viết <code>echo</code> token. Bài học cho lab: mọi thứ chạy <em>bên trong</em> khối <code>withCredentials</code> đều cầm được giá trị, nên giữ khối đó ngắn và đừng chạy script tải từ ngoài trong đó.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com hiện không dùng Jenkins: GitHub Actions kiểm mã bằng lint và typecheck (soát lỗi và kiểu), deploy bằng script chạy tay <code>deploy-nha.sh</code>, bí mật của ứng dụng nằm trong tệp <code>.env</code> trên VPS (máy chủ ảo). Bước kiểm mã không cần bí mật production, và thứ CI không cầm thì nó không làm lộ được. Một VPS, một người vận hành: cách đó vẫn đủ. Chỗ đáng soát là job dọn đĩa theo lịch hằng tuần trên GitHub Actions, vì nó có đụng tới VPS: hỏi nó cầm quyền gì và có in gì ra log.</p>
-<p>Nhưng tiêu chí 8 thì dự án đã trả giá để học. Ngày 10/10/2026, chạy test và dev ở máy cá nhân với khoá R2 (kho ảnh/video) thật đã để rác test nằm trên bucket production, phải dọn tay 98 tệp. Cùng hình dạng với job <code>ci</code> trong lab: chỗ chạy thử mà cầm được chìa của đồ thật. Cách sửa của dự án là "hộp cát" riêng khi không phải production. Kho credentials theo folder là cách Jenkins làm đúng việc đó. Đáng dùng khi có nhiều người cùng sửa pipeline, hoặc pipeline bắt đầu tự deploy.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Credential đặt theo folder của đội và môi trường; kho gốc (toàn cục) càng ít càng tốt. Ai thêm, ai sửa được thì do phân quyền (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-5-quyen">bài 5.5</a>).</li>
@@ -6583,7 +6555,6 @@ chưa đạt: có lúc pipeline bị đỏ</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "it shows **** and the build is green, so the secret is safe".</strong> This is the idea most likely to cost points here. Masking replaces text on its way to the log. It does not clean Git history, does not cover the lines inside a secret file, does not stop a command from writing or sending the value, and does not switch off a copy somebody already took. For each situation ask: where is the real value now, who can reach it, and what makes it stop working.</p></div>
 <p>Interview starting points for an intern: "how do you hide a secret in Jenkins?", "<code>sh '…'</code> or <code>sh "…"</code>, and why?", "a token appeared in the log, what do you do?". Practise each aloud in two sentences: what happens, then why.</p>
-<p>cuongthai.com keeps its runtime secrets in an <code>.env</code> file on the VPS (rented virtual server) and deploys with a script run by hand, so CI (the automatic build and check system) does not carry them today. For one person and one server that is usually enough, and a Vault would be one more service to run. A credential store, folders and short-lived access become worth it when pipelines deploy by themselves, several people or teams share them, or somebody must be able to ask who read what. One habit applies right now: test environments must not hold production keys.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Using a Jenkinsfile</span><span class="lc-sub">After the quiz, reread credential handling and the warning about string interpolation.</span></span>
@@ -6624,7 +6595,6 @@ chưa đạt: có lúc pipeline bị đỏ</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "log hiện **** và build xanh nên bí mật an toàn".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Che log chỉ thay chữ trên đường ra log. Nó không dọn lịch sử Git, không che các dòng bên trong secret file, không ngăn một lệnh ghi giá trị ra tệp hay gửi đi, và không tắt được bản mà ai đó đã chép. Với mỗi tình huống hãy hỏi: giá trị thật giờ đang ở đâu, ai với tới được, và cái gì làm nó hết tác dụng.</p></div>
 <p>Câu mở đầu hay dùng để hỏi intern: "giấu bí mật trong Jenkins thế nào?", "<code>sh '…'</code> hay <code>sh "…"</code>, vì sao?", "token hiện trong log, em làm gì?". Hãy tập trả lời thành tiếng mỗi câu trong hai ý: chuyện gì xảy ra, rồi vì sao.</p>
-<p>cuongthai.com giữ bí mật lúc chạy trong tệp <code>.env</code> trên VPS (máy chủ ảo thuê) và deploy (đưa bản mới lên chạy) bằng script bấm tay, nên hiện CI (hệ thống tự động build và kiểm) không phải cầm chúng. Với một người và một máy chủ, như vậy thường đủ; dựng thêm Vault là thêm một dịch vụ phải trông. Kho credentials, folder và quyền sống ngắn đáng dùng khi pipeline tự deploy, nhiều người hay nhiều đội dùng chung, hoặc phải trả lời được ai đã đọc gì. Một thói quen áp dụng được ngay: môi trường thử không được cầm khoá production (hệ thống thật).</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Using a Jenkinsfile</span><span class="lc-sub">Làm xong thì đọc lại phần dùng credential và cảnh báo về nội suy chuỗi.</span></span>
@@ -6648,7 +6618,7 @@ chưa đạt: có lúc pipeline bị đỏ</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "gitleaks dir only reads the files that exist now; gitleaks git reads the commits and still finds the token. Treat it as leaked: revoke at the issuer, then store the new value. Rewriting history is the tempting answer, but copies may already sit on laptops, agents and backups, so it never replaces revocation.|||gitleaks dir chỉ đọc các tệp đang có; gitleaks git đọc cả các commit và vẫn thấy token. Hãy coi như đã lộ: thu hồi ở nơi cấp, rồi cất giá trị mới. Viết lại lịch sử là phương án dễ bị chọn, nhưng bản sao có thể đã nằm trên máy cá nhân, agent (máy chạy build) và bản sao lưu, nên nó không thay được việc thu hồi."
+            "explanation": "Gitleaks dir only reads the files that exist now; gitleaks git reads the commits and still finds the token. Treat it as leaked: revoke at the issuer, then store the new value. Rewriting history is the tempting answer, but copies may already sit on laptops, agents and backups, so it never replaces revocation.|||Gitleaks dir chỉ đọc các tệp đang có; gitleaks git đọc cả các commit và vẫn thấy token. Hãy coi như đã lộ: thu hồi ở nơi cấp, rồi cất giá trị mới. Viết lại lịch sử là phương án dễ bị chọn, nhưng bản sao có thể đã nằm trên máy cá nhân, agent (máy chạy build) và bản sao lưu, nên nó không thay được việc thu hồi."
           },
           {
             "question": "The credential shop-signing lives in folder /shop/release with Global scope. You copy a signing step into job /shop/ci/lint, and the build fails: credential not found. Lint does not need to sign anything. What is the safest fix?|||Credential shop-signing nằm trong folder (thư mục chứa job) /shop/release, phạm vi Global. Bạn chép bước ký sang job /shop/ci/lint và build đỏ: không tìm thấy credential. Job lint không cần ký gì cả. Cách sửa an toàn nhất?",
@@ -6692,7 +6662,7 @@ chưa đạt: có lúc pipeline bị đỏ</div>
               "Groovy inserted the file into the script; switch the quotes to double ones|||Groovy đã chèn tệp vào script; đổi sang nháy kép",
               "The masking plugin failed to start; reinstall it and run the build again|||Plugin che log không khởi động; cài lại rồi build lại",
               "The file is world-readable; run chmod 600 on it before reading it|||Tệp ai cũng đọc được; chạy chmod 600 trước khi đọc nó",
-              "sh traces commands by default; put set +x before the file is loaded|||Bước sh mặc định in vết từng lệnh; đặt set +x trước khi nạp tệp"
+              "sh traces commands. Use set +x before loading the file|||sh in vết lệnh. Đặt set +x trước khi nạp tệp"
             ],
             "correctIndex": 3,
             "points": 1,

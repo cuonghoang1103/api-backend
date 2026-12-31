@@ -385,7 +385,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -516,10 +516,6 @@ Blocks of type "removed" are not expected here. Did you mean "moved"?
 </div>
 <p>For the <strong>LabFlow infrastructure as code</strong> project, today's <code>bridge</code> folder is a draft of milestone 2 and of the "site" module in milestone 5.</p>
 
-<h3>cuongthai.com: what it does today, and when this pays off</h3>
-<div class="note-ct"><p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one VPS and deploys with a script. Terraform fits what sits <em>outside</em> the machine: DNS records, Cloudflare settings, R2 buckets. It does not replace the deploy script. The story of "<code>deploy-nha.sh</code> never deployed nginx changes" (a bind-mounted file, attached straight from the host and therefore outside the Docker image) is machine configuration, which belongs to Ansible more than to Terraform.</p></div>
-<p>A real incident that matters when you change practice ground: on 10 October 2026, running tests on a personal machine with the real R2 key left test junk in the production bucket, and 98 files had to be removed by hand. In the AWS course, LocalStack kept you away from real things. With Cloudflare you must do that yourself: a test zone, a test bucket, a token that can only see test objects.</p>
-<p><strong>When you do not need it yet:</strong> a few DNS records, one editor, a change every few months — the Cloudflare dashboard plus a notes file is enough. It pays off with several environments, several editors, or when you must rebuild quickly and know who changed what.</p>
 
 <h3>What if…</h3>
 <ul>
@@ -978,7 +974,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -1108,11 +1104,6 @@ Blocks of type "removed" are not expected here. Did you mean "moved"?
 <div class="lz-step"><span class="lz-k">Chương 10–12</span><span class="lz-t">Vận hành như đội thật</span><span class="lz-d">Kiểm thử, policy, CI có duyệt, GitOps, dựng lại từ số 0.</span></div>
 </div>
 <p>Với dự án <strong>Hạ tầng LabFlow bằng code</strong>, thư mục <code>bridge</code> hôm nay là bản nháp của mốc 2 và của module "site" ở mốc 5.</p>
-
-<h3>cuongthai.com: đang làm gì, và khi nào mới đáng</h3>
-<div class="note-ct"><p>cuongthai.com chạy Cloudflare → nginx → Docker Compose trên một VPS, deploy bằng script. Terraform hợp với phần nằm <em>ngoài</em> máy: bản ghi DNS, cấu hình Cloudflare, bucket R2. Nó không thay script deploy. Chuyện "<code>deploy-nha.sh</code> chưa bao giờ deploy thay đổi nginx" (tệp được bind-mount, tức gắn thẳng từ máy chủ, nằm ngoài ảnh Docker) là việc cấu hình máy, thuộc phần Ansible hơn là Terraform.</p></div>
-<p>Một chuyện thật liên quan trực tiếp tới việc đổi nơi tập: ngày 10/10/2026, chạy test ở máy cá nhân bằng khoá R2 thật khiến rác test nằm trên bucket production, phải dọn tay 98 tệp. Trên khoá AWS, LocalStack giữ bạn tránh xa hàng thật. Sang Cloudflare, bạn phải tự giữ: zone thử, bucket thử, token chỉ thấy đồ thử.</p>
-<p><strong>Khi nào chưa cần:</strong> vài bản ghi DNS, một người sửa, đổi vài tháng một lần thì bảng điều khiển Cloudflare cộng một tệp ghi chú vẫn đủ. Đáng dùng khi có nhiều môi trường, nhiều người cùng sửa, hoặc bạn cần dựng lại nhanh và biết ai đổi gì.</p>
 
 <h3>Nếu… thì sao</h3>
 <ul>
@@ -1919,7 +1910,7 @@ Plan: 0 to add, 2 to change, 0 to destroy.</div>
 </table>
 <p>The "optional attribute" row does not apply to required attributes: a required attribute is still reported as missing.</p>
 <p>The same goes for <code>memroy_mb</code> written directly in the <code>default</code> inside <code>variables.tf</code>: tried on the authoring machine, <code>validate</code> still reports success.</p>
-<p>To stop port 99999 you must write your own rule with a <code>validation</code> block inside <code>variable</code>, covered in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-1-bien">lesson 3.1</a>. It echoes a real cuongthai.com incident on 18/08/2026: the backend image was built from the wrong Dockerfile, build green, push green, swap green, then the API returned 502 for about seven minutes. <em>Each gate proves only what it checks.</em></p>
+<p>A successful plan can still contain an invalid port. Validate the allowed range explicitly. <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-1-bien">lesson 3.1</a></p>
 <p>When done, clean up with <code>terraform destroy</code> in <code>app</code>:</p>
 <div class="out">…
 Destroy complete! Resources: 4 destroyed.</div>
@@ -1982,7 +1973,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -2018,7 +2009,7 @@ export TF_VAR_zone_id="..."                     # ID of the TEST zone
 terraform init
 terraform validate
 ../preflight.sh &amp;&amp; terraform plan</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no way to download the Cloudflare provider and no account) — on your machine you should see:</strong> <code>init</code> installs <code>cloudflare/cloudflare</code> 5.30.0, <code>validate</code> reports success, <code>plan</code> proposes creating two records and changing or destroying nothing. Done when the summary line only has "add". The file as a whole has only been checked with <code>terraform fmt -check</code>; its <code>validation</code> block alone was run separately on 1.5.7 and does reject <code>cuongthai.com</code>. Use only a test zone and a narrowly scoped token as in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>; The last command reruns that lesson's <code>preflight.sh</code> (it sits in <code>iac-lab/</code>); <code>plan</code> runs only if the script reports no STOP. The script demands both <code>LAB_ZONE</code> and <code>LAB_HOST</code> even though this file uses no VM, and it only checks the values in its own environment variables: it does not read <code>TF_VAR_zone_name</code> (which is why we set that from <code>LAB_ZONE</code>) and it <strong>does not check <code>zone_id</code></strong>, so compare the ID with your test zone yourself. The <code>validation</code> block in the file is a second guard; change <code>cuongthai.com</code> to <em>your own</em> real domain. Each argument is covered in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">lesson 2.5</a>.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no way to download the Cloudflare provider and no account) — on your machine you should see:</strong> <code>init</code> installs <code>cloudflare/cloudflare</code> 5.30.0, <code>validate</code> reports success, <code>plan</code> proposes creating two records and changing or destroying nothing. Done when the summary line only has "add". The file as a whole has only been checked with <code>terraform fmt -check</code>; its <code>validation</code> block alone was run separately on 1.5.7 and does reject <code>LabFlow</code>. Use only a test zone and a narrowly scoped token as in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>; The last command reruns that lesson's <code>preflight.sh</code> (it sits in <code>iac-lab/</code>); <code>plan</code> runs only if the script reports no STOP. The script demands both <code>LAB_ZONE</code> and <code>LAB_HOST</code> even though this file uses no VM, and it only checks the values in its own environment variables: it does not read <code>TF_VAR_zone_name</code> (which is why we set that from <code>LAB_ZONE</code>) and it <strong>does not check <code>zone_id</code></strong>, so compare the ID with your test zone yourself. The <code>validation</code> block in the file is a second guard; change <code>LabFlow</code> to <em>your own</em> real domain. Each argument is covered in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">lesson 2.5</a>.</p></div>
 
 <h3>What if…</h3>
 <ul>
@@ -2027,10 +2018,6 @@ terraform validate
 <li><strong>What if you move a block from <code>main.tf</code> to another file in the same folder?</strong> Nothing changes, because files are merged. Moving it to a <em>subfolder</em> is different: that is another module.</li>
 <li><strong>What if a variable holds a password?</strong> <code>sensitive = true</code> hides it on screen, but the value is still plain text in state. Details in lesson 3.1.</li>
 </ul>
-
-<h3>cuongthai.com: what it does today, and when this pays off</h3>
-<div class="note-ct"><p>cuongthai.com describes the services on its VPS with Docker Compose and deploys with a script. The Compose file is already a "declaration form" for the containers, and there is no need to copy it into HCL. HCL pays off for what Compose cannot describe: DNS records, R2 buckets, Cloudflare settings, the things currently clicked by hand in a dashboard.</p></div>
-<p><code>map(object(…))</code> variables, <code>locals</code> and <code>for</code> loops are worth it only when something repeats. For two fixed DNS records, two plain blocks read better than a map plus a loop. With three environments and ten look-alike records, the map starts to pay.</p>
 
 <h3>How teams do it at work</h3>
 <p>On an outsourcing project, your first week often means inheriting someone else's Terraform. How to read it:</p>
@@ -2830,7 +2817,7 @@ Plan: 0 to add, 2 to change, 0 to destroy.</div>
 </table>
 <p>Dòng "thuộc tính tuỳ chọn" không áp dụng cho thuộc tính bắt buộc: thuộc tính bắt buộc thì vẫn bị báo thiếu.</p>
 <p>Gõ sai <code>memroy_mb</code> ngay trong <code>default</code> của <code>variables.tf</code> cũng vậy: máy soạn đã thử và <code>validate</code> vẫn báo thành công.</p>
-<p>Muốn chặn cổng 99999 phải tự viết luật bằng block <code>validation</code> trong <code>variable</code>, học ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-1-bien">bài 3.1</a>. Bài học này giống chuyện thật của cuongthai.com ngày 18/08/2026: ảnh backend dựng nhầm Dockerfile, build xanh, đẩy xanh, tráo xanh, rồi API chết 502 khoảng bảy phút. <em>Mỗi cửa kiểm chỉ chứng minh đúng điều nó kiểm.</em></p>
+<p>Plan thành công vẫn có thể chứa cổng sai. Hãy kiểm tra rõ khoảng giá trị được phép. <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-1-bien">bài 3.1</a></p>
 <p>Kết thúc phần chạy, dọn bằng <code>terraform destroy</code> trong <code>app</code>:</p>
 <div class="out">…
 Destroy complete! Resources: 4 destroyed.</div>
@@ -2893,7 +2880,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -2929,7 +2916,7 @@ export TF_VAR_zone_id="..."                     # ID của zone THỬ
 terraform init
 terraform validate
 ../preflight.sh &amp;&amp; terraform plan</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không tải được provider Cloudflare và không có tài khoản) — trên máy bạn, cần thấy:</strong> <code>init</code> cài <code>cloudflare/cloudflare</code> 5.30.0, <code>validate</code> báo hợp lệ, <code>plan</code> đề nghị tạo hai bản ghi và không sửa hay xoá gì. Đạt khi dòng tổng chỉ có "add". Cả tệp mới được kiểm bằng <code>terraform fmt -check</code>; riêng khối <code>validation</code> đã chạy thử tách riêng trên 1.5.7 và chặn được <code>cuongthai.com</code>. Chỉ dùng zone thử và token phạm vi hẹp như <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>; Lệnh cuối chạy lại <code>preflight.sh</code> của bài đó (nằm ở <code>iac-lab/</code>); <code>plan</code> chỉ chạy khi script không báo STOP. Script đòi cả <code>LAB_ZONE</code> lẫn <code>LAB_HOST</code> dù tệp này không dùng VM, và chỉ kiểm giá trị trong các biến môi trường của nó: nó không đọc <code>TF_VAR_zone_name</code> (vì vậy ta gán biến này từ <code>LAB_ZONE</code>) và <strong>không kiểm <code>zone_id</code></strong>, nên hãy tự đối chiếu ID với zone thử. Khối <code>validation</code> trong tệp chặn thêm một lần; đổi <code>cuongthai.com</code> thành tên miền thật <em>của bạn</em>. Từng argument học ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">bài 2.5</a>.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không tải được provider Cloudflare và không có tài khoản) — trên máy bạn, cần thấy:</strong> <code>init</code> cài <code>cloudflare/cloudflare</code> 5.30.0, <code>validate</code> báo hợp lệ, <code>plan</code> đề nghị tạo hai bản ghi và không sửa hay xoá gì. Đạt khi dòng tổng chỉ có "add". Cả tệp mới được kiểm bằng <code>terraform fmt -check</code>; riêng khối <code>validation</code> đã chạy thử tách riêng trên 1.5.7 và chặn được <code>LabFlow</code>. Chỉ dùng zone thử và token phạm vi hẹp như <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>; Lệnh cuối chạy lại <code>preflight.sh</code> của bài đó (nằm ở <code>iac-lab/</code>); <code>plan</code> chỉ chạy khi script không báo STOP. Script đòi cả <code>LAB_ZONE</code> lẫn <code>LAB_HOST</code> dù tệp này không dùng VM, và chỉ kiểm giá trị trong các biến môi trường của nó: nó không đọc <code>TF_VAR_zone_name</code> (vì vậy ta gán biến này từ <code>LAB_ZONE</code>) và <strong>không kiểm <code>zone_id</code></strong>, nên hãy tự đối chiếu ID với zone thử. Khối <code>validation</code> trong tệp chặn thêm một lần; đổi <code>LabFlow</code> thành tên miền thật <em>của bạn</em>. Từng argument học ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">bài 2.5</a>.</p></div>
 
 <h3>Nếu… thì sao</h3>
 <ul>
@@ -2938,10 +2925,6 @@ terraform validate
 <li><strong>Nếu chuyển một block từ <code>main.tf</code> sang tệp khác cùng thư mục?</strong> Không có gì đổi, vì các tệp được gộp. Chuyển sang <em>thư mục con</em> thì khác: đó là module khác.</li>
 <li><strong>Nếu biến chứa mật khẩu?</strong> Có <code>sensitive = true</code> để che trên màn hình, nhưng giá trị vẫn nằm dạng rõ trong state. Chi tiết ở bài 3.1.</li>
 </ul>
-
-<h3>cuongthai.com: đang làm gì, và khi nào mới đáng</h3>
-<div class="note-ct"><p>cuongthai.com mô tả các dịch vụ trên VPS bằng Docker Compose và deploy bằng script. Tệp Compose đã là một "tờ khai" cho phần chạy container, và không cần chép nó sang HCL. HCL đáng dùng cho phần Compose không mô tả được: bản ghi DNS, bucket R2, cấu hình Cloudflare, tức những thứ đang bấm tay trên bảng điều khiển.</p></div>
-<p>Biến kiểu <code>map(object(…))</code>, <code>locals</code> hay vòng <code>for</code> chỉ đáng khi có thứ lặp lại. Với hai bản ghi DNS cố định, viết thẳng hai block còn dễ đọc hơn một map cộng một vòng lặp. Khi có ba môi trường và mười bản ghi giống khuôn thì map bắt đầu trả công.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <p>Ở dự án outsourcing, tuần đầu bạn hay nhận lại Terraform người khác viết. Cách đọc:</p>
@@ -3361,7 +3344,7 @@ provider "lab.invalid/demo/greet" {
     "h1:T3h1jqExjsxJmh13twgOOY0y7rHe29GVVSiHDyRAUtk=",
   ]
 }</div>
-<p>Now there are two <code>h1:</code> lines. With a real registry drop <code>-fs-mirror</code>: <code>terraform providers lock -platform=linux_amd64 -platform=darwin_arm64</code>. "It works on my machine" may sound familiar: on 18/08/2026 cuongthai.com built a backend image that was green but could not run because the Prisma engine did not match the image's base, and the API returned 502 for about seven minutes. Different tool, same lesson: binaries depend on the platform, so think about the machine that will <em>run</em> them.</p>
+<p>Now there are two <code>h1:</code> lines. Different tool, same lesson: binaries depend on the platform, so think about the machine that will <em>run</em> them.</p>
 <p><strong>Does skipping <code>providers lock</code> always break CI?</strong> No. It depends on where the provider was installed from:</p>
 <table>
 <thead><tr><th>Installation when the lock was written</th><th>The lock file usually holds</th><th>CI on another platform</th></tr></thead>
@@ -3723,7 +3706,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -3775,7 +3758,7 @@ resource "cloudflare_r2_bucket" "uploads" {
 <div class="kv"><span class="k">LAB_ZONE</span><span class="v">Your test domain.</span></div>
 <div class="kv"><span class="k">LAB_HOST</span><span class="v"><strong>The private IP of the lab VM from lesson 0.1</strong> (<code>10.</code>, <code>192.168.</code>, <code>172.16–31.</code>), <em>not</em> the Hetzner VPS about to be created. With no VM, enter an example private IP such as <code>192.168.64.5</code>.</span></div>
 </div>
-<p>The script prints <code>STOP</code> (exit 1, and <code>&amp;&amp;</code> keeps <code>plan</code> from running) only when <code>LAB_ZONE</code> belongs to <code>cuongthai.com</code>, <code>LAB_HOST</code> is not a private IP (including placeholder text such as <code>VM_IP</code>, or a public IP), or the shell has <code>CLOUDFLARE_API_KEY</code> set. It does <strong>not</strong> detect placeholder text left in <code>LAB_ZONE</code>, and it does not check <code>zone_id</code>/<code>account_id</code>: replace and verify all three yourself before running. For <code>LAB_HOST</code>, the script also looks only at the start of the address, so <code>192.168.x.y</code> still gets through. Find the two IDs in the Cloudflare dashboard: select the test domain → <em>Overview</em> page → scroll to the bottom, <em>API</em> section, where <em>Zone ID</em> and <em>Account ID</em> have copy buttons.</p>
+<p>The script prints <code>STOP</code> (exit 1, and <code>&amp;&amp;</code> keeps <code>plan</code> from running) only when <code>LAB_ZONE</code> belongs to <code>LabFlow</code>, <code>LAB_HOST</code> is not a private IP (including placeholder text such as <code>VM_IP</code>, or a public IP), or the shell has <code>CLOUDFLARE_API_KEY</code> set. It does <strong>not</strong> detect placeholder text left in <code>LAB_ZONE</code>, and it does not check <code>zone_id</code>/<code>account_id</code>: replace and verify all three yourself before running. For <code>LAB_HOST</code>, the script also looks only at the start of the address, so <code>192.168.x.y</code> still gets through. Find the two IDs in the Cloudflare dashboard: select the test domain → <em>Overview</em> page → scroll to the bottom, <em>API</em> section, where <em>Zone ID</em> and <em>Account ID</em> have copy buttons.</p>
 <pre><code class="language-bash">cd ../../multi     # if you are in iac-lab/providers23/planleak; otherwise cd to iac-lab/multi
 # load CLOUDFLARE_API_TOKEN and HCLOUD_TOKEN with read -rs + export as above
 # LAB_HOST: private IP of the lab VM (lesson 0.1), NOT the Hetzner VPS; use your own
@@ -3822,12 +3805,12 @@ triggers_replace	optional</div>
 <li><strong>Provider folders eat the disk?</strong> Point <code>TF_PLUGIN_CACHE_DIR</code> at a directory that <em>already exists</em> so projects share it. Terraform never cleans this cache for you.</li>
 </ul>
 
-<h3>Does cuongthai.com need this yet?</h3>
-<p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one VPS, images and video in R2, deployed by a script. You already know "pinning dependencies" from npm's <code>package-lock.json</code>; <code>.terraform.lock.hcl</code> is the same idea for providers.</p>
+<h3>Picking a safe test zone</h3>
+<p>For a small web app, start with the records you can safely test in a separate zone.</p>
 <ul>
 <li><strong>Worth it when</strong>: DNS and buckets must be rebuilt fast, you need a realistic test environment, or every DNS change should have a reviewer and a history.</li>
 <li><strong>Not needed when</strong>: there is one existing VPS and a few rarely changed records. Do not add a VPS provider just to "manage" a running production machine; a wrong import is a real risk (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-1-import">lesson 6.1</a>).</li>
-<li><strong>With or without Terraform</strong>: keep test and real tokens apart. On 10/10/2026, running tests on a personal machine with the real R2 keys left junk in the production bucket. An environment variable is only safe when it holds the right key.</li>
+<p>Keep test credentials separate from production. Check that the lab token is denied access to production records.</p>
 </ul>
 
 <h3>How it is done at work</h3>
@@ -4219,7 +4202,7 @@ provider "lab.invalid/demo/greet" {
     "h1:T3h1jqExjsxJmh13twgOOY0y7rHe29GVVSiHDyRAUtk=",
   ]
 }</div>
-<p>Giờ có hai dòng <code>h1:</code>. Với registry thật, bỏ <code>-fs-mirror</code>: <code>terraform providers lock -platform=linux_amd64 -platform=darwin_arm64</code>. Ai quen chuyện "chạy được trên máy em" sẽ thấy quen: cuongthai.com từng có lần (18/08/2026) ảnh backend dựng xanh nhưng không chạy được vì engine Prisma không hợp nền của ảnh, API trả 502 khoảng bảy phút. Khác công cụ, cùng bài học: thứ nhị phân phụ thuộc nền tảng, phải nghĩ tới máy sẽ <em>chạy</em> nó.</p>
+<p>Giờ có hai dòng <code>h1:</code>. Với registry thật, bỏ <code>-fs-mirror</code>: <code>terraform providers lock -platform=linux_amd64 -platform=darwin_arm64</code>. Khác công cụ, cùng bài học: thứ nhị phân phụ thuộc nền tảng, phải nghĩ tới máy sẽ <em>chạy</em> nó.</p>
 <p><strong>Có phải cứ không chạy <code>providers lock</code> là CI hỏng?</strong> Không. Còn tuỳ provider được cài từ đâu:</p>
 <table>
 <thead><tr><th>Cách cài lúc ghi tệp khoá</th><th>Tệp khoá thường có</th><th>CI chạy nền tảng khác</th></tr></thead>
@@ -4581,7 +4564,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -4633,7 +4616,7 @@ resource "cloudflare_r2_bucket" "uploads" {
 <div class="kv"><span class="k">LAB_ZONE</span><span class="v">Tên miền thử của bạn.</span></div>
 <div class="kv"><span class="k">LAB_HOST</span><span class="v"><strong>IP riêng của máy ảo lab ở bài 0.1</strong> (dạng <code>10.</code>, <code>192.168.</code>, <code>172.16–31.</code>), <em>không phải</em> VPS Hetzner sắp tạo. Không có máy ảo thì điền một IP riêng ví dụ như <code>192.168.64.5</code>.</span></div>
 </div>
-<p>Script chỉ in <code>STOP</code> (thoát mã 1, và <code>&amp;&amp;</code> khiến <code>plan</code> không chạy) khi <code>LAB_ZONE</code> thuộc <code>cuongthai.com</code>, <code>LAB_HOST</code> không phải IP riêng (kể cả chữ mẫu như <code>VM_IP</code> hay IP công khai), hoặc shell đang có <code>CLOUDFLARE_API_KEY</code>. Nó <strong>không</strong> phát hiện chữ mẫu còn sót ở <code>LAB_ZONE</code>, và không kiểm <code>zone_id</code>/<code>account_id</code>: tự thay và đối chiếu cả ba trước khi chạy. Với <code>LAB_HOST</code>, script cũng chỉ xét phần đầu địa chỉ, nên <code>192.168.x.y</code> vẫn lọt. Lấy hai ID này trên trang quản trị Cloudflare: chọn tên miền thử → trang <em>Overview</em> → kéo xuống cuối, mục <em>API</em>, có <em>Zone ID</em> và <em>Account ID</em> kèm nút sao chép.</p>
+<p>Script chỉ in <code>STOP</code> (thoát mã 1, và <code>&amp;&amp;</code> khiến <code>plan</code> không chạy) khi <code>LAB_ZONE</code> thuộc <code>LabFlow</code>, <code>LAB_HOST</code> không phải IP riêng (kể cả chữ mẫu như <code>VM_IP</code> hay IP công khai), hoặc shell đang có <code>CLOUDFLARE_API_KEY</code>. Nó <strong>không</strong> phát hiện chữ mẫu còn sót ở <code>LAB_ZONE</code>, và không kiểm <code>zone_id</code>/<code>account_id</code>: tự thay và đối chiếu cả ba trước khi chạy. Với <code>LAB_HOST</code>, script cũng chỉ xét phần đầu địa chỉ, nên <code>192.168.x.y</code> vẫn lọt. Lấy hai ID này trên trang quản trị Cloudflare: chọn tên miền thử → trang <em>Overview</em> → kéo xuống cuối, mục <em>API</em>, có <em>Zone ID</em> và <em>Account ID</em> kèm nút sao chép.</p>
 <pre><code class="language-bash">cd ../../multi     # nếu đang ở iac-lab/providers23/planleak; ở chỗ khác thì cd tới iac-lab/multi
 # nạp CLOUDFLARE_API_TOKEN và HCLOUD_TOKEN bằng read -rs + export như trên
 # LAB_HOST: IP riêng của máy ảo lab (bài 0.1), KHÔNG phải VPS Hetzner; thay bằng IP của bạn
@@ -4680,12 +4663,12 @@ triggers_replace	optional</div>
 <li><strong>Nếu thư mục provider ngốn đĩa?</strong> Đặt <code>TF_PLUGIN_CACHE_DIR</code> tới một thư mục <em>đã tạo sẵn</em> để các dự án dùng chung. Terraform không tự dọn bộ đệm này.</li>
 </ul>
 
-<h3>Với cuongthai.com thì đã cần chưa?</h3>
-<p>cuongthai.com hiện chạy Cloudflare → nginx → Docker Compose trên một VPS, ảnh và video ở R2, deploy bằng script. Phần "ghim phụ thuộc" bạn đã quen từ <code>package-lock.json</code> của npm; <code>.terraform.lock.hcl</code> là cùng ý tưởng cho provider.</p>
+<h3>Chọn zone thử an toàn</h3>
+<p>Với web nhỏ, hãy bắt đầu bằng những bản ghi có thể thử an toàn trong zone riêng.</p>
 <ul>
 <li><strong>Đáng làm khi</strong>: cần dựng lại DNS và bucket nhanh, cần môi trường thử giống thật, hoặc muốn mỗi thay đổi DNS có người xem và có lịch sử.</li>
 <li><strong>Chưa cần khi</strong>: chỉ có một VPS đã tồn tại và vài bản ghi hiếm đổi. Không nên thêm provider VPS chỉ để "quản" một máy đang chạy production; import sai là rủi ro thật (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-1-import">bài 6.1</a>).</li>
-<li><strong>Bất kể có dùng Terraform hay không</strong>: tách token thử và token thật. Ngày 10/10/2026, chạy test ở máy cá nhân bằng khoá R2 thật đã để rác lên bucket production. Biến môi trường chỉ an toàn khi trong nó là đúng chìa.</li>
+<p>Tách thông tin xác thực thử nghiệm khỏi production. Kiểm tra token của lab bị từ chối khi truy cập bản ghi production.</p>
 </ul>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -5612,14 +5595,6 @@ rm -f cloud.tfplan                                     # a plan file is a secret
 <li><strong>What if the CI script always uses -auto-approve?</strong> Acceptable when it applies <em>the exact reviewed plan file</em> (which needs no such flag). Dangerous when it makes a fresh plan and approves itself.</li>
 </ul>
 
-<h3>What about cuongthai.com, and when is it worth it</h3>
-<p>cuongthai.com currently deploys with a script on one VPS: Docker images are built at home, the VPS pulls and swaps them. The script says <em>which steps will run</em>, not <em>what will disappear</em>. On 18 August 2026 the backend image built green, pushed green and swapped green, yet the API returned 502 for about seven minutes. After that incident the project added an image check <em>before</em> pushing, alongside the smoke test <em>after</em> deploy (which calls the core routes). Neither tells you in advance which infrastructure will be deleted or replaced, as <code>plan</code> does. Conversely, a clean plan does not promise a working service, so <code>plan</code> does not replace those two checks.</p>
-<ul>
-<li><strong>Not worth it</strong>: swapping containers on each deploy. That is Compose's and the script's job.</li>
-<li><strong>Worth it</strong>: DNS, R2 buckets, servers — things that rarely change, hurt when wrong, and whose consequences you want to read first.</li>
-<li><strong>With or without Terraform</strong>: PostgreSQL lives on that same VPS, so any "rebuild the machine" work must start from a backup whose restore has been tested.</li>
-</ul>
-
 <h3>How it is done at work</h3>
 <ul>
 <li><strong>An intern's first week</strong>: usually allowed to run <code>init</code> and <code>plan</code> on dev, not apply. A typical task: paste the summary line and the list of destroyed or replaced resources into the PR, explaining each. If you cannot explain one, ask; do not guess.</li>
@@ -6534,14 +6509,6 @@ rm -f cloud.tfplan                                     # tệp plan là bí mậ
 <li><strong>Nếu script CI luôn dùng -auto-approve?</strong> Chấp nhận được khi nó apply <em>đúng tệp plan đã duyệt</em> (lúc đó không cần cờ này). Nguy hiểm khi nó plan mới rồi tự duyệt chính mình.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao, và khi nào mới đáng</h3>
-<p>cuongthai.com hiện deploy bằng script trên một VPS: ảnh Docker build ở máy nhà, VPS kéo về và tráo. Script nói <em>sẽ chạy bước nào</em>, không nói trước <em>cái gì sẽ biến mất</em>. Ngày 18/08/2026, ảnh backend dựng xanh, đẩy xanh, tráo xanh mà API vẫn trả 502 khoảng bảy phút. Sau sự cố đó, dự án đã thêm một chốt kiểm ảnh <em>trước</em> khi đẩy, bên cạnh smoke-test <em>sau</em> deploy (gọi thử các route cốt lõi). Cả hai đều không cho biết trước hạ tầng nào sẽ bị xoá hay thay như <code>plan</code>. Ngược lại, một plan sạch cũng không hứa dịch vụ chạy được, nên <code>plan</code> không thay hai chốt kia.</p>
-<ul>
-<li><strong>Chưa đáng</strong>: tráo container mỗi lần deploy. Đó là việc của Compose và script.</li>
-<li><strong>Đáng</strong>: DNS, bucket R2, máy chủ — thứ ít đổi, đổi sai thì đau, và bạn muốn đọc trước hậu quả.</li>
-<li><strong>Dù không dùng Terraform</strong>: PostgreSQL nằm trên chính VPS đó, nên mọi thao tác "dựng lại máy" phải bắt đầu bằng bản sao lưu đã thử phục hồi.</li>
-</ul>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><strong>Tuần đầu của intern</strong>: thường được chạy <code>init</code> và <code>plan</code> trên dev, không có quyền apply. Việc hay gặp: dán dòng tổng và danh sách tài nguyên bị xoá/thay vào PR, giải thích từng cái. Không giải thích được thì hỏi, đừng đoán.</li>
@@ -6653,7 +6620,6 @@ rm -f cloud.tfplan                                     # tệp plan là bí mậ
 </tbody>
 </table>
 <div class="callout danger"><p><strong>The third row is more dangerous than it looks.</strong> An account-level R2 permission does not stop at the lab bucket: it reaches <em>every</em> bucket in that account, including one holding real images. Cloudflare has bucket-scoped tokens ("Object Read &amp; Write"), but the R2 docs say those work only with the S3-compatible API, not the REST API that bucket management needs. The safest route: run the lab in a <strong>Cloudflare account that holds nothing important</strong>.</p></div>
-<p>A real story from cuongthai.com, 10 October 2026: tests and development ran on a personal machine with the real R2 key, test junk landed in the production bucket, and 98 files had to be cleaned by hand. That was the application's key, not Terraform. The lesson carries over: <strong>a test environment needs its own store and its own key</strong>.</p>
 
 <h3>The zone already exists: a data source reads without owning</h3>
 <p>Your domain was on Cloudflare before you wrote any code. We do not want Terraform to create it, and certainly not <code>destroy</code> to delete it. Terraform has two kinds of block:</p>
@@ -7012,7 +6978,7 @@ ssh.lab.example   22     203.0.113.10            straight to your server
 mail.lab.example  25     203.0.113.25            straight to your server</div>
 <p>The second row is what beginners hit: <code>ssh ubuntu@web.your-domain</code> hangs, because port 22 does not pass the HTTP proxy. That is why there is a separate DNS only name, <code>ssh</code>.</p>
 <div class="callout warn"><p><strong>The price of DNS only:</strong> <code>ssh</code> points at the same IP as <code>web</code>, so anyone resolving <code>ssh.your-domain</code> learns the web server's IP and can call it directly, bypassing Cloudflare. On a real server, consider giving SSH no public name, and let the firewall accept 80/443 only from Cloudflare's IP ranges (the <a href="/courses/ddos-protection">DDoS protection</a> course, still being written, will cover this).</p></div>
-<p>The proxy also affects the application twice. First, your server receives connections from Cloudflare; the visitor's address is in the <code>CF-Connecting-IP</code> header. Second, long waits are cut. cuongthai.com has hit error 524 on requests past roughly 100–125 seconds, so long AI work must stream (send gradually) or run in the background.</p>
+<p>A proxy can change the apparent source address and enforce a timeout. Check the trusted client address header and move long jobs to a queue.</p>
 
 <h3>Read the plan before touching DNS: changing a value is not renaming a key</h3>
 <p>In <code>records.auto.tfvars</code>, change the IP on the <code>web_a</code> line to <code>203.0.113.99</code> and run <code>terraform plan</code>:</p>
@@ -7348,7 +7314,7 @@ provider "cloudflare" {} # CLOUDFLARE_API_TOKEN</code></pre>
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -7391,9 +7357,6 @@ curl -s -D - -o /dev/null -H "Origin: http://localhost:3000" "https://files.$TF_
 <li><strong>The state file is lost?</strong> The records are still on Cloudflare, but the plan wants to create them again. Apply may be rejected by the API because an identical record exists, or add another one if the values differ.</li>
 <li><strong>You rename the bucket in code?</strong> Do not think of it as a rename. Read the plan: <code>-/+</code> means the old store is deleted and the new one is empty. <code>prevent_destroy</code> will reject that plan.</li>
 </ul>
-
-<h3>What about cuongthai.com</h3>
-<p>cuongthai.com goes Cloudflare (DNS + proxy) → nginx → Docker Compose on one VPS, with images and video on R2. If records and bucket rules are edited by hand on the dashboard, then for a few rarely changing records and one operator that is still enough. Code pays off when a second person edits too, when you need an identical staging environment, or when you must rebuild after an incident without remembering what was set. Then proceed in order: practise on a test zone, learn import (6.1), import the real records, and apply only once the plan says <code>No changes</code>. <strong>Never</strong> point this lab code at the real zone. Terraform also does not touch nginx's content or the files in the bucket: those still need their own process.</p>
 
 <h3>How it is done at work</h3>
 <ul>
@@ -7499,7 +7462,6 @@ curl -s -D - -o /dev/null -H "Origin: http://localhost:3000" "https://files.$TF_
 </tbody>
 </table>
 <div class="callout danger"><p><strong>Dòng thứ ba nguy hiểm hơn bạn tưởng.</strong> Quyền R2 cấp tài khoản không dừng ở bucket lab: nó với tới <em>mọi</em> bucket trong tài khoản đó, kể cả bucket đang giữ ảnh thật. Cloudflare có loại token giới hạn theo bucket ("Object Read &amp; Write"), nhưng theo tài liệu R2, loại đó chỉ dùng cho API tương thích S3, không dùng cho REST API mà việc quản bucket cần. Cách chắc nhất: làm lab trong một <strong>tài khoản Cloudflare không chứa gì quan trọng</strong>.</p></div>
-<p>Chuyện thật của cuongthai.com, ngày 10/10/2026: chạy test và dev ở máy cá nhân với khoá R2 thật, rác test nằm trên bucket production, phải dọn tay 98 tệp. Đó là lỗi ở khoá của ứng dụng, chưa phải Terraform. Bài học áp nguyên: <strong>môi trường thử phải có kho riêng và chìa riêng</strong>.</p>
 
 <h3>Zone đã có sẵn: data source đọc mà không sở hữu</h3>
 <p>Tên miền của bạn đã nằm trên Cloudflare trước khi bạn viết dòng code nào. Ta không muốn Terraform tạo nó, càng không muốn <code>destroy</code> xoá nó. Terraform có hai loại khối:</p>
@@ -7858,7 +7820,7 @@ ssh.lab.example   22     203.0.113.10            straight to your server
 mail.lab.example  25     203.0.113.25            straight to your server</div>
 <p>Dòng thứ hai là cảnh người mới hay gặp: gõ <code>ssh ubuntu@web.ten-mien</code> và nó treo, vì cổng 22 không đi qua proxy HTTP. Vì thế ta có thêm tên <code>ssh</code> để DNS only.</p>
 <div class="callout warn"><p><strong>Cái giá của DNS only:</strong> tên <code>ssh</code> trỏ cùng IP với <code>web</code>, nên ai hỏi <code>ssh.ten-mien</code> cũng biết IP máy chủ web và có thể gọi thẳng, đi vòng qua Cloudflare. Với máy thật, cân nhắc không đặt tên công khai cho SSH, và dùng tường lửa chỉ nhận 80/443 từ dải IP của Cloudflare (khoá <a href="/courses/ddos-protection">chống DDoS</a>, đang soạn, sẽ học kỹ).</p></div>
-<p>Proxy còn kéo theo hai chuyện ở phía ứng dụng. Một: máy chủ của bạn nhận kết nối từ Cloudflare, địa chỉ khách nằm trong header <code>CF-Connecting-IP</code>. Hai: request chờ quá lâu bị cắt. cuongthai.com từng gặp lỗi 524 khi request quá khoảng 100–125 giây, nên việc AI chạy lâu phải stream (trả dần) hoặc chạy nền.</p>
+<p>Proxy có thể đổi địa chỉ nguồn mà ứng dụng nhìn thấy và giới hạn thời gian chờ. Kiểm tra header địa chỉ khách đáng tin cậy và đưa việc lâu vào hàng đợi.</p>
 
 <h3>Đọc plan trước khi đụng DNS: sửa giá trị khác đổi tên khoá</h3>
 <p>Trong <code>records.auto.tfvars</code>, đổi IP của dòng <code>web_a</code> thành <code>203.0.113.99</code> rồi <code>terraform plan</code>:</p>
@@ -8194,7 +8156,7 @@ provider "cloudflare" {} # CLOUDFLARE_API_TOKEN</code></pre>
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -8237,9 +8199,6 @@ curl -s -D - -o /dev/null -H "Origin: http://localhost:3000" "https://files.$TF_
 <li><strong>Mất tệp state?</strong> Bản ghi vẫn còn trên Cloudflare, nhưng plan sẽ đòi tạo lại từ đầu. Apply có thể bị API từ chối vì bản ghi trùng hệt đã có, hoặc tạo thêm một bản nếu giá trị đã khác.</li>
 <li><strong>Đổi tên bucket trong code?</strong> Đừng coi là đổi tên. Hãy đọc plan: nếu có <code>-/+</code> nghĩa là kho cũ bị xoá, kho mới rỗng. <code>prevent_destroy</code> sẽ chặn plan đó.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com đi Cloudflare (DNS + proxy) → nginx → Docker Compose trên một VPS, ảnh và video trên R2. Nếu bản ghi và luật bucket được chỉnh bằng tay trên dashboard, thì với vài bản ghi ít đổi và một người vận hành, như vậy vẫn đủ. Đáng đưa vào code khi: có người thứ hai cùng sửa; cần dựng thêm môi trường staging giống hệt; hoặc phải dựng lại sau sự cố mà không nhớ đã đặt gì. Khi đó làm theo thứ tự: tập trên zone thử, học import (6.1), import bản ghi thật, chỉ apply khi plan ra <code>No changes</code>. <strong>Đừng</strong> trỏ code lab này vào zone thật. Terraform cũng không đụng tới nội dung nginx hay tệp trong bucket: những thứ đó vẫn cần quy trình riêng.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -8768,7 +8727,6 @@ The given plan file can no longer be applied because the state was changed by
 another operation after the plan was created.
 [exit 1]</div>
 <p>A plan file is a single-use ticket: state changed after the plan was made, so Terraform refuses. In a team this stops you from applying an outdated estimate after a colleague applied first (when the team shares one state). Commit PR 3 (<code>git add -A &amp;&amp; git commit -m "PR 3: SPF record"</code>) <em>before</em> starting PR 4, because PR 4 discards uncommitted changes.</p>
-<div class="note-ct"><p>The same idea, from cuongthai.com itself: on 23 September 2026 the deploy script pushed <code>HEAD</code> <em>as it was at push time</em> instead of the commit that had been deployed, and 26 undeployed commits reached GitHub. The fix was to pin the commit hash at the very start and push only that one. A plan file is how Terraform "pins" what was reviewed.</p></div>
 
 <h3>PR 4 — two "it is only a rename" requests</h3>
 <p><strong>Request A:</strong> "Rename the bucket to <code>sancau-photos-lab</code> to match the environment name." Try it without editing any file: <code>-var</code> sets one variable for this run only. Inside <code>site/</code>:</p>
@@ -9004,7 +8962,7 @@ resource "cloudflare_r2_bucket" "photos" {
   type = string # your TEST zone
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at a production zone."
   }
 }
@@ -9074,10 +9032,6 @@ unset CLOUDFLARE_API_TOKEN   # then revoke the token in the Cloudflare dashboard
 <li>Negative and static checks run automatically in the pipeline; the dedicated tools come in chapter 10.</li>
 <li>Attacker's view: whoever can edit the repository can also edit <code>cham-plan.mjs</code> or remove <code>prevent_destroy</code> in the same PR. Guardrail files need an owner who reviews them.</li>
 </ul>
-
-<h3>And cuongthai.com — and when you do not need this yet</h3>
-<p>cuongthai.com is one VPS running Docker Compose behind Cloudflare, deployed by script. This lab touches exactly the part around the machine that is still done by hand: DNS records and the R2 bucket. In code, every change gets a preview and a history. It does <em>not</em> touch pulling images and swapping containers, and it does not back up PostgreSQL.</p>
-<p>For a handful of records that hardly change, the dashboard plus a notes file is still enough. It pays off when you no longer remember why a record exists, when a second environment appears, or when a second person may edit. And do not bring a live zone into Terraform before chapter 6.</p>
 
 <h3>What interviewers ask</h3>
 <p><strong>1. (Intern/fresher) "<code>terraform validate</code> is green. Is the configuration correct?"</strong> Sample answer: "Not necessarily. validate checks syntax and internal consistency; it does not know my intent. A value of the right type but wrong still passes, so I read the plan and add validation and preconditions." <em>Follow-up:</em> "An example that slips through?" — the proxy turned on for the SSH name. <em>Common mistake:</em> claiming validate asks the cloud whether values are right.</p>
@@ -9719,7 +9673,6 @@ The given plan file can no longer be applied because the state was changed by
 another operation after the plan was created.
 [exit 1]</div>
 <p>Tệp plan là vé dùng một lần: state đã đổi sau khi plan được tạo, nên Terraform từ chối. Trong đội, điều này chặn được chuyện bạn apply một bản dự toán đã cũ vì đồng nghiệp vừa apply trước (khi cả đội dùng chung một state). Commit PR 3 (<code>git add -A &amp;&amp; git commit -m "PR 3: SPF record"</code>) <em>trước khi</em> sang PR 4, vì PR 4 sẽ bỏ các thay đổi chưa commit.</p>
-<div class="note-ct"><p>Cùng một ý, từ chính cuongthai.com: ngày 23/09/2026, script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, và 26 commit chưa deploy lọt lên GitHub. Cách sửa là chốt mã commit ngay lúc bắt đầu và chỉ đẩy đúng mã đó. Tệp plan là cách Terraform "chốt" thứ đã được xem.</p></div>
 
 <h3>PR 4 — hai yêu cầu "chỉ đổi tên thôi mà"</h3>
 <p><strong>Yêu cầu A:</strong> "Đổi bucket thành <code>sancau-photos-lab</code> cho khớp tên môi trường." Thử mà không sửa tệp nào: <code>-var</code> đặt giá trị cho một biến, chỉ trong lần chạy này. Đứng trong <code>site/</code>:</p>
@@ -9955,7 +9908,7 @@ resource "cloudflare_r2_bucket" "photos" {
   type = string # zone THỬ của bạn
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at a production zone."
   }
 }
@@ -10025,10 +9978,6 @@ unset CLOUDFLARE_API_TOKEN   # rồi thu hồi token trên dashboard Cloudflare<
 <li>Kiểm ngược và kiểm tĩnh chạy tự động trong pipeline (chuỗi bước tự động của CI); công cụ chuyên cho việc đó học ở chương 10.</li>
 <li>Góc kẻ xấu: người sửa được repo cũng sửa được <code>cham-plan.mjs</code> hay gỡ <code>prevent_destroy</code> ngay trong PR. Tệp chốt chặn phải có người sở hữu review.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com là một VPS chạy Docker Compose sau Cloudflare, deploy bằng script. Lab này đụng tới đúng phần đang làm tay quanh máy: bản ghi DNS và bucket R2. Đưa chúng vào mã thì mỗi thay đổi có bản xem trước và lịch sử. Nó <em>không</em> chạm tới việc kéo ảnh và tráo container, và cũng không sao lưu PostgreSQL.</p>
-<p>Chỉ vài bản ghi gần như không đổi thì bảng điều khiển cộng một tệp ghi chú vẫn đủ. Đáng làm khi bạn không còn nhớ vì sao một bản ghi tồn tại, khi có môi trường thứ hai, hoặc khi người thứ hai được quyền sửa. Và đừng nhập zone đang chạy thật vào Terraform trước khi học chương 6.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "<code>terraform validate</code> đã xanh, cấu hình đúng chưa?"</strong> Trả lời mẫu: "Chưa chắc. validate kiểm cú pháp và tính nhất quán bên trong; nó không biết ý định của em. Giá trị hợp kiểu nhưng sai vẫn lọt, nên em đọc plan và thêm validation, precondition." <em>Đào sâu:</em> "Cho ví dụ lỗi lọt qua?" — proxy bật cho tên SSH. <em>Lỗi hay gặp:</em> nói validate sẽ hỏi cloud xem giá trị có đúng không.</p>
@@ -10254,7 +10203,7 @@ items:
 <div class="lz-step"><span class="lz-k">2.6</span><span class="lz-t">Change safely</span><span class="lz-d">Refactor without destroying, build guardrails, and see them refuse bad input.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "it is green, so it is right".</strong> fmt, validate, a successful apply and a clean plan each answer a narrow question. None of them knows what you meant. Compare the exact values and addresses in the plan with the change you intended to make.</p></div>
-<div class="callout warn"><p><strong>In a real project.</strong> In your first week you will probably be asked to add one record to a repository someone else wrote: check the Terraform version and the lock file, run plan before editing, and report a plan that is not empty. For cuongthai.com (one VPS, Docker Compose, a deploy script), a few rarely changed records can stay manual; the code pays off when a second person edits them or a second environment appears.</p></div>
+<div class="callout warn"><p><strong>In a real project.</strong> In your first week you will probably be asked to add one record to a repository someone else wrote: check the Terraform version and the lock file, run plan before editing, and report a plan that is not empty.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform CLI — plan</span><span class="lc-sub">How a plan is built, saved to a file and applied.</span></span>
@@ -10288,7 +10237,7 @@ items:
 <div class="lz-step"><span class="lz-k">2.6</span><span class="lz-t">Sửa cho an toàn</span><span class="lz-d">Refactor (sắp xếp lại code) mà không xoá, dựng chốt chặn, và tận mắt thấy chốt từ chối đầu vào sai.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "xanh hết rồi, chắc đúng".</strong> fmt, validate, apply (bước làm thật) thành công và plan sạch, mỗi cái chỉ trả lời một câu hỏi hẹp. Không cái nào biết ý bạn muốn gì. Hãy so đúng từng giá trị, từng địa chỉ trong plan với thay đổi bạn định làm.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu, bạn dễ được giao thêm một bản ghi vào repo (kho mã) người khác viết: kiểm phiên bản Terraform và tệp khoá, chạy plan trước khi sửa, plan không rỗng thì báo. Với cuongthai.com (một VPS, Docker Compose, một script deploy), vài bản ghi hiếm đổi vẫn sửa tay được; code bắt đầu đáng công khi có người thứ hai cùng sửa hoặc có thêm một môi trường.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu, bạn dễ được giao thêm một bản ghi vào repo (kho mã) người khác viết: kiểm phiên bản Terraform và tệp khoá, chạy plan trước khi sửa, plan không rỗng thì báo.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform CLI — plan</span><span class="lc-sub">Plan được tính, lưu ra tệp và apply như thế nào.</span></span>
@@ -10307,7 +10256,7 @@ items:
             "options": [
               "cloudflare/cloudflare, taken from the prefix of the resource type name|||cloudflare/cloudflare, suy ra từ tiền tố của tên loại tài nguyên",
               "cloudflare/cloudflare, because the token variable names that publisher|||cloudflare/cloudflare, vì tên biến token đã chỉ ra nhà phát hành đó",
-              "hashicorp/cloudflare, an address guessed from the prefix of the type|||hashicorp/cloudflare, địa chỉ được đoán từ tiền tố của tên loại",
+              "hashicorp/cloudflare, the default source address inferred from the resource type prefix|||hashicorp/cloudflare, địa chỉ nguồn mặc định suy ra từ tiền tố của loại tài nguyên",
               "None: it stops and asks you to type the publisher before doing anything|||Không địa chỉ nào: nó dừng và bắt bạn gõ tên nhà phát hành trước"
             ],
             "correctIndex": 2,
@@ -10317,7 +10266,7 @@ items:
           {
             "question": "variable \"jobs\" is a map(object({ every_min = number, retries = optional(number, 3) })). It is used by this resource, which has been applied:\n\nresource \"terraform_data\" \"job\" {\n  for_each = var.jobs\n  input    = each.value\n}\n\nJob \"backup\" currently has retries = 5. A colleague raises it to 8 in the default but types retrys = 8. What do validate and plan report?|||variable \"jobs\" có kiểu map(object({ every_min = number, retries = optional(number, 3) })); optional là thuộc tính tuỳ chọn, có giá trị mặc định. Biến này được dùng bởi tài nguyên sau, đã apply:\n\nresource \"terraform_data\" \"job\" {\n  for_each = var.jobs\n  input    = each.value\n}\n\nJob \"backup\" hiện có retries = 5. Đồng nghiệp muốn tăng lên 8 trong default nhưng gõ nhầm retrys = 8. validate và plan báo gì?",
             "options": [
-              "validate succeeds, and plan changes retries from 5 to 3 in place|||validate thành công, còn plan sửa tại chỗ retries từ 5 thành 3",
+              "validate succeeds, and plan shows an in-place update to retries from 5 to 3|||validate thành công, còn plan báo cập nhật tại chỗ giá trị retries từ 5 xuống 3",
               "validate fails and suggests retries, so no plan can be produced at all|||validate báo lỗi và gợi ý retries, nên không lập được plan nào",
               "validate succeeds, and plan keeps 5 because the unknown name is skipped|||validate thành công, plan giữ nguyên 5 vì tên lạ bị bỏ qua",
               "validate succeeds, and plan adds a retrys field next to retries = 5|||validate thành công, plan thêm trường retrys cạnh retries = 5"
@@ -10336,7 +10285,7 @@ items:
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "init reuses the recorded version and checks its checksum. A newer release alone changes nothing. 2.7.0 is what \"init -upgrade\" would select; that is a deliberate step, followed by locking all platforms again and reviewing the diff. 3.0.0 is outside \"~> 2.4\" in every case.|||init dùng lại đúng bản đã ghi và kiểm mã băm của nó. Có bản mới hơn không làm gì thay đổi. 2.7.0 là bản mà \"init -upgrade\" sẽ chọn; đó là bước chủ động, sau đó phải khoá lại mã băm cho mọi nền tảng và review (soát) phần đổi. Còn 3.0.0 nằm ngoài \"~> 2.4\" trong mọi trường hợp."
+            "explanation": "Init reuses the recorded version and checks its checksum. A newer release alone changes nothing. 2.7.0 is what \"init -upgrade\" would select; that is a deliberate step, followed by locking all platforms again and reviewing the diff. 3.0.0 is outside \"~> 2.4\" in every case.|||Init dùng lại đúng bản đã ghi và kiểm mã băm của nó. Có bản mới hơn không làm gì thay đổi. 2.7.0 là bản mà \"init -upgrade\" sẽ chọn; đó là bước chủ động, sau đó phải khoá lại mã băm cho mọi nền tảng và review (soát) phần đổi. Còn 3.0.0 nằm ngoài \"~> 2.4\" trong mọi trường hợp."
           },
           {
             "question": "vm has triggers_replace = var.zone. data_disk has triggers_replace = terraform_data.vm.id. monitor has input = { target_id = terraform_data.vm.id }. All three are terraform_data and already applied. You plan with a different zone. Which plan appears?|||vm có triggers_replace = var.zone (giá trị này đổi thì thay cả tài nguyên). data_disk có triggers_replace = terraform_data.vm.id. monitor có input = { target_id = terraform_data.vm.id }. Cả ba là terraform_data và đã apply. Bạn plan với zone khác. Plan nào hiện ra?",
@@ -10348,7 +10297,7 @@ items:
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "A new vm means a new id. In data_disk that id sits in triggers_replace, so it is -/+. In monitor it sits in input, which can change in place, so it is ~. Each -/+ counts in both add and destroy. \"All three replaced\" is tempting, but the effect of a changed value depends on the argument that receives it. If data_disk held real data, you would stop here.|||vm mới nghĩa là id mới. Ở data_disk, id đó nằm trong triggers_replace nên là -/+ (xoá rồi tạo lại). Ở monitor nó nằm trong input, sửa tại chỗ được, nên là ~. Mỗi -/+ được đếm ở cả add lẫn destroy. \"Thay cả ba\" dễ chọn, nhưng hậu quả của một giá trị đổi tuỳ vào đối số nhận nó. Nếu data_disk giữ dữ liệu thật, bạn phải dừng ở đây."
+            "explanation": "A new vm means a new id. In data_disk that id sits in triggers_replace, so it is -/+. In monitor it sits in input, which can change in place, so it is ~. Each -/+ counts in both add and destroy. \"All three replaced\" is tempting, but the effect of a changed value depends on the argument that receives it. If data_disk held real data, you would stop here.|||Vm mới nghĩa là id mới. Ở data_disk, id đó nằm trong triggers_replace nên là -/+ (xoá rồi tạo lại). Ở monitor nó nằm trong input, sửa tại chỗ được, nên là ~. Mỗi -/+ được đếm ở cả add lẫn destroy. \"Thay cả ba\" dễ chọn, nhưng hậu quả của một giá trị đổi tuỳ vào đối số nhận nó. Nếu data_disk giữ dữ liệu thật, bạn phải dừng ở đây."
           },
           {
             "question": "terraform_data.ledger has lifecycle { prevent_destroy = true } and is applied. A \"cleanup\" pull request deletes the whole resource block, lifecycle included. What does \"terraform plan\" do?|||terraform_data.ledger có lifecycle { prevent_destroy = true } (chống xoá) và đã apply. Một pull request (đề nghị gộp mã) \"dọn dẹp\" xoá cả khối resource, gồm luôn phần lifecycle. \"terraform plan\" làm gì?",
@@ -10360,13 +10309,13 @@ items:
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "prevent_destroy is a rule written inside the resource block. Remove the block and the rule is gone, so the plan says ledger \"is not in configuration\" and proposes destroying it. The error answer is the tempting one: it happens when the block is still there, for example with \"plan -destroy\". Protect data with review of removed blocks, platform safeguards and a restore you have tested.|||prevent_destroy là luật viết bên trong khối resource. Gỡ khối là mất luật, nên plan ghi ledger \"is not in configuration\" (không còn trong cấu hình) và đề xuất xoá. Phương án báo lỗi là cái dễ chọn nhất: lỗi đó chỉ xảy ra khi khối vẫn còn, ví dụ lúc chạy \"plan -destroy\". Bảo vệ dữ liệu bằng việc review mọi khối bị gỡ, chốt chống xoá của chính nền tảng, và bản sao lưu đã thử phục hồi."
+            "explanation": "Prevent_destroy is a rule written inside the resource block. Remove the block and the rule is gone, so the plan says ledger \"is not in configuration\" and proposes destroying it. The error answer is the tempting one: it happens when the block is still there, for example with \"plan -destroy\". Protect data with review of removed blocks, platform safeguards and a restore you have tested.|||Prevent_destroy là luật viết bên trong khối resource. Gỡ khối là mất luật, nên plan ghi ledger \"is not in configuration\" (không còn trong cấu hình) và đề xuất xoá. Phương án báo lỗi là cái dễ chọn nhất: lỗi đó chỉ xảy ra khi khối vẫn còn, ví dụ lúc chạy \"plan -destroy\". Bảo vệ dữ liệu bằng việc review mọi khối bị gỡ, chốt chống xoá của chính nền tảng, và bản sao lưu đã thử phục hồi."
           },
           {
             "question": "A test zone already has a hand-made DNS-only A record \"shop\" pointing at the old server. Your new configuration declares a cloudflare_dns_record for \"shop\" with the new server's IP. Nothing was imported. What should you expect?|||Zone (vùng tên miền) thử đã có một bản ghi A tạo tay, tên \"shop\", kiểu DNS only (chỉ phân giải tên, không qua proxy là trạm trung gian), trỏ máy cũ. Cấu hình mới của bạn khai một cloudflare_dns_record cho \"shop\" với IP máy mới. Chưa import (đưa vật có sẵn vào state) gì cả. Nên chờ đợi điều gì?",
             "options": [
               "The plan shows ~ on the old record, since the name and type are the same|||Plan ghi ~ trên bản ghi cũ, vì trùng cả tên lẫn loại",
-              "The plan shows -/+, removing the hand-made record before creating your new one|||Plan ghi -/+, gỡ bản ghi tạo tay trước rồi mới tạo bản ghi của bạn",
+              "Shows -/+, removing the hand-made record before creating your new one|||Plan ghi -/+, gỡ bản ghi tạo tay trước rồi mới tạo bản ghi của bạn",
               "The plan shows 1 to add; after apply the name can answer with two A records|||Plan ghi 1 to add; apply xong tên đó có thể mang hai bản ghi A",
               "The plan stops early, because Terraform lists the zone and finds the clash|||Plan dừng sớm, vì Terraform rà cả zone và thấy bị trùng"
             ],

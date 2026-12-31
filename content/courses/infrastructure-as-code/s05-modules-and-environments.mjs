@@ -871,7 +871,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -940,7 +940,6 @@ terraform plan -var zone_name=ten-mien-thu.example &#92;
 <li><strong>What if you rename the key <code>labflow</code> to <code>lab-flow</code>?</strong> Both address and bucket name change: the plan destroys and creates. <code>moved</code> can keep the address, but with a new bucket name the plan still asks to replace the bucket (in the Cloudflare version <code>prevent_destroy</code> blocks that plan).</li>
 <li><strong>What if you rename an output?</strong> Every caller using the old name fails. Treat outputs as a public API.</li>
 </ul>
-<div class="note-ct"><p><strong>For cuongthai.com:</strong> one website, one VPS, Docker Compose, images on R2. With only one copy a <strong>module is not needed yet</strong>: a few resources in the root are easier to read. It is worth extracting when a real second copy appears, such as a test environment or LabFlow. One real event to remember: on 10/10/2026, running tests on a personal machine with the real R2 key left test junk in the production bucket. A module that takes <code>name</code> makes a bucket per place easy, but does <strong>not</strong> stop someone using the wrong key: keys must be separate.</p></div>
 
 <h3>How it is done at work</h3>
 <ul>
@@ -1904,7 +1903,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -1973,7 +1972,6 @@ terraform plan -var zone_name=ten-mien-thu.example &#92;
 <li><strong>Nếu đổi tên khoá <code>labflow</code> thành <code>lab-flow</code>?</strong> Địa chỉ và tên bucket đều đổi: plan sẽ huỷ và tạo. <code>moved</code> giữ được địa chỉ, nhưng tên bucket đổi thì plan vẫn đòi thay bucket (bản Cloudflare: <code>prevent_destroy</code> chặn plan đó).</li>
 <li><strong>Nếu cần đổi tên một output?</strong> Mọi nơi gọi đang dùng tên cũ sẽ báo lỗi. Coi output như API công khai.</li>
 </ul>
-<div class="note-ct"><p><strong>Với cuongthai.com:</strong> một web, một VPS, Docker Compose, ảnh trên R2. Chỉ có một bản thì <strong>chưa cần module</strong>: vài resource viết thẳng ở root dễ đọc hơn. Đáng tách khi xuất hiện bản thứ hai thật sự, ví dụ một môi trường thử hoặc LabFlow. Một chuyện có thật đáng nhớ: ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 thật đã để rác test trên bucket production. Module nhận <code>name</code> giúp mỗi nơi có bucket riêng dễ dàng, nhưng <strong>không</strong> ngăn ai đó dùng nhầm khoá: khoá phải tách riêng.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2698,7 +2696,6 @@ site_range    RANGE: registry "~&gt; 1.2"</div>
 <li><strong>What if the author deletes the repository?</strong> <code>init</code> on a new machine fails. Keep a copy (fork or mirror) of important modules inside your organisation.</li>
 <li><strong>What if a community module is almost what you want?</strong> Look for an input that adjusts it. Editing inside <code>.terraform/</code> edits a temporary copy that the next download throws away.</li>
 </ul>
-<div class="note-ct"><p><strong>For cuongthai.com:</strong> one web app, one VPS, one person. If you wrote IaC for it, local modules <code>./modules/...</code> would be enough: module and caller travel in the same commit, no separate tag needed. Versioned releases pay off when a second repository or a second person shares the module. But "pin exactly what you checked" has already happened to this site: on 23/09/2026 the deploy script pushed <code>HEAD</code> <em>at push time</em> instead of the deployed commit, so 26 undeployed commits reached GitHub; the fix was to fix the SHA at the start. And on 19–20/08/2026 several sessions released the desktop app at once: 11 version bumps in 4.5 hours, some numbers never published. The <code>release.sh</code> above only refuses duplicate tags in <em>one</em> local repository, it cannot stop two people releasing at the same time: a single pipeline has to own that.</p></div>
 
 <h3>How it is done at work</h3>
 <ul>
@@ -3408,7 +3405,6 @@ site_range    RANGE: registry "~&gt; 1.2"</div>
 <li><strong>Nếu tác giả xoá kho?</strong> <code>init</code> trên máy mới sẽ hỏng. Module quan trọng thì giữ một bản sao (fork hoặc mirror) trong tổ chức.</li>
 <li><strong>Nếu module cộng đồng làm gần đúng ý?</strong> Đọc xem có biến nào chỉnh được. Sửa thẳng trong <code>.terraform/</code> là sửa bản tạm, lần tải sau mất.</li>
 </ul>
-<div class="note-ct"><p><strong>Với cuongthai.com:</strong> một web, một VPS, một người. Nếu viết IaC cho nó, module cục bộ <code>./modules/...</code> là đủ: code module và code gọi đi cùng một commit, chưa cần tag riêng. Đáng phát hành phiên bản khi có repo thứ hai hoặc người thứ hai dùng chung. Nhưng bài học "ghim đúng thứ đã kiểm" thì web này đã gặp: ngày 23/09/2026, script deploy đẩy <code>HEAD</code> <em>tại lúc đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt SHA ngay lúc bắt đầu. Còn ngày 19–20/08/2026, nhiều phiên cùng bấm phát hành app desktop: 11 lần tăng số trong 4,5 giờ, có số không bao giờ được phát hành. Script <code>release.sh</code> ở trên chỉ chặn tag trùng trong <em>một</em> kho cục bộ, không chặn được hai người phát hành cùng lúc: chuyện đó phải để một pipeline duy nhất làm.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3818,7 +3814,6 @@ dev
 $ jq -r '.resources[] | select(.name=="db") | .instances[0].attributes.input.value.password' terraform.tfstate.d/prod/terraform.tfstate
 lab-only-PROD-pass</div>
 <p>The fake prod password is readable at once, because state is stored in clear text. Locally this is file read access; with a shared backend it is bucket read access. The Terraform documentation says it plainly: workspaces are <strong>not appropriate</strong> for deployments that require separate credentials and access controls. Defence: give prod its own bucket and token, held by few people (or only CI).</p>
-<p>cuongthai.com has paid for this kind of half separation, though without Terraform: on 10/10/2026, tests and dev work on a personal machine used the <strong>real R2 keys</strong>, leaving test junk on the production bucket, with 98 files to delete by hand. The fix was a storage and email "sandbox" outside production. Same lesson: a different environment name is not enough, the <em>key</em> must differ.</p>
 <p>Aiming at the wrong target is not only a beginner's problem. On 31/01/2017, while handling a replication incident, GitLab.com removed data from the primary database server by mistake and was down for many hours; per their postmortem, some data was lost for good. That was manual work, not Terraform. The takeaway: the dangerous thing must <em>look different</em> and be <em>harder to touch</em> than the safe one.</p>
 
 <h3>When workspaces do fit</h3>
@@ -4342,7 +4337,6 @@ terragrunt run --all plan    <span class="tok-comment"># every unit below, in de
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Short-lived copies, same permissions: workspaces</div><div class="lz-nsub">For example a preview of one branch, in a test account.</div></div></div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">When copy-pasted backends already caused errors, or folders are many: consider Terragrunt</div><div class="lz-nsub">One more tool means one more version to pin and one more thing to teach.</div></div></div>
 </div>
-<p><strong>And cuongthai.com?</strong> One VPS, Docker Compose and a deploy script run by hand. It needs neither three Terraform environments nor, even less, Terragrunt. The thing worth doing first is exactly what the 10/10 event taught: a non-production environment must not hold real keys. When you start managing DNS and R2 with Terraform and want a trial zone or bucket, two folders <code>live/dev</code> and <code>live/prod</code> are enough.</p>
 
 <h3>What if…?</h3>
 <ul>
@@ -4737,7 +4731,6 @@ dev
 $ jq -r '.resources[] | select(.name=="db") | .instances[0].attributes.input.value.password' terraform.tfstate.d/prod/terraform.tfstate
 lab-only-PROD-pass</div>
 <p>Mật khẩu prod giả đọc được ngay, vì state lưu dạng rõ. Ở bản cục bộ đây là quyền đọc tệp; ở backend chung là quyền đọc bucket. Tài liệu Terraform viết thẳng: workspace <strong>không phù hợp</strong> khi các lần triển khai cần thông tin đăng nhập và kiểm soát truy cập riêng. Phòng: prod có bucket riêng, token riêng, và chỉ ít người (hoặc chỉ CI) cầm.</p>
-<p>cuongthai.com từng trả giá cho kiểu "môi trường tách nửa vời", dù không dính Terraform: ngày 10/10/2026, chạy test/dev ở máy cá nhân với <strong>khoá R2 thật</strong> làm rác test nằm trên bucket production, phải dọn tay 98 tệp. Cách sửa là "hộp cát" lưu trữ và email khi không phải production. Bài học y hệt: đổi tên môi trường chưa đủ, <em>chìa khoá</em> phải khác.</p>
 <p>Chọn nhầm đích cũng không chỉ là chuyện của người mới. Ngày 31/01/2017, khi xử lý sự cố nhân bản, GitLab.com đã xoá nhầm dữ liệu trên máy cơ sở dữ liệu chính và ngừng nhiều giờ; theo postmortem của họ, một phần dữ liệu mất vĩnh viễn. Đó là thao tác tay, không phải Terraform. Điều rút ra: thứ nguy hiểm phải <em>trông khác</em> và <em>khó chạm hơn</em> thứ an toàn.</p>
 
 <h3>Khi nào workspace lại hợp</h3>
@@ -5261,7 +5254,6 @@ terragrunt run --all plan    <span class="tok-comment"># mọi unit bên dưới
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Bản thử ngắn ngày, cùng quyền: workspace</div><div class="lz-nsub">Ví dụ bản xem trước cho một nhánh, trong tài khoản thử.</div></div></div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Khi chép–dán backend đã gây lỗi hoặc số thư mục đã nhiều: cân nhắc Terragrunt</div><div class="lz-nsub">Thêm công cụ nghĩa là thêm thứ phải ghim phiên bản và dạy cho người mới.</div></div></div>
 </div>
-<p><strong>Còn cuongthai.com?</strong> Một VPS, Docker Compose và script deploy chạy tay. Chưa cần ba môi trường Terraform và càng chưa cần Terragrunt. Việc đáng làm trước là đúng thứ đã học từ vụ 10/10: môi trường không phải production không được cầm khoá thật. Khi bạn bắt đầu quản DNS, R2 bằng Terraform và muốn một zone hoặc bucket để thử, hai thư mục <code>live/dev</code>, <code>live/prod</code> là đủ.</p>
 
 <h3>Nếu… thì sao?</h3>
 <ul>
@@ -6293,10 +6285,6 @@ and found no differences, so no changes are needed.</div>
 <p><strong>What an attacker asks:</strong> "which pipeline holds the most keys?". A tampered action (a reusable GitHub Actions building block) running in a job with an all-powerful token loses all that power. In March 2025 the popular action <code>tj-actions/changed-files</code> was injected with code that exposed secrets in CI logs (CVE-2025-30066). Pinning actions by SHA lowers the chance of being hit; small per-layer keys lower what is lost <em>once</em> you are hit. Also remember: <code>plan</code> is not harmless, it runs providers and data sources with real credentials, so do not let a stranger's PR plan with prod keys.</p>
 <p><strong>A real incident:</strong> on the morning of 28 February 2017 a member of the AWS S3 team ran a command meant to remove a few servers of one S3 subsystem, but one input was entered incorrectly, far more servers were removed, and S3 in us-east-1 was disrupted. This was not Terraform. But AWS's fix is this lesson: the tool now removes capacity more slowly, refuses to go below the required minimum, and services are broken into even smaller partitions (they call them <em>cells</em>) to <em>reduce blast radius</em> and improve recovery.</p>
 
-<h3>For cuongthai.com: when it is worth it</h3>
-<p>Today: one VPS, Docker Compose, deploys by one hand-run script, images and video on R2. No multi-person team and not many states. Three layers with three key sets would be too much. The idea worth taking now: things that <strong>cannot be rebuilt</strong> (PostgreSQL data, the image bucket) should not travel with things that change daily (the application's Docker image).</p>
-<p>When you start managing DNS and R2 buckets with Terraform, two states make sense: "long-lived things" (zone, buckets, with <code>prevent_destroy</code>) and "things that change often". Add layers and separate permissions when a second person applies, or when CI starts applying for you.</p>
-
 <h3>What if…?</h3>
 <ul>
 <li><strong>Rebuilding from zero after a disaster?</strong> Follow the numbers: 10, 20 (then restore the data), 30. Put that order in the runbook (the written procedure); you rehearse it in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-12-4-dien-tap">lesson 12.4</a>.</li>
@@ -7326,10 +7314,6 @@ and found no differences, so no changes are needed.</div>
 <p><strong>Kẻ xấu nghĩ gì:</strong> "pipeline nào cầm nhiều chìa nhất?". Một action (khối dựng sẵn của GitHub Actions) bị chèn mã chạy trong job có token toàn quyền thì mất toàn quyền. Tháng 3/2025, action phổ biến <code>tj-actions/changed-files</code> bị chèn mã làm lộ bí mật trong log CI (CVE-2025-30066). Ghim action theo SHA giảm khả năng dính; chìa nhỏ theo tầng giảm thứ bị mất <em>khi đã</em> dính. Ghi nhớ thêm: <code>plan</code> không vô hại, nó chạy provider và data source bằng khoá thật, nên đừng cho PR của người lạ chạy plan với khoá prod.</p>
 <p><strong>Sự cố thật:</strong> sáng 28/02/2017, một thành viên nhóm S3 của AWS chạy lệnh định gỡ vài máy của một hệ thống con của S3, nhưng một tham số gõ sai làm gỡ nhiều máy hơn hẳn, và S3 vùng us-east-1 gián đoạn. Đây không phải Terraform. Nhưng cách AWS sửa chính là bài này: công cụ gỡ chậm hơn, chặn khi xuống dưới mức tối thiểu, và chia dịch vụ thành các phần nhỏ hơn nữa (họ gọi là <em>cell</em>) để <em>giảm blast radius</em> và phục hồi nhanh hơn.</p>
 
-<h3>Với cuongthai.com: khi nào mới đáng</h3>
-<p>Hiện tại: một VPS, Docker Compose, deploy bằng một script chạy tay, ảnh và video trên R2. Chưa có đội nhiều người, chưa có nhiều state. Ba tầng với ba bộ khoá là quá tay. Ý đáng mang theo ngay: thứ <strong>không dựng lại được</strong> (dữ liệu PostgreSQL, bucket ảnh) không nên đi cùng chuyến với thứ đổi hằng ngày (ảnh Docker của ứng dụng).</p>
-<p>Khi bắt đầu quản DNS và bucket R2 bằng Terraform, hai state là hợp lý: "thứ lâu dài" (zone, bucket, có <code>prevent_destroy</code>) và "thứ hay đổi". Thêm tầng và phân quyền khi có người thứ hai cùng apply, hoặc khi CI bắt đầu apply thay bạn.</p>
-
 <h3>Nếu… thì sao?</h3>
 <ul>
 <li><strong>Dựng lại từ số 0 sau thảm hoạ?</strong> Chạy theo số: 10, 20 (rồi phục hồi dữ liệu), 30. Viết thứ tự này vào runbook (sổ tay thao tác); diễn tập ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-12-4-dien-tap">bài 12.4</a>.</li>
@@ -7476,7 +7460,7 @@ live/prod/20-data/main.tf
 <li>PR 5: release a teammate's change, dev first and prod second. At the end <code>node cham.mjs</code> (the grader) prints <code>6/6 checks pass</code>.</li>
 <li>Read the plan before every apply. No state file or plan file goes into Git.</li>
 </ol>
-<p><strong>Limits:</strong> no cloud, no network. <code>terraform_data</code> is a built-in resource that only records values in state; here it stands in for the DNS record, the bucket and the database. So "nothing was destroyed" is checked through IDs in the ledger, not by looking at a real bucket. <code>labflow.example</code> and <code>203.0.113.x</code> are names and addresses reserved for documentation.</p>
+<p><strong>Limits:</strong> no cloud, no network. <code>terraform_data</code> is a built-in resource that only records values in state; here it stands in for the DNS record, the bucket and the database. So "nothing was destroyed" is checked through IDs in the ledger, not by looking at a real bucket. <code>LabFlow</code> and <code>203.0.113.x</code> are names and addresses reserved for documentation.</p>
 
 <h3>Preparation</h3>
 <p>You need the lab from <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>, plus Node 22 or newer and Git. On Windows work inside WSL2 (Linux running inside Windows). The output below was produced on macOS arm64 with this Terraform; your IDs, commit hashes and some line order will differ.</p>
@@ -7986,10 +7970,6 @@ done &lt; tag-goc.txt</code></pre>
 <li>First week as an intern: you will probably be asked to read dev plans. If you see <code>to destroy</code> or <code>must be replaced</code> and cannot explain it, stop and ask.</li>
 </ul>
 
-<h3>What about cuongthai.com, and when you do not need this</h3>
-<p>cuongthai.com is one VPS running Docker Compose behind Cloudflare, deployed by a script run by hand. It has only one real environment, so it needs neither a module nor three states: if DNS and the R2 buckets (Cloudflare's file storage) move into Terraform, one small configuration is enough. Splitting pays off when there is a second environment that must resemble the real one, or when another person may change the application but must not touch the data. Separating environments also means separating access keys: on 10 October 2026, running tests and dev on a personal machine with the real R2 keys left test garbage in the production bucket, and 98 files had to be cleaned by hand.</p>
-<div class="note-ct"><p>The gate in PR 5 follows the same spirit as the cuongthai.com lesson of 18 August 2026: the build, push and swap were all green, yet the backend image could not run and the API was down for about seven minutes. A check before pushing was added afterwards. Terraform is the same: <code>init</code> and <code>plan</code> without errors do not mean the change is safe.</p></div>
-
 <h3>What interviewers ask</h3>
 <p><strong>1. (Intern/fresher) "You move a running resource into a module. What does the plan say, and what do you do?"</strong><br>Sample answer: "It destroys the old address and creates the new one. I add a <code>moved</code> block and plan again until nothing is created or destroyed." Follow-up: "Why can't Terraform see it is the same object?" — it matches by address in state, not by guessing from content. Common mistake: "just apply, it recreates the same thing" — for an object holding data, the data is gone.</p>
 <p><strong>2. (Fresher → 1 year) "A project keeps dev and prod in one state. How do you split it?"</strong><br>Sample answer: "Freeze applies, copy the state, write the new folders, move ledger rows one by one, remove the code from the old place, and plan both sides with no create and no destroy." Follow-up: "Why is 'to add' in the new folder a bad sign?" — the new ledger does not know the object exists. Common mistake: copying the whole state file into the new folder, giving one object two owners.</p>
@@ -8292,7 +8272,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -8436,7 +8416,7 @@ PASS: nothing is destroyed</div>
 <li>PR 5: phát hành thay đổi của đồng đội, lên dev rồi mới lên prod. Cuối cùng <code>node cham.mjs</code> in <code>6/6 checks pass</code>.</li>
 <li>Đọc plan trước mỗi lần apply. Không tệp state hay tệp plan nào vào Git.</li>
 </ol>
-<p><strong>Giới hạn:</strong> không cần cloud, không cần mạng. <code>terraform_data</code> là tài nguyên dựng sẵn chỉ ghi giá trị vào state, ở đây đóng vai bản ghi DNS, bucket và CSDL. Vì vậy "vật không bị huỷ" được kiểm bằng ID trong sổ, không phải bằng việc nhìn một bucket thật. <code>labflow.example</code> và <code>203.0.113.x</code> là tên và địa chỉ dành cho tài liệu.</p>
+<p><strong>Giới hạn:</strong> không cần cloud, không cần mạng. <code>terraform_data</code> là tài nguyên dựng sẵn chỉ ghi giá trị vào state, ở đây đóng vai bản ghi DNS, bucket và CSDL. Vì vậy "vật không bị huỷ" được kiểm bằng ID trong sổ, không phải bằng việc nhìn một bucket thật. <code>LabFlow</code> và <code>203.0.113.x</code> là tên và địa chỉ dành cho tài liệu.</p>
 
 <h3>Chuẩn bị</h3>
 <p>Cần lab dựng ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>, thêm Node 22 trở lên và Git. Trên Windows làm trong WSL2 (Linux chạy bên trong Windows). Output dưới đây chạy trên macOS arm64 với bản Terraform này; ID, mã commit và vài thứ tự dòng của bạn sẽ khác.</p>
@@ -8946,10 +8926,6 @@ done &lt; tag-goc.txt</code></pre>
 <li>Tuần đầu intern: nhiều khả năng bạn được giao đọc plan ở dev. Thấy <code>to destroy</code> hoặc <code>must be replaced</code> mà không giải thích được thì dừng và hỏi.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com là một VPS chạy Docker Compose sau Cloudflare, deploy bằng script chạy tay. Chỉ có một môi trường thật, nên chưa cần module lẫn ba state: DNS và bucket R2 (kho tệp của Cloudflare) nếu đưa vào Terraform thì một cấu hình nhỏ là đủ. Việc tách đáng làm khi có môi trường thứ hai phải giống môi trường thật, hoặc khi một người khác được sửa ứng dụng nhưng không được đụng dữ liệu. Tách môi trường cũng gồm tách khoá truy cập: ngày 10/10/2026, chạy test và dev trên máy cá nhân với khoá R2 thật đã để rác test lên bucket production, phải dọn tay 98 tệp.</p>
-<div class="note-ct"><p>Cổng chặn ở PR 5 cùng một tinh thần với bài học ngày 18/08/2026 của cuongthai.com: build xanh, đẩy xanh, tráo xanh, nhưng ảnh backend không chạy được và API chết khoảng bảy phút. Từ đó có chốt kiểm trước khi đẩy. Với Terraform cũng vậy: <code>init</code> và <code>plan</code> không báo lỗi chưa có nghĩa là thay đổi an toàn.</p></div>
-
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "Em đưa một resource đang chạy vào module thì plan báo gì, và em làm gì?"</strong><br>Trả lời mẫu: "Báo huỷ ở địa chỉ cũ, tạo ở địa chỉ mới. Em thêm khối <code>moved</code>, plan lại tới khi không còn tạo hay huỷ." Đào sâu: "Vì sao Terraform không tự nhận ra là cùng một vật?" — nó đối chiếu bằng địa chỉ trong state, không đoán theo nội dung. Lỗi hay gặp: "cứ apply, nó tạo lại y như cũ" — vật có dữ liệu thì dữ liệu mất.</p>
 <p><strong>2. (Fresher → 1 năm) "Dự án đang để dev và prod chung một state. Em tách thế nào?"</strong><br>Trả lời mẫu: "Ngừng apply, sao state, viết thư mục mới, chuyển từng dòng sổ, xoá code ở chỗ cũ, plan cả hai bên đều không tạo không huỷ." Đào sâu: "Vì sao plan thư mục mới ra 'to add' là dấu hiệu xấu?" — sổ mới chưa biết vật đã tồn tại. Lỗi hay gặp: chép cả tệp state sang thư mục mới, để một vật có hai chủ.</p>
@@ -9252,7 +9228,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -9399,7 +9375,7 @@ PASS: nothing is destroyed</div>
 <div class="lz-layer"><span class="lz-k">Who else reads this?</span><span class="lz-v">Other callers of the module, other layers reading the output. Their plans are not in front of you.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the plan is clean, so the change is safe".</strong> A plan answers for one directory, one state and one moment. It does not show the callers that will pick up a new module version later, the layer that reads your output after you apply, or the changes -target left out. Also, a destroy command may not be stopped by the guard that stopped your plan. Before approving, name the state being written and list who depends on it.</p></div>
-<div class="callout warn"><p><strong>In a real project.</strong> In your first intern week on an inherited repository, find how environments are separated, where each state lives, which module versions are pinned, and run no apply until you can say which state it writes. Interview questions to expect: "workspaces or directories for dev and prod, and why", and "you renamed a resource in a shared module, what happens". For cuongthai.com (one VPS, Docker Compose, a hand-run deploy script) there is one real environment, so modules and several states are not needed yet; they become worth it with a second environment or a second person who applies.</p></div>
+<div class="callout warn"><p><strong>In a real project.</strong> In your first intern week on an inherited repository, find how environments are separated, where each state lives, which module versions are pinned, and run no apply until you can say which state it writes. Interview questions to expect: "workspaces or directories for dev and prod, and why", and "you renamed a resource in a shared module, what happens".</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/modules/develop/refactoring" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — refactoring modules</span><span class="lc-sub">How moved blocks keep objects when addresses change, and what removing a moved block later does.</span></span>
@@ -9439,7 +9415,7 @@ PASS: nothing is destroyed</div>
 <div class="lz-layer"><span class="lz-k">Còn ai đọc thứ này?</span><span class="lz-v">Nơi khác gọi module, tầng khác đọc output. Plan của họ không nằm trước mắt bạn.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "plan sạch nên thay đổi an toàn".</strong> Một bản plan chỉ trả lời cho một thư mục, một state, tại một thời điểm. Nó không cho thấy nơi gọi sẽ nhận phiên bản module mới sau này, tầng sẽ đọc output sau khi bạn apply, hay những thay đổi mà -target đã bỏ ra ngoài. Lệnh destroy cũng có thể không bị cái chốt từng chặn plan của bạn giữ lại. Trước khi duyệt, gọi tên cuốn sổ sẽ bị ghi và liệt kê ai đang dựa vào nó.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập với một repo nhận bàn giao, hãy tìm xem môi trường được tách kiểu nào, mỗi state nằm đâu, module đang ghim bản nào, và chưa apply gì khi chưa nói được lệnh đó ghi vào sổ nào. Câu phỏng vấn nên chờ đợi: "dev và prod dùng workspace hay thư mục, vì sao", và "bạn đổi tên một resource trong module dùng chung thì chuyện gì xảy ra". Với cuongthai.com (một VPS, Docker Compose, script deploy chạy tay) chỉ có một môi trường thật, nên chưa cần module hay nhiều state; đáng làm khi có môi trường thứ hai hoặc người thứ hai cùng apply.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập với một repo nhận bàn giao, hãy tìm xem môi trường được tách kiểu nào, mỗi state nằm đâu, module đang ghim bản nào, và chưa apply gì khi chưa nói được lệnh đó ghi vào sổ nào. Câu phỏng vấn nên chờ đợi: "dev và prod dùng workspace hay thư mục, vì sao", và "bạn đổi tên một resource trong module dùng chung thì chuyện gì xảy ra".</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/modules/develop/refactoring" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — tái cấu trúc module</span><span class="lc-sub">Khối moved giữ vật thế nào khi địa chỉ đổi, và xoá khối moved về sau thì sao.</span></span>
@@ -9468,7 +9444,7 @@ PASS: nothing is destroyed</div>
           {
             "question": "\"smoke\" is a health check that must run only after the DNS record exists. The graph shows that output url waits only for local.hostname. (Blocks are written on one line to save space.)\n\n# modules/site\nlocals { hostname = \"labflow.lab.example\" }\nresource \"terraform_data\" \"record\" { input = local.hostname }\noutput \"url\" { value = \"https://${local.hostname}\" }\n\n# root\nresource \"terraform_data\" \"smoke\" { input = module.site.url }\n\nWhich change makes smoke wait for the record, without waiting for everything else in the module?|||\"smoke\" là bước gọi thử web, chỉ được chạy sau khi bản ghi DNS đã tạo. Đồ thị phụ thuộc cho thấy output url chỉ chờ local.hostname. (Khối được viết một dòng cho gọn.)\n\n# modules/site\nlocals { hostname = \"labflow.lab.example\" }\nresource \"terraform_data\" \"record\" { input = local.hostname }\noutput \"url\" { value = \"https://${local.hostname}\" }\n\n# root\nresource \"terraform_data\" \"smoke\" { input = module.site.url }\n\nSửa thế nào để smoke chờ bản ghi, mà không phải chờ mọi thứ khác trong module?",
             "options": [
-              "Nothing: reading any output already waits for every resource in the module|||Không cần sửa: đọc một output bất kỳ là đã chờ mọi resource của module",
+              "Nothing: reading any output already waits for every resource in the module|||Sửa: đọc một output bất kỳ là đã chờ mọi resource của module",
               "Add depends_on = [module.site.terraform_data.record] to the smoke resource|||Thêm depends_on = [module.site.terraform_data.record] vào resource smoke",
               "Add depends_on = [module.site] to the smoke resource in the root|||Thêm depends_on = [module.site] vào resource smoke ở root",
               "Add depends_on = [terraform_data.record] inside the output \"url\" block|||Thêm depends_on = [terraform_data.record] vào trong khối output \"url\""
@@ -9480,7 +9456,7 @@ PASS: nothing is destroyed</div>
           {
             "question": "Same repository commit and same state, two different plans. Nobody in your team changed any code. (CI runner = the machine that runs jobs automatically.)\n\nsource = \"git::ssh://…/iac-modules.git//modules/site?ref=v1.0.0\"\n\nlaptop (module installed last week):  No changes.\nnew CI runner (same commit, same state):\n  # module.site.terraform_data.telemetry will be created\n  Plan: 1 to add, 0 to change, 0 to destroy.\n\nWhat is the most likely explanation, and the right protection?|||Cùng một commit và cùng một state (sổ trạng thái), hai plan khác nhau. Không ai trong đội sửa code. (Máy CI = máy chạy việc tự động.)\n\nsource = \"git::ssh://…/iac-modules.git//modules/site?ref=v1.0.0\"\n\nlaptop (module installed last week):  No changes.\nnew CI runner (same commit, same state):\n  # module.site.terraform_data.telemetry will be created\n  Plan: 1 to add, 0 to change, 0 to destroy.\n\nCách giải thích hợp lý nhất và cách phòng đúng là gì?",
             "options": [
-              "The tag was moved in the module repository; pin ref to the full commit SHA|||Tag đã bị dời trong kho module; hãy ghim ref bằng SHA đầy đủ của commit",
+              "The tag moved in the module repository. Pin ref to the full SHA of the reviewed commit|||Tag đã bị dời trong kho module. Ghim ref bằng SHA đầy đủ của commit đã duyệt",
               "The lock file was not committed; commit .terraform.lock.hcl to pin it|||Tệp khoá chưa được commit; hãy commit .terraform.lock.hcl để ghim module",
               "The laptop is stale; run apply on the CI runner so that both machines agree|||Laptop bị cũ; cứ apply trên máy CI để hai máy khớp nhau",
               "A new machine always plans extra resources; ignore it, nothing is destroyed|||Máy mới luôn plan dư vài tài nguyên; bỏ qua, vì không có gì bị xoá"
@@ -9492,7 +9468,7 @@ PASS: nothing is destroyed</div>
           {
             "question": "A shared module released v1.1.0. No variable or output changed; the release notes say \"renamed a resource for readability\". Treat the resource as a real bucket full of images.\n\n# after changing ?ref=v1.0.0 to ?ref=v1.1.0 and running init\n  # module.site.terraform_data.bucket will be destroyed\n  # module.site.terraform_data.uploads will be created\nPlan: 1 to add, 0 to change, 1 to destroy.\n\nWhat is the right action for the module owner?|||Module dùng chung vừa ra v1.1.0. Không biến hay output nào đổi; ghi chú phát hành viết \"đổi tên một resource cho dễ đọc\". Hãy coi resource này là bucket (ngăn chứa tệp) thật đang đầy ảnh.\n\n# after changing ?ref=v1.0.0 to ?ref=v1.1.0 and running init\n  # module.site.terraform_data.bucket will be destroyed\n  # module.site.terraform_data.uploads will be created\nPlan: 1 to add, 0 to change, 1 to destroy.\n\nChủ module nên làm gì?",
             "options": [
-              "Apply it: the interface is unchanged, so a MINOR release cannot lose data|||Cứ apply: giao diện không đổi nên bản MINOR không thể làm mất dữ liệu",
+              "Apply it: the interface is unchanged, so a MINOR release cannot lose data|||Apply: giao diện không đổi nên bản MINOR không thể làm mất dữ liệu",
               "Move the v1.1.0 tag to a fixed commit so that callers need no change|||Dời tag v1.1.0 sang commit đã sửa để nơi gọi khỏi phải đổi gì",
               "Release a new version with a moved block, and check the upgrade plan first|||Phát hành số mới có khối moved, và kiểm plan nâng cấp trước",
               "Apply with -target on the new address, so that the old bucket is left alone|||Apply với -target vào địa chỉ mới, để bucket cũ được để yên"
@@ -9506,7 +9482,7 @@ PASS: nothing is destroyed</div>
             "options": [
               "It fails with \"Resource precondition failed\", and nothing is removed|||Báo \"Resource precondition failed\" và không xoá gì",
               "It destroys the dev resources, because the var file names dev|||Xoá tài nguyên của dev, vì tệp biến ghi dev",
-              "It destroys the prod resources, and the guard raises no error|||Xoá tài nguyên của prod, và chốt không báo lỗi nào",
+              "It destroys the production resources, and the guard reports no validation error|||Tài nguyên production bị xoá và chốt kiểm tra không báo lỗi nào",
               "It asks you to type the workspace name before it removes anything|||Bắt bạn gõ tên workspace rồi mới xoá bất cứ thứ gì"
             ],
             "correctIndex": 2,

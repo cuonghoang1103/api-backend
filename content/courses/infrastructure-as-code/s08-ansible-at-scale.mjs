@@ -837,9 +837,6 @@ ansible-playbook site.yml -e "postgres_password=$PGPASS"
 curl -si -H 'Host: labflow.test' http://VM_IP/ | head -n 1</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ubuntu VM) — on your machine you should see:</strong> <code>--list-tasks</code> lists tasks per role, docker before postgres (it may list docker twice while the run executes it once); the first run has no <code>failed</code>; the second run is expected to report <code>changed=0</code>; <code>curl</code> gets a 502 because no application listens on port 3001 yet (which shows nginx is working). Done when the second run changes nothing and <code>sudo docker ps</code> on the VM shows <code>labflow-postgres</code>.</p></div>
 
-<h3>For cuongthai.com: what roles solve, and when you do not need them</h3>
-<div class="note-ct"><p>cuongthai.com is one VPS running Docker Compose, deployed with <code>deploy-nha.sh</code>. That script once never shipped nginx changes, because the bind-mounted config file lives outside the image. An nginx role puts the config in Git and applies it to the server with the same command. A role does <em>not</em> run by itself: if nobody runs the playbook, the server stays old. The docker role above only caps container <em>logs</em>; it does not clean the build cache, which is what once filled the disk.</p><p>One server, one person, a few dozen lines of configuration: a flat playbook is still readable, three roles are not required. Split when a second server needs part of it, when two people edit it, or when you have to scroll to find things. A personal project does not need to publish roles to Galaxy.</p></div>
-
 <h3>How it is done at work</h3>
 <ul>
 <li>Internal roles live in their own repository or an internal collection with version tags; projects pin the exact version in <code>requirements.yml</code>.</li>
@@ -1760,9 +1757,6 @@ ansible-playbook site.yml -e "postgres_password=$PGPASS"
 curl -si -H 'Host: labflow.test' http://VM_IP/ | head -n 1</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có máy ảo Ubuntu) — trên máy bạn, cần thấy:</strong> <code>--list-tasks</code> liệt kê task theo role, docker đứng trước postgres (có thể liệt kê docker hai lần, lúc chạy chỉ một lần); lượt đầu không có <code>failed</code>; lượt hai kỳ vọng <code>changed=0</code>; <code>curl</code> nhận lỗi 502 vì chưa có ứng dụng nào nghe cổng 3001 (nginx đã chạy là đúng). Đạt khi lượt hai không đổi gì và <code>sudo docker ps</code> trên máy ảo thấy container <code>labflow-postgres</code>.</p></div>
 
-<h3>Với cuongthai.com: role giải quyết được gì, và khi nào chưa cần</h3>
-<div class="note-ct"><p>cuongthai.com là một VPS chạy Docker Compose, deploy bằng <code>deploy-nha.sh</code>. Script đó từng chưa bao giờ đưa thay đổi nginx lên, vì tệp cấu hình bind-mount nằm ngoài ảnh. Một role nginx đặt cấu hình vào Git và đưa nó lên máy bằng cùng một lệnh. Role <em>không</em> tự chạy: ai không chạy playbook thì máy vẫn cũ. Role docker ở trên chỉ giới hạn <em>log</em> container, không dọn cache build, thứ từng làm đầy đĩa.</p><p>Một máy, một người, cấu hình vài chục dòng: một playbook phẳng vẫn đọc được, chưa cần ba role. Tách khi có máy thứ hai cần lại một phần, khi hai người cùng sửa, hoặc khi playbook dài đến mức bạn phải cuộn tìm. Không cần phát hành role lên Galaxy cho một dự án cá nhân.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Role nội bộ nằm trong repo riêng hoặc collection nội bộ, có tag phiên bản; dự án ghim đúng bản trong <code>requirements.yml</code>.</li>
@@ -2148,7 +2142,6 @@ head -n 1 group_vars/web/vault.yml
 ansible-vault view --vault-id dev@./vault-pass-client.sh group_vars/web/vault.yml</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ansible) — on your machine you should see:</strong> <code>rekey</code> asks for the old password only; the new header ends in <code>;dev</code> (format 1.2); <code>view</code> prints the content without asking. Done when playbooks run with <code>--vault-id dev@./vault-pass-client.sh</code> without typing a password.</p></div>
 <p>Labels are only <em>hints</em>. By default Ansible tries the password with the matching label first and then the others; with <code>vault_id_match = True</code> in <code>ansible.cfg</code> it tries the matching one only. Ansible also does not force every file with one label to use one password. Loading an inventory requires the passwords for all its vault files, so keep dev and prod inventories apart: whoever works on dev does not need the prod password.</p>
-<div class="callout ok"><p>A real case: on 10/10/2026, tests run on a personal machine for cuongthai.com with the real R2 keys left test junk in the production bucket, and 98 files had to be cleaned by hand. A separate set of secrets per environment means a dev machine never holds the production key.</p></div>
 
 <h3>Attacker's view: what they do with a copy of the repository</h3>
 <p><strong>Guessing at home.</strong> Someone with a copy of the repository never touches your server. They try passwords on their own machine, as often as they like, and nobody logs it. Tried on this lesson's own practice file, with a student-style password:</p>
@@ -2544,9 +2537,6 @@ ansible-playbook secrets.yml --vault-id dev@./vault-pass-client.sh
 ssh -i ~/.ssh/iac_lab deploy@VM_IP 'sudo stat -c "%a %U %n" /opt/labflow/.env'</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ansible and no Ubuntu VM) — on your machine you should see:</strong> even with <code>--diff -v</code>, the two secret tasks print no value (Ansible says the result is hidden because of <code>no_log</code>); the later run is expected to report <code>changed=0</code>; <code>stat</code> shows mode 600, owner root. Done when searching the whole output for a practice value finds nothing.</p></div>
 
-<h3>For cuongthai.com: what Vault solves, and when you do not need it yet</h3>
-<div class="note-ct"><p>cuongthai.com keeps its secrets in a <code>.env</code> file on the VPS, placed by hand. The weak point: rebuilding the machine from nothing means remembering or hand-copying that file. Ansible Vault turns it into an encrypted file in the repository plus a template, so a new machine receives the right secrets with one command. It does <em>not</em> make the file on the VPS safer: the application still reads clear text.</p><p>For one VPS and one person, a tightly permissioned <code>.env</code> with a copy in a password manager is enough. Switching pays off when you really rehearse rebuilding, when a second person joins, or when dev and prod keep getting mixed up. HashiCorp Vault for such a machine is overkill.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>An intern usually inherits a repository with vault already in it. Ask your mentor where the password comes from, how access is requested, and whether you may run prod. Do not ask for the password in a group chat.</li>
@@ -2919,7 +2909,6 @@ head -n 1 group_vars/web/vault.yml
 ansible-vault view --vault-id dev@./vault-pass-client.sh group_vars/web/vault.yml</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Ansible) — trên máy bạn, cần thấy:</strong> <code>rekey</code> chỉ hỏi mật khẩu cũ; dòng tiêu đề mới kết thúc bằng <code>;dev</code> (định dạng 1.2); <code>view</code> in nội dung mà không hỏi gì. Đạt khi từ đây chạy playbook với <code>--vault-id dev@./vault-pass-client.sh</code> không phải gõ mật khẩu.</p></div>
 <p>Nhãn chỉ là <em>gợi ý</em>. Mặc định Ansible thử mật khẩu trùng nhãn trước rồi thử các mật khẩu còn lại; đặt <code>vault_id_match = True</code> trong <code>ansible.cfg</code> thì chỉ thử đúng nhãn. Ansible cũng không bắt mọi tệp cùng nhãn phải dùng cùng một mật khẩu. Nạp inventory nào thì phải có đủ mật khẩu cho mọi tệp vault của inventory đó, nên tách inventory dev và prod: người làm dev không cần mật khẩu prod.</p>
-<div class="callout ok"><p>Liên hệ thật: ngày 10/10/2026, chạy test ở máy cá nhân của cuongthai.com bằng khoá R2 thật đã để rác test trên bucket production, phải dọn tay 98 tệp. Mỗi môi trường một bộ bí mật riêng thì máy dev không cầm được chìa của production.</p></div>
 
 <h3>Góc kẻ xấu: lấy được repo thì họ làm gì</h3>
 <p><strong>Đoán mật khẩu tại nhà.</strong> Kẻ có bản sao repo không cần chạm máy chủ của bạn. Họ thử mật khẩu trên máy họ, bao nhiêu lần cũng được, không ai ghi log. Thử trên chính tệp tập luyện của bài, với một mật khẩu kiểu sinh viên:</p>
@@ -3315,9 +3304,6 @@ ansible-playbook secrets.yml --vault-id dev@./vault-pass-client.sh
 ssh -i ~/.ssh/iac_lab deploy@VM_IP 'sudo stat -c "%a %U %n" /opt/labflow/.env'</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Ansible và máy ảo Ubuntu) — trên máy bạn, cần thấy:</strong> dù có <code>--diff -v</code>, hai task chạm bí mật không in giá trị (Ansible báo kết quả bị ẩn vì <code>no_log</code>); lượt sau kỳ vọng <code>changed=0</code>; <code>stat</code> cho quyền 600, chủ root. Đạt khi tìm giá trị tập luyện trong toàn bộ output mà không thấy.</p></div>
 
-<h3>Với cuongthai.com: Vault giải quyết gì, và khi nào chưa cần</h3>
-<div class="note-ct"><p>Bí mật của cuongthai.com nằm trong một tệp <code>.env</code> trên VPS, đặt bằng tay. Điểm yếu: dựng lại máy từ số 0 thì phải nhớ hoặc chép tay tệp đó. Ansible Vault biến nó thành một tệp mã hoá trong repo cộng một template, nên máy mới nhận đúng bí mật bằng một lệnh. Nó <em>không</em> làm tệp trên VPS an toàn hơn: ứng dụng vẫn đọc bản rõ.</p><p>Một VPS, một người, tệp <code>.env</code> quyền chặt và có bản sao trong trình quản lý mật khẩu là đủ dùng. Đáng chuyển khi bạn thật sự diễn tập dựng lại máy, khi có người thứ hai, hoặc khi hay sửa nhầm giữa dev và prod. HashiCorp Vault cho một máy như vậy là quá tay.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Intern thường nhận repo đã có vault. Hỏi người hướng dẫn: mật khẩu lấy ở đâu, quy trình xin quyền, có được chạy prod không. Đừng xin mật khẩu qua chat nhóm.</li>
@@ -3430,7 +3416,6 @@ Lỗi hay gặp: coi kho bí mật là xong, quên rằng giá trị vẫn xuố
 
 <h3>Why "the playbook ran green" is not enough</h3>
 <p>Picture a recipe you wrote. <em>Proofreading</em> it is one job. <em>Cooking it</em> in a clean kitchen is a second. <em>Tasting</em> whether it is the right dish is a third. A recipe with perfect spelling can still come out far too salty.</p>
-<p>cuongthai.com hit this pattern elsewhere: on 18/08/2026 the backend image was built from the wrong Dockerfile; build, push and swap were all green, then the backend restarted forever and the API returned 502 for about seven minutes. "The steps finished" does not mean "the thing they built works".</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">1 · cheapest</span><span class="lz-v">syntax-check: can Ansible read the files?</span></div>
 <div class="lz-layer"><span class="lz-k">2 · ansible-lint</span><span class="lz-v">Reads code without running it: any dangerous habits?</span></div>
@@ -4298,14 +4283,6 @@ variants/hosts-two-os.yml: all</div>
 <li>Be careful with self-hosted runners: a privileged container from a stranger's PR can take over that machine.</li>
 </ul>
 
-<h3>For cuongthai.com: when it is worth it</h3>
-<p>Today cuongthai.com is one VPS, Docker Compose and a deploy script run by hand; GitHub Actions runs lint and typecheck on the application code. The safety net after deploying is a smoke test that calls the core routes, added after production ran a half-built version on 02/07/2026 and returned 404. That is the spirit of <code>verify</code>: ask the running system, do not trust the previous step's log.</p>
-<ul>
-<li><strong>ansible-lint:</strong> cheap; turn it on as soon as the repository has its first playbook.</li>
-<li><strong>Molecule:</strong> worth it when a role serves several hosts or projects, several people edit it, or a host must be rebuilt without mistakes.</li>
-<li><strong>Not needed yet:</strong> one short playbook for exactly one host, edited by one person. <code>--check --diff</code> and a second run on a test VM are enough.</li>
-</ul>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Every role change goes through a pull request; lint and Molecule are required checks before merging. A required check must always report: do not put it on a <code>paths</code>-filtered workflow (the PR hangs on "Pending"), use a summary job as above.</li>
@@ -4380,7 +4357,6 @@ variants/hosts-two-os.yml: all</div>
 
 <h3>Vì sao "playbook chạy xanh" chưa đủ</h3>
 <p>Liên tưởng: bạn viết một công thức nấu ăn. <em>Soát chính tả</em> công thức là một việc. <em>Nấu thử</em> trong một bếp sạch là việc thứ hai. <em>Nếm</em> xem có đúng món không là việc thứ ba. Công thức không sai chính tả vẫn có thể ra món mặn.</p>
-<p>cuongthai.com từng gặp đúng kiểu này ở chỗ khác: ngày 18/08/2026, ảnh backend dựng bằng nhầm Dockerfile, build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại vô tận và API trả 502 khoảng bảy phút. "Các bước chạy xong" không có nghĩa là "thứ dựng ra hoạt động".</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">1 · rẻ nhất</span><span class="lz-v">syntax-check: Ansible đọc được tệp không?</span></div>
 <div class="lz-layer"><span class="lz-k">2 · ansible-lint</span><span class="lz-v">Đọc mã, không chạy: có thói quen nguy hiểm không?</span></div>
@@ -5248,14 +5224,6 @@ variants/hosts-two-os.yml: all</div>
 <li>Cẩn thận với máy CI tự dựng (self-hosted runner): container privileged từ một PR lạ có thể chiếm máy đó.</li>
 </ul>
 
-<h3>Với cuongthai.com: lúc nào đáng làm</h3>
-<p>Hiện cuongthai.com là một VPS, Docker Compose và script deploy chạy tay; GitHub Actions chạy lint và typecheck cho code ứng dụng. Chốt an toàn sau deploy là smoke-test gọi các route cốt lõi, được thêm sau lần 02/07/2026 production chạy bản build dở và trả 404. Đó chính là tinh thần của <code>verify</code>: hỏi hệ thống đang chạy, không tin vào log của bước trước.</p>
-<ul>
-<li><strong>ansible-lint:</strong> rẻ, bật ngay khi repo có playbook đầu tiên.</li>
-<li><strong>Molecule:</strong> đáng khi một role được dùng cho nhiều máy hoặc nhiều dự án, nhiều người cùng sửa, hoặc phải dựng lại máy mà không được sai.</li>
-<li><strong>Chưa cần:</strong> một playbook ngắn cho đúng một máy, một người sửa. Chạy <code>--check --diff</code>, chạy lần hai trên VM thử là đủ.</li>
-</ul>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Mọi thay đổi role đi qua pull request; lint và Molecule là kiểm tra bắt buộc trước khi merge. Check bắt buộc phải luôn báo kết quả: đừng đặt nó trên workflow lọc <code>paths</code> (PR sẽ treo "Pending"), hãy dùng job tổng như trên.</li>
@@ -5339,7 +5307,6 @@ variants/hosts-two-os.yml: all</div>
 
 <h3>From deploy script to role: state the result instead of reciting steps</h3>
 <p>Everyday picture: a housekeeper holds a list saying "the living room must look like this". What is already right is left alone; what differs gets fixed. A deploy script is more like a note saying "do step 1, then step 2": it redoes every step even when unnecessary, and completely forgets anything nobody wrote down.</p>
-<p>cuongthai.com hit exactly that: the <code>deploy-nha.sh</code> script had <em>never</em> deployed a single nginx change, because the bind-mounted config file lived outside the Docker image and no step took care of it. A role fixes this kind of bug by treating <strong>every file the server needs</strong> as a task.</p>
 <p>One deployment has to deliver four kinds of things. Each needs a different action to <em>take effect</em>:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">compose.yml (description of the stack)</span><span class="lz-v">delivered with copy · takes effect on up: a service whose configuration changed gets a new container</span></div>
@@ -6039,7 +6006,6 @@ ssh -i ~/.ssh/iac_lab deploy@VM_IP curl -s http://127.0.0.1:3001/health</code></
 <tr><td>Someone adds <code>state: absent</code> + <code>remove_volumes: true</code> to "clean up"</td><td>PostgreSQL data is gone</td><td>Never in a deploy playbook; block it in review</td></tr>
 </tbody>
 </table>
-<p>The fourth row is not hypothetical. On 3 July 2026 two automatic deploy processes of cuongthai.com raced each other and the feed returned error 500; on 6 July they raced again while the backend container was being recreated. The fix was a single hand-run script with a fixed order. Turning the script into a playbook does <em>not</em> fix this by itself.</p>
 
 <h3>The attacker's view</h3>
 <ul>
@@ -6048,10 +6014,6 @@ ssh -i ~/.ssh/iac_lab deploy@VM_IP curl -s http://127.0.0.1:3001/health</code></
 <li><strong>A port opened by mistake.</strong> Drop <code>127.0.0.1:</code> and the port listens on every address, and ports published by Docker can bypass ufw (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet">Deploy VPS 12.3</a>).</li>
 <li><strong>Editing the repo is editing the server.</strong> Anyone who can merge here can run any container as root. Require review, pin collections and image tags; a tag can still be moved, so for real environments consider pinning the digest (the image hash).</li>
 </ul>
-
-<h3>cuongthai.com: what is done by hand today, and when switching pays off</h3>
-<p>Today: images are built on the home machine and pushed to a registry, a hand-run script tells the VPS to pull and swap containers, then a smoke test calls a few routes. With <em>one</em> VPS and one person deploying, that is still enough. What is worth borrowing now, without Ansible: bind-mounted files belong to the deploy, mount folders instead of single files, wait for health before going on, stop on failure.</p>
-<p>Ansible pays off when there is a second server, a staging environment that mirrors production, a second person allowed to deploy, or a need to rebuild the machine from nothing. Two API copies on a 6 GB VPS also cost extra RAM: measure before enabling.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -6142,7 +6104,6 @@ ssh -i ~/.ssh/iac_lab deploy@VM_IP curl -s http://127.0.0.1:3001/health</code></
 
 <h3>Từ script deploy sang role: nói ra trạng thái, đừng đọc thuộc các bước</h3>
 <p>Liên tưởng đời thường: người quản gia cầm một tờ danh sách "phòng khách phải thế này". Việc nào đã đúng thì bỏ qua, việc nào lệch thì làm. Script deploy thì giống tờ giấy "làm bước 1, rồi bước 2": nó làm lại mọi bước, kể cả khi không cần, và quên hẳn thứ không được viết vào.</p>
-<p>cuongthai.com từng gặp đúng chuyện đó: script <code>deploy-nha.sh</code> <em>chưa bao giờ</em> deploy một thay đổi nginx nào, vì tệp cấu hình bind-mount nằm ngoài ảnh Docker và không bước nào lo cho nó. Một role chữa loại lỗi này bằng cách coi <strong>mọi tệp máy chủ cần</strong> là một tác vụ.</p>
 <p>Một lần triển khai phải đưa bốn loại thứ lên máy. Mỗi loại cần một cách khác nhau để <em>có hiệu lực</em>:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">compose.yml (bản mô tả cụm)</span><span class="lz-v">chép bằng copy · có hiệu lực khi chạy up: dịch vụ nào đổi cấu hình thì container được tạo lại</span></div>
@@ -6842,7 +6803,6 @@ ssh -i ~/.ssh/iac_lab deploy@VM_IP curl -s http://127.0.0.1:3001/health</code></
 <tr><td>Ai đó thêm <code>state: absent</code> + <code>remove_volumes: true</code> để "làm sạch"</td><td>Mất dữ liệu PostgreSQL</td><td>Không bao giờ để trong playbook deploy; review chặn</td></tr>
 </tbody>
 </table>
-<p>Hàng thứ tư không phải giả định. cuongthai.com ngày 03/07/2026 có hai quy trình deploy tự chạy đua nhau, feed trả lỗi 500; ngày 06/07 lại đua khi tạo lại container backend. Cách sửa là chỉ còn một script chạy tay với trình tự cố định. Đổi script thành playbook <em>không</em> tự chữa được lỗi này.</p>
 
 <h3>Góc kẻ xấu</h3>
 <ul>
@@ -6851,10 +6811,6 @@ ssh -i ~/.ssh/iac_lab deploy@VM_IP curl -s http://127.0.0.1:3001/health</code></
 <li><strong>Cổng mở nhầm.</strong> Bỏ <code>127.0.0.1:</code> là cổng nghe trên mọi địa chỉ, và cổng do Docker publish có thể đi vòng qua ufw (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet">Deploy VPS 12.3</a>).</li>
 <li><strong>Sửa repo là sửa máy chủ.</strong> Ai merge được vào repo này là chạy được container bất kỳ bằng quyền root. Bắt buộc review, ghim collection và tag ảnh; tag vẫn dời được, nên môi trường thật cân nhắc ghim digest (mã băm của ảnh).</li>
 </ul>
-
-<h3>cuongthai.com: đang làm tay gì, và khi nào mới đáng đổi</h3>
-<p>Hiện tại: ảnh build ở máy nhà, đẩy lên registry, một script chạy tay bảo VPS kéo và tráo container, rồi smoke-test (gọi thử vài route). Với <em>một</em> VPS và một người deploy, như thế vẫn đủ. Cái nên mượn ngay từ bài này, không cần Ansible: tệp bind-mount nằm trong lượt deploy, gắn thư mục thay vì tệp đơn, đợi khoẻ trước khi đi tiếp, hỏng thì dừng.</p>
-<p>Ansible đáng dùng khi có máy thứ hai, môi trường staging giống production, người thứ hai được deploy, hoặc cần dựng lại máy từ số 0. Hai bản API trên VPS 6 GB cũng tốn thêm RAM: đo trước khi bật.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -7765,9 +7721,6 @@ data "terraform_remote_state" "source" {
 <div class="lz-step"><span class="lz-k">The price</span><span class="lz-t">The first secret, and availability</span><span class="lz-d">You still authenticate to the store; if it is down, deployment stalls.</span></div>
 </div>
 <p>Inside Kubernetes clusters there are also Sealed Secrets and External Secrets, <strong>to be covered in</strong> <a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">Kubernetes 4.3</a>; GitOps (the cluster pulls its configuration from Git) with SOPS appears in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-4-gitops">lesson 11.4</a>.</p>
-
-<h3>For cuongthai.com: is it needed</h3>
-<div class="note-ct"><p>cuongthai.com keeps its secrets in one <code>.env</code> file on the VPS, placed by hand; deployment runs through <code>deploy-nha.sh</code>. Rebuilding the machine from nothing requires a surviving copy of that file. SOPS lets you keep an encrypted copy in the repository and change values through commits with history. It does not make the file on the VPS safer: the app still reads plain text.</p><p>One person, one VPS: a tightly permissioned <code>.env</code> plus a copy in a password manager is still enough. SOPS pays off when you rehearse rebuilding the machine, when a second person joins, or when dev and prod keys must be separated. On 10 October 2026 a test run on a personal machine used real R2 keys and left junk in the production bucket: per-environment keys keep prod secrets off dev machines, but only if dev and prod values really differ. A secret manager for one VPS is too much.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -8689,9 +8642,6 @@ data "terraform_remote_state" "source" {
 </div>
 <p>Trong cụm Kubernetes còn có Sealed Secrets và External Secrets, <strong>sẽ học kỹ ở</strong> <a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">Kubernetes 4.3</a>; GitOps (cụm tự kéo cấu hình từ Git) dùng SOPS được nói ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-4-gitops">bài 11.4</a>.</p>
 
-<h3>Với cuongthai.com: có cần không</h3>
-<div class="note-ct"><p>Bí mật của cuongthai.com nằm trong một tệp <code>.env</code> trên VPS, đặt tay; deploy chạy bằng <code>deploy-nha.sh</code>. Dựng lại máy từ số 0 thì phải còn bản sao tệp đó ở đâu đó. SOPS cho phép giữ bản mã hoá của nó trong repo, đổi giá trị qua commit có lịch sử. Nó không làm tệp trên VPS an toàn hơn: ứng dụng vẫn đọc bản rõ.</p><p>Một người, một VPS: <code>.env</code> quyền chặt cộng bản sao trong trình quản lý mật khẩu vẫn đủ. Đáng dùng SOPS khi bạn diễn tập dựng lại máy, có người thứ hai, hoặc cần tách khoá dev và prod. Ngày 10/10/2026, chạy test ở máy cá nhân bằng khoá R2 thật đã để rác trên bucket production: khoá tách theo môi trường giúp máy dev không cầm bí mật prod, nhưng chỉ khi giá trị dev và prod thật sự khác nhau. Trình quản lý bí mật cho một VPS là quá tay.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Tuần đầu, intern thường được nhờ tạo khoá age và gửi <em>khoá công khai</em> qua PR sửa <code>.sops.yaml</code>; người có quyền chạy <code>updatekeys</code>. Không bao giờ gửi khoá riêng cho ai.</li>
@@ -9383,7 +9333,7 @@ $ shellcheck run-playbook.sh
 <div class="lz-step"><span class="lz-k">run C arrives</span><span class="lz-t">B is "cancelled"</span><span class="lz-d">C waits instead. B's change was never applied.</span></div>
 </div>
 <p>The nightly check and <code>apply</code> share the group <code>ansible-prod</code>, so a queued <code>apply</code> can be lost. When a run shows <strong>cancelled</strong>, open it, see what it was meant to do, and run it again if still needed. The GitHub documentation (read on 9 December 2026) also offers <code>queue: max</code> for up to 100 pending runs, which cannot be combined with <code>cancel-in-progress: true</code>. This lesson's workflow does not use it: <code>actionlint</code> 1.7.12 on the authoring machine does not accept the key yet, and it was not tried on GitHub.</p>
-<p>Two more limits: <code>concurrency</code> does not notice two runs doing the same job, and it knows nothing about someone running from a laptop. cuongthai.com paid for this: on 3 July 2026 two deploy processes raced and the feed returned 500; the app releases of 19–20 August 2026 showed that queueing is not duplicate prevention.</p>
+<p>A concurrency limit affects runs that use the same lock. A manual run can still overlap.</p>
 <p>Without CI you still need a record and a lock. The script <code>run-playbook.sh</code>:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Usage: ./run-playbook.sh &lt;inventory&gt; &lt;playbook&gt; [more ansible-playbook options]
@@ -9483,12 +9433,11 @@ cuong	no-git	site.yml		exit=0</div>
 <div class="lz-step"><span class="lz-k">question 2</span><span class="lz-t">Fine-grained permissions?</span><span class="lz-d">Many teams, customers, audits → AWX/AAP is worth a look.</span></div>
 <div class="lz-step"><span class="lz-k">question 3</span><span class="lz-t">Who looks after it?</span><span class="lz-d">Nobody → do not build it. Need official support → AAP.</span></div>
 </div>
-<p>For cuongthai.com (one VPS, one person, Docker Compose, <code>deploy-nha.sh</code>), a hand-written one-line inventory is right. A one-server phone book needs no cloud query, and AWX would be heavier than what it manages. The next worthwhile step, if any, is a weekly <code>--check</code> workflow, like the scheduled disk clean-up job it already has. Dynamic inventory starts paying off when you can no longer recite your servers, or when code creates and destroys them.</p>
 
 <h3>How it is done at work</h3>
 <ul>
 <li>Mandatory labels (<code>project</code>, <code>env</code>, <code>role</code>, owner) are set by Terraform; manual console edits count as drift (difference from code).</li>
-<li>One inventory source and one token per environment, so no command can "accidentally" touch dev and prod together. Using real keys in a test place is a real mistake: on 10 October 2026 cuongthai.com ran tests with production R2 keys and left junk in the real bucket.</li>
+<p>Use a separate inventory and a scoped credential for each environment.</p>
 <li>Prod playbooks run from CI or a controller, not from laptops, with <code>--check</code> and a reviewer.</li>
 <li>Pin collection and ansible-core versions; read the changelog before upgrading a plugin, because variable names can change (the EC2 plugin has deprecated <code>tags</code> in favour of <code>ec2_tags</code>).</li>
 <li>Outsourcing projects: you often inherit an AAP/Tower the customer built. First read the job templates: which inventory, which limit, who may launch.</li>
@@ -10156,7 +10105,7 @@ $ shellcheck run-playbook.sh
 <div class="lz-step"><span class="lz-k">lượt C tới</span><span class="lz-t">B bị "cancelled"</span><span class="lz-d">C chờ thay chỗ. Thay đổi của B chưa hề được áp.</span></div>
 </div>
 <p>Vì cả lượt kiểm đêm và lượt <code>apply</code> dùng chung nhóm <code>ansible-prod</code>, một <code>apply</code> đang xếp hàng có thể mất. Thấy lượt nào ghi <strong>cancelled</strong> thì mở ra xem nó định làm gì, rồi chạy lại nếu còn cần. Tài liệu GitHub (đọc ngày 09/12/2026) có thêm <code>queue: max</code> cho tối đa 100 lượt chờ, không dùng chung được với <code>cancel-in-progress: true</code>. Workflow của bài không dùng nó: <code>actionlint</code> 1.7.12 trên máy soạn chưa nhận khoá này, và bài chưa chạy thử trên GitHub.</p>
-<p>Còn hai giới hạn: <code>concurrency</code> không nhận ra hai lượt làm cùng một việc, và không biết gì về người chạy từ laptop. cuongthai.com từng trả giá: ngày 03/07/2026 hai quy trình deploy đua nhau làm feed lỗi 500; đợt phát hành app 19–20/08/2026 cho thấy xếp hàng không đồng nghĩa với chặn trùng.</p>
+<p>Giới hạn đồng thời chỉ tác động tới các lượt dùng chung khoá. Lượt chạy tay vẫn có thể chồng lên.</p>
 <p>Chưa có CI thì tối thiểu phải có sổ ghi và khoá. Script <code>run-playbook.sh</code>:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Cách dùng: ./run-playbook.sh &lt;inventory&gt; &lt;playbook&gt; [tuỳ chọn khác của ansible-playbook]
@@ -10256,12 +10205,11 @@ cuong	no-git	site.yml		exit=0</div>
 <div class="lz-step"><span class="lz-k">hỏi 2</span><span class="lz-t">Cần phân quyền mịn?</span><span class="lz-d">Nhiều đội, nhiều khách, kiểm toán → AWX/AAP đáng cân nhắc.</span></div>
 <div class="lz-step"><span class="lz-k">hỏi 3</span><span class="lz-t">Ai nuôi nền tảng?</span><span class="lz-d">Không có người nuôi → đừng dựng. Cần hỗ trợ chính thức → AAP.</span></div>
 </div>
-<p>Với cuongthai.com (một VPS, một người, Docker Compose, <code>deploy-nha.sh</code>): inventory một dòng viết tay là đúng. Danh bạ một máy không cần hỏi cloud. AWX còn nặng hơn chính thứ nó quản. Bước đáng làm kế tiếp, nếu có, là một workflow kiểm <code>--check</code> hằng tuần, như job dọn đĩa theo lịch đang có. Inventory động bắt đầu đáng tiền khi bạn không còn đọc thuộc danh sách máy, hoặc máy được tạo xoá bằng code.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Nhãn bắt buộc (<code>project</code>, <code>env</code>, <code>role</code>, người sở hữu) do Terraform gắn; sửa tay trên console bị coi là drift (lệch so với code).</li>
-<li>Mỗi môi trường một nguồn inventory và một token riêng, để không có lệnh nào "lỡ" chạm cả dev lẫn prod. Dùng nhầm khoá thật ở nơi thử là lỗi có thật: ngày 10/10/2026 cuongthai.com chạy test với khoá R2 production và để rác lên bucket thật.</li>
+<p>Dùng inventory riêng và giới hạn quyền theo từng môi trường.</p>
 <li>Playbook prod chạy từ CI hoặc controller, không từ laptop; có <code>--check</code> và người duyệt.</li>
 <li>Ghim phiên bản collection và ansible-core; nâng plugin phải đọc changelog, vì tên biến có thể bị đổi (ví dụ plugin EC2 đã đánh dấu bỏ biến <code>tags</code> để dùng <code>ec2_tags</code>).</li>
 <li>Dự án outsourcing: bạn thường nhận lại AAP/Tower khách đã dựng. Việc đầu tiên là đọc job template: nó dùng inventory nào, limit gì, ai bấm được.</li>
@@ -10362,7 +10310,7 @@ cuong	no-git	site.yml		exit=0</div>
 <div class="callout warn"><p><strong>Read this first about reliability.</strong> The authoring machine has <em>no</em> Ansible and no Windows host. <strong>Really run</strong>: the Node scripts in this lesson, YAML parsing with <code>js-yaml</code> and the port probe on <code>127.0.0.1</code>. <strong>Simulated</strong>: every output that starts with <code>SIMULATION</code>. <strong>Not run</strong>: every <code>ansible*</code> command, every playbook and every PowerShell script; they follow the official documentation (read on 9 December 2026).</p></div>
 
 <h3>Why a Node.js developer needs this</h3>
-<p>cuongthai.com runs on Linux, so you know SSH, <code>apt</code> and <code>systemd</code>. An outsourcing company is different: enterprise clients often have .NET applications on <strong>IIS</strong> (Microsoft's web server), SQL Server, and machines joined to <strong>Active Directory</strong> (the company-wide register of who is who and which machine belongs to the company). In your first week you may hear: "these three Windows test servers need the same software".</p>
+<p>A Linux lab teaches SSH, apt and systemd. A Windows project needs a different connection method and different modules.</p>
 <p>An analogy: Ansible is a housekeeper who visits each house with a to-do list. A Windows house is still a house, but it has a <em>different lock</em> (connection and sign-in) and <em>different tools</em> (modules written in PowerShell instead of Python). The to-do list, inventory, variables and roles stay the same.</p>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/linux-bash/learn?lessonSlug=lnx-15-4-powershell-cho-nguoi-biet-bash">15.4 — PowerShell for people who know bash</a>: PowerShell passes <em>objects</em> through the pipe, not raw text. Here PowerShell only prepares the host; the rest is Ansible.</p></div>
 <table><thead><tr><th>Task</th><th>Linux host (chapter 7)</th><th>Windows host</th></tr></thead><tbody>
@@ -10940,7 +10888,7 @@ recap: ok=3 changed=1 skipped=0</div>
 <div class="lz-step"><span class="lz-k">installed + reboot</span><span class="lz-t">Patch and restart</span><span class="lz-d">The module handles the reboots it needs.</span></div>
 <div class="lz-step"><span class="lz-k">uri</span><span class="lz-t">Health check</span><span class="lz-d">If it fails, stop and leave the next host alone.</span></div>
 </div>
-<p>This is like the smoke test cuongthai.com runs after a deploy: a host that is back is not enough, the page must answer. Many companies serve patches from an internal <strong>WSUS</strong> server (<code>server_selection: managed_server</code>). Microsoft states that WSUS gets no new features any more but is still supported; ask what the project uses before changing it.</p>
+<p>After a restart, check that the service answers a real request.</p>
 
 <h3>Run 3: review a playbook before others see it</h3>
 <p>These are common mistakes when Linux habits travel, <code>bad/site.yml</code>:</p>
@@ -11070,10 +11018,6 @@ ansible-playbook -i inventory/hosts.yml site.yml --limit win-app-1 --ask-vault-p
               $Ansible.Changed = $false
           }</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ansible and no Windows) — on your machine you should see:</strong> afterwards <code>Get-SmbServerConfiguration</code> shows <code>EnableSMB1Protocol</code> as <code>False</code>; a second run reports <code>ok</code>. <strong>Done when:</strong> the second run says <code>changed=0</code>.</p></div>
-<p>A lesson of the same family, this time on the <em>Linux</em> server of cuongthai.com: an sshd configuration file added with the prefix <code>70-</code> lost to <code>50-cloud-init</code>, so the setting was written to disk and was not in effect. Windows is no different: after configuring a listener or a key, or disabling a protocol, check the real state; "written" is not "done".</p>
-
-<h3>What about cuongthai.com, and when is it worth it</h3>
-<p>cuongthai.com has a single Linux VPS running Docker Compose, deployed with <code>deploy-nha.sh</code>. There is no Windows machine, so it needs <em>nothing</em> from this lesson. The knowledge pays off when you join a project with Windows Server. Even then, a machine built once and thrown away may only need written notes; with two or three alike, or a machine that must be rebuildable, a playbook earns its keep.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -11287,7 +11231,7 @@ recap: ok=3 changed=0 skipped=0</div>
 <div class="callout warn"><p><strong>Đọc trước về độ tin cậy.</strong> Máy soạn bài <em>không có</em> Ansible và không có máy Windows nào. <strong>Chạy thật</strong>: các script Node trong bài, việc đọc YAML bằng <code>js-yaml</code> và phép dò cổng trên <code>127.0.0.1</code>. <strong>Mô phỏng</strong>: mọi output mở đầu bằng chữ <code>SIMULATION</code>. <strong>Chưa chạy</strong>: mọi lệnh <code>ansible*</code>, mọi playbook và mọi script PowerShell; chúng được viết theo tài liệu chính thức (đọc ngày 09/12/2026).</p></div>
 
 <h3>Vì sao một người làm Node.js lại cần biết chuyện này</h3>
-<p>cuongthai.com chạy trên Linux, nên bạn quen SSH, <code>apt</code> và <code>systemd</code>. Ở công ty outsourcing thì khác: khách hàng doanh nghiệp hay có ứng dụng .NET trên <strong>IIS</strong> (máy chủ web của Microsoft), SQL Server, và máy nằm trong <strong>Active Directory</strong> (sổ hộ khẩu chung của công ty: ai là ai, máy nào thuộc công ty). Tuần đầu bạn có thể được giao: "ba máy test Windows phải cài cùng một bộ phần mềm".</p>
+<p>Lab Linux giúp bạn quen SSH, apt và systemd. Dự án Windows cần cách kết nối và bộ module khác.</p>
 <p>Liên tưởng: Ansible là người quản gia đi từng nhà làm theo danh sách việc. Nhà Windows vẫn là một ngôi nhà, nhưng <em>ổ khoá khác</em> (cách kết nối và đăng nhập) và <em>đồ nghề khác</em> (module viết bằng PowerShell thay vì Python). Danh sách việc, inventory, biến, role vẫn như cũ.</p>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-15-4-powershell-cho-nguoi-biet-bash">15.4 — PowerShell cho người đã biết bash</a>: PowerShell truyền <em>đối tượng</em> qua ống dẫn, không phải chữ thô. Bài này chỉ dùng vài dòng PowerShell để chuẩn bị máy; phần còn lại là Ansible.</p></div>
 <table><thead><tr><th>Việc</th><th>Máy Linux (chương 7)</th><th>Máy Windows</th></tr></thead><tbody>
@@ -11865,7 +11809,7 @@ recap: ok=3 changed=1 skipped=0</div>
 <div class="lz-step"><span class="lz-k">installed + reboot</span><span class="lz-t">Vá và khởi động lại</span><span class="lz-d">Module tự lo các lần khởi động cần thiết.</span></div>
 <div class="lz-step"><span class="lz-k">uri</span><span class="lz-t">Kiểm sức khoẻ</span><span class="lz-d">Hỏng thì dừng, không đụng máy sau.</span></div>
 </div>
-<p>Giống cuongthai.com có smoke-test sau deploy: máy sống lại chưa đủ, trang phải trả lời. Nhiều công ty cho máy lấy bản vá từ máy chủ nội bộ <strong>WSUS</strong> (<code>server_selection: managed_server</code>). Microsoft ghi WSUS đã ngừng thêm tính năng mới nhưng vẫn được hỗ trợ; hỏi dự án đang dùng gì trước khi đổi.</p>
+<p>Sau khi khởi động lại, hãy thử gọi dịch vụ bằng một yêu cầu thật.</p>
 
 <h3>Chạy thử 3: soát playbook trước khi đưa người khác xem</h3>
 <p>Đây là lỗi hay gặp khi mang thói quen Linux sang, <code>bad/site.yml</code>:</p>
@@ -11995,10 +11939,6 @@ ansible-playbook -i inventory/hosts.yml site.yml --limit win-app-1 --ask-vault-p
               $Ansible.Changed = $false
           }</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Ansible và Windows) — trên máy bạn, cần thấy:</strong> sau khi chạy, <code>Get-SmbServerConfiguration</code> cho <code>EnableSMB1Protocol</code> là <code>False</code>; chạy lại thì task báo <code>ok</code>. <strong>Đạt khi:</strong> lượt hai <code>changed=0</code>.</p></div>
-<p>Một bài học cùng họ, lần này trên máy <em>Linux</em> của cuongthai.com: một tệp cấu hình sshd thêm vào với tiền tố <code>70-</code> bị tệp <code>50-cloud-init</code> thắng, nên thiết lập đã ghi ra đĩa mà không có hiệu lực. Với Windows cũng vậy: sau khi cấu hình listener, khoá hay tắt giao thức, hãy kiểm trạng thái thật, đừng tin rằng "đã ghi" là xong.</p>
-
-<h3>Với cuongthai.com thì sao, và khi nào mới đáng</h3>
-<p>cuongthai.com chỉ có một VPS Linux chạy Docker Compose, deploy bằng <code>deploy-nha.sh</code>. Không có máy Windows nào, nên <em>không cần</em> gì trong bài này cho nó. Kiến thức này đáng khi bạn vào dự án có Windows Server. Ngay cả khi đó, một máy dựng một lần rồi bỏ có thể chỉ cần tài liệu ghi lại; từ hai, ba máy giống nhau, hoặc máy phải dựng lại được, playbook mới trả công.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -12926,10 +12866,6 @@ Common mistake: "delete the line and commit again".</p>
 Sample answer: "At least two copies, healthchecks, graceful shutdown, one copy at a time with a stop on failure, a proxy that notices the new address, and a rollback that has been tried. The database schema must work with both the old and the new version."<br>
 Follow-up: "Why can a loop not replace the two tasks?" — when one item fails, a loop may still go on to the next.<br>
 Common mistake: treating <code>state: restarted</code> as a rolling update.</p>
-
-<h3>For cuongthai.com: when it is worth it</h3>
-<div class="note-ct"><p>cuongthai.com runs one VPS, deploys with the script <code>deploy-nha.sh</code>, and keeps secrets in <code>.env</code> on the VPS. The script once could not deliver nginx changes, because the bind-mounted configuration lives outside the image. On 18/08/2026 a backend image built with the wrong Dockerfile still built green, pushed green, swapped green, and then the API returned 502 for about seven minutes. Those two stories match two things in this lab: the role manages <em>every</em> file the machine needs, and verify asks the service instead of trusting the green colour.</p></div>
-<p>For one person and one machine, a short script with a smoke test (calling a few paths after deploy) is still enough. A role pays off when the machine must be rebuilt, when there is a second machine, or when someone else has to deploy in your place. Vault pays off when the configuration has secrets that should travel with the repository. A role does not replace a backup whose restore has been tested.</p>
 
 <h3>🚀 Extra challenges</h3>
 <ol>
@@ -14040,10 +13976,6 @@ Trả lời mẫu: "Từ hai bản trở lên, healthcheck, tắt êm, thay từ
 Đào sâu: "Vì sao loop không thay được hai task?" — một phần tử hỏng, loop vẫn có thể chạy phần tử sau.<br>
 Lỗi hay gặp: coi <code>state: restarted</code> là rolling update.</p>
 
-<h3>Với cuongthai.com: khi nào đáng làm</h3>
-<div class="note-ct"><p>cuongthai.com đang chạy một VPS, deploy bằng script <code>deploy-nha.sh</code>, bí mật nằm ở <code>.env</code> trên VPS. Script từng không đưa được thay đổi nginx lên, vì cấu hình bind-mount nằm ngoài ảnh. Ngày 18/08/2026, một ảnh backend dựng nhầm Dockerfile vẫn build xanh, đẩy xanh, tráo xanh, rồi API trả 502 khoảng bảy phút. Hai chuyện đó tương ứng với hai thứ trong lab: role quản <em>mọi</em> tệp mà máy cần, và verify hỏi dịch vụ chứ không tin màu xanh.</p></div>
-<p>Một người, một máy, script ngắn có smoke-test (gọi thử vài đường dẫn sau deploy) thì vẫn đủ. Role đáng làm khi phải dựng lại máy, khi có máy thứ hai, hoặc khi người khác cần deploy thay bạn. Vault đáng làm khi cấu hình có bí mật cần đi cùng repo. Role không thay cho bản sao lưu đã thử phục hồi.</p>
-
 <h3>🚀 Thử thách thêm</h3>
 <ol>
 <li>Sửa một dòng trong <code>server.mjs</code> rồi chạy lại. Container không được tạo lại vì định nghĩa service không đổi. Chữa bằng một biến mang mã băm của tệp, như bài 8.4: đưa biến đó vào <code>compose.env.j2</code> <em>và</em> vào định nghĩa service của <code>api_a</code>, <code>api_b</code>. <code>twice.mjs</code> không tính được <code>lookup</code>, nên phần này phải kiểm trên máy ảo.</li>
@@ -14479,7 +14411,7 @@ exit=0</div>
 <div class="lz-layer"><span class="lz-k">inventory parsed</span><span class="lz-v">The list could be read. It may be empty, short of a page or stale.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "I ran it again and it is green, so the server is fixed".</strong> A role changes a config file and notifies a handler, then a later role fails. By default the handler does not run on that machine. On the next run the file already matches, nothing is notified, the play ends with failed=0, and the service still runs the old configuration. Reload it by hand this time; then use flush_handlers at the end of the role, or --force-handlers (see <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-8-1-role">8.1</a>).</p></div>
-<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week you will usually inherit roles someone else wrote: read them, run lint and check mode if you are allowed, and report surprises before changing anything. Check mode is a preview, not a guarantee. Expect interview questions such as "defaults or vars?", "a password was committed, what now?" and "how do you know a playbook is idempotent (safe to run again)?". cuongthai.com (one VPS, Docker Compose, a deploy script run by hand, secrets in a .env file on the server) does not need AWX or a secret manager for that; a small role starts to pay off when the server must be rebuilt or a second person deploys.</p><p><strong>One habit you need right away: a green build does not yet mean it runs.</strong> On 18/08/2026 a backend image was built from the wrong Dockerfile: its base was Alpine (which uses the musl C library), but the Prisma engine (the compiled part of the database library) was the build for glibc, the other C library. Build, push and swap were all green; then the backend restarted endlessly and the API returned 502 for about seven minutes. Prevention: before pushing and swapping, start the image on a trial basis and check that it really comes up.</p></div>
+<p>In an inherited project, check the role’s inputs and inspect the proposed diff before changing a host. Test the result with a separate read.</p>
 <a class="link-card" href="https://ansible.readthedocs.io/projects/molecule/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Ansible Molecule documentation</span><span class="lc-sub">Test scenarios for roles: converge, idempotence and verify.</span></span>
@@ -14520,7 +14452,7 @@ exit=0</div>
 <div class="lz-layer"><span class="lz-k">đọc được inventory</span><span class="lz-v">Danh sách đọc được. Nó vẫn có thể rỗng, thiếu một trang hoặc đã cũ.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "chạy lại thấy xanh, vậy là máy chủ ổn rồi".</strong> Một role đổi tệp cấu hình và gọi handler, rồi role đứng sau bị lỗi. Mặc định handler không chạy trên máy đó. Lượt sau, tệp đã giống rồi nên không ai gọi nữa, play kết thúc với failed=0, còn dịch vụ vẫn chạy cấu hình cũ. Lần này phải reload bằng tay; về sau dùng flush_handlers (chạy handler ngay) ở cuối role, hoặc cờ --force-handlers (xem <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-8-1-role">8.1</a>).</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập, bạn thường nhận lại role do người khác viết: đọc, chạy lint và check mode (chạy thử, chưa sửa) nếu được phép, thấy gì lạ thì báo trước khi đổi. Check mode là bản xem trước, không phải lời bảo đảm. Câu phỏng vấn nên chờ đợi: "defaults hay vars?", "lỡ commit mật khẩu thì làm gì?", "làm sao biết playbook idempotent (chạy lại vẫn an toàn)?". cuongthai.com (một VPS, Docker Compose, script deploy chạy tay, bí mật ở tệp .env trên máy chủ) chưa cần AWX hay trình quản lý bí mật cho quy mô đó; một role nhỏ bắt đầu đáng công khi phải dựng lại máy hoặc có người thứ hai cùng deploy.</p><p><strong>Một thói quen cần ngay: xanh ở bước build (dựng ảnh) chưa phải là chạy được.</strong> Ngày 18/08/2026, ảnh backend được dựng nhầm Dockerfile: nền Alpine (dùng thư viện C tên musl), nhưng engine Prisma (phần biên dịch sẵn của thư viện truy cập cơ sở dữ liệu) lại là bản cho glibc, thư viện C loại khác. Dựng, đẩy, tráo đều xanh; rồi backend khởi động lại vô tận và API trả 502 khoảng bảy phút. Cách phòng: chạy thử ảnh và kiểm nó khởi động được trước khi đẩy và tráo.</p></div>
+<p>Khi nhận dự án, kiểm tra đầu vào của role và xem diff trước khi đổi máy chủ. Đọc lại để xác nhận kết quả.</p>
 <a class="link-card" href="https://ansible.readthedocs.io/projects/molecule/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Tài liệu Ansible Molecule</span><span class="lc-sub">Kịch bản kiểm thử role: converge, idempotence và verify.</span></span>
@@ -14544,14 +14476,14 @@ exit=0</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "Role vars beat inventory and group_vars, so the teammate’s value is silently ignored. Values a caller may change go in defaults (very weak). The tempting answer \"group_vars wins\" is true only against defaults, not against role vars.|||vars của role mạnh hơn inventory và group_vars, nên giá trị của đồng đội bị bỏ qua không một lời. Giá trị người gọi được đổi phải đặt ở defaults (rất yếu). Phương án hấp dẫn \"group_vars thắng\" chỉ đúng khi so với defaults, không đúng với vars của role."
+            "explanation": "Role vars beat inventory and group_vars, so the teammate’s value is silently ignored. Values a caller may change go in defaults (very weak). The tempting answer \"group_vars wins\" is true only against defaults, not against role vars.|||Vars của role mạnh hơn inventory và group_vars, nên giá trị của đồng đội bị bỏ qua không một lời. Giá trị người gọi được đổi phải đặt ở defaults (rất yếu). Phương án hấp dẫn \"group_vars thắng\" chỉ đúng khi so với defaults, không đúng với vars của role."
           },
           {
             "question": "A database password was committed in clear text. In the next commit a teammate ran ansible-vault encrypt on that file and pushed. What must happen now?|||Mật khẩu cơ sở dữ liệu đã bị commit dạng rõ. Ở commit kế tiếp, đồng đội chạy ansible-vault encrypt cho tệp đó rồi push. Bây giờ phải làm gì?",
             "options": [
               "Treat it as leaked: change the password in the database, then vault the new value|||Coi như đã lộ: đổi mật khẩu trong cơ sở dữ liệu, rồi cất giá trị mới vào vault",
               "Run ansible-vault rekey with a long random vault password, then push the file again|||Chạy ansible-vault rekey với mật khẩu vault dài và ngẫu nhiên, rồi push lại tệp",
-              "Nothing more: the file at HEAD is encrypted and the secret scanner on the folder is clean|||Không cần gì thêm: tệp ở HEAD đã mã hoá và máy quét bí mật trên thư mục báo sạch",
+              "Nothing more: the file at HEAD is encrypted and the secret scanner on the folder is clean|||Gì thêm: tệp ở HEAD đã mã hoá và máy quét bí mật trên thư mục báo sạch",
               "Add no_log: true to every task that reads the password, so it cannot be recovered|||Thêm no_log: true cho mọi task đọc mật khẩu, để không ai lấy lại được nó"
             ],
             "correctIndex": 0,
@@ -14580,7 +14512,7 @@ exit=0</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "template writes a new file and renames it over the old one. The single-file mount still points at the old inode (the file’s real number on disk), so the container reloads the old content. Mounting the directory makes the new file visible. The switch to a directory mount needs one \"docker compose up -d\" to recreate the container (a short interruption); after that a reload is enough. The mounted folder must be the one nginx reads its configuration from, for example ./nginx:/etc/nginx/conf.d:ro. unsafe_writes is the tempting answer: it only allows a fallback when the atomic write fails, it does not force writing in place.|||template ghi một tệp mới rồi đổi tên đè lên tệp cũ. Mount một tệp đơn vẫn trỏ vào inode (số hiệu thật của tệp trên đĩa) cũ, nên container reload nội dung cũ. Gắn cả thư mục thì tệp mới hiện ra. Lần chuyển sang gắn thư mục phải chạy \"docker compose up -d\" để tạo lại container (ngắt ngắn); từ đó về sau chỉ cần reload. Thư mục gắn vào là nơi nginx đọc cấu hình, ví dụ ./nginx:/etc/nginx/conf.d:ro. unsafe_writes là phương án dễ bị chọn: nó chỉ cho phép lùi về cách ghi không an toàn khi ghi nguyên tử thất bại, không ép ghi tại chỗ."
+            "explanation": "Template writes a new file and renames it over the old one. The single-file mount still points at the old inode (the file’s real number on disk), so the container reloads the old content. Mounting the directory makes the new file visible. The switch to a directory mount needs one \"docker compose up -d\" to recreate the container (a short interruption); after that a reload is enough. The mounted folder must be the one nginx reads its configuration from, for example ./nginx:/etc/nginx/conf.d:ro. unsafe_writes is the tempting answer: it only allows a fallback when the atomic write fails, it does not force writing in place.|||Template ghi một tệp mới rồi đổi tên đè lên tệp cũ. Mount một tệp đơn vẫn trỏ vào inode (số hiệu thật của tệp trên đĩa) cũ, nên container reload nội dung cũ. Gắn cả thư mục thì tệp mới hiện ra. Lần chuyển sang gắn thư mục phải chạy \"docker compose up -d\" để tạo lại container (ngắt ngắn); từ đó về sau chỉ cần reload. Thư mục gắn vào là nơi nginx đọc cấu hình, ví dụ ./nginx:/etc/nginx/conf.d:ro. unsafe_writes là phương án dễ bị chọn: nó chỉ cho phép lùi về cách ghi không an toàn khi ghi nguyên tử thất bại, không ép ghi tại chỗ."
           },
           {
             "question": "Binh leaves the team; Binh had cloned the repository and could have saved the SOPS data key. An removed Binh’s public key from .sops.yaml and ran \"sops updatekeys\" on every file. What is still needed?|||Binh rời nhóm; Binh đã clone repo và có thể đã lưu lại data key của SOPS. An xoá khoá công khai của Binh khỏi .sops.yaml và chạy \"sops updatekeys\" cho mọi tệp. Còn thiếu gì?",
@@ -14592,7 +14524,7 @@ exit=0</div>
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "updatekeys changes who the data key is wrapped for but keeps the same data key, so a saved copy still opens new values. rotate creates a new data key. Neither touches old commits that Binh can still decrypt, so the real secrets must be replaced. \"Only rotate\" is the tempting half-answer.|||updatekeys đổi danh sách người được bọc data key nhưng giữ nguyên data key, nên bản đã lưu vẫn mở được giá trị mới. rotate sinh data key mới. Cả hai đều không chạm tới commit cũ mà Binh vẫn giải được, nên phải thay chính các bí mật. \"Chỉ cần rotate\" là nửa câu trả lời dễ bị chọn."
+            "explanation": "Updatekeys changes who the data key is wrapped for but keeps the same data key, so a saved copy still opens new values. rotate creates a new data key. Neither touches old commits that Binh can still decrypt, so the real secrets must be replaced. \"Only rotate\" is the tempting half-answer.|||Updatekeys đổi danh sách người được bọc data key nhưng giữ nguyên data key, nên bản đã lưu vẫn mở được giá trị mới. rotate sinh data key mới. Cả hai đều không chạm tới commit cũ mà Binh vẫn giải được, nên phải thay chính các bí mật. \"Chỉ cần rotate\" là nửa câu trả lời dễ bị chọn."
           },
           {
             "question": "A nightly job uses your own inventory script. The cloud token expired, the script swallowed the error, printed {\"labflow\":{\"hosts\":[]}} and exited 0. The job is green. Which fix addresses this?|||Job chạy đêm dùng script inventory bạn tự viết. Token cloud hết hạn, script nuốt lỗi, in {\"labflow\":{\"hosts\":[]}} và thoát mã 0. Job xanh. Cách sửa nào đúng chỗ?",
@@ -14628,7 +14560,7 @@ exit=0</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "changed_when only changes what Ansible reports, not what the command does: the file grows on every run. Use ansible.posix.sysctl (name: vm.swappiness, value: \"10\", sysctl_set: true), from the ansible.posix collection: it writes the key to the file without adding a duplicate line, reloads the file, and with sysctl_set also checks and sets the value in the running kernel. ansible.builtin.lineinfile only edits the file; if you keep it, a handler must also run \"sysctl -p\". Also check the file for lines the old task already piled up. Approving on changed=0 is the tempting mistake; tagging it away hides the same bug.|||changed_when chỉ đổi điều Ansible báo cáo, không đổi việc lệnh làm: tệp dài thêm sau mỗi lượt. Dùng ansible.posix.sysctl (name: vm.swappiness, value: \"10\", sysctl_set: true), thuộc collection (bộ module cài thêm) ansible.posix: nó ghi khoá vào tệp mà không thêm dòng trùng, nạp lại tệp, và nhờ sysctl_set còn kiểm rồi đặt giá trị trong nhân (kernel) đang chạy. ansible.builtin.lineinfile chỉ sửa tệp; nếu giữ nó thì phải thêm handler chạy \"sysctl -p\". Nhớ xem lại tệp để dọn các dòng task cũ đã nối chồng. Duyệt vì thấy changed=0 là lỗi dễ mắc; gắn tag cho qua thì vẫn giấu đúng lỗi đó."
+            "explanation": "Changed_when only changes what Ansible reports, not what the command does: the file grows on every run. Use ansible.posix.sysctl (name: vm.swappiness, value: \"10\", sysctl_set: true), from the ansible.posix collection: it writes the key to the file without adding a duplicate line, reloads the file, and with sysctl_set also checks and sets the value in the running kernel. ansible.builtin.lineinfile only edits the file; if you keep it, a handler must also run \"sysctl -p\". Also check the file for lines the old task already piled up. Approving on changed=0 is the tempting mistake; tagging it away hides the same bug.|||Changed_when chỉ đổi điều Ansible báo cáo, không đổi việc lệnh làm: tệp dài thêm sau mỗi lượt. Dùng ansible.posix.sysctl (name: vm.swappiness, value: \"10\", sysctl_set: true), thuộc collection (bộ module cài thêm) ansible.posix: nó ghi khoá vào tệp mà không thêm dòng trùng, nạp lại tệp, và nhờ sysctl_set còn kiểm rồi đặt giá trị trong nhân (kernel) đang chạy. ansible.builtin.lineinfile chỉ sửa tệp; nếu giữ nó thì phải thêm handler chạy \"sysctl -p\". Nhớ xem lại tệp để dọn các dòng task cũ đã nối chồng. Duyệt vì thấy changed=0 là lỗi dễ mắc; gắn tag cho qua thì vẫn giấu đúng lỗi đó."
           }
         ]
       },

@@ -686,7 +686,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The zone_name must not be the production domain."
   }
 }
@@ -749,10 +749,6 @@ terraform plan -var-file=dev.tfvars -var zone_name="$LAB_ZONE"</code></pre>
 <li>Prefer short-lived credentials (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">lesson 11.2</a>).</li>
 <li>Treat a pull request from a stranger as untrusted code: never plan it with prod secrets.</li>
 </ul>
-
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>Today the secrets live in an <code>.env</code> file on the VPS and deployment is a script run by hand. With one VPS and one environment that is still enough; there is no need for Terraform variables for things that never change. But on 10/10/2026, tests run on a personal machine with the <em>real</em> R2 keys left junk in the production bucket (98 files cleaned by hand), and the fix was a storage "sandbox" outside production. The lesson is of the same family: <em>each environment's values must travel with that environment, and a machine must be able to check it</em>. When you create dev and prod buckets with Terraform, a <code>precondition</code> like the one in the bucket example stops a mismatched name. It does <strong>not</strong> stop an application from reading the wrong key out of <code>.env</code>.</p></div>
-<p>Variables and tfvars are worth it when there are two or more environments, other people run the configuration, or the same value repeats in several places. A value that never changes belongs in <code>locals</code>: every variable is one more thing someone can fill in wrongly.</p>
 
 <h3>How teams do it at work</h3>
 <ul>
@@ -1489,7 +1485,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The zone_name must not be the production domain."
   }
 }
@@ -1552,10 +1548,6 @@ terraform plan -var-file=dev.tfvars -var zone_name="$LAB_ZONE"</code></pre>
 <li>Ưu tiên thông tin xác thực ngắn hạn (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">bài 11.2</a>).</li>
 <li>Coi pull request từ người lạ là mã không tin được: đừng chạy plan của nó với bí mật prod.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>Hiện bí mật nằm trong tệp <code>.env</code> trên VPS, triển khai bằng script chạy tay. Với một VPS, một môi trường, cách đó vẫn đủ; chưa cần biến Terraform cho những thứ không đổi. Nhưng ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 <em>thật</em> đã để rác trên bucket production (phải dọn tay 98 tệp), và cách sửa là "hộp cát" lưu trữ khi không phải production. Bài học cùng họ: <em>giá trị của môi trường nào phải đi với môi trường đó, và máy phải kiểm được</em>. Khi bạn dùng Terraform tạo bucket cho dev và prod, một <code>precondition</code> như ở ví dụ bucket chặn được việc ghép nhầm tên. Nó <strong>không</strong> chặn được ứng dụng đọc nhầm khoá trong <code>.env</code>.</p></div>
-<p>Đáng tách biến và tfvars khi: có từ hai môi trường, hoặc người khác cũng chạy cấu hình, hoặc cùng một giá trị lặp ở nhiều chỗ. Giá trị không bao giờ đổi thì để trong <code>locals</code> cho gọn: mỗi biến là thêm một thứ người ta có thể điền sai.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2410,7 +2402,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -2453,12 +2445,9 @@ export TF_VAR_zone_id="..."
 export LAB_ZONE="ten-mien-thu-cua-ban"   # replace with the domain of your TEST zone
 terraform init
 terraform plan -var-file=lab.tfvars -var zone_name="$LAB_ZONE"</code></pre>
-<p>Do not skip the <code>export LAB_ZONE</code> line. <code>-var</code> on the command line overrides <code>zone_name</code> from <code>lab.tfvars</code>; if <code>LAB_ZONE</code> is unset, Terraform receives an empty string, and an empty string still passes <code>validation</code> because it differs from <code>cuongthai.com</code>.</p>
+<p>Do not skip the <code>export LAB_ZONE</code> line. <code>-var</code> on the command line overrides <code>zone_name</code> from <code>lab.tfvars</code>; if <code>LAB_ZONE</code> is unset, Terraform receives an empty string, and an empty string still passes <code>validation</code> because it differs from <code>LabFlow</code>.</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Cloudflare or hcloud provider and no account; the files only passed <code>terraform fmt -check</code>) — on your machine you should see:</strong> a plan to add two <code>cloudflare_dns_record.this["…"]</code> and one <code>hcloud_firewall.web</code> with three <code>rule</code> blocks. If you do not use Hetzner, delete <code>firewall.tf</code>, the <code>hcloud</code> parts of <code>versions.tf</code> and the <code>inbound_rules</code> value. <strong>Done when:</strong> the record addresses in the plan carry the keys <code>web_a</code> and <code>ssh_a</code>. No apply needed.</p></div>
 <p>If the zone already holds hand-made records, do not apply configuration with the same names: Terraform does not know the old records are its own. Import them (bring existing objects into state) first, covered in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-1-import">lesson 6.1</a>.</p>
-
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com runs behind Cloudflare on one VPS and is deployed by a script run by hand. A few DNS records that rarely change are fine to edit in the dashboard. <code>for_each</code> pays off when there are many records of the same shape, when dev and prod need identical sets, or when every DNS change should go through a pull request with a plan. <code>dynamic</code> is hardly needed for one machine: three firewall rules written out are easier to read.</p></div>
 
 <h3>How it is done at work</h3>
 <ul>
@@ -3318,7 +3307,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -3361,12 +3350,9 @@ export TF_VAR_zone_id="..."
 export LAB_ZONE="ten-mien-thu-cua-ban"   # thay bằng tên miền của zone THỬ
 terraform init
 terraform plan -var-file=lab.tfvars -var zone_name="$LAB_ZONE"</code></pre>
-<p>Đừng bỏ dòng <code>export LAB_ZONE</code>. <code>-var</code> trên dòng lệnh đè giá trị <code>zone_name</code> trong <code>lab.tfvars</code>; nếu <code>LAB_ZONE</code> chưa đặt, Terraform nhận chuỗi rỗng, và chuỗi rỗng vẫn qua <code>validation</code> vì nó khác <code>cuongthai.com</code>.</p>
+<p>Đừng bỏ dòng <code>export LAB_ZONE</code>. <code>-var</code> trên dòng lệnh đè giá trị <code>zone_name</code> trong <code>lab.tfvars</code>; nếu <code>LAB_ZONE</code> chưa đặt, Terraform nhận chuỗi rỗng, và chuỗi rỗng vẫn qua <code>validation</code> vì nó khác <code>LabFlow</code>.</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không tải được provider Cloudflare, hcloud và không có tài khoản; các tệp chỉ qua <code>terraform fmt -check</code>) — trên máy bạn, cần thấy:</strong> plan định thêm hai <code>cloudflare_dns_record.this["…"]</code> và một <code>hcloud_firewall.web</code> có ba khối <code>rule</code>. Không dùng Hetzner thì xoá <code>firewall.tf</code>, phần <code>hcloud</code> trong <code>versions.tf</code> và biến <code>inbound_rules</code> trong tệp giá trị. <strong>Đạt khi:</strong> địa chỉ các bản ghi trong plan mang đúng khoá <code>web_a</code>, <code>ssh_a</code>. Không cần apply.</p></div>
 <p>Zone đang có sẵn bản ghi tạo tay thì đừng apply cấu hình trùng tên: Terraform không biết bản ghi cũ là của nó. Phải import (đưa vật có sẵn vào state) trước, học ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-1-import">bài 6.1</a>.</p>
-
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com chạy sau Cloudflare trên một VPS, triển khai bằng script chạy tay. Vài bản ghi DNS ít khi đổi thì sửa trên dashboard (trang quản trị) vẫn đủ. <code>for_each</code> đáng dùng khi: nhiều bản ghi cùng khuôn, cần bộ y hệt cho dev và prod, hoặc muốn mỗi thay đổi DNS đi qua pull request có plan. <code>dynamic</code> thì với một máy gần như chưa cần: ba luật tường lửa viết thẳng ra dễ đọc hơn.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -4105,8 +4091,8 @@ resource "cloudflare_r2_bucket_cors" "media" {
 <p><strong>Amazon S3, us-east-1, 28 February 2017.</strong> According to AWS's official summary, one input to a command was entered incorrectly and more servers were removed than intended. They included servers of the <em>index</em> subsystem (object location information) and the <em>placement</em> subsystem (allocating new storage); placement needs a working index. Both had to be restarted, which took longer than expected. AWS's service status dashboard also could not be updated for a while because its admin console depended on S3 itself. This was not a Terraform incident. Lesson: a dependency nobody drew shows up only when everything is already down. The tool that reports your outages must not depend on the thing it reports on.</p>
 <p><strong>The attacker's view.</strong> <code>local-exec</code> runs shell commands on the applying machine, often a CI runner (the machine running your pipeline) holding cloud tokens. A pull request that "adds a cleanup provisioner" can send that token elsewhere. Defence: review every provisioner like code running with admin rights; never apply unreviewed branches; give CI tokens only the rights needed (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">lesson 11.2</a> will cover this).</p>
 
-<h3>cuongthai.com: when it pays off and when not yet</h3>
-<p>Today cuongthai.com's deploy order lives in a manually run script with a fixed sequence, so the dependency graph lives in the script author's head. There is a real lesson: on 3 July 2026 two automatic deploys raced and the feed returned error 500 because the database schema lagged behind the new Docker image.</p>
+<h3>Before applying a dependency graph</h3>
+<p>For a new service, draw the dependency graph before writing the resources. Which objects need the address of another object?</p>
 <ul>
 <li>Terraform's graph orders things <em>inside one apply</em>, among what Terraform manages.</li>
 <li>It does <em>not</em> stop two people applying at once. That needs state locking (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a> will cover it).</li>
@@ -4839,8 +4825,8 @@ resource "cloudflare_r2_bucket_cors" "media" {
 <p><strong>Amazon S3, vùng us-east-1, 28/02/2017.</strong> Theo bản tóm tắt chính thức của AWS, một đầu vào của lệnh bị gõ sai nên nhiều máy chủ bị gỡ hơn dự định. Trong đó có máy của hệ <em>index</em> (giữ thông tin vị trí đối tượng) và hệ <em>placement</em> (cấp chỗ lưu mới); placement cần index chạy đúng thì mới chạy được. Cả hai phải khởi động lại, lâu hơn dự kiến. Bảng trạng thái dịch vụ của AWS cũng không cập nhật được một thời gian vì trang quản trị của nó phụ thuộc chính S3. Đây không phải sự cố Terraform. Bài học cho chủ đề này: phụ thuộc không được vẽ ra thì chỉ lộ khi mọi thứ đã sập. Công cụ báo sự cố của bạn đừng phụ thuộc vào thứ nó cần báo.</p>
 <p><strong>Góc kẻ xấu.</strong> <code>local-exec</code> chạy lệnh shell trên máy apply, thường là runner CI (máy chạy pipeline) đang giữ token cloud. Một pull request "thêm provisioner dọn dẹp" có thể gửi token đó đi nơi khác. Cách phòng: review mọi provisioner như review mã chạy bằng quyền quản trị; không apply mã từ nhánh chưa duyệt; token trong CI chỉ đủ quyền (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">bài 11.2</a> sẽ học).</p>
 
-<h3>cuongthai.com: khi nào đáng, khi nào chưa</h3>
-<p>Hiện thứ tự deploy của cuongthai.com nằm trong một script chạy tay với trình tự cố định, tức đồ thị phụ thuộc nằm trong đầu người viết script. Từng có bài học thật: ngày 03/07/2026 hai quy trình deploy tự chạy đua nhau làm feed trả lỗi 500 vì schema (cấu trúc bảng) cơ sở dữ liệu đi sau ảnh Docker mới.</p>
+<h3>Trước khi áp dụng đồ thị phụ thuộc</h3>
+<p>Với dịch vụ mới, vẽ đồ thị phụ thuộc trước khi viết tài nguyên. Đối tượng nào cần địa chỉ của đối tượng khác?</p>
 <ul>
 <li>Đồ thị Terraform giúp thứ tự <em>bên trong một lần apply</em>, giữa những thứ Terraform quản.</li>
 <li>Nó <em>không</em> ngăn hai người apply cùng lúc. Việc đó cần khoá state (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a> sẽ học).</li>
@@ -5674,11 +5660,6 @@ resource "hcloud_server" "db" {
 <div class="lz-layer"><span class="lz-k">Tested backup</span><span class="lz-v">The only layer that gives the data back</span></div>
 </div>
 
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com runs Docker Compose on one VPS, PostgreSQL lives on that same machine, images and video are on R2. Today "do not delete the wrong thing" rests on habit and hand-run scripts. These three rules only affect what <em>Terraform manages</em>: if the R2 bucket and DNS records move into Terraform later, <code>prevent_destroy</code> on the bucket is worth it. It cannot protect a Docker volume (<code>docker compose down -v</code> removes named volumes without asking Terraform).</p>
-<p>Two real events show the boundary. On 10 October 2026, running tests on a personal machine with real R2 keys left test junk in the production bucket, 98 files cleaned up by hand: <code>prevent_destroy</code> is irrelevant, because it protects <em>the bucket</em>, not its contents; the fix was a storage sandbox outside production. On 18 August 2026, build, push and swap were all green and then the backend restarted endlessly, with the API returning 502 for about seven minutes: much like the "switch before healthy" scenario. The shared lesson is to check the new copy <em>before</em> dropping the old one.</p>
-<p><strong>When you do not need it yet:</strong> a single VPS that is rarely replaced has almost no use for <code>create_before_destroy</code>; running two copies side by side means paying for a second machine and having something that redirects.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Data resources carry <code>prevent_destroy</code> plus platform protection, and often live in a state separate from frequently changing parts.</li>
@@ -6485,11 +6466,6 @@ resource "hcloud_server" "db" {
 <div class="lz-layer"><span class="lz-k">Sao lưu đã phục hồi thử</span><span class="lz-v">Lớp duy nhất trả lại dữ liệu</span></div>
 </div>
 
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com chạy Docker Compose trên một VPS, PostgreSQL nằm trên chính máy đó, ảnh và video ở R2. Hôm nay việc "đừng xoá nhầm" dựa vào thói quen và script tay. Ba quy tắc này chỉ có tác dụng với thứ <em>Terraform quản</em>: nếu sau này đưa bucket R2 và bản ghi DNS vào Terraform, đặt <code>prevent_destroy</code> cho bucket là đáng. Nó không che được volume Docker (<code>docker compose down -v</code> xoá volume có tên mà chẳng hỏi Terraform).</p>
-<p>Hai chuyện thật cho thấy ranh giới. Ngày 10/10/2026, chạy test ở máy cá nhân bằng khoá R2 thật làm rác test nằm trên bucket production, phải dọn tay 98 tệp: <code>prevent_destroy</code> không liên quan, vì nó bảo vệ <em>cái bucket</em> chứ không bảo vệ nội dung; cách sửa đã làm là hộp cát lưu trữ cho môi trường không phải production. Ngày 18/08/2026, build, đẩy, tráo đều xanh rồi backend khởi động lại vô tận, API trả 502 khoảng bảy phút: giống kịch bản "chuyển trước khi khoẻ". Bài học chung là phải có phép kiểm bản mới <em>trước khi</em> bỏ bản cũ.</p>
-<p><strong>Khi nào chưa cần:</strong> một VPS không thay mới thường xuyên thì <code>create_before_destroy</code> gần như không có chỗ dùng; muốn có hai bản song song bạn phải trả tiền cho máy thứ hai và có thứ chuyển hướng.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Tài nguyên giữ dữ liệu có <code>prevent_destroy</code> cộng chốt của nền tảng, và thường ở state riêng với phần hay đổi.</li>
@@ -6926,7 +6902,7 @@ Plan: 0 to add, 1 to change, 0 to destroy.</div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">app needs seed, db, media</div><div class="lz-nsub">Two edges from references, one from depends_on. app → db is not printed because seed already implies it.</div></div></div>
 <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">record needs app</div><div class="lz-nsub">Do not publish a name before something answers.</div></div></div>
 </div>
-<div class="note-ct"><p>cuongthai.com hit exactly this kind of ordering bug without using Terraform: on 03/07/2026 two deploy processes triggered by a push to <code>main</code> raced each other, and the feed returned error 500 because the database schema (table structure) lagged behind the new Docker image. The fix was to remove deploy-on-push and deploy only with a hand-run script with a fixed order. The Terraform graph keeps order <em>inside one apply</em>; it does not stop two runs from overlapping (that is the job of state locking, <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>).</p></div>
+<p>The graph orders resources inside one apply. Two simultaneous applies still need a shared state lock. <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a></p>
 
 <h3>PR 3 — typed variables, two environments, the secret moves out</h3>
 <p>Dev uses the domain <code>dev.clb.example</code>, runs one copy and has no SSH. These two value files are <em>data given by the task</em>. <code>env/prod.tfvars</code>:</p>
@@ -7284,10 +7260,6 @@ Plan: 0 to add, 0 to change, 7 to destroy.
 <li>Test scripts like <code>thu.mjs</code> run automatically on each PR. Dedicated tools (<code>terraform test</code> from 1.6, policy on plans) come in chapter 10.</li>
 <li>The attacker’s view: whoever can edit the code can also edit the tester and remove a guard in the same PR. The guardrail folder needs a mandatory owner review.</li>
 </ul>
-
-<h3>What about cuongthai.com, and when you do not need this</h3>
-<div class="note-ct"><p>cuongthai.com is one VPS running Docker Compose behind Cloudflare, deployed by a hand-run script, with secrets in a <code>.env</code> file on the VPS. What this chapter can replace is what surrounds the machine: DNS records and R2 buckets written from one map, with validation and destroy guards. It does not replace pulling images and swapping containers, does not back up PostgreSQL, and does not keep secrets better than <code>.env</code> if the state is unprotected.</p></div>
-<p>One environment and a few records that barely change: the dashboard plus a notes file is still enough. It is worth it when there is a second environment, a second person allowed to edit, or you need to rebuild without relying on memory.</p>
 
 <h3>The interviewer will ask</h3>
 <p><strong>1. (Intern/fresher) “The first apply fails, the second succeeds. Is that a problem?”</strong><br>Sample answer: “Yes. Usually a dependency is missing. The second run passes because the needed part was created in the first. A fresh build will fail again. I look for what the failed resource needs but never declared.” <em>Follow-up:</em> “Why can’t Terraform know?” — it sees only references in code, not which file the program inside a command reads. <em>Common mistake:</em> proposing an “apply until green” loop in CI.</p>
@@ -7713,7 +7685,7 @@ resource "cloudflare_r2_bucket" "photos" {
   type = string # your TEST zone
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at a production zone."
   }
 }
@@ -8207,7 +8179,7 @@ Plan: 0 to add, 1 to change, 0 to destroy.</div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">app cần seed, db, media</div><div class="lz-nsub">Hai cạnh từ tham chiếu, một từ depends_on. Cạnh app → db không in riêng vì đã suy ra qua seed.</div></div></div>
 <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">record cần app</div><div class="lz-nsub">Đừng công bố tên khi chưa có gì trả lời.</div></div></div>
 </div>
-<div class="note-ct"><p>cuongthai.com từng gặp đúng loại lỗi thứ tự này, dù không dùng Terraform: ngày 03/07/2026, hai quy trình deploy tự chạy khi push lên <code>main</code> đua nhau, và feed trả lỗi 500 vì schema (cấu trúc bảng) của cơ sở dữ liệu đi sau ảnh Docker mới. Cách sửa là bỏ deploy-khi-push, chỉ deploy bằng một script chạy tay với trình tự cố định. Đồ thị Terraform giữ thứ tự <em>trong một lượt apply</em>; nó không ngăn hai lượt chạy chồng nhau (đó là việc của khoá state, <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>).</p></div>
+<p>Đồ thị sắp thứ tự tài nguyên trong một lượt apply. Hai lượt apply đồng thời vẫn cần khoá state chung. <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a></p>
 
 <h3>PR 3 — biến có kiểu, hai môi trường, bí mật ra ngoài</h3>
 <p>Dev dùng tên miền <code>dev.clb.example</code>, chạy một bản, không có SSH. Hai tệp giá trị dưới đây là <em>dữ liệu đề cho</em>. <code>env/prod.tfvars</code>:</p>
@@ -8565,10 +8537,6 @@ Plan: 0 to add, 0 to change, 7 to destroy.
 <li>Các kịch bản kiểm như <code>thu.mjs</code> chạy tự động trên mỗi PR. Công cụ chuyên dụng (<code>terraform test</code> từ bản 1.6, policy trên plan) học ở chương 10.</li>
 <li>Góc kẻ xấu: ai sửa được mã cũng sửa được trình thử và gỡ được chốt trong cùng PR. Thư mục chốt chặn cần người sở hữu bắt buộc duyệt.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<div class="note-ct"><p>cuongthai.com là một VPS chạy Docker Compose sau Cloudflare, deploy bằng script chạy tay, bí mật nằm trong tệp <code>.env</code> trên VPS. Phần chương này thay được là thứ quanh máy: bản ghi DNS và bucket R2 viết từ một map, có luật kiểm và chốt xoá. Nó không thay trình tự kéo ảnh và tráo container, không sao lưu PostgreSQL, và không giữ bí mật tốt hơn <code>.env</code> nếu state không được bảo vệ.</p></div>
-<p>Một môi trường, vài bản ghi gần như không đổi: bảng điều khiển cộng một tệp ghi chú vẫn đủ. Đáng làm khi có môi trường thứ hai, người thứ hai được sửa, hoặc bạn cần dựng lại mà không dựa vào trí nhớ.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "Apply lần đầu lỗi, lần hai thành công. Có sao không?"</strong><br>Trả lời mẫu: "Có. Thường là thiếu một phụ thuộc. Lần hai đạt vì phần cần có đã được tạo ở lần một. Dựng mới sẽ lỗi lại. Em tìm xem tài nguyên hỏng cần gì mà không khai." <em>Đào sâu:</em> "Vì sao Terraform không tự biết?" — nó chỉ thấy tham chiếu trong mã, không thấy chương trình trong lệnh đọc tệp nào. <em>Lỗi hay gặp:</em> đề xuất thêm vòng lặp "apply tới khi xanh" trong CI.</p>
@@ -8994,7 +8962,7 @@ resource "cloudflare_r2_bucket" "photos" {
   type = string # zone THỬ của bạn
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at a production zone."
   }
 }
@@ -9156,7 +9124,7 @@ terraform plan -var-file=lab.tfvars -out=tfplan</code></pre>
 <div class="lz-step"><span class="lz-k">3.5</span><span class="lz-t">Prove it</span><span class="lz-d">Build from empty state in one apply, and show that dangerous changes are refused.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — answering from the intention of the change.</strong> "I only removed one item", "it is only paused", "I told it to ignore that field": Terraform does not read intentions. It compares addresses and values, under the rules written in the code at that moment. Work through the plan address by address before you choose.</p></div>
-<div class="callout warn"><p><strong>In a real project.</strong> As an intern you may be handed a repository someone else wrote and asked to add or remove one entry: read the summary line and every destroy or replacement before asking for review. For cuongthai.com (one VPS, Docker Compose, a deploy script run by hand), a few rarely changed records can stay manual; these features pay off with a second environment, a second person editing, or a need to rebuild without relying on memory.</p></div>
+<div class="callout warn"><p><strong>In a real project.</strong> As an intern you may be handed a repository someone else wrote and asked to add or remove one entry: read the summary line and every destroy or replacement before asking for review.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/values/variables" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — input variables</span><span class="lc-sub">Types, validation, sensitive values and the order in which sources override each other.</span></span>
@@ -9189,7 +9157,7 @@ terraform plan -var-file=lab.tfvars -out=tfplan</code></pre>
 <div class="lz-step"><span class="lz-k">3.5</span><span class="lz-t">Chứng minh</span><span class="lz-d">Dựng từ state rỗng trong một lượt apply (làm thật), và cho thấy thay đổi nguy hiểm bị từ chối.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — trả lời theo ý định của người sửa.</strong> "Tôi chỉ bỏ một mục", "chỉ tạm ngưng thôi", "tôi bảo nó lờ trường đó rồi": Terraform không đọc được ý định. Nó so địa chỉ và giá trị, theo đúng luật đang viết trong mã lúc đó. Hãy lần plan theo từng địa chỉ rồi mới chọn.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Khi thực tập, bạn có thể nhận một repo (kho mã) người khác viết và được giao thêm hay bớt một mục: đọc dòng tổng và mọi chỗ xoá, thay mới trước khi nhờ người review (soát). Với cuongthai.com (một VPS, Docker Compose, script deploy chạy tay), vài bản ghi hiếm đổi vẫn sửa tay được; các tính năng này đáng công khi có môi trường thứ hai, người thứ hai cùng sửa, hoặc cần dựng lại mà không dựa vào trí nhớ.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Khi thực tập, bạn có thể nhận một repo (kho mã) người khác viết và được giao thêm hay bớt một mục: đọc dòng tổng và mọi chỗ xoá, thay mới trước khi nhờ người review (soát).</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/values/variables" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — biến đầu vào</span><span class="lc-sub">Kiểu, validation, giá trị nhạy cảm và thứ tự các nguồn đè lên nhau.</span></span>
@@ -9237,7 +9205,7 @@ terraform plan -var-file=lab.tfvars -out=tfplan</code></pre>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "count identifies instances by position. [1] turns from shop into docs and [2] from docs into status; both are replaced because triggers_replace changed. [3] is out of range and destroyed. [0] is untouched. \"1 to destroy\" is what you intended, and what for_each would give. \"2 to change\" would be right only if the changed field could be updated in place.|||count nhận diện từng bản theo vị trí. [1] từ shop thành docs, [2] từ docs thành status; cả hai bị thay mới vì triggers_replace đổi. [3] nằm ngoài danh sách nên bị xoá. [0] không bị đụng. \"1 to destroy\" là điều bạn muốn, và là điều for_each sẽ cho. \"2 to change\" chỉ đúng khi trường bị đổi sửa tại chỗ được."
+            "explanation": "Count identifies instances by position. [1] turns from shop into docs and [2] from docs into status; both are replaced because triggers_replace changed. [3] is out of range and destroyed. [0] is untouched. \"1 to destroy\" is what you intended, and what for_each would give. \"2 to change\" would be right only if the changed field could be updated in place.|||Count nhận diện từng bản theo vị trí. [1] từ shop thành docs, [2] từ docs thành status; cả hai bị thay mới vì triggers_replace đổi. [3] nằm ngoài danh sách nên bị xoá. [0] không bị đụng. \"1 to destroy\" là điều bạn muốn, và là điều for_each sẽ cho. \"2 to change\" chỉ đúng khi trường bị đổi sửa tại chỗ được."
           },
           {
             "question": "Records web, api and ssh were applied, with var.maintenance = false:\n\nresource \"terraform_data\" \"record\" {\n  for_each = { for k, r in var.records : k => r if r.enabled }\n  input    = each.value.host\n}\n\nresource \"terraform_data\" \"banner\" {\n  count = var.maintenance ? 1 : 0\n  input = \"maintenance-page\"\n}\n\nOne pull request does three things: it renames the key web to site and adds a matching moved block; it sets enabled = false on api \"to pause it for a while\"; and it sets maintenance to true. Values are otherwise unchanged. What is the summary line?|||Ba bản ghi web, api, ssh đã được apply, lúc đó var.maintenance = false:\n\nresource \"terraform_data\" \"record\" {\n  for_each = { for k, r in var.records : k => r if r.enabled }\n  input    = each.value.host\n}\n\nresource \"terraform_data\" \"banner\" {\n  count = var.maintenance ? 1 : 0\n  input = \"maintenance-page\"\n}\n\nMột pull request làm ba việc: đổi khoá web thành site và thêm khối moved (đã chuyển địa chỉ) tương ứng; đặt enabled = false cho api để \"tạm ngưng một thời gian\"; và đổi maintenance thành true. Ngoài ra không đổi giá trị nào. Dòng tổng là gì?",
@@ -9273,7 +9241,7 @@ terraform plan -var-file=lab.tfvars -out=tfplan</code></pre>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "replace_triggered_by on the whole resource fires on any change to server, an in-place one included, so agent is replaced. dns reads only server.id, which stays the same, so it does not appear. depends_on in monitor only sets the order. The \"dns ~\" answer is tempting because dns refers to server, but what matters is whether the value it reads changes.|||replace_triggered_by trỏ vào cả tài nguyên thì mọi thay đổi của server, kể cả sửa tại chỗ, đều kích hoạt: agent bị thay mới. dns chỉ đọc server.id, mà id không đổi, nên không xuất hiện. depends_on của monitor chỉ xếp thứ tự. Đáp án \"dns ~\" dễ chọn vì dns có nhắc tới server, nhưng điều quyết định là giá trị nó đọc có đổi hay không."
+            "explanation": "Replace_triggered_by on the whole resource fires on any change to server, an in-place one included, so agent is replaced. dns reads only server.id, which stays the same, so it does not appear. depends_on in monitor only sets the order. The \"dns ~\" answer is tempting because dns refers to server, but what matters is whether the value it reads changes.|||Replace_triggered_by trỏ vào cả tài nguyên thì mọi thay đổi của server, kể cả sửa tại chỗ, đều kích hoạt: agent bị thay mới. dns chỉ đọc server.id, mà id không đổi, nên không xuất hiện. depends_on của monitor chỉ xếp thứ tự. Đáp án \"dns ~\" dễ chọn vì dns có nhắc tới server, nhưng điều quyết định là giá trị nó đọc có đổi hay không."
           },
           {
             "question": "var.buckets is [\"avatars\", \"invoices\", \"logs\"] and this is applied:\n\nresource \"terraform_data\" \"bucket\" {\n  for_each = var.buckets   # set(string)\n  input    = each.key\n  lifecycle {\n    prevent_destroy = true\n  }\n}\n\nA pull request removes only \"logs\" from the set. The resource block stays as it is. What does \"terraform plan\" do?|||var.buckets là [\"avatars\", \"invoices\", \"logs\"] và cấu hình sau đã apply:\n\nresource \"terraform_data\" \"bucket\" {\n  for_each = var.buckets   # set(string)\n  input    = each.key\n  lifecycle {\n    prevent_destroy = true\n  }\n}\n\nMột pull request chỉ bỏ \"logs\" khỏi set (tập hợp), khối resource giữ nguyên. \"terraform plan\" làm gì?",
@@ -9297,7 +9265,7 @@ terraform plan -var-file=lab.tfvars -out=tfplan</code></pre>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "triggers_replace changes, so api must be replaced, and create_before_destroy gives +/-. ignore_changes only applies when updating an existing object; a new object is built from the values in code, so replicas becomes 6. \"Stays at 2\" is the tempting answer. In real life, check that the number written in code is still sensible before any replacement. +/- alone does not promise zero downtime either.|||triggers_replace đổi nên api phải thay mới, và create_before_destroy (tạo trước, xoá sau) cho ra +/-. ignore_changes (bỏ qua thay đổi) chỉ áp dụng khi sửa một vật đang có; vật mới được dựng từ giá trị trong mã, nên replicas thành 6. \"Vẫn là 2\" là đáp án dễ chọn nhất. Ngoài đời, trước mọi lần thay mới hãy kiểm con số viết trong mã còn hợp lý không. Có +/- cũng chưa bảo đảm người dùng không bị gián đoạn."
+            "explanation": "Triggers_replace changes, so api must be replaced, and create_before_destroy gives +/-. ignore_changes only applies when updating an existing object; a new object is built from the values in code, so replicas becomes 6. \"Stays at 2\" is the tempting answer. In real life, check that the number written in code is still sensible before any replacement. +/- alone does not promise zero downtime either.|||Triggers_replace đổi nên api phải thay mới, và create_before_destroy (tạo trước, xoá sau) cho ra +/-. ignore_changes (bỏ qua thay đổi) chỉ áp dụng khi sửa một vật đang có; vật mới được dựng từ giá trị trong mã, nên replicas thành 6. \"Vẫn là 2\" là đáp án dễ chọn nhất. Ngoài đời, trước mọi lần thay mới hãy kiểm con số viết trong mã còn hợp lý không. Có +/- cũng chưa bảo đảm người dùng không bị gián đoạn."
           }
         ]
       },

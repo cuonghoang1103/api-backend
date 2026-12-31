@@ -472,10 +472,6 @@ docker compose exec jenkins ls /var/jenkins_home/plugins</code></pre>
 <li><strong>What if two <code>parallel</code> stages write the same file in one workspace?</strong> They trample each other. Two GitHub jobs cannot, because they are on two machines.</li>
 </ul>
 
-<h3>cuongthai.com: when Jenkins is not needed yet</h3>
-<p>cuongthai.com is one VPS running Docker Compose. GitHub Actions only runs lint and typecheck, images are built on a home machine, and deployment is a script run by hand. Moving to Jenkins now would add a server to patch, back up and watch for disk space, with no team that needs to share it. Staying put is reasonable.</p>
-<p>Jenkins is worth considering when a client requires it, code may not leave the internal network, builds need special machines, or many teams need one shared, company-run place. The "old workspace" lesson does apply right away: a home build machine also keeps state between builds. cuongthai.com once served a half-finished build missing a route (2 July 2026) and added a post-deploy check as a result; that incident had nothing to do with Jenkins, but it shows that "the build finished" is not enough to trust.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>The <code>Jenkinsfile</code> lives in the repository and is reviewed like code. Long commands live in scripts; the pipeline file only calls them.</li>
@@ -1038,10 +1034,6 @@ docker compose exec jenkins ls /var/jenkins_home/plugins</code></pre>
 <li><strong>Nếu lỗi "No such DSL method"?</strong> Jenkins không biết tên bước đó. Thường là thiếu plugin hoặc thiếu shared library, đôi khi chỉ là gõ sai tên.</li>
 <li><strong>Nếu hai stage cùng ghi một tệp khi chạy <code>parallel</code> trong một workspace?</strong> Chúng giẫm lên nhau. Bên GitHub hai job không thể làm thế vì ở hai máy.</li>
 </ul>
-
-<h3>cuongthai.com: khi nào chưa cần Jenkins</h3>
-<p>cuongthai.com là một VPS chạy Docker Compose. GitHub Actions chỉ chạy lint (soát lỗi viết mã) và typecheck (kiểm kiểu), ảnh được dựng ở máy nhà, và deploy bằng script chạy tay. Chuyển sang Jenkins lúc này nghĩa là thêm một máy chủ phải vá, sao lưu và canh đĩa, trong khi chưa có đội nào cần dùng chung nó. Giữ nguyên là hợp lý.</p>
-<p>Jenkins đáng cân nhắc khi: khách hàng yêu cầu, mã không được rời mạng nội bộ, cần build trên máy đặc biệt, hoặc nhiều đội cần một chỗ chạy chung do công ty tự quản. Bài học "workspace cũ" thì áp được ngay: máy nhà dựng ảnh cũng là một máy giữ lại trạng thái giữa các lần build. cuongthai.com từng chạy một bản build dở thiếu route (02/07/2026) và từ đó có cửa kiểm sau deploy; sự cố đó không phải do Jenkins, nhưng nhắc rằng "dựng xong" chưa đủ để tin.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -1651,10 +1643,6 @@ chay('C: agent none, input đặt ở mức stage', 1, [
 </ul>
 <p>A real incident shows why CI machines are targets: according to <strong>Codecov's 2021</strong> official notice, the Bash Uploader script that many pipelines downloaded and ran had been altered to send CI environment variables, secrets included, elsewhere. Customers had to rotate all CI secrets. Lesson: separate agents by trust level, give secrets only to the stage that needs them, and do not run downloaded scripts unchecked. Isolating untrusted builds comes in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">lesson 3.3</a>.</p>
 
-<h3>cuongthai.com: does one VPS need a controller and agents</h3>
-<p>cuongthai.com already does one idea of this lesson by hand. Building images on the VPS that serves the site once got a build killed by the operating system for running out of RAM (exit 137) during parallel builds, and the build cache once swelled on the same disk as PostgreSQL. Images are now built on a home machine and the VPS only pulls and swaps. In Jenkins words: the machine holding what matters takes no build work, and a build machine's "slot count" must fit its RAM.</p>
-<p>That does not yet justify running Jenkins: one person, one build machine, one hand-run script. A controller with agents pays off when many teams and many kinds of machine (Linux, Windows, machines inside a client's network) need an orderly queue and permissions.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>The built-in node has 0 executors. Every build runs on an agent.</li>
@@ -2239,10 +2227,6 @@ chay('C: agent none, input đặt ở mức stage', 1, [
 </ul>
 <p>Sự cố thật cho thấy vì sao máy chạy CI là mục tiêu: theo thông báo chính thức của <strong>Codecov năm 2021</strong>, script Bash Uploader mà nhiều pipeline tải về chạy đã bị sửa để gửi biến môi trường của CI, trong đó có bí mật, ra ngoài. Khách hàng phải đổi toàn bộ bí mật CI. Bài học: tách agent theo mức tin cậy, chỉ đưa bí mật vào đúng stage cần, và đừng chạy script tải từ mạng mà không kiểm. Cô lập build không tin cậy sẽ học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">bài 3.3</a>.</p>
 
-<h3>cuongthai.com: một VPS thì có cần controller và agent không</h3>
-<p>cuongthai.com đã làm tay đúng một ý của bài này. Build ảnh ngay trên VPS đang phục vụ web từng bị hệ điều hành giết vì hết RAM (exit 137) khi build song song, và cache build từng phình trên chính đĩa chứa PostgreSQL. Nay ảnh được build ở máy nhà, VPS chỉ kéo về và tráo. Nói bằng chữ của Jenkins: máy giữ thứ quan trọng không nhận việc build, và "số suất" của máy build phải hợp với RAM nó có.</p>
-<p>Chưa đáng dựng Jenkins cho việc đó: một người, một máy build, một script chạy tay. Controller và agent đáng giá khi nhiều đội, nhiều loại máy (Linux, Windows, máy trong mạng khách) cùng cần xếp hàng có trật tự và phân quyền.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Built-in node để 0 executor. Mọi build chạy trên agent.</li>
@@ -2660,7 +2644,6 @@ không giới hạn:                    47.5 GiB
 numToKeep=50, artifactNumToKeep=5: 450 MiB (chưa tính build được bảo vệ)</div>
 <p>Look at <code>#4</code> and <code>#1</code>: older than the 3-build limit, yet still there. So "keep 3" with 5 directories on disk is normal. The lower part is a back-of-the-envelope estimate: replace the four assumed numbers with your project's and recompute. Artifacts are usually the thing to cut hard first, because logs still help investigations.</p>
 <div class="callout warn"><p><strong>Do not <code>rm -rf</code> while Jenkins is running.</strong> Jenkins still holds the build list in memory and may be writing there. Delete through the UI (Delete build) or set a rule and let Jenkins delete. If the disk is so full that the UI fails, tell the Jenkins owner before touching files.</p></div>
-<p>cuongthai.com hit this family of incident elsewhere: on 18/08/2026 a deploy died midway with <code>no space left on device</code>, and earlier the build cache had swollen on the very disk holding PostgreSQL. Rebuildable data with no ceiling eventually takes the room of data you cannot rebuild.</p>
 
 <h3>secrets/ and credentials.xml: keys wrapping keys</h3>
 <p>When you save a password in Jenkins, the XML holds not the plain text but an <strong>encrypted</strong> string (unreadable without the key), usually shaped <code>{…}</code>. Jenkins uses AES (a symmetric cipher: one key both locks and unlocks). The shared store's credentials are in <code>credentials.xml</code>; credentials attached to a folder are in that folder's configuration.</p>
@@ -2857,9 +2840,6 @@ docker run --rm --name jgc-phuc-hoi -p 127.0.0.1:8081:8080 &#92;
 <li><strong>You want system configuration in Git as well?</strong> That is JCasC (Configuration as Code, a YAML file), <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-2-jcasc">lesson 5.2</a>. Build history still does not travel with it.</li>
 <li><strong>You must schedule backups, choose retention and upgrade safely?</strong> <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">Lesson 10.1</a>.</li>
 </ul>
-
-<h3>cuongthai.com: is JENKINS_HOME its problem?</h3>
-<p>cuongthai.com does not run Jenkins. CI configuration is in the repository, GitHub keeps run history, deploys go through <code>deploy-nha.sh</code>, and the application's secrets are in an <code>.env</code> file on the VPS. The lesson's question still applies: "if this disk dies, what cannot be rebuilt from Git?" For one person and one VPS, answering it and backing up the right things is enough. Jenkins is worth it only for a real need (a client requires it, internal networks, many teams), because from that day you own one more directory to patch, watch and drill.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -3262,7 +3242,6 @@ không giới hạn:                    47.5 GiB
 numToKeep=50, artifactNumToKeep=5: 450 MiB (chưa tính build được bảo vệ)</div>
 <p>Nhìn <code>#4</code> và <code>#1</code>: chúng cũ hơn giới hạn 3 build nhưng vẫn còn. Vì vậy đặt "giữ 3" mà thấy 5 thư mục là bình thường. Phần dưới là phép tính nháp: thay bốn con số giả định bằng số của dự án bạn rồi tính lại. Artifact thường là phần nên cắt mạnh trước, vì log còn dùng để điều tra.</p>
 <div class="callout warn"><p><strong>Đừng xoá bằng <code>rm -rf</code> khi Jenkins đang chạy.</strong> Jenkins còn giữ danh sách build trong bộ nhớ và có thể đang ghi vào đó. Xoá qua giao diện (Delete build) hoặc đặt luật rồi để Jenkins xoá. Nếu đĩa đã đầy tới mức giao diện không chạy được, báo người quản Jenkins trước khi đụng vào tệp.</p></div>
-<p>cuongthai.com đã gặp đúng loại sự cố này ở chỗ khác: ngày 18/08/2026 một lần deploy chết giữa chừng vì <code>no space left on device</code> (hết chỗ trên đĩa), và trước đó cache build từng phình trên chính đĩa chứa PostgreSQL. Đồ dựng lại được mà không ai đặt trần thì sớm muộn chiếm chỗ của đồ không dựng lại được.</p>
 
 <h3>secrets/ và credentials.xml: khoá bọc khoá</h3>
 <p>Khi bạn lưu mật khẩu trong Jenkins, tệp XML không ghi chữ gốc mà ghi một chuỗi đã <strong>mã hoá</strong> (biến thành chữ không đọc được nếu thiếu khoá), thường thấy dạng <code>{…}</code>. Jenkins dùng AES (một chuẩn mã hoá đối xứng: cùng một khoá để khoá và mở). Credential của kho dùng chung nằm trong <code>credentials.xml</code>; credential gắn vào một folder nằm trong cấu hình của folder đó.</p>
@@ -3459,9 +3438,6 @@ docker run --rm --name jgc-phuc-hoi -p 127.0.0.1:8081:8080 &#92;
 <li><strong>Nếu muốn cấu hình hệ thống cũng nằm trong Git?</strong> Đó là JCasC (Configuration as Code, cấu hình bằng tệp YAML), học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-2-jcasc">bài 5.2</a>. Lịch sử build vẫn không đi theo.</li>
 <li><strong>Nếu phải đặt lịch sao lưu, giữ bao nhiêu bản, nâng cấp an toàn?</strong> Học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">bài 10.1</a>.</li>
 </ul>
-
-<h3>cuongthai.com: có cần lo JENKINS_HOME không</h3>
-<p>cuongthai.com không chạy Jenkins. Cấu hình CI ở trong repo, GitHub giữ lịch sử run, deploy bằng <code>deploy-nha.sh</code>, bí mật của app nằm trong tệp <code>.env</code> trên VPS. Nhưng câu hỏi của bài vẫn áp được: "đĩa này mất thì thứ gì không dựng lại được từ Git?". Với một người và một VPS, trả lời câu đó rồi sao lưu đúng chỗ là đủ. Dựng Jenkins chỉ đáng khi có nhu cầu thật (khách yêu cầu, mạng nội bộ, nhiều đội), vì từ ngày đó bạn có thêm một thư mục phải vá, canh đĩa và diễn tập phục hồi.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3901,9 +3877,9 @@ ma thoat job nhan duoc: 1</div>
 </tbody>
 </table>
 <p>Why <code>wait: false</code> is needed: by default the <code>build</code> step <em>waits</em> for the downstream job to finish, a downstream failure fails the upstream job, and if it is called in a stage that has an agent, the upstream job also holds an executor (a build slot on the agent) while it waits. Freestyle's "Build other projects" triggers the other job and moves on. <code>wait: false</code> keeps that behaviour; putting it in <code>post { success { … } }</code> triggers it only when this job succeeds, as in the draft of step 4.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — the old job ran one at a time, the new one suddenly overlaps.</strong> By default a freestyle job does not run two builds of itself at once; a Pipeline job allows overlapping runs. Forget <code>disableConcurrentBuilds()</code> and two deploys can race. cuongthai.com has suffered this kind of race (with a different tool): on 3 July 2026 two push-triggered deploy processes raced and the feed returned error 500 because the database schema lagged behind the new image.</p></div>
+<p>Check whether the new pipeline allows overlapping runs. Add a lock for the shared environment.</p>
 
-<h3>Step by step 4: from config.xml to a draft Jenkinsfile</h3>
+<p>Freestyle jobs can run sequentially while a new Pipeline allows overlap. Check the concurrency setting before migration.</p>
 <p>The <code>config-cu.xml</code> below is <em>hand-written and shortened</em> for practice, not an export from a real Jenkins. The tag <code>com.example.chat.ChatNotifier</code> is an invented plugin playing the part of "a plugin you do not know".</p>
 <pre><code class="language-text">&lt;?xml version='1.1' encoding='UTF-8'?&gt;
 &lt;project&gt;
@@ -4115,9 +4091,6 @@ o dau:   APP_ENV=&lt;mat&gt;</div>
 <li><strong>You want to try a change without committing?</strong> Pipeline has <strong>Replay</strong> (run again with temporarily edited code). See <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-4-thong-bao-giao-dien">lesson 5.4</a>. Remember to put the working fix into Git.</li>
 <li><strong>It is a one-off chore?</strong> Freestyle can still do it. Once it touches production or lives longer than a week, put it in Git.</li>
 </ul>
-
-<h3>cuongthai.com: does it need a Jenkinsfile?</h3>
-<p>Not yet. cuongthai.com runs one VPS with Docker Compose; GitHub Actions does lint and typecheck, and deployment is the <code>deploy-nha.sh</code> script run by hand. The main idea already applies, though: <em>deploy logic is a written script, not the memory of whoever clicks</em>. On 23 September 2026 the script pushed <code>HEAD</code> as it was at push time instead of the deployed commit, leaking 26 undeployed commits to GitHub; the fix was to pin the commit SHA at the very start. The fix was that clear because the fault sat in readable text. A full Jenkins or GitLab pipeline becomes worth it when several people release, approvals are needed and you need a record of who deployed what.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -4559,9 +4532,9 @@ ma thoat job nhan duoc: 1</div>
 </tbody>
 </table>
 <p>Vì sao phải có <code>wait: false</code>: mặc định bước <code>build</code> <em>chờ</em> job con chạy xong, job con hỏng thì job cha hỏng theo, và nếu gọi trong stage có agent thì job cha còn giữ executor (chỗ chạy build trên agent) suốt lúc chờ. "Build other projects" của freestyle thì kích job kia rồi đi tiếp. <code>wait: false</code> giữ đúng hành vi đó; đặt trong <code>post { success { … } }</code> để chỉ kích khi job này thành công, như bản nháp ở bước 4.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — job cũ chạy tuần tự, job mới bỗng chạy chồng nhau.</strong> Freestyle mặc định không chạy hai build của cùng job cùng lúc; Pipeline mặc định cho chạy chồng. Quên <code>disableConcurrentBuilds()</code> thì hai lượt deploy có thể đua nhau. cuongthai.com từng bị đúng kiểu đua này (bằng công cụ khác): ngày 03/07/2026, hai quy trình deploy tự chạy khi push đua nhau làm feed trả lỗi 500 vì schema cơ sở dữ liệu đi sau ảnh mới.</p></div>
+<p>Kiểm tra pipeline mới có cho chạy chồng không. Thêm khoá cho môi trường dùng chung.</p>
 
-<h3>Chạy thử từng bước 4: từ config.xml ra bản nháp Jenkinsfile</h3>
+<p>Job Freestyle có thể chạy tuần tự còn Pipeline mới cho phép chạy chồng. Hãy kiểm tra thiết lập đồng thời trước khi chuyển.</p>
 <p>Tệp <code>config-cu.xml</code> dưới đây do bài <em>viết tay và rút gọn</em> để tập, không phải bản xuất từ Jenkins thật. Thẻ <code>com.example.chat.ChatNotifier</code> là plugin bịa ra, đóng vai "plugin lạ".</p>
 <pre><code class="language-text">&lt;?xml version='1.1' encoding='UTF-8'?&gt;
 &lt;project&gt;
@@ -4773,9 +4746,6 @@ o dau:   APP_ENV=&lt;mat&gt;</div>
 <li><strong>Nếu muốn thử sửa mà chưa commit?</strong> Pipeline có nút <strong>Replay</strong> (chạy lại với mã sửa tạm). Học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-4-thong-bao-giao-dien">bài 5.4</a>. Nhớ đưa phần sửa đúng vào Git.</li>
 <li><strong>Nếu chỉ cần một việc vặt chạy một lần?</strong> Freestyle vẫn làm được. Khi việc đó đụng production hoặc sống quá một tuần, đưa vào Git.</li>
 </ul>
-
-<h3>cuongthai.com: có cần Jenkinsfile không?</h3>
-<p>Chưa. cuongthai.com chạy một VPS với Docker Compose; GitHub Actions lo lint và typecheck, còn deploy là script <code>deploy-nha.sh</code> chạy tay. Nhưng ý chính của bài đã áp dụng được: <em>logic deploy là một script viết ra, không phải trí nhớ của người bấm</em>. Ngày 23/09/2026 script từng đẩy <code>HEAD</code> lúc đẩy thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt mã commit (SHA) ngay lúc bắt đầu. Sửa được rõ ràng như vậy vì lỗi nằm trong chữ đọc được. Khi nào đáng thêm Jenkins/GitLab pipeline đầy đủ: khi có nhiều người cùng phát hành, cần người duyệt, cần lịch sử ai deploy gì.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5385,9 +5355,6 @@ labflow-deploy-prod      tới  4  chạy ở agent-linux-2  chờ  7 phút</div
 <li><strong>What if a job has been disabled for a long time?</strong> Do not delete it right away. Save its <code>config.xml</code> in Git, note the date and who agreed, wait one release cycle, then delete. Deleting the wrong job means you need a backup to get it back.</li>
 <li><strong>What if after the fix one big job starts waiting long?</strong> That is the price in scenario B: moving work off the controller means agents carry it. Add executors or agents; do not switch the built-in node back on.</li>
 </ul>
-
-<h3>cuongthai.com: when a script is still enough</h3>
-<p>For cuongthai.com (one VPS running Docker Compose, images built on the home machine, deployed by <code>deploy-nha.sh</code>) "inventory" is much shorter: you read one script and one compose file, with no controller, agent, label or queue. Two dangers from your table also exist there in small form and have been handled: secrets live in a single place on the VPS, and the two deploys racing each other on 03/07 and 06/07/2026 were fixed by dropping deploy-on-push and deploying only with a script run by hand in a fixed order. One person, one VPS, one script does not need Jenkins yet. Jenkins or GitLab CI becomes worth it when many people push code, you need several environments with approval, you need a record of who did what, or the client demands a self-hosted CI platform. Only then does this inventory problem appear, because jobs grow faster than people remember them.</p>
 
 <h3>How it is done at a company</h3>
 <ul>
@@ -6333,9 +6300,6 @@ labflow-deploy-prod      tới  4  chạy ở agent-linux-2  chờ  7 phút</div
 <li><strong>Nếu sửa xong, một job lớn bắt đầu chờ lâu?</strong> Đó là cái giá ở tình huống B: dời việc khỏi controller thì agent phải gánh. Thêm executor hoặc thêm agent, đừng bật lại built-in.</li>
 </ul>
 
-<h3>cuongthai.com: khi nào một script vẫn đủ</h3>
-<p>Với cuongthai.com (một VPS chạy Docker Compose, build ảnh ở máy nhà, deploy bằng <code>deploy-nha.sh</code>) thì "kiểm kê" gọn hơn nhiều: bạn đọc một script và một tệp compose, không có controller, agent, label hay hàng đợi. Hai điều nguy trong bảng của bạn cũng có bản nhỏ ở đó và đã được xử lý: bí mật nằm một nơi duy nhất trên VPS, và vụ hai lượt deploy đua nhau ngày 03/07 và 06/07/2026 đã được sửa bằng cách bỏ deploy-khi-push, chỉ deploy bằng một script chạy tay theo trình tự cố định. Một người, một VPS, một script thì chưa cần Jenkins. Jenkins hoặc GitLab CI bắt đầu đáng giá khi nhiều người cùng đẩy mã, cần nhiều môi trường có duyệt, cần nhật ký ai làm gì, hoặc khách hàng đòi nền CI tự host. Khi đó bài toán kiểm kê này mới xuất hiện, vì job mọc ra nhanh hơn người nhớ chúng.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Intern được giao Jenkins cũ thường bắt đầu bằng quyền chỉ đọc và một bảng tính. Việc đầu là kiểm kê chứ không sửa. Bản kiểm kê ghi lại: job, máy chạy, người sở hữu, lịch, bí mật, mức quan trọng.</li>
@@ -6821,7 +6785,6 @@ TỔNG: 10.00 / 10</div>
 </tbody>
 </table>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the safe-looking change is the safe change".</strong> Several wrong options sound careful: set the controller to zero executors at once, trust encrypted values, rely on a stage that never ran. Before choosing, ask what the change does to the builds that are queued right now, and who can still read the result.</p></div>
-<p>For cuongthai.com (one VPS, Docker Compose and a deploy script run by hand), nothing here means installing Jenkins. The habits still apply: a check that never fails proves nothing, and two deploys must not overlap. cuongthai.com learned the second one on 03/07/2026, with another tool.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" target="_blank" rel="noopener">
   <span class="lc-ico">📄</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Using a Jenkinsfile</span><span class="lc-sub">Look up Pipeline script from SCM, multibranch and the BRANCH_NAME variable after the quiz.</span></span>
@@ -6868,7 +6831,6 @@ TỔNG: 10.00 / 10</div>
 </tbody>
 </table>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "thay đổi trông an toàn thì là thay đổi an toàn".</strong> Nhiều phương án sai nghe rất thận trọng: đặt controller về 0 executor ngay, tin vào giá trị đã mã hoá, trông vào một stage chưa từng chạy. Trước khi chọn, hãy hỏi thay đổi đó làm gì với những build đang nằm trong hàng đợi lúc này, và ai vẫn đọc được kết quả.</p></div>
-<p>Với cuongthai.com (một VPS, Docker Compose và script deploy chạy tay), không câu nào bắt bạn phải cài Jenkins. Thói quen thì vẫn dùng được: chốt kiểm không bao giờ đỏ thì không chứng minh gì, và hai lượt deploy không được chồng nhau. cuongthai.com đã học điều thứ hai vào ngày 03/07/2026, với một công cụ khác.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" target="_blank" rel="noopener">
   <span class="lc-ico">📄</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Using a Jenkinsfile</span><span class="lc-sub">Làm xong thì tra lại Pipeline script from SCM, multibranch và biến BRANCH_NAME.</span></span>
@@ -6886,7 +6848,7 @@ TỔNG: 10.00 / 10</div>
             "question": "Jenkins build #12 is green. By mistake, someone deleted the line sh 'npm run build' from the Jenkinsfile. The Test stage only runs: test -f build/app.js. Build #11, on the same agent, did create that file. Why is #12 still green?|||Build #12 của Jenkins xanh. Có người lỡ xoá dòng sh 'npm run build' khỏi Jenkinsfile. Stage Test chỉ chạy: test -f build/app.js. Build #11 trên cùng agent (máy làm việc) đã tạo tệp đó. Vì sao #12 vẫn xanh?",
             "options": [
               "Jenkins reuses the Build stage result of #11, because the two commits look alike|||Jenkins dùng lại kết quả stage Build của #11, vì hai commit trông giống nhau",
-              "The workspace on the agent still holds build/app.js from #11, so the check passes on a leftover|||Workspace trên agent vẫn còn build/app.js của #11, nên phép kiểm qua nhờ đồ còn sót",
+              "The agent kept build/app.js from #11. Clean the workspace before building|||Agent giữ build/app.js của #11. Dọn workspace trước khi build",
               "test -f always returns 0 inside an sh step, so this check can never fail|||test -f luôn trả mã 0 trong một bước sh, nên phép kiểm này không bao giờ hỏng",
               "A removed step is marked as skipped, and skipped steps count as passed|||Bước bị xoá được đánh dấu là bỏ qua, và bước bị bỏ qua được tính là đạt"
             ],
@@ -6899,7 +6861,7 @@ TỔNG: 10.00 / 10</div>
             "options": [
               "Deploy needs its own agent block, otherwise Jenkins skips the stage|||Deploy cần khối agent riêng, nếu không Jenkins bỏ qua stage đó",
               "Any stage called Deploy is skipped until a person approves it with input|||Stage tên Deploy luôn bị bỏ qua cho tới khi có người duyệt bằng input",
-              "branch compares with BRANCH_NAME, which only Multibranch jobs set, so here it never matches|||branch so với BRANCH_NAME, biến chỉ job Multibranch đặt, nên ở đây nó không bao giờ khớp",
+              "Only Multibranch sets BRANCH_NAME, so branch never matches here|||Chỉ Multibranch đặt BRANCH_NAME nên branch không khớp",
               "The main branch has no Jenkinsfile of its own, so Jenkins reads an older copy|||Nhánh main không có Jenkinsfile riêng, nên Jenkins đọc một bản cũ"
             ],
             "correctIndex": 2,
@@ -6909,7 +6871,7 @@ TỔNG: 10.00 / 10</div>
           {
             "question": "Nodes: built-in (0 executors, no linux label; its default label is just \"built-in\"); agent1 (label linux, 1 executor, busy); agent2 (labels linux and docker, 2 free executors); may-win (label windows, 1 free executor). A stage asks for agent { label 'linux && !docker' }. What happens?|||Các node: built-in (0 executor, không có nhãn linux; nhãn mặc định của nó chỉ là \"built-in\"); agent1 (nhãn linux, 1 executor, đang bận); agent2 (nhãn linux và docker, 2 executor trống); may-win (nhãn windows, 1 executor trống). Một stage đòi agent { label 'linux && !docker' }. Chuyện gì xảy ra?",
             "options": [
-              "It waits in the queue until agent1 is free, the only node the expression allows|||Nó chờ trong hàng đợi tới khi agent1 rảnh, node duy nhất biểu thức này cho phép",
+              "It waits for agent1, the only eligible node|||Chờ agent1, node duy nhất đủ điều kiện",
               "It runs on agent2, because that node has linux and two free executors|||Nó chạy trên agent2, vì node đó có linux và hai executor trống",
               "It runs on may-win, because that node is free and has no docker label|||Nó chạy trên may-win, vì node đó đang rảnh và không có nhãn docker",
               "It runs on the built-in node, the fallback when no node is free|||Nó chạy trên built-in node, chỗ dự phòng khi không node nào rảnh"
@@ -6960,16 +6922,16 @@ TỔNG: 10.00 / 10</div>
               "The second build waits for the first, as in freestyle, so there is nothing to change|||Build thứ hai chờ build đầu như ở freestyle, nên không phải sửa gì",
               "The second build cancels the first one, so only the latest deploys; nothing to change|||Build thứ hai tự huỷ build đầu, nên chỉ bản mới nhất được deploy; không phải sửa gì",
               "Both share one executor and run in turn, because they come from the same job|||Cả hai dùng chung một executor và lần lượt chạy, vì cùng thuộc một job",
-              "Both run together for about 3 minutes; add options { disableConcurrentBuilds() } so the second waits|||Cả hai chạy cùng lúc khoảng 3 phút; thêm options { disableConcurrentBuilds() } để build thứ hai chờ"
+              "They overlap for 3 minutes. Use disableConcurrentBuilds() to queue the second|||Hai lượt chồng 3 phút. Dùng disableConcurrentBuilds() để xếp hàng"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "Freestyle does not run two builds of one job together by default. A Pipeline does allow it. With a free executor the second deploy starts at minute 2 and overlaps the first for 3 minutes (minutes 2 to 5, in the simulation made for this quiz). With disableConcurrentBuilds() it starts at minute 5. cuongthai.com met the same overlap on 03/07/2026, with another tool.|||Freestyle mặc định không chạy hai build của cùng một job cùng lúc. Pipeline thì cho phép. Có executor trống thì lượt deploy thứ hai bắt đầu ở phút 2 và chồng lên lượt đầu 3 phút (phút 2 đến 5, trong mô phỏng làm cho bài này). Có disableConcurrentBuilds() thì nó bắt đầu ở phút 5. cuongthai.com từng gặp đúng kiểu chồng này ngày 03/07/2026, với một công cụ khác."
+            "explanation": "Freestyle does not run two builds of one job together by default. A Pipeline does allow it. With a free executor the second deploy starts at minute 2 and overlaps the first for 3 minutes (minutes 2 to 5, in the simulation made for this quiz). With disableConcurrentBuilds() it starts at minute 5.|||Freestyle mặc định không chạy hai build của cùng một job cùng lúc. Pipeline thì cho phép. Có executor trống thì lượt deploy thứ hai bắt đầu ở phút 2 và chồng lên lượt đầu 3 phút (phút 2 đến 5, trong mô phỏng làm cho bài này). Có disableConcurrentBuilds() thì nó bắt đầu ở phút 5."
           },
           {
             "question": "Your inventory of an inherited Jenkins finds: the built-in node has 2 executors, and five freestyle jobs with no label run on it. You want builds off the controller. You will add a new agent, and you choose to set its Usage to \"Use this node as much as possible\" (this is an option you set yourself; with \"Only build jobs with label expressions matching this node\", label-less jobs would never reach it). Which order is safe?|||Kiểm kê một Jenkins thừa kế cho thấy: built-in node có 2 executor, và năm job freestyle không đòi nhãn đang chạy trên đó. Bạn muốn đưa build ra khỏi controller. Bạn sẽ thêm một agent mới và tự chọn đặt Usage của nó là \"Use this node as much as possible\" (đây là tuỳ chọn bạn tự chỉnh; nếu chọn \"Only build jobs with label expressions matching this node\" thì job không nhãn sẽ không bao giờ tới nó). Thứ tự nào an toàn?",
             "options": [
-              "Add a labelled agent, check a job logs \"Running on\" that agent, then set built-in to 0 executors|||Thêm một agent có nhãn, kiểm tra một job ghi \"Running on\" agent đó, rồi đặt built-in về 0 executor",
+              "Verify a job runs on a labelled agent, then set built-in executors to 0|||Thử job trên agent có nhãn rồi đặt built-in về 0 executor",
               "Set built-in to 0 executors now: jobs fail fast, and people learn to add an agent|||Đặt built-in về 0 executor ngay: job hỏng nhanh, và mọi người sẽ học cách thêm agent",
               "Delete the five label-less jobs, since they are what put the controller at risk|||Xoá năm job không đòi nhãn, vì chính chúng làm controller gặp rủi ro",
               "Port all five jobs to Jenkinsfiles in one day, then think about the built-in node|||Chuyển cả năm job sang Jenkinsfile trong một ngày, rồi mới tính tới built-in node"

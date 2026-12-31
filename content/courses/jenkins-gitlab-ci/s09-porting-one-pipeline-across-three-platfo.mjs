@@ -576,12 +576,12 @@ T9 CHƯA tìm trong log: không thấy khoá, token [chưa thử]
 <p>The original is not perfect. A careful read finds these gaps:</p>
 <ul>
 <li>The image is pushed <em>before</em> it is scanned. An image with a secret is already in the registry: delete it and rotate that secret.</li>
-<li>The image is not started before the push. On 2026-08-18 cuongthai.com built green, pushed green, swapped green, and then the backend restarted in a loop with the API returning 502 for about seven minutes. Lesson <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-1-registry">8.1</a> adds a start-up check.</li>
+<li>A build can succeed even when the image fails to start. Run the image and check readiness before publishing it. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-1-registry">8.1</a></li>
 <li>The smoke test does not compare versions.</li>
 <li><code>actions/checkout</code> is pinned by SHA, but the <code>node:…-bookworm</code> image is pinned only to the major version.</li>
 </ul>
 <p>Record them as separate tasks. <strong>One merge request ports, it does not improve.</strong> If you change platform and behaviour together, you cannot tell which caused a difference. Like moving house: unpack first, repaint the cupboard later.</p>
-<p><strong>Running both side by side:</strong> while comparing, only <em>one</em> platform holds the production key. The new one deploys to a practice environment. If both deploy for real you have built a race yourself. cuongthai.com paid for exactly that shape: on 2026-07-03 two automatic deploy workflows raced and the feed returned 500 errors, and on 2026-07-06 they raced again and the backend container died with <code>Exited (137)</code>.</p>
+<p>During the comparison, run both platforms against the same inputs. Allow only one to publish.</p>
 
 <h3>The attacker's view: your inventory is also a target list</h3>
 <p>Each action and secret in the output of run 2 is something an attacker aims at. Two real incidents:</p>
@@ -621,9 +621,6 @@ git push -u github ci/ban-goc</code></pre>
 <li>Both platforms run side by side for a while; the old one is switched off only after every criterion passes.</li>
 <li>Interns are often given the inventory, running tests T1–T9 and collecting evidence. You can do it in your first week and it teaches you a lot about the project.</li>
 </ul>
-
-<h3>What about cuongthai.com?</h3>
-<p>Today GitHub Actions on cuongthai.com does not deploy; it runs checks such as lint and type checking, plus the weekly VPS disk cleanup job. Images are built on a home machine and the VPS pulls and swaps them through the <code>deploy-nha.sh</code> script, followed by a smoke test that treats 404 as failure. The inventory still applies: that script has an implicit layer too (the home machine is already logged in to the registry and holds the SSH key). One person, one VPS, one script <strong>does not yet need</strong> Jenkins or GitLab. It becomes worth it when several people release, you need an approval with a name on it, or a client requires the platform.</p>
 
 <h3>What an interviewer will ask</h3>
 <p><strong>1. (Intern/Fresher) "You are asked to move a pipeline from GitHub Actions to Jenkins. What do you do first?"</strong><br>Model answer: read the original and take inventory of what is in the file, what is in settings and what is implicit; fix acceptance criteria before writing. Follow-up: "Why not just translate it?" Because approvers and permissions are not in the file. Common mistake: talking only about YAML-to-Groovy syntax.</p>
@@ -1236,12 +1233,12 @@ T9 CHƯA tìm trong log: không thấy khoá, token [chưa thử]
 <p>Bản gốc chưa hoàn hảo. Đọc kỹ sẽ thấy các lỗ sau:</p>
 <ul>
 <li>Ảnh được đẩy lên registry <em>trước</em> khi quét. Ảnh có bí mật đã nằm trên kho: phải xoá ảnh và đổi bí mật đó.</li>
-<li>Không bật thử ảnh trước khi đẩy. Ngày 18/08/2026, cuongthai.com từng dựng xanh, đẩy xanh, tráo xanh rồi backend khởi động lại liên tục, API trả 502 khoảng bảy phút. Bài <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-1-registry">8.1</a> thêm bước bật thử.</li>
+<li>Build có thể thành công dù ảnh không chạy được. Hãy bật thử ảnh và kiểm tra trạng thái sẵn sàng trước khi công bố. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-1-registry">8.1</a></li>
 <li>Kiểm khói không so phiên bản.</li>
 <li><code>actions/checkout</code> đã ghim SHA, còn ảnh <code>node:…-bookworm</code> mới ghim tới bản chính.</li>
 </ul>
 <p>Hãy ghi chúng thành việc riêng. <strong>Một merge request chỉ port, không cải tiến.</strong> Nếu vừa đổi nền vừa đổi hành vi, lúc có khác biệt bạn không biết do đâu. Giống chuyển nhà: dọn xong rồi hãy sơn lại tủ.</p>
-<p><strong>Chạy song song khi chuyển:</strong> trong giai đoạn đối chiếu, chỉ <em>một</em> nền được giữ khoá production. Nền mới deploy vào môi trường tập. Nếu cả hai cùng deploy thật, bạn tự tạo ra cuộc đua. cuongthai.com đã trả giá cho đúng hình dạng đó: ngày 03/07/2026 hai quy trình deploy tự chạy đua nhau làm feed trả lỗi 500, và 06/07/2026 lại đua, container backend chết với <code>Exited (137)</code>.</p>
+<p>Khi đối chiếu, chạy hai nền tảng với cùng đầu vào. Chỉ cho phép một bên phát hành.</p>
 
 <h3>Góc kẻ xấu: danh sách kiểm kê cũng là danh sách mục tiêu</h3>
 <p>Mỗi dòng <code>action</code>, <code>bí mật</code> trong kết quả chạy thử 2 là một chỗ kẻ tấn công nhắm tới. Hai sự cố thật:</p>
@@ -1281,9 +1278,6 @@ git push -u github ci/ban-goc</code></pre>
 <li>Hai nền chạy song song một thời gian; nền cũ chỉ tắt sau khi mọi tiêu chí đạt.</li>
 <li>Intern thường được giao phần kiểm kê, chạy các phép thử T1–T9 và gom bằng chứng. Đây là việc làm được ngay tuần đầu và dạy bạn rất nhiều về dự án.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<p>Hiện GitHub Actions ở cuongthai.com không deploy; nó chạy các việc kiểm như lint (soát lỗi viết mã), typecheck (kiểm kiểu dữ liệu) và job dọn đĩa VPS hằng tuần. Ảnh được dựng ở máy nhà, VPS kéo về và tráo, bằng script <code>deploy-nha.sh</code>; sau đó có smoke test coi 404 là hỏng. Bảng kiểm kê vẫn dùng được: script đó cũng có tầng ngầm định (máy nhà đã đăng nhập registry, có sẵn khoá SSH). Một người, một VPS, một script thì <strong>chưa cần</strong> port sang Jenkins hay GitLab. Đáng làm khi có nhiều người cùng phát hành, cần cửa duyệt có ghi tên, hoặc khách hàng bắt buộc nền tảng.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/Fresher) "Được giao chuyển pipeline từ GitHub Actions sang Jenkins, bạn làm gì đầu tiên?"</strong><br>Trả lời mẫu: đọc bản gốc và lập bảng kiểm kê gồm phần trong tệp, phần trong cài đặt và hành vi ngầm; chốt tiêu chí nghiệm thu rồi mới viết. Đào sâu: "Vì sao không dịch luôn cho nhanh?" Vì người duyệt và quyền không nằm trong tệp. Lỗi hay gặp: chỉ kể cú pháp YAML sang Groovy.</p>
@@ -2063,9 +2057,6 @@ git push -u github port-jenkins</code></pre>
 <li>Interns are often asked to: fix an <code>sh</code> block that fails because of the shell, run T1–T5, collect evidence, write the "not equivalent" table.</li>
 </ul>
 
-<h3>What about cuongthai.com?</h3>
-<p>cuongthai.com deploys with the script <code>deploy-nha.sh</code>: images are built on a home machine, the VPS pulls and swaps. GitHub Actions only checks. With one operator, Jenkins is one more server to patch and back up, <strong>not worth it yet</strong>. Two ideas from this lesson already apply to the script: pin the SHA at the start (incident of 23/09/2026, where the script pushed <code>HEAD</code> at push time instead of the deployed commit) and do not trust a single "green" (18/08/2026, a green build whose backend restarted forever). Jenkins becomes worthwhile when several people release, approvals must carry names, or a client requires it.</p>
-
 <h3>What interviewers ask</h3>
 <p><strong>1. (Intern/Fresher) "How do you do manual approval in Jenkins?"</strong> Sample answer: an <code>input</code> step in a stage that holds no agent, with <code>submitter</code> and <code>timeout</code>. Follow-up: "Why hold no agent?" A human wait can be long; a held executor makes other builds queue. Common mistake: claiming <code>input</code> also blocks administrators.</p>
 <p><strong>2. (Intern/Fresher) "Which variable matches GITHUB_SHA?"</strong> Sample answer: <code>GIT_COMMIT</code>. Follow-up: "Is it the same on a PR?" Not necessarily: depending on the PR discovery strategy, the built commit may be a merge created on the agent. Do not use it to tag releases. Common mistake: treating them as always identical.</p>
@@ -2832,9 +2823,6 @@ git push -u github port-jenkins</code></pre>
 <li>Intern thường được giao: sửa khối <code>sh</code> đỏ do khác shell, chạy T1–T5, gom bằng chứng, viết bảng "chưa tương đương".</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao?</h3>
-<p>cuongthai.com deploy bằng script <code>deploy-nha.sh</code>: dựng ảnh ở máy nhà, VPS kéo về và tráo. GitHub Actions chỉ kiểm. Một người vận hành thì Jenkins là thêm một máy chủ phải vá và sao lưu, <strong>chưa đáng</strong>. Hai ý của bài vẫn áp được ngay cho script: chốt SHA từ đầu (sự cố 23/09/2026, script đẩy <code>HEAD</code> lúc đẩy thay vì đúng commit đã deploy) và không tin một lần "xanh" (18/08/2026, build xanh nhưng backend khởi động lại mãi). Đáng dựng Jenkins khi nhiều người cùng phát hành, cần cửa duyệt ghi tên, hoặc khách bắt buộc.</p>
-
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/Fresher) "Duyệt tay trong Jenkins làm thế nào?"</strong> Trả lời mẫu: bước <code>input</code> ở stage không giữ agent, có <code>submitter</code> và <code>timeout</code>. Đào sâu: "Vì sao không giữ agent?" Chờ người có thể lâu, executor bị chiếm thì build khác xếp hàng. Lỗi hay gặp: nói <code>input</code> chặn được cả quản trị.</p>
 <p><strong>2. (Intern/Fresher) "GITHUB_SHA tương ứng biến nào?"</strong> Trả lời mẫu: <code>GIT_COMMIT</code>. Đào sâu: "Trong PR có giống không?" Không chắc giống: tuỳ chiến lược khám phá PR, commit được build có thể là bản gộp tạo tại agent. Đừng lấy nó đặt tag phát hành. Lỗi hay gặp: coi hai biến giống nhau mọi lúc.</p>
@@ -3443,7 +3431,7 @@ git push -u origin ci/gitlab-port</code></pre>
 <li><strong>The customer's self-hosted GitLab has no runner able to run dind (it needs privileged mode)?</strong> Switch <code>build</code> to another method from lesson 8.1, and rewrite <code>scan</code> because <code>scan.sh</code> calls <code>docker</code>. That is a big change; say so early.</li>
 <li><strong>"Pipelines must succeed" is on and a merge request targets a branch other than <code>main</code>?</strong> Per the docs, a merge request with no pipeline cannot merge. The original required no check there. Either widen the <code>workflow</code> condition or record the difference.</li>
 <li><strong>The project is Free and the customer demands "two people to deploy"?</strong> Free cannot guarantee it. Compensate by narrowing who can merge and requiring review as team process; state clearly that it is process, not machine enforcement.</li>
-<li><strong>Two pipelines deploy the same SHA?</strong> <code>resource_group</code> only queues; it does not detect duplicates. cuongthai.com learned this with desktop app releases (19–20 August 2026): GitHub Actions <code>concurrency</code> only queues and does not stop duplicate work; the script needs its own check.</li>
+<li>A queue serializes runs. Check whether the revision is already deployed before starting another rollout. </li>
 </ul>
 
 <h3>How companies do it</h3>
@@ -3454,9 +3442,6 @@ git push -u origin ci/gitlab-port</code></pre>
 <li>Both platforms run side by side for a while, but only one holds the production key.</li>
 <li>Interns are often asked to: fix "needs … not in the pipeline" errors, add a scan job, run T1–T5, write the "not equivalent" table.</li>
 </ul>
-
-<h3>What about cuongthai.com?</h3>
-<p>cuongthai.com deploys with <code>deploy-nha.sh</code>: images are built on a home machine, the VPS pulls and swaps them, secrets sit in a <code>.env</code> file on the VPS; GitHub Actions only runs checks. The code is on GitHub and one person operates it: moving to GitLab just to get this pipeline is <strong>not worth it yet</strong>. It becomes worth it when a customer or team requires GitLab, several people release, or you must record who let which version out. Usable in the script today: keep the smoke test, and make sure every gate has turned red at least once.</p>
 
 <h3>Interview questions</h3>
 <p><strong>1. (Intern/Fresher) "How do stages and needs differ?"</strong> Sample answer: stages run in phases; needs lets a job start as soon as the jobs it needs finish. Follow-up: "What if a needed job is excluded by rules?" The pipeline is not created, unless <code>optional: true</code>. Common mistake: saying the later job is skipped as on GitHub.</p>
@@ -4061,7 +4046,7 @@ git push -u origin ci/gitlab-port</code></pre>
 <li><strong>Nếu khách dùng GitLab tự host không có runner chạy được dind (cần quyền privileged)?</strong> Đổi job <code>build</code> sang cách khác ở bài 8.1, và viết lại <code>scan</code> vì <code>scan.sh</code> đang gọi <code>docker</code>. Đó là thay đổi lớn, phải báo trước.</li>
 <li><strong>Nếu bật "Pipelines must succeed" mà có merge request vào nhánh khác <code>main</code>?</strong> Theo tài liệu, merge request không có pipeline nào thì không merge được. Bản gốc không đòi check ở nhánh đó. Hoặc nới điều kiện <code>workflow</code>, hoặc ghi khác biệt.</li>
 <li><strong>Nếu project chỉ có gói Free mà khách bắt "hai người mới được deploy"?</strong> Gói Free không bảo đảm được. Cách bù là thu hẹp người được merge và bắt review trước merge theo quy trình đội; nói rõ đó là quy trình, không phải máy chặn.</li>
-<li><strong>Nếu hai pipeline deploy cùng một SHA?</strong> <code>resource_group</code> chỉ xếp hàng, không phát hiện trùng. cuongthai.com đã gặp bài học này ở việc phát hành app desktop (19–20/08/2026): <code>concurrency</code> của GitHub Actions chỉ xếp hàng chứ không chặn việc trùng; phải có phép kiểm riêng trong script.</li>
+<li>Hàng đợi tuần tự hoá các lượt chạy. Kiểm tra phiên bản đã được triển khai chưa trước khi bắt đầu lượt tiếp theo. </li>
 </ul>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -4072,9 +4057,6 @@ git push -u origin ci/gitlab-port</code></pre>
 <li>Hai nền chạy song song một thời gian, nhưng chỉ một nền giữ khoá production.</li>
 <li>Intern thường được giao: sửa lỗi "needs … không có trong pipeline", thêm job quét, chạy T1–T5, ghi bảng "chưa tương đương".</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<p>cuongthai.com deploy bằng <code>deploy-nha.sh</code>: dựng ảnh ở máy nhà, VPS kéo về và tráo, bí mật nằm trong tệp <code>.env</code> trên VPS; GitHub Actions chỉ chạy các việc kiểm. Mã đang ở GitHub, một người vận hành: chuyển sang GitLab chỉ để có pipeline này là <strong>chưa đáng</strong>. Đáng làm khi khách hoặc đội bắt dùng GitLab, nhiều người cùng phát hành, hoặc cần ghi lại ai đã cho bản nào lên. Ý dùng được ngay cho script: có smoke test thì giữ, và mọi cửa kiểm phải từng đỏ ít nhất một lần.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/Fresher) "stages và needs khác nhau thế nào?"</strong> Trả lời mẫu: stages chạy theo chặng; needs cho job chạy ngay khi job nó cần xong. Đào sâu: "Job trong needs bị rules loại thì sao?" Pipeline không tạo được, trừ khi <code>optional: true</code>. Lỗi hay gặp: nói job sau tự bị bỏ qua như GitHub.</p>
@@ -4246,7 +4228,7 @@ Dòng phải viết riêng cho từng nền:
 <tr><td>Machine size in the docs</td><td>Enterprise Server with Actions: at least 8 vCPU, 64 GB RAM, plus external object storage</td><td>Minimum 256 MB RAM, 1 GB disk; small team 4 GB+ RAM, 50 GB+ disk</td><td>Single node: baseline 8 vCPU, 16 GB; memory-constrained setups can run from 8 GB</td></tr>
 </tbody></table>
 <p>A <em>vCPU</em> is a virtual CPU core. <em>Object storage</em> is an S3-style file store. The Jenkins figures are for the controller (the coordinating machine); build machines come on top. Jenkins also needs Java: the project's Java support page listed Java 21 or 25 when read.</p>
-<p>Apply this to cuongthai.com: one VPS with 6 GB RAM already runs the web app, PostgreSQL and Redis. The lowest figure GitLab's docs mention is 8 GB, so putting GitLab Self-Managed on that machine is wrong even on paper. The project has had processes killed for running out of RAM during parallel builds on the VPS, so this is not theory.</p>
+<p>For a small server, compare the available memory with the documented minimum and leave room for services already running. If the runner competes with the application, isolate the build.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the client requires self-hosting, so it has to be Jenkins".</strong> All three families have a self-hosted path: Jenkins, GitLab Self-Managed, GitHub Enterprise Server. And often the client only needs the <em>job machines</em> inside their network while coordination stays on SaaS. Ask the right question: "what must not leave: code, secrets, logs, or only the route to production?".</p></div>
 
 <h3>Cost: three kinds of meter</h3>
@@ -4494,7 +4476,7 @@ người C (đội rất nhỏ)    GitHub Actions 37 &gt; GitLab CI 32 &gt; Jenk
 <li><strong>The client hosts code in GitLab but builds with Jenkins?</strong> That is normal: GitLab sends a webhook (an HTTP call announcing an event) to Jenkins. Ask whether the build status is reported back to the merge request.</li>
 <li><strong>The parent company already uses Azure DevOps?</strong> That is a fourth platform, to be studied in the <a href="/courses/azure-devops">Azure DevOps course</a>. The five steps above still work. More platforms appear in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac">lesson 9.5</a>.</li>
 <li><strong>The vendor changes prices or plans?</strong> An old decision needs a "revisit when" line. Scripts in the repo make leaving less painful.</li>
-<li><strong>Two platforms run side by side during a migration?</strong> Only <em>one</em> may deploy production. Two automatic deploy paths to one target is how cuongthai.com once broke: on 2026-07-03 two deploy processes raced and the feed returned error 500.</li>
+<li>During migration, allow only one platform to deploy to production. </li>
 </ul>
 
 <h3>How companies do it</h3>
@@ -4507,10 +4489,6 @@ Decision     : (platform, where runners sit, who approves deploys)
 Price        : (work we take on, risks we accept)
 Revisit when : (price changes, team doubles, client requirement changes...)</code></pre>
 <p>Beyond that: pipeline files are reviewed like code; shared templates or libraries are versioned; production has its own runner; production deploys are approved. Interns are often asked to "fix a red pipeline", "add a scan stage" or "port a freestyle job to a Jenkinsfile". In week one the useful question is "who reviews pipeline changes and where are the logs", not "why don't we use another tool".</p>
-
-<h3>What about cuongthai.com — and when you do NOT need this</h3>
-<p>cuongthai.com: one person, code on GitHub, images built on a home machine, the VPS only pulls and swaps them via <code>deploy-nha.sh</code>, secrets in <code>.env</code> on the VPS, GitHub Actions runs lint, typecheck and a weekly VPS disk cleanup job. Filtered by this lesson: no need for machine-enforced approval, no wish for another server to look after. Conclusion: <strong>keep it as is</strong>. Adding Jenkins or GitLab here adds a system to patch for someone who already has enough to do.</p>
-<p>Revisit conditions, written in advance: a second person gets release rights, you need a record of who released what, or manual building becomes the bottleneck.</p>
 
 <h3>The interviewer will ask</h3>
 <p><strong>1. (Intern/Fresher) "Which CI tool would you choose?"</strong> Sample answer, about a minute:</p>
@@ -4691,7 +4669,7 @@ Dòng phải viết riêng cho từng nền:
 <tr><td>Cỡ máy tài liệu nêu</td><td>Enterprise Server dùng Actions: tối thiểu 8 vCPU, 64 GB RAM, kèm kho lưu trữ đối tượng bên ngoài</td><td>Tối thiểu 256 MB RAM, 1 GB đĩa; đội nhỏ nên 4 GB RAM, 50 GB đĩa trở lên</td><td>Một máy: mốc cơ sở 8 vCPU, 16 GB; môi trường thiếu bộ nhớ có thể chạy từ 8 GB</td></tr>
 </tbody></table>
 <p><em>vCPU</em> là nhân CPU ảo. <em>Kho lưu trữ đối tượng</em> (object storage) là kho tệp kiểu S3. Hai con số của Jenkins là cho controller (máy điều phối); máy chạy build tính riêng. Jenkins còn cần Java: trang chính sách Java của dự án ghi Java 21 hoặc 25 tại thời điểm đọc.</p>
-<p>Đặt vào cuongthai.com: một VPS 6 GB RAM đang chạy cả web, PostgreSQL và Redis. Mức thấp nhất tài liệu GitLab nêu là 8 GB, nên dựng GitLab Self-Managed chung máy đó là sai ngay từ trên giấy. Dự án từng bị hệ điều hành giết tiến trình vì hết RAM khi build song song trên VPS, nên đây không phải chuyện lý thuyết.</p>
+<p>Với máy chủ nhỏ, so sánh RAM còn trống với mức tối thiểu trong tài liệu và chừa chỗ cho các dịch vụ đang chạy. Nếu runner tranh tài nguyên với ứng dụng, hãy tách nơi build.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "khách đòi tự host, vậy phải dùng Jenkins".</strong> Cả ba họ đều có đường tự host: Jenkins, GitLab Self-Managed, GitHub Enterprise Server. Và nhiều khi khách chỉ cần <em>máy chạy job</em> nằm trong mạng, phần điều phối vẫn dùng SaaS được. Hãy hỏi đúng: "thứ gì không được ra ngoài: mã, bí mật, log, hay chỉ đường tới máy production?".</p></div>
 
 <h3>Chi phí: ba kiểu đồng hồ tính tiền</h3>
@@ -4939,7 +4917,7 @@ người C (đội rất nhỏ)    GitHub Actions 37 &gt; GitLab CI 32 &gt; Jenk
 <li><strong>Nếu khách có sẵn GitLab để chứa mã nhưng build bằng Jenkins?</strong> Chuyện bình thường: GitLab gọi webhook (lời gọi HTTP báo sự kiện) sang Jenkins. Hỏi rõ trạng thái build có báo ngược về merge request không.</li>
 <li><strong>Nếu công ty mẹ đã dùng Azure DevOps?</strong> Đó là nền thứ tư, sẽ học kỹ ở <a href="/courses/azure-devops">khoá Azure DevOps</a>. Năm bước chọn ở đầu bài vẫn dùng được. Các nền khác nữa có ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac">bài 9.5</a>.</li>
 <li><strong>Nếu nhà cung cấp đổi giá hoặc đổi gói?</strong> Quyết định cũ phải có "điều kiện xét lại". Script nằm trong repo làm việc rời đi bớt đau.</li>
-<li><strong>Nếu chạy song song hai nền trong lúc chuyển?</strong> Chỉ <em>một</em> bên được deploy production. Hai đường deploy tự động cùng một đích là cách cuongthai.com từng hỏng: ngày 03/07/2026, hai quy trình deploy đua nhau làm feed trả lỗi 500.</li>
+<li>Khi chuyển nền tảng, chỉ cho một bên triển khai lên production. </li>
 </ul>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -4952,10 +4930,6 @@ Quyết định  : (nền, runner đặt đâu, ai duyệt deploy)
 Cái giá     : (việc phải tự làm, rủi ro chấp nhận)
 Xét lại khi : (giá đổi, đội tăng gấp đôi, khách đổi yêu cầu...)</code></pre>
 <p>Ngoài ra: tệp pipeline được review như mã; template hoặc shared library dùng chung có phiên bản; có runner riêng cho production; deploy production có duyệt. Intern thường được giao "sửa pipeline đỏ", "thêm một stage quét", "port job freestyle sang Jenkinsfile". Tuần đầu, câu hỏi đáng hỏi là "ai duyệt thay đổi pipeline, và log nằm đâu", không phải "sao mình không dùng công cụ khác".</p>
-
-<h3>Với cuongthai.com thì sao — và khi nào KHÔNG cần</h3>
-<p>cuongthai.com: một người, mã ở GitHub, ảnh build ở máy nhà, VPS chỉ kéo về và tráo bằng <code>deploy-nha.sh</code>, bí mật trong <code>.env</code> trên VPS, GitHub Actions chạy lint, typecheck và job dọn đĩa VPS hằng tuần. Lọc theo bài này: không cần máy bắt duyệt, không muốn thêm máy chủ phải chăm. Kết luận: <strong>giữ nguyên</strong>. Dựng Jenkins hay GitLab ở đây là thêm một hệ thống phải vá cho một người đã đủ việc.</p>
-<p>Điều kiện xét lại, viết trước: có người thứ hai được phát hành, cần ghi lại ai cho bản nào lên, hoặc việc build tay trở thành chỗ tắc.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/Fresher) "Em chọn công cụ CI nào?"</strong> Trả lời mẫu, khoảng một phút:</p>
@@ -5639,14 +5613,10 @@ Not understood, need to ask  :</code></pre>
 <h3>What if…?</h3>
 <ul>
 <li><strong>What if code is built with GitHub Actions but released with Octopus?</strong> That is normal. The last CI step pushes the package and creates the release. Ask which side sets the version number.</li>
-<li><strong>What if two tools deploy to the same target?</strong> Stop and report it. cuongthai.com once had two automatic deploy processes racing: on 3 July 2026 the feed returned error 500 because the database schema lagged behind the new image.</li>
+<li>If two tools target the same environment, pause the rollout and identify the owner. </li>
 <li><strong>What if the client asks how long moving from tool A to tool B takes?</strong> Do not guess. Fill in the sheet for every pipeline first and count what the new side does not provide.</li>
 <li><strong>What if you meet an eighth tool?</strong> The same five questions. Azure Pipelines will be taught in depth in the <a href="/courses/azure-devops">Azure DevOps course</a>.</li>
 </ul>
-
-<h3>What about cuongthai.com — and when you do NOT need this</h3>
-<p>cuongthai.com: GitHub Actions runs lint and typecheck, images are built on the home machine, and the VPS pulls and swaps them with <code>deploy-nha.sh</code>. One person, one VPS: it <strong>does not need</strong> any of these seven tools. Setting up Tekton or Argo would also bring a whole Kubernetes cluster to maintain.</p>
-<p>The idea that "a release is a frozen thing" is useful right away, though. On 23 September 2026 the deploy script pushed the <code>HEAD</code> that existed <em>at push time</em> rather than the deployed commit, so 26 undeployed commits reached GitHub. The fix was to pin the SHA at the start: exactly the "one release, one unchanging identifier" idea. A release tool pays off when there are several environments, several customers, several people allowed to click, and you must answer "which version is where".</p>
 
 <h3>The interviewer will ask</h3>
 <p><strong>1. (Intern/Fresher) "The project uses a tool you have never used. What do you do in week one?"</strong> Model answer: find the configuration, answer the five questions (trigger, machines, order, secrets, gates), map them to a platform I know, read the logs of recent runs, then ask about the gaps. Follow-up: "Why not read the documentation cover to cover?" Because I need the project's pipeline first; I read documentation by question. Common mistake: "I will take a course before touching it".</p>
@@ -6320,14 +6290,10 @@ Chưa hiểu, cần hỏi          :</code></pre>
 <h3>Nếu… thì sao?</h3>
 <ul>
 <li><strong>Nếu mã build bằng GitHub Actions nhưng phát hành bằng Octopus?</strong> Bình thường. Bước cuối của CI đẩy gói và tạo release. Hỏi rõ: số phiên bản do bên nào đặt.</li>
-<li><strong>Nếu hai công cụ cùng deploy một đích?</strong> Dừng lại và báo. cuongthai.com từng có hai quy trình deploy tự động đua nhau: ngày 03/07/2026 feed trả lỗi 500 vì schema cơ sở dữ liệu đi sau ảnh mới.</li>
+<li>Nếu hai công cụ nhắm cùng môi trường, hãy tạm dừng triển khai và xác định bên chịu trách nhiệm. </li>
 <li><strong>Nếu khách hỏi "chuyển từ công cụ A sang B mất bao lâu"?</strong> Đừng đoán. Điền phiếu trên cho mọi pipeline trước, đếm thứ không có sẵn ở bên mới.</li>
 <li><strong>Nếu gặp công cụ thứ tám?</strong> Vẫn năm câu đầu bài. Azure Pipelines sẽ học kỹ ở <a href="/courses/azure-devops">khoá Azure DevOps</a>.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao — và khi nào KHÔNG cần</h3>
-<p>cuongthai.com: GitHub Actions chạy lint và typecheck, ảnh build ở máy nhà, VPS kéo về và tráo bằng <code>deploy-nha.sh</code>. Một người, một VPS: <strong>không cần</strong> thêm công cụ nào trong bảy công cụ này. Dựng Tekton hay Argo còn kéo theo cả một cụm Kubernetes phải nuôi.</p>
-<p>Nhưng ý tưởng "release là một thứ đóng băng" thì dùng được ngay. Ngày 23/09/2026 script deploy đẩy <code>HEAD</code> tại <em>lúc đẩy</em> chứ không phải commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub. Cách sửa là chốt SHA ngay lúc bắt đầu — chính là suy nghĩ "một bản phát hành, một mã không đổi". Công cụ phát hành chỉ đáng dùng khi có nhiều môi trường, nhiều khách, nhiều người được bấm, và cần trả lời "bản nào đang ở đâu".</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/Fresher) "Dự án dùng công cụ em chưa dùng bao giờ, tuần đầu em làm gì?"</strong> Trả lời mẫu: tìm tệp cấu hình, trả lời năm câu (kích hoạt, máy chạy, thứ tự, bí mật, cửa duyệt), đối chiếu với nền em đã biết, đọc log vài lượt gần nhất rồi hỏi chỗ chưa rõ. Đào sâu: "Vì sao không đọc tài liệu từ đầu tới cuối?" Vì cần hiểu pipeline của dự án trước; tài liệu đọc theo câu hỏi. Lỗi hay gặp: "em sẽ học một khoá rồi mới làm".</p>
@@ -7130,10 +7096,6 @@ T9 CHƯA tìm trong log: không thấy khoá, token [chưa thử]
 <li><strong>What if the key was already printed to a log?</strong> Deleting the log is not enough. Replace the key at once (remove the old public key on the server), then find out who read it.</li>
 <li><strong>What if the client needs only one platform?</strong> Port to one. Two parallel versions are two places to edit every time the process changes.</li>
 </ul>
-
-<h3>cuongthai.com: does it need porting?</h3>
-<p>Today cuongthai.com runs on one VPS, images are built on a home machine, GitHub Actions checks lint and types and runs a scheduled disk cleanup, while deploy is a script run by hand. Moving to Jenkins now would mean one more server to back up and patch, with no clear gain.</p>
-<p>The criteria are still worth holding against that script. On 23/09/2026 the deploy script pushed <code>HEAD</code> <em>at push time</em> instead of the deployed commit, so 26 undeployed commits reached GitHub; the fix was to pin the SHA at the start (the spirit of criterion B). On 03/07/2026 two automatic deploy processes raced and the feed returned error 500 (criterion D). Jenkins or GitLab CI is worth it when several people release, when you must record who approved what, or when the client requires it.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -7966,10 +7928,6 @@ T9 CHƯA tìm trong log: không thấy khoá, token [chưa thử]
 <li><strong>Nếu khách chỉ cần một nền?</strong> Port một nền thôi. Hai bản song song là hai nơi phải sửa mỗi khi quy trình đổi.</li>
 </ul>
 
-<h3>cuongthai.com: có cần port không?</h3>
-<p>Hiện tại cuongthai.com chạy trên một VPS, ảnh build ở máy nhà, GitHub Actions kiểm lint, kiểm kiểu và chạy job dọn đĩa theo lịch, còn deploy bằng một script chạy tay. Chuyển sang Jenkins lúc này nghĩa là thêm một máy chủ phải sao lưu và vá, chưa đổi lại được gì rõ ràng.</p>
-<p>Nhưng các tiêu chí thì vẫn đáng đối chiếu với script đó. Ngày 23/09/2026 script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt SHA ngay lúc bắt đầu (tinh thần của tiêu chí B). Ngày 03/07/2026 hai quy trình deploy tự chạy đua nhau làm feed trả lỗi 500 (tiêu chí D). Đáng dùng Jenkins/GitLab CI khi có nhiều người cùng phát hành, cần ghi ai duyệt cái gì, hoặc khách hàng yêu cầu.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><code>Jenkinsfile</code> và <code>.gitlab-ci.yml</code> nằm trong repo, đổi qua review như mã. Phần deploy thường có người khác duyệt.</li>
@@ -8123,7 +8081,6 @@ deploy:
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "same word, same behaviour".</strong> This is the idea most likely to cost points here. A job skipped through <code>needs</code> on GitHub Actions is not handled the same way by GitLab. <code>environment { }</code> in a Jenkinsfile only sets variables; it is not the GitHub environment with reviewers. A manual button is not a second person's approval. For each familiar word, say what this platform really does with it.</p></div>
 <p>Questions an interviewer may ask an intern: "you ported a pipeline, how do you know it is right?", "how do you stop a pull request from reaching the production key?", "which CI tool would you choose?". Answer aloud in two parts: what happens, then why. In your first week on a project you may be asked to inventory an old pipeline or to run tests that break it on purpose. Do that on a practice repository, and ask before pressing any button that can reach production.</p>
-<p>cuongthai.com does not need a port today: one person, one VPS (a rented virtual server), images built on a home machine, a deploy script started by hand, and GitHub Actions used for checks and a weekly disk cleanup. Another CI server would be one more thing to patch. The tests of this chapter still apply to the script: fix the commit SHA (the commit's identifier) at the start, and make sure every check has failed at least once. Porting starts to pay off when a client requires a platform, several people release, or approvals must be recorded by name. If you do port, remember a real incident: on 3 July 2026 two automatic deploy workflows of cuongthai.com raced each other, and the feed returned error 500 because the database schema lagged behind the new image. Prevention: while moving platforms, only one side may deploy production.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/migration/github_actions/" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">GitLab — Migrate from GitHub Actions</span><span class="lc-sub">After the quiz, compare the official concept mapping with your own inventory.</span></span>
@@ -8165,7 +8122,6 @@ deploy:
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "cùng một chữ thì chạy giống nhau".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Job bị bỏ qua dây chuyền theo <code>needs</code> trên GitHub Actions không được GitLab xử lý như vậy. <code>environment { }</code> trong Jenkinsfile chỉ đặt biến, không phải environment (môi trường triển khai) có người duyệt của GitHub. Nút bấm tay không phải là người thứ hai phê duyệt. Gặp chữ quen, hãy nói nền này thật sự làm gì với nó.</p></div>
 <p>Câu người phỏng vấn có thể hỏi intern: "em port một pipeline rồi, làm sao biết nó đúng?", "làm sao để pull request (yêu cầu gộp nhánh) không chạm được khoá production?", "em chọn công cụ CI nào?". Hãy tập trả lời thành tiếng trong hai ý: chuyện gì xảy ra, rồi vì sao. Tuần đầu ở dự án, bạn có thể được giao kiểm kê một pipeline cũ hoặc chạy các phép thử cố tình làm hỏng nó. Làm trên repo tập, và hỏi trước khi bấm bất cứ nút nào có thể chạm production.</p>
-<p>cuongthai.com hiện chưa cần port: một người, một VPS (máy chủ ảo thuê), ảnh build ở máy nhà, deploy bằng một script bấm tay, GitHub Actions dùng cho việc kiểm và dọn đĩa hằng tuần. Thêm một máy chủ CI là thêm một thứ phải vá. Tinh thần của các phép thử trong chương vẫn dùng được cho script: chốt SHA (mã định danh commit) ngay từ đầu, và mỗi cửa kiểm phải từng đỏ ít nhất một lần. Port bắt đầu đáng công khi khách hàng bắt buộc nền tảng, có nhiều người cùng phát hành, hoặc cần ghi tên người duyệt. Nếu port, hãy nhớ một sự cố thật: ngày 03/07/2026 hai quy trình deploy tự động của cuongthai.com đua nhau, feed trả lỗi 500 vì schema cơ sở dữ liệu đi sau ảnh mới. Cách phòng: khi chuyển nền, chỉ một bên được deploy production.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/migration/github_actions/" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">GitLab — Migrate from GitHub Actions</span><span class="lc-sub">Làm xong thì so bảng đối chiếu khái niệm chính thức với bảng kiểm kê của bạn.</span></span>
@@ -8213,7 +8169,7 @@ deploy:
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "when is a run condition written inside the file the pull request can edit, so any condition there can be deleted. A credential stored in the folder of a separate deploy job cannot be used by the CI job, whatever its Jenkinsfile says. A second when is the tempting answer and has the same weakness. This still leaves other paths from lesson 9.2: production also needs an agent that never runs pull request builds.|||when là điều kiện chạy nằm ngay trong tệp mà pull request sửa được, nên viết thêm gì ở đó cũng xoá được. Credential cất trong folder của job deploy riêng thì job CI không dùng được, dù Jenkinsfile của nó viết gì. Thêm when thứ hai là đáp án dễ chọn và mắc đúng điểm yếu đó. Cách này vẫn chưa kín: theo bài 9.2, production còn cần agent riêng không nhận build của pull request."
+            "explanation": "When is a run condition written inside the file the pull request can edit, so any condition there can be deleted. A credential stored in the folder of a separate deploy job cannot be used by the CI job, whatever its Jenkinsfile says. A second when is the tempting answer and has the same weakness. This still leaves other paths from lesson 9.2: production also needs an agent that never runs pull request builds.|||When là điều kiện chạy nằm ngay trong tệp mà pull request sửa được, nên viết thêm gì ở đó cũng xoá được. Credential cất trong folder của job deploy riêng thì job CI không dùng được, dù Jenkinsfile của nó viết gì. Thêm when thứ hai là đáp án dễ chọn và mắc đúng điểm yếu đó. Cách này vẫn chưa kín: theo bài 9.2, production còn cần agent riêng không nhận build của pull request."
           },
           {
             "question": "On the ported pipeline the Docker daemon runs in a separate dind container and the agent has no gitleaks, so ci/scan.sh uses docker run -v. The scan stage is green and the log says \"scanned ~0 bytes (0)\" and \"no leaks found\". What is the right reading?|||Ở bản port, Docker daemon (tiến trình Docker làm việc thật) chạy trong container dind riêng, agent không cài gitleaks nên ci/scan.sh gọi docker run -v. Stage quét xanh, log ghi \"scanned ~0 bytes (0)\" và \"no leaks found\" (không thấy rò rỉ). Hiểu thế nào cho đúng?",
@@ -8237,7 +8193,7 @@ deploy:
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "optional: true means \"run even if that job is absent\". It adds no job and removes no job; it only silences the error that was accidentally keeping scan and deploy out. They had no condition, so they belong to every pipeline. The fix is to give scan and deploy the same condition as build. Chain skipping is the tempting habit from GitHub Actions: GitLab decides which jobs exist before anything runs.|||optional: true nghĩa là \"thiếu job kia vẫn chạy\". Nó không thêm, không bớt job nào; nó chỉ tắt cái lỗi đang vô tình chặn scan và deploy. Hai job đó không có điều kiện nên có mặt ở mọi pipeline. Cách sửa là cho scan và deploy cùng điều kiện với build. \"Bỏ qua dây chuyền\" là thói quen từ GitHub Actions, dễ chọn nhất: GitLab quyết job nào có mặt trước khi chạy bất cứ gì."
+            "explanation": "Optional: true means \"run even if that job is absent\". It adds no job and removes no job; it only silences the error that was accidentally keeping scan and deploy out. They had no condition, so they belong to every pipeline. The fix is to give scan and deploy the same condition as build. Chain skipping is the tempting habit from GitHub Actions: GitLab decides which jobs exist before anything runs.|||Optional: true nghĩa là \"thiếu job kia vẫn chạy\". Nó không thêm, không bớt job nào; nó chỉ tắt cái lỗi đang vô tình chặn scan và deploy. Hai job đó không có điều kiện nên có mặt ở mọi pipeline. Cách sửa là cho scan và deploy cùng điều kiện với build. \"Bỏ qua dây chuyền\" là thói quen từ GitHub Actions, dễ chọn nhất: GitLab quyết job nào có mặt trước khi chạy bất cứ gì."
           },
           {
             "question": "GitLab Free. SSH_KEY_FILE is a Protected variable scoped to production; deploy on main is manual. A merged change adds a job \"bao-cao\" on main with environment: production and no manual condition; its script reads \"$SSH_KEY_FILE\". The deploy button has not been pressed. What happens?|||GitLab gói Free. SSH_KEY_FILE là biến Protected (chỉ cấp cho nhánh được bảo vệ), scope (phạm vi) production; job deploy trên main là bấm tay. Một thay đổi đã merge thêm job \"bao-cao\" trên main có environment: production, không bấm tay; script của nó đọc \"$SSH_KEY_FILE\". Chưa ai bấm nút deploy. Chuyện gì xảy ra?",

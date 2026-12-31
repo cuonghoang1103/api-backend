@@ -4,6 +4,7 @@
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá Python; nền cho khoá Deep Learning. Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './machine-learning/_da-soan.mjs';
 
 export default {
   category: { slug: 'ai', name: 'AI & Tự động hoá', icon: 'Sparkles', sortOrder: 6 },
@@ -22,7 +23,7 @@ export default {
     requirements: 'Biết Python ở mức khoá "Python for Backend & AI" trên trang này (hàm, list/dict, đặc biệt là numpy/pandas ở Chương 10 của khoá đó). Không cần biết trước về xác suất/thống kê hay đại số tuyến tính — Chương 1–2 dạy đủ phần cần dùng.',
     documentsNote: 'Tài liệu chính: scikit-learn.org/stable/user_guide.html • numpy.org/doc • pandas.pydata.org/docs • Cuốn "An Introduction to Statistical Learning" (statlearning.com, bản PDF miễn phí) là tài liệu đọc thêm tốt cho phần lý thuyết mô hình.',
   },
-  sections: khung('ml', [
+  sections: daSoan(khung('ml', [
     ['Section 0 — What machine learning actually is', 'Mục 0 — Machine learning thực chất là gì', 'ML khác lập trình luật cứng ở đâu, và khi nào nó là công cụ đúng.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What ML is, a short history, and why it is not magic', 'Bắt đầu tại đây (1/2) — ML là gì, lịch sử ngắn gọn, và vì sao nó không phải phép màu', 'Lập trình luật cứng (if/else) vs học từ dữ liệu · Từ Perceptron 1957 tới scikit-learn 2007 tới thời đại LLM · ML là gì trong ba chữ: dữ liệu, mô hình, đánh giá · Câu hỏi phỏng vấn hay gặp'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — When rules beat ML, and how to study this course', 'Bắt đầu tại đây (2/2) — Khi nào luật cứng tốt hơn ML, và cách học khoá này', 'Tình huống: dùng ML cho bài toán mà một câu if đã giải quyết được, gây phức tạp thừa · ML vs LLM: khi nào cần huấn luyện mô hình riêng thay vì gọi API LLM có sẵn · Lộ trình: toán vừa đủ → numpy/pandas → quy trình sklearn → mô hình → đánh giá → dự án'],
@@ -105,5 +106,5 @@ export default {
       ['xay-quy-trinh', 'Building the full pipeline end to end', 'Xây toàn bộ quy trình từ đầu tới cuối', 'Làm sạch → feature engineering → pipeline sklearn → thử vài mô hình · Cross-validation để chọn mô hình và tinh chỉnh · So sánh với một baseline đơn giản (ví dụ: luôn đoán giá trị trung bình)'],
       ['tong-ket', 'Wrap-up: what this took, and where Deep Learning goes further', 'Tổng kết: khoá này bao phủ gì, và Deep Learning đi xa hơn thế nào', 'Checklist năng lực cả khoá · Khi nào ML cổ điển đủ, khi nào cần mạng nơ-ron sâu (dữ liệu ảnh/văn bản phi cấu trúc) · Trỏ khoá Deep Learning with PyTorch'],
     ]],
-  ]),
+  ])),
 };

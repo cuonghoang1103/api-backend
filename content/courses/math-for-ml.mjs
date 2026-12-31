@@ -7,6 +7,7 @@
  * Soạn chi tiết sau theo quy trình khoá Docker (content/courses/docker/_HOP-DONG.md). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './math-for-ml/_da-soan.mjs';
 
 export default {
   category: { slug: 'ai', name: 'AI & Tự động hoá', icon: 'Sparkles', sortOrder: 6 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'Toán THPT (hàm số, đạo hàm cơ bản — quên cũng được, Chương 1 ôn lại), Python cơ bản. Nên học trước khoá Python (/courses/python) tới Chương 10 (numpy). Học xong nên học tiếp Machine Learning (/courses/machine-learning), Thống kê & Khoa học dữ liệu (/courses/statistics-data-science) và Deep Learning (/courses/deep-learning).',
     documentsNote: 'Tài liệu chính: "Mathematics for Machine Learning" (Deisenroth, Faisal, Ong — Cambridge University Press 2020, bản PDF miễn phí tại mml-book.github.io) • MIT OpenCourseWare 18.06 Linear Algebra (Gilbert Strang, ocw.mit.edu) • 3Blue1Brown — "Essence of linear algebra" và "Essence of calculus" (3blue1brown.com) • Stanford CS229 lecture notes (cs229.stanford.edu) • "Deep Learning" (Goodfellow, Bengio, Courville — Phần I, deeplearningbook.org) • numpy.org/doc • Khan Academy (khanacademy.org).',
   },
-  sections: khung('math-ml', [
+  sections: daSoan(khung('math-ml', [
     ['Section 0 — Why math for ML, and how to learn it without fear', 'Mục 0 — Vì sao cần toán cho ML, và học không sợ', 'Toán nào thật sự cần, vì sao, và học theo cách nào để không bỏ cuộc.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What "math for ML" really is, where it came from, and the failures caused by not understanding it', 'Bắt đầu tại đây (1/2) — "Toán cho ML" thật ra là gì, nó từ đâu ra, và những thất bại vì không hiểu nó', 'Ba trụ cột bằng lời đời thường: đại số tuyến tính (dữ liệu là bảng số), giải tích (đi xuống dốc), xác suất (đo sự không chắc chắn) · Mốc lịch sử: Legendre/Gauss bình phương tối thiểu 1805–1809, Cauchy gradient descent 1847, Bayes 1763, Rosenblatt perceptron 1958, backpropagation Rumelhart–Hinton–Williams 1986, Transformer 2017 · Thất bại thật: mô hình tài chính Gaussian copula và khủng hoảng 2008 (giả định phân phối sai), loss NaN vì tràn số, chuẩn hoá quên làm khiến gradient descent không hội tụ · Vì sao "chỉ gọi thư viện" đủ để chạy nhưng không đủ để sửa khi hỏng'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, where it sits in the AI/Data roadmap, and how to study it', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, khoá nằm ở đâu trong lộ trình AI/Data, và học thế nào', 'Học xong: đọc paper, debug loss, hiểu vì sao model hỏng, qua vòng phỏng vấn toán của vị trí AI/ML/Data Scientist · Vị trí trong lộ trình nghề: tầng nền chung (python · math-for-ml) → machine-learning → deep-learning → llm-apps/rag/ai-agents → mlops-llmops; nhánh Data Scientist: math-for-ml → statistics-data-science · Cách học: hình trước, công thức sau, code luôn; mỗi bài một bài tập numpy 10 dòng · Mẹo cho người yếu tiếng Anh: bảng thuật ngữ Anh–Việt mỗi chương'],
@@ -118,5 +119,5 @@ export default {
       ['logistic-canh-bao', 'A logistic-regression alert model trained with your own Adam', 'Mô hình cảnh báo bằng hồi quy logistic huấn luyện bằng Adam tự viết', 'Gán nhãn sự cố đã biết · Huấn luyện bằng optimizer Chương 7 · Ngưỡng cảnh báo và đánh đổi báo nhầm/bỏ sót'],
       ['so-sanh-bao-cao', 'Compare with scikit-learn, write it up, and tell the story in an interview', 'So với scikit-learn, viết báo cáo và kể lại khi phỏng vấn', 'Kết quả tự viết vs sklearn phải khớp · Notebook tái lập được · Đoạn này sẽ được dùng lại ở /courses/statistics-data-science và /courses/mlops-llmops · Checklist toàn khoá'],
     ]],
-  ]),
+  ])),
 };

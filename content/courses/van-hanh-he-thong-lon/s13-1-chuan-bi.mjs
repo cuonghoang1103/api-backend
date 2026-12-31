@@ -20,7 +20,7 @@ export default {
 <pre><code class="language-text">python3 san.py --probe
 python3 du-muc.py --template &gt; plan.json
 python3 du-muc.py plan.json</code></pre>
-<p>The probe starts a child on a random loopback port, checks three requests and exits. Look for list 200, book 201, check 200 and one stored row. Each run starts empty. A control message on standard error shows the state. In my one-minute run the driver recorded 360 attempts. That count includes every outcome. Expect timings and the order of concurrent requests to vary. Ctrl+C or the command stop ends a session. Closing the input pipe closes the service.</p>
+<p>The probe starts a child on a random loopback port, checks three requests and exits. Look for list 200, book 201, check 200 and one stored row. Each run starts empty. A control message on standard error shows the state. In my one-minute run the driver recorded 360 attempts. That count includes every outcome. Expect timings and the order of concurrent requests to vary. Ctrl+C or the command stop ends a session. Closing the input to <code>san.py</code> disables keyboard commands. The driver prints <code>no keyboard input, traffic continues</code> and keeps sending requests until the scheduled end unless you interrupt the driver with Ctrl+C.</p>
 <p>The other two commands create a blank plan and check it. Expect RED followed by 81 missing fields and their paths. Keep the JSON keys and put your own text in each empty string. GREEN confirms presence alone. A meaningless string can pass. Ask a teammate to use the plan without asking you what you meant.</p>
 <h3>Three promises</h3>
 <table><tr><th>Journey</th><th>Good result</th><th>Eligible attempts</th><th>Deadline</th><th>Target</th><th>Window</th></tr>
@@ -72,7 +72,7 @@ python3 du-muc.py plan.json</code></pre>
 <pre><code class="language-text">python3 san.py --probe
 python3 du-muc.py --template &gt; plan.json
 python3 du-muc.py plan.json</code></pre>
-<p>Lệnh đầu mở tiến trình con trên một cổng ngẫu nhiên ở 127.0.0.1, thử ba lượt rồi thoát. Bạn cần thấy list 200, book 201, check 200 và một dòng đã lưu. Mỗi lần chạy bắt đầu từ kho trống. Thông tin điều khiển in ra luồng lỗi chuẩn. Lần chạy một phút của mình ghi 360 lượt, tính cả lượt hỏng. Thời gian và thứ tự các yêu cầu đồng thời có thể khác trên máy bạn. Gõ stop hoặc nhấn Ctrl+C để dừng. Đóng luồng vào cũng khiến dịch vụ đóng theo.</p>
+<p>Lệnh đầu mở tiến trình con trên một cổng ngẫu nhiên ở 127.0.0.1, thử ba lượt rồi thoát. Bạn cần thấy list 200, book 201, check 200 và một dòng đã lưu. Mỗi lần chạy bắt đầu từ kho trống. Thông tin điều khiển in ra luồng lỗi chuẩn. Lần chạy một phút của mình ghi 360 lượt, tính cả lượt hỏng. Thời gian và thứ tự các yêu cầu đồng thời có thể khác trên máy bạn. Gõ stop hoặc nhấn Ctrl+C để dừng. Nếu đóng đầu vào của <code>san.py</code>, bạn không gõ lệnh được nữa. Bạn sẽ thấy dòng <code>no keyboard input, traffic continues</code>. Chương trình vẫn tạo tải đến hết thời gian đã chọn, trừ khi bạn ngắt nó bằng Ctrl+C.</p>
 <p>Hai lệnh sau tạo kế hoạch trống rồi kiểm. Bạn sẽ thấy RED, số 81 và danh sách đường dẫn tới từng trường còn thiếu. Giữ tên trường JSON, điền nội dung vào từng chuỗi trống. GREEN chỉ xác nhận đã có chữ. Một câu vô nghĩa vẫn qua được. Hãy nhờ một bạn dùng kế hoạch mà không hỏi lại bạn định nói gì.</p>
 <h3>Ba lời hứa với sinh viên</h3>
 <table><tr><th>Hành trình</th><th>Kết quả tốt</th><th>Lượt tính vào mẫu</th><th>Hạn chờ</th><th>Mục tiêu</th><th>Cửa sổ</th></tr>

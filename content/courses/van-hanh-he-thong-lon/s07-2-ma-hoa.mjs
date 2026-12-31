@@ -20,7 +20,7 @@ wrong_row rejected true
   real: { en: code('sql', example), vi: code('sql', example) },
   en: `
 <p class="lead">An engineer restores a database dump for a rehearsal. The production disk was encrypted, yet the restored contact column is readable on the test machine. The disk did exactly what the team asked it to do. The team had expected the protection to travel with the export.</p>
-<p>You will decide where encryption belongs, explain which copies it protects and rotate a wrapping key without rewriting every booking. You will also check that a changed byte or a record copied to another room is rejected.</p>
+<p>You will decide where encryption belongs, explain which copies it protects and rotate a wrapping key without rewriting every booking. You will also check that a changed byte or ciphertext copied to another booking is rejected.</p>
 <h3>Follow the plaintext</h3>
 <p>A browser sends a booking to a gateway over TLS. The gateway reads the request and opens a second connection to the application. If the second connection is plain HTTP, the first protected connection ends at the gateway. Draw each hop and mark where plaintext is available.</p>
 <pre><code class="language-text">Browser → TLS → gateway → TLS → app → TLS → database
@@ -81,7 +81,7 @@ wrong_row rejected true
 `,
   vi: `
 <p class="lead">Một kỹ sư phục hồi tệp sao lưu để diễn tập. Đĩa hệ thống thật đã mã hoá mà cột liên hệ vẫn đọc được trên máy thử. Đĩa làm đúng việc được giao. Cả đội tưởng lớp bảo vệ ấy sẽ đi theo tệp xuất.</p>
-<p>Bạn sẽ chọn nơi đặt lớp mã hoá, giải thích bản nào được bảo vệ và xoay khoá bọc mà không phải ghi lại mọi lượt đặt. Bạn cũng sẽ thử đổi một byte và chuyển bản ghi sang phòng khác để thấy phép kiểm từ chối.</p>
+<p>Bạn sẽ chọn nơi đặt lớp mã hoá, giải thích bản nào được bảo vệ và xoay khoá bọc mà không phải ghi lại mọi lượt đặt. Bạn cũng sẽ thử đổi một byte và chép bản mã sang lượt đặt khác để thấy phép kiểm từ chối.</p>
 <h3>Lần theo chỗ có bản rõ</h3>
 <p>Trình duyệt gửi lượt đặt tới cổng qua TLS. Cổng đọc yêu cầu rồi mở kết nối thứ hai tới ứng dụng. Nếu đoạn sau dùng HTTP thường, kết nối được bảo vệ đầu tiên đã kết thúc ở cổng. Vẽ từng chặng và đánh dấu nơi có bản rõ.</p>
 <pre><code class="language-text">Trình duyệt → TLS → cổng → TLS → ứng dụng → TLS → CSDL

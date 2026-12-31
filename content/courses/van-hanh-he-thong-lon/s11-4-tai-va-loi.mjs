@@ -52,7 +52,7 @@ owner=booking-team due=2027-01-08 action=verify_spare_capacity
 <!-- real -->
 <p>This is an example of a follow-up record. The evidence identifies the workload and observed peak. The change describes the test the owner must perform. The acceptance condition tells the reviewer how to decide whether the work can be closed.</p>
 <p>In the fixture, try a temporary capacity of 120 after the first five seconds. With 90 new arrivals, thirty old requests can finish each second. Five more seconds drain the queue. That meets the ten-second target if the extra capacity is ready on time.</p>
-<p>Repeat both runs and attach their results. Check that the faster recovery did not come from dropping queued requests. A real test should reconcile the number accepted with completed, pending and explicitly refused work.</p>
+<p>Repeat both runs and attach their results. Check that the faster recovery did not come from dropping queued requests. Count requests refused at entry separately. At the time of the check, put each accepted request in one group. Count those waiting, running, completed successfully, failed or cancelled after joining the queue. These counts should add up to the number accepted.</p>
 <h3>Look at the people still waiting</h3>
 <p>A queue of 150 can represent 150 different people or a handful of clients retrying. The difference matters when deciding whether to slow admission or shorten work. Record original request identifiers separately from retry attempts, using synthetic identifiers for the rehearsal.</p>
 <p>A queue can also empty because callers abandon their requests. Include the oldest waiting age, the number of late answers and the count of users who actually completed the journey. The last request may finish much later than the first healthy response.</p>
@@ -116,7 +116,7 @@ owner=booking-team due=2027-01-08 action=verify_spare_capacity
 <!-- real -->
 <p>Đây là ví dụ một phiếu theo dõi sau diễn tập. Phần bằng chứng ghi tải và đỉnh hàng đợi. Phần thay đổi nói đội phụ trách cần thử gì. Điều kiện nghiệm thu giúp người xem lại quyết định đã đóng việc được chưa.</p>
 <p>Trong mô hình, thử cho hệ thống đạt 120 lượt mỗi giây sau năm giây đầu. Với 90 lượt mới, mỗi giây mình giải quyết thêm được 30 việc cũ. Mất năm giây nữa thì hàng trống. Như vậy đạt mục tiêu mười giây nếu năng lực bổ sung có mặt đúng lúc.</p>
-<p>Chạy lại cả hai mức tải rồi đính kèm kết quả. Kiểm xem thời gian rút ngắn có phải do bỏ bớt yêu cầu đang chờ hay không. Khi làm thật, đối chiếu số lượt đã nhận với số hoàn tất, số còn chờ và những lượt đã báo từ chối rõ ràng.</p>
+<p>Chạy lại cả hai mức tải rồi đính kèm kết quả. Kiểm xem thời gian rút ngắn có phải do bỏ bớt yêu cầu đang chờ hay không. Khi làm thật, tách lượt bị từ chối ngay khỏi lượt đã nhận. Với mỗi lượt đã nhận, ghi một trạng thái tại lúc kiểm. Đếm riêng lượt còn chờ, đang chạy, đã hoàn tất thành công, đã thất bại và đã bị huỷ sau khi vào hàng. Tổng phải khớp số đã nhận.</p>
 <h3>Nhìn vào những người còn đợi</h3>
 <p>Hàng dài 150 lượt có thể là 150 người khác nhau hoặc chỉ vài bên gọi cứ gửi lại. Phân biệt được hai trường hợp này sẽ giúp bạn chọn giữa làm chậm lúc nhận việc và rút ngắn thời gian xử lý. Trong buổi thử, ghi mã yêu cầu gốc riêng với số lần thử lại, dùng mã giả.</p>
 <p>Hàng đợi cũng có thể trống vì người gọi bỏ cuộc. Đo tuổi lượt chờ lâu nhất, số câu trả lời về muộn và số người làm xong việc. Lượt cuối có thể hoàn tất rất lâu sau khi bạn thấy câu trả lời tốt đầu tiên.</p>

@@ -4,9 +4,15 @@ const example = `
 import { setTimeout as delay } from 'node:timers/promises';
 
 export async function readFixture(read, parent) {
-  const signal = AbortSignal.any([parent, AbortSignal.timeout(200)]);
+  const limit = 200;
+  const deadline = performance.now() + limit;
+  const signal = AbortSignal.any([parent, AbortSignal.timeout(limit)]);
+  signal.throwIfAborted();
   const data = await read({ signal });
   signal.throwIfAborted();
+  if (performance.now() >= deadline) {
+    throw new DOMException('Read timed out', 'TimeoutError');
+  }
   return data;
 }
 
@@ -14,6 +20,25 @@ const read = async ({ signal }) => {
   await delay(250, undefined, { signal });
   return 'rooms';
 };
+`;
+
+const retry = `
+const fast = async () => {
+  await delay(50);
+  return 'rooms';
+};
+const busy = async () => {
+  const start = performance.now();
+  while (performance.now() - start < 240) {}
+  return 'rooms';
+};
+for (const reader of [read, fast, busy]) {
+  try {
+    console.log(await readFixture(reader, new AbortController().signal));
+  } catch (error) {
+    console.log(error.name);
+  }
+}
 `;
 
 export default bai({
@@ -66,8 +91,13 @@ quota_used 100
 <p>This is an application quota. It does not exercise the operating system's treatment of partial writes or a database's recovery process. If a product saves a file and then records a row, test what a reader sees when the first step fails. It should never advertise a complete file that cannot be opened.</p>
 <h3>Putting it into a real system</h3>
 <!-- real -->
-<p>This Node example takes a caller's cancellation signal and combines it with a local deadline. The reader receives the combined signal. The last check rejects a late result even if the reader ignored the signal while it was working.</p>
-<p>In an isolated test, pass a fresh controller's signal and the sample reader to the function. Expect a timeout when the reader waits for 250 milliseconds. Shorten the wait to fifty and expect rooms. Abort the parent before the call and check that the cancelled task does not continue spending time in the reader.</p>
+<p><code>throwIfAborted()</code> only checks the signal. A busy event loop can delay the timeout signal, so we also check the clock before returning data. This rejects late results. It cannot force the reader to stop at exactly 200 ms.</p>
+<p>Append this test to the <code>.mjs</code> file in an isolated lab. The first reader waits for 250 ms and gets cancelled. The next waits just 50 ms. The last deliberately blocks the event loop for 240 ms.</p>
+${code("javascript", retry)}
+<div class="out">AbortError
+rooms
+TimeoutError</div>
+<p>Try again with a signal the caller has already aborted. Does the reader run?</p>
 <p>For PostgreSQL or Redis, check whether the client library supports cancellation of work already sent. Releasing a caller can leave a query or command running. Compare the application count of active calls with the service's own view before deciding that your deadline freed capacity.</p>
 <h3>Moving beyond one exchange</h3>
 <p>Toxiproxy can provide a controlled route to an isolated PostgreSQL or Redis instance. Chaos Mesh lets a team describe experiments against selected workloads in Kubernetes. See <a href="/courses/incident-response/learn?lessonSlug=ir-11-3-cong-cu">the tool overview</a> for the differences. Keep the target list within the test environment and prove that clients actually use the chosen route.</p>
@@ -133,8 +163,13 @@ quota_used 100
 <p>Đây là hạn mức ở tầng ứng dụng. Nó chưa cho thấy hệ điều hành xử lý thế nào khi chỉ ghi được một phần tệp hay cơ sở dữ liệu khôi phục ra sao. Nếu sản phẩm lưu tệp rồi mới ghi một dòng vào bảng, hãy kiểm người đọc thấy gì khi bước đầu thất bại. Tránh báo có tệp hoàn chỉnh trong khi người dùng mở không được.</p>
 <h3>Đưa vào hệ thống thật</h3>
 <!-- real -->
-<p>Đoạn Node này nhận tín hiệu huỷ từ bên gọi rồi ghép với hạn chờ riêng. Hàm đọc nhận tín hiệu chung. Lệnh kiểm cuối loại kết quả về muộn ngay cả khi hàm đọc bỏ qua tín hiệu trong lúc làm việc.</p>
-<p>Trong môi trường thử, truyền tín hiệu của một AbortController mới cùng hàm đọc mẫu vào readFixture. Đợi 250 mili giây thì phải gặp lỗi hết hạn. Rút xuống 50 thì nhận được rooms. Huỷ từ bên gọi trước khi bắt đầu rồi kiểm xem tác vụ đọc có còn mất thời gian đợi hay không.</p>
+<p><code>throwIfAborted()</code> chỉ kiểm tín hiệu huỷ. Nếu vòng lặp sự kiện bận, tín hiệu hết hạn có thể tới muộn. Vì vậy trước khi trả dữ liệu, ta kiểm thêm đồng hồ. Cách này loại kết quả muộn, nhưng không ép hàm đọc dừng ở đúng 200 ms.</p>
+<p>Thêm đoạn sau vào cuối tệp <code>.mjs</code> để thử riêng. Lượt đầu đợi 250 ms và nhận tín hiệu huỷ. Lượt sau chỉ đợi 50 ms. Lượt cuối cố ý giữ vòng lặp bận 240 ms.</p>
+${code("javascript", retry)}
+<div class="out">AbortError
+rooms
+TimeoutError</div>
+<p>Thử thêm một lần với tín hiệu đã bị bên gọi huỷ. Hàm đọc có được gọi không?</p>
 <p>Với PostgreSQL hoặc Redis, hãy xem thư viện phía gọi có hỗ trợ huỷ việc đã gửi đi không. Phía ứng dụng có thể đã thôi chờ trong khi câu truy vấn vẫn chạy. So số lượt đang làm ở ứng dụng với số đo từ dịch vụ trước khi kết luận rằng đặt hạn đã trả lại tài nguyên.</p>
 <h3>Khi cần thử nhiều hơn một lượt trao đổi</h3>
 <p>Toxiproxy giúp tạo đường đi có kiểm soát tới PostgreSQL hoặc Redis trong môi trường riêng. Chaos Mesh cho phép mô tả thí nghiệm trên các nhóm tiến trình được chọn trong Kubernetes. Bạn có thể xem <a href="/courses/incident-response/learn?lessonSlug=ir-11-3-cong-cu">bài giới thiệu công cụ</a> để chọn. Giữ danh sách đích trong lab và kiểm xem bên gọi có thực sự đi qua đường ấy.</p>

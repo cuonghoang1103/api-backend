@@ -50,7 +50,7 @@ guarded True active 3 addresses 1
 <p>Use Ctrl+C to stop or put STOP in the working directory before the next variant. A temporary directory holds the feature file and is removed on exit. No network or existing configuration is touched.</p>
 <p>Save this as <code>cloudflare-aws.py</code> in a fresh directory and run the command below.</p>
 <!-- lab -->
-<p>The first reader fails at its limit. The active version is then two, but its address count is zero. In the guarded run the file is rejected and the three previous features remain. The delayed write cannot replace version three, which retains one address.</p>
+<p>The first reader fails at its limit. The active version is then two, but its address count is zero. The guard rejects the six rows. The <code>active</code> list in memory still holds three entries. The program already overwrote the <code>features</code> file before checking it, so the file still contains all six rows. The delayed write cannot replace version three, which retains one address.</p>
 <p>The model changes two controls at once. To distinguish their effects, disable just the protection during cleanup while keeping the write condition. With this precise ordering, version three still survives. A different cleanup policy could still remove a valid plan, so test that invariant separately.</p>
 <h3>Putting it into a real system</h3>
 <!-- real -->
@@ -118,7 +118,7 @@ guarded True active 3 addresses 1
 <p>Nhấn Ctrl+C để dừng hoặc đặt STOP trong thư mục chạy trước lượt thử tiếp. Tệp đặc trưng nằm trong thư mục tạm được dọn khi thoát. Chương trình không đụng tới mạng hay cấu hình sẵn có.</p>
 <p>Lưu mã vào <code>cloudflare-aws.py</code> trong thư mục riêng rồi chạy lệnh dưới đây.</p>
 <!-- lab -->
-<p>Bộ đọc đầu gặp lỗi vì vượt trần. Bản đang dùng sau đó là hai nhưng số địa chỉ bằng 0. Khi có chốt, tệp bị từ chối và ba đặc trưng trước đó vẫn còn. Lượt ghi muộn không thay được bản ba, bản này vẫn giữ một địa chỉ.</p>
+<p>Bộ đọc đầu gặp lỗi vì vượt trần. Bản đang dùng sau đó là hai nhưng số địa chỉ bằng 0. Chốt kiểm từ chối nạp sáu dòng mới. Danh sách <code>active</code> trong bộ nhớ vẫn có ba mục. Tệp <code>features</code> đã bị ghi đè trước lúc kiểm nên vẫn chứa cả sáu dòng. Lượt ghi muộn không thay được bản ba, bản này vẫn giữ một địa chỉ.</p>
 <p>Mô hình đổi hai cách bảo vệ cùng lúc. Để tách tác dụng, thử bỏ riêng phần giữ bản đang dùng lúc dọn, vẫn giữ điều kiện ghi. Với thứ tự này, bản ba vẫn còn. Quy tắc dọn khác vẫn có thể xoá bản hợp lệ, nên hãy kiểm riêng điều kiện giữ bản đang dùng.</p>
 <h3>Đưa vào hệ thống thật</h3>
 <!-- real -->

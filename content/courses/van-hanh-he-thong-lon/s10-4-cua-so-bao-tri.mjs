@@ -39,7 +39,7 @@ reopened 201 count 2
 <p>For a user-facing plan, record the time zone and the expected interval. A maintenance window that starts at three for one campus can land in the middle of a working day elsewhere. Confirm that the team responsible for the change and the person who can reverse it are both available.</p>
 <h3>Switch a running server</h3>
 <p>The Node example uses a small hourly fixture and starts a temporary HTTP server on 127.0.0.1. The client begins one booking and waits until the server has admitted it. A promise holds the work open so the experiment has a repeatable order.</p>
-<p>The driver turns on read-only mode, sends four reads and six new writes, then releases the original booking. It reopens writes and submits another booking. The server closes in a finally block. The hourly traffic is invented, and the HTTP responses are real.</p>
+<p>The driver turns on read-only mode, sends four reads and six new writes, then releases the original booking. It reopens writes and submits another booking. The server closes in a finally block. The hourly traffic is invented, and the HTTP responses are real. Each successful write only increments <code>count</code> in memory. This lab does not write to a database.</p>
 <p>Save the code as <code>cua-so-bao-tri.mjs</code> and run the command below.</p>
 <!-- lab -->
 <p>Hour three has nineteen calls in the fixture. While one write was active, all four reads succeeded and the six new writes received 503 with a Retry-After value of sixty seconds. The original write completed with 201. After reopening, the next write also succeeded and the count reached two.</p>
@@ -102,7 +102,7 @@ reopened 201 count 2
 <p>Khi báo cho người dùng, ghi múi giờ và khoảng thời gian dự kiến. Ba giờ sáng ở một cơ sở có thể là giữa ngày làm việc ở nơi khác. Xác nhận đội thực hiện và người có quyền lùi đều có mặt.</p>
 <h3>Đổi chế độ máy chủ đang chạy</h3>
 <p>Ví dụ Node dùng mẫu lưu lượng theo giờ và mở máy chủ HTTP tạm tại 127.0.0.1. Bên gửi bắt đầu một lượt đặt rồi đợi máy chủ nhận. Một promise giữ việc ấy đang chạy để thứ tự thử lặp lại được.</p>
-<p>Mã bật chỉ đọc, gửi bốn lượt đọc và sáu lệnh ghi mới rồi cho lượt đầu làm xong. Sau đó mở ghi lại và gửi thêm một lượt. Máy chủ đóng trong khối finally. Lưu lượng theo giờ là giả định còn phản hồi HTTP là thật.</p>
+<p>Mã bật chỉ đọc, gửi bốn lượt đọc và sáu lệnh ghi mới rồi cho lượt đầu làm xong. Sau đó mở ghi lại và gửi thêm một lượt. Máy chủ đóng trong khối finally. Lưu lượng theo giờ là giả định còn phản hồi HTTP là thật. Mỗi lượt ghi thành công chỉ tăng biến <code>count</code> trong bộ nhớ. Lab chưa ghi vào cơ sở dữ liệu.</p>
 <p>Lưu mã thành <code>cua-so-bao-tri.mjs</code> rồi chạy lệnh dưới đây.</p>
 <!-- lab -->
 <p>Giờ thứ ba có mười chín lượt trong mẫu. Khi một lệnh ghi còn chạy, cả bốn lượt đọc qua được, sáu lệnh ghi mới nhận 503 kèm Retry-After sáu mươi giây. Lượt đầu xong với 201. Mở lại thì lượt sau cũng thành công và số đếm lên hai.</p>

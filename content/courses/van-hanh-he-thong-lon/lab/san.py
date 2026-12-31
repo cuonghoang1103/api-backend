@@ -26,6 +26,16 @@ def control(action, hidden=False):
     global key
     if action == "stop":
         raise KeyboardInterrupt
+    if action == "check" or action.startswith("check "):
+        value = action[5:].strip()
+        if not (value.isascii() and value.isdecimal() and len(value) <= 16
+                and 1 <= int(value) <= 2**53 - 1):
+            print("usage: check ID", file=sys.stderr)
+            return
+        number = int(value)
+        row = request("check", number, key)
+        print("check", number, row[4], row[5], file=sys.stderr)
+        return
     if action == "old":
         print(elapsed(), "previous revision", request("list", 1, key - 1)[4], file=sys.stderr)
         return

@@ -13,7 +13,7 @@ export default bai({
     p("For a delay of x minutes, subtract 2 and square the difference to get the penalty f(x) = (x − 2)². The slope is twice the difference and vanishes at x = 2. Satisfaction moves in the opposite direction, so its slope also vanishes there. A zero derivative gives us a stationary point, which tells us only that the tangent is horizontal.",
       "Với số phút dời lịch x, ta lấy x trừ 2 rồi bình phương để tính điểm phạt, viết f(x) = (x − 2)². Độ dốc bằng hai lần phần lệch nên tại x = 2 nó bằng 0. Điểm hài lòng đổi theo chiều ngược lại nên độ dốc ở đó cũng bằng 0. Chỗ có đạo hàm bằng 0 gọi là điểm dừng, tên này chỉ cho biết tiếp tuyến nằm ngang."),
     h("Is the slope increasing?",
-      "Độ dốc có đang tăng 0?"),
+      "Độ dốc có đang tăng không?"),
     p("On the penalty curve the slopes at minutes 1, 2 and 3 are −2, 0 and 2. Every minute the slope gains 2. The rate of change of the slope itself is the <strong>second derivative</strong>, written f″(x), read as f double prime at x. Its units here are points per minute squared.",
       "Trên đường phạt, đi qua phút 1, 2, 3 thì độ dốc lần lượt là −2, 0, 2. Mỗi phút độ dốc tăng 2. Tốc độ thay đổi của chính độ dốc là <strong>đạo hàm bậc hai</strong>, viết f″(x), đọc là f hai phẩy tại x. Ở đây đơn vị là điểm phạt trên phút bình phương."),
     p("Around minute 2 the penalty slope changes from negative to positive because the second derivative is 2. We descend and then climb, finding a minimum. Satisfaction has second derivative −2, so we climb and then descend, finding a maximum. What if both derivatives vanish? Look at the curve below and cover everything outside the interval from −1 to 1.",

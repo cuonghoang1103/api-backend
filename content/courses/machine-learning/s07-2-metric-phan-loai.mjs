@@ -102,7 +102,7 @@ print(round(roc_auc_score(t, s**2), 4))`,
 [0.629, 0.095, 0.165]
 0.6809`, 'python'),
     p("The stamp gives 969 and zero above 231 and zero. Recall is 0 and precision has a zero denominator because nobody was called. Calling the reporting function at 0.50 gives 13 false alarms and 22 hits, or 35 calls. Compared with 170 calls at 0.30, the desk saves 135 calls but loses 54 detections. The last line squares the probabilities, preserving their order because they are nonnegative, so AUC stays at 0.6809.",
-      "Con dấu cho hàng trên 969 và 0, hàng dưới 231 và 0. Recall bằng 0 vì bỏ sót cả 231 lượt vắng. Precision không xác định vì số cuộc gọi trúng chia cho tổng số cuộc gọi là 0/0. Nâng ngưỡng tiết kiệm 135 cuộc nhưng mất 54 lượt phát hiện. Bình phương giữ thứ tự các số 0 âm nên AUC giữ nguyên."),
+      "Con dấu cho hàng trên 969 và 0, hàng dưới 231 và 0. Recall bằng 0 vì bỏ sót cả 231 lượt vắng. Precision không xác định vì số cuộc gọi trúng chia cho tổng số cuộc gọi là 0/0. Nâng ngưỡng tiết kiệm 135 cuộc nhưng mất 54 lượt phát hiện. Bình phương giữ thứ tự các số không âm nên AUC giữ nguyên."),
   ],
   tuKiem: [
     [["Who are the 155?",

@@ -105,7 +105,7 @@ True`, 'python'),
   ],
   phongVan: [
     [["How do you test backprop before training?","Em kiểm backprop trước khi huấn luyện thế nào?"],["“I’d take a tiny network away from corners and check every entry by central differences. I’d also try one inactive branch.”","“Em lấy mạng nhỏ tránh góc gấp và so từng ô với sai phân trung tâm. Em thử thêm ca tắt 1 nhánh.”"]],
-    [["Does backprop update the weights?","Backprop có tự sửa trọng số 0?"],["“It gives me the derivatives. A separate step decides how to use them to change the weights.”","“Nó cho em đạo hàm. Bước tiếp theo mới chọn cách dùng các số đó để sửa trọng số.”"]],
+    [["Does backprop update the weights?","Backprop có tự sửa trọng số không?"],["“It gives me the derivatives. A separate step decides how to use them to change the weights.”","“Nó cho em đạo hàm. Bước tiếp theo mới chọn cách dùng các số đó để sửa trọng số.”"]],
   ],
   tiep: link("math-for-ml", "math-ml-7-1-gradient-descent", "7.1 — Gradient descent from scratch, and the learning rate", "7.1 — Gradient descent tự viết, và tốc độ học"),
   lien: [link("deep-learning", "dl-1-3-gradient-thuc-hanh", "1.3 — Computing gradients by hand, then by autograd", "1.3 — Tính gradient bằng tay, rồi bằng autograd")],

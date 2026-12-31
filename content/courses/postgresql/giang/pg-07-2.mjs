@@ -31,7 +31,7 @@ export default walkPg('pg-07-2', 'Correlated subqueries, EXISTS & the NOT IN tra
     `<p>NOT EXISTS trả lời "tìm các dòng không có cặp", câu hỏi bạn từng giải bằng LEFT JOIN IS NULL ở bài 5.2. Nó đọc như câu nói: người dùng mà không tồn tại ghi chú nào. Chỉ có Ngoc.</p>`],
   [10, 'Why "SELECT 1"? EXISTS ignores the select list',
     `<p>EXISTS only asks whether a row came back, never what is in it. SELECT 1, SELECT star and SELECT NULL give identical results.</p><p>SELECT 1 is the convention: it says "I do not care what".</p>`,
-    `<p>EXISTS chỉ hỏi có dòng nào trả về 0, không bao giờ hỏi bên trong là gì. SELECT 1, SELECT dấu sao và SELECT NULL cho kết quả y hệt.</p><p>SELECT 1 là quy ước: nó nói "tôi không quan tâm cái gì".</p>`],
+    `<p>EXISTS chỉ hỏi có dòng nào trả về không, không bao giờ hỏi bên trong là gì. SELECT 1, SELECT dấu sao và SELECT NULL cho kết quả y hệt.</p><p>SELECT 1 là quy ước: nó nói "tôi không quan tâm cái gì".</p>`],
   [11, 'EXISTS stops at the first hit',
     `<p>With 2,000 users and 400,000 notes, EXISTS took 2.5 milliseconds and count(*) greater than 0 took 172. Same answer, about 70 times slower.</p><p>EXISTS reads one row per user and stops; the count reads all 200 matching notes to throw the number away.</p>`,
     `<p>Với 2.000 người dùng và 400.000 ghi chú, EXISTS mất 2,5 mili giây còn count(*) lớn hơn 0 mất 172. Cùng đáp án, chậm hơn khoảng 70 lần.</p><p>EXISTS đọc một dòng cho mỗi người rồi dừng; count đọc cả 200 ghi chú khớp chỉ để vứt con số đi.</p>`],

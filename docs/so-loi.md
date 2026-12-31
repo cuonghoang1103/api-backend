@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/01/2027 — Web — Mười hai câu tiếng Việt bị đổi chữ "không" thành số 0 (WEB-153)
+- **Triệu chứng:** câu hỏi và lời giảng đọc rất lạ, ví dụ "Backprop có tự sửa trọng số 0?", "có bị vượt hạn mức 0." Có ở Machine Learning, Math for ML và lời giảng PostgreSQL, Spring Boot, System Design.
+- **Nguyên nhân:** bộ đổi số từ chữ sang chữ số coi "không" cuối câu hỏi là số 0; phép kiểm cũ chỉ bắt chiều ngược lại (số 0 bị viết thành "không") và bỏ qua thư mục lời giảng `giang/`.
+- **Cách sửa (commit cùng mục này):** sửa tay từng câu sau khi quét toàn bộ khoá và bài luyện theo ba dạng: "có … 0?", "xem/kiểm … có … 0." và "có hoặc 0". Các số 0 đúng nghĩa giữ nguyên.
+- **Ảnh hưởng:** chỉ sai chữ, không đổi tiến độ học. Người học dễ hiểu nhầm câu hỏi có/không thành câu hỏi về giá trị 0.
+- **Bài học:** sau mỗi lượt đổi chữ hàng loạt phải quét cả hai chiều đổi nhầm, trên mọi thư mục có chữ hiển thị.
+
 ### 01/01/2027 — Web — Bài chữ khoá Vận hành hệ thống lớn có 31 chỗ sai số, thiếu bước hoặc nói quá (WEB-152)
 
 - **Triệu chứng:** Bài 3.5 ghi 700 lượt và im từ giây 8, chạy thật ra 750 và giây 9. Bài 1.3 nói cảnh báo tắt vì cửa sổ "sạch lỗi" và `FAST_PAGE` kêu suốt 6 giờ, thật ra còn 1/600 lỗi và kêu 305/360 phút. Bài 1.2 gán cả 12.350 lượt xem lịch cũ thành lỗi 409. Ví dụ hạn chờ ở bài 11.2 vẫn trả dữ liệu muộn khi vòng lặp bận. Thẻ diễn tập 13.3 bảo ghi mã đặt chỗ nhưng `san.py` không có lệnh tra mã. Bài 1.5 không có chỗ lấy tệp khởi đầu.

@@ -95,7 +95,7 @@ print(a == pick(np.random.default_rng(42)))`, `False 841
 True`, "python"),
   ],
   tuKiem: [
-    [["Do two calls on the same generator return the same pair?", "Hai lần gọi random trên cùng đối tượng có trả cùng cặp số 0?"], ["The calls usually return different stretches of the sequence. Each draw advances the generator state.", "Thông thường hai lần lấy hai đoạn khác nhau. Bộ sinh tiến trạng thái sau mỗi lần rút."]],
+    [["Do two calls on the same generator return the same pair?", "Hai lần gọi random trên cùng đối tượng có trả cùng cặp số không?"], ["The calls usually return different stretches of the sequence. Each draw advances the generator state.", "Thông thường hai lần lấy hai đoạn khác nhau. Bộ sinh tiến trạng thái sau mỗi lần rút."]],
     [["Does seed 42 produce a better split than seed seven?", "Hạt giống 42 có làm phép chia tốt hơn hạt giống 7 không?"], ["There is no inherent quality advantage to 42. We use it so others can start from the same state.", "Không có lý do để ưu tiên 42 về chất lượng. Ta dùng nó để người khác có thể bắt đầu từ cùng trạng thái."]],
     [["Why check both intersection and union of booking IDs?", "Tại sao kiểm cả phần chung và phần hợp của mã lượt?"], ["The intersection catches bookings assigned to both sets. The union helps detect omitted bookings.", "Phần chung phát hiện lượt nằm ở cả hai tập. Phần hợp giúp phát hiện lượt bị bỏ quên khi chia."]],
     [["Does a seed guarantee agreement across all environments?", "Cùng seed có đảm bảo kết quả qua mọi môi trường không?"], ["We also need consistent data, call order and generator behavior. Changing a library or algorithm can change the sequence.", "Cần giữ cả dữ liệu, thứ tự lệnh và cách sinh số. Thay đổi thư viện hoặc thuật toán có thể đổi chuỗi kết quả."]],

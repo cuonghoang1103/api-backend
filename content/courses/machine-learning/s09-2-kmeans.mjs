@@ -96,7 +96,7 @@ print(sorted(d["style"].unique()))`,
     p("Run b uses seed 7 while m retains the result from 42. Agreement of 1.0 tells us every pair of rooms is grouped the same way. Only now do we open style for the cross-tabulation and print the names alphabetically to identify the columns.",
       "Lần chạy b dùng hạt giống 7, còn m giữ kết quả với 42. Điểm đồng thuận 1,0 cho biết mọi cặp phòng được ghép giống nhau. Đến đây mới mở cột style để đếm, rồi in tên các kiểu theo thứ tự chữ cái để biết mỗi cột số thuộc về ai."),
     p("The first row puts all 50 fast-turnover rooms in the open category. The other rows match research and teaching just as neatly. The generator produced three fairly distinct patterns, so with new diaries we would still inspect borderline rooms to see whether the suggested roster works.",
-      "Nhìn hàng đầu, cả 50 phòng đổi khách nhanh đều thuộc kiểu open. Hai hàng sau cũng khớp trọn với research và teaching. Vì bộ sinh đã tạo ba kiểu khá rõ, lần tới khi nhận sổ mới ta vẫn cần mở vài sổ sát ranh để xem lịch gợi ý có dùng được 0."),
+      "Nhìn hàng đầu, cả 50 phòng đổi khách nhanh đều thuộc kiểu open. Hai hàng sau cũng khớp trọn với research và teaching. Vì bộ sinh đã tạo ba kiểu khá rõ, lần tới khi nhận sổ mới ta vẫn cần mở vài sổ sát ranh để xem lịch gợi ý có dùng được không."),
   ],
   tuKiem: [
     [["Must a centre be an actual room?",

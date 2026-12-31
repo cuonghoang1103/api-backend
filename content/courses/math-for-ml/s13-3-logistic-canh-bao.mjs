@@ -75,7 +75,7 @@ expected change [-0.03  0.03 -0.  ]`, "python"),
   tuKiem: [
     [["Why include faulty training hours this time?", "Vì sao tập học lần này có cả giờ lỗi?"], ["Logistic regression needs both labels to learn the distinction. Removing fault hours would remove all positive examples.", "Hồi quy logistic cần cả hai nhãn để học cách phân biệt. Bỏ giờ lỗi sẽ làm mất ví dụ dương."]],
     [["Why check gradients at nonzero weights?", "Vì sao kiểm gradient ở trọng số khác 0?"], ["At 0 the penalty derivative also vanishes. A missing penalty can slip through that check.", "Tại 0, đạo hàm khoản phạt cũng bằng 0. Lỗi bỏ quên khoản ấy có thể lọt qua phép kiểm."]],
-    [["Can a lower cutoff reduce alert count?", "Giảm ngưỡng có thể làm giảm số cảnh báo 0?"], ["With fixed scores and the same comparison, every old alert remains. A lower threshold can only add alerts.", "Với cùng điểm và cùng quy tắc so sánh, mọi cảnh báo cũ vẫn còn. Ngưỡng thấp hơn chỉ có thể thêm cảnh báo."]],
+    [["Can a lower cutoff reduce alert count?", "Giảm ngưỡng có thể làm giảm số cảnh báo không?"], ["With fixed scores and the same comparison, every old alert remains. A lower threshold can only add alerts.", "Với cùng điểm và cùng quy tắc so sánh, mọi cảnh báo cũ vẫn còn. Ngưỡng thấp hơn chỉ có thể thêm cảnh báo."]],
     [["Does a negative power coefficient prove high power prevents failure?", "Hệ số công suất âm có chứng minh điện cao ngăn sự cố?"], ["It reflects a conditional association in training. That set contains only 1 fault type and cannot establish causation.", "Không, hệ số phản ánh quan hệ trong tập học khi giữ các cột khác cố định. Tập ấy chỉ có một kiểu hỏng."]],
   ],
   phongVan: [

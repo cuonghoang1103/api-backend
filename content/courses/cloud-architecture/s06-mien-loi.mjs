@@ -1,0 +1,87 @@
+import { bai, p, h, soDo, loi, link, chay } from './_chung.mjs';
+
+export default bai({
+  lead: ["The on-call engineer sees two healthy application servers and a flood of failed bookings. Both servers use the same database, and its zone has lost connectivity. Your lead asks how much downtime the original design allowed and which failure could take out both copies. You’ll draw LabFlow’s failure domains and calculate what redundancy can buy under explicit assumptions.",
+    "Người trực thấy hai máy ứng dụng vẫn khoẻ nhưng hàng loạt lượt đặt phòng thất bại. Cả hai dùng chung cơ sở dữ liệu vừa mất kết nối vì sự cố ở vùng khả dụng. Trưởng nhóm hỏi thiết kế ban đầu cho phép ngừng bao lâu và lỗi nào làm cả hai bản tê liệt. Bạn sẽ vẽ miền lỗi của LabFlow và tính lợi ích của dự phòng theo giả định rõ ràng."],
+  noiDung: [
+    h("Why ships have compartments",
+      "Vì sao tàu có nhiều khoang?"),
+    p("A cargo ship has watertight compartments. If one fills with water, the doors close and the other compartments stay dry. A failure domain is a group of things that can fail together. The blast radius is the actual scope of impact. A database failure in one compartment might stop every booking if all the other compartments rely on it.",
+      "Nếu một khoang bị thủng nước tràn vào, cửa kín đóng sập lại, các khoang bên cạnh vẫn khô và tàu không chìm. Trong kiến trúc đám mây, mỗi khoang kín như vậy gọi là một miền lỗi, tiếng Anh là Failure Domain. Và vùng chịu ảnh hưởng khi sự cố nổ ra gọi là bán kính nổ, tiếng Anh là Blast Radius. Nếu khoang chứa cơ sở dữ liệu gặp sự cố, mọi lượt đặt phòng vẫn có thể dừng khi các khoang khác cùng phụ thuộc vào đó."),
+    p("Start with one process or instance. A memory leak can stop it, and a health check can take it out of rotation while a replacement starts. At the next level, a rack can share a power supply or a network switch. Hosts in that rack may disappear together. Check placement options such as an AWS spread placement group or Azure availability set for the particular infrastructure.",
+      "Bắt đầu từ một tiến trình hoặc máy. Rò rỉ bộ nhớ có thể làm nó dừng, kiểm tra sức khoẻ giúp rút máy khỏi luồng phục vụ trong lúc bật máy thay thế. Ở tầng tiếp theo, tủ máy (rack) có thể dùng chung nguồn điện hoặc bộ chuyển mạch. Nhiều máy cùng tủ có thể mất kết nối. Đội cần xem lựa chọn phân bố như Spread Placement Group của AWS hoặc Availability Set của Azure theo từng hạ tầng."),
+    p("An availability zone (AZ) has separate infrastructure for power, cooling and networking. A region contains multiple zones. A local power failure might isolate one zone, whereas a wider failure can affect an entire region. Additional zones and regions can add charges for idle capacity, connections and replicas. Estimate these before provisioning and check which failures the design must survive.",
+      "Vùng khả dụng (availability zone, AZ) có hạ tầng điện, làm mát và mạng riêng. Vùng địa lý (region) gồm nhiều AZ. Mất điện cục bộ có thể cô lập một AZ, còn sự cố lớn hơn ảnh hưởng cả vùng. Thêm AZ hay vùng địa lý có thể tăng phí máy chờ, kết nối và bản sao. Trước khi cấp tài nguyên, đội cần tính các khoản ấy và chốt loại lỗi cần chịu được."),
+    soDo("A[Region] --> B[Zone A]\n  A --> C[Zone B]\n  B --> D[Rack]\n  D --> E[Instance]\n  C --> F[Instance]\n  E --> G[Shared database]\n  F --> G",
+      "A[Vùng địa lý] --> B[AZ A]\n  A --> C[AZ B]\n  B --> D[Tủ máy]\n  D --> E[Máy 1]\n  C --> F[Máy 2]\n  E --> G[Cơ sở dữ liệu chung]\n  F --> G"),
+    h("The fifth domain is yours",
+      "Miền lỗi thứ năm do chính đội tạo ra"),
+    p("A single point of failure is one component whose failure stops the entire operation. A database in one zone is an obvious example. A shared configuration store, payment provider, DNS service or identity provider may be harder to spot. A bad release sent to every region at once can also produce correlated failures across otherwise independent sites.",
+      "Điểm hỏng đơn lẻ (single point of failure) là thành phần hỏng thì cả thao tác dừng. Cơ sở dữ liệu ở một AZ là ví dụ dễ thấy. Kho cấu hình chung, cổng thanh toán, DNS hay dịch vụ đăng nhập khó nhận ra hơn. Bản phát hành lỗi đẩy đồng loạt cũng có thể gây lỗi tương quan (correlated failure) giữa các nơi vốn độc lập."),
+    p("A hard dependency must succeed for the operation to finish. A soft dependency can fail while the main operation continues. LabFlow needs the booking database to confirm a place. It can hide recommendations or show popular courses from a saved list after a 300 ms timeout. This controlled reduction in functionality is called graceful degradation.",
+      "Phụ thuộc cứng phải thành công thì thao tác mới hoàn tất. Phụ thuộc mềm có thể hỏng mà việc chính vẫn chạy. LabFlow cần cơ sở dữ liệu để xác nhận chỗ. Nếu dịch vụ gợi ý quá 300 mili giây, trang có thể ẩn mục này hoặc dùng danh sách phổ biến đã lưu. Giảm tính năng có kiểm soát như vậy gọi là xuống cấp nhẹ nhàng (graceful degradation)."),
+    p("Ask whether a running application needs an administrative request to continue serving customers. The control plane manages resources, while the data plane handles live traffic. A second region helps little if every request needs a fresh configuration from a shared control service. Trace startup and normal operation separately.",
+      "Đội cần hỏi ứng dụng đang chạy có phải gọi dịch vụ quản trị mới phục vụ được khách không. Mặt phẳng điều khiển (control plane) quản lý tài nguyên, mặt phẳng dữ liệu (data plane) xử lý lưu lượng thật. Thêm vùng ít tác dụng nếu mỗi lượt gọi đều cần cấu hình mới từ dịch vụ điều khiển chung. Bạn nên lần riêng đường khởi động và đường phục vụ thường ngày."),
+    h("How much time do the nines allow?",
+      "Mỗi số chín cho phép ngừng bao lâu?"),
+    p("Time-based availability is the fraction of an agreed period during which the service works. A service level indicator (SLI) measures actual behaviour. A service level objective (SLO) sets a target, and a service level agreement (SLA) records a contractual commitment. Define what counts as a good booking before measuring it. A page that loads while every reservation fails can give a misleading result.",
+      "Độ sẵn sàng theo thời gian là tỷ lệ thời gian dịch vụ hoạt động tốt trong kỳ đã thống nhất. SLI là chỉ số đo thật, SLO là mục tiêu và SLA là cam kết hợp đồng. Đội cần định nghĩa lượt đặt phòng thành công trước khi đo. Trang vẫn mở được trong khi mọi lượt đặt đều lỗi có thể khiến số đo sai lệch."),
+    p("A 365-day year contains 8,760 hours. At 99 percent availability the missing fraction is 0.01, giving 87.6 hours or 3.65 days. At 99.9 percent it is 8.76 hours. Four nines allow 0.876 hours, about 52.6 minutes, and five nines allow about 5.26 minutes. An operator may still be waking up when the entire allowance runs out.",
+      "Một năm 365 ngày có 8.760 giờ. Với 99%, phần thiếu là 0,01 nên được ngừng 87,6 giờ hay 3,65 ngày. Với 99,9% còn 8,76 giờ. Bốn số chín cho phép 0,876 giờ, khoảng 52,6 phút, còn năm số chín chỉ khoảng 5,26 phút. Người trực có khi chưa kịp tỉnh ngủ đã hết cả quỹ thời gian."),
+    h("Series and parallel paths",
+      "Đường nối tiếp và song song"),
+    p("A string of holiday lights goes dark when one bulb in a series breaks. Consider DNS, load balancing, API, authentication and database access. All five must work for a new customer to book. If they are independent and each has availability 0.999, multiply the probabilities. The result is 0.999 to the fifth power, about 99.501 percent, or 43.7 hours of annual downtime.",
+      "Dây đèn ngày Tết mắc nối tiếp có thể tối cả dây khi đứt một bóng. Khách mới đặt phòng cần DNS, cân bằng tải, API, xác thực và cơ sở dữ liệu cùng hoạt động. Nếu năm mắt xích độc lập và mỗi mắt đạt 0,999, ta nhân xác suất. Kết quả là 0,999 mũ năm, khoảng 99,501% hay 43,7 giờ ngừng mỗi năm."),
+    p("With two independent copies, either of which can handle the entire load, both must fail to stop service. Multiply the two failure probabilities, 0.001 × 0.001 = 0.000001. Subtract from one to get 99.9999 percent for that pair. This ideal model assumes traffic can switch successfully and there is no shared cause of failure.",
+      "Với hai bản độc lập, mỗi bản gánh được toàn tải, dịch vụ chỉ dừng khi cả hai cùng hỏng. Ta nhân xác suất hỏng 0,001 × 0,001 = 0,000001 rồi lấy một trừ đi kết quả, được 99,9999% cho cặp máy. Mô hình lý tưởng này giả sử chuyển lưu lượng thành công và không có nguyên nhân hỏng chung."),
+    loi("A team multiplies the failure rates of two API instances because they run in separate zones. Both depend on the same database and a shared release. The calculation is like plugging two extension leads into one wall socket. A blown fuse leaves both without power.",
+      "Đội nhân tỷ lệ hỏng của hai máy API vì chúng nằm ở hai AZ. Cả hai lại phụ thuộc cùng cơ sở dữ liệu và bản triển khai. Phép tính giống cắm hai ổ nối vào cùng ổ điện trên tường. Cầu chì nhảy thì cả hai mất điện."),
+    h("The server that only seems dead",
+      "Máy có vẻ đã chết"),
+    p("A service with ten independent links at three nines each would reach only about 99 percent. Replacing just one of the original five links with a payment gateway at 99 percent gives 0.99 × 0.999 to the fourth power, roughly 98.60 percent. Improving the fastest component will do little if that gateway remains mandatory for every request.",
+      "Với mười mắt xích độc lập cùng đạt ba số chín, cả chuỗi chỉ còn khoảng 99%. Nếu thay một trong năm mắt xích ban đầu bằng cổng thanh toán đạt 99%, ta có 0,99 nhân 0,999 mũ bốn, khoảng 98,60%. Cải thiện thành phần nhanh nhất ít tác dụng nếu mọi yêu cầu vẫn phải qua cổng ấy."),
+    p("A machine can pause for five seconds during garbage collection or lose a packet. The caller cannot immediately tell whether the work failed or the answer is delayed. This is a partial failure. If the caller retries a booking, the original may already have committed. Use a unique request identifier and check the outcome before attempting another write.",
+      "Máy có thể dừng năm giây khi dọn bộ nhớ hoặc mất gói mạng. Bên gọi chưa biết việc đã thất bại hay câu trả lời chỉ đến chậm. Đây là lỗi một phần (partial failure). Nếu gọi lại lượt đặt, giao dịch đầu có thể đã chốt. Đội cần mã yêu cầu duy nhất và kiểm tra kết quả trước khi ghi lại."),
+    p("A shared DNS provider can affect many websites at once even when their servers are healthy. The S3 incident in an AWS region illustrates how a maintenance action can affect dependent services. Map dependencies, restrict the scope of changes and deploy in small waves so a bad release can be halted before reaching every site.",
+      "DNS dùng chung có thể ảnh hưởng nhiều trang cùng lúc dù máy chủ của từng trang vẫn khoẻ. Vụ S3 ở một vùng AWS cho thấy thao tác bảo trì có thể kéo theo các dịch vụ phụ thuộc. Đội cần vẽ bản đồ, giới hạn phạm vi thay đổi và triển khai từng đợt nhỏ để dừng bản lỗi trước khi lan khắp nơi."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Draw the five dependencies and circle shared failure points. Predict annual downtime with two redundant tiers. Save the script as availability.js and run node availability.js locally.","Vẽ năm phụ thuộc và khoanh điểm hỏng chung. Dự đoán số giờ ngừng mỗi năm khi dự phòng hai tầng. Lưu mã thành availability.js rồi chạy node availability.js cục bộ."],
+    ["For another path with five equally reliable services, make recommendations and analytics optional. Add one more improvement to cut the original expected downtime by at least half.","Với luồng khác có năm dịch vụ cùng độ sẵn sàng, chuyển gợi ý và thống kê thành tuỳ chọn. Thêm một cải tiến để giảm ít nhất nửa thời gian ngừng dự kiến ban đầu."],
+  ],
+  giai: [
+    p("The first line models five services in series. The second replaces API and database with independent pairs, leaving three ordinary links. Even ideal redundancy there leaves more than 26 hours of expected downtime. Check DNS and authentication as well.",
+      "Dòng đầu mô hình hoá năm dịch vụ nối tiếp. Dòng hai thay API và cơ sở dữ liệu bằng hai cặp độc lập, còn ba mắt xích thường. Ngay cả dự phòng lý tưởng ở đó vẫn để lại hơn 26 giờ ngừng dự kiến. Đội cần xem thêm DNS và xác thực."),
+    chay(`const single = 0.999;
+const pair = 1 - (1 - single) ** 2;
+for (const availability of [single ** 5, single ** 3 * pair ** 2, single ** 2 * pair]) {
+  console.log((availability * 100).toFixed(3) + "%", ((1 - availability) * 8760).toFixed(1), "hours");
+}`, `99.501% 43.7 hours
+99.700% 26.3 hours
+99.800% 17.5 hours`),
+    p("For the second path, serve a saved list after 300 ms and send analytics through a bounded background queue. Three hard links remain. Making one of those three an independent pair gives the last line, below half of 43.7 hours. Verify the independence assumption with a failure drill.",
+      "Ở luồng thứ hai, đội trả danh sách đã lưu sau 300 mili giây và gửi thống kê qua hàng đợi nền có giới hạn. Còn ba mắt xích cứng. Dự phòng độc lập một trong ba cho kết quả dòng cuối, dưới nửa của 43,7 giờ. Cần diễn tập để kiểm tra giả định độc lập."),
+  ],
+  tuKiem: [
+    [["How do an AZ and a region differ?","AZ khác vùng địa lý thế nào?"],
+      ["A region groups multiple availability zones. Losing one zone can leave the others running, while a regional failure may affect all of them.","Một vùng địa lý gồm nhiều AZ. Mất một AZ vẫn có thể còn các AZ khác, còn sự cố cả vùng có thể ảnh hưởng tất cả."]],
+    [["Why can a soft dependency stop bookings?","Vì sao phụ thuộc mềm có thể làm dừng đặt phòng?"],
+      ["An unbounded wait can occupy all request handlers. Give optional calls a deadline and a fallback so capacity remains for bookings.","Chờ vô hạn có thể chiếm hết luồng xử lý. Đội đặt hạn chờ và phương án thay thế để dành năng lực cho đặt phòng."]],
+    [["Can two copies guarantee six nines?","Hai bản có bảo đảm sáu số chín không?"],
+      ["The calculation assumes independent failures and successful switching. Shared services or an overloaded survivor can invalidate it.","Phép tính giả sử lỗi độc lập và chuyển thành công. Dịch vụ chung hoặc bản còn lại quá tải có thể phá giả định."]],
+    [["What does a slow response prove?","Phản hồi chậm chứng minh được gì?"],
+      ["It proves the caller waited longer than expected. The work may still finish, so check the transaction record before retrying.","Nó cho biết bên gọi đã chờ lâu hơn dự kiến. Việc vẫn có thể hoàn tất nên cần tra giao dịch trước khi thử lại."]],
+  ],
+  phongVan: [
+    [["Where would you look for a single point of failure?","Bạn tìm điểm hỏng đơn lẻ ở đâu?"],
+      ["I’d trace a booking all the way from DNS to the commit. Then I’d remove each shared component on paper and ask which requests could still finish correctly.","Em sẽ lần lượt đặt phòng từ DNS đến lúc chốt. Sau đó em bỏ từng thành phần chung trên giấy rồi xem yêu cầu nào vẫn hoàn tất đúng."]],
+    [["Why can two regions fail together?","Vì sao hai vùng có thể cùng sập?"],
+      ["I’d look for shared identity, configuration and deployment systems. A bad rollout can reach both regions at once, so I’d deploy in waves and stop on a failed booking check.","Em sẽ tìm hệ thống danh tính, cấu hình và triển khai dùng chung. Bản lỗi có thể tới cả hai vùng một lúc, nên em triển khai từng đợt và dừng khi phép thử đặt phòng thất bại."]],
+  ],
+  tiep: link('cloud-architecture', 'cloudarch-6-2-multi-az', "Size a multi-zone service for the loss of one zone.", "Tính sức chịu tải khi mất một AZ."),
+  lien: [
+    link("distributed-systems", "dist-1-1-mo-hinh-loi", "Distributed Systems · Failure models", "Hệ thống Phân tán · Mô hình lỗi"),
+    link("cloud-aws", "aws-5-1-alb", "Cloud AWS · Load balancing", "Cloud AWS · Cân bằng tải"),
+  ],
+});

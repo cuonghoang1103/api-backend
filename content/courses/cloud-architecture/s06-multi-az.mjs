@@ -1,0 +1,88 @@
+import { bai, p, h, soDo, loi, link, chay } from './_chung.mjs';
+
+export default bai({
+  lead: ["A restaurant chain has five kitchens in one building. A power cut closes all five for two hours. The same thing happens when a team puts every web server in one availability zone and relies on a spare database elsewhere. You’ll spread LabFlow across zones, size the surviving capacity and decide which health checks should remove a server from rotation.",
+    "Một chuỗi quán phở có năm bếp trong cùng toà nhà. Mất điện hai tiếng thì cả năm bếp đều phải đóng. Đội đặt mọi máy web vào một AZ rồi trông chờ cơ sở dữ liệu dự phòng ở nơi khác cũng gặp cảnh tương tự. Bạn sẽ rải LabFlow qua nhiều AZ, tính sức máy còn lại và chọn phép kiểm tra nào được quyền rút máy khỏi luồng phục vụ."],
+  noiDung: [
+    h("The recipe and the cashbook",
+      "Công thức nấu ăn và sổ thu ngân"),
+    p("A stateless server is like a cook who only needs the recipe. Any available cook can prepare the next bowl. A stateful service such as a database holds the cashbook. A substitute needs the latest entries before taking over. Multi-AZ means placing resources in different availability zones within one region. The two layers need different ways to survive a failure.",
+      "Máy không trạng thái (stateless) giống đầu bếp chỉ cần công thức. Ai rảnh cũng nấu được tô tiếp theo. Dịch vụ có trạng thái (stateful) như cơ sở dữ liệu giữ sổ thu ngân, người thay thế cần các bút toán mới nhất. Multi-AZ là đặt tài nguyên ở nhiều vùng khả dụng trong cùng vùng địa lý. Hai tầng cần cách chịu lỗi khác nhau."),
+    p("A student signs in through a machine in zone A. If the session lives only in that machine’s memory, switching to zone B logs the student out. Move session data to a shared store with its own recovery plan, or use a suitable signed session token. Put uploads in object storage. A replacement server can then handle the next request without recovering files from the failed host.",
+      "Học viên đăng nhập qua máy ở AZ A. Nếu phiên chỉ nằm trong RAM máy ấy thì chuyển sang AZ B sẽ bị văng tài khoản. Đội đưa phiên sang kho chung có phương án phục hồi riêng hoặc dùng thẻ phiên có chữ ký phù hợp. Tệp tải lên để trong kho đối tượng. Máy thay thế có thể nhận lượt tiếp theo mà không cần lấy tệp từ máy hỏng."),
+    h("How traffic reaches the servers",
+      "Lưu lượng tới máy chủ thế nào?"),
+    p("Before creating a load balancer or standby database, estimate hourly charges, traffic processing, cross-zone transfer and spare capacity. For HTTP traffic on AWS, consider an Application Load Balancer (ALB). For TCP connections, consider a Network Load Balancer (NLB). Each can have nodes in multiple enabled zones. DNS directs clients to those nodes and the balancer selects a target.",
+      "Trước khi tạo bộ cân bằng tải hay cơ sở dữ liệu dự phòng, đội cần tính tiền giờ, xử lý lưu lượng, truyền chéo AZ và máy dư. Với HTTP trên AWS, bạn có thể chọn Application Load Balancer (ALB). Với kết nối TCP, xem Network Load Balancer (NLB). Mỗi loại có thể đặt nút ở nhiều AZ được bật. DNS đưa khách tới nút rồi bộ cân bằng chọn máy đích."),
+    p("Suppose two zones each receive 500 requests per second. With cross-zone balancing disabled, two servers in A handle 250 each. Eight servers in B handle only 62.5 each. With cross-zone balancing, ten equally capable servers could average 100 each. Check the actual settings at the load balancer and target group, because the defaults differ by type.",
+      "Giả sử hai AZ mỗi nơi nhận 500 yêu cầu mỗi giây. Khi tắt cân bằng chéo vùng (cross-zone load balancing), hai máy ở A chịu 250 lượt mỗi máy. Tám máy ở B chỉ chịu 62,5 lượt mỗi máy. Khi chia chéo, mười máy cùng sức có thể nhận trung bình 100 lượt mỗi máy. Đội cần kiểm tra cấu hình bộ cân bằng và nhóm đích vì mặc định từng loại khác nhau."),
+    soDo("A[Public ALB] --> B[Private API A]\n  A --> C[Private API B]\n  A --> D[Private API C]\n  B --> E[Writer A]\n  C --> E\n  D --> E\n  E --> F[Standby B]",
+      "A[ALB công khai] --> B[API riêng A]\n  A --> C[API riêng B]\n  A --> D[API riêng C]\n  B --> E[Máy ghi A]\n  C --> E\n  D --> E\n  E --> F[Dự phòng B]"),
+    h("How much spare capacity is enough?",
+      "Cần chừa bao nhiêu sức máy?"),
+    p("When zone A loses power, some connections break. Health checks and routing changes take time to remove the failed targets. The remaining zones must already have enough capacity to accept the redirected work. This is static stability. Scaling up afterwards can restore the safety margin, but waiting for new machines leaves the busiest minutes exposed.",
+      "Khi AZ A mất điện, một số kết nối đứt. Kiểm tra sức khoẻ và đổi đường cần thời gian để rút máy lỗi. Các AZ còn lại phải có sẵn năng lực nhận việc chuyển sang. Đó là ổn định tĩnh (static stability). Mở thêm máy sau đó giúp khôi phục phần dự phòng, còn chờ máy mới ngay lúc sự cố sẽ để hở những phút đông khách nhất."),
+    p("A partially impaired zone can still pass health checks. On AWS, opt supported resources into Amazon Application Recovery Controller (ARC) in advance. An operator can use zonal shift to move traffic away from that zone for up to 72 hours at a time and extend the shift if necessary. With zonal autoshift enabled, AWS can initiate the shift. Both rely on capacity already available elsewhere.",
+      "AZ chỉ hỏng một phần vẫn có thể qua kiểm tra sức khoẻ. Trên AWS, đội cần bật trước tính năng của Amazon Application Recovery Controller (ARC) cho tài nguyên được hỗ trợ. Người trực có thể dùng zonal shift để rút lưu lượng khỏi AZ đó tối đa 72 giờ mỗi lần và gia hạn khi cần. Nếu bật zonal autoshift, AWS có thể tự chuyển. Cả hai cách đều cần sức máy có sẵn ở nơi khác."),
+    p("If two equally sized zones run at eighty percent, the survivor receives twice its previous load. That is 160 percent of capacity. To survive one loss, the normal load must stay at or below fifty percent per zone. With three equal zones, losing one multiplies the load on each survivor by three halves. The mathematical ceiling is two thirds.",
+      "Nếu hai AZ bằng nhau đều chạy ở 80%, vùng còn lại phải gánh gấp đôi, tức 160% năng lực. Muốn chịu mất một AZ thì tải bình thường mỗi nơi tối đa 50%. Với ba AZ bằng nhau, mất một nơi làm tải mỗi nơi còn lại tăng gấp rưỡi. Trần lý thuyết là hai phần ba."),
+    p("For a peak requiring six machines, two zones need six each, twelve in total. Three zones need three each, nine in total. The spare share relative to six falls from 100 percent to 50 percent. At exactly six survivors there is no room for another failure or a traffic surprise. Use a measured safe throughput per server and allow for uneven requests.",
+      "Nếu tải đỉnh cần sáu máy, hai AZ phải có sáu máy mỗi nơi, tổng cộng mười hai. Ba AZ chỉ cần ba máy mỗi nơi, tổng cộng chín. Phần dư so với sáu máy giảm từ 100% xuống 50%. Khi còn đúng sáu máy, đội hết chỗ cho lỗi tiếp theo hoặc đỉnh bất ngờ. Bạn cần đo thông lượng an toàn mỗi máy và tính cả tải lệch."),
+    h("The cashbook needs a second copy",
+      "Sổ thu ngân cần bản thứ hai"),
+    p("In a traditional RDS Multi-AZ DB instance deployment, the primary replicates synchronously to a standby in another zone. The write path pays for coordination, and the standby is reserved for failover. An asynchronous read replica can serve reports and may lag. A Multi-AZ DB cluster has a different architecture with readable instances. Verify the engine and deployment model before relying on that feature.",
+      "Trong mô hình RDS Multi-AZ DB instance truyền thống, máy chính nhân bản đồng bộ tới máy dự phòng (standby) ở AZ khác. Đường ghi chịu thêm thời gian phối hợp, còn máy dự phòng chờ chuyển khi lỗi. Bản sao đọc bất đồng bộ có thể phục vụ báo cáo và có độ trễ. Multi-AZ DB cluster có kiến trúc khác với máy phụ đọc được. Đội cần xác nhận hệ quản trị và kiểu triển khai trước khi dựa vào tính năng này."),
+    p("During failover the database endpoint name stays the same while DNS changes to the replacement. A connection pool can still hold sockets to the old address. Set connection deadlines, discard broken connections and check DNS caching in the runtime. Measure from the first failed booking to the first correct commit after reconnection. A synchronized standby also receives mistaken deletions, so keep tested backups.",
+      "Khi chuyển dự phòng, tên điểm cuối cơ sở dữ liệu giữ nguyên còn DNS trỏ sang máy thay thế. Nhóm kết nối (connection pool) có thể vẫn giữ kết nối tới địa chỉ cũ. Đội đặt hạn chờ, bỏ kết nối hỏng và kiểm tra bộ đệm DNS của môi trường chạy. Bạn đo từ lượt đặt lỗi đầu tiên tới lúc ghi đúng sau khi nối lại. Bản dự phòng cũng nhận lệnh xoá nhầm nên vẫn cần bản sao lưu đã thử phục hồi."),
+    h("Which health check should the balancer use?",
+      "Bộ cân bằng nên gọi phép kiểm tra nào?"),
+    p("A shallow check such as /healthz tests whether the process is ready to serve requests. A deep check exercises dependencies such as the database. The first answers whether removing this server would help. The second tells the operator whether a complete booking can work. Protect the diagnostic endpoint and bound its calls so monitoring cannot exhaust the database pool.",
+      "Kiểm tra nông như /healthz xem tiến trình đã sẵn sàng phục vụ chưa. Kiểm tra sâu gọi cả phụ thuộc như cơ sở dữ liệu. Phép đầu giúp biết rút máy này có ích không, phép sau cho người trực biết cả lượt đặt có chạy được không. Đội cần khoá đường chẩn đoán và giới hạn lượt gọi để giám sát không làm cạn kết nối."),
+    loi("The team puts a database query in every ALB probe because it seems more thorough. The database takes six seconds and the probe times out after five. All six servers fail together. Under applicable fail-open behaviour, the load balancer can send traffic to unhealthy targets again. A wave of retries can overwhelm the recovering database.",
+      "Đội đưa truy vấn cơ sở dữ liệu vào mọi lượt kiểm tra ALB vì nghĩ kiểm tra càng kỹ càng tốt. Cơ sở dữ liệu mất sáu giây mà hạn chờ là năm, nên cả sáu máy cùng trượt. Khi cơ chế cho qua lúc lỗi (fail-open) áp dụng, bộ cân bằng có thể lại gửi tải tới đích bị đánh dấu hỏng. Làn sóng thử lại dễ làm cơ sở dữ liệu vừa hồi phục quá tải."),
+    p("In a sample target group, probes run every fifteen seconds with a five-second timeout. Two consecutive failures remove a target and two successes bring it back. If the first failed probe starts at second zero, the second can time out at second twenty. A failure just after a successful check can take nearly another interval to detect. Treat this as a timing exercise and verify actual routing from outside the application.",
+      "Giả sử nhóm đích được kiểm tra mỗi 15 giây, hạn chờ năm giây. Hai lần lỗi liên tiếp khiến máy bị loại, hai lần đạt đưa máy trở lại. Nếu lượt lỗi đầu bắt đầu ở giây 0, lượt thứ hai có thể hết hạn ở giây 20. Lỗi xảy ra ngay sau lần kiểm tra đạt có thể mất thêm gần một chu kỳ mới bị phát hiện. Đây là phép tính minh hoạ, đội cần đo đường đi thực từ bên ngoài ứng dụng."),
+    p("The AWS EBS disruption in Northern Virginia illustrates how a storage failure can affect applications sharing one zone. Walk through every tier before the sale. For a public web service, keep public entry at the balancer, restrict application and database networks, and protect instance credentials separately. Private subnets alone do not control access to instance metadata.",
+      "Sự cố EBS ở Bắc Virginia cho thấy lỗi lưu trữ có thể ảnh hưởng nhiều ứng dụng cùng AZ. Trước đợt bán hàng, đội cần rà từng tầng. Với dịch vụ web công khai, chỉ mở cửa vào ở bộ cân bằng, hạn chế mạng ứng dụng và cơ sở dữ liệu, bảo vệ riêng thông tin xác thực máy. Subnet riêng chưa đủ kiểm soát truy cập siêu dữ liệu máy."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Draw public and private subnets in three zones. Place enough servers for a six-machine peak and show the writer and standby. Decide how the client reconnects.","Vẽ subnet công khai và riêng ở ba AZ. Đặt đủ máy cho tải đỉnh cần sáu máy, đánh dấu máy ghi và dự phòng. Mô tả cách khách nối lại."],
+    ["Sketch two Express routes on paper. Simulate a six-second database delay with a one-second diagnostic deadline and a five-second balancer deadline. Save the model as probes.js and run node probes.js.","Phác hai đường Express trên giấy. Giả lập cơ sở dữ liệu chậm sáu giây, hạn chẩn đoán một giây và hạn cân bằng năm giây. Lưu mô hình thành probes.js rồi chạy node probes.js."],
+  ],
+  giai: [
+    p("Use three servers per zone and private database subnets. Reopen failed connections using the endpoint name. For /healthz, return 200 only when the local process is initialized and accepting work. For internal /diagnostics, check the database with a bounded query and return 503 on timeout. Restrict the route to the monitoring service.",
+      "Mỗi AZ có ba máy, cơ sở dữ liệu ở subnet riêng. Đội mở lại kết nối hỏng bằng tên điểm cuối. Với /healthz, chỉ trả 200 khi tiến trình đã khởi tạo và nhận việc được. Đường nội bộ /diagnostics kiểm tra cơ sở dữ liệu có hạn chờ và trả 503 nếu quá hạn. Chỉ dịch vụ giám sát được gọi đường này."),
+    chay(`const servers = 6;
+const databaseMs = 6000;
+console.log("Shallow targets:", servers);
+console.log("Deep targets:", databaseMs > 5000 ? 0 : servers);
+console.log("Diagnostics:", databaseMs > 1000 ? 503 : 200);`, `Shallow targets: 6
+Deep targets: 0
+Diagnostics: 503`),
+    p("The model assumes a healthy process and uses durations as inputs. It predicts six eligible targets with shallow checks and none with a database check after the failure threshold. It does not measure network latency or reproduce a live ALB. A full booking probe should alert the operator while admission limits protect the database.",
+      "Mô hình giả sử tiến trình khoẻ và lấy thời gian làm đầu vào. Sau khi đủ số lần lỗi, kiểm tra nông giữ sáu đích còn kiểm tra cơ sở dữ liệu loại hết. Mã không đo mạng hay chạy ALB thật. Phép thử đặt phòng đầy đủ cần báo người trực, còn giới hạn nhận việc bảo vệ cơ sở dữ liệu."),
+  ],
+  tuKiem: [
+    [["Why can a healthy server lose a session?","Vì sao máy khoẻ vẫn làm mất phiên?"],
+      ["The previous server may have held the only session copy. A shared store or suitable token lets another server recognize the student.","Máy trước có thể giữ bản phiên duy nhất. Kho chung hoặc thẻ phù hợp giúp máy khác nhận ra học viên."]],
+    [["Can a traditional standby handle reports?","Máy dự phòng truyền thống chạy báo cáo được không?"],
+      ["A standby in the traditional RDS deployment waits for failover. Use a suitable readable replica or cluster when reports need separate capacity.","Máy dự phòng RDS truyền thống chờ chuyển khi lỗi. Nếu báo cáo cần sức riêng, đội dùng bản đọc hoặc cụm phù hợp."]],
+    [["Why check DNS after failover?","Vì sao kiểm tra DNS sau khi chuyển?"],
+      ["The endpoint can resolve to a new address. Cached answers and open sockets may keep the application connected to the old destination.","Tên điểm cuối có thể phân giải sang địa chỉ mới. Bản DNS lưu đệm và kết nối đang mở có thể vẫn đưa ứng dụng tới đích cũ."]],
+    [["What happens at sixty percent across three zones?","Ba AZ chạy 60% thì mất một nơi sẽ ra sao?"],
+      ["With equal distribution, each survivor takes one and a half times its previous load. That gives ninety percent, leaving a ten percent margin.","Nếu tải đều, mỗi nơi còn lại chịu gấp rưỡi tải trước. Mức dùng thành 90%, còn dư 10%."]],
+  ],
+  phongVan: [
+    [["Does Multi-AZ mean zero interruption?","Multi-AZ có nghĩa không gián đoạn chút nào không?"],
+      ["I’d expect some broken connections and time for detection and reconnection. I’d run a controlled failover and measure successful bookings from the client side before promising a recovery time.","Em dự kiến có kết nối đứt và cần thời gian phát hiện, nối lại. Em sẽ diễn tập chuyển dự phòng có kiểm soát rồi đo lượt đặt thành công từ phía khách trước khi hứa thời gian phục hồi."]],
+    [["How would you choose health checks?","Bạn chọn kiểm tra sức khoẻ thế nào?"],
+      ["I’d use a local readiness check for routing. I’d monitor the complete transaction separately because a shared database slowdown could otherwise remove every healthy application instance at once.","Em dùng phép kiểm tra sẵn sàng tại máy để định tuyến. Em theo dõi giao dịch đầy đủ riêng vì cơ sở dữ liệu chung chậm có thể khiến mọi máy ứng dụng khoẻ bị loại cùng lúc."]],
+  ],
+  tiep: link('cloud-architecture', 'cloudarch-6-3-cell-shuffle', "Contain failures that cross availability zones.", "Giới hạn lỗi có thể lan qua nhiều AZ."),
+  lien: [
+    link("cloud-aws", "aws-6-2-van-hanh-rds", "Cloud AWS · RDS operations", "Cloud AWS · Vận hành RDS"),
+    link("cloud-aws", "aws-5-1-alb", "Cloud AWS · ALB", "Cloud AWS · ALB"),
+    link("postgresql", "postgresql-lab-8-sao-luu-nhan-ban-ct-shop", "PostgreSQL · Backup and replication", "PostgreSQL · Sao lưu và nhân bản"),
+  ],
+});

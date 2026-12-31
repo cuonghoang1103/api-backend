@@ -1,0 +1,82 @@
+import { bai, h, p, loi, soDo, mau, chay, link } from './_chung.mjs';
+
+export const baiHoc = bai({
+  lead: ["LabFlow is moving its database to a managed service. The developer who used to test restores has taken the task off the calendar because the provider now runs the database. Who will notice if the last usable copy is a week old? This lesson gives you a way to divide the work and check the gaps before the migration.", "LabFlow sắp chuyển cơ sở dữ liệu sang dịch vụ quản lý. Bạn lập trình viên từng thử phục hồi đã bỏ việc đó khỏi lịch vì giờ nhà cung cấp vận hành cơ sở dữ liệu. Nếu bản sao dùng được gần nhất đã cũ một tuần thì ai sẽ phát hiện? Bài này giúp bạn chia việc và tìm chỗ bỏ sót trước khi chuyển hệ thống."],
+  noiDung: [
+    h("Where the keys change hands", "Chìa khoá đổi tay ở đâu"),
+    p("When you rent an apartment, the owner maintains the building and the main utilities. You decide who gets a key to your apartment. The <strong>shared responsibility model</strong> makes a similar distinction between security of the cloud, including the physical facilities and underlying infrastructure, and security in the cloud, including the data and permissions you configure.", "Khi thuê căn hộ, chủ nhà lo kết cấu toà nhà và đường điện nước chính. Bạn quyết định ai được giữ chìa khoá căn hộ của mình. <strong>Mô hình trách nhiệm chia sẻ</strong> (shared responsibility model) cũng phân biệt bảo mật của đám mây, gồm cơ sở vật chất và hạ tầng bên dưới, với bảo mật trong đám mây, gồm dữ liệu và quyền bạn cấu hình."),
+    p("The handover point moves with the service. In a room full of your own servers, an on-premises installation, you arrange everything from replacing a failed disk to removing an account. With infrastructure as a service, or IaaS, the provider runs the hardware, physical network and virtualisation layer. On an ordinary VPS or EC2 instance, the guest operating system is yours to maintain.", "Điểm bàn giao thay đổi theo dịch vụ. Với hệ thống tại chỗ (on-premises), bạn lo từ thay đĩa hỏng đến xoá tài khoản. Khi thuê hạ tầng như dịch vụ (IaaS), nhà cung cấp vận hành phần cứng, mạng vật lý và lớp ảo hoá. Trên VPS hay máy EC2 thông thường, bạn bảo trì hệ điều hành khách."),
+    soDo("A[Provider infrastructure] --> B[Guest OS on VPS]\n  A --> C[Managed platform]\n  B --> D[Application and access]\n  C --> D", "A[Hạ tầng nhà cung cấp] --> B[Hệ điều hành khách trên VPS]\n  A --> C[Nền tảng quản lý]\n  B --> D[Ứng dụng và quyền]\n  C --> D"),
+    p("With platform as a service, or PaaS, a platform such as Render or Vercel takes on operating system maintenance while you supply the application and configuration. With a managed database such as RDS, your work shifts to schema, parameters, access and data. Read the service agreement for the exact division, especially for engine upgrades and recovery settings.", "Với nền tảng như dịch vụ (PaaS), nền tảng như Render hay Vercel nhận phần bảo trì hệ điều hành, còn bạn đưa mã ứng dụng và cấu hình lên. Với cơ sở dữ liệu quản lý như RDS, việc của bạn chuyển sang lược đồ, tham số, quyền truy cập và dữ liệu. Bạn đọc thoả thuận dịch vụ để biết phần chia cụ thể, nhất là chuyện nâng cấp hệ quản trị và cài đặt phục hồi."),
+    p("Software as a service, or SaaS, takes care of the application itself. A team using a hosted document editor still chooses who can share a folder and what happens to access when someone leaves. Across all three models, your team has decisions to make about data, identities, permissions and the devices used to sign in.", "Phần mềm như dịch vụ (SaaS) nhận cả việc vận hành ứng dụng. Đội dùng trình soạn thảo văn bản trực tuyến vẫn phải quyết định ai được chia sẻ thư mục và xử lý quyền thế nào khi một người rời nhóm. Ở cả ba mô hình, đội bạn vẫn phải quyết định cách quản lý dữ liệu, danh tính, quyền và thiết bị dùng để đăng nhập."),
+    h("Who maintains the container host?", "Ai bảo trì máy chạy container?"),
+    p("Running Docker on a VPS leaves the guest kernel, Docker Engine and your images in your hands. With managed Kubernetes, services such as EKS, GKE and AKS operate the control plane, which includes the API server and the store for cluster state. Your team still decides who may call that API through role-based access control and which Pods may communicate through network policies.", "Chạy Docker trên VPS thì bạn lo nhân hệ điều hành khách, Docker Engine và image. Với Kubernetes quản lý, các dịch vụ như EKS, GKE và AKS vận hành phần điều khiển (control plane), gồm API server và kho lưu trạng thái cụm. Đội bạn vẫn quyết định ai được gọi API qua phân quyền theo vai trò và Pod nào được giao tiếp qua chính sách mạng."),
+    p("The maintenance split for worker nodes depends on how you provision them. A managed node pool can automate some updates, while a service such as Fargate takes the underlying server out of your patch schedule. In either case, if the LabFlow image contains a vulnerable library, somebody on your team must rebuild and replace it. The same team decides whether the process needs to run as root.", "Việc bảo trì node chạy tải tuỳ cách bạn cấp máy. Nhóm node được quản lý có thể tự động hoá một số cập nhật, còn dịch vụ như Fargate giúp bạn khỏi phải xếp lịch vá máy chủ bên dưới. Dù chọn cách nào, nếu image LabFlow chứa thư viện có lỗ hổng thì có người trong đội phải dựng và thay image. Đội ấy cũng quyết định tiến trình có cần chạy bằng root không."),
+    h("An Ubuntu handover", "Bàn giao máy Ubuntu"),
+    p("On a VPS, start with the kernel that is actually running. A package update can put a newer kernel on disk while the previous one continues to serve requests until a reboot. Arrange a maintenance window when needed, then verify the running version. Include disk capacity in the same review because a database can stop accepting writes when its volume fills up.", "Trên VPS, bạn bắt đầu từ nhân đang chạy thật. Cập nhật gói có thể đưa nhân mới lên đĩa trong khi nhân cũ vẫn phục vụ yêu cầu cho tới lúc khởi động lại. Bạn sắp lịch bảo trì khi cần rồi kiểm tra phiên bản đang chạy. Cùng đợt đó, bạn xem dung lượng đĩa vì cơ sở dữ liệu có thể ngừng nhận ghi khi ổ đầy."),
+    p("The following commands are for reading only and have not been run here. The first identifies the active kernel and the second lists pending package updates, which you can compare with security notices. The third shows effective SSH settings for review, including root and password login. The last two show host firewall rules and listening sockets, with process information where available.", "Các lệnh sau để đọc hiểu, chưa chạy. Dòng đầu xác định nhân đang chạy, dòng hai liệt kê gói chờ cập nhật để đối chiếu với thông báo bảo mật. Dòng ba cho xem cấu hình SSH có hiệu lực, gồm đăng nhập root và bằng mật khẩu. Hai dòng cuối hiện luật tường lửa máy chủ và các socket đang lắng nghe, kèm thông tin tiến trình nếu có."),
+    mau("bash", "uname -r\napt list --upgradable\nsudo sshd -T\nsudo ufw status\nsudo ss -tulpn"),
+    p("For a lab server, verify that a named administrator can sign in with a dedicated key before disabling password and root login. Limit administrative access to the intended network. If a database is only used by the application, the application can reach it on a private container network without publishing a host port.", "Với máy lab, bạn xác nhận quản trị viên có tài khoản riêng đăng nhập được bằng khoá chuyên dụng trước khi tắt đăng nhập bằng mật khẩu và root. Giới hạn truy cập quản trị vào mạng dự kiến. Nếu chỉ ứng dụng dùng cơ sở dữ liệu thì ứng dụng có thể kết nối qua mạng container riêng mà không cần công bố cổng trên máy chủ."),
+    loi("A developer sees a restrictive UFW policy and assumes a published Docker port inherits it. Depending on the network setup, Docker’s forwarding rules can handle the traffic before the expected UFW check. Review port mappings and test reachability from an authorised external location as well as reading the host rules.", "Có bạn thấy UFW đặt luật chặt nên tưởng cổng Docker công bố cũng chịu luật ấy. Tuỳ cách thiết lập mạng, luật chuyển tiếp của Docker có thể xử lý lưu lượng trước bước kiểm tra UFW mà bạn trông đợi. Bạn xem ánh xạ cổng, đọc luật máy chủ và kiểm tra khả năng kết nối từ một vị trí bên ngoài được phép."),
+    h("Storage and the edge", "Kho lưu trữ và mạng biên"),
+    p("Cloudflare operates the edge network and the storage behind R2. LabFlow can put course illustrations in a public bucket and submissions in a private one. A bucket is a named container for objects, and the application’s API token should cover only the bucket and operations it needs. That is least privilege in a form you can verify against an actual task.", "Cloudflare vận hành mạng biên và hạ tầng lưu trữ sau R2. LabFlow có thể đặt hình minh hoạ khoá học trong bucket công khai, còn bài nộp ở bucket riêng tư. Bucket là nơi chứa các đối tượng có tên, còn token API của ứng dụng chỉ nên bao phủ bucket và thao tác cần dùng. Đó là quyền tối thiểu (least privilege) mà bạn kiểm được bằng công việc thật."),
+    p("A request to the root of a public endpoint might return 404 even when a known object returns 200. Check a harmless test object through each enabled public route. For traffic between Cloudflare and the origin server, Full (strict) uses encrypted transport and validates the origin certificate. Restrict direct access to the origin so a visitor cannot skip the edge controls.", "Yêu cầu tới gốc một điểm truy cập công khai có thể trả 404 trong khi đối tượng đã biết trả 200. Bạn kiểm tra một tệp thử vô hại qua từng đường công khai đang bật. Với lưu lượng giữa Cloudflare và máy gốc, Full (strict) mã hoá đường truyền và xác minh chứng chỉ máy gốc. Bạn giới hạn truy cập trực tiếp tới máy gốc để người truy cập không đi vòng qua lớp kiểm soát ở biên."),
+    h("Three jobs that slip through", "Ba việc dễ lọt qua"),
+    p("First, decide who sends audit records off the machine and how long they remain available. Local rotation can discard old records, and a compromised administrator may erase the rest. Second, distinguish durability, which protects stored data against hardware failures, from a backup that lets you restore an earlier state after an accidental deletion. Schedule a restore and record what actually came back.", "Đầu tiên, bạn xác định ai chuyển nhật ký kiểm toán ra khỏi máy và giữ được bao lâu. Cơ chế xoay vòng có thể bỏ bản ghi cũ, còn người chiếm được quyền quản trị có thể xoá phần còn lại. Thứ hai, phân biệt độ bền (durability) giúp dữ liệu chịu được lỗi phần cứng với bản sao lưu giúp phục hồi trạng thái trước khi xoá nhầm. Bạn lên lịch phục hồi rồi ghi lại những gì thực sự lấy về được."),
+    p("Third, assign someone to revoke access when a person leaves or a service changes hands. Multifactor authentication helps protect a login, but an old API token may still work independently. The Capital One case illustrates how a customer-controlled web firewall and a broadly authorised cloud role can turn a server-side request into a data exposure. The next two lessons trace those decisions in detail.", "Thứ ba, bạn giao người thu hồi quyền khi thành viên rời nhóm hoặc dịch vụ đổi người phụ trách. Xác thực nhiều yếu tố giúp bảo vệ đăng nhập, nhưng token API cũ vẫn có thể hoạt động độc lập. Vụ Capital One cho thấy cấu hình tường lửa web thuộc khách hàng và vai trò cloud có quyền rộng có thể khiến một yêu cầu từ máy chủ dẫn tới lộ dữ liệu. Hai bài tiếp theo sẽ lần theo từng quyết định đó."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Save the script as duties.js and run node duties.js. For each task, decide whether a provider or a member of the LabFlow team would supply the evidence.", "Lưu script thành duties.js rồi chạy node duties.js. Với từng việc, bạn xác định nhà cung cấp hay thành viên đội LabFlow sẽ đưa bằng chứng."],
+    ["Add an entry for the managed database and another for its user permissions. Give the two entries different owners and describe a concrete record for each.", "Thêm một mục cho cơ sở dữ liệu quản lý và một mục cho quyền người dùng của nó. Bạn giao hai người phụ trách khác nhau và mô tả hồ sơ cụ thể cho từng mục."],
+    ["Update the missing fields only after deciding what would count as proof. Explain why a screenshot of a backup schedule is weak evidence for a restore.", "Bạn chỉ điền ô trống sau khi xác định bằng chứng nào đủ sức thuyết phục. Giải thích vì sao ảnh chụp lịch sao lưu là bằng chứng yếu cho việc phục hồi."],
+  ],
+  giai: [
+    chay(`const jobs = JSON.parse(
+  '[' +
+  '  {' +
+  '    "task": "guest patches",' +
+  '    "owner": "platform",' +
+  '    "proof": "running kernel"' +
+  '  },' +
+  '  {' +
+  '    "task": "offsite logs",' +
+  '    "owner": "",' +
+  '    "proof": ""' +
+  '  },' +
+  '  {' +
+  '    "task": "restore",' +
+  '    "owner": "data",' +
+  '    "proof": ""' +
+  '  },' +
+  '  {' +
+  '    "task": "access review",' +
+  '    "owner": "security",' +
+  '    "proof": "revocation record"' +
+  '  }' +
+  ']'
+);
+for (const job of jobs) {
+  const gaps = [];
+  if (!job.owner) gaps.push("owner");
+  if (!job.proof) gaps.push("evidence");
+  if (gaps.length) console.log(job.task, gaps.join(" + "));
+}`, "offsite logs owner + evidence\nrestore evidence"),
+    p("Nobody owns log delivery and there is no record of a test. Assign a team and find a known event in the remote store. The data team owns recovery but still needs a successful restore report with the age of the recovered data. The script checks whether the fields are filled, so a reviewer must still inspect those records.", "Việc chuyển log chưa có người nhận và chưa có bản ghi thử. Bạn giao một đội rồi tìm sự kiện đã biết ở kho từ xa. Đội dữ liệu nhận phục hồi nhưng còn thiếu báo cáo khôi phục thành công kèm tuổi của dữ liệu lấy lại được. Script chỉ kiểm ô đã điền nên người duyệt vẫn cần đọc hồ sơ."),
+  ],
+  tuKiem: [
+    [["Who patches a normal VPS guest?", "Ai vá hệ điều hành khách trên VPS thường?"], ["The customer manages the guest kernel. The provider maintains the physical host and virtualisation layer.", "Khách hàng quản lý nhân hệ điều hành khách. Nhà cung cấp bảo trì máy vật lý và lớp ảo hoá."]],
+    [["Does a managed control plane cover application images?", "Quản lý control plane có bao gồm image ứng dụng?"], ["The application team still owns the image. It chooses the dependencies and releases the repaired build.", "Đội ứng dụng vẫn phụ trách image. Đội chọn thư viện và phát hành bản đã sửa."]],
+    [["Can a root 404 prove a bucket is private?", "Mã 404 ở gốc có chứng minh bucket riêng tư?"], ["No. A known object can be available through a separate route even when the root has no content.", "Không. Đối tượng đã biết vẫn có thể tải qua đường riêng dù ở gốc không có nội dung."]],
+    [["What does durability buy you?", "Độ bền giúp được gì?"], ["It reduces the chance of losing stored data to infrastructure failure. Recovery from an authorised deletion requires a retained copy or version.", "Độ bền giảm khả năng mất dữ liệu do lỗi hạ tầng. Muốn phục hồi sau lệnh xoá hợp lệ thì phải giữ bản sao hoặc phiên bản cũ."]],
+  ],
+  phongVan: [
+    [["What changes when you move to RDS?", "Chuyển sang RDS thì việc gì thay đổi?"], ["“I’d hand over routine host maintenance and check the engine upgrade arrangement. I’d keep ownership of database grants, the recovery target and the restore test.”", "“Em bàn giao phần bảo trì máy chủ định kỳ và kiểm tra cách nâng cấp hệ quản trị. Em vẫn nhận phần cấp quyền cơ sở dữ liệu, mục tiêu phục hồi và thử khôi phục.”"]],
+    [["How would you verify a firewall review?", "Bạn xác minh kết quả rà tường lửa thế nào?"], ["“I’d compare the intended services with listening sockets and Docker mappings. Then I’d verify the allowed and blocked paths from a location we control, since forwarding can change the outcome.”", "“Em so danh sách dịch vụ dự kiến với socket đang nghe và ánh xạ Docker. Sau đó em kiểm tra đường được phép và đường bị chặn từ nơi mình quản lý vì luật chuyển tiếp có thể làm kết quả khác đi.”"]],
+  ],
+  tiep: link("cloud-container-security", "ccs-1-2-ke-tan-cong", "1.2 — How attackers actually get in: credentials, misconfiguration, exposed services", "1.2 — Kẻ tấn công thật sự vào bằng đường nào: khoá lộ, cấu hình sai, dịch vụ phơi ra"),
+  lien: [
+    link("docker", "dk-6-2-chon-anh-nen", "Choosing a base image", "Chọn image nền"),
+    link("cloud-aws", "aws-2-3-quyen", "Storage permissions", "Quyền lưu trữ"),
+  ],
+});

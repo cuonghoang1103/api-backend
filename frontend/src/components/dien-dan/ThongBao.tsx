@@ -21,16 +21,17 @@ import {
   type AnnouncementCategory,
 } from '@/lib/api';
 import SmartImage from '@/components/ui/SmartImage';
+import { useLocaleContext } from '@/context/LocaleContext';
 
 // ── Category styling ──────────────────────────────────────────
 const CATEGORY_META: Record<
   AnnouncementCategory,
-  { label: string; emoji: string; color: string; bg: string }
+  { label: string; en: string; emoji: string; color: string; bg: string }
 > = {
-  maintenance: { label: 'Bảo trì', emoji: '🛠️', color: '#f59e0b', bg: 'rgba(245,158,11,0.14)' },
-  update: { label: 'Cập nhật', emoji: '🚀', color: '#3b82f6', bg: 'rgba(59,130,246,0.14)' },
-  docs: { label: 'Tài liệu', emoji: '📚', color: '#14b8a6', bg: 'rgba(20,184,166,0.14)' },
-  general: { label: 'Chung', emoji: '📢', color: '#a855f7', bg: 'rgba(168,85,247,0.14)' },
+  maintenance: { label: 'Bảo trì', en: 'Maintenance', emoji: '🛠️', color: '#f59e0b', bg: 'rgba(245,158,11,0.14)' },
+  update: { label: 'Cập nhật', en: 'Update', emoji: '🚀', color: '#3b82f6', bg: 'rgba(59,130,246,0.14)' },
+  docs: { label: 'Tài liệu', en: 'Resources', emoji: '📚', color: '#14b8a6', bg: 'rgba(20,184,166,0.14)' },
+  general: { label: 'Chung', en: 'General', emoji: '📢', color: '#a855f7', bg: 'rgba(168,85,247,0.14)' },
 };
 
 const CATEGORY_ORDER: AnnouncementCategory[] = ['general', 'update', 'maintenance', 'docs'];
@@ -41,21 +42,22 @@ function isAdminUser(roles: string[] | undefined | null): boolean {
   );
 }
 
-function relativeDate(iso: string): string {
+function relativeDate(iso: string, vi: boolean): string {
   const then = new Date(iso).getTime();
   const now = Date.now();
   const s = Math.max(0, Math.floor((now - then) / 1000));
-  if (s < 60) return 'Vừa xong';
+  if (s < 60) return vi ? 'Vừa xong' : 'Just now';
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m} phút trước`;
+  if (m < 60) return vi ? `${m} phút trước` : `${m}m ago`;
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h} giờ trước`;
+  if (h < 24) return vi ? `${h} giờ trước` : `${h}h ago`;
   const d = Math.floor(h / 24);
-  if (d < 7) return `${d} ngày trước`;
-  return new Date(iso).toLocaleDateString('vi-VN');
+  if (d < 7) return vi ? `${d} ngày trước` : `${d}d ago`;
+  return new Date(iso).toLocaleDateString(vi ? 'vi-VN' : 'en-GB');
 }
 
 function CategoryBadge({ category }: { category: AnnouncementCategory }) {
+  const vi = useLocaleContext().locale === 'vi';
   const meta = CATEGORY_META[category] ?? CATEGORY_META.general;
   return (
     <span
@@ -63,13 +65,14 @@ function CategoryBadge({ category }: { category: AnnouncementCategory }) {
       style={{ color: meta.color, background: meta.bg }}
     >
       <span>{meta.emoji}</span>
-      {meta.label}
+      {vi ? meta.label : meta.en}
     </span>
   );
 }
 
 export default function ThongBao() {
   const router = useRouter();
+  const vi = useLocaleContext().locale === 'vi';
   // Admin gate — server-verified (the local persisted roles array is
   // often empty after rehydrate, which hid the "Đăng thông báo" button
   // from real admins). Mirrors NavigationDock's /api/auth/admin-check.
@@ -114,7 +117,7 @@ export default function ThongBao() {
       setItems(data.items ?? []);
       setNextCursor(data.nextCursor ?? null);
     } catch {
-      setError('Không tải được danh sách thông báo. Vui lòng thử lại.');
+      setError('loi');
     } finally {
       setLoading(false);
     }
@@ -138,11 +141,11 @@ export default function ThongBao() {
       });
       setNextCursor(data.nextCursor ?? null);
     } catch {
-      toast.error('Không tải được thêm thông báo.');
+      toast.error(vi ? 'Không tải được thêm thông báo.' : 'Could not load more announcements.');
     } finally {
       setLoadingMore(false);
     }
-  }, [loadingMore, nextCursor]);
+  }, [loadingMore, nextCursor, vi]);
 
   // Pinned first, then newest. The server may already order this way; we
   // sort defensively so the UI is correct regardless.
@@ -204,19 +207,19 @@ export default function ThongBao() {
           </div>
         ) : error ? (
           <div className="rounded-2xl border p-8 text-center" style={{ borderColor: 'var(--border-color)' }}>
-            <p style={{ color: 'var(--text-secondary)' }}>{error}</p>
+            <p style={{ color: 'var(--text-secondary)' }}>{vi ? 'Không tải được danh sách thông báo.' : 'Could not load the announcements.'}</p>
             <button
               onClick={() => void load()}
               className="mt-3 rounded-lg px-4 py-2 text-sm font-medium"
               style={{ background: 'var(--bg-surface-hover)', color: 'var(--text-primary)' }}
             >
-              Thử lại
+              {vi ? 'Thử lại' : 'Try again'}
             </button>
           </div>
         ) : ordered.length === 0 ? (
           <div className="rounded-2xl border p-12 text-center" style={{ borderColor: 'var(--border-color)' }}>
             <Megaphone className="mx-auto mb-3 h-10 w-10" style={{ color: 'var(--text-muted)' }} />
-            <p style={{ color: 'var(--text-secondary)' }}>Chưa có thông báo nào.</p>
+            <p style={{ color: 'var(--text-secondary)' }}>{vi ? 'Chưa có thông báo nào.' : 'No announcements yet.'}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -240,7 +243,7 @@ export default function ThongBao() {
                   style={{ background: 'var(--bg-surface-hover)', color: 'var(--text-primary)' }}
                 >
                   {loadingMore && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Tải thêm
+                  {vi ? 'Tải thêm' : 'Load more'}
                 </button>
               </div>
             )}
@@ -276,6 +279,7 @@ function AnnouncementCard({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const vi = useLocaleContext().locale === 'vi';
   const author = a.author;
   const authorName =
     author?.displayName || author?.fullName || author?.username || 'Admin';
@@ -332,7 +336,7 @@ function AnnouncementCard({
               </>
             )}
             <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              {relativeDate(a.createdAt)}
+              {relativeDate(a.createdAt, vi)}
             </span>
           </div>
         </div>

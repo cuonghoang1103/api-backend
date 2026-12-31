@@ -78,7 +78,7 @@ account true writes 10 429 30
 <p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
 <!-- real -->
 <p>Only one write gets through under the shared address. With a separate allowance for each student, ten get through and thirty receive 429. The test ends before any reset. For a running service you need expiry and a shared counter if traffic crosses machines.</p>
-<p>The following nginx configuration passed a syntax check on 1.27. For a fresh check, save it as <code>cua.conf</code> and run the command below from that directory. The temporary wrapper puts the zones in http and the locations in server. The upstream is a placeholder. This checks configuration, without sending traffic.</p>
+<p>The following nginx configuration passed a syntax check on 1.30. For a fresh check, save it as <code>cua.conf</code> and run the command below from that directory. The temporary wrapper puts the zones in http and the locations in server. The upstream is a placeholder. This checks configuration, without sending traffic.</p>
 ${code('nginx', source('cua.conf'))}
 ${code('bash', nginxCheck)}
 <p>Put the zone definitions in <code>http</code> and the locations in an existing server with a trusted client address and an upstream named <code>app</code>. The first zone counts requests, the second tracks concurrent connections. The burst allows a short rush. By default <code>limit_req</code> rejects with 503. Here both per-client limits return 429. Reserve 503 for the service running out of capacity.</p>
@@ -160,7 +160,7 @@ ${code('bash', nginxCheck)}
 <p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
 <!-- real -->
 <p>Dùng chung địa chỉ thì chỉ một lượt ghi qua được. Chia riêng theo sinh viên, mười lượt qua và ba mươi lượt nhận 429. Bài thử kết thúc trước khi đặt lại bộ đếm. Hệ thống chạy liên tục cần hạn dùng và bộ đếm chung nếu có nhiều máy.</p>
-<p>Cấu hình nginx dưới đây đã qua kiểm cú pháp trên bản 1.27. Để kiểm lại, lưu thành <code>cua.conf</code> rồi chạy lệnh bên dưới ngay trong thư mục chứa tệp. Khung tạm đặt các vùng vào http và các đường dẫn vào server. Địa chỉ dịch vụ phía sau chỉ để giữ chỗ. Lệnh kiểm cấu hình mà không gửi tải.</p>
+<p>Cấu hình nginx dưới đây đã qua kiểm cú pháp trên bản 1.30. Để kiểm lại, lưu thành <code>cua.conf</code> rồi chạy lệnh bên dưới ngay trong thư mục chứa tệp. Khung tạm đặt các vùng vào http và các đường dẫn vào server. Địa chỉ dịch vụ phía sau chỉ để giữ chỗ. Lệnh kiểm cấu hình mà không gửi tải.</p>
 ${code('nginx', source('cua.conf'))}
 ${code('bash', nginxCheck)}
 <p>Đặt khai báo vùng trong <code>http</code>, các khối <code>location</code> trong máy chủ đã xác định đúng địa chỉ khách và có dịch vụ phía sau tên <code>app</code>. Vùng đầu đếm lượt, vùng sau đếm kết nối đồng thời. Phần <code>burst</code> cho phép dồn thêm một ít. Mặc định <code>limit_req</code> trả 503 khi từ chối. Ở đây cả hai giới hạn riêng từng khách đều trả 429. Khi cả máy quá tải, dùng 503.</p>

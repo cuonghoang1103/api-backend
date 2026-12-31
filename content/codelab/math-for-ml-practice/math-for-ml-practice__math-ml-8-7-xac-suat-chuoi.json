@@ -1,0 +1,500 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-8-7-xac-suat-chuoi",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-8-7-xac-suat-chuoi"
+  },
+  "exercises": [
+    {
+      "title": "A music box with four tones",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Somebody listened to an old music box and counted which tone follows which. After \"do\" came \"re\" 3 times and \"mi\" once.</p>\n<p>The chance of a tone after a given tone is its count divided by the sum of that row. The chance of a whole tune is a chain: chance of the second tone after the first, times chance of the third after the second, and so on. Here the first tone is given, so it costs nothing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>chance('do', 're')</code>, <code>chance('do', 're') * chance('re', 'mi')</code>, <code>sum(chance('re', t) for t in after['re'])</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Có người nghe chiếc hộp nhạc cũ rồi đếm xem nốt nào theo sau nốt nào. Sau \"do\" có \"re\" 3 lần và \"mi\" một lần.</p>\n<p>Khả năng của một nốt đứng sau nốt cho trước là số đếm chia cho tổng của hàng đó. Khả năng của cả giai điệu là một chuỗi: khả năng nốt thứ hai sau nốt thứ nhất, nhân khả năng nốt thứ ba sau nốt thứ hai, cứ thế tiếp. Ở đây nốt đầu đã cho sẵn nên không tính.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>chance('do', 're')</code>, <code>chance('do', 're') * chance('re', 'mi')</code>, <code>sum(chance('re', t) for t in after['re'])</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the row sums next to the table: 4 for \"do\" and 4 for \"re\".|||Bạn ghi tổng hàng cạnh bảng: 4 cho \"do\" và 4 cho \"re\".",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "after = {\n    'do': {'re': 3, 'mi': 1},\n    're': {'do': 2, 'mi': 2},\n}\n\ndef chance(first, second):\n    row = after[first]\n    return row[second] / sum(row.values())\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "after = {\n    'do': {'re': 3, 'mi': 1},\n    're': {'do': 2, 'mi': 2},\n}\n\ndef chance(first, second):\n    row = after[first]\n    return row[second] / sum(row.values())\n\ndef predict():\n    return (0.75, 0.375, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every further step multiplies by a number of at most 1, so long tunes always have tiny chances. That does not make them wrong or ugly. Only compare tunes of the same length, or use an average per tone.</p>\n<p>Where this lives in a real model: a language model does the same with words. It only looks at more than one word before it chooses the next.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi bước thêm vào là nhân với một số không quá 1, nên giai điệu dài luôn có khả năng bé tí. Như vậy không có nghĩa là nó sai hay dở. Bạn chỉ nên so những giai điệu dài bằng nhau, hoặc dùng trung bình trên mỗi nốt.</p>\n<p>Trong một mô hình thật: mô hình ngôn ngữ làm y như vậy với các từ. Nó chỉ khác ở chỗ nhìn lại nhiều hơn một từ trước khi chọn từ kế tiếp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · chance('do', 're') · Write the row sums next to the table: 4 for \"do\" and 4 for \"re\".",
+              "vi": "predict()[0] · chance('do', 're') · Bạn ghi tổng hàng cạnh bảng: 4 cho \"do\" và 4 cho \"re\"."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.75"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · chance('do', 're') * chance('re', 'mi') · Write the row sums next to the table: 4 for \"do\" and 4 for \"re\".",
+              "vi": "predict()[1] · chance('do', 're') * chance('re', 'mi') · Bạn ghi tổng hàng cạnh bảng: 4 cho \"do\" và 4 cho \"re\"."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.375"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(chance('re', t) for t in after['re']) · Write the row sums next to the table: 4 for \"do\" and 4 for \"re\".",
+              "vi": "predict()[2] · sum(chance('re', t) for t in after['re']) · Bạn ghi tổng hàng cạnh bảng: 4 cho \"do\" và 4 cho \"re\"."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.75, 0.375, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by the 4 tones that came after \"do\".|||Bạn chia cho 4 nốt đã đứng sau \"do\"."
+        },
+        {
+          "loi": "Multiply the two steps: 0.75 × 0.5.|||Bạn nhân hai bước: 0,75 × 0,5."
+        },
+        {
+          "loi": "Some tone always follows, so a full row adds up to 1.|||Lúc nào cũng có một nốt theo sau nên cả hàng cộng lại bằng 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The parrot that heard only a few songs",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A parrot learns which sound follows which by listening to songs. If it never heard \"c\" after \"a\", the plain count gives this step the chance 0, and then every song that contains it becomes impossible. After so few songs that is too harsh.</p>\n<p>Add-one smoothing helps: pretend that every possible next sound was heard one extra time. Chance = (count + 1) / (row sum + number of sounds).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>parrot_table(songs, sounds)</code> in <code>main.py</code>.</li>\n  <li><code>songs</code> is a list of strings, <code>sounds</code> a non-empty string with all possible sounds, each once. The songs contain no other sounds.</li>\n  <li>Count neighbours inside each song. The end of one song and the beginning of the next are no neighbours.</li>\n  <li>Return a nested list: row i belongs to sounds[i], and entry j is the smoothed chance that sounds[j] follows. The row sum in the formula is the number of neighbours that start with sounds[i].</li>\n  <li>By hand: the song \"aba\" with sounds \"ab\". After a comes b once: [(0 + 1) / (1 + 2), (1 + 1) / (1 + 2)] = [1/3, 2/3].</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import parrot_table; print(parrot_table(['aba'], 'ab'))\"</code>. You should see about <code>[[0.3333333333, 0.6666666667], [0.6666666667, 0.3333333333]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con vẹt nghe các bài hát để học xem âm nào theo sau âm nào. Nếu nó chưa từng nghe \"c\" sau \"a\" thì đếm thẳng cho bước này khả năng 0, và mọi bài hát có bước đó thành ra không thể xảy ra. Mới nghe vài bài mà kết luận vậy thì khắt khe quá.</p>\n<p>Làm trơn cộng một sẽ giúp: coi như mỗi âm kế tiếp có thể có đều đã được nghe thêm một lần. Khả năng = (số đếm + 1) / (tổng hàng + số loại âm).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>parrot_table(songs, sounds)</code> trong <code>main.py</code>.</li>\n  <li><code>songs</code> là danh sách chuỗi, <code>sounds</code> là chuỗi không rỗng chứa mọi âm có thể có, mỗi âm một lần. Các bài hát không có âm nào khác.</li>\n  <li>Bạn đếm các âm đứng cạnh nhau trong từng bài. Cuối bài này và đầu bài sau không phải là hai âm cạnh nhau.</li>\n  <li>Bạn trả danh sách lồng nhau: hàng i ứng với sounds[i], phần tử j là khả năng đã làm trơn để sounds[j] theo sau. Tổng hàng trong công thức là số cặp cạnh nhau bắt đầu bằng sounds[i].</li>\n  <li>Tính tay: bài \"aba\" với sounds là \"ab\". Sau a có b một lần: [(0 + 1) / (1 + 2), (1 + 1) / (1 + 2)] = [1/3, 2/3].</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import parrot_table; print(parrot_table(['aba'], 'ab'))\"</code>. Màn hình phải hiện xấp xỉ <code>[[0.3333333333, 0.6666666667], [0.6666666667, 0.3333333333]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "parrot_table(['aba'], 'ab')",
+          "output": "≈ [[0.3333333333, 0.6666666667], [0.6666666667, 0.3333333333]]",
+          "explanation": null
+        },
+        {
+          "input": "parrot_table(['abab', 'bb'], 'ab')",
+          "output": "[[0.25, 0.75], [0.5, 0.5]]",
+          "explanation": null
+        },
+        {
+          "input": "parrot_table(['a', 'aac'], 'abc')",
+          "output": "≈ [[0.4, 0.2, 0.4], [0.3333333333, 0.3333333333, 0.3333333333], [0.3333333333, 0.3333333333, 0.3333333333]]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "First print the plain counts. Then add 1 to every cell and divide each row by its new sum.|||Bạn in số đếm thô trước. Sau đó cộng 1 vào mỗi ô rồi chia từng hàng cho tổng mới của nó.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def parrot_table(songs, sounds):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def parrot_table(songs, sounds):\n    index = {s: i for i, s in enumerate(sounds)}\n    size = len(sounds)\n    counts = [[0] * size for _ in range(size)]\n    for song in songs:\n        for a, b in zip(song, song[1:]):\n            counts[index[a]][index[b]] += 1\n    return [[(c + 1) / (sum(row) + size) for c in row] for row in counts]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Adding 1 to each cell raises the row sum by the number of sounds, so every row still adds up to 1. With much data the extra 1 hardly matters, with little data it keeps the parrot modest.</p>\n<p>Where this lives in a real model: count-based language models and Naive Bayes both use this trick, where it is called alpha = 1. Neural models avoid the zero in another way: softmax never gives exactly 0 in theory.</p>",
+      "solutionExplanationHtmlVi": "<p>Cộng 1 vào mỗi ô thì tổng hàng tăng thêm đúng bằng số loại âm, nên hàng nào cộng lại cũng vẫn bằng 1. Dữ liệu nhiều thì con số 1 thêm vào chẳng đáng kể, dữ liệu ít thì nó giữ cho con vẹt khiêm tốn.</p>\n<p>Trong một mô hình thật: mô hình ngôn ngữ đếm cặp và Naive Bayes đều dùng mẹo này, ở đó nó mang tên alpha = 1. Mô hình nơ-ron tránh số 0 bằng cách khác: về lý thuyết, softmax không bao giờ cho đúng 0.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "parrot_table(['aba'], 'ab') · First print the plain counts. Then add 1 to every cell and divide each row by its new sum.",
+              "vi": "parrot_table(['aba'], 'ab') · Bạn in số đếm thô trước. Sau đó cộng 1 vào mỗi ô rồi chia từng hàng cho tổng mới của nó."
+            },
+            "goi": "parrot_table(['aba'], 'ab')",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.3333333333333333, 0.6666666666666666], [0.6666666666666666, 0.3333333333333333]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "parrot_table(['abab', 'bb'], 'ab') · First print the plain counts. Then add 1 to every cell and divide each row by its new sum.",
+              "vi": "parrot_table(['abab', 'bb'], 'ab') · Bạn in số đếm thô trước. Sau đó cộng 1 vào mỗi ô rồi chia từng hàng cho tổng mới của nó."
+            },
+            "goi": "parrot_table(['abab', 'bb'], 'ab')",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.25, 0.75], [0.5, 0.5]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "parrot_table(['a', 'aac'], 'abc') · The parrot never heard anything after b. Then all sounds are equally likely.",
+              "vi": "parrot_table(['a', 'aac'], 'abc') · Con vẹt chưa nghe gì sau b bao giờ. Khi đó mọi âm có khả năng như nhau."
+            },
+            "goi": "parrot_table(['a', 'aac'], 'abc')",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.4, 0.2, 0.4], [0.3333333333333333, 0.3333333333333333, 0.3333333333333333], [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "parrot_table([], 'ab') · First print the plain counts. Then add 1 to every cell and divide each row by its new sum.",
+              "vi": "parrot_table([], 'ab') · Bạn in số đếm thô trước. Sau đó cộng 1 vào mỗi ô rồi chia từng hàng cho tổng mới của nó."
+            },
+            "goi": "parrot_table([], 'ab')",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.5, 0.5], [0.5, 0.5]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "parrot_table(['ab', 'ab'], 'ab') · The b at the end of the first song and the a at the start of the second are no neighbours.",
+              "vi": "parrot_table(['ab', 'ab'], 'ab') · Âm b cuối bài đầu và âm a đầu bài sau không đứng cạnh nhau."
+            },
+            "goi": "parrot_table(['ab', 'ab'], 'ab')",
+            "saiSo": 1e-8,
+            "mongDoi": "[[0.25, 0.75], [0.5, 0.5]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Add the number of sounds below, not 1.|||Ở mẫu số, bạn cộng số loại âm chứ không cộng 1."
+        },
+        {
+          "loi": "The row is the first sound, the column the sound that follows.|||Hàng là âm đứng trước, cột là âm theo sau."
+        },
+        {
+          "loi": "Songs are separate.|||Các bài hát tách rời nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How surprised is the night radio?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A radio program guesses the next word of a speaker. For each word that was really spoken you know the chance the program had given it. Good programs give high chances to what really happens.</p>\n<p>Perplexity sums this up in one number: between how many equally likely words did the program hesitate on average? If it always gave 1/8, the perplexity is 8. The formula: take the average of log(chance) over all words, turn the sign around, and apply exp.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>perplexity(speeches)</code> in <code>main.py</code>.</li>\n  <li><code>speeches</code> is a list of speeches. Each is a list of chances between 0 and 1, one per spoken word. A speech may be empty, but there is at least one word in total.</li>\n  <li>Every word counts the same, whichever speech it belongs to: pool all words before you average.</li>\n  <li>If any chance is 0, the program had called something impossible that really happened. Return <code>float('inf')</code> then.</li>\n  <li>Return the perplexity as a float. By hand: chances 1/2 and 1/8. The logs average to log(1/4), because 1/2 × 1/8 = 1/16 and the square root of 1/16 is 1/4. So the perplexity is 4.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import perplexity; print(perplexity([[0.5, 0.125]]))\"</code>. You should see about <code>4.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một chương trình của đài đoán từ kế tiếp của người nói. Với mỗi từ được nói ra thật, bạn biết chương trình đã cho nó khả năng bao nhiêu. Chương trình giỏi cho khả năng cao với những gì thật sự xảy ra.</p>\n<p>Perplexity gom lại thành một con số: trung bình chương trình phân vân giữa bao nhiêu từ có khả năng như nhau? Nếu lúc nào nó cũng cho 1/8 thì perplexity là 8. Công thức: lấy trung bình của log(khả năng) trên mọi từ, đổi dấu, rồi áp exp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>perplexity(speeches)</code> trong <code>main.py</code>.</li>\n  <li><code>speeches</code> là danh sách bài nói. Mỗi bài là danh sách khả năng từ 0 tới 1, mỗi từ đã nói một số. Có thể có bài rỗng, nhưng tổng cộng có ít nhất một từ.</li>\n  <li>Từ nào cũng nặng như nhau, dù thuộc bài nào: bạn gom hết các từ lại rồi mới lấy trung bình.</li>\n  <li>Nếu có khả năng bằng 0, tức là chương trình đã cho rằng một chuyện không thể xảy ra mà nó lại xảy ra. Khi đó bạn trả <code>float('inf')</code>.</li>\n  <li>Bạn trả perplexity, kiểu số thực. Tính tay: khả năng 1/2 và 1/8. Trung bình logarit là log(1/4), vì 1/2 × 1/8 = 1/16 và căn bậc hai của 1/16 là 1/4. Vậy perplexity bằng 4.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import perplexity; print(perplexity([[0.5, 0.125]]))\"</code>. Màn hình phải hiện xấp xỉ <code>4.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "perplexity([[0.5, 0.125]])",
+          "output": "≈ 4.0",
+          "explanation": null
+        },
+        {
+          "input": "perplexity([[0.5], [0.125, 0.125, 0.125]])",
+          "output": "≈ 5.6568542495",
+          "explanation": null
+        },
+        {
+          "input": "perplexity([[1.0], [], [0.25, 0.25]])",
+          "output": "≈ 2.5198420998",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Put all chances into one flat list, then use the formula once.|||Bạn dồn mọi khả năng vào một danh sách phẳng rồi dùng công thức một lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def perplexity(speeches):\n    from math import exp, log\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def perplexity(speeches):\n    from math import exp, log\n    words = [p for speech in speeches for p in speech]\n    if 0 in words:\n        return float('inf')\n    return exp(-sum(log(p) for p in words) / len(words))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>exp and log belong together: with the natural logarithm use exp, with base 2 use a power of 2. Mixing them gives a number that looks reasonable and is wrong.</p>\n<p>Where this lives in a real model: language models are compared with this number, on the same text and with the same way of cutting words. A perplexity of 10 is only good or bad next to another model.</p>",
+      "solutionExplanationHtmlVi": "<p>exp và log phải đi thành cặp: logarit tự nhiên thì dùng exp, cơ số 2 thì dùng luỹ thừa của 2. Trộn lẫn hai loại sẽ ra con số trông hợp lý mà sai.</p>\n<p>Trong một mô hình thật: người ta so các mô hình ngôn ngữ bằng con số này, trên cùng một văn bản và cùng cách cắt từ. Perplexity 10 là tốt hay xấu thì phải đặt cạnh một mô hình khác mới biết.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "perplexity([[0.5, 0.125]]) · Put all chances into one flat list, then use the formula once.",
+              "vi": "perplexity([[0.5, 0.125]]) · Bạn dồn mọi khả năng vào một danh sách phẳng rồi dùng công thức một lần."
+            },
+            "goi": "perplexity([[0.5, 0.125]])",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "perplexity([[0.5], [0.125, 0.125, 0.125]]) · Three of the four words are hard. Averaging one result per speech would give 4 and hide that.",
+              "vi": "perplexity([[0.5], [0.125, 0.125, 0.125]]) · Ba trong bốn từ là khó. Lấy trung bình mỗi bài một kết quả thì ra 4 và che mất điều đó."
+            },
+            "goi": "perplexity([[0.5], [0.125, 0.125, 0.125]])",
+            "saiSo": 1e-8,
+            "mongDoi": "5.656854249492379"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "perplexity([[1.0], [], [0.25, 0.25]]) · Put all chances into one flat list, then use the formula once.",
+              "vi": "perplexity([[1.0], [], [0.25, 0.25]]) · Bạn dồn mọi khả năng vào một danh sách phẳng rồi dùng công thức một lần."
+            },
+            "goi": "perplexity([[1.0], [], [0.25, 0.25]])",
+            "saiSo": 1e-8,
+            "mongDoi": "2.519842099789746"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "perplexity([[0.9, 0.0], [0.5]]) · One impossible word that happened ruins everything.",
+              "vi": "perplexity([[0.9, 0.0], [0.5]]) · Chỉ một từ \"không thể\" mà lại xảy ra là hỏng tất cả."
+            },
+            "goi": "perplexity([[0.9, 0.0], [0.5]])",
+            "saiSo": 1e-8,
+            "mongDoi": "inf"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "perplexity([[0.1] * 400]) · Do not multiply 400 small numbers. The product becomes 0.",
+              "vi": "perplexity([[0.1] * 400]) · Bạn đừng nhân 400 số nhỏ. Tích sẽ thành 0."
+            },
+            "goi": "perplexity([[0.1] * 400])",
+            "saiSo": 1e-8,
+            "mongDoi": "9.999999999999998"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Pool the words first.|||Bạn gom các từ lại trước."
+        },
+        {
+          "loi": "Turn the sign around before exp.|||Bạn đổi dấu trước khi áp exp."
+        },
+        {
+          "loi": "Divide by the number of words.|||Bạn chia cho số từ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Whose recipe card is this?",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A recipe card without a name lies in the kitchen of two bakers. You know older cards of both. One baker always bakes right after mixing, the other lets the dough rest. The order of the steps gives them away.</p>\n<p>You combine the whole chapter: count which step follows which for each baker, smooth the counts, chain the chances of the unknown card, and let Bayes weigh the bakers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>who_wrote(cards, priors, note, size)</code> in <code>main.py</code>.</li>\n  <li><code>cards[baker]</code> is a list of cards, and a card is a list of steps (strings). <code>priors[baker]</code> is the usual share of cards from this baker, above 0. <code>size</code> is the number of different steps that exist in this kitchen.</li>\n  <li>For one baker, the chance that step b follows step a is (number of times b follows a on his cards + 1) / (number of times any step follows a on his cards + size).</li>\n  <li>The score of a baker is log(prior) plus the logs of these chances for all neighbouring steps of the unknown card <code>note</code>. The first step has no step before it and adds nothing.</li>\n  <li>Return a dict baker → share. The shares are above or equal to 0 and add up to 1: subtract the largest score, apply exp, divide by the sum. By hand: Mai has the card [mix, bake], Tom has [mix, rest, bake], both priors are 0.5, size 3, note [mix, bake]. Mai: (1 + 1) / (1 + 3) = 0.5. Tom: (0 + 1) / (1 + 3) = 0.25. Shares: 2/3 and 1/3.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import who_wrote; print(who_wrote({'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}, {'Mai': 0.5, 'Tom': 0.5}, ['mix', 'bake'], 3)['Mai'])\"</code>. You should see about <code>0.6666666667</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong bếp của hai người thợ có một tấm thẻ công thức không ghi tên. Bạn có những thẻ cũ của cả hai. Người này trộn xong là nướng ngay, người kia để bột nghỉ. Thứ tự các bước làm lộ chủ nhân.</p>\n<p>Bạn ghép cả chương lại: với mỗi người, đếm bước nào theo sau bước nào, làm trơn số đếm, nối các khả năng của tấm thẻ lạ thành chuỗi, rồi để Bayes cân hai người.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>who_wrote(cards, priors, note, size)</code> trong <code>main.py</code>.</li>\n  <li><code>cards[baker]</code> là danh sách thẻ, mỗi thẻ là danh sách các bước (chuỗi). <code>priors[baker]</code> là tỷ lệ thẻ thường ngày của người đó, lớn hơn 0. <code>size</code> là số loại bước khác nhau có trong căn bếp này.</li>\n  <li>Với một người, khả năng bước b theo sau bước a là (số lần b theo sau a trên các thẻ của người đó + 1) / (số lần có bước bất kỳ theo sau a trên các thẻ của người đó + size).</li>\n  <li>Điểm của một người là log(prior) cộng logarit của các khả năng này cho mọi cặp bước cạnh nhau trên thẻ lạ <code>note</code>. Bước đầu không có bước nào đứng trước nên không cộng gì.</li>\n  <li>Bạn trả dict từ tên người tới tỷ lệ. Các tỷ lệ không âm và cộng lại bằng 1: trừ điểm lớn nhất, áp exp, chia cho tổng. Tính tay: Mai có thẻ [mix, bake], Tom có [mix, rest, bake], hai prior đều 0,5, size 3, note là [mix, bake]. Mai: (1 + 1) / (1 + 3) = 0,5. Tom: (0 + 1) / (1 + 3) = 0,25. Tỷ lệ: 2/3 và 1/3.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import who_wrote; print(who_wrote({'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}, {'Mai': 0.5, 'Tom': 0.5}, ['mix', 'bake'], 3)['Mai'])\"</code>. Màn hình phải hiện xấp xỉ <code>0.6666666667</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "who_wrote({'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}, {'Mai': 0.5, 'Tom': 0.5}, ['mix', 'bake'], 3)['Mai']",
+          "output": "≈ 0.6666666667",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Solve it for one baker and one pair of steps first: you should get 0.5 for Mai in the example.|||Bạn làm trước cho một người và một cặp bước: với Mai trong ví dụ, bạn phải ra 0,5.",
+        "Print the scores before exp. They are negative; the difference between them decides.|||Bạn in các điểm trước khi áp exp. Chúng là số âm; chênh lệch giữa chúng mới quyết định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def who_wrote(cards, priors, note, size):\n    from math import exp, log\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def who_wrote(cards, priors, note, size):\n    from math import exp, log\n    scores = {}\n    for baker, old in cards.items():\n        pairs = [(a, b) for card in old for a, b in zip(card, card[1:])]\n        score = log(priors[baker])\n        for a, b in zip(note, note[1:]):\n            row = sum(1 for x, _ in pairs if x == a)\n            score += log((pairs.count((a, b)) + 1) / (row + size))\n        scores[baker] = score\n    top = max(scores.values())\n    weights = {k: exp(s - top) for k, s in scores.items()}\n    total = sum(weights.values())\n    return {k: w / total for k, w in weights.items()}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Counting, smoothing, a chain of chances and Bayes: four small tools, one detective. The third test shows how a strong usual share can beat a clue, exactly as with the oysters.</p>\n<p>Where this lives in a real model: before neural networks, spelling correction, speech recognition and language detection were built from precisely these parts. They still serve as a quick baseline.</p>",
+      "solutionExplanationHtmlVi": "<p>Đếm, làm trơn, chuỗi khả năng và Bayes: bốn công cụ nhỏ ghép thành một thám tử. Ca thứ ba cho thấy tỷ lệ thường ngày mạnh có thể thắng cả manh mối, y như chuyện ngọc trai.</p>\n<p>Trong một mô hình thật: trước thời mạng nơ-ron, sửa chính tả, nhận dạng giọng nói và đoán ngôn ngữ đều được ghép từ đúng các phần này. Ngày nay chúng vẫn là mốc so sánh nhanh gọn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ask(0.5, 0.5, ['mix', 'bake']) · Solve it for one baker and one pair of steps first: you should get 0.5 for Mai in the example.",
+              "vi": "ask(0.5, 0.5, ['mix', 'bake']) · Bạn làm trước cho một người và một cặp bước: với Mai trong ví dụ, bạn phải ra 0,5."
+            },
+            "goi": "ask(0.5, 0.5, ['mix', 'bake'])",
+            "saiSo": 1e-8,
+            "truoc": "\nCARDS = {'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}\ndef ask(mai, tom, note):\n    r = who_wrote(CARDS, {'Mai': mai, 'Tom': tom}, note, 3)\n    return [r['Mai'], r['Tom']]\n",
+            "mongDoi": "[0.6666666666666666, 0.3333333333333334]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ask(0.5, 0.5, ['mix', 'rest', 'bake']) · After \"rest\" Tom has one example, Mai has none: 2/4 against 1/3.",
+              "vi": "ask(0.5, 0.5, ['mix', 'rest', 'bake']) · Sau \"rest\", Tom có một ví dụ, Mai không có: 2/4 so với 1/3."
+            },
+            "goi": "ask(0.5, 0.5, ['mix', 'rest', 'bake'])",
+            "saiSo": 1e-8,
+            "truoc": "\nCARDS = {'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}\ndef ask(mai, tom, note):\n    r = who_wrote(CARDS, {'Mai': mai, 'Tom': tom}, note, 3)\n    return [r['Mai'], r['Tom']]\n",
+            "mongDoi": "[0.25, 0.7499999999999999]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ask(0.9, 0.1, ['mix', 'rest']) · The step points to Tom, but nearly all cards come from Mai.",
+              "vi": "ask(0.9, 0.1, ['mix', 'rest']) · Bước này chỉ về phía Tom, nhưng gần như mọi thẻ đều của Mai."
+            },
+            "goi": "ask(0.9, 0.1, ['mix', 'rest'])",
+            "saiSo": 1e-8,
+            "truoc": "\nCARDS = {'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}\ndef ask(mai, tom, note):\n    r = who_wrote(CARDS, {'Mai': mai, 'Tom': tom}, note, 3)\n    return [r['Mai'], r['Tom']]\n",
+            "mongDoi": "[0.8181818181818181, 0.18181818181818182]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ask(0.2, 0.8, ['mix']) · A single step has no neighbours, so only the usual shares speak.",
+              "vi": "ask(0.2, 0.8, ['mix']) · Chỉ có một bước thì không có cặp nào, nên chỉ còn tỷ lệ thường ngày lên tiếng."
+            },
+            "goi": "ask(0.2, 0.8, ['mix'])",
+            "saiSo": 1e-8,
+            "truoc": "\nCARDS = {'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}\ndef ask(mai, tom, note):\n    r = who_wrote(CARDS, {'Mai': mai, 'Tom': tom}, note, 3)\n    return [r['Mai'], r['Tom']]\n",
+            "mongDoi": "[0.2, 0.8]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ask(0.5, 0.5, ['mix', 'bake'] * 900) · A long card. Use logs, otherwise you divide 0 by 0.",
+              "vi": "ask(0.5, 0.5, ['mix', 'bake'] * 900) · Thẻ rất dài. Bạn dùng logarit, nếu không sẽ phải chia 0 cho 0."
+            },
+            "goi": "ask(0.5, 0.5, ['mix', 'bake'] * 900)",
+            "saiSo": 1e-8,
+            "truoc": "\nCARDS = {'Mai': [['mix', 'bake']], 'Tom': [['mix', 'rest', 'bake']]}\ndef ask(mai, tom, note):\n    r = who_wrote(CARDS, {'Mai': mai, 'Tom': tom}, note, 3)\n    return [r['Mai'], r['Tom']]\n",
+            "mongDoi": "[1.0, 1.183052186204601e-271]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Include the usual share of each baker.|||Bạn tính cả tỷ lệ thường ngày của từng người."
+        },
+        {
+          "loi": "Smooth the counts: + 1 above, + size below.|||Bạn làm trơn số đếm: + 1 ở trên, + size ở dưới."
+        },
+        {
+          "loi": "The row sum counts the steps that follow a, not all pairs.|||Tổng hàng chỉ đếm các bước đứng sau a, không phải mọi cặp."
+        },
+        {
+          "loi": "The shares must add up to 1.|||Các tỷ lệ phải cộng lại bằng 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

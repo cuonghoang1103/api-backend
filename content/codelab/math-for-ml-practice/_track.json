@@ -230,6 +230,48 @@
       "name": "7.6 Weight initialization and second-order optimization: Xavier/He, Newton's method and L-BFGS",
       "level": "INTERMEDIATE",
       "description": "Tám tay trống, hai micro · Bản photo của bản photo · Một cú nhảy tới ga thấp nhất · Bàn huấn luyện cho máy in vé"
+    },
+    {
+      "slug": "math-ml-8-1-neu-da-hoc-ml-ch2",
+      "name": "8.1 If you took Machine Learning Ch2: the parts we go deeper on",
+      "level": "INTERMEDIATE",
+      "description": "Giá ô trước cửa bảo tàng · Khi chó cứu hộ sủa · Cabin trên chuyến phà đêm"
+    },
+    {
+      "slug": "math-ml-8-2-xac-suat-dieu-kien",
+      "name": "8.2 Events, conditional probability and independence",
+      "level": "INTERMEDIATE",
+      "description": "Hai con xúc xắc bốn mặt · Người hát và người chèo thuyền trong làng · Thám tử ở phiên đấu giá trà"
+    },
+    {
+      "slug": "math-ml-8-3-bayes",
+      "name": "8.3 Bayes' theorem and the base-rate trap",
+      "level": "INTERMEDIATE",
+      "description": "Ngọc trai trong một nghìn con trai · Quét lại đúng con trai đó · Thư trong chai từ hòn đảo nào?"
+    },
+    {
+      "slug": "math-ml-8-4-bien-ngau-nhien",
+      "name": "8.4 Random variables, expectation and variance",
+      "level": "INTERMEDIATE",
+      "description": "Vòng quay có một ô vàng · Máy bán hàng này thất thường cỡ nào? · Hai tay chèo, một thời gian về đích"
+    },
+    {
+      "slug": "math-ml-8-5-phan-phoi",
+      "name": "8.5 The distributions ML uses: Bernoulli, binomial, categorical, Poisson, uniform, normal",
+      "level": "INTERMEDIATE",
+      "description": "Đêm nay những hải đăng nào sáng? · Máy pha trà bốc vị ngẫu nhiên · Số giường ở bệnh viện nhím"
+    },
+    {
+      "slug": "math-ml-8-6-nhieu-bien",
+      "name": "8.6 Joint, marginal and conditional distributions; covariance and the multivariate normal",
+      "level": "INTERMEDIATE",
+      "description": "Tuyết rơi và trường đóng cửa · Bánh phô mai to thì vỏ có dày không? · Con thiên nga nào có vẻ ốm?"
+    },
+    {
+      "slug": "math-ml-8-7-xac-suat-chuoi",
+      "name": "8.7 The probability of a sequence: the chain rule, next-token probabilities and perplexity",
+      "level": "INTERMEDIATE",
+      "description": "Chiếc hộp nhạc bốn nốt · Con vẹt mới nghe vài bài hát · Đài phát thanh đêm ngạc nhiên cỡ nào? · Tấm thẻ công thức này của ai?"
     }
   ]
 }

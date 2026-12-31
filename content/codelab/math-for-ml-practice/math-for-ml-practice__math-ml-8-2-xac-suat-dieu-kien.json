@@ -1,0 +1,394 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-8-2-xac-suat-dieu-kien",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-8-2-xac-suat-dieu-kien"
+  },
+  "exercises": [
+    {
+      "title": "Two four-sided dice",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A board game uses two dice with the faces 1 to 4. There are 16 equally likely rolls. You see that the first die shows 4. What do you now know about the total?</p>\n<p>The bar in P(A | B) is read \"given\": the chance of A when you already know B. You throw away all rolls that do not fit B and count again.</p>\n<p>Two things are independent when the knowledge changes nothing: P(A | B) is the same as P(A).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>chance(8, rolls)</code>, <code>chance(8, first4)</code>, <code>chance(5, rolls) == chance(5, first4)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một trò chơi dùng hai con xúc xắc có các mặt từ 1 tới 4. Có 16 kết quả gieo, khả năng như nhau. Bạn thấy con thứ nhất ra 4. Giờ bạn biết thêm gì về tổng?</p>\n<p>Dấu gạch trong P(A | B) đọc là \"biết rằng\": khả năng của A khi đã biết B. Bạn bỏ mọi kết quả không khớp B rồi đếm lại.</p>\n<p>Hai việc độc lập khi biết thêm cũng chẳng đổi gì: P(A | B) bằng đúng P(A).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>chance(8, rolls)</code>, <code>chance(8, first4)</code>, <code>chance(5, rolls) == chance(5, first4)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the 16 rolls as a 4 × 4 table and mark the ones that fit.|||Bạn viết 16 kết quả thành bảng 4 × 4 rồi đánh dấu những ô khớp.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rolls = [(a, b) for a in (1, 2, 3, 4) for b in (1, 2, 3, 4)]\nfirst4 = [r for r in rolls if r[0] == 4]\n\ndef chance(total, among):\n    return sum(1 for a, b in among if a + b == total) / len(among)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rolls = [(a, b) for a in (1, 2, 3, 4) for b in (1, 2, 3, 4)]\nfirst4 = [r for r in rolls if r[0] == 4]\n\ndef chance(total, among):\n    return sum(1 for a, b in among if a + b == total) / len(among)\n\ndef predict():\n    return (0.0625, 0.25, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A first 4 makes a total of 8 four times as likely. For a total of 5 it changes nothing: whatever the first die shows, exactly one face of the second completes the 5. So \"total 5\" and \"first is 4\" are independent, although both look at the same die.</p>\n<p>Where this lives in a real model: a feature that leaves all chances unchanged gives a model nothing to learn from, at least on its own.</p>",
+      "solutionExplanationHtmlVi": "<p>Con đầu ra 4 làm tổng 8 dễ xảy ra gấp bốn lần. Với tổng 5 thì chẳng đổi gì: con đầu ra mấy cũng có đúng một mặt của con sau bù đủ 5. Vậy \"tổng 5\" và \"con đầu ra 4\" là độc lập, dù cả hai cùng nhìn vào một con xúc xắc.</p>\n<p>Trong một mô hình thật: một cột dữ liệu không làm đổi khả năng nào thì mô hình chẳng học được gì từ nó, ít nhất là khi nó đứng một mình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · chance(8, rolls) · Write the 16 rolls as a 4 × 4 table and mark the ones that fit.",
+              "vi": "predict()[0] · chance(8, rolls) · Bạn viết 16 kết quả thành bảng 4 × 4 rồi đánh dấu những ô khớp."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0625"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · chance(8, first4) · Write the 16 rolls as a 4 × 4 table and mark the ones that fit.",
+              "vi": "predict()[1] · chance(8, first4) · Bạn viết 16 kết quả thành bảng 4 × 4 rồi đánh dấu những ô khớp."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · chance(5, rolls) == chance(5, first4) · Write the 16 rolls as a 4 × 4 table and mark the ones that fit.",
+              "vi": "predict()[2] · chance(5, rolls) == chance(5, first4) · Bạn viết 16 kết quả thành bảng 4 × 4 rồi đánh dấu những ô khớp."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0625, 0.25, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only the roll (4, 4) gives 8, and there are 16 rolls.|||Chỉ có (4, 4) cho tổng 8, mà có 16 kết quả."
+        },
+        {
+          "loi": "Only 4 rolls start with 4.|||Chỉ có 4 kết quả bắt đầu bằng 4."
+        },
+        {
+          "loi": "A total of 5: 4 of 16 rolls, and 1 of 4 rolls that start with 4.|||Tổng 5: có 4 trên 16 kết quả, và 1 trên 4 kết quả bắt đầu bằng 4."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Singers and rowers of one village",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A village has n people. Some sing in the choir, some row in the boat club, some do both. From four counts you say how strongly the two hobbies are tied together.</p>\n<p>If they had nothing to do with each other, the share of singers among the rowers would be the same as in the whole village. Written without any division, this is <code>both × n = singers × rowers</code>. Whole numbers have no rounding errors, so this test is exact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>two_hobbies(n, singers, rowers, both)</code> in <code>main.py</code>.</li>\n  <li>All four arguments are ints with n ≥ 1, and <code>both</code> is possible for the other three.</li>\n  <li><code>given</code>: the share of singers among the rowers, a float, or <code>None</code> when nobody rows. <code>independent</code>: True when both × n equals singers × rowers.</li>\n  <li><code>low</code> and <code>high</code>: the smallest and the largest value that <code>both</code> could have if you only knew n, singers and rowers.</li>\n  <li>Return <code>(given, independent, low, high)</code>. By hand: n = 10, singers = 7, rowers = 6. At most 6 people can do both. Together 13 places are filled by 10 people, so at least 3 do both.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import two_hobbies; print(two_hobbies(10, 7, 6, 3))\"</code>. You should see <code>(0.5, False, 3, 6)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một làng có n người. Có người hát trong dàn đồng ca, có người chèo thuyền, có người làm cả hai. Từ bốn con số đếm được, bạn nói xem hai thú vui này gắn với nhau tới đâu.</p>\n<p>Nếu chúng chẳng liên quan gì, tỷ lệ người hát trong nhóm chèo thuyền phải bằng tỷ lệ trong cả làng. Viết mà không dùng phép chia thì là <code>both × n = singers × rowers</code>. Số nguyên không có sai số làm tròn nên phép thử này chính xác tuyệt đối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>two_hobbies(n, singers, rowers, both)</code> trong <code>main.py</code>.</li>\n  <li>Cả bốn tham số là số nguyên, n ≥ 1, và <code>both</code> luôn hợp lý so với ba số còn lại.</li>\n  <li><code>given</code>: tỷ lệ người hát trong nhóm chèo thuyền, kiểu số thực, hoặc <code>None</code> khi không ai chèo. <code>independent</code>: True khi both × n bằng singers × rowers.</li>\n  <li><code>low</code> và <code>high</code>: giá trị nhỏ nhất và lớn nhất mà <code>both</code> có thể nhận nếu bạn chỉ biết n, singers và rowers.</li>\n  <li>Bạn trả <code>(given, independent, low, high)</code>. Tính tay: n = 10, singers = 7, rowers = 6. Nhiều nhất có 6 người làm cả hai. Tổng cộng 13 chỗ mà chỉ có 10 người, nên ít nhất 3 người làm cả hai.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import two_hobbies; print(two_hobbies(10, 7, 6, 3))\"</code>. Màn hình phải hiện <code>(0.5, False, 3, 6)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "two_hobbies(10, 7, 6, 3)",
+          "output": "(0.5, False, 3, 6)",
+          "explanation": null
+        },
+        {
+          "input": "two_hobbies(100, 40, 25, 10)",
+          "output": "(0.4, True, 0, 25)",
+          "explanation": null
+        },
+        {
+          "input": "two_hobbies(20, 5, 4, 0)",
+          "output": "(0.0, False, 0, 4)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "For low: put the singers in a row, then place as many rowers as possible on people who do not sing.|||Với low: bạn xếp người hát thành hàng, rồi chọn người chèo từ những người không hát trước, hết mới lấy người hát.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def two_hobbies(n, singers, rowers, both):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def two_hobbies(n, singers, rowers, both):\n    given = both / rowers if rowers else None\n    independent = both * n == singers * rowers\n    low = max(0, singers + rowers - n)\n    high = min(singers, rowers)\n    return given, independent, low, high\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Exclusive and independent are opposites rather than twins. If nobody does both, then knowing that somebody rows tells you for sure that he does not sing.</p>\n<p>Where this lives in a real model: Naive Bayes treats all words of a message as independent once the class is known. This test, done class by class, shows how far that is from the truth.</p>",
+      "solutionExplanationHtmlVi": "<p>\"Không bao giờ cùng xảy ra\" và \"độc lập\" gần như trái ngược nhau. Nếu không ai làm cả hai, thì hễ biết một người chèo thuyền là bạn biết chắc người đó không hát.</p>\n<p>Trong một mô hình thật: Naive Bayes coi mọi từ trong tin nhắn là độc lập khi đã biết nhãn. Làm phép thử này trong từng nhãn sẽ cho thấy giả định đó xa sự thật tới đâu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_hobbies(10, 7, 6, 3) · For low: put the singers in a row, then place as many rowers as possible on people who do not sing.",
+              "vi": "two_hobbies(10, 7, 6, 3) · Với low: bạn xếp người hát thành hàng, rồi chọn người chèo từ những người không hát trước, hết mới lấy người hát."
+            },
+            "goi": "two_hobbies(10, 7, 6, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, False, 3, 6)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_hobbies(100, 40, 25, 10) · 10 of 25 rowers sing, and 40 of 100 villagers sing: the same share.",
+              "vi": "two_hobbies(100, 40, 25, 10) · 10 trên 25 người chèo biết hát, và 40 trên 100 dân làng biết hát: cùng một tỷ lệ."
+            },
+            "goi": "two_hobbies(100, 40, 25, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.4, True, 0, 25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_hobbies(20, 5, 4, 0) · Nobody does both. That is a strong tie, not independence.",
+              "vi": "two_hobbies(20, 5, 4, 0) · Không ai làm cả hai. Đó là một mối liên hệ mạnh, không phải độc lập."
+            },
+            "goi": "two_hobbies(20, 5, 4, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, False, 0, 4)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_hobbies(30, 12, 0, 0) · For low: put the singers in a row, then place as many rowers as possible on people who do not sing.",
+              "vi": "two_hobbies(30, 12, 0, 0) · Với low: bạn xếp người hát thành hàng, rồi chọn người chèo từ những người không hát trước, hết mới lấy người hát."
+            },
+            "goi": "two_hobbies(30, 12, 0, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, True, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_hobbies(49, 21, 7, 3) · Division could make this test fail by a tiny rounding error. Compare whole numbers.",
+              "vi": "two_hobbies(49, 21, 7, 3) · Dùng phép chia thì phép thử này có thể trượt vì sai số bé tí. Bạn hãy so số nguyên."
+            },
+            "goi": "two_hobbies(49, 21, 7, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.42857142857142855, True, 0, 7)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by the rowers: they are the group you know about.|||Bạn chia cho số người chèo: họ là nhóm bạn đã biết."
+        },
+        {
+          "loi": "Having nobody in common does not mean independent.|||Không có ai chung không có nghĩa là độc lập."
+        },
+        {
+          "loi": "When both groups are large, some people must be in both.|||Khi cả hai nhóm đều đông thì buộc phải có người ở cả hai."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The detective at the tea auction",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>At a tea auction somebody noted several facts about every chest: the garden, the colour of the seal, the price class. A detective wants to know which facts depend on each other.</p>\n<p>Two columns are independent when every pair of values appears exactly as often as the two single counts predict: <code>pair_count × n = count(a) × count(b)</code>, for each value a of the first and each value b of the second column. One pair that breaks the rule is enough for \"dependent\".</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>dependent_pairs(table)</code> in <code>main.py</code>.</li>\n  <li><code>table</code> is a dict from a column name to a list of values. All lists have the same length n ≥ 1.</li>\n  <li>Check every pair of different columns. A pair of values that never occurs has the count 0 and must be checked too.</li>\n  <li>Return the list of dependent pairs as tuples <code>(first, second)</code>, where <code>first</code> stands before <code>second</code> in the dict. Order: by the position of the first column, then of the second.</li>\n  <li>By hand: x = [0, 0, 1, 1] and y = [0, 1, 0, 1]. Every pair occurs once, and 1 × 4 = 2 × 2, so they are independent.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import dependent_pairs; print(dependent_pairs({'x': [0, 0, 1, 1], 'y': [0, 1, 0, 1]}))\"</code>. You should see <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở phiên đấu giá trà, có người ghi vài điều về mỗi thùng: vườn trồng, màu niêm phong, hạng giá. Thám tử muốn biết điều nào phụ thuộc điều nào.</p>\n<p>Hai cột độc lập khi mỗi cặp giá trị xuất hiện đúng bằng số lần mà hai số đếm riêng lẻ dự đoán: <code>số lần của cặp × n = count(a) × count(b)</code>, với mọi giá trị a của cột đầu và mọi giá trị b của cột sau. Chỉ cần một cặp phá luật là đủ kết luận \"phụ thuộc\".</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>dependent_pairs(table)</code> trong <code>main.py</code>.</li>\n  <li><code>table</code> là dict từ tên cột tới danh sách giá trị. Mọi danh sách dài bằng nhau, n ≥ 1.</li>\n  <li>Bạn kiểm mọi cặp cột khác nhau. Cặp giá trị không bao giờ xuất hiện có số đếm bằng 0 và cũng phải được kiểm.</li>\n  <li>Bạn trả danh sách các cặp cột phụ thuộc dạng tuple <code>(first, second)</code>, trong đó <code>first</code> đứng trước <code>second</code> trong dict. Thứ tự: theo vị trí cột đầu, rồi tới cột sau.</li>\n  <li>Tính tay: x = [0, 0, 1, 1] và y = [0, 1, 0, 1]. Cặp nào cũng xuất hiện một lần, và 1 × 4 = 2 × 2, nên chúng độc lập.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import dependent_pairs; print(dependent_pairs({'x': [0, 0, 1, 1], 'y': [0, 1, 0, 1]}))\"</code>. Màn hình phải hiện <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dependent_pairs({'x': [0, 0, 1, 1], 'y': [0, 1, 0, 1]})",
+          "output": "[]",
+          "explanation": null
+        },
+        {
+          "input": "dependent_pairs({'x': [-1, 0, 1], 'square': [1, 0, 1]})",
+          "output": "[('x', 'square')]",
+          "explanation": null
+        },
+        {
+          "input": "dependent_pairs({'garden': ['N', 'N', 'S', 'S'], 'seal': ['red', 'blue', 'red', 'blue'], 'price': [1, 1, 2, 2]})",
+          "output": "[('garden', 'price')]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write a helper that answers True or False for two lists. Then try all pairs of columns.|||Bạn viết một hàm con trả True hoặc False cho hai danh sách, rồi thử mọi cặp cột.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dependent_pairs(table):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dependent_pairs(table):\n    names = list(table)\n    found = []\n    for i, first in enumerate(names):\n        for second in names[i + 1:]:\n            xs, ys = table[first], table[second]\n            pairs = list(zip(xs, ys))\n            if any(pairs.count((a, b)) * len(xs) != xs.count(a) * ys.count(b)\n                   for a in set(xs) for b in set(ys)):\n                found.append((first, second))\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Correlation only sees straight lines. Counting pairs sees every kind of tie between two columns. Yet the fourth test shows its limit: three columns can be tied together although no two of them are.</p>\n<p>Where this lives in a real model: real tables are samples, so the equation is never met exactly. The chi-square test asks whether the difference is larger than chance would explain.</p>",
+      "solutionExplanationHtmlVi": "<p>Hệ số tương quan chỉ thấy đường thẳng. Đếm cặp thì thấy mọi kiểu liên hệ giữa hai cột. Tuy vậy, ca thứ tư cho thấy giới hạn của nó: ba cột có thể ràng buộc nhau dù không cặp nào phụ thuộc.</p>\n<p>Trong một mô hình thật: bảng thật là mẫu lấy ngẫu nhiên nên đẳng thức không bao giờ khớp tuyệt đối. Kiểm định chi bình phương hỏi xem độ lệch có lớn hơn mức may rủi giải thích được không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'x': [0, 0, 1, 1], 'y': [0, 1, 0, 1]}) · Write a helper that answers True or False for two lists. Then try all pairs of columns.",
+              "vi": "dependent_pairs({'x': [0, 0, 1, 1], 'y': [0, 1, 0, 1]}) · Bạn viết một hàm con trả True hoặc False cho hai danh sách, rồi thử mọi cặp cột."
+            },
+            "goi": "dependent_pairs({'x': [0, 0, 1, 1], 'y': [0, 1, 0, 1]})",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'x': [-1, 0, 1], 'square': [1, 0, 1]}) · x and its square: the usual correlation is 0, but if you know x you know the square.",
+              "vi": "dependent_pairs({'x': [-1, 0, 1], 'square': [1, 0, 1]}) · x và bình phương của nó: hệ số tương quan bằng 0, nhưng biết x là biết ngay bình phương."
+            },
+            "goi": "dependent_pairs({'x': [-1, 0, 1], 'square': [1, 0, 1]})",
+            "saiSo": 1e-8,
+            "mongDoi": "[('x', 'square')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'garden': ['N', 'N', 'S', 'S'], 'seal': ['red', 'blue', 'red', 'blue'], 'price': [1, 1, 2, 2]}) · Write a helper that answers True or False for two lists. Then try all pairs of columns.",
+              "vi": "dependent_pairs({'garden': ['N', 'N', 'S', 'S'], 'seal': ['red', 'blue', 'red', 'blue'], 'price': [1, 1, 2, 2]}) · Bạn viết một hàm con trả True hoặc False cho hai danh sách, rồi thử mọi cặp cột."
+            },
+            "goi": "dependent_pairs({'garden': ['N', 'N', 'S', 'S'], 'seal': ['red', 'blue', 'red', 'blue'], 'price': [1, 1, 2, 2]})",
+            "saiSo": 1e-8,
+            "mongDoi": "[('garden', 'price')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'a': [0, 0, 1, 1], 'b': [0, 1, 0, 1], 'c': [0, 1, 1, 0]}) · c is 1 exactly when a and b differ. Still every single pair looks independent.",
+              "vi": "dependent_pairs({'a': [0, 0, 1, 1], 'b': [0, 1, 0, 1], 'c': [0, 1, 1, 0]}) · c bằng 1 đúng khi a và b khác nhau. Vậy mà xét từng cặp thì cặp nào cũng độc lập."
+            },
+            "goi": "dependent_pairs({'a': [0, 0, 1, 1], 'b': [0, 1, 0, 1], 'c': [0, 1, 1, 0]})",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'day': [0, 0, 0, 1, 1, 1], 'tea': ['oolong', 'black', 'black', 'oolong', 'green', 'green']}) · Oolong fits the rule on both days, black and green do not. One broken pair is enough.",
+              "vi": "dependent_pairs({'day': [0, 0, 0, 1, 1, 1], 'tea': ['oolong', 'black', 'black', 'oolong', 'green', 'green']}) · Trà oolong khớp quy tắc ở cả hai ngày, trà đen và trà xanh thì không. Một cặp phá luật là đủ."
+            },
+            "goi": "dependent_pairs({'day': [0, 0, 0, 1, 1, 1], 'tea': ['oolong', 'black', 'black', 'oolong', 'green', 'green']})",
+            "saiSo": 1e-8,
+            "mongDoi": "[('day', 'tea')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'k': [7, 7, 7], 'm': [1, 2, 3]}) · A column that never changes depends on nothing.",
+              "vi": "dependent_pairs({'k': [7, 7, 7], 'm': [1, 2, 3]}) · Cột không bao giờ đổi thì không phụ thuộc gì."
+            },
+            "goi": "dependent_pairs({'k': [7, 7, 7], 'm': [1, 2, 3]})",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dependent_pairs({'p': [1, 2, 2], 'q': [5, 6, 6], 'r': [1, 1, 2]}) · Write a helper that answers True or False for two lists. Then try all pairs of columns.",
+              "vi": "dependent_pairs({'p': [1, 2, 2], 'q': [5, 6, 6], 'r': [1, 1, 2]}) · Bạn viết một hàm con trả True hoặc False cho hai danh sách, rồi thử mọi cặp cột."
+            },
+            "goi": "dependent_pairs({'p': [1, 2, 2], 'q': [5, 6, 6], 'r': [1, 1, 2]})",
+            "saiSo": 1e-8,
+            "mongDoi": "[('p', 'q'), ('p', 'r'), ('q', 'r')]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One broken pair of values is enough.|||Chỉ cần một cặp giá trị phá luật."
+        },
+        {
+          "loi": "Each pair of columns is reported once.|||Mỗi cặp cột chỉ báo một lần."
+        },
+        {
+          "loi": "Compare the pair count times n with the product of the two counts.|||Bạn so số lần của cặp nhân n với tích hai số đếm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

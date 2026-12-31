@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Diễn đàn, CuongMini — CuongMini chưa biết trang Tìm nhóm (WEB-148)
+- **Triệu chứng:** hai phép kiểm "bản đồ đường dẫn" và "danh sách trang" đỏ; hỏi CuongMini chỗ tìm đồng đội thì nó không chỉ được trang mới.
+- **Nguyên nhân:** thêm `/forum/tim-nhom` mà chưa sinh lại `src/config/duongWeb.gen.ts` và `trangWeb.gen.ts`.
+- **Cách sửa (commit cùng mục này):** chạy `scripts/sinh-duong-web.ts` và `scripts/sinh-trang-web.ts`.
+- **Ảnh hưởng:** chưa lên web, bắt được ở bộ kiểm của nhánh.
+- **Bài học:** thêm trang mới hoặc đổi tên mục menu thì sinh lại hai tệp này ngay trong commit đó.
+
 ### 31/12/2026 — Web — Góp ý bài học: gửi xong không ai rà, người gửi không biết kết quả (WEB-147)
 - **Triệu chứng:** góp ý "đọc sai RETURN TABLE" ở bài PostgreSQL 12.1 nằm trạng thái Mới từ 28/11 tới 31/12. Hai bài khác nhau cùng gửi "Chưa hiểu chỗ này" thì bài sau bị báo trùng (409).
 - **Nguyên nhân:** API admin gộp mọi khoá có từ 14/11 nhưng không trang nào gọi, `/admin/gop-y` chỉ hiện góp ý về trang web; `ghiDoiChieu` không báo ai; vân tay chống trùng của góp ý nhanh không có mốc thì bỏ sót id bài (`courseSuggestion.service.ts`).

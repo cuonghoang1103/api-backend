@@ -8,7 +8,7 @@
 ### 31/12/2026 — Web — Diễn đàn, CuongMini — CuongMini chưa biết trang Tìm nhóm (WEB-148)
 - **Triệu chứng:** hai phép kiểm "bản đồ đường dẫn" và "danh sách trang" đỏ; hỏi CuongMini chỗ tìm đồng đội thì nó không chỉ được trang mới.
 - **Nguyên nhân:** thêm `/forum/tim-nhom` mà chưa sinh lại `src/config/duongWeb.gen.ts` và `trangWeb.gen.ts`.
-- **Cách sửa (commit cùng mục này):** chạy `scripts/sinh-duong-web.ts` và `scripts/sinh-trang-web.ts`.
+- **Cách sửa (commit cùng mục này):** chạy `scripts/sinh-duong-web.ts` và `scripts/sinh-trang-web.ts`; tả trang đăng bài trong `sinh-trang-web.ts` và thêm cách hỏi ở `trangHoi.ts`.
 - **Ảnh hưởng:** chưa lên web, bắt được ở bộ kiểm của nhánh.
 - **Bài học:** thêm trang mới hoặc đổi tên mục menu thì sinh lại hai tệp này ngay trong commit đó.
 

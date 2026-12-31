@@ -48,6 +48,7 @@ function tuMetadata(): TrangWeb[] {
 /** Trang người dùng hay cần mà menu và metadata không có: viết tay, ngắn, đúng với trang. `dn` = cần đăng nhập. */
 const T = (href: string, vi: string, en: string, moVi: string, moEn: string, dn?: true): TrangWeb => ({ href, ten: { vi, en }, mo: { vi: moVi, en: moEn }, tu: '', ...(dn ? { dn } : {}) });
 const TAY: readonly TrangWeb[] = [
+  T('/forum/tim-nhom/dang', 'Đăng bài tìm nhóm', 'Post a team request', 'Viết bài tìm đồng đội cho đồ án hoặc dự án riêng: chọn môn, vai cần tuyển và số người. Người khác bấm Ứng tuyển, bạn nhận hay từ chối ngay trong bài.', 'Look for teammates for a course project or your own: pick the subject, the roles and how many people. Others apply and you accept or decline on the post.', true),
   T('/music', 'Trang nhạc', 'Music', 'Thư viện nhạc, playlist và phòng nghe chung. Chủ web quyết định ai vào được, và có lúc thay đổi: mọi người, thành viên Pro, hay chỉ người được cấp riêng. Bạn cứ mở trang, chưa có quyền thì trang nói rõ; đừng khẳng định thay trang.', 'Music library, playlists and shared listening rooms. The site owner decides who can enter and that can change, so open the page to see whether your account has access.', true),
   T('/music/khong-gian', 'Không gian học và thư giãn', 'Study space', 'Cảnh và âm thanh nền để ngồi học hay thư giãn. Quyền vào theo cùng cài đặt với trang nhạc; không vào được thì các bài học cũng có tiếng nền.', 'Scenes and background sound for studying or relaxing. Access follows the same setting as the music page; lessons have background sound too.', true),
   T('/academy/tu-van-nganh', 'Tư vấn chọn ngành hẹp FPTU', 'Specialisation adviser', 'Hỏi CuongMini để chọn ngành hẹp ở Đại học FPT theo sở thích và điểm mạnh.', 'Ask CuongMini which FPT University specialisation fits you.', true),
@@ -74,6 +75,7 @@ const TAY: readonly TrangWeb[] = [
 ];
 /** Cố ý không đưa vào danh sách; mỗi dòng một lý do. */
 const BO_QUA: ReadonlyArray<readonly [RegExp, string]> = [
+  [/^\/forum\/tim-nhom$/, 'chuyển hướng về /forum'],
   [/^\/$/, 'trang chủ'], [/^\/(login|register|forgot-password|verify-|reset-)/, 'có trong bản đồ (THEM) hoặc chỉ mở từ thư'], [/^\/(chinh-sach|dieu-khoan|huong-dan-mua-hang)/, 'chữ có thông tin người bán'],
   [/^\/(cart|checkout|payment|shop\/(payment-return|check-usage))/, 'bước mua hàng'], [/^\/finance\/.+/, 'phần con của /finance'], [/^\/(ct-work|ct-courses)\/.+/, 'phần con của trang giới thiệu app'],
   [/^\/(ielts|jp|ch|tech-trends\/(ielts|on-thi-jpd113)|exam\/mo-phong|long-tieng|games\/love-me|kiem-tra)$/, 'chuyển hướng sang trang khác'], [/^\/(cv\/(intake|profile|recruiter-view|xem)|code-lab\/search|projects\/search|work\/search|about\/(quy-trinh\/to-chuc|nhan-du-an\/tra-cuu))$/, 'bước nằm trong trang cha'],

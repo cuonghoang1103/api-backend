@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá học — quiz lộ đáp án vì độ dài (WEB-142)
+- **Triệu chứng:** ở nhiều khoá, chọn câu dài nhất là đúng. Đo 8.593 câu của 64 khoá: khoảng một nửa có đáp án đúng dài từ 1,25 lần phương án sai dài nhất trở lên.
+- **Nguyên nhân:** lúc soạn, đáp án đúng được viết đủ ý kèm lý do, còn phương án sai viết cho có. Bộ kiểm khoá học chỉ xem vị trí đáp án, không xem độ dài.
+- **Cách sửa:** thêm `scripts/kiem-do-dai-dap-an.mjs`; viết lại phương án sai thành hiểu lầm có thật và chuyển lý do sang lời giải. Đã xong khoá Linux (174 câu) và Vận hành hệ thống lớn (80 câu), các khoá khác làm dần (commit cùng mục này).
+- **Ảnh hưởng:** điểm quiz cao hơn hiểu biết thật, người học dễ tưởng mình đã nắm bài.
+- **Bài học:** quiz soạn xong phải đếm cả vị trí lẫn độ dài đáp án đúng, ở từng ngôn ngữ.
+
 ### 31/12/2026 — Web — Hạ tầng — nginx dùng nhánh đã hết hỗ trợ (WEB-141)
 - **Triệu chứng:** máy chủ web chạy nginx 1.27.5, nhánh hết hỗ trợ từ 06/2025, không còn nhận bản vá. Chưa thấy dấu hiệu bị lợi dụng.
 - **Nguyên nhân:** `docker-compose.yml` ghim nhánh `1.27-alpine`, không có lịch đối chiếu ngày hết hỗ trợ, và mỗi lần đưa web lên chỉ tráo backend và frontend.

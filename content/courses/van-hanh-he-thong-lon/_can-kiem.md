@@ -74,3 +74,10 @@ Luật 91/2025/QH15 đã đối chiếu với bản văn do người biên soạ
 | 3.1, 12.5 | Chưa dùng số 3,5 tỉ yêu cầu và 14 triệu người vào. Cần xác minh đơn vị, khoảng thời gian và nguồn gốc từng con số trước khi cân nhắc bổ sung. | [Ticketmaster](https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/) và bản ghi phát biểu của Liberty Media |
 
 Đã đối chiếu 31/12/2026: bài 12.1 và 12.3 khớp báo cáo chính thức của Meta, Cloudflare và AWS về mốc giờ, múi giờ và chuỗi nguyên nhân. Chín lab của Chương 11 và 12 đã chạy lại, khớp bài.
+
+## Chốt khoá
+
+- 12.1 và 12.3 đã đối chiếu báo cáo gốc, các mốc giờ khớp. Chín lab Chương 11–12 đã chạy lại.
+- 0.1 đã kiểm hai bản mã dựng cụm tạm với PostgreSQL 18.4. Số đo cũ giữ nguyên phiên bản đã đo.
+- 3.2 cần chạy lại lệnh kiểm `cua.conf` trong ảnh `nginx:1.30-alpine`. Lần kiểm trước dùng 1.27.
+- 13.1–13.3 bãi tập đã chạy với Node 26.8.1 và Python 3 trên macOS. Cần kiểm thêm Node 22.13 trên Linux, đặc biệt cờ `--experimental-sqlite`, thao tác dừng và đọc lệnh từ terminal.

@@ -1,5 +1,16 @@
 import { bai, code, source } from './s03-bai.mjs';
 
+const nginxCheck = `docker run --rm -v "$PWD/cua.conf:/tmp/cua.conf:ro" nginx:1.30-alpine sh -ec '
+  {
+    echo "events {} http { upstream app { server 127.0.0.1:8080; }"
+    sed "/^# Inside server/q" /tmp/cua.conf
+    echo "server { listen 127.0.0.1:8081;"
+    sed "1,/^# Inside server/d" /tmp/cua.conf
+    echo "} }"
+  } > /tmp/nginx.conf
+  nginx -t -c /tmp/nginx.conf
+'`;
+
 export default bai({
   slug: 'vhl-3-2-chan-cua',
   title: "3.2 — Stop it at the door: CDN, layered caches, edge rate limits and virtual waiting rooms|||3.2 — Chặn ngay từ cửa: CDN, bộ đệm nhiều tầng, giới hạn ở biên và phòng chờ ảo",
@@ -67,8 +78,9 @@ account true writes 10 429 30
 <p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
 <!-- real -->
 <p>Only one write gets through under the shared address. With a separate allowance for each student, ten get through and thirty receive 429. The test ends before any reset. For a running service you need expiry and a shared counter if traffic crosses machines.</p>
-<p>The following nginx configuration is a reference example and was not run here.</p>
+<p>The following nginx configuration passed a syntax check on 1.27. For a fresh check, save it as <code>cua.conf</code> and run the command below from that directory. The temporary wrapper puts the zones in http and the locations in server. The upstream is a placeholder. This checks configuration, without sending traffic.</p>
 ${code('nginx', source('cua.conf'))}
+${code('bash', nginxCheck)}
 <p>Put the zone definitions in <code>http</code> and the locations in an existing server with a trusted client address and an upstream named <code>app</code>. The first zone counts requests, the second tracks concurrent connections. The burst allows a short rush. By default <code>limit_req</code> rejects with 503. Here both per-client limits return 429. Reserve 503 for the service running out of capacity.</p>
 <p>Only public cards use this cache. The lock lets one request fill a missing entry, and an updating entry can serve a stale copy while another request refreshes it. Check the configuration with <code>nginx -t</code>, then compare upstream calls for one public card and response codes for a burst of bookings. Check that a private response never appears as a shared hit.</p>
 <h3>Common mistakes</h3>
@@ -148,8 +160,9 @@ ${code('nginx', source('cua.conf'))}
 <p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
 <!-- real -->
 <p>Dùng chung địa chỉ thì chỉ một lượt ghi qua được. Chia riêng theo sinh viên, mười lượt qua và ba mươi lượt nhận 429. Bài thử kết thúc trước khi đặt lại bộ đếm. Hệ thống chạy liên tục cần hạn dùng và bộ đếm chung nếu có nhiều máy.</p>
-<p>Đoạn nginx dưới đây là cấu hình tham khảo, chưa chạy ở đây.</p>
+<p>Cấu hình nginx dưới đây đã qua kiểm cú pháp trên bản 1.27. Để kiểm lại, lưu thành <code>cua.conf</code> rồi chạy lệnh bên dưới ngay trong thư mục chứa tệp. Khung tạm đặt các vùng vào http và các đường dẫn vào server. Địa chỉ dịch vụ phía sau chỉ để giữ chỗ. Lệnh kiểm cấu hình mà không gửi tải.</p>
 ${code('nginx', source('cua.conf'))}
+${code('bash', nginxCheck)}
 <p>Đặt khai báo vùng trong <code>http</code>, các khối <code>location</code> trong máy chủ đã xác định đúng địa chỉ khách và có dịch vụ phía sau tên <code>app</code>. Vùng đầu đếm lượt, vùng sau đếm kết nối đồng thời. Phần <code>burst</code> cho phép dồn thêm một ít. Mặc định <code>limit_req</code> trả 503 khi từ chối. Ở đây cả hai giới hạn riêng từng khách đều trả 429. Khi cả máy quá tải, dùng 503.</p>
 <p>Chỉ lưu mô tả công khai. Khoá cho một lượt đi lấy bản còn thiếu. Nếu đang cập nhật, tầng này có thể trả bản cũ trong lúc lượt khác lấy bản mới. Kiểm bằng <code>nginx -t</code>, rồi so số lần gọi phía sau cho cùng một phòng và mã trả về lúc đặt dồn. Kiểm tra cả việc dữ liệu riêng có lọt vào bộ đệm chung không.</p>
 <h3>Lỗi hay gặp</h3>

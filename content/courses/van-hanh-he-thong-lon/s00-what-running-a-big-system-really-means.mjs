@@ -1367,42 +1367,42 @@ console.log('   Cat bot dong cuoi (co neo)   :', JSON.stringify(kiemChuoiKiemToa
 <p><em>Where specialised tracks continue:</em> after finishing these mechanisms, you will go even deeper into human crisis workflow in <a href="/courses/incident-response">Incident Response</a>, deep load-testing tools in <a href="/courses/performance-load-testing">Performance &amp; Load Testing</a>, and cluster/distributed infrastructure in <a href="/courses/kubernetes">Kubernetes</a>, <a href="/courses/distributed-systems">Distributed Systems</a>, <a href="/courses/ddos-protection">DDoS Protection</a>, and <a href="/courses/kafka">Apache Kafka</a> (all currently upcoming tracks on the platform).</p>
 
 <h3>4. How to study this course: a timed-lab weekly rhythm</h3>
-<p>Think of learning operations like <strong>learning to drive on a practice track with a stopwatch</strong>, not memorizing a traffic-law textbook on your sofa. Reading about failover or PITR makes you feel confident for ten minutes — until your first real error message hits and your hands freeze. Across <strong>Section 0 and Chapters 1–12</strong>, every unit follows the same four-step loop ending in a timed Lab + LabFlow Milestone and an 8-question scenario Quiz. <strong>Chapter 13 (Capstone) has no separate Lab or Quiz</strong> — its four lessons (<code>13.1</code>–<code>13.4</code>) <em>are</em> the end-to-end capstone execution steps:</p>
+<p>Think of learning operations like <strong>learning to drive on a practice track with a stopwatch</strong>, not memorizing a traffic-law textbook on your sofa. Reading about failover or PITR makes you feel confident for ten minutes — until your first real error message hits and your hands freeze. In Section 0 and Chapters 1–2, a dedicated lab brings the exercises together. Chapters 3–12 put the lab inside each lesson. Each unit through Chapter 12 ends with eight questions. In Chapter 13 you complete four project steps and take a thirty-question assessment.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 · Read &amp; Run</span><span class="lz-t">Execute every demo locally</span><span class="lz-d">Never just read code blocks. Run each script in <code>chay/</code>, compare your numbers against the lesson output, and change one parameter to watch the metric move.</span></div>
   <div class="lz-step"><span class="lz-k">Step 2 · Break &amp; Time</span><span class="lz-t">Trigger the failure on purpose</span><span class="lz-d">Kill the server mid-flight, delete rows, starve connections, or tamper with a log line — then measure how many seconds detection and recovery take.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 3 · Timed Lab + Milestone</span><span class="lz-t">Ship the chapter milestone (Sec 0–Ch 12)</span><span class="lz-d">Complete the chapter's timed Lab &amp; LabFlow Project Milestone (for example <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-3-lab">Lab 0.3</a>) against its 10-point rubric and save the artifact in your repo.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 3 · Practice + Milestone</span><span class="lz-t">Ship the chapter milestone (Sec 0–Ch 12)</span><span class="lz-d">Complete the labs and use the LabFlow tasks to build your project (for example <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-3-lab">Lab 0.3</a>) using the rubric where provided and save the artifact in your repo.</span></div>
   <div class="lz-step"><span class="lz-k">Step 4 · Scenario Quiz</span><span class="lz-t">Pass the 8-question check (Sec 0–Ch 12)</span><span class="lz-d">Finish the chapter's 8-question scenario quiz (starting with <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-4-quiz">Quiz 0.4</a>) where you read real logs, metrics, and configs instead of reciting definitions — then assemble everything in Chapter 13's 4 capstone steps.</span></div>
 </div>
 
-<p><strong>Run Experiment 4 on your own machine (Node 22+, standalone):</strong> <code>chay/vhl-0-9-bat-dau-hoc-xong/04-ke-hoach-hoc-va-bam-gio.mjs</code> combines the exact lesson count from the course syllabus (<strong>63 lessons</strong> across 14 sections/chapters: 59 lessons + 13 Labs + 13 Quizzes in Section 0–Ch 12, plus 4 capstone steps in Ch 13) with the <strong>author's own rough hour estimates</strong> (total 88.0 hours — an assumption you should adjust to your own pace), and demonstrates the timed-drill scorecard format you will maintain throughout the course:</p>
+<p><strong>Run Experiment 4 on your own machine (Node 22+, standalone):</strong> <code>chay/vhl-0-9-bat-dau-hoc-xong/04-ke-hoach-hoc-va-bam-gio.mjs</code> combines the exact lesson count from the course syllabus (<strong>80 entries</strong> across 14 sections/chapters: 66 lessons including the four project steps, plus 14 assessments) with the <strong>author's own rough hour estimates</strong> (total 88.0 hours — an assumption you should adjust to your own pace), and demonstrates the timed-drill scorecard format you will maintain throughout the course:</p>
 <pre><code class="language-javascript"><span class="tok-comment">// 04-ke-hoach-hoc-va-bam-gio.mjs — Study pace calculator &amp; timed-drill scorecard check.</span>
 <span class="tok-comment">// Note: &#96;bai&#96; is counted from the syllabus; &#96;gioDuKien&#96; is the author's rough estimate (adjust to your pace).</span>
 const CAC_CHUONG = [
-  { ma: 'Mục 0', ten: 'Mở đầu &amp; dựng phòng lab', bai: 4, coLabQuiz: true, gioDuKien: 4.5 },
-  { ma: 'Ch 1', ten: 'SLI, SLO &amp; ngân sách lỗi', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 2', ten: 'Năng lực &amp; chi phí', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 3', ten: 'Sống sót qua đỉnh tải', bai: 6, coLabQuiz: true, gioDuKien: 7.5 },
-  { ma: 'Ch 4', ten: 'Thay đổi an toàn &amp; migration', bai: 5, coLabQuiz: true, gioDuKien: 7.0 },
-  { ma: 'Ch 5', ten: 'Vận hành PostgreSQL', bai: 5, coLabQuiz: true, gioDuKien: 7.5 },
-  { ma: 'Ch 6', ten: 'Sao lưu, PITR &amp; phục hồi thảm hoạ', bai: 4, coLabQuiz: true, gioDuKien: 6.5 },
-  { ma: 'Ch 7', ten: 'Bảo vệ dữ liệu cá nhân', bai: 6, coLabQuiz: true, gioDuKien: 6.5 },
-  { ma: 'Ch 8', ten: 'Vận hành bảo mật', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 9', ten: 'Quan sát ở quy mô lớn', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 10', ten: 'Nâng cấp &amp; bảo trì', bai: 4, coLabQuiz: true, gioDuKien: 6.0 },
-  { ma: 'Ch 11', ten: 'Chaos engineering &amp; kiểm thử độ bền', bai: 4, coLabQuiz: true, gioDuKien: 6.0 },
-  { ma: 'Ch 12', ten: 'Mổ xẻ sự cố thật', bai: 5, coLabQuiz: true, gioDuKien: 6.0 },
-  { ma: 'Ch 13', ten: 'Dự án cuối khoá: vận hành LabFlow', bai: 4, coLabQuiz: false, gioDuKien: 8.5 },
+  { ma: 'Mục 0', ten: 'Mở đầu &amp; dựng phòng lab', bai: 6, coLabRieng: true, gioDuKien: 4.5 },
+  { ma: 'Ch 1', ten: 'SLI, SLO &amp; ngân sách lỗi', bai: 6, coLabRieng: true, gioDuKien: 5.5 },
+  { ma: 'Ch 2', ten: 'Năng lực &amp; chi phí', bai: 6, coLabRieng: true, gioDuKien: 5.5 },
+  { ma: 'Ch 3', ten: 'Sống sót qua đỉnh tải', bai: 7, coLabRieng: false, gioDuKien: 7.5 },
+  { ma: 'Ch 4', ten: 'Thay đổi an toàn &amp; migration', bai: 6, coLabRieng: false, gioDuKien: 7.0 },
+  { ma: 'Ch 5', ten: 'Vận hành PostgreSQL', bai: 6, coLabRieng: false, gioDuKien: 7.5 },
+  { ma: 'Ch 6', ten: 'Sao lưu, PITR &amp; phục hồi thảm hoạ', bai: 5, coLabRieng: false, gioDuKien: 6.5 },
+  { ma: 'Ch 7', ten: 'Bảo vệ dữ liệu cá nhân', bai: 7, coLabRieng: false, gioDuKien: 6.5 },
+  { ma: 'Ch 8', ten: 'Vận hành bảo mật', bai: 5, coLabRieng: false, gioDuKien: 5.5 },
+  { ma: 'Ch 9', ten: 'Quan sát ở quy mô lớn', bai: 5, coLabRieng: false, gioDuKien: 5.5 },
+  { ma: 'Ch 10', ten: 'Nâng cấp &amp; bảo trì', bai: 5, coLabRieng: false, gioDuKien: 6.0 },
+  { ma: 'Ch 11', ten: 'Chaos engineering &amp; kiểm thử độ bền', bai: 5, coLabRieng: false, gioDuKien: 6.0 },
+  { ma: 'Ch 12', ten: 'Mổ xẻ sự cố thật', bai: 6, coLabRieng: false, gioDuKien: 6.0 },
+  { ma: 'Ch 13', ten: 'Dự án cuối khoá: vận hành LabFlow', bai: 5, coLabRieng: false, gioDuKien: 8.5 },
 ];
 
 const tongGio = CAC_CHUONG.reduce((s, c) =&gt; s + c.gioDuKien, 0);
 const tongBai = CAC_CHUONG.reduce((s, c) =&gt; s + c.bai, 0);
-const soChuongCoLabQuiz = CAC_CHUONG.filter((c) =&gt; c.coLabQuiz).length;
+const soChuongCoLabRieng = CAC_CHUONG.filter((c) =&gt; c.coLabRieng).length;
 const tbGioMoiMuc = tongGio / CAC_CHUONG.length;
 
 console.log('=== DEMO 4: TINH NHIP HOC VA CHAM DIEN TAP CO BAM GIO ===');
 console.log(
-  &#96;Khung khoa (dem that): &#36;{CAC_CHUONG.length} muc/chuong, &#36;{tongBai} bai (Muc 0 &amp; Ch 1-12: &#36;{soChuongCoLabQuiz} Lab + &#36;{soChuongCoLabQuiz} Quiz; Ch 13: 4 buoc du an cuoi khoa, khong co Lab/Quiz rieng)&#96;
+  &#96;Khung khoa (dem that): &#36;{CAC_CHUONG.length} muc/chuong, &#36;{tongBai} muc (&#36;{soChuongCoLabRieng} lab rieng, &#36;{CAC_CHUONG.length} quiz, 4 buoc du an)&#96;
 );
 console.log(
   &#96;Thoi luong uoc luong tu dat cua nguoi soan: &#36;{tongGio.toFixed(1)} gio (trung binh ~&#36;{tbGioMoiMuc.toFixed(1)} gio/muc; chuong nang Ch 3, 5, 13 co the &gt; 1 tuan)&#96;
@@ -1428,7 +1428,7 @@ for (const d of nhatKyDienTap) {
   );
 }</code></pre>
 <div class="out">=== DEMO 4: TINH NHIP HOC VA CHAM DIEN TAP CO BAM GIO ===
-Khung khoa (dem that): 14 muc/chuong, 63 bai (Muc 0 &amp; Ch 1-12: 13 Lab + 13 Quiz; Ch 13: 4 buoc du an cuoi khoa, khong co Lab/Quiz rieng)
+Khung khoa (dem that): 14 muc/chuong, 80 muc (3 lab rieng, 14 quiz, 4 buoc du an)
 Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; chuong nang Ch 3, 5, 13 co the &gt; 1 tuan)
 - Nhip  6 gio/tuan -&gt; uoc tinh khoang 15 tuan
 - Nhip 10 gio/tuan -&gt; uoc tinh khoang 9 tuan
@@ -1438,7 +1438,7 @@ Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; c
 [DAT]      Ch 5 - Thang cap replica   | thoi_gian_failover=18 giay (muc tieu &lt;= 30 giay)
 [DAT]      Ch 6 - Dien tap PITR       | rto_do_duoc=42 giay (muc tieu &lt;= 60 giay)
 [DAT]      Ch 11 - Tiem do tre DB     | ty_le_loi_5xx=0.4 % (muc tieu &lt;= 1 %)</div>
-<p><em>(The 63 lessons are counted directly from the syllabus; the <code>gioDuKien</code> table [4.5–8.5 h/chapter, total 88.0 h] is the author's self-set rough estimate including demos, timed labs, quizzes, and the capstone — run on macOS arm64, Node 26.8.1. Adjust <code>gioDuKien</code> and <code>gioMoiTuan</code> to match your real speed.)</em></p>
+<p><em>(The 80 entries include the quizzes; the <code>gioDuKien</code> table [4.5–8.5 h/chapter, total 88.0 h] is the author's self-set rough estimate including demos, timed labs, quizzes, and the capstone — run on macOS arm64, Node 26.8.1. Adjust <code>gioDuKien</code> and <code>gioMoiTuan</code> to match your real speed.)</em></p>
 <p><strong>Choosing your weekly pace (the trade-off):</strong> under the author's rough estimate, <strong>6 hours/week</strong> (~15 weeks — averaging ~6 hours/chapter; heavier chapters like Ch 3, Ch 5, and Ch 13 can spill past one week while lighter ones balance them out alongside FPTU coursework like SWP391) gives you room to absorb each lab and apply it without burning out. At <strong>10 hours/week</strong> (~9 weeks — pre-OJT sprint), you finish before interviews start, at the cost of tighter weekends; if you fall behind, <em>never</em> skip the timed lab to binge-read the next chapter — skip optional bonus challenges instead.</p>
 <p><strong>Tools to have ready before <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-1-cai-lab">Lesson 0.1</a>:</strong> Node.js 22+ LTS, PostgreSQL (locally installed or via Docker), Redis (locally installed or via Docker), a terminal (macOS/Linux/WSL2), and a clean git repository where you will store your LabFlow operations milestones and timed-drill logs.</p>
 
@@ -1511,7 +1511,7 @@ Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; c
   <li>A backup file on disk (even hundreds of bytes long) proves nothing: nightly dumps alone leave a worst-case RPO of nearly 24 hours (seconds-level RPO needs continuous WAL archiving/PITR), and real RTO is only known from timed restore drills.</li>
   <li>Protecting personal data requires layered controls: log redaction (pseudonymisation, not full anonymisation), column encryption with KMS-managed/rotated keys (never hardcoded in repo), non-production sandboxes, least-privilege roles, and tamper-evident audit logs anchored outside the database.</li>
   <li>The 13 chapters build one connected operations system — from SLOs and capacity through peak defense, safe deploys, DB operations, DR drills, privacy/security, observability, upgrades, chaos testing, real outages, and the live LabFlow capstone.</li>
-  <li>Treat every chapter like stopwatch-timed driver training: run every demo, break it on purpose, complete the timed lab + LabFlow milestone and 8-question quiz in Section 0–Ch 12, then execute the 4-step live capstone in Ch 13.</li>
+  <li>Treat every chapter like stopwatch-timed driver training: run every demo, break it on purpose, complete the labs, project tasks and eight-question quiz in Section 0–Ch 12, then complete the four project steps and the final assessment in Chapter 13.</li>
 </ul>
 
 <a class="link-card" href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">
@@ -1964,42 +1964,42 @@ console.log('   Cat bot dong cuoi (co neo)   :', JSON.stringify(kiemChuoiKiemToa
 <p><em>Học tiếp chuyên sâu ở đâu sau khoá này:</em> các mảng chuyên sâu tiếp theo bạn sẽ học kỹ ở <a href="/courses/incident-response">Incident Response</a> (quy trình trực ca và chỉ huy sự cố), <a href="/courses/performance-load-testing">Performance &amp; Load Testing</a> (công cụ đo tải và profiling), cùng các khoá hạ tầng chuyên biệt như <a href="/courses/kubernetes">Kubernetes</a>, <a href="/courses/distributed-systems">Distributed Systems</a>, <a href="/courses/ddos-protection">DDoS Protection</a> và <a href="/courses/kafka">Apache Kafka</a> (các khoá đang mở rộng dần trên hệ thống).</p>
 
 <h3>4. Cách học khoá này: nhịp mỗi tuần một lab vận hành có bấm giờ</h3>
-<p>Học vận hành giống như <strong>tập lái xe ngoài sân tập có đồng hồ bấm giờ</strong>, không phải ngồi ghế sofa thuộc lòng sách luật giao thông. Đọc về chuyển dự phòng (failover) hay PITR nghe rất xuôi tai — nhưng chỉ tới lúc màn hình báo lỗi đỏ rực mà tay bạn chưa từng gõ qua một lần, đầu óc mới trắng xoá. Vì thế, ở <strong>Mục 0 và Chương 1–12</strong>, mỗi mục/chương đều đi theo đúng vòng lặp rèn tay bốn bước kết thúc bằng Lab bấm giờ + Mốc LabFlow và Quiz 8 câu. Riêng <strong>Chương 13 (Dự án cuối khoá) không có Lab hay Quiz riêng</strong> — bốn bài của nó (<code>13.1</code>–<code>13.4</code>) chính là bốn bước thực chiến vận hành LabFlow từ đầu tới cuối:</p>
+<p>Học vận hành giống như <strong>tập lái xe ngoài sân tập có đồng hồ bấm giờ</strong>, không phải ngồi ghế sofa thuộc lòng sách luật giao thông. Đọc về chuyển dự phòng (failover) hay PITR nghe rất xuôi tai — nhưng chỉ tới lúc màn hình báo lỗi đỏ rực mà tay bạn chưa từng gõ qua một lần, đầu óc mới trắng xoá. Mục 0 và Chương 1–2 có bài lab tổng hợp riêng. Từ Chương 3 tới Chương 12, mỗi bài có lab ngay trong bài. Cuối mỗi mục hoặc chương ấy có tám câu kiểm tra. Chương 13 gồm bốn bước dự án và bài kiểm cuối khoá 30 câu.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Bước 1 · Đọc &amp; Chạy</span><span class="lz-t">Tự gõ và chạy mọi demo</span><span class="lz-d">Không bao giờ chỉ đọc lướt khối mã. Chạy từng tệp trong <code>chay/</code>, đối chiếu số đo trên máy mình và thử đổi một tham số để xem chỉ số đổi theo.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 2 · Phá &amp; Bấm giờ</span><span class="lz-t">Cố tình gây hỏng để đo</span><span class="lz-d">Giết tiến trình giữa chừng, xoá thử dữ liệu, bóp nghẽn kết nối hoặc sửa lén dòng log — rồi bấm giờ xem bạn phát hiện và phục hồi mất bao nhiêu giây.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 3 · Lab bấm giờ + Mốc dự án</span><span class="lz-t">Hoàn thành mốc LabFlow (Mục 0–Ch 12)</span><span class="lz-d">Làm bài Lab vận hành &amp; Mốc dự án cuối chương (bắt đầu từ <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-3-lab">Lab 0.3</a>), tự chấm theo rubric 10 điểm và lưu đầu ra vào kho git cá nhân.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 3 · Thực hành + Mốc dự án</span><span class="lz-t">Hoàn thành mốc LabFlow (Mục 0–Ch 12)</span><span class="lz-d">Làm lab và tích luỹ kết quả cho dự án (bắt đầu từ <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-3-lab">Lab 0.3</a>), tự chấm theo thang điểm nếu bài có sẵn và lưu đầu ra vào kho git cá nhân.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 4 · Quiz tình huống</span><span class="lz-t">Qua bài kiểm tra 8 câu (Mục 0–Ch 12)</span><span class="lz-d">Làm bộ trắc nghiệm 8 câu cuối chương (bắt đầu từ <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-4-quiz">Kiểm tra 0.4</a>) dựa trên log, số đo và tình huống thật — rồi ghép trọn bộ trong 4 bước dự án cuối khoá ở Chương 13.</span></div>
 </div>
 
-<p><strong>Chạy thử Thí nghiệm 4 trên máy bạn (Node 22+, chạy độc lập):</strong> tệp <code>chay/vhl-0-9-bat-dau-hoc-xong/04-ke-hoach-hoc-va-bam-gio.mjs</code> ghép số lượng <strong>63 bài</strong> đếm đúng từ khung khoá (59 bài dạy kèm 13 Lab + 13 Quiz ở Mục 0–Ch 12, và 4 bước dự án ở Ch 13 không có Lab/Quiz riêng) với <strong>bảng số giờ ước lượng tự đặt của người soạn</strong> (tổng 88,0 giờ — giả định để bạn tham khảo và tự điều chỉnh), đồng thời minh hoạ mẫu sổ chấm diễn tập có bấm giờ bạn sẽ dùng suốt khoá:</p>
+<p><strong>Chạy thử Thí nghiệm 4 trên máy bạn (Node 22+, chạy độc lập):</strong> tệp <code>chay/vhl-0-9-bat-dau-hoc-xong/04-ke-hoach-hoc-va-bam-gio.mjs</code> ghép số lượng <strong>80 mục</strong> đếm đúng từ khung khoá (66 bài học gồm bốn bước dự án và 14 bài kiểm tra) với <strong>bảng số giờ ước lượng tự đặt của người soạn</strong> (tổng 88,0 giờ — giả định để bạn tham khảo và tự điều chỉnh), đồng thời minh hoạ mẫu sổ chấm diễn tập có bấm giờ bạn sẽ dùng suốt khoá:</p>
 <pre><code class="language-javascript"><span class="tok-comment">// 04-ke-hoach-hoc-va-bam-gio.mjs — Tinh nhip hoc 14 muc/chuong va tu cham so dien tap bam gio.</span>
 <span class="tok-comment">// Luu y: &#96;bai&#96; dem dung tu khung khoa; &#96;gioDuKien&#96; la uoc luong tu dat cua nguoi soan.</span>
 const CAC_CHUONG = [
-  { ma: 'Mục 0', ten: 'Mở đầu &amp; dựng phòng lab', bai: 4, coLabQuiz: true, gioDuKien: 4.5 },
-  { ma: 'Ch 1', ten: 'SLI, SLO &amp; ngân sách lỗi', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 2', ten: 'Năng lực &amp; chi phí', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 3', ten: 'Sống sót qua đỉnh tải', bai: 6, coLabQuiz: true, gioDuKien: 7.5 },
-  { ma: 'Ch 4', ten: 'Thay đổi an toàn &amp; migration', bai: 5, coLabQuiz: true, gioDuKien: 7.0 },
-  { ma: 'Ch 5', ten: 'Vận hành PostgreSQL', bai: 5, coLabQuiz: true, gioDuKien: 7.5 },
-  { ma: 'Ch 6', ten: 'Sao lưu, PITR &amp; phục hồi thảm hoạ', bai: 4, coLabQuiz: true, gioDuKien: 6.5 },
-  { ma: 'Ch 7', ten: 'Bảo vệ dữ liệu cá nhân', bai: 6, coLabQuiz: true, gioDuKien: 6.5 },
-  { ma: 'Ch 8', ten: 'Vận hành bảo mật', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 9', ten: 'Quan sát ở quy mô lớn', bai: 4, coLabQuiz: true, gioDuKien: 5.5 },
-  { ma: 'Ch 10', ten: 'Nâng cấp &amp; bảo trì', bai: 4, coLabQuiz: true, gioDuKien: 6.0 },
-  { ma: 'Ch 11', ten: 'Chaos engineering &amp; kiểm thử độ bền', bai: 4, coLabQuiz: true, gioDuKien: 6.0 },
-  { ma: 'Ch 12', ten: 'Mổ xẻ sự cố thật', bai: 5, coLabQuiz: true, gioDuKien: 6.0 },
-  { ma: 'Ch 13', ten: 'Dự án cuối khoá: vận hành LabFlow', bai: 4, coLabQuiz: false, gioDuKien: 8.5 },
+  { ma: 'Mục 0', ten: 'Mở đầu &amp; dựng phòng lab', bai: 6, coLabRieng: true, gioDuKien: 4.5 },
+  { ma: 'Ch 1', ten: 'SLI, SLO &amp; ngân sách lỗi', bai: 6, coLabRieng: true, gioDuKien: 5.5 },
+  { ma: 'Ch 2', ten: 'Năng lực &amp; chi phí', bai: 6, coLabRieng: true, gioDuKien: 5.5 },
+  { ma: 'Ch 3', ten: 'Sống sót qua đỉnh tải', bai: 7, coLabRieng: false, gioDuKien: 7.5 },
+  { ma: 'Ch 4', ten: 'Thay đổi an toàn &amp; migration', bai: 6, coLabRieng: false, gioDuKien: 7.0 },
+  { ma: 'Ch 5', ten: 'Vận hành PostgreSQL', bai: 6, coLabRieng: false, gioDuKien: 7.5 },
+  { ma: 'Ch 6', ten: 'Sao lưu, PITR &amp; phục hồi thảm hoạ', bai: 5, coLabRieng: false, gioDuKien: 6.5 },
+  { ma: 'Ch 7', ten: 'Bảo vệ dữ liệu cá nhân', bai: 7, coLabRieng: false, gioDuKien: 6.5 },
+  { ma: 'Ch 8', ten: 'Vận hành bảo mật', bai: 5, coLabRieng: false, gioDuKien: 5.5 },
+  { ma: 'Ch 9', ten: 'Quan sát ở quy mô lớn', bai: 5, coLabRieng: false, gioDuKien: 5.5 },
+  { ma: 'Ch 10', ten: 'Nâng cấp &amp; bảo trì', bai: 5, coLabRieng: false, gioDuKien: 6.0 },
+  { ma: 'Ch 11', ten: 'Chaos engineering &amp; kiểm thử độ bền', bai: 5, coLabRieng: false, gioDuKien: 6.0 },
+  { ma: 'Ch 12', ten: 'Mổ xẻ sự cố thật', bai: 6, coLabRieng: false, gioDuKien: 6.0 },
+  { ma: 'Ch 13', ten: 'Dự án cuối khoá: vận hành LabFlow', bai: 5, coLabRieng: false, gioDuKien: 8.5 },
 ];
 
 const tongGio = CAC_CHUONG.reduce((s, c) =&gt; s + c.gioDuKien, 0);
 const tongBai = CAC_CHUONG.reduce((s, c) =&gt; s + c.bai, 0);
-const soChuongCoLabQuiz = CAC_CHUONG.filter((c) =&gt; c.coLabQuiz).length;
+const soChuongCoLabRieng = CAC_CHUONG.filter((c) =&gt; c.coLabRieng).length;
 const tbGioMoiMuc = tongGio / CAC_CHUONG.length;
 
 console.log('=== DEMO 4: TINH NHIP HOC VA CHAM DIEN TAP CO BAM GIO ===');
 console.log(
-  &#96;Khung khoa (dem that): &#36;{CAC_CHUONG.length} muc/chuong, &#36;{tongBai} bai (Muc 0 &amp; Ch 1-12: &#36;{soChuongCoLabQuiz} Lab + &#36;{soChuongCoLabQuiz} Quiz; Ch 13: 4 buoc du an cuoi khoa, khong co Lab/Quiz rieng)&#96;
+  &#96;Khung khoa (dem that): &#36;{CAC_CHUONG.length} muc/chuong, &#36;{tongBai} muc (&#36;{soChuongCoLabRieng} lab rieng, &#36;{CAC_CHUONG.length} quiz, 4 buoc du an)&#96;
 );
 console.log(
   &#96;Thoi luong uoc luong tu dat cua nguoi soan: &#36;{tongGio.toFixed(1)} gio (trung binh ~&#36;{tbGioMoiMuc.toFixed(1)} gio/muc; chuong nang Ch 3, 5, 13 co the &gt; 1 tuan)&#96;
@@ -2025,7 +2025,7 @@ for (const d of nhatKyDienTap) {
   );
 }</code></pre>
 <div class="out">=== DEMO 4: TINH NHIP HOC VA CHAM DIEN TAP CO BAM GIO ===
-Khung khoa (dem that): 14 muc/chuong, 63 bai (Muc 0 &amp; Ch 1-12: 13 Lab + 13 Quiz; Ch 13: 4 buoc du an cuoi khoa, khong co Lab/Quiz rieng)
+Khung khoa (dem that): 14 muc/chuong, 80 muc (3 lab rieng, 14 quiz, 4 buoc du an)
 Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; chuong nang Ch 3, 5, 13 co the &gt; 1 tuan)
 - Nhip  6 gio/tuan -&gt; uoc tinh khoang 15 tuan
 - Nhip 10 gio/tuan -&gt; uoc tinh khoang 9 tuan
@@ -2035,7 +2035,7 @@ Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; c
 [DAT]      Ch 5 - Thang cap replica   | thoi_gian_failover=18 giay (muc tieu &lt;= 30 giay)
 [DAT]      Ch 6 - Dien tap PITR       | rto_do_duoc=42 giay (muc tieu &lt;= 60 giay)
 [DAT]      Ch 11 - Tiem do tre DB     | ty_le_loi_5xx=0.4 % (muc tieu &lt;= 1 %)</div>
-<p><em>(Con số 63 bài đếm trực tiếp từ khung khoá; bảng <code>gioDuKien</code> [4,5–8,5 giờ/chương, tổng 88,0 giờ] là ước lượng tự đặt của người soạn đã tính cả demo, lab bấm giờ, quiz và dự án cuối khoá — chạy trên máy soạn macOS arm64, Node 26.8.1. Bạn tự sửa <code>gioDuKien</code> và <code>gioMoiTuan</code> theo tốc độ thực tế của mình.)</em></p>
+<p><em>(Con số 80 mục tính cả bài kiểm tra; bảng <code>gioDuKien</code> [4,5–8,5 giờ/chương, tổng 88,0 giờ] là ước lượng tự đặt của người soạn đã tính cả demo, lab bấm giờ, quiz và dự án cuối khoá — chạy trên máy soạn macOS arm64, Node 26.8.1. Bạn tự sửa <code>gioDuKien</code> và <code>gioMoiTuan</code> theo tốc độ thực tế của mình.)</em></p>
 <p><strong>Chọn nhịp học phù hợp (đánh đổi):</strong> theo bảng ước lượng tự đặt của người soạn, với nhịp <strong>6 giờ/tuần</strong> (~15 tuần — trung bình ~6 giờ/chương; các chương nặng như Ch 3, Ch 5 và Ch 13 có thể vượt 1 tuần, còn các mục nhẹ hơn sẽ bù lại khi học song song SWP391/môn ở FPTU), bạn có đủ thời gian ngấm và áp thẳng vào dự án thật mà không quá tải. Với nhịp <strong>10 giờ/tuần</strong> (~9 tuần — chạy nước rút trước kỳ phỏng vấn OJT), bạn xong sớm hơn nhưng cuối tuần sẽ căng; nếu tuần nào bận, <em>tuyệt đối đừng bỏ bài lab bấm giờ</em> để đọc lướt sang chương sau — hãy bỏ phần "thử thách thêm" thay vì bỏ lab lõi.</p>
 <p><strong>Chuẩn bị đồ nghề trước khi mở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-1-cai-lab">Bài 0.1</a>:</strong> Node.js 22+ LTS, PostgreSQL (cài trực tiếp hoặc qua Docker), Redis (cài trực tiếp hoặc qua Docker), terminal (macOS/Linux/WSL2), và một kho git sạch để lưu toàn bộ mốc vận hành LabFlow cùng sổ bấm giờ diễn tập.</p>
 
@@ -2108,7 +2108,7 @@ Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; c
   <li>Tệp sao lưu trên đĩa (kể cả nặng vài trăm byte) không chứng minh điều gì: sao lưu mỗi đêm chỉ cho RPO tối đa gần 24 giờ (muốn RPO vài giây cần lưu WAL liên tục / PITR), còn RTO thật chỉ biết qua diễn tập phục hồi có bấm giờ.</li>
   <li>Bảo vệ dữ liệu cá nhân đòi hỏi nhiều lớp song song: che log (giả danh để giảm bán kính lộ, chưa phải ẩn danh), mã hoá cột bằng khoá quản lý/xoay ở KMS (không đặt khoá cứng trong repo), hộp cát tự bật cho dev/test, quyền tối thiểu và nhật ký kiểm toán phát hiện sửa có neo hash ngoài CSDL.</li>
   <li>Mười ba chương nối liền thành một hệ thống vận hành trọn vẹn: SLO → năng lực → đỉnh tải → thay đổi an toàn → vận hành CSDL → sao lưu/DR → dữ liệu cá nhân &amp; bảo mật → quan sát → nâng cấp → chaos → sự cố thật → dự án cuối khoá LabFlow.</li>
-  <li>Học khoá này như tập lái xe có bấm giờ: tự chạy mọi demo, cố tình phá thử để đo, làm đủ lab bấm giờ + mốc LabFlow và quiz 8 câu ở Mục 0–Ch 12, rồi ghép trọn bộ trong 4 bước dự án cuối khoá ở Ch 13.</li>
+  <li>Học khoá này như tập lái xe có bấm giờ: tự chạy mọi demo, cố tình phá thử để đo, làm đủ lab và các việc cho LabFlow và quiz 8 câu ở Mục 0–Ch 12, rồi làm bốn bước dự án và bài kiểm cuối khoá ở Chương 13.</li>
 </ul>
 
 <a class="link-card" href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">
@@ -2179,13 +2179,14 @@ Thoi luong uoc luong tu dat cua nguoi soan: 88.0 gio (trung binh ~6.3 gio/muc; c
 
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban">PostgreSQL 15.3 — Streaming replication</a>, <a href="/courses/nodejs/learn?lessonSlug=nodejs-16-4-cluster-mo-rong">Node.js 16.4 — Horizontal scaling with cluster</a>, <a href="/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside">Node.js 12.2 — Cache-aside</a>, <a href="/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi">Node.js 13.1 — Why queues matter</a>, <a href="/courses/docker/learn?lessonSlug=dk-9-1-file-dau-tien">Docker 9.1 — Your first Compose file</a>, and <a href="/courses/api-design/learn?lessonSlug=api-8-2-mot-may">API Design 8.2 — Measuring your API</a>: how each component works individually. This lesson wires all four together into <strong>one reproducible operations simulator</strong>, gives you the disposable <code>cong-cu/</code> harness used across the entire course, and contrasts closed-model vs open-model load testing.</p></div>
 
-<h4>Create your reusable <code>cong-cu/</code> folder (needed for Chapters 1–13)</h4>
-<p>Every hands-on demo in this course imports two small helper modules from <code>cong-cu/</code> so every script boots a clean throwaway PostgreSQL or Redis instance in under a second and deletes its temporary data folder in <code>finally</code>. Create a project folder (for example <code>labflow-ops/</code>) with <code>"type": "module"</code> in <code>package.json</code>, install <code>ioredis</code> (<code>npm init -y &amp;&amp; npm pkg set type=module &amp;&amp; npm install ioredis</code>), and save the two files below <strong>verbatim</strong> inside <code>cong-cu/</code>.</p>
+<p>For the local database exercises, use PostgreSQL 18. Set PG_BIN_18 to its binaries and verify the version before running the helper. The older 14.19 results below are historical measurements. For the final project you can use the standalone practice service in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-13-1-chuan-bi">Lesson 13.1</a>.</p>
+<h4>Create your reusable <code>cong-cu/</code> folder (used in the early exercises)</h4>
+<p>The early exercises use small helper modules from <code>cong-cu/</code> so every script boots a clean throwaway PostgreSQL or Redis instance in under a second and deletes its temporary data folder in <code>finally</code>. Create a project folder (for example <code>labflow-ops/</code>) with <code>"type": "module"</code> in <code>package.json</code>, install <code>ioredis</code> (<code>npm init -y &amp;&amp; npm pkg set type=module &amp;&amp; npm install ioredis</code>), and save the two files below <strong>verbatim</strong> inside <code>cong-cu/</code>.</p>
 
 <p><strong>File 1: <code>cong-cu/pg-tam.mjs</code></strong> — boots a temporary local PostgreSQL cluster (<code>batPgTam</code>) and optionally attaches a streaming replica (<code>taoReplica</code>):</p>
 <pre><code class="language-javascript">// cong-cu/pg-tam.mjs — bật một cụm PostgreSQL TẠM (chỉ TCP 127.0.0.1, không unix socket) cho demo, tắt + xoá khi xong. Dựng 06/12/2026.
 //   import { batPgTam, taoReplica } from '../../cong-cu/pg-tam.mjs';
-//   const pg = await batPgTam(19710);                                  // cổng TRONG dải của khoá; mặc định PostgreSQL 14 (bản trên PATH)
+//   const pg = await batPgTam(19710);                                  // cổng TRONG dải của khoá; mặc định PostgreSQL 18, kiểm đường dẫn bằng PG_BIN
 //   const pg18 = await batPgTam(19711, { phienBan: 18 });              // PostgreSQL 18 (bản ở /opt/homebrew/opt/postgresql@18/bin)
 //   const pg2 = await batPgTam(19712, { conf: ['wal_level=replica', 'archive_mode=on', "archive_command='cp %p /duong/dan/%f'"] });
 //   console.log(pg.psql('SELECT version();'));                         // chạy psql đồng bộ, trả stdout (đã trim); lỗi SQL ⇒ ném lỗi kèm stderr
@@ -2202,10 +2203,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const LAN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// Thư mục chứa postgres/initdb/psql: biến môi trường PG_BIN (hoặc PG_BIN_14 / PG_BIN_18) thắng; không có thì thử thư mục Homebrew,
+// Thư mục chứa postgres/initdb/psql: biến môi trường PG_BIN (hoặc PG_BIN_17 / PG_BIN_18) thắng; không có thì thử thư mục Homebrew,
 // cuối cùng hỏi &#96;pg_config --bindir&#96; của bản PostgreSQL trên PATH (Linux: /usr/lib/postgresql/&lt;bản&gt;/bin; Windows: …&#92;&#92;PostgreSQL&#92;&#92;&lt;bản&gt;&#92;&#92;bin).
 function timBin(phienBan) {
-  const env = process.env[&#96;PG_BIN_&#36;{phienBan}&#96;] || (phienBan === 14 || !phienBan ? process.env.PG_BIN : undefined);
+  const env = process.env[&#96;PG_BIN_&#36;{phienBan}&#96;] || (phienBan === 18 || !phienBan ? process.env.PG_BIN : undefined);
   if (env) return env;
   const brew = &#96;/opt/homebrew/opt/postgresql@&#36;{phienBan}/bin&#96;;
   if (phienBan &amp;&amp; fs.existsSync(&#96;&#36;{brew}/postgres&#96;)) return brew;
@@ -2249,7 +2250,7 @@ function vo(bin, thuMuc, port, tt, giu) {
     }),
   };
 }
-export async function batPgTam(port, { phienBan = 14, conf = [], giu = false } = {}) {
+export async function batPgTam(port, { phienBan = 18, conf = [], giu = false } = {}) {
   const bin = timBin(phienBan);
   fs.mkdirSync(&#96;&#36;{LAN}/tmp&#96;, { recursive: true });
   const thuMuc = &#96;&#36;{LAN}/tmp/pg-&#36;{port}-&#36;{crypto.randomBytes(3).toString('hex')}&#96;;
@@ -3161,7 +3162,7 @@ services:
 <h3>📌 Summary</h3>
 <ul>
   <li>Always practice operations in an isolated, disposable local simulator bound strictly to <code>127.0.0.1</code> — never reuse production keys or stress-test on a shared VPS.</li>
-  <li><code>cong-cu/pg-tam.mjs</code> and <code>cong-cu/redis-tam.mjs</code> give you sub-second throwaway PostgreSQL (primary + streaming replica) and Redis instances reused across Chapters 1–13 on macOS/Linux (WSL2 on Windows); Docker Compose provides a containerised data &amp; split-Redis (<code>allkeys-lru</code> cache vs <code>noeviction</code> queue) alternative for machines without local DB binaries (unverified live in this lesson).</li>
+  <li><code>cong-cu/pg-tam.mjs</code> and <code>cong-cu/redis-tam.mjs</code> give you sub-second throwaway PostgreSQL (primary + streaming replica) and Redis instances for the early exercises on macOS/Linux (WSL2 on Windows); Docker Compose provides a containerised data &amp; split-Redis (<code>allkeys-lru</code> cache vs <code>noeviction</code> queue) alternative for machines without local DB binaries (unverified live in this lesson).</li>
   <li>A streaming replica offloads read traffic horizontally so the primary stays free for writes (our same-workload <code>pgbench -S</code> run showed primary and replica match per-node read speed, while mixed writes are nearly 20× heavier than pure reads) and enables failover — but it is <em>not</em> a backup (as GitLab 31/01/2017 proved) and can lag behind the primary.</li>
   <li>Redis shields PostgreSQL on both sides: cache-aside collapses repeated reads to sub-millisecond hits, while atomic Lua scripts + queues absorb write spikes without overselling.</li>
   <li>Multi-process Node.js (<code>node:cluster</code>) unlocks multi-core CPU throughput (3.60× faster with 4 workers vs 1 in Demo 3), at the cost of extra RAM, DB pool slots, and zero local in-memory state.</li>
@@ -3227,13 +3228,14 @@ services:
 
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban">PostgreSQL 15.3 — Nhân bản streaming, dựng thật</a>, <a href="/courses/nodejs/learn?lessonSlug=nodejs-16-4-cluster-mo-rong">Node.js 16.4 — Mở rộng theo chiều ngang với cluster</a>, <a href="/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside">Node.js 12.2 — Cache-aside</a>, <a href="/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi">Node.js 13.1 — Vì sao cần hàng đợi</a>, <a href="/courses/docker/learn?lessonSlug=dk-9-1-file-dau-tien">Docker 9.1 — File compose đầu tiên</a> và <a href="/courses/api-design/learn?lessonSlug=api-8-2-mot-may">API Design 8.2 — Đo API của bạn</a>: từng mảnh ghép riêng lẻ hoạt động ra sao. Bài này không dạy lại khái niệm rời rạc mà <strong>ghép trọn bốn tầng thành một phòng lab vận hành tái lập được</strong>, trao bạn bộ công cụ <code>cong-cu/</code> dùng cho mọi chương sau, và đi sâu vào cách đo tải đóng vs mở.</p></div>
 
-<h4>Tạo thư mục <code>cong-cu/</code> dùng chung cho cả khoá (Chương 1–13)</h4>
-<p>Mọi bài thực hành trong khoá này đều import hai tệp trợ giúp nhỏ nằm ở <code>cong-cu/</code> để mỗi lần chạy demo tự bật một cụm PostgreSQL hoặc Redis sạch tinh trong dưới 1 giây, rồi tự tắt và xoá sạch thư mục tạm trong <code>finally</code>. Bạn tạo một thư mục học (ví dụ <code>labflow-ops/</code>), khởi tạo dự án ESM và cài <code>ioredis</code> (<code>npm init -y &amp;&amp; npm pkg set type=module &amp;&amp; npm install ioredis</code>), rồi chép <strong>nguyên văn</strong> hai tệp dưới đây vào thư mục <code>cong-cu/</code>.</p>
+<p>Với bài cơ sở dữ liệu trên máy, dùng PostgreSQL 18. Đặt PG_BIN_18 trỏ tới thư mục chương trình của bản ấy và kiểm phiên bản trước khi chạy. Số đo 14.19 bên dưới là kết quả cũ. Khi làm dự án cuối khoá, bạn có thể dùng bãi tập độc lập ở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-13-1-chuan-bi">Bài 13.1</a>.</p>
+<h4>Tạo thư mục <code>cong-cu/</code> dùng cho các bài đầu</h4>
+<p>Các bài thực hành đầu khoá dùng hai tệp trợ giúp nhỏ nằm ở <code>cong-cu/</code> để mỗi lần chạy demo tự bật một cụm PostgreSQL hoặc Redis sạch tinh trong dưới 1 giây, rồi tự tắt và xoá sạch thư mục tạm trong <code>finally</code>. Bạn tạo một thư mục học (ví dụ <code>labflow-ops/</code>), khởi tạo dự án ESM và cài <code>ioredis</code> (<code>npm init -y &amp;&amp; npm pkg set type=module &amp;&amp; npm install ioredis</code>), rồi chép <strong>nguyên văn</strong> hai tệp dưới đây vào thư mục <code>cong-cu/</code>.</p>
 
 <p><strong>Tệp 1: <code>cong-cu/pg-tam.mjs</code></strong> — tự khởi tạo cụm PostgreSQL tạm (<code>batPgTam</code>) và dựng bản sao streaming (<code>taoReplica</code>):</p>
 <pre><code class="language-javascript">// cong-cu/pg-tam.mjs — bật một cụm PostgreSQL TẠM (chỉ TCP 127.0.0.1, không unix socket) cho demo, tắt + xoá khi xong. Dựng 06/12/2026.
 //   import { batPgTam, taoReplica } from '../../cong-cu/pg-tam.mjs';
-//   const pg = await batPgTam(19710);                                  // cổng TRONG dải của khoá; mặc định PostgreSQL 14 (bản trên PATH)
+//   const pg = await batPgTam(19710);                                  // cổng TRONG dải của khoá; mặc định PostgreSQL 18, kiểm đường dẫn bằng PG_BIN
 //   const pg18 = await batPgTam(19711, { phienBan: 18 });              // PostgreSQL 18 (bản ở /opt/homebrew/opt/postgresql@18/bin)
 //   const pg2 = await batPgTam(19712, { conf: ['wal_level=replica', 'archive_mode=on', "archive_command='cp %p /duong/dan/%f'"] });
 //   console.log(pg.psql('SELECT version();'));                         // chạy psql đồng bộ, trả stdout (đã trim); lỗi SQL ⇒ ném lỗi kèm stderr
@@ -3250,10 +3252,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const LAN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// Thư mục chứa postgres/initdb/psql: biến môi trường PG_BIN (hoặc PG_BIN_14 / PG_BIN_18) thắng; không có thì thử thư mục Homebrew,
+// Thư mục chứa postgres/initdb/psql: biến môi trường PG_BIN (hoặc PG_BIN_17 / PG_BIN_18) thắng; không có thì thử thư mục Homebrew,
 // cuối cùng hỏi &#96;pg_config --bindir&#96; của bản PostgreSQL trên PATH (Linux: /usr/lib/postgresql/&lt;bản&gt;/bin; Windows: …&#92;&#92;PostgreSQL&#92;&#92;&lt;bản&gt;&#92;&#92;bin).
 function timBin(phienBan) {
-  const env = process.env[&#96;PG_BIN_&#36;{phienBan}&#96;] || (phienBan === 14 || !phienBan ? process.env.PG_BIN : undefined);
+  const env = process.env[&#96;PG_BIN_&#36;{phienBan}&#96;] || (phienBan === 18 || !phienBan ? process.env.PG_BIN : undefined);
   if (env) return env;
   const brew = &#96;/opt/homebrew/opt/postgresql@&#36;{phienBan}/bin&#96;;
   if (phienBan &amp;&amp; fs.existsSync(&#96;&#36;{brew}/postgres&#96;)) return brew;
@@ -3297,7 +3299,7 @@ function vo(bin, thuMuc, port, tt, giu) {
     }),
   };
 }
-export async function batPgTam(port, { phienBan = 14, conf = [], giu = false } = {}) {
+export async function batPgTam(port, { phienBan = 18, conf = [], giu = false } = {}) {
   const bin = timBin(phienBan);
   fs.mkdirSync(&#96;&#36;{LAN}/tmp&#96;, { recursive: true });
   const thuMuc = &#96;&#36;{LAN}/tmp/pg-&#36;{port}-&#36;{crypto.randomBytes(3).toString('hex')}&#96;;
@@ -4209,7 +4211,7 @@ services:
 <h3>📌 Tóm tắt</h3>
 <ul>
   <li>Luôn luyện vận hành trên một phòng lab cục bộ dùng-một-lần khoá chặt ở <code>127.0.0.1</code> — tuyệt đối không mượn khoá production hay bắn tải lên VPS đang chạy thật.</li>
-  <li>Hai tệp <code>cong-cu/pg-tam.mjs</code> và <code>cong-cu/redis-tam.mjs</code> giúp bật PostgreSQL (chính + bản sao streaming) và Redis dưới 1 giây rồi tự dọn sạch cho suốt Chương 1–13 trên macOS/Linux (Windows dùng WSL2); Docker Compose là phương án thay thế bằng container cho tầng dữ liệu và Redis tách đôi (<code>allkeys-lru</code> cho cache, <code>noeviction</code> cho hàng đợi/chỗ — chưa kiểm chạy thật trong bài).</li>
+  <li>Hai tệp <code>cong-cu/pg-tam.mjs</code> và <code>cong-cu/redis-tam.mjs</code> giúp bật PostgreSQL (chính + bản sao streaming) và Redis dưới 1 giây rồi tự dọn sạch cho các bài đầu trên macOS/Linux (Windows dùng WSL2); Docker Compose là phương án thay thế bằng container cho tầng dữ liệu và Redis tách đôi (<code>allkeys-lru</code> cho cache, <code>noeviction</code> cho hàng đợi/chỗ — chưa kiểm chạy thật trong bài).</li>
   <li>Bản sao streaming giúp san tải đọc theo chiều ngang để giữ CPU/I/O máy chính cho lệnh ghi (phép đo cùng khối lượng <code>pgbench -S</code> cho thấy sức đọc một nút giữa máy chính và bản sao tương đương nhau, còn giao dịch có ghi nặng hơn chỉ-đọc gần 20 lần) và sẵn sàng chuyển dự phòng — nhưng <em>không</em> thay thế sao lưu (như sự cố GitLab 31/01/2017) và có thể trễ sau máy chính.</li>
   <li>Redis bảo vệ PostgreSQL ở cả hai chiều: bộ đệm đọc hạ độ trễ xuống dưới 1 ms, còn Lua nguyên tử + hàng đợi chặn đặt quá chỗ và san phẳng đỉnh ghi.</li>
   <li>Chạy Node.js nhiều tiến trình với <code>node:cluster</code> mở khoá nhiều nhân CPU (tăng 3,60× với 4 workers so với 1 worker ở Demo 3), đổi lại tốn thêm RAM, thêm kết nối CSDL và buộc đưa mọi trạng thái ra khỏi RAM cục bộ.</li>

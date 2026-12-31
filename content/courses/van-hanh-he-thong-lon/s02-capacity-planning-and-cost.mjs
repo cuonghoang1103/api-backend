@@ -316,7 +316,7 @@ Nhan xet: So voi dinh theo GIO (3.61 req/s), dinh 10 giay cao gap 101.5x va dinh
 
 <p>In production PostgreSQL (where access summaries or audit tables live with <code>TIMESTAMPTZ</code>), you write the exact same 10-second Peak-of-Peak query using <code>floor(extract(epoch from ts) / 10)</code>, <code>FILTER (WHERE ...)</code>, and <code>percentile_cont(0.95)</code> (reference PostgreSQL query — not run separately in this lesson because the authoring host’s macOS shared-memory segments were at limit; equivalent SQL bucket math ran live in Demo 3 above):</p>
 
-<pre><code class="language-sql"><span class="tok-comment">-- Reference PostgreSQL 14+ query for 10-second Peak-of-Peak &amp; Write PAR (not run separately here)</span>
+<pre><code class="language-sql"><span class="tok-comment">-- Reference PostgreSQL 17 query for 10-second Peak-of-Peak &amp; Write PAR (not run separately here)</span>
 <span class="tok-keyword">WITH</span> buckets_10s <span class="tok-keyword">AS</span> (
   <span class="tok-keyword">SELECT</span>
     floor(extract(epoch <span class="tok-keyword">FROM</span> ts) / 10)::bigint <span class="tok-keyword">AS</span> bucket_id,
@@ -819,7 +819,7 @@ Nhan xet: So voi dinh theo GIO (3.61 req/s), dinh 10 giay cao gap 101.5x va dinh
 
 <p>Trên PostgreSQL production (khi bảng tổng hợp log dùng cột <code>TIMESTAMPTZ</code>), bạn viết đúng câu truy vấn Đỉnh của đỉnh 10 giây bằng <code>floor(extract(epoch from ts) / 10)</code>, <code>FILTER (WHERE ...)</code> và <code>percentile_cont(0.95)</code> (đoạn SQL PostgreSQL tham khảo — không chạy riêng trong bài vì giới hạn phân đoạn bộ nhớ dùng chung trên máy soạn macOS; phép tính gom cửa sổ tương đương đã chạy thật bằng SQL ở Demo 3 phía trên):</p>
 
-<pre><code class="language-sql"><span class="tok-comment">-- Truy van PostgreSQL 14+ tham khao do Dinh 10 giay &amp; Write PAR (khong chay rieng trong bai)</span>
+<pre><code class="language-sql"><span class="tok-comment">-- Truy van PostgreSQL 17 tham khao do Dinh 10 giay &amp; Write PAR (khong chay rieng trong bai)</span>
 <span class="tok-keyword">WITH</span> buckets_10s <span class="tok-keyword">AS</span> (
   <span class="tok-keyword">SELECT</span>
     floor(extract(epoch <span class="tok-keyword">FROM</span> ts) / 10)::bigint <span class="tok-keyword">AS</span> bucket_id,

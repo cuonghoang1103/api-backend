@@ -6523,7 +6523,7 @@ Ket luan: o A, 1 phu thuoc MEM bi treo da chiem het khe worker va bien thanh phu
 
 <p><strong>Deadline propagation across layers:</strong> Setting static per-hop timeouts is not enough when a request passes through multiple internal services — if Service A already spent 4 seconds of a 5-second budget, Service B must not start another 4-second query. Pass the remaining deadline downstream (via a request header such as <code>X-Request-Deadline</code> or gRPC deadline) and link every outbound call to both the incoming request’s cancellation signal and the remaining time budget using <code>AbortSignal.any</code> (built into Node.js since 20.3, ready on Node 22 LTS):</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Propagate remaining deadline &amp; client abort signal downstream (Node 20.3+)</span>
+<pre><code class="language-javascript"><span class="tok-comment">// Propagate remaining deadline &amp; client abort signal downstream (Node 22+)</span>
 <span class="tok-comment">// req.signal comes from a Fetch Request or an AbortController bound to socket close</span>
 const rem = deadlineMs - Date.now();
 if (rem &lt;= 0) return sendTimeout(504);
@@ -7062,9 +7062,9 @@ Ket luan: o A, 1 phu thuoc MEM bi treo da chiem het khe worker va bien thanh phu
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Bộ giảm xóc bất đồng bộ (Outbox / Hàng đợi)</div><div class="lz-nsub">Tách hoàn toàn tác vụ phụ (email, webhook, thống kê) khỏi đường HTTP đồng bộ. Cổng SMTP có chết hai tiếng thì SLO đặt phòng vẫn xanh, và worker sẽ tự gửi bù khi SMTP sống lại.</div></div></div>
 </div>
 
-<p><strong>Truyền thời hạn xuống tầng dưới (Deadline propagation):</strong> Đặt timeout tĩnh cho từng bước vẫn chưa đủ khi một request đi qua nhiều dịch vụ nối tiếp — nếu Dịch vụ A đã tiêu mất 4 giây trong ngân sách 5 giây, Dịch vụ B không được phép mở thêm một truy vấn 4 giây nữa. Hãy truyền mốc thời hạn còn lại xuống tầng dưới (qua header như <code>X-Request-Deadline</code> hoặc deadline của gRPC), đồng thời ghép tín hiệu huỷ của request hiện tại với phần thời gian còn lại bằng <code>AbortSignal.any</code> (có sẵn từ Node 20.3+, dùng ngay trên Node 22 LTS):</p>
+<p><strong>Truyền thời hạn xuống tầng dưới (Deadline propagation):</strong> Đặt timeout tĩnh cho từng bước vẫn chưa đủ khi một request đi qua nhiều dịch vụ nối tiếp — nếu Dịch vụ A đã tiêu mất 4 giây trong ngân sách 5 giây, Dịch vụ B không được phép mở thêm một truy vấn 4 giây nữa. Hãy truyền mốc thời hạn còn lại xuống tầng dưới (qua header như <code>X-Request-Deadline</code> hoặc deadline của gRPC), đồng thời ghép tín hiệu huỷ của request hiện tại với phần thời gian còn lại bằng <code>AbortSignal.any</code> (dùng được trên Node 22 LTS):</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Truyen thoi han con lai va tin hieu huy cua client xuong tang duoi (Node 20.3+)</span>
+<pre><code class="language-javascript"><span class="tok-comment">// Truyen thoi han con lai va tin hieu huy cua client xuong tang duoi (Node 22+)</span>
 <span class="tok-comment">// req.signal lay tu Fetch Request hoac AbortController gan voi su kien dong socket</span>
 const rem = deadlineMs - Date.now();
 if (rem &lt;= 0) return sendTimeout(504);

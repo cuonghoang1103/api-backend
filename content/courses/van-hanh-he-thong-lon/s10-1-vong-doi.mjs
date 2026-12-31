@@ -51,7 +51,7 @@ Redis           8.0  01/12/2026    8.2  01/09/2030
 nginx           1.27  24/06/2025
 Python          3.10  01/10/2026</code></pre>
 <p>Node.js 24 entered LTS on 28 October 2025 and 26 on 28 October 2026. Node.js 25 was not an LTS line. PostgreSQL 19 was released on 19 November 2026. PostgreSQL 14 had already reached the end of support by the snapshot date.</p>
-<p>The Redis dates are a particularly useful example. The newer 8.6 branch ended support in November 2026, while 8.2 has a date in September 2030. The number alone cannot tell you how long a branch is maintained. For nginx, the stable branch in this snapshot is 1.30 and the mainline branch is 1.31. The nginx 1.27 example used in an earlier lesson was a teaching exercise. Do not use its version as a recommendation for deployment.</p>
+<p>The Redis dates are a particularly useful example. The newer 8.6 branch ended support in November 2026, while 8.2 has a date in September 2030. The number alone cannot tell you how long a branch is maintained. For nginx, the stable branch in this snapshot is 1.30 and the mainline branch is 1.31. The earlier configuration check used nginx 1.27. For a fresh Docker exercise use nginx:1.30-alpine. Do not use its version as a recommendation for deployment.</p>
 <h3>Verify on the official schedule</h3>
 <p>Look up the release schedule at nodejs.org and the versioning policy at postgresql.org. Check the Ubuntu release cycle at ubuntu.com and the Redis release and support information at redis.io. For nginx, compare the stable and mainline listings at nginx.org. For Python, check the version status at devguide.python.org.</p>
 <p>Record the precise branch, the source, the date checked and who will check again. If two sources differ, ask which one applies to the package you actually run. Keep the uncertainty visible rather than silently choosing the more convenient date.</p>
@@ -125,7 +125,7 @@ Redis           8.0  01/12/2026    8.2  01/09/2030
 nginx           1.27  24/06/2025
 Python          3.10  01/10/2026</code></pre>
 <p>Node.js 24 vào LTS từ 28/10/2025, bản 26 từ 28/10/2026. Node.js 25 không phải nhánh LTS. PostgreSQL 19 ra ngày 19/11/2026. Tới ngày tra bảng, PostgreSQL 14 đã hết hỗ trợ.</p>
-<p>Redis cho ví dụ rất rõ. Nhánh 8.6 mới hơn đã hết hỗ trợ tháng 11/2026, còn 8.2 có mốc tháng 9/2030. Chỉ nhìn số phiên bản thì không biết nhánh ấy được bảo trì bao lâu. Với nginx, nhánh ổn định lúc tra là 1.30, nhánh chính là 1.31. Ví dụ nginx 1.27 trong lab trước chỉ dùng để học. Đừng lấy phiên bản ấy làm lựa chọn triển khai.</p>
+<p>Redis cho ví dụ rất rõ. Nhánh 8.6 mới hơn đã hết hỗ trợ tháng 11/2026, còn 8.2 có mốc tháng 9/2030. Chỉ nhìn số phiên bản thì không biết nhánh ấy được bảo trì bao lâu. Với nginx, nhánh ổn định lúc tra là 1.30, nhánh chính là 1.31. Lần kiểm cấu hình trước dùng nginx 1.27. Khi dựng lab Docker mới, dùng nginx:1.30-alpine. Đừng lấy phiên bản ấy làm lựa chọn triển khai.</p>
 <h3>Kiểm lại lịch chính thức</h3>
 <p>Xem lịch phát hành tại nodejs.org và chính sách phiên bản ở postgresql.org. Kiểm vòng đời Ubuntu tại ubuntu.com, thông tin phát hành và hỗ trợ Redis tại redis.io. Với nginx, đối chiếu hai nhánh tại nginx.org. Với Python, xem trạng thái phiên bản ở devguide.python.org.</p>
 <p>Ghi đúng nhánh, nguồn, ngày tra và người sẽ tra lần sau. Nếu hai nguồn khác nhau, hỏi nguồn nào áp dụng cho gói đang chạy. Hãy ghi rõ chỗ chưa chắc thay vì âm thầm chọn ngày thuận tiện hơn.</p>

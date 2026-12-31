@@ -1,18 +1,18 @@
 /**
  * Bài mở đầu khoá Data Engineering — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
  * Phủ đề cương khung: nhà bếp (OLTP) vs phòng kế toán (OLAP) · Inmon 1992, Kimball 1996 → MapReduce 2004 / Hadoop 2006 → Spark →
- * Airflow (Airbnb 2014–2015) → dbt 2016 → ClickHouse mở mã 2016 → lakehouse · Anh 10/2020 gần 16.000 ca COVID bị bỏ sót vì giới
- * hạn dòng Excel cũ · báo cáo sai quyết định sai | vị trí · trả lời câu hỏi của chính sản phẩm · lộ trình · một bộ dữ liệu xuyên suốt.
+ * Airflow (Airbnb 2014–2015) → dbt 2016 → ClickHouse mở mã 2016 → lakehouse · Anh 10/2020 15.841 ca COVID bị báo cáo chậm do tệp vượt giới
+ * hạn nạp · báo cáo sai quyết định sai | vị trí · trả lời câu hỏi của chính sản phẩm · lộ trình · LabFlow và dữ liệu học tập giả lập.
  * Chỉ dùng sự kiện kiểm được ở nguồn chính thống; không có số đo nào tự đặt ra.
  */
 export default {
   'dataeng-0-8-bat-dau-tai-day': {
-    description: 'Data engineering bằng hình ảnh nhà bếp và phòng kế toán (OLTP vs OLAP), lịch sử từ kho dữ liệu Inmon/Kimball tới Hadoop, Airflow, dbt, ClickHouse và lakehouse, vụ gần 16.000 ca COVID bị bỏ sót ở Anh năm 2020, và vì sao báo cáo sai dẫn tới quyết định sai.',
+    description: 'Data engineering bằng hình ảnh nhà bếp và phòng kế toán (OLTP vs OLAP), lịch sử từ kho dữ liệu Inmon/Kimball tới Hadoop, Airflow, dbt, ClickHouse và lakehouse, vụ 15.841 ca COVID bị báo cáo chậm ở Anh năm 2020, và vì sao báo cáo sai dẫn tới quyết định sai.',
     en: {
       lead: 'Welcome. You can build a backend and write SQL. Then one day someone asks: "How many students finished a course last month, and where do they drop off?" — and the honest answer is "I would have to run a heavy query on production and hope nothing breaks". This course is about answering that question properly. No commands yet: first the idea, its history, and why it matters.',
       picture: { body: '<p>A restaurant has a <strong>kitchen</strong> and an <strong>accounting office</strong>. The kitchen handles one order at a time, fast: take order, cook, serve, next. The accounting office asks different questions: "What did we sell most this quarter? Which dish loses money?" If the accountant walks into the kitchen during dinner rush and starts counting every plate, service slows down for everyone.</p><p>Your production database is the kitchen (<strong>OLTP</strong> — online transaction processing). Analytics is the accounting office (<strong>OLAP</strong> — online analytical processing). Data engineering is the job of <em>copying the receipts</em> from the kitchen to the office regularly and reliably, organising them so questions are fast to answer, and making sure the numbers are right.</p>' },
       oneLine: 'data engineering is building and running the pipelines that move data from where it is produced to where it is analysed — reliably, on schedule, in a shape that makes questions fast and answers trustworthy.',
-      what: '<p>The idea is older than the web. <strong>Bill Inmon</strong>’s <em>Building the Data Warehouse</em> (1992) argued for a central, integrated store for analysis; <strong>Ralph Kimball</strong>’s <em>The Data Warehouse Toolkit</em> (1996) gave the practical method still taught today: <strong>star schemas</strong> with fact and dimension tables. When web data outgrew single machines, Google published <strong>MapReduce</strong> (2004) and the open-source <strong>Hadoop</strong> (2006, at Yahoo) brought it to everyone; <strong>Spark</strong> later made distributed processing far faster and easier.</p><p>The modern toolset arrived in the 2010s: <strong>Airflow</strong>, started at Airbnb in 2014 and open-sourced in 2015, to schedule pipelines as code; <strong>dbt</strong> (2016) to write transformations as tested SQL models; <strong>ClickHouse</strong>, built at Yandex for web analytics and open-sourced in 2016, as a very fast columnar database. Today’s <strong>lakehouse</strong> stores open file formats (Parquet, Iceberg, Delta) on cheap object storage and queries them like a warehouse.</p><p><strong>Why it matters — a real headline.</strong> In October 2020, Public Health England reported that nearly <strong>16,000 positive COVID-19 cases</strong> had been left out of the UK’s daily figures. Part of the pipeline passed data through the old Excel <code>.xls</code> format, which holds at most 65,536 rows per sheet; rows beyond the limit were silently dropped, and contact tracing for those people was delayed. Nobody wrote a wrong formula — the pipeline itself was fragile. A wrong report leads to wrong decisions, and in that case to real harm.</p>',
+      what: '<p>The idea is older than the web. <strong>Bill Inmon</strong>’s <em>Building the Data Warehouse</em> (1992) argued for a central, integrated store for analysis; <strong>Ralph Kimball</strong>’s <em>The Data Warehouse Toolkit</em> (1996) gave the practical method still taught today: <strong>star schemas</strong> with fact and dimension tables. When web data outgrew single machines, Google published <strong>MapReduce</strong> (2004) and the open-source <strong>Hadoop</strong> (2006, at Yahoo) brought it to everyone; <strong>Spark</strong> later made distributed processing far faster and easier.</p><p>The modern toolset arrived in the 2010s: <strong>Airflow</strong>, started at Airbnb in October 2014 with open code from the first commit and officially announced in June 2015, to schedule pipelines as code; <strong>dbt</strong> (2016) to write transformations as tested SQL models; <strong>ClickHouse</strong>, built at Yandex for web analytics and open-sourced in 2016, as a very fast columnar database. Today’s <strong>lakehouse</strong> stores open file formats (Parquet, Iceberg, Delta) on cheap object storage and queries them like a warehouse.</p><p><strong>Why it matters — a real headline.</strong> In October 2020, Public Health England reported that <strong>15,841 positive COVID-19 cases</strong> were delayed because files exceeded the size the system could import. Press reports attributed the problem to the old Excel <code>.xls</code> format, which limits each sheet to 65,536 rows. Contact tracing was delayed too, which is why it matters to compare the number of records sent with the number received.</p>',
       neighbors: [
         { k: 'Backend development', v: 'Builds the kitchen (the app and its OLTP database). Data engineering builds the road from the kitchen to the office.' },
         { k: 'Data analyst / data scientist', v: 'Asks questions of the data. Data engineers make sure the data exists, is fresh and is correct.' },
@@ -45,13 +45,13 @@ export default {
         'Inmon 1992 and Kimball 1996 → MapReduce/Hadoop → Spark → Airflow, dbt, ClickHouse → lakehouse.',
         'The 2020 UK case shows a fragile pipeline can silently lose data — and wrong reports lead to wrong decisions.',
       ],
-      next: '"Start here" part 2 — the jobs this leads to, the path, and how to study with one dataset across the course.',
+      next: '"Start here" part 2 — the jobs this leads to, the path, and how to study with LabFlow before the learning analytics project.',
     },
     vi: {
       lead: 'Chào bạn. Bạn dựng được backend và viết được SQL. Rồi một ngày có người hỏi: "Tháng trước bao nhiêu học viên học xong một khoá, và họ bỏ dở ở đâu?" — và câu trả lời thật lòng là "em phải chạy một câu truy vấn nặng trên production và cầu cho không có gì sập". Khoá này dạy trả lời câu hỏi đó cho đàng hoàng. Chưa có lệnh nào: trước hết là ý tưởng, lịch sử, và vì sao nó quan trọng.',
       picture: { body: '<p>Một nhà hàng có <strong>nhà bếp</strong> và <strong>phòng kế toán</strong>. Nhà bếp xử lý từng đơn một, thật nhanh: nhận đơn, nấu, mang ra, đơn tiếp. Phòng kế toán hỏi những câu khác hẳn: "Quý này món nào bán chạy nhất? Món nào lỗ?" Nếu kế toán đi vào bếp giữa giờ cao điểm và bắt đầu đếm từng cái đĩa, cả nhà hàng phục vụ chậm lại.</p><p>Database production của bạn là nhà bếp (<strong>OLTP</strong> — xử lý giao dịch trực tuyến). Phân tích là phòng kế toán (<strong>OLAP</strong> — xử lý phân tích trực tuyến). Data engineering là công việc <em>chuyển hoá đơn</em> từ bếp sang phòng kế toán đều đặn và tin cậy, sắp xếp chúng để câu hỏi được trả lời nhanh, và bảo đảm con số là đúng.</p>' },
       oneLine: 'data engineering là dựng và vận hành các pipeline đưa dữ liệu từ nơi nó sinh ra tới nơi nó được phân tích — tin cậy, đúng lịch, ở hình dạng giúp câu hỏi chạy nhanh và câu trả lời đáng tin.',
-      what: '<p>Ý tưởng này có trước cả web. Cuốn <em>Building the Data Warehouse</em> (1992) của <strong>Bill Inmon</strong> đề xuất một kho tập trung, tích hợp để phân tích; cuốn <em>The Data Warehouse Toolkit</em> (1996) của <strong>Ralph Kimball</strong> đưa ra phương pháp thực hành vẫn được dạy tới hôm nay: <strong>star schema</strong> với bảng fact và bảng dimension. Khi dữ liệu web vượt quá một máy, Google công bố <strong>MapReduce</strong> (2004) và <strong>Hadoop</strong> mã nguồn mở (2006, ở Yahoo) đưa nó tới mọi người; sau đó <strong>Spark</strong> làm cho xử lý phân tán nhanh và dễ hơn nhiều.</p><p>Bộ công cụ hiện đại tới trong thập niên 2010: <strong>Airflow</strong>, bắt đầu ở Airbnb năm 2014 và mở mã năm 2015, để lên lịch pipeline bằng code; <strong>dbt</strong> (2016) để viết phép biến đổi thành model SQL có test; <strong>ClickHouse</strong>, dựng ở Yandex cho sản phẩm phân tích web và mở mã năm 2016, là database dạng cột rất nhanh. <strong>Lakehouse</strong> ngày nay lưu định dạng file mở (Parquet, Iceberg, Delta) trên object storage giá rẻ và truy vấn chúng như một kho dữ liệu.</p><p><strong>Vì sao quan trọng — một vụ lên báo thật.</strong> Tháng 10/2020, cơ quan Y tế Công cộng Anh (Public Health England) thông báo gần <strong>16.000 ca dương tính COVID-19</strong> đã bị bỏ sót khỏi số liệu hằng ngày. Một khâu trong pipeline chuyển dữ liệu qua định dạng Excel cũ <code>.xls</code>, vốn chỉ chứa tối đa 65.536 dòng mỗi sheet; các dòng vượt giới hạn bị cắt mà không báo lỗi, và việc truy vết người tiếp xúc với những ca đó bị chậm. Không ai viết sai công thức — chính pipeline mong manh. Báo cáo sai dẫn tới quyết định sai, và trong trường hợp này là hậu quả thật.</p>',
+      what: '<p>Ý tưởng này có trước cả web. Cuốn <em>Building the Data Warehouse</em> (1992) của <strong>Bill Inmon</strong> đề xuất một kho tập trung, tích hợp để phân tích; cuốn <em>The Data Warehouse Toolkit</em> (1996) của <strong>Ralph Kimball</strong> đưa ra phương pháp thực hành vẫn được dạy tới hôm nay: <strong>star schema</strong> với bảng fact và bảng dimension. Khi dữ liệu web vượt quá một máy, Google công bố <strong>MapReduce</strong> (2004) và <strong>Hadoop</strong> mã nguồn mở (2006, ở Yahoo) đưa nó tới mọi người; sau đó <strong>Spark</strong> làm cho xử lý phân tán nhanh và dễ hơn nhiều.</p><p>Bộ công cụ hiện đại tới trong thập niên 2010: <strong>Airflow</strong>, bắt đầu ở Airbnb tháng 10/2014, mở mã từ commit đầu tiên và được Airbnb công bố chính thức tháng 6/2015, để lên lịch pipeline bằng code; <strong>dbt</strong> (2016) để viết phép biến đổi thành model SQL có test; <strong>ClickHouse</strong>, dựng ở Yandex cho sản phẩm phân tích web và mở mã năm 2016, là database dạng cột rất nhanh. <strong>Lakehouse</strong> ngày nay lưu định dạng file mở (Parquet, Iceberg, Delta) trên object storage giá rẻ và truy vấn chúng như một kho dữ liệu.</p><p><strong>Vì sao quan trọng — một vụ lên báo thật.</strong> Tháng 10/2020, cơ quan Y tế Công cộng Anh (Public Health England) thông báo <strong>15.841 ca dương tính COVID-19</strong> bị báo cáo chậm vì tệp vượt kích thước tối đa hệ thống nạp được. Theo báo chí, nguyên nhân nằm ở định dạng Excel cũ <code>.xls</code> chỉ chứa tối đa 65.536 dòng mỗi trang tính. Việc truy vết người tiếp xúc cũng bị chậm, nên khi nhận tệp bạn cần đối chiếu số bản ghi đã nạp với số bên gửi báo.</p>',
       neighbors: [
         { k: 'Lập trình backend', v: 'Dựng nhà bếp (ứng dụng và database OLTP). Data engineering dựng con đường từ bếp tới phòng kế toán.' },
         { k: 'Data analyst / data scientist', v: 'Đặt câu hỏi cho dữ liệu. Data engineer bảo đảm dữ liệu có mặt, mới và đúng.' },
@@ -84,11 +84,11 @@ export default {
         'Inmon 1992 và Kimball 1996 → MapReduce/Hadoop → Spark → Airflow, dbt, ClickHouse → lakehouse.',
         'Vụ ở Anh năm 2020 cho thấy pipeline mong manh có thể âm thầm làm mất dữ liệu — và báo cáo sai dẫn tới quyết định sai.',
       ],
-      next: '"Bắt đầu tại đây" phần 2 — nghề nghiệp, lộ trình, và cách học với một bộ dữ liệu xuyên suốt cả khoá.',
+      next: '"Bắt đầu tại đây" phần 2 — nghề nghiệp, lộ trình, và cách học với LabFlow trước khi làm dự án phân tích học tập.',
     },
   },
   'dataeng-0-9-bat-dau-hoc-xong': {
-    description: 'Học xong làm được gì (data engineer, analytics engineer, backend làm dữ liệu), trả lời câu hỏi kinh doanh của chính sản phẩm mình, khi nào chưa cần cả nền tảng dữ liệu, lộ trình postgresql + python → khoá này → machine-learning, và cách học với một bộ dữ liệu xuyên suốt.',
+    description: 'Học xong làm được gì (data engineer, analytics engineer, backend làm dữ liệu), trả lời câu hỏi kinh doanh của chính sản phẩm mình, khi nào chưa cần cả nền tảng dữ liệu, lộ trình postgresql + python → khoá này → machine-learning, và cách học với LabFlow và dữ liệu học tập giả lập.',
     en: {
       lead: 'Part 1 explained what data engineering is. This part is about you: what goes wrong in a product without it, when you do not need it yet, which jobs it leads to, and how to study it so it sticks.',
       withoutIt: [
@@ -100,15 +100,15 @@ export default {
       prereq: [
         { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Solid SQL: JOIN, GROUP BY and window functions are used in every chapter.' },
         { href: '/courses/python', title: 'Python for Backend & AI', why: 'Basic Python for ingestion scripts and orchestration code.' },
-        { href: '/courses/docker', title: 'Docker', why: 'The whole lab (PostgreSQL, ClickHouse, dbt, Airflow/Dagster, Metabase) runs in Docker Compose.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Docker is only needed for the full lab. The light setup uses Python and DuckDB.' },
         { href: '/courses/kafka', title: 'Apache Kafka', why: 'Optional: helpful before the streaming chapters (3 and 10).' },
       ],
       jobs: '<p>This course leads to <strong>data engineer</strong> (pipelines and platforms), <strong>analytics engineer</strong> (clean, tested models in dbt that analysts query) and the very common <strong>backend developer who also owns data</strong> — in small companies one person does both. The most practical skill is being able to answer business questions about <em>your own product</em>: retention, funnels, which feature is used. Interviews ask you to design a star schema for a scenario, write window-function SQL, explain ETL vs ELT and batch vs streaming, and sketch a pipeline in a system-design round.</p>',
       roadmap: true,
       studyPlan: [
         'Path: PostgreSQL + Python → this course → (optional) Machine Learning, or Apache Spark & Lakehouse for data beyond one machine.',
-        'One dataset all the way: the course uses learning data shaped like cuongthai.com’s (courses, lessons, progress, quizzes, payments). Each chapter adds a layer to the same platform.',
-        'Run everything in the Docker lab; break things on purpose (rename a column, stop a container) and watch how the pipeline reacts.',
+        'Chapters 0 through 11 use LabFlow’s rooms, users, bookings and events. Chapter 12 switches to simulated learning data modelled on cuongthai.com for the capstone.',
+        'Try renaming a column in a copy of the booking file and see which report fails. With the full lab you can also stop a container and watch what happens.',
         'For every model you build, write down the business question it answers. A table nobody asks about is a cost, not an asset.',
       ],
       related: [
@@ -128,9 +128,9 @@ export default {
       summary: [
         'Without data engineering: reports slow production, metrics disagree, and pipelines fail silently.',
         'Small data does not need the full stack; the platform pays off when reporting hurts production or many sources must be combined.',
-        'Learn PostgreSQL, Python and Docker first; study with one dataset that grows through every chapter.',
+        'Learn PostgreSQL, Python and Docker first; study with LabFlow before switching to simulated learning data.',
       ],
-      next: 'Lesson 0.1 — the lab: PostgreSQL, ClickHouse, DuckDB, dbt, Dagster/Airflow and Metabase in Docker.',
+      next: 'Lesson 0.1 — the lab: Python and DuckDB, with optional Docker services.',
     },
     vi: {
       lead: 'Phần 1 giải thích data engineering là gì. Phần này nói về bạn: một sản phẩm thiếu nó thì hỏng gì, khi nào chưa cần, nó dẫn tới nghề nào, và học thế nào cho nhớ lâu.',
@@ -143,15 +143,15 @@ export default {
       prereq: [
         { href: '/courses/postgresql', title: 'PostgreSQL', why: 'SQL vững: JOIN, GROUP BY và window function dùng ở mọi chương.' },
         { href: '/courses/python', title: 'Python for Backend & AI', why: 'Python cơ bản cho script nạp dữ liệu và code điều phối.' },
-        { href: '/courses/docker', title: 'Docker', why: 'Toàn bộ lab (PostgreSQL, ClickHouse, dbt, Airflow/Dagster, Metabase) chạy bằng Docker Compose.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Docker chỉ cần cho mức đầy đủ. Mức nhẹ chạy bằng Python và DuckDB.' },
         { href: '/courses/kafka', title: 'Apache Kafka', why: 'Không bắt buộc: có ích trước các chương streaming (3 và 10).' },
       ],
       jobs: '<p>Khoá này dẫn tới <strong>data engineer</strong> (pipeline và nền tảng), <strong>analytics engineer</strong> (model sạch, có test bằng dbt cho analyst truy vấn) và vị trí rất phổ biến <strong>lập trình viên backend kiêm luôn dữ liệu</strong> — ở công ty nhỏ, một người làm cả hai. Kỹ năng thực tế nhất là trả lời được câu hỏi kinh doanh về <em>chính sản phẩm của mình</em>: giữ chân người dùng, phễu chuyển đổi, tính năng nào được dùng. Phỏng vấn thường bắt bạn thiết kế star schema cho một tình huống, viết SQL có window function, giải thích ETL khác ELT và batch khác streaming, và phác một pipeline trong vòng System Design.</p>',
       roadmap: true,
       studyPlan: [
         'Lộ trình: PostgreSQL + Python → khoá này → (tuỳ chọn) Machine Learning, hoặc Apache Spark & Lakehouse cho dữ liệu vượt quá một máy.',
-        'Một bộ dữ liệu xuyên suốt: khoá dùng dữ liệu học tập có hình dạng giống cuongthai.com (khoá học, bài học, tiến độ, quiz, thanh toán). Mỗi chương thêm một tầng vào cùng một nền tảng.',
-        'Chạy mọi thứ trong lab Docker; cố ý làm hỏng (đổi tên một cột, tắt một container) và xem pipeline phản ứng thế nào.',
+        'Chương 0 đến 11 dùng bộ LabFlow gồm phòng, người dùng, lượt đặt và sự kiện. Dự án chương 12 chuyển sang dữ liệu học tập giả lập có hình dạng giống cuongthai.com.',
+        'Bạn thử đổi tên một cột trong bản sao tệp đặt phòng rồi xem báo cáo nào gặp lỗi. Với mức đầy đủ, bạn còn có thể thử dừng một container.',
         'Với mỗi model bạn dựng, ghi lại câu hỏi kinh doanh nó trả lời. Một bảng không ai hỏi tới là chi phí, không phải tài sản.',
       ],
       related: [
@@ -171,9 +171,9 @@ export default {
       summary: [
         'Thiếu data engineering: báo cáo làm chậm production, các chỉ số vênh nhau, và pipeline hỏng âm thầm.',
         'Dữ liệu nhỏ chưa cần cả bộ công cụ; nền tảng đáng tiền khi báo cáo làm đau production hoặc phải gộp nhiều nguồn.',
-        'Học trước PostgreSQL, Python và Docker; học với một bộ dữ liệu lớn dần qua từng chương.',
+        'Học trước PostgreSQL, Python và Docker; học với LabFlow rồi chuyển sang dữ liệu học tập giả lập.',
       ],
-      next: 'Bài 0.1 — phòng lab: PostgreSQL, ClickHouse, DuckDB, dbt, Dagster/Airflow và Metabase bằng Docker.',
+      next: 'Bài 0.1 — phòng lab: Python và DuckDB, thêm dịch vụ Docker nếu cần.',
     },
   },
 };

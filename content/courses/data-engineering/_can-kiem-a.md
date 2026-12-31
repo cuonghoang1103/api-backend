@@ -1,0 +1,33 @@
+# Data Engineering · Nhóm A
+
+Các phần có kết quả mẫu đã được chạy trên LabFlow. Những phần dưới đây cần đối chiếu khi duyệt. Danh sách trang chỉ để người duyệt tra cứu, chưa mở mạng.
+
+| Bài | Câu hoặc đoạn cần kiểm | Việc cần kiểm | Trang chính thức |
+| --- | --- | --- | --- |
+| 0.1 | “Bạn dành khoảng 8 GB cho Docker” | 4 GB và 16 GB là mức dự trù cho máy học. Thử lại giới hạn RAM, thời gian khởi động và số dịch vụ có thể chạy đồng thời trên máy đại diện. | https://docs.docker.com/desktop/settings-and-maintenance/settings/ |
+| 0.1 | “Bạn lưu đoạn này thành compose.yaml” | Đọc hiểu, chưa chạy. Kiểm tra các thẻ image, biến khởi tạo, đường dẫn volume, kết nối nội bộ Metabase đến PostgreSQL và khả năng dùng ClickHouse ở bản hiện hành. Đã ghim Metabase v0.66.4, bỏ dịch vụ kho đối tượng đã lưu trữ, giới hạn RAM và chỉ mở ba cổng trên loopback. | https://hub.docker.com/_/postgres · https://hub.docker.com/r/clickhouse/clickhouse-server · https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker |
+| 0.1 | “Các lệnh cài đặt và Compose dưới đây” | Đọc hiểu, chưa chạy phần cài gói. Kiểm phiên bản Python tương thích, tệp constraints của Airflow, cách khởi tạo Dagster và phiên bản adapter dbt. Lab dùng Python trực tiếp cho công cụ điều phối. | https://airflow.apache.org/docs/apache-airflow/stable/installation/installing-from-pypi.html · https://docs.dagster.io/ · https://docs.getdbt.com/docs/core/connect-data-platform/duckdb-setup |
+| 0.2 | “Truy vấn đọc vẫn giữ khoá bảng” | Kiểm quan hệ giữa khoá đọc, lệnh đổi cấu trúc và hàng đợi trên phiên bản PostgreSQL dùng để quay. | https://www.postgresql.org/docs/current/explicit-locking.html |
+| 1.2 | “Đoạn PostgreSQL thuộc phần đọc hiểu, chưa chạy” | DuckDB đã chạy phép nhân 50 triệu dòng. Đã đổi bảng thử sang UNLOGGED và thêm ANALYZE để tránh bất lợi do bảng tạm không quét song song. Chạy thêm biến thể psql trên máy đủ RAM và đĩa. Đo riêng phần tổng hợp, ghi điều kiện bộ đệm và số luồng của từng máy. | https://www.postgresql.org/docs/current/app-psql.html · https://www.postgresql.org/docs/current/using-explain.html |
+| 1.3 | “Yêu cầu nhóm 2.048 dòng” | Kết quả lấy từ DuckDB trong lab. Khi đổi bản, kiểm kích thước nhóm thực tế, tên trường thống kê và cách hiển thị cận trong parquet_metadata. | https://duckdb.org/docs/stable/data/parquet/metadata.html |
+| 1.4 | “Ví dụ từ xa sau đây thuộc phần đọc hiểu, chưa chạy” | Đọc hiểu, chưa chạy. Xác minh cấu hình httpfs, secret kiểu r2 cho r2:// và cách cấp quyền ngoài SQL. | https://duckdb.org/docs/stable/core_extensions/httpfs/s3api.html · https://developers.cloudflare.com/r2/api/s3/api/ |
+| 2.3 | “Ví dụ này dùng cú pháp SQL cũ” | Đã chạy snapshot bằng dbt và DuckDB. Kiểm cú pháp snapshot SQL, cấu hình target_schema và giá trị dbt_valid_to khi đổi phiên bản. | https://docs.getdbt.com/docs/build/snapshots |
+| 2.4 | “Với thu thập trên trình duyệt bằng GA4 hoặc Umami” | Đọc hiểu, chưa chạy công cụ web. Kiểm cách đặt tên và giới hạn thuộc tính khi chuyển kế hoạch sang công cụ cụ thể. | https://developers.google.com/analytics/devguides/collection/ga4/events · https://umami.is/docs |
+| 3.2 | “Công cụ kết nối như Airbyte” | Đọc hiểu, chưa chạy Airbyte hay dlt. Kiểm khả năng đọc tăng dần và xử lý xoá của từng bộ kết nối, tránh suy rộng từ một nguồn. | https://docs.airbyte.com/ · https://dlthub.com/docs/general-usage/incremental-loading |
+| 3.3 | “Cấu hình sau thuộc phần đọc hiểu, chưa chạy với máy chủ” | Kiểm quyền PostgreSQL, cấu hình publication, slot, chế độ snapshot, cấu trúc bản ghi xoá và cách theo dõi WAL theo phiên bản Debezium. Mô phỏng cục bộ chỉ dùng vị trí nguyên. | https://debezium.io/documentation/reference/stable/connectors/postgresql.html · https://www.postgresql.org/docs/current/logicaldecoding-explanation.html |
+| 3.4 | “Các cách tích hợp trên thuộc phần đọc hiểu, chưa chạy” | Đã chạy ClickHouse local với MergeTree và DuckDB. Kiểm hỗ trợ Kafka engine, ClickPipes và hành vi ghi lại khi consumer gặp lỗi trên hệ thật. | https://clickhouse.com/docs/engines/table-engines/integrations/kafka · https://clickhouse.com/docs/integrations/clickpipes/kafka · https://kafka.apache.org/documentation/ |
+| 3.5 | “Các lần gọi Search Console và cổng thanh toán thuộc phần đọc hiểu, chưa chạy” | Kiểm quy tắc phân trang, dữ liệu có thể thiếu, giới hạn yêu cầu và khoảng thời gian dữ liệu còn được điều chỉnh. Đối chiếu riêng quy ước hoàn tiền của nhà cung cấp được chọn. | https://developers.google.com/webmaster-tools/v1/searchanalytics/query · https://developers.google.com/webmaster-tools/limits · https://docs.stripe.com/api/pagination · https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data |
+
+## Đối chiếu vòng 2
+
+Theo danh sách người duyệt cung cấp ngày 31/12/2026, hai bài mở đầu đã sửa phạm vi LabFlow, cách chạy lab, mốc công bố Airflow và số ca báo cáo chậm. Chi tiết về Excel được ghi rõ là theo báo chí. Bài 8.1 thuộc nhóm khác nên cần đối chiếu cùng câu chuyện khi duyệt. https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases · https://airflow.apache.org/docs/apache-airflow/stable/project.html
+
+Các thay đổi về Python 3.12 hoặc 3.13, ràng buộc Airflow 3.4.1 và giới hạn bộ nhớ ở 0.1 mới được kiểm trên văn bản. Chưa thử cài gói hoặc khởi động container. https://pypi.org/project/dagster/ · https://pypi.org/project/apache-airflow/ · https://clickhouse.com/docs/operations/tips
+
+Bài 0.2 bổ sung thời gian chờ khi bản sao áp dụng nhật ký và giới hạn truy vấn cho tài khoản báo cáo. Bài 1.2 cần kiểm kế hoạch quét thực tế trên PostgreSQL. https://www.postgresql.org/docs/current/runtime-config-replication.html · https://www.postgresql.org/docs/current/runtime-config-client.html · https://www.postgresql.org/docs/current/parallel-safety.html
+
+Bài 1.3 và 1.4 bổ sung khuyến nghị về nhóm dòng, giới hạn tương thích tệp DuckDB 2.0 và chế độ Quack. Kiểm lại khi nâng phiên bản. https://duckdb.org/docs/2.0/guides/performance/file_formats · https://duckdb.org/docs/2.0/internals/storage.html · https://duckdb.org/2026/10/21/announcing-duckdb-200
+
+Bài 2.3 giữ cú pháp SQL cũ đã chạy, bổ sung cách xử lý dòng bị xoá. Bài 3.3 và 3.4 bổ sung cách theo dõi WAL và đường nạp trực tiếp từ PostgreSQL. Các cấu hình máy chủ thuộc phần đọc hiểu, chưa chạy. https://docs.getdbt.com/reference/resource-configs/hard-deletes · https://clickhouse.com/docs/integrations/clickpipes/postgres · https://github.com/PeerDB-io/peerdb
+
+Cách đếm từ dùng phần HTML đã dựng, bỏ khối mã, đầu ra, mã nội tuyến và thẻ HTML. Các bài dùng chung tệp sql.py ở 0.1. Những phép thử dùng máy chủ hoặc dịch vụ bên ngoài được đánh dấu ngay tại đoạn liên quan.

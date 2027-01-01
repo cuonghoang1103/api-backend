@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Archive, CalendarDays, Check, GitBranch, Pencil, ChevronDown } from 'lucide-react'
+import { Archive, BookOpen, CalendarDays, Check, GitBranch, Pencil, ChevronDown } from 'lucide-react'
 import { api, s, Hop, LuaChon, Tai, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { hienNgay, loai } from './tinh'
 import type { LienKet, Viec, KetQuaCat } from './types'
@@ -57,7 +57,14 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
       <button className={s.primary} disabled={pending}>{v?t('Lưu','Save'):t('Thêm','Add')}</button>
     </div>
     {v && chu(v.title).length>70 && <p>{chu(v.title)}</p>}
-    {!more ? <button type="button" className={s.text} onClick={()=>setMore(true)}><ChevronDown/>{t('Ngày, hạn, lặp, mục tiêu, bài học và nhắc việc','Dates, repeat, goal, lessons and reminders')}</button>:
+    {(link || (link===undefined && v?.linkUrl)) && <div className={s.between}>
+      {chu(link?.linkLabel||v?.linkLabel)||v?.linkUrl}<button type="button" onClick={()=>setLink(null)}>{t('Bỏ liên kết','Unlink')}</button></div>}
+    {search?<BaiHoc chon={b=>{
+      if(ten.current && !ten.current.value.trim())ten.current.value=chu(b.linkLabel).slice(0,500)
+      setLink(b)
+      setSearch(false)
+    }}/>:<button type="button" className={s.text} onClick={()=>setSearch(true)}><BookOpen/>{t('Học một bài trên web','Study a lesson here')}</button>}
+    {!more ? <button type="button" className={s.text} onClick={()=>setMore(true)}><ChevronDown/>{t('Ngày, hạn, lặp, mục tiêu và nhắc việc','Dates, repeat, goal and reminders')}</button>:
     <>
       <div className={s.pair}>
         <label>{t('Ngày làm','Date')}<input type="date" name="date" required defaultValue={v?.date||h.ngay}/></label>
@@ -78,13 +85,6 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
       <Tai q={goals}/>
       <label>{t('Nhóm','Category')}<select name="category" defaultValue={v?.category||''}><option value="">—</option><LuaChon ds={loai(t)}/></select></label>
       <label>{t('Ghi chú','Notes')}<textarea name="note" maxLength={5000} defaultValue={v?.note||''}/></label>
-      {(link || (link===undefined && v?.linkUrl)) && <div className={s.between}>
-        {chu(link?.linkLabel||v?.linkLabel)||v?.linkUrl}<button type="button" onClick={()=>setLink(null)}>{t('Bỏ liên kết','Unlink')}</button></div>}
-      {search?<BaiHoc chon={b=>{
-        if(ten.current && !ten.current.value.trim())ten.current.value=chu(b.linkLabel).slice(0,500)
-        setLink(b)
-        setSearch(false)
-      }}/>:<button type="button" className={s.secondary} onClick={()=>setSearch(true)}>{t('Chọn bài học gợi ý','Link a lesson')}</button>}
       {v && <button type="button" disabled={pending} onClick={()=>run(async()=>{await api('DELETE /viec/:id',{id:v.id});close()})}><Archive/>{t('Cất việc','Archive task')}</button>}
     </>}
     {loi}

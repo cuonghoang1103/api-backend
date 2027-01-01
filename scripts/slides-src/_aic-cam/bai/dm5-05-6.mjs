@@ -1,0 +1,21 @@
+export const title = "Sequence & State Diagrams for Core Flows (PlantUML as Code)";
+export const pages = [
+  ["cover", "Draw who calls whom and what may change", "Follow an order from its first request to a reply and spot an impossible state change."],
+  ["split", "Timing and permission answer different questions", "An action can arrive in order and still be forbidden.", "Air traffic conversation", "Lift door lock", "Who speaks first?/Is the lift stopped?", "Who replies?/May the doors open?", "Sequence diagram/State diagram"],
+  ["memo", "Fast actions can expose a missing check", "A review should ask what happens when events arrive close together.", "Therac-25 lesson", "What if a second edit arrives before the first finishes?", "Design review", "Show the condition that blocks unsafe changes."],
+  ["checklist", "A readable sequence needs more than arrows", "The code and the diagram should tell the same story.", "PlantUML review", "*Match real class and method names", "*Show validation and transaction limits", "Add alternative paths", "Explain the design below the figure"],
+  ["sequence", "The controller passes a checked order to the service", "The first arrow starts after identity and input checks.", "1", "OrderCtrl/OrderService/PostgreSQL", "0/1/Validated order", "1/2/Reserve stock", "2/1/One row updated", "1/0/Order after commit"],
+  ["sequence", "The service asks the database to reserve stock", "The stock update succeeds only if enough items remain.", "2", "OrderCtrl/OrderService/PostgreSQL", "0/1/Validated order", "1/2/Reserve stock", "2/1/One row updated", "1/0/Order after commit"],
+  ["sequence", "The dashed reply carries the number of changed rows", "One changed row lets this item proceed.", "3", "OrderCtrl/OrderService/PostgreSQL", "0/1/Validated order", "1/2/Reserve stock", "2/1/One row updated", "1/0/Order after commit"],
+  ["sequence", "Return the order after its writes succeed", "A successful reply follows the commit for the new order.", "4", "OrderCtrl/OrderService/PostgreSQL", "0/1/Validated order", "1/2/Reserve stock", "2/1/One row updated", "1/0/Order after commit"],
+  ["sheet", "Draw the branches that change the reply", "An earlier success and a new order have different outcomes.", "Branch/Action/HTTP", "Known request/Return existing/200", "New order/Commit/*201", "Missing stock/Roll back/409"],
+  ["states", "A paid order must pass through shipping", "The red shortcut skips the shipping step and must be refused.", "Paid/Shipped/Delivered", "Ship/Deliver", "Blocked shortcut"],
+  ["ticket", "A transition needs a caller and a guard", "A guard is a condition that must hold before the change.", "Order state row", "Example", "Paid to shipped", "Caller/Seller for this shop", "Guard/Tracking code present", "Effect/Save tracking and audit"],
+  ["source", "Keep allowed moves beside the status values", "An absent target means the move is forbidden.", "OrderStatus · Allowed targets excerpt", "2", "AWAITING_PAYMENT, Set.of(PAID, CANCELLED),\nPAID, Set.of(SHIPPED, CANCELLED),\nSHIPPED, Set.of(DELIVERED)"],
+  ["guess", "Can a repair go straight to closed?", "A ticket is still in progress. Which response respects the review rule?", "Close it on request", "Hide the button only", "Require repair and separate verification"],
+  ["states", "C requires a separate verification", "Hiding a button cannot enforce the repair sequence on the server.", "In progress/Fixed/Verified", "Repair/Review", "No skipped review"],
+  ["chat", "Background work needs a sequence too", "A timer can start work even when nobody opens a page.", "C3/Who starts the no-show check?", "C5/The timer does.", "C3/What if it runs twice?", "C5/Show the second outcome."],
+  ["interview", "Why keep both diagrams for the same feature?", "The sequence shows callers and failure replies.", "The state diagram rules out impossible moves.", "A screen flow shows everything."],
+  ["practice", "Draw one call and one forbidden move", "Choose a booking or approval path.", "Add a failure reply and a transaction note.", "Ask a teammate to challenge a transition."],
+  ["recap", "A diagram should explain a decision you can test", "Read calls from top to bottom.", "Follow replies back to callers.", "Label each allowed transition.", "Reject shortcuts on the server."]
+];

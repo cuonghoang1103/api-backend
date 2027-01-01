@@ -1,0 +1,21 @@
+export const title = "Modular Monolith Done Right: 5 Boundary Rules, ArchUnit & Bridge to Microservices";
+export const pages = [
+  ["cover", "A module needs a front door", "Learn how to share room information with a booking feature while keeping private records inside their owner."],
+  ["memo", "Use the hallway to visit a neighbor", "A shared building still needs private rooms.", "Apartment note", "We share a hallway. May I enter through your wall?", "Neighbor", "Please use the front door."],
+  ["edit", "Group files by the work they serve", "A feature folder keeps related changes close together.", "Put every service in one shared folder.", "Keep booking code under reservation.", "Which files change together?"],
+  ["tree", "Expose only what other modules may use", "The public folder tells callers where to start.", "vn.labflow.reservation", "1*api/", "2ReservationFacade.java", "2ReservationSummaryDto.java", "1internal/", "2ReservationRepository.java", "2ReservationEntity.java"],
+  ["form", "Name the caller before choosing a dependency", "Booking needs an answer about a room.", "1", "Boundary review · Room lookup", "Caller/Reservation", "Public entry/CatalogFacade", "Return value/LabInfo", "Private detail/CatalogRepository"],
+  ["form", "Ask the catalog through its public entry", "A facade hides the work behind a small interface.", "2", "Boundary review · Room lookup", "Caller/Reservation", "Public entry/CatalogFacade", "Return value/LabInfo", "Private detail/CatalogRepository"],
+  ["form", "Return a small answer the caller can keep", "LabInfo carries the agreed fields without exposing storage.", "3", "Boundary review · Room lookup", "Caller/Reservation", "Public entry/CatalogFacade", "Return value/LabInfo", "Private detail/CatalogRepository"],
+  ["form", "The repository stays inside the catalog", "A caller can use the answer without touching the table.", "4", "Boundary review · Room lookup", "Caller/Reservation", "Public entry/CatalogFacade", "Return value/LabInfo", "Private detail/CatalogRepository"],
+  ["timeline", "Publish a cancellation without calling every listener", "An event tells interested modules what just happened.", "Cancellation path", "Booking/Save change", "Event/Booking cancelled", "Waitlist/React to event"],
+  ["sheet", "Each module owns its writes and schema changes", "A short transaction keeps a failure local.", "Work/Owner/Boundary", "Room update/Catalog/Own tables", "Cancellation/Booking/*Short transaction", "Mail delivery/Notification/After commit"],
+  ["source", "Make a forbidden import fail a test", "ArchUnit checks dependencies in the compiled classes.", "ArchUnit · Test excerpt", "3,4", "noClasses().that()\n  .resideInAPackage(\"..booking..\")\n  .should().dependOnClassesThat()\n  .resideInAPackage(\"..catalog.internal..\");"],
+  ["source", "Check for a path that leads back to its start", "A cycle makes modules harder to change in isolation.", "ArchUnit · Cycle rule", "3", "slices()\n  .matching(\"com.example.app.(*)..\")\n  .should().beFreeOfCycles();"],
+  ["guess", "What should a report receive about a user?", "The report needs a display name. Which response keeps the boundary?", "The whole user entity", "A small approved DTO", "A direct repository reference"],
+  ["memo", "B limits the reply to approved fields", "A whole entity may expose private account details.", "Report review", "Only the display name is needed.", "C5", "Keep failed login counts private."],
+  ["chat", "A shared folder needs its own rules", "Technical helpers belong together while business data keeps an owner.", "Developer/Can User live in common?", "Reviewer/Which module owns user rules?", "Developer/The user module.", "Reviewer/Keep shared error codes here."],
+  ["interview", "How would you split a module later?", "Callers already use one public interface.", "We could replace the local call with a remote client.", "Move the folder and everything will work."],
+  ["practice", "Draw a small ownership map in CT Work", "Choose two modules and list their tables.", "Label public calls and events.", "Plan an automated check for cycles."],
+  ["recap", "A clear boundary survives the next change", "Group code by feature.", "Share narrow public replies.", "Let owners change their tables.", "Test imports and cycles."]
+];

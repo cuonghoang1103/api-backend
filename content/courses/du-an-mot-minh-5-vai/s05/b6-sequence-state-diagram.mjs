@@ -47,12 +47,12 @@ ${cl('danger', `<p><strong>${t('Real-world engineering disaster — Therac-25 Ra
 <pre><code>${t(`  Buyer      React(Cart)   JwtFilter   OrderCtrl   OrderService(@Tx)   PostgreSQL   Audit/Outbox
     |            |            |           |               |                 |            |
     |--Pay------&gt;|--POST +Key-&gt;|--verify--&gt;|--@Valid------&gt;|                 |            |
-    |            |            |  JWT      |               |--findByKey-----&gt;|            |
-    |            |            |           |               |  [ALT 1: Key already exists]
+    |            |            |  JWT      |               |--claimKey -----&gt;|            |
+    |            |            |           |               |  [ALT 1: Same buyer, same content, completed]
     |            |            |           |&lt;--200 OK------|  (return existing order)
     |            |            |           |               |  [ALT 2: New checkout]
-    |            |            |           |               |--UPDATE sku_inventory SET qty=qty-?
-    |            |            |           |               |  WHERE sku_id=? AND qty &gt;= ?--&gt;|
+    |            |            |           |               |--UPDATE sku_inventory SET available_qty=available_qty-?
+    |            |            |           |               |  WHERE sku_id=? AND available_qty &gt;= ?--&gt;|
     |            |            |           |               |  [ALT 2a: All SKUs reserved]
     |            |            |           |               |&lt;---1 row OK-----|            |
     |            |            |           |               |--INSERT order + Audit + Outbox-&gt;|
@@ -62,12 +62,12 @@ ${cl('danger', `<p><strong>${t('Real-world engineering disaster — Therac-25 Ra
     |&lt;--409 OOS-&lt;|----409 OUT_OF_STOCK+&lt;---throw------|                 |            |`, `  Người mua  React(Cart)   JwtFilter   OrderCtrl   OrderService(@Tx)   PostgreSQL   Audit/Outbox
     |            |            |           |               |                 |            |
     |--Đặt đơn--&gt;|--POST +Key-&gt;|--kiểm---&gt;|--@Valid------&gt;|                 |            |
-    |            |            |  JWT      |               |--findByKey-----&gt;|            |
-    |            |            |           |               |  [ALT 1: Key đã tồn tại]
+    |            |            |  JWT      |               |--claimKey -----&gt;|            |
+    |            |            |           |               |  [ALT 1: Cùng người mua, cùng nội dung, đã xong]
     |            |            |           |&lt;--200 OK------|  (trả lại đơn cũ, không tạo trùng)
     |            |            |           |               |  [ALT 2: Yêu cầu đặt mới]
-    |            |            |           |               |--UPDATE sku_inventory SET qty=qty-?
-    |            |            |           |               |  WHERE sku_id=? AND qty &gt;= ?--&gt;|
+    |            |            |           |               |--UPDATE sku_inventory SET available_qty=available_qty-?
+    |            |            |           |               |  WHERE sku_id=? AND available_qty &gt;= ?--&gt;|
     |            |            |           |               |  [ALT 2a: Đủ tồn kho]
     |            |            |           |               |&lt;---OK (1 dòng)--|            |
     |            |            |           |               |--INSERT order + Audit + Outbox-&gt;|
@@ -78,6 +78,7 @@ ${cl('danger', `<p><strong>${t('Real-world engineering disaster — Therac-25 Ra
 
 <p>${t('<strong>LabFlow AI Skeleton + Hint (for you to draw in PlantUML in Lab 5.8 — <code>seq-uc12-create-reservation.puml</code>):</strong> Cross-check ', '<strong>Khung trống + Gợi ý cho LabFlow AI (bạn tự viết bằng PlantUML ở Lab 5.8 — <code>seq-uc12-create-reservation.puml</code>):</strong> Đối chiếu ')}${lf(t('LabFlow AI — Anti-Double-Booking &amp; Request Flow', 'LabFlow AI — Chống đặt trùng &amp; Luồng request'))}${t(' and build ≤ 10 lifelines (<code>Student</code>, <code>React(S22)</code>, <code>JwtFilter</code>, <code>ReservationController</code>, <code>ReservationService</code>, <code>PolicyValidator</code>, <code>ReservationRepository</code>, <code>PostgreSQL</code>, <code>Audit/Outbox</code>) covering 3 branches: idempotent replay (<code>200</code>), valid insert + Audit/Outbox commit (<code>201</code>), and exclusion violation (<code>SQLSTATE 23P01 → rollback → 409 SM-12</code>).', ' và dựng ≤ 10 lifeline (<code>Student</code>, <code>React(S22)</code>, <code>JwtFilter</code>, <code>ReservationController</code>, <code>ReservationService</code>, <code>PolicyValidator</code>, <code>ReservationRepository</code>, <code>PostgreSQL</code>, <code>Audit/Outbox</code>) với đủ 3 nhánh: lặp idempotent (<code>200</code>), chèn hợp lệ + ghi Audit/Outbox rồi commit (<code>201</code>), và trùng lịch (<code>SQLSTATE 23P01 → rollback → 409 SM-12</code>).')}</p>
 
+<p>${t("The simple order model below skips seller confirmation. For a key still in progress, ask the buyer to retry later. A different payload under the same key gets 409.", "Mẫu đơn hàng đơn giản dưới đây bỏ qua bước người bán xác nhận. Nếu khoá đang được xử lý, báo người mua thử lại sau. Cùng khoá mà đổi nội dung thì trả 409.")}</p>
 <p>${t('Second, lock every entity\'s lifecycle in a <strong>State Transition Matrix</strong> (every transition NOT listed MUST throw <code>InvalidStateTransitionException → HTTP 409</code> inside your domain entity!). Here is a <strong>complete E-commerce <code>Order</code> example</strong>:', 'Thứ hai, khoá cứng vòng đời mọi thực thể bằng <strong>Ma trận Chuyển trạng thái</strong> (mọi bước chuyển KHÔNG có tên trong bảng PHẢI ném <code>InvalidStateTransitionException → HTTP 409</code> ngay trong entity miền!). Dưới đây là <strong>ví dụ đầy đủ cho thực thể <code>Order</code> trên sàn TMĐT</strong>:')}</p>
 
 ${bang(
@@ -105,6 +106,8 @@ ${bang(
 <p>${t('<strong>Clean Java Domain Pattern (E-commerce <code>OrderStatus</code> example, ≤ 20 lines — matches the matrix above 100%):</strong> Put transition guards directly on your Entity/Enum so no service or controller can ever sneak around the state machine:', '<strong>Mẫu Java gọn sạch trong Entity (ví dụ <code>OrderStatus</code> sàn TMĐT, ≤ 20 dòng — khớp 100% ma trận ở trên):</strong> Đặt chốt canh chuyển trạng thái ngay trong Entity/Enum để không service hay controller nào đi vòng qua máy trạng thái được:')}</p>
 
 ${js(`// Illustrative Enum state-machine guard (E-commerce example, <= 20 lines)
+import java.util.Map;
+import java.util.Set;
 public enum OrderStatus {
   AWAITING_PAYMENT, PAID, SHIPPED, DELIVERED, CANCELLED;
 

@@ -22,8 +22,8 @@ const L77 = (en) => {
 <h3>${t('Pre-flight prerequisites &amp; realistic time plan', 'Điều kiện tiên quyết &amp; lịch thời gian thực tế')}</h3>
 <ul>
 <li>${t('<strong>Prerequisites:</strong> Chapter 6 Lab (', '<strong>Điều kiện trước:</strong> Bài Lab Chương 6 (')}${dm('dm5-6-lab', t('6.6 — Engineering Foundation', '6.6 — Nền kỹ thuật'))}${t(') passed ≥ 8/10: protected <code>main</code> (no admin bypass), working Docker Compose + Flyway + idempotent <code>dev-seed.sql</code>, green Minimal CI, and CT Work <strong>LF #2</strong> connected to GitHub with colour-coded browser profiles for hats C1–C5.', ') đạt ≥ 8/10: nhánh <code>main</code> đã khoá (cấm admin vượt), Docker Compose + Flyway + <code>dev-seed.sql</code> idempotent chạy sạch, CI tối thiểu xanh, và CT Work <strong>LF #2</strong> đã nối GitHub với đủ profile trình duyệt theo màu vai C1–C5.')}</li>
-<li>${t('<strong>Required Mode — Real first coding sprint (≥ 5 days, ~10–14 hours total):</strong> This lab MUST run alongside your first coding sprint across at least 5 working days so you have genuine multi-day Burndown data (Task 3), real 7-metric Retro logs (Task 5), realistic coding time for a full Req (matching Lesson 7.1\'s 10h estimate for <code>S03 Login</code>), and a clean 90–120 min closing window (Task 6).', '<strong>Chế độ bắt buộc — Chạy song song sprint viết mã đầu tiên (≥ 5 ngày, tổng ~10–14 giờ):</strong> Lab cần chạy ngay trong first sprint viết mã kéo dài tối thiểu 5 ngày làm việc. Khi đó bạn mới có biểu đồ Burndown thật (Nhiệm vụ 3), đủ 7 chỉ số Retro thật (Nhiệm vụ 5), đủ thời gian code tay 1 màn đầy đủ (khớp mức 10 giờ của <code>S03 Login</code> ở Bài 7.1) và đủ 90–120 phút đóng gói cuối vòng (Nhiệm vụ 6).')}</li>
-<li>${t('<strong>Optional Practice Mode — 2-Day Dry Run (~4.5–5.5 hours across 2 days):</strong> If you want to rehearse the workflow before first coding sprint begins, pick a Req you <strong>already coded in Chapter 6</strong> (or a tiny vertical slice) for Task 2. Because a 2-day dry run has NO real multi-day Burndown or real 7-metric Retro data, practice Tasks 3 &amp; 5 ONLY on clearly labeled <code>[SIMULATION SAMPLE]</code> data (never mix into real Tracking!), and <strong>Criteria 3 &amp; 5 are excluded from the dry-run pass score</strong> (dry-run pass: ≥ 6.0 / 7.5; full 10-point pass ≥ 8.0 / 10 requires first coding sprint of ≥ 5 days).', '<strong>Chế độ luyện tập tuỳ chọn — Chạy thử 2 ngày (mô phỏng, ~4,5–5,5 giờ qua 2 ngày):</strong> Nếu muốn tập dượt quy trình trước khi vào sprint viết mã đầu tiên, hãy chọn một Req <strong>đã code xong ở Chương 6</strong> cho Nhiệm vụ 2. Vì chạy thử 2 ngày không có dữ liệu Burndown hay 7 chỉ số Retro thật, ở Nhiệm vụ 3 và 5 chỉ dùng dữ liệu mẫu gắn nhãn rõ <code>[DỮ LIỆU MẪU MÔ PHỎNG]</code> (không trộn vào Tracking thật), và <strong>bỏ Tiêu chí 3 và 5 khỏi điểm đạt</strong> (chạy thử đạt ≥ 6,0 / 7,5; điểm đạt đầy đủ ≥ 8,0 / 10 bắt buộc chạy trong first sprint viết mã ≥ 5 ngày).')}</li>
+<li>${t('<strong>Required Mode — Real first coding sprint (≥ 5 days, ~10–14 hours total):</strong> This lab MUST run alongside your first coding sprint across at least 5 working days so you have genuine multi-day Burndown data (Task 3), real 7-metric Retro logs (Task 5), realistic coding time for a full Req (matching Lesson 7.1\'s 10h estimate for <code>S03 Login</code>), and a clean 90–120 min closing window (Task 6).', '<strong>Chế độ bắt buộc — Chạy song song sprint viết mã đầu tiên (≥ 5 ngày, tổng ~10–14 giờ):</strong> Lab cần chạy ngay trong đợt viết mã đầu tiên kéo dài tối thiểu 5 ngày làm việc. Khi đó bạn mới có biểu đồ Burndown thật (Nhiệm vụ 3), đủ 7 chỉ số Retro thật (Nhiệm vụ 5), đủ thời gian code tay 1 màn đầy đủ (khớp mức 10 giờ của <code>S03 Login</code> ở Bài 7.1) và đủ 90–120 phút đóng gói cuối vòng (Nhiệm vụ 6).')}</li>
+<li>${t('<strong>Optional Practice Mode — 2-Day Dry Run (~4.5–5.5 hours across 2 days):</strong> If you want to rehearse the workflow before first coding sprint begins, pick a Req you <strong>already coded in Chapter 6</strong> (or a tiny vertical slice) for Task 2. Because a 2-day dry run has NO real multi-day Burndown or real 7-metric Retro data, practice Tasks 3 &amp; 5 ONLY on clearly labeled <code>[SIMULATION SAMPLE]</code> data (never mix into real Tracking!), and <strong>Criteria 3 &amp; 5 are excluded from the dry-run pass score</strong> (dry-run pass: ≥ 6.0 / 7.5; full 10-point pass ≥ 8.0 / 10 requires first coding sprint of ≥ 5 days).', '<strong>Chế độ luyện tập tuỳ chọn — Chạy thử 2 ngày (mô phỏng, ~4,5–5,5 giờ qua 2 ngày):</strong> Nếu muốn tập dượt quy trình trước khi vào sprint viết mã đầu tiên, hãy chọn một Req <strong>đã code xong ở Chương 6</strong> cho Nhiệm vụ 2. Vì chạy thử 2 ngày không có dữ liệu Burndown hay 7 chỉ số Retro thật, ở Nhiệm vụ 3 và 5 chỉ dùng dữ liệu mẫu gắn nhãn rõ <code>[DỮ LIỆU MẪU MÔ PHỎNG]</code> (không trộn vào Tracking thật), và <strong>bỏ Tiêu chí 3 và 5 khỏi điểm đạt</strong> (chạy thử đạt ≥ 6,0 / 7,5; điểm đạt đầy đủ ≥ 8,0 / 10 bắt buộc chạy trong đợt viết mã đầu tiên ≥ 5 ngày).')}</li>
 <li>${t('<strong>100% hand-coded &amp; zero-fabrication law:</strong> Type every line of feature code, test, and config yourself. Log ONLY real focus hours, real test pass counts, and real defects — never fabricate numbers to make charts look pretty.', '<strong>Luật tự code tay 100% &amp; không bịa số:</strong> Tự tay gõ mọi dòng code tính năng, test và cấu hình. CHỈ ghi giờ tập trung thật, số test pass thật và lỗi thật — tuyệt đối không bịa số cho đẹp biểu đồ.')}</li>
 </ul>
 
@@ -100,22 +100,39 @@ const L77 = (en) => {
 <h3>${t('Progressive hints (open only if stuck)', 'Gợi ý từng bậc (chỉ mở khi vướng)')}</h3>
 ${giai(t('Hint 1 — Full shell audit: tracked .env check, filename junk check, content secret scan &amp; SHA-256', 'Gợi ý 1 — Bộ lệnh quét đủ 4 lớp: file .env đã commit, rác tên file, bí mật trong nội dung &amp; SHA-256'), `
 ${bash(`# 1. Verify annotated tag points to main HEAD and inspect tag message
-git show --no-patch sprint1
+git show --no-patch sprint1 || exit 2
 
 # 2. Catch any accidentally COMMITTED .env (remember: git archive STILL packs committed files!)
-git ls-files | grep -E "(^|/)\\.env$" && echo "WARNING: .env IS TRACKED IN GIT!" || echo "NO TRACKED .env"
+(
+  paths=$(git ls-files) || exit 2
+  printf '%s\\n' "$paths" | grep -E '(^|/)([.]env($|[.]local$)|node_modules/|target/|[.]DS_Store$|workspace[.]xml$)|[.]pem$'
+  case $? in
+    0) exit 1 ;;
+    1) echo "No matching paths" ;;
+    *) exit 2 ;;
+  esac
+) || exit $?
 
-# 3. Scan exported source zip for forbidden filenames (must print PACKAGE FILENAMES CLEAN)
-unzip -l labflow-source-sprint1.zip | grep -E "(\\.env$|node_modules/|target/|\\.DS_Store|\\.pem$)" || echo "PACKAGE FILENAMES CLEAN"
+# 3. Scan exported source zip for forbidden filenames (check paths only)
+(
+  paths=$(unzip -Z1 labflow-source-sprint1.zip) || exit 2
+  printf '%s\\n' "$paths" | grep -E '(^|/)([.]env($|[.]local$)|node_modules/|target/|[.]DS_Store$|workspace[.]xml$)|[.]pem$'
+  case $? in
+    0) exit 1 ;;
+    1) echo "No matching paths" ;;
+    *) exit 2 ;;
+  esac
+) || exit $?
 
 # ${t("4. Content secret scan on extracted Clean-Machine folder (use gitleaks if installed, or grep fallback)", "4. Quét bí mật trong thư mục đã giải nén bằng công cụ có sẵn.")}
-# gitleaks detect --no-git -s /tmp/pkg-sprint1-check
-grep -rIE "(password|api[_-]?key|secret|private_key)[[:space:]]*[:=]" /tmp/pkg-sprint1-check | grep -v "example\\|placeholder\\|CHANGE_ME" || echo "CONTENT SCAN CLEAN"
+# Review hits locally. Exit 1 means no grep matches, 2 means a scan error.
+grep -rIlE "(password|api[_-]?key|secret|private_key)[[:space:]]*[:=]" /tmp/pkg-sprint1-check
+case $? in 0) exit 1 ;; 1) : ;; *) exit 2 ;; esac
 
 # 5. Generate SHA-256 checksum (detects corruption or edits AFTER packaging)
 shasum -a 256 LabFlow_Sprint1_Package.zip > SHA256SUMS && cat SHA256SUMS`)}
 `)}
-${giai(t('Hint 2 — My Project Tracking Excel formulas in Scope &amp; WBS show #REF! or reject numbers in Actual Effort!', 'Gợi ý 2 — Công thức ở sheet Scope &amp; WBS báo lỗi #REF! hoặc không cho nhập số vào ô Actual Effort!'), `<p>${t('This is a known quirk in the standard FPT Project Tracking template (see Lesson 7.6): (1) Select column <code>G</code> (<code>Actual Effort</code>) on sheet <code>Scope</code> → <strong>Data → Data Validation → Clear All</strong> so Excel accepts numeric person-days instead of forcing the Status text dropdown; then enter <code>=SUMIF(TimeLogs!$H:$H, B3, TimeLogs!$D:$D)/8</code>. (2) At the top of sheet <code>WBS</code>, replace broken <code>#REF!</code> cells with <code>=COUNTIF($I$7:$I$111,"first coding sprint")</code> and <code>=SUMIF($I$7:$I$111,"first coding sprint",$H$7:$H$111)</code>.', 'Đây là lỗi sẵn có trong file mẫu Project Tracking chuẩn FPT (xem Bài 7.6): (1) Bôi đen cột <code>G</code> (<code>Actual Effort</code>) ở sheet <code>Scope</code> → <strong>Data → Data Validation → Clear All</strong> để Excel nhận số ngày công thay vì ép dropdown chữ Status; sau đó nhập <code>=SUMIF(TimeLogs!$H:$H, B3, TimeLogs!$D:$D)/8</code>. (2) Ở đầu sheet <code>WBS</code>, thay các ô <code>#REF!</code> bằng <code>=COUNTIF($I$7:$I$111,"sprint viết mã đầu tiên")</code> và <code>=SUMIF($I$7:$I$111,"first sprint viết mã",$H$7:$H$111)</code>.')}</p>`)}
+${giai(t('Hint 2 — My Project Tracking Excel formulas in Scope &amp; WBS show #REF! or reject numbers in Actual Effort!', 'Gợi ý 2 — Công thức ở sheet Scope &amp; WBS báo lỗi #REF! hoặc không cho nhập số vào ô Actual Effort!'), `<p>${t('This is a known quirk in the standard FPT Project Tracking template (see Lesson 7.6): (1) Select column <code>G</code> (<code>Actual Effort</code>) on sheet <code>Scope</code> → <strong>Data → Data Validation → Clear All</strong> so Excel accepts numeric person-days instead of forcing the Status text dropdown; then enter <code>=SUMIF(TimeLogs!$H:$H, B3, TimeLogs!$D:$D)/8</code>. (2) At the top of sheet <code>WBS</code>, replace broken <code>#REF!</code> cells with <code>=COUNTIF($I$7:$I$111,"Sprint 1")</code> and <code>=SUMIF($I$7:$I$111,"Sprint 1",$H$7:$H$111)</code>.', 'Đây là lỗi sẵn có trong file mẫu Project Tracking chuẩn FPT (xem Bài 7.6): (1) Bôi đen cột <code>G</code> (<code>Actual Effort</code>) ở sheet <code>Scope</code> → <strong>Data → Data Validation → Clear All</strong> để Excel nhận số ngày công thay vì ép dropdown chữ Status; sau đó nhập <code>=SUMIF(TimeLogs!$H:$H, B3, TimeLogs!$D:$D)/8</code>. (2) Ở đầu sheet <code>WBS</code>, thay các ô <code>#REF!</code> bằng <code>=COUNTIF($I$7:$I$111,"Sprint 1")</code> và <code>=SUMIF($I$7:$I$111,"Sprint 1",$H$7:$H$111)</code>.')}</p>`)}
 
 <h3>${t('Grading Rubric (10 points for Real coding sprint ≥ 5 days; 7.5 points for 2-Day Dry Run) &amp; Self-Assessment', 'Thang chấm Rubric (10 điểm cho sprint viết mã ≥ 5 ngày; 7,5 điểm cho Chạy thử 2 ngày) &amp; Bảng tự chấm')}</h3>
 ${bang(

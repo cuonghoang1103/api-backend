@@ -26,10 +26,11 @@ const L65 = (en) => {
 <li>${t('<strong>Stanford Study on AI Code Assistants (Perry et al., ACM CCS 2023):</strong> Developers assisted by AI wrote significantly <em>less secure</em> code than developers without AI — yet reported feeling <em>more confident</em> that their code was secure. <strong>Takeaway:</strong> Never ask AI to "fix my PR" and blindly paste its patch; use AI strictly to <strong>attack and question your diff</strong>, while YOU verify every finding and hand-code every fix.', '<strong>Nghiên cứu Đại học Stanford về Trợ lý Code AI (Perry và cộng sự, ACM CCS 2023):</strong> Lập trình viên có AI hỗ trợ viết ra mã <em>kém an toàn hơn đáng kể</em> so với nhóm tự viết — nhưng lại tự đánh giá mình <em>tự tin hơn</em> rằng mã đã an toàn. <strong>Bài học:</strong> Đừng bao giờ bảo AI "sửa hộ PR này" rồi dán mù quáng bản vá; chỉ dùng AI để <strong>tấn công và đặt câu hỏi ngược vào diff của bạn</strong>, còn CHÍNH BẠN xác minh từng điểm và tự gõ tay mọi dòng sửa.')}</li>
 </ul>
 
-<h3>${t('2. The 4-Pass Next-Day Self-Review Protocol (30–45 minutes, max 400 lines)', '2. Quy trình Tự Review Code 4 Lượt vào Hôm Sau (30–45 phút, tối đa 400 dòng)')}</h3>
+<h3>${t('2. The 4-Pass Next-Day Self-Review Protocol (40–45 minutes, max 300 changed lines)', '2. Quy trình Tự Review Code 4 Lượt vào Hôm Sau (40–45 phút, tối đa 300 dòng thay đổi)')}</h3>
+<p>${t("Our internal limit is 300 changed lines per PR, including this assignment. Check loading, empty, field errors and conflicts in the form. Test the fallback separately at the route ErrorBoundary.", "Quy ước nội bộ cho cả bài nộp là tối đa 300 dòng thay đổi mỗi PR. Kiểm đang tải, rỗng, lỗi từng ô và xung đột trên form. Thử riêng màn dự phòng ở ErrorBoundary của tuyến.")}</p>
 <p>${t('General team review etiquette lives in ', 'Văn hoá review và cách viết bình luận trong nhóm thật nằm ở ')}${cs('agile-teamwork', 'agl-4-2-viet-review', 'Agile Teamwork 4.2')} / ${cs('agile-teamwork', 'agl-4-4-checklist', '4.4')} ${t('and static review theory in ', 'và lý thuyết kiểm thử tĩnh ở ')}${ac('software-testing', 'swt301-lab1-review-checklist', 'SWT301 Lab 1.7')}${t('. Here is the exact <strong>solo next-day execution workflow</strong> switching from Author (', '. Dưới đây là đúng <strong>quy trình thực chiến hôm sau khi làm một mình</strong> chuyển từ mũ Tác giả (')}${mu('C3', en)}/${mu('C4', en)}${t(') to Reviewer (', ') sang mũ Reviewer (')}${mu('C5', en)}/${mu('C1', en)}):</p>
 
-<pre><code>${t(`  Evening (Author Hat: C3/C4) --&gt; Open small PR (&lt;= 300-400 lines), CI GREEN, close laptop.
+<pre><code>${t(`  Evening (Author Hat: C3/C4) --&gt; Open small PR (&lt;= 300 changed lines), CI GREEN, close laptop.
                                                  |
                                     === SLEEP / COOLING-OFF GAP ===
                                                  |
@@ -37,7 +38,7 @@ const L65 = (en) => {
   +------------------------------------------------------------------------------------------+
   | PASS 1 (5m)  : Scope &amp; Design            -&gt; Does diff match Card AC, BR-xx &amp; SRS/SDS?    |
   | PASS 2 (10m) : Security &amp; Data Integrity -&gt; Auth, BOLA ownership, SQL/XSS, tx, secrets?  |
-  | PASS 3 (10m) : Boundaries &amp; Concurrency  -&gt; Null/spaces, boundaries, 409/422, 4 UI states|
+  | PASS 3 (10m) : Boundaries &amp; Concurrency  -&gt; Null/spaces, boundaries, 409/422, 4 form cases|
   | PASS 4 (10m) : Tests &amp; Cleanliness       -&gt; Tests assert real bugs? Zero dead code/logs? |
   | THEN  (5-10m): AI Critic Review          -&gt; Run CT Work "code" AI review / Critic prompt |
   +------------------------------------------------------------------------------------------+
@@ -46,7 +47,7 @@ const L65 = (en) => {
         |                               Switch back to C3/C4 -&gt; hand-code fix -&gt; push -&gt; re-verify
         +-- All 4 passes clean?     --&gt; C1 Maintainer checks Evidence -&gt; Squash &amp; Merge -&gt; Done!`, `  Tối · C3/C4 mở PR nhỏ, đợi CI rồi nghỉ
     ↓
-  Sáng · So phạm vi và thiết kế, rà lỗi, bảo mật, test và tài liệu
+  Sáng · So phạm vi (5 phút), bảo mật (10 phút), biên và đồng thời (10 phút), kiểm thử (10 phút), phản biện AI (5–10 phút)
     ↓
   Ghi nhận xét, sửa rồi chạy lại CI
     ↓
@@ -119,7 +120,7 @@ ${apDung([
 ], en)}
 
 ${viecLabflow([
-  [t('On your next real LabFlow PR (≤ 300 lines, CI green), wait overnight, switch to your Red <strong>C5</strong> browser profile, and run the <strong>4-Pass Self-Review</strong> on GitHub <code>Files changed</code> BEFORE running CT Work <code>code</code> AI review (or the Critic prompt with zero code generation). Record your filled <strong>PR Self-Review Record</strong> in CT Work <code>reviews</code> (built-in checklist <code>PR_SELF_4PASS</code>, or on the PR), then open <strong>School › AI usage</strong>: the AI review already added its row — set its <em>Decision</em> (Accepted / Partly / Rejected) honestly.', 'Trên PR LabFlow thật tiếp theo của bạn (≤ 300 dòng, CI xanh), chờ qua đêm, mở profile trình duyệt Đỏ <strong>C5</strong> và chạy <strong>Tự Review 4 Lượt</strong> trên tab <code>Files changed</code> của GitHub TRƯỚC KHI bật AI review trên trang <code>code</code> CT Work (hoặc prompt Phản biện cấm sinh code). Dán <strong>Nhật ký Tự Review PR</strong> đã điền vào trang <code>reviews</code> CT Work (checklist có sẵn <code>PR_SELF_4PASS</code>, hoặc trên PR), rồi mở <strong>School › AI usage</strong>: lượt AI review đã tự thêm dòng — điền trung thực cột <em>Decision</em> (Accepted / Partly / Rejected).'), t('You log at least 1 issue caught by your own eyes + evaluate AI findings (accepting valid ones to hand-code yourself and rejecting any false positive with a written reason), then re-run CI green before C1 merges.', 'Bạn ghi được ít nhất 1 lỗi tự mắt mình bắt ra + đánh giá các điểm AI nêu (chấp nhận điểm đúng để tự gõ tay sửa và giải thích rõ lý do bác bỏ cảnh báo nhầm nếu có), rồi chạy lại CI xanh trước khi C1 merge.')]
+  [t('On your next real LabFlow PR (≤ 300 changed lines, CI green), wait overnight, switch to your Red <strong>C5</strong> browser profile, and run the <strong>4-Pass Self-Review</strong> on GitHub <code>Files changed</code> BEFORE running CT Work <code>code</code> AI review (or the Critic prompt with zero code generation). Record your filled <strong>PR Self-Review Record</strong> in CT Work <code>reviews</code> (built-in checklist <code>PR_SELF_4PASS</code>, or on the PR), then open <strong>School › AI usage</strong>: the AI review already added its row — set its <em>Decision</em> (Accepted / Partly / Rejected) honestly.', 'Trên PR LabFlow thật tiếp theo của bạn (≤ 300 dòng thay đổi, CI xanh), chờ qua đêm, mở profile trình duyệt Đỏ <strong>C5</strong> và chạy <strong>Tự Review 4 Lượt</strong> trên tab <code>Files changed</code> của GitHub TRƯỚC KHI bật AI review trên trang <code>code</code> CT Work (hoặc prompt Phản biện cấm sinh code). Dán <strong>Nhật ký Tự Review PR</strong> đã điền vào trang <code>reviews</code> CT Work (checklist có sẵn <code>PR_SELF_4PASS</code>, hoặc trên PR), rồi mở <strong>School › AI usage</strong>: lượt AI review đã tự thêm dòng — điền trung thực cột <em>Decision</em> (Accepted / Partly / Rejected).'), t('You log at least 1 issue caught by your own eyes + evaluate AI findings (accepting valid ones to hand-code yourself and rejecting any false positive with a written reason), then re-run CI green before C1 merges.', 'Bạn ghi được ít nhất 1 lỗi tự mắt mình bắt ra + đánh giá các điểm AI nêu (chấp nhận điểm đúng để tự gõ tay sửa và giải thích rõ lý do bác bỏ cảnh báo nhầm nếu có), rồi chạy lại CI xanh trước khi C1 merge.')]
 ], en)}
 
 ${thuatNgu([

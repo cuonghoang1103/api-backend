@@ -23,7 +23,7 @@ const L64 = (en) => {
 <h3>${t('1. The Two Engineering Principles Behind Clean Environments (with verified sources)', '1. Hai nguyên tắc kỹ thuật đứng sau môi trường sạch (có nguồn kiểm chứng)')}</h3>
 <ul>
 <li>${t('<strong>The Twelve-Factor App (Adam Wiggins / Heroku, 2011):</strong> Two factors govern this lesson directly: <strong>Factor III (Config)</strong> — store everything that varies between deployments (DB URL, passwords, JWT secret, mail credentials, CORS origins) in <em>environment variables</em>, strictly separated from code; and <strong>Factor X (Dev/Prod Parity)</strong> — keep development, staging, and production as identical as possible in backing services (do NOT develop on H2 and deploy on PostgreSQL!).', '<strong>Chuẩn Twelve-Factor App (Adam Wiggins / Heroku, 2011):</strong> Hai nguyên tắc chi phối trực tiếp bài này: <strong>Nguyên tắc III (Config)</strong> — mọi thứ thay đổi theo môi trường (URL DB, mật khẩu, JWT secret, thông tin mail, CORS origin) phải nằm ở <em>biến môi trường</em>, tách hẳn khỏi mã nguồn; và <strong>Nguyên tắc X (Dev/Prod Parity)</strong> — giữ môi trường dev, staging và production giống nhau nhất có thể về dịch vụ nền (ĐỪNG code trên H2 rồi deploy lên PostgreSQL!).')}</li>
-<li>${t('<strong>GitLab.com Production Database Outage (January 31, 2017 — GitLab Official Postmortem):</strong> During an emergency, an exhausted engineer intended to delete the PostgreSQL data directory on a <strong>replica (<code>db2</code>)</strong> to re-sync replication, but accidentally ran <code>rm -rf</code> on the <strong>primary (<code>db1</code>)</strong> — and then discovered all <strong>five backup and replication mechanisms had failed</strong>. <strong>Two direct lessons for your project:</strong> (1) always read and verify the exact hostname/target before running any destructive command (and keep reset scripts strictly scoped to local containers), and (2) regularly rehearse backup restores and full clean-start rebuild drills (<code>docker compose down -v &amp;&amp; up</code>) instead of assuming your schema, seed, and backup scripts truly work.', '<strong>Sự cố xoá nhầm CSDL Production của GitLab.com (31/01/2017 — Postmortem chính thức của GitLab):</strong> Giữa ca xử lý sự cố căng thẳng, một kỹ sư mệt mỏi định xoá thư mục dữ liệu của máy <strong>replica (<code>db2</code>)</strong> để đồng bộ lại, nhưng gõ nhầm <code>rm -rf</code> ngay trên máy <strong>primary (<code>db1</code>)</strong> — sau đó mới phát hiện cả <strong>5 cơ chế backup/replication đều hỏng</strong>. <strong>Hai bài học trực tiếp cho dự án của bạn:</strong> (1) luôn đọc kỹ tên máy/mục tiêu trước mọi lệnh phá huỷ (và giới hạn script reset chỉ chạy trên container cục bộ), và (2) thường xuyên diễn tập phục hồi backup và xoá trắng dựng lại CSDL từ đầu (<code>docker compose down -v &amp;&amp; up</code>) thay vì mặc định migration, seed và bản sao lưu vẫn chạy tốt.')}</li>
+<li>${t('<strong>GitLab.com Production Database Outage (January 31, 2017 — GitLab Official Postmortem):</strong> During an emergency, an exhausted engineer intended to delete the PostgreSQL data directory on a <strong>replica (<code>db2</code>)</strong> to re-sync replication, but accidentally ran <code>rm -rf</code> on the <strong>primary (<code>db1</code>)</strong> — and then discovered all <strong>five backup and replication mechanisms had failed</strong>. <strong>Two direct lessons for your project:</strong> (1) always read and verify the exact hostname/target before running any destructive command (and keep reset scripts strictly scoped to local containers), and (2) regularly rehearse backup restores and full clean-start rebuild drills (Warning: this deletes project volume data. <code>docker compose down -v &amp;&amp; docker compose --profile full up --build --wait</code>) instead of assuming your schema, seed, and backup scripts truly work.', '<strong>Sự cố xoá nhầm CSDL Production của GitLab.com (31/01/2017 — Postmortem chính thức của GitLab):</strong> Giữa ca xử lý sự cố căng thẳng, một kỹ sư mệt mỏi định xoá thư mục dữ liệu của máy <strong>replica (<code>db2</code>)</strong> để đồng bộ lại, nhưng gõ nhầm <code>rm -rf</code> ngay trên máy <strong>primary (<code>db1</code>)</strong> — sau đó mới phát hiện cả <strong>5 cơ chế backup/replication đều hỏng</strong>. <strong>Hai bài học trực tiếp cho dự án của bạn:</strong> (1) luôn đọc kỹ tên máy/mục tiêu trước mọi lệnh phá huỷ (và giới hạn script reset chỉ chạy trên container cục bộ), và (2) thường xuyên diễn tập phục hồi backup và xoá trắng dựng lại CSDL từ đầu (Cảnh báo: lệnh này xoá dữ liệu volume dự án. <code>docker compose down -v &amp;&amp; docker compose --profile full up --build --wait</code>) thay vì mặc định migration, seed và bản sao lưu vẫn chạy tốt.')}</li>
 </ul>
 
 ${cl('warn', `<strong>📋 ${t('Check First: Has your lecturer approved PostgreSQL (Q&amp;A 1 item)?', 'Kiểm trước khi dựng: Đã có giảng viên duyệt PostgreSQL (mục Q&amp;A 1) chưa?')}</strong><br>${t('The SWP391 Policies sheet specifies <strong>MySQL</strong> by default (see ', 'Sheet Policies của SWP391 ghi mặc định <strong>bắt buộc MySQL</strong> (xem ')}${lf(t('Technology choices', 'Stack và lý do chọn'))}${t('), so using PostgreSQL 16 + Testcontainers PostgreSQL MUST be asked and approved by your lecturer in Week 1 (card <strong>Q&amp;A 1</strong> on CT Work). <strong>Fallback if required to use MySQL:</strong> keep the exact same Twelve-Factor &amp; Docker Compose workflow using <code>mysql:8</code> + <strong>Testcontainers MySQL</strong>, replace PostgreSQL\'s exclusion constraint with <code>UNIQUE(resource_id, slot_id)</code> + a DB transaction, and record the decision in an <strong>ADR</strong>.', '), nên việc dùng PostgreSQL 16 + Testcontainers PostgreSQL PHẢI được hỏi và giảng viên duyệt ngay tuần 1 (thẻ <strong>Q&amp;A 1</strong> trên CT Work). <strong>Phương án dự phòng nếu bắt buộc dùng MySQL:</strong> giữ nguyên toàn bộ quy trình Twelve-Factor &amp; Docker Compose nhưng dùng <code>mysql:8</code> + <strong>Testcontainers MySQL</strong>, thay exclusion constraint của PostgreSQL bằng <code>UNIQUE(resource_id, slot_id)</code> + transaction, và ghi rõ quyết định vào <strong>ADR</strong>.')}`)}
@@ -53,34 +53,55 @@ ${bang(
                              +-------------------------------+
 
   MODE B — Clean-Machine Demo / Examiner Package (1 command)
-  $ docker compose --profile full up --build -d
+  $ docker compose --profile full up --build --wait
   +----------------------------------------------------------+
   | Docker Network (private)                                 |
-  |  [frontend :5173/80] -&gt; [backend :8080] -&gt; [postgres:16] |
+  |  [frontend :80] -&gt; [backend :8080] -&gt; [postgres:16] |
   |                         (waits for pg healthcheck!)      |
   +----------------------------------------------------------+`, `  Làm hằng ngày · Chạy Spring Boot và Vite từ máy, Compose dựng hạ tầng
     ↓
   Tích hợp · Dựng đủ dịch vụ, đợi PostgreSQL sẵn sàng, kiểm kết nối backend`)}</code></pre>
 
-<p>${t('Illustrative minimal skeleton showing <code>127.0.0.1</code> binding + healthcheck (≤ 20 lines, generic — adapt and hand-write yours):', 'Khung sườn minh hoạ tối giản cách gắn <code>127.0.0.1</code> + healthcheck (≤ 20 dòng, tổng quát — bạn tự viết tay bản của mình):')}</p>
+<p>${t('Illustrative minimal skeleton showing <code>127.0.0.1</code> binding + healthcheck (generic — adapt and hand-write yours):', 'Khung sườn minh hoạ tối giản cách gắn <code>127.0.0.1</code> + healthcheck (tổng quát — bạn tự viết tay bản của mình):')}</p>
 ${out(`services:
   postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: \${DB_NAME:-app_dev}
       POSTGRES_USER: \${DB_USER:-app_user}
-      POSTGRES_PASSWORD: \${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_PASSWORD: "\${DB_PASSWORD:?Set DB_PASSWORD in .env}"
     ports: ["127.0.0.1:5432:5432"]   # Localhost only! Never 0.0.0.0 on VPS
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \${DB_USER:-app_user} -d \${DB_NAME:-app_dev}"]
       interval: 5s
       timeout: 3s
       retries: 10
-    volumes: [pgdata:/var/lib/postgresql/data]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  backend:
+    profiles: [full]
+    build: ./backend
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/\${DB_NAME:-app_dev}
+      SPRING_DATASOURCE_USERNAME: \${DB_USER:-app_user}
+      SPRING_DATASOURCE_PASSWORD: "\${DB_PASSWORD:?Set DB_PASSWORD}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  frontend:
+    profiles: [full]
+    build: ./frontend
+    depends_on:
+      backend: { condition: service_healthy }
+    ports: ["127.0.0.1:8081:80"]
 volumes:
   pgdata:`)}
+<p>${t("This example assumes two Dockerfiles, a frontend proxy to backend:8080 and curl inside the backend image. Make the health endpoint report ready only after Flyway succeeds.", "Ví dụ giả định có 2 Dockerfile, giao diện chuyển tiếp tới backend:8080 và ảnh backend có curl. Chỉ báo sẵn sàng ở điểm kiểm sức khoẻ sau khi Flyway chạy xong.")}</p>
 
-${note(t('<strong>Look at line 7: <code>\${DB_PASSWORD:?Set DB_PASSWORD in .env}</code>!</strong> Instead of silently falling back to a weak default like <code>postgres</code>, Docker Compose fails loudly with a helpful message if someone forgot to copy <code>.env.example</code> to <code>.env</code>.', '<strong>Để ý dòng 7: <code>\${DB_PASSWORD:?Set DB_PASSWORD in .env}</code>!</strong> Thay vì âm thầm dùng mật khẩu mặc định yếu như <code>postgres</code>, Docker Compose báo lỗi rõ ràng ngay nếu ai đó quên sao chép <code>.env.example</code> sang <code>.env</code>.'))}
+${note(t('<strong>Look at the password setting <code>\${DB_PASSWORD:?Set DB_PASSWORD in .env}</code>!</strong> Instead of silently falling back to a weak default like <code>postgres</code>, Docker Compose fails loudly with a helpful message if someone forgot to copy <code>.env.example</code> to <code>.env</code>.', '<strong>Để ý phần mật khẩu <code>\${DB_PASSWORD:?Set DB_PASSWORD in .env}</code>!</strong> Thay vì âm thầm dùng mật khẩu mặc định yếu như <code>postgres</code>, Docker Compose báo lỗi rõ ràng ngay nếu ai đó quên sao chép <code>.env.example</code> sang <code>.env</code>.'))}
 
 <h3>${t('4. Designing Seed Data That Works Every Time (Reference Data vs Demo Data)', '4. Thiết kế Dữ liệu mẫu (Seed Data) chạy lần nào ăn lần đó (Dữ liệu tham chiếu vs Dữ liệu demo)')}</h3>
 <p>${t('A very common mistake is dumping demo users and fake bookings straight into Flyway <code>V1__init.sql</code>. When the system moves to production (or when you run unit/integration tests expecting an empty table), fake demo rows pollute everything! Split seed data cleanly into <strong>two categories</strong> (see ', 'Một lỗi cực kỳ phổ biến là nhét luôn người dùng ảo và lịch đặt mẫu vào thẳng Flyway <code>V1__init.sql</code>. Khi hệ thống lên môi trường thật (hoặc khi chạy integration test cần bảng trống), dữ liệu demo sẽ làm bẩn toàn bộ! Hãy tách dữ liệu mẫu làm <strong>hai loại rõ ràng</strong> (xem ')}${cs('spring-boot', 'sb-8-3-seed-data', 'Spring Boot 8.3 — Reference seed data')}):</p>
@@ -90,15 +111,25 @@ ${note(t('<strong>Look at line 7: <code>\${DB_PASSWORD:?Set DB_PASSWORD in .env}
 </ol>
 
 <p>${t('Standard <strong>Reset-to-Clean-Demo</strong> drill every ', 'Bài kiểm <strong>Reset về bản Demo sạch</strong> mà mũ ')}${mu('C5', en)} ${t('runs before every milestone submission (note: wrapping <code>psql</code> in single-quoted <code>sh -c</code> expands <code>$POSTGRES_USER</code> and <code>$POSTGRES_DB</code> inside the container so it works even if your host shell has not exported <code>.env</code>):', 'bắt buộc chạy trước mỗi mốc nộp (lưu ý: bọc <code>psql</code> trong nháy đơn <code>sh -c</code> để <code>$POSTGRES_USER</code> và <code>$POSTGRES_DB</code> được mở rộng ngay bên trong container, tránh lỗi rỗng biến khi shell máy chủ chưa export <code>.env</code>):')}</p>
-${bash(`# Wipe local dev DB volume, boot clean Postgres, run Flyway + idempotent demo seed
-docker compose down -v
-docker compose up -d postgres
-# Export .env before starting Spring Boot locally (applies Flyway V1..Vn automatically)
-set -a; source .env; set +a
-# After backend applies Flyway, run dev seed using container env vars
-docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/seed/dev-seed.sql
-# ${t("Run the SAME seed a second time to prove idempotency (must exit 0, zero duplicate rows!)", "Chạy lại cùng dữ liệu mẫu. Mong đợi mã thoát 0 và không thêm dòng trùng.")}
-docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/seed/dev-seed.sql`)}
+${bash(`# ${t("WARNING: down -v deletes project volume data. Use a disposable copy only.", "CẢNH BÁO: down -v xoá dữ liệu volume dự án. Chỉ dùng bản thử riêng.")}
+(
+  set -e
+  docker compose down -v
+  docker compose --profile full up --build --wait backend
+  db() {
+    docker compose exec -T postgres sh -c 'psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh "$@"
+  }
+  snapshot() {
+    db -At -c 'SELECT to_jsonb(u) FROM users u ORDER BY id;'
+  }
+  db < database/seed/dev-seed.sql
+  first=$(snapshot)
+  db < database/seed/dev-seed.sql
+  second=$(snapshot)
+  test -n "$first"
+  test "$first" = "$second"
+)`)}
+<p>${t("This example checks users only. Repeat for every seeded table, ordering by the full key. Compare row counts and values with the expected fixture too. A zero exit code alone is insufficient.", "Ví dụ chỉ kiểm bảng users. Lặp lại cho từng bảng đã nạp, sắp theo đủ các cột khoá. So cả số dòng và giá trị với bộ mẫu dự kiến. Chỉ nhìn mã thoát 0 thì chưa đủ.")}</p>
 
 <h3>🕵️ ${t('The security &amp; hacker angle: exposed Docker DB ports &amp; real PII inside seed files', 'Góc bảo mật &amp; hacker: mở toang cổng DB Docker ra Internet &amp; lộ dữ liệu thật trong tệp seed')}</h3>
 <ul>
@@ -116,7 +147,7 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB
 </ul>
 
 ${phongVan([
-  [t('"How do you make sure a new teammate or defense examiner can run your full project in minutes without environment bugs?"', '"Bạn làm thế nào để thành viên mới hoặc hội đồng bảo vệ chạy được trọn dự án trong vài phút mà không bị lỗi môi trường?"'), t('We follow Twelve-Factor parity: Docker Compose pins exact PostgreSQL 16 with a healthcheck and localhost-only port binding, Flyway owns 100% of schema migrations with Hibernate set to validate, all credentials live in environment variables documented in .env.example, and an idempotent dev-seed script using relative dates (CURRENT_DATE) creates realistic fake demo accounts per role — verified before every milestone with docker compose down -v followed by a fresh boot.', 'Em áp dụng chuẩn Twelve-Factor: Docker Compose ghim đúng PostgreSQL 16 kèm healthcheck và chỉ mở cổng trên localhost, Flyway nắm 100% migration với Hibernate đặt chế độ validate, mọi bí mật nằm trong biến môi trường khai báo ở .env.example, và một script seed idempotent dùng ngày tương đối (CURRENT_DATE) tạo sẵn bộ tài khoản demo giả theo từng vai — được diễn tập trước mỗi mốc bằng lệnh xoá trắng volume rồi dựng lại từ đầu.')]
+  [t('"How do you make sure a new teammate or defense examiner can run your full project in minutes without environment bugs?"', '"Bạn làm thế nào để thành viên mới hoặc hội đồng bảo vệ chạy được trọn dự án trong vài phút mà không bị lỗi môi trường?"'), t('We follow Twelve-Factor parity: Docker Compose pins exact PostgreSQL 16 with a healthcheck and localhost-only port binding, Flyway owns 100% of schema migrations with Hibernate set to validate, all credentials live in environment variables documented in .env.example, and an idempotent dev-seed script using relative dates (CURRENT_DATE) creates realistic fake demo accounts per role — verified before every milestone on a disposable project (volume data is deleted) with docker compose down -v followed by a fresh boot.', 'Em áp dụng chuẩn Twelve-Factor: Docker Compose ghim đúng PostgreSQL 16 kèm healthcheck và chỉ mở cổng trên localhost, Flyway nắm 100% migration với Hibernate đặt chế độ validate, mọi bí mật nằm trong biến môi trường khai báo ở .env.example, và một script seed idempotent dùng ngày tương đối (CURRENT_DATE) tạo sẵn bộ tài khoản demo giả theo từng vai — được diễn tập trước mỗi mốc bằng lệnh xoá trắng volume rồi dựng lại từ đầu.')]
 ], en)}
 
 ${apDung([
@@ -126,7 +157,7 @@ ${apDung([
 ], en)}
 
 ${viecLabflow([
-  [t('Under hats C3 + C4, create LabFlow\'s <code>docker-compose.yml</code> (Postgres 16 pinned, <code>127.0.0.1:5432:5432</code>, healthcheck, fail-fast password env var), update <code>.env.example</code>, configure <code>application.yml</code> with <code>ddl-auto: validate</code>, and write an idempotent <code>database/seed/dev-seed.sql</code> using fake <code>@demo.local</code> accounts and relative dates.', 'Dưới mũ C3 + C4, tạo <code>docker-compose.yml</code> cho LabFlow (ghim Postgres 16, gắn <code>127.0.0.1:5432:5432</code>, có healthcheck, ép lỗi ngay nếu thiếu biến mật khẩu), cập nhật <code>.env.example</code>, đặt <code>ddl-auto: validate</code> trong <code>application.yml</code> và viết <code>database/seed/dev-seed.sql</code> idempotent dùng tài khoản giả <code>@demo.local</code> cùng ngày tương đối.'), t('Under hat C5, running <code>docker compose down -v &amp;&amp; docker compose up -d postgres</code> + backend boot + executing <code>dev-seed.sql</code> TWICE exits 0 with zero duplicate rows, <code>/actuator/health</code> returns <code>UP</code>, and every demo role logs in cleanly.', 'Dưới mũ C5, chạy <code>docker compose down -v &amp;&amp; docker compose up -d postgres</code> + bật backend + nạp <code>dev-seed.sql</code> HAI LẦN liên tiếp đều thoát mã 0 không tạo dòng trùng, <code>/actuator/health</code> trả <code>UP</code> và từng vai demo đăng nhập thành công.')]
+  [t('Under hats C3 + C4, create LabFlow\'s <code>docker-compose.yml</code> (Postgres 16 pinned, <code>127.0.0.1:5432:5432</code>, healthcheck, fail-fast password env var), update <code>.env.example</code>, configure <code>application.yml</code> with <code>ddl-auto: validate</code>, and write an idempotent <code>database/seed/dev-seed.sql</code> using fake <code>@demo.local</code> accounts and relative dates.', 'Dưới mũ C3 + C4, tạo <code>docker-compose.yml</code> cho LabFlow (ghim Postgres 16, gắn <code>127.0.0.1:5432:5432</code>, có healthcheck, ép lỗi ngay nếu thiếu biến mật khẩu), cập nhật <code>.env.example</code>, đặt <code>ddl-auto: validate</code> trong <code>application.yml</code> và viết <code>database/seed/dev-seed.sql</code> idempotent dùng tài khoản giả <code>@demo.local</code> cùng ngày tương đối.'), t('C5 uses a disposable copy. This command deletes project volume data. <code>docker compose down -v &amp;&amp; docker compose --profile full up --build --wait backend</code> starts the backend. Running <code>dev-seed.sql</code> TWICE exits 0 with identical keys, row counts and values in every seeded table, <code>/actuator/health</code> returns <code>UP</code>, and every demo role logs in cleanly.', 'C5 dùng bản thử riêng. Lệnh sau xoá dữ liệu volume dự án. <code>docker compose down -v &amp;&amp; docker compose --profile full up --build --wait backend</code> khởi động backend. Nạp <code>dev-seed.sql</code> HAI LẦN liên tiếp đều thoát mã 0, so từng bảng thấy khớp khoá, số dòng và giá trị, <code>/actuator/health</code> trả <code>UP</code> và từng vai demo đăng nhập thành công.')]
 ], en)}
 
 ${thuatNgu([
@@ -141,7 +172,7 @@ ${tomTat([
   t('Follow Twelve-Factor Factors III &amp; X: zero secrets in code, all config via env vars documented in <code>.env.example</code>, and real PostgreSQL 16 in Docker Compose matching production.', 'Giữ chuẩn Twelve-Factor III &amp; X: không có bí mật trong code, mọi cấu hình qua biến môi trường khai báo ở <code>.env.example</code>, và dùng đúng PostgreSQL 16 trong Docker Compose.'),
   t('Always bind local DB ports to <code>127.0.0.1:5432:5432</code>, add a Postgres <code>healthcheck</code>, and lock Hibernate to <code>ddl-auto: validate</code> so Flyway is the sole schema authority.', 'Luôn gắn cổng DB cục bộ vào <code>127.0.0.1:5432:5432</code>, thêm <code>healthcheck</code> cho Postgres và khoá Hibernate ở <code>ddl-auto: validate</code> để Flyway là nguồn sự thật duy nhất của schema.'),
   t('Separate Reference Data (inside Flyway) from Synthetic Demo Seed (<code>database/seed/dev-seed.sql</code>), make the seed idempotent with relative dates (<code>CURRENT_DATE</code>), and ban real PII.', 'Tách Dữ liệu tham chiếu (trong Flyway) khỏi Dữ liệu demo giả (<code>database/seed/dev-seed.sql</code>), viết seed idempotent dùng ngày tương đối (<code>CURRENT_DATE</code>) và cấm tuyệt đối dữ liệu cá nhân thật.'),
-  t('Rehearse <code>docker compose down -v</code> → fresh boot → double seed before every milestone so demo day never turns into a surprise.', 'Diễn tập <code>docker compose down -v</code> → dựng sạch → chạy seed hai lần trước mọi mốc nộp để ngày demo không bao giờ gặp bất ngờ.')
+  t('Use a disposable copy. This deletes project volume data. <code>docker compose down -v</code> → fresh boot → double seed before every milestone so demo day never turns into a surprise.', 'Chỉ dùng bản thử riêng. Lệnh này xoá dữ liệu volume dự án. <code>docker compose down -v</code> → dựng sạch → chạy seed hai lần trước mọi mốc nộp để ngày demo không bao giờ gặp bất ngờ.')
 ], en)}
 <p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('docker', 'dk-9-3-thu-tu-khoi-dong', 'Docker 9.3 — Healthcheck &amp; startup order')} · ${cs('spring-boot', 'sb-3-7-profile-config', 'Spring Boot 3.7 — Profiles')} · ${cs('spring-boot', 'sb-8-1-vi-sao-flyway', 'Spring Boot 8.1 — Why Flyway')} · ${ac('software-development-project', 'swp391-9-1-docker-devops', 'SWP391 9.1 — Docker &amp; DevOps')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-6-5-tu-review-code-ai', t('6.5 — Self-reviewing code as if someone else wrote it &amp; AI review without ghostwriting', '6.5 — Tự review code như người khác viết &amp; AI review không viết hộ'))}.</p>
 `);

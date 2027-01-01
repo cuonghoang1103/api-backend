@@ -71,7 +71,7 @@ const QUIZ10 = [
     [
       'To expose query bottlenecks and measure tail latency|||Để phát hiện truy vấn chậm và đo độ trễ ở nhóm chậm nhất',
       'To ensure PostgreSQL can create indexes only after the table has enough rows|||Để PostgreSQL chỉ tạo index sau khi bảng có đủ dòng',
-      'Because you must always deploy 20,000 dummy rows during your live 15-minute defense|||Vì bạn bắt buộc phải để nguyên 20.000 dòng rác lúc bảo vệ 15 phút',
+      'Because you must always deploy 20,000 dummy rows during your live 15-minute defense|||Vì bạn bắt buộc phải để nguyên 20.000 dòng rác lúc tập trình bày 15 phút',
       'Because p95 is always smaller than the average|||Vì p95 luôn nhỏ hơn giá trị trung bình',
     ],
     0,

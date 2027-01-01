@@ -151,15 +151,23 @@ ${note(t('<strong>Clean-Machine Test (C5 QA Hat) &amp; Spring Boot <code>.env</c
 <li>${mu('C1', en)} ${t('<strong>Lock Repo Governance &amp; Skeleton:</strong> Create the GitHub repository (private if still in progress, or public per lecturer instruction — note Lesson 6.2 on GitHub Free private repo branch-rule limits), initialize <code>.gitignore</code>, <code>.editorconfig</code>, <code>.env.example</code>, <code>docs/CONTRIBUTING.md</code>, and <code>README.md</code>. Verify CT Work project <code>connect</code> is linked to GitHub (see ', '<strong>Khoá quản trị &amp; bộ khung kho mã:</strong> Tạo repo trên GitHub (private nếu còn dở, hoặc public nếu giảng viên cho phép — xem thêm lưu ý về giới hạn khoá nhánh của GitHub Free ở Bài 6.2), khởi tạo <code>.gitignore</code>, <code>.editorconfig</code>, <code>.env.example</code>, <code>docs/CONTRIBUTING.md</code> và <code>README.md</code>. Kiểm tra trang <code>connect</code> trên CT Work đã nối với GitHub (xem ')}${cs('git', 'git-kd-10-noi-ct-work', t('Git Introduction 10 — Connect GitHub to CT Work', 'Git KĐ.10 — Nối GitHub với CT Work'))}).</li>
 <li>${mu('C3', en)} ${t('<strong>Initialize Backend Feature Skeleton:</strong> Generate minimal Spring Boot skeleton (JDK 21, Maven wrapper <code>./mvnw</code>), create empty package-by-feature directories matching your SDS modules, add <code>V1__init.sql</code> placeholder, and make sure <code>application.yml</code> reads <code>${ENV_VAR}</code> with <code>ddl-auto: validate</code>.', '<strong>Khởi tạo khung Backend theo tính năng:</strong> Tạo khung Spring Boot tối giản (JDK 21, kèm Maven wrapper <code>./mvnw</code>), dựng sẵn thư mục package-by-feature khớp các module trong SDS, thêm tệp <code>V1__init.sql</code> và cấu hình <code>application.yml</code> đọc <code>${ENV_VAR}</code> kèm <code>ddl-auto: validate</code>.')}</li>
 <li>${mu('C4', en)} ${t('<strong>Initialize Frontend Feature Skeleton:</strong> Create Vite + React + TypeScript scaffold with <code>src/app/</code>, <code>src/components/</code>, <code>src/features/</code>, <code>src/lib/</code>, plus ESLint + TypeScript strict config (<code>"strict": true</code>).', '<strong>Khởi tạo khung Frontend theo tính năng:</strong> Tạo khung Vite + React + TypeScript với các thư mục <code>src/app/</code>, <code>src/components/</code>, <code>src/features/</code>, <code>src/lib/</code>, bật ESLint và TypeScript strict (<code>"strict": true</code>).')}</li>
-<li>${mu('C5', en)} ${t('<strong>Run the Clean-Machine Hygiene Audit:</strong> Check <code>git status</code> and <code>git ls-files</code> to prove ZERO secrets, ZERO build folders, and ZERO OS/IDE junk are tracked; run the README steps from scratch in a clean directory.', '<strong>Chạy kiểm toán vệ sinh trên thư mục sạch:</strong> Chạy <code>git status</code> và <code>git ls-files</code> để chứng minh KHÔNG có bí mật, KHÔNG có thư mục build và KHÔNG có rác OS/IDE nào bị theo dõi; làm lại đúng các bước trong README từ thư mục mới.')}</li>
+<li>${mu('C5', en)} ${t('<strong>Run the Clean-Machine Hygiene Audit:</strong> Check <code>git status</code> and <code>git ls-files</code> to inspect paths, then scan file contents separately for secrets; run the README steps from scratch in a clean directory.', '<strong>Chạy kiểm toán vệ sinh trên thư mục sạch:</strong> Chạy <code>git status</code> và <code>git ls-files</code> để rà đường dẫn rồi quét riêng nội dung tìm bí mật; làm lại đúng các bước trong README từ thư mục mới.')}</li>
 </ol>
 
 <p>${t('Quick hygiene check commands every C5 QA can run in 10 seconds:', 'Bộ lệnh kiểm toán vệ sinh kho mã mà C5 QA chạy trong 10 giây:')}</p>
-${bash(`# 1. Verify no secret/build files are tracked by Git
-git ls-files | grep -E "(\\.env$|node_modules/|target/|\\.DS_Store|workspace\\.xml)" || echo "CLEAN"
+${bash(`# 1. Check tracked file names only
+(
+  paths=$(git ls-files) || exit 2
+  printf '%s\\n' "$paths" | grep -E '(^|/)([.]env($|[.]local$)|node_modules/|target/|[.]DS_Store$|workspace[.]xml$)|[.]pem$'
+  case $? in
+    0) exit 1 ;;
+    1) echo "No matching paths" ;;
+    *) exit 2 ;;
+  esac
+) || exit $?
 
 # 2. Check line-ending & editor consistency
-cat .editorconfig | head -n 12`)}
+head -n 12 .editorconfig`)}
 
 <h3>${t('6. Five classic repository mistakes — and how to avoid them', '6. Năm lỗi kinh điển khi dựng repo — và cách tránh')}</h3>
 <ul>
@@ -181,7 +189,7 @@ ${apDung([
 ], en)}
 
 ${viecLabflow([
-  [t('Under hats C1 + C3 + C4, set up your LabFlow repository skeleton matching ', 'Dưới mũ C1 + C3 + C4, dựng bộ khung kho mã LabFlow khớp sơ đồ tại ')+lf(t('Repository layout', 'Cấu trúc repo'))+t(': commit <code>.gitignore</code>, <code>.editorconfig</code>, <code>.env.example</code>, <code>docs/CONTRIBUTING.md</code> (with the cross-stack naming table), <code>README.md</code> (all 8 blocks), and empty feature packages for <code>backend/</code> and <code>frontend/</code>. Link the repo in CT Work <code>connect</code> (project <strong>LF #2</strong>).', ': commit <code>.gitignore</code>, <code>.editorconfig</code>, <code>.env.example</code>, <code>docs/CONTRIBUTING.md</code> (kèm bảng quy ước đặt tên xuyên stack), <code>README.md</code> (đủ 8 khối) và các thư mục tính năng khung cho <code>backend/</code> và <code>frontend/</code>. Nối kho vào trang <code>connect</code> trên CT Work (dự án <strong>LF #2</strong>).'), t('Running <code>git ls-files</code> shows zero secrets/build junk; cloning into a clean folder and following <code>README.md</code> builds both empty skeletons cleanly; CT Work <code>code</code> displays your repository.', 'Chạy <code>git ls-files</code> không thấy bí mật/rác build; clone sang thư mục sạch và làm theo <code>README.md</code> build sạch cả hai khung; trang <code>code</code> trên CT Work hiển thị được kho mã của bạn.')]
+  [t('Under hats C1 + C3 + C4, set up your LabFlow repository skeleton matching ', 'Dưới mũ C1 + C3 + C4, dựng bộ khung kho mã LabFlow khớp sơ đồ tại ')+lf(t('Repository layout', 'Cấu trúc repo'))+t(': commit <code>.gitignore</code>, <code>.editorconfig</code>, <code>.env.example</code>, <code>docs/CONTRIBUTING.md</code> (with the cross-stack naming table), <code>README.md</code> (all 8 blocks), and empty feature packages for <code>backend/</code> and <code>frontend/</code>. Link the repo in CT Work <code>connect</code> (project <strong>LF #2</strong>).', ': commit <code>.gitignore</code>, <code>.editorconfig</code>, <code>.env.example</code>, <code>docs/CONTRIBUTING.md</code> (kèm bảng quy ước đặt tên xuyên stack), <code>README.md</code> (đủ 8 khối) và các thư mục tính năng khung cho <code>backend/</code> và <code>frontend/</code>. Nối kho vào trang <code>connect</code> trên CT Work (dự án <strong>LF #2</strong>).'), t('Running <code>git ls-files</code> shows no unwanted paths and a separate content scan finds no suspected secrets; cloning into a clean folder and following <code>README.md</code> builds both empty skeletons cleanly; CT Work <code>code</code> displays your repository.', 'Chạy <code>git ls-files</code> không thấy đường dẫn thừa và phép quét nội dung riêng không báo dấu hiệu lộ bí mật; clone sang thư mục sạch và làm theo <code>README.md</code> build sạch cả hai khung; trang <code>code</code> trên CT Work hiển thị được kho mã của bạn.')]
 ], en)}
 
 ${thuatNgu([

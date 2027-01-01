@@ -1,0 +1,21 @@
+export const title = "RACI for LabFlow, the one-person weekly time-box & the Role Log";
+export const pages = [
+  ["cover", "One student can plan five roles honestly", "Set aside time for each job and record the real person behind every piece of work."],
+  ["timeline", "A baker groups similar work into batches", "Finishing a block helps you focus on the next task.", "One baker at work", "Prepare/Mix dough", "Bake/Watch oven", "Finish/Pack orders"],
+  ["sheet", "Four letters tell you who does what", "Every row needs someone to work and one final owner.", "RACI/Meaning/Question", "R/Responsible/Who works?", "A/*Accountable/Who answers?", "C/Consulted/Whose advice?", "I/Informed/Who gets news?"],
+  ["sheet", "The private plan assigns work to roles", "The same student can use several roles to plan a handoff.", "Internal task/R and A/Consult/Inform", "Plan/C1/C2, C5/C3, C4", "Requirements/*C2/C3, C4, C5/C1", "Server/C3/C4, C5/C1, C2"],
+  ["edit", "The submitted plan names real people", "A short note explains the solo exercise to the reader.", "List C1 to C5 as five students.", "Name the student and supervisor with actual duties.", "Describe the role rotation."],
+  ["clock", "Give each job its own block of time", "An overnight gap fits between a draft and its review.", "Monday/C1 planning/30 minutes", "Monday/C2 draft/2.5 hours", "Tuesday/C5 review/30 minutes", "Tuesday/C3 server work/3 hours"],
+  ["clock", "Leave room for checks and rest", "Sunday closes the week with a report and a break.", "Wednesday/C4 screen/Connect API", "Thursday/C5 review/Find issues", "Friday/C2 update/Revise rules", "Saturday/C5 tests/Check fixes", "Sunday/C1 report/Rest"],
+  ["form", "Start a log with the session you just finished", "A time range is easier to remember right away.", "1", "Role log · LF-14", "Session/12 Oct · 19:00–20:30", "Role and hours/C2 · 1.5 hours", "Output/Draft and screen sketch", "Handoff/C5 next morning"],
+  ["form", "Record the role beside the real hours", "A session belongs to the job you actually did.", "2", "Role log · LF-14", "Session/12 Oct · 19:00–20:30", "Role and hours/C2 · 1.5 hours", "Output/Draft and screen sketch", "Handoff/C5 next morning"],
+  ["form", "An output makes the hours easy to check", "A draft or sketch tells the next role what to open.", "3", "Role log · LF-14", "Session/12 Oct · 19:00–20:30", "Role and hours/C2 · 1.5 hours", "Output/Draft and screen sketch", "Handoff/C5 next morning"],
+  ["form", "Name the next role and the next session", "The next morning starts with a clear review task.", "4", "Role log · LF-14", "Session/12 Oct · 19:00–20:30", "Role and hours/C2 · 1.5 hours", "Output/Draft and screen sketch", "Handoff/C5 next morning"],
+  ["guess", "What should you do with a gap in the log?", "You missed a planned session. Which entry is honest?", "Copy planned hours", "Report the gap and adjust scope", "Add the hours to another role"],
+  ["memo", "B keeps the next plan realistic", "Copying a plan hides the time you still need.", "Weekly note", "Screen work is still open. Review the next goal.", "C1", "Use actual hours and adjust the plan."],
+  ["ranges", "Use the sample ranges to spot neglected work", "These ranges guide planning and never replace actual hours.", "Share of the sample week by role", "C1 · Planning/10/15", "C2 · Analysis/15/20", "C3 · Server/25/30", "C4 · Screen/20/25", "C5 · Testing/15/20"],
+  ["chat", "In a team, replace roles with real names", "People can share work while keeping one final owner.", "Lead/Who answers for this plan?", "Member/I do. Please check my hours.", "Peer/I can review the estimates."],
+  ["interview", "How do you balance coding and testing?", "I reserve a review block before I start coding.", "On Sunday I compare actual hours with my plan.", "I fill in whatever hours look right."],
+  ["practice", "Start your own weekly role log", "Keep the role table in your private workspace.", "Record three real sessions.", "Match each entry to its task card."],
+  ["recap", "A sustainable week leaves an honest record", "Separate roles from real names.", "Group similar work together.", "Log time and evidence immediately.", "Protect review time and rest."],
+];

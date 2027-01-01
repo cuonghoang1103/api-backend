@@ -1,0 +1,21 @@
+export const title = "Dev BE & Dev FE: split by vertical slice, not by technical layer";
+export const pages = [
+  ["cover", "Own a complete feature from screen to data", "Follow one booking across the browser and server while keeping one person responsible for the result."],
+  ["sheet", "Cut through the cake to get every layer", "One slice gives you something a user can try.", "Layer/Booking/Search", "Screen/*Book button/Search box", "Server/*Check slot/Find rooms", "Storage/*Save booking/Read rooms"],
+  ["chat", "Splitting by layer can leave everyone waiting", "A working screen needs a path across all three layers.", "Screen team/What does the reply look like?", "Server team/We need the table first.", "Data team/Which fields matter?", "Lead/Who can show a booking?"],
+  ["edit", "Assign the result to one owner", "A feature owner can ask for help across layers.", "Build every server endpoint first.", "Own cancellation from button to stored state.", "Review the whole journey."],
+  ["ticket", "Changing hats keeps the same owner", "The name on the card stays put while the checks change.", "Feature card", "In progress", "Cancel a booking", "Owner/C3", "Server view/Check permission", "Screen view/Show the reason"],
+  ["form", "Agree on the address before writing either side", "Both sides need the same place to send a booking.", "1", "Sample booking API", "Request/POST to the bookings path", "Input/resourceId = 12", "Success/201 Created", "Clash/409 SLOT_TAKEN"],
+  ["form", "Name the input exactly as the server expects", "A shared field name prevents a silent mismatch.", "2", "Sample booking API", "Request/POST to the bookings path", "Input/resourceId = 12", "Success/201 Created", "Clash/409 SLOT_TAKEN"],
+  ["form", "A successful reply tells the screen what happened", "The screen can now show a newly created booking.", "3", "Sample booking API", "Request/POST to the bookings path", "Input/resourceId = 12", "Success/201 Created", "Clash/409 SLOT_TAKEN"],
+  ["form", "A clash needs its own reply", "The screen can explain the conflict without guessing from free text.", "4", "Sample booking API", "Request/POST to the bookings path", "Input/resourceId = 12", "Success/201 Created", "Clash/409 SLOT_TAKEN"],
+  ["checklist", "Test the slice against real data", "The parts must work together before you close the card.", "Room search review", "*Agree on search rules", "*Test the server query", "Connect the screen to real data", "Check failure cases"],
+  ["wire", "An empty result needs a clear message", "A finished search can return no rooms and still succeed.", "Find a lab", "Requested time", "Selected time range", "Search", "No rooms are free then."],
+  ["memo", "Ask the server for the page you need", "A short list on screen can still hide a huge download.", "Search review", "The table looks small. Where did the filter run?", "C3", "Send the page and filter with the request."],
+  ["guess", "Who must check permission to change a booking?", "The browser already hides the edit button. What protects the data?", "A disabled menu", "A server check on this record", "A clearer warning"],
+  ["sheet", "B protects the record on the server", "Hiding a button helps navigation but cannot enforce access.", "Place/Check/Purpose", "Menu/Hide action/Guide users", "Page/Check route/Guide users", "Server/*Check owner/*Enforce rule"],
+  ["chat", "A shared duty can sit beside feature ownership", "The team can share tools while each person delivers a feature.", "Lead/Who owns this screen?", "Owner/I do, including its data.", "Reviewer/I can check the shared controls."],
+  ["interview", "How can both sides start together?", "We agree on a sample request and replies.", "The screen uses sample data while the server gets tested.", "The screen must always wait."],
+  ["practice", "Make the handshake visible on one card", "Write a request and its replies as C3.", "Match each error to a screen state as C4.", "Try the path together."],
+  ["recap", "One owner can follow the whole feature", "Keep one card across layers.", "Agree on sample replies early.", "Check permissions on the server.", "Show every screen state."],
+];

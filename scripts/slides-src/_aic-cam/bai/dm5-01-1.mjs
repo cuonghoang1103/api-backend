@@ -1,0 +1,21 @@
+export const title = "What a real Leader/PM actually does (not a \"slide collector\")";
+export const pages = [
+  ["cover", "A team lead protects the demo", "See how one student working in five roles can spot a delay and keep a booking on track."],
+  ["memo", "Who watches the runway while you load bags?", "The lead checks what might collide before taking a task.", "Tower log", "Bags are late. Two flights need the same runway.", "C1", "Clear the runway conflict first."],
+  ["sheet", "One lead has several decisions to make", "C1 borrows a small part of each job.", "Role/Question/Decision", "Project manager/Can it fit?/*Cut scope", "Product owner/What matters?/Booking first", "Scrum master/Who is stuck?/Find help", "Tech lead/Safe to merge?/Check tests"],
+  ["timeline", "Denver tested the whole system too late", "Early joint tests can expose trouble while plans can change.", "Denver airport baggage system", "Scope/More work", "Parts/Separate tests", "Integration/Late surprises", "Opening/Delay"],
+  ["edit", "One testable goal gives the week a focus", "A clear goal tells you which work can wait.", "Build booking, chat and dark mode.", "Show that a second booking fails for a taken slot.", "Chat can wait."],
+  ["board", "Put the booking check on the board", "A ready card names an owner and a result to check.", "0", "Slot clash", "C1", "Reject clash"],
+  ["board", "Moving a card starts work without proving success", "An open task still counts as work in progress.", "1", "Slot clash", "C1", "Reject clash"],
+  ["board", "Review checks the change before it lands", "A second pass can catch a missing test.", "2", "Slot clash", "C1", "Reject clash"],
+  ["board", "Only close the card when the proof is ready", "A working demo and its checks make progress visible.", "3", "Slot clash", "C1", "Reject clash"],
+  ["clock", "Check the board before the week slips away", "An empty Done column on Wednesday calls for action.", "Daily/Scan open work/5 minutes", "Wednesday/Check Done/15 minutes", "Sunday/Report results/Board links"],
+  ["ticket", "A new request needs a visible trade", "Writing down the cost keeps the original goal safe.", "Change request", "Pending", "Add a PDF export", "Risk/Less time for booking tests", "Decision/Propose a later release", "Evidence/Record the choice"],
+  ["checklist", "A weekly report needs evidence behind its color", "The open item tells C1 what to check next.", "Sunday review", "*Compare finished work with the goal", "*Check the shared build", "*Name the biggest risk", "Confirm hours for next week"],
+  ["guess", "Which shortcut should a solo lead take?", "You own the repository. How should you land your change?", "Push straight to main", "Skip tests after a local run", "Keep checks and record a self-review"],
+  ["memo", "C keeps a record of the checks", "A direct push can skip checks that protect the shared branch.", "Review record", "One author. C5 self-review attached. Automated checks passed.", "C1", "Keep branch protection on."],
+  ["chat", "The lead can unblock work without taking it over", "A real team can share reviews and keep ownership clear.", "Lead/What is blocking the demo?", "Developer/I need a second look.", "Tester/I can try a taken slot.", "Lead/Keep the fix with its owner."],
+  ["interview", "What would you cut if the demo slipped?", "I would protect the booking check.", "I would ask to move PDF export and record the cost.", "I would promise both and work late."],
+  ["practice", "Write your own C1 review in CT Work", "Open a weekly checklist in docs.", "Enter your real available hours.", "Link one risk to an action you can take."],
+  ["recap", "A lead keeps delivery visible all week", "Choose one goal you can show.", "Check unfinished work early.", "Record the cost of each change.", "Close cards with proof."],
+];

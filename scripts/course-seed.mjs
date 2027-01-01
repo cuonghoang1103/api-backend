@@ -50,6 +50,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
+import { themMaMau } from './lib/ma-mau.mjs'; // 📦 thẻ "Tải mã" cho bài có lệnh chay/<bài>/<tệp>
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
 import { chenBoCongCu, ganVideoBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
 import { loiTenKhoa } from './lib/ten-khoa.mjs';
@@ -312,7 +313,7 @@ if (course) {
 
       const lessonCore = {
         title: l.title, description: l.description ?? null,
-        content: withSimulation(l.content ?? null, { ...l, slug: lslug }, cslug),
+        content: themMaMau(withSimulation(l.content ?? null, { ...l, slug: lslug }, cslug), cslug),
         lessonType: normType(l.type), isFreePreview: l.isFreePreview ?? false, isPublished: l.isPublished ?? true,
         // Only set when present: re-seeding a lesson whose video has not been
         // rendered yet must NOT wipe a video attached in an earlier pass.

@@ -50,6 +50,7 @@ ${cl('danger', `<p><strong>${t('Why vertical slicing matters — BBC Digital Med
 </ol>
 
 <h3>${t('3. Reusable CT Work User Story + AC Card Template (with LabFlow S22/UC-12 Example)', '3. Mẫu thẻ User Story + AC dùng lại được trên CT Work (kèm ví dụ LabFlow S22/UC-12)')}</h3>
+<p>${t('Example dates only. Enter your class dates when adapting this example.', 'Các ngày dưới đây là ngày ví dụ. Khi dùng mẫu, bạn điền ngày của lớp bạn.')}</p>
 <p>${t('Copy this exact card layout into every Req ticket on CT Work (works for any topic — just replace the bracketed domain details). Notice every single scenario tests ONE crisp trigger with ONE unambiguous outcome:', 'Chép nguyên khung thẻ này vào mọi thẻ Req trên CT Work (dùng cho mọi đề tài — chỉ thay nội dung trong ngoặc). Chú ý mỗi kịch bản chỉ kiểm ĐÚNG MỘT thao tác và MỘT kết quả rõ ràng không tự mâu thuẫn:')}</p>
 
 ${out(t(`CARD TITLE : [S22] Create Reservation (Instant Confirm & Conflict Guard)
@@ -84,7 +85,7 @@ ACCEPTANCE CRITERIA (Recommended 1+3+1+ Checklist: 1 Happy + 3 Unhappy + 2 Secur
   [AC-3 · Unhappy Boundary / Out-of-Range] Booking date beyond 14-day horizon (BR-05)
     Given today is 2026-10-20 and I am on step 1 of S22
     When  I choose dtp_Date=2026-11-04 (today + 15 days, outside [today, today+14d]) and click Next
-    Then  LabFlow rejects the request (HTTP 400 on API)
+    Then  LabFlow rejects the request (HTTP 422 on API)
       and displays SM-21 ("Date must be between today and 14 days from today.")
       and zero rows are inserted into DB.
     (Repeat the same boundary pattern for participants > capacity -> SM-28, and for proposed duration > 4h -> SM-23 once confirmed with your lecturer.)
@@ -125,7 +126,7 @@ TIÊU CHÍ CHẤP NHẬN — ACCEPTANCE CRITERIA (Checklist đề xuất 1+3+1+:
     When  Tôi gửi S22 với date=2026-10-20, start=09:00, end=11:00, purpose="ESP32 sensor lab",
           participants=4 kèm Idempotency-Key mới
     Then  LabFlow trả HTTP 201 (ca liền kề [07:00,09:00) và [09:00,11:00) KHÔNG chồng lấn theo BR-04)
-      and hiện SM-10 ("Your reservation has been confirmed.")
+      và hiện SM-10 ("Lượt đặt của bạn đã được xác nhận.")
       and DB lưu 1 reservation (CONFIRMED), 1 active item, 1 QR chưa dùng, 1 dòng audit (BR-14)
       and xếp 1 email xác nhận vào hàng đợi outbox.
 
@@ -133,14 +134,14 @@ TIÊU CHÍ CHẤP NHẬN — ACCEPTANCE CRITERIA (Checklist đề xuất 1+3+1+:
     Given Tôi đang ở bước 2 của màn S22
     When  Tôi nhập "     " (toàn dấu cách) vào txt_Purpose rồi bấm Next (hoặc gọi thẳng API)
     Then  LabFlow chặn gửi (HTTP 400 ở API)
-      and hiện SM-26 ("Purpose is required and must be 10 to 255 characters.")
+      và hiện SM-26 ("Mục đích bắt buộc dài từ 10 đến 255 ký tự.")
       and không chèn dòng nào vào DB.
 
   [AC-3 · Lỗi biên / Ngoài miền] Ngày đặt vượt trần 14 ngày tới (BR-05)
     Given Hôm nay là 2026-10-20 và tôi đang ở bước 1 của S22
     When  Tôi chọn dtp_Date=2026-11-04 (hôm nay + 15 ngày, vượt miền [hôm nay, +14 ngày]) rồi bấm Next
-    Then  LabFlow từ chối (HTTP 400 ở API)
-      and hiện SM-21 ("Date must be between today and 14 days from today.")
+    Then  LabFlow từ chối (HTTP 422 ở API)
+      và hiện SM-21 ("Chọn ngày từ hôm nay đến 14 ngày sau.")
       and không chèn dòng nào vào DB.
     (Làm tương tự cho ca biên số người > sức chứa -> SM-28, và ca thời lượng đề xuất > 4h -> SM-23 sau khi đã chốt với giảng viên.)
 
@@ -195,7 +196,7 @@ ${viecLabflow([
 
 ${thuatNgu([
   ['INVEST', t('Bill Wake\'s 6 quality criteria for a good User Story: Independent, Negotiable, Valuable, Estimable, Small, Testable.', '6 tiêu chí của Bill Wake cho một User Story tốt: Độc lập, Thương lượng được, Có giá trị, Ước lượng được, Nhỏ gọn, Kiểm thử được.')],
-  ['Vertical Slice (Lát cắt dọc)', t('A slim end-to-end feature slice spanning DB, Backend API, Frontend UI, and Tests that delivers verifiable user value.', 'Lát cắt tính năng mỏng chạy thông đầu-cuối từ DB, API Backend, UI Frontend tới Test, tạo ra giá trị kiểm chứng được.')],
+  [t('Vertical Slice', 'Vertical Slice (Lát cắt dọc)'), t('A slim end-to-end feature slice spanning DB, Backend API, Frontend UI, and Tests that delivers verifiable user value.', 'Lát cắt tính năng mỏng chạy thông đầu-cuối từ DB, API Backend, UI Frontend tới Test, tạo ra giá trị kiểm chứng được.')],
   ['Given / When / Then (Gherkin BDD)', t('Structured Acceptance Criteria format naming starting state (Given), action/trigger (When), and observable outcome (Then).', 'Cấu trúc viết Tiêu chí chấp nhận gồm trạng thái đầu (Given), thao tác kích hoạt (When) và kết quả quan sát được (Then).')],
   ['Evil User Story / Security AC', t('An explicit negative Given/When/Then criterion proving unauthorized roles, forged IDs, or abuse payloads are safely rejected.', 'Tiêu chí Given/When/Then phủ định chứng minh sai vai trò, giả mạo ID hay payload tấn công đều bị chặn an toàn.')],
   ['Definition of Ready (DoR)', t('Entry checklist a story card must satisfy (clear AC, BRs, approved mockup, small size) before entering a Sprint.', 'Checklist đầu vào một thẻ phải đạt (AC rõ, đủ BR, mockup đã duyệt, đủ nhỏ) trước khi được kéo vào Sprint.')]

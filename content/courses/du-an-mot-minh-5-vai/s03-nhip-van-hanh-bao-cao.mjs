@@ -112,7 +112,7 @@ const QUIZ3 = [
     'Ariane 5 reused Ariane 4 software without analyzing altered velocity assumptions. Running a 6-Dimension Impact Analysis before approving any CR prevents hidden cascading failures. Lesson 3.5.|||Ariane 5 tái dùng phần mềm Ariane 4 mà không phân tích tác động của giả định vận tốc đổi mới. Chạy Phân tích Ảnh hưởng 6 chiều trước khi duyệt CR chặn đứt lỗi dây chuyền ngầm. Bài 3.5.'),
 
   Q('dm5-3-q10',
-    'Your lecturer approves CR-01 modifying BR-07 (cancel cutoff 2h → 4h). Which full Baseline Ripple sequence prevents spec-vs-code mismatches at Final Defense and aligns with the spirit of ISO/IEC 27001 A.8.32?|||Giảng viên duyệt CR-01 sửa BR-07 (hạn huỷ 2h → 4h). Chuỗi Lan truyền Đường cơ sở nào tránh lỗi lệch đặc tả-sản phẩm lúc Bảo vệ cuối và phù hợp tinh thần kiểm soát ISO/IEC 27001 A.8.32?',
+    'In a practice copy, your lecturer approves CR-01 modifying BR-07 (cancel cutoff 2h → 4h). Which full Baseline Ripple sequence prevents spec-vs-code mismatches at Final Defense and aligns with the spirit of ISO/IEC 27001 A.8.32?|||Trong bản diễn tập, giảng viên duyệt CR-01 sửa BR-07 (hạn huỷ 2h → 4h). Chuỗi Lan truyền Đường cơ sở nào tránh lỗi lệch đặc tả-sản phẩm lúc Bảo vệ cuối và phù hợp tinh thần kiểm soát ISO/IEC 27001 A.8.32?',
     [
       'Change the Java condition first and update the documents after the next release|||Sửa điều kiện Java trước rồi cập nhật tài liệu sau bản phát hành kế',
       'Update the baseline, trace affected items, implement and retest|||Cập nhật baseline, truy vết phần bị ảnh hưởng, sửa rồi kiểm tra lại',

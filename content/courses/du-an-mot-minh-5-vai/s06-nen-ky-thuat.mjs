@@ -106,7 +106,7 @@ const QUIZ6 = [
       'Publish on every interface, update the schema automatically and seed fixed dates|||Mở cổng trên mọi giao diện, tự cập nhật schema rồi seed ngày cố định',
       'Bind to loopback, validate the schema with Flyway migrations and seed relative dates|||Gắn cổng vào loopback, kiểm tra schema sau migration Flyway rồi seed ngày tương đối',
       'Put the JWT secret in a Vite variable and let Hibernate create the schema|||Đặt JWT secret trong biến Vite rồi để Hibernate tạo schema',
-      'Hardcode "postgres" as the fallback password and seed fixed past dates like 2026-10-01|||Đặt mật khẩu mặc định "postgres" và seed ngày quá khứ cố định như 2026-10-01',
+      'Hardcode "postgres" as the fallback password and seed fixed past dates like the example date 2026-10-01|||Đặt mật khẩu mặc định "postgres" và seed ngày quá khứ cố định như ngày ví dụ 2026-10-01',
     ],
     1,
     'Localhost binding prevents Internet exposure via Docker iptables, ddl-auto=validate keeps Flyway authoritative, relative dates keep demos fresh, and idempotent synthetic seeds prevent duplicate rows and PII leaks. Lesson 6.4.|||Gắn localhost chặn phơi cổng ra Internet qua iptables Docker, ddl-auto=validate giữ Flyway là nguồn sự thật, ngày tương đối giúp demo luôn mới và seed giả idempotent chặn trùng dòng lẫn lộ PII. Bài 6.4.'),

@@ -48,7 +48,7 @@ ${bang(
 
 <h3>${t('2. Three Famous Real-World Industry Decisions (cite these at defense &amp; interviews!)', '2. Ba quyết định &amp; sự cố kiến trúc nổi tiếng ngoài đời thật (đem ra bảo vệ &amp; phỏng vấn!)')}</h3>
 <p>${t(
-    'When a classmate or interviewer asks "Isn\'t a monolith outdated?", you do not argue with opinions — you cite Martin Fowler\'s <strong>MonolithFirst</strong> (martinfowler.com, June 2015: almost all successful microservice systems started as a monolith that grew too big) AND three đã kiểm chứng engineering case studies from billion-dollar companies:',
+    'When a classmate or interviewer asks "Isn\'t a monolith outdated?", you do not argue with opinions — you cite Martin Fowler\'s <strong>MonolithFirst</strong> (martinfowler.com, June 2015: almost all successful microservice systems started as a monolith that grew too big) AND three verified engineering case studies from billion-dollar companies:',
     'Khi bạn cùng lớp hay nhà tuyển dụng hỏi "Monolith chẳng phải lỗi thời rồi sao?", bạn không cãi bằng cảm tính — bạn trích nguyên tắc <strong>MonolithFirst</strong> của Martin Fowler (martinfowler.com, 6/2015: hầu hết hệ thống microservices thành công đều đi lên từ một monolith lớn dần) CÙNG ba ca kỹ thuật có thật từ các công ty tỷ đô:')}</p>
 
 ${cl('info', `<ul>
@@ -90,7 +90,7 @@ ${cl('info', `<ul>
 
 <p>${t('Use this <strong>Reusable ADR Template</strong> (copy straight into <code>docs/adr/ADR-001-architecture-style.md</code> and CT Work <code>docs</code>):', 'Dùng ngay <strong>Mẫu ADR dùng lại được</strong> dưới đây (chép thẳng vào <code>docs/adr/ADR-001-architecture-style.md</code> và trang <code>docs</code> trên CT Work — giữ nguyên tiêu đề tiếng Anh chuẩn dự án SEP490/công ty: 1. Bối cảnh &amp; yếu tố dẫn dắt · 2. Quyết định · 3. Phương án cân nhắc &amp; lý do bác bỏ · 4. Hệ quả tích cực/tiêu cực · 5. Lộ trình tách sau này):')}</p>
 
-${out(`# ADR-[001]: [Decision Title — e.g. Adopt Modular Monolith ("Monolith-First") for LabFlow AI]
+${out(t(`# ADR-[001]: [Decision Title — e.g. Adopt Modular Monolith ("Monolith-First") for LabFlow AI]
 - Status      : [Proposed | Accepted | Superseded by ADR-xxx]
 - Date        : [yyyy-mm-dd]
 - Deciders    : [C1 Leader/PM, C3 Dev BE Lead, C4 Dev FE Lead — Reviewed by Lecturer/PO]
@@ -119,7 +119,25 @@ enforcing strict package-by-feature boundaries (see 5 Module Rules in Lesson 5.2
 ## 5. Evolution / Extraction Path ("When would we split?")
 If a module later demands independent scaling or a dedicated team (e.g. v2 AI RAG service or
 high-rate IoT telemetry ingestion), its facade interface + private tables + event contract
-let us extract it into a standalone service without rewriting the booking core.`)}
+let us extract it into a standalone service without rewriting the booking core.`, `# ADR-[001] · [Tên quyết định, ví dụ chọn khối đơn chia mô-đun cho LabFlow AI]
+- Trạng thái [Đề xuất | Đã duyệt | Được ADR-xxx thay thế]
+- Ngày [yyyy-mm-dd]
+- Người quyết định [C1, C3, C4] · Người duyệt [giảng viên hoặc PO]
+- Tài liệu liên quan [QA-01, SDS §1.1, NFR 4.2.1-2]
+
+## 1. Bối cảnh và yêu cầu
+- Nhóm và thời gian [1 sinh viên, 5 vai, 10 tuần SWP391]
+- NFR [không trùng ca khi nhận 50 yêu cầu đồng thời]
+- Ràng buộc [1 máy chủ, công nghệ cần được duyệt]
+
+## 2. Quyết định
+Chia gói theo chức năng như bài 5.2. Ghi rõ công nghệ đã chọn.
+
+## 3. Các phương án khác
+Ghi lý do cân nhắc kiến trúc phân tầng và dịch vụ nhỏ.
+
+## 4. Hệ quả
+Đánh giá chi phí triển khai và kiểm ranh giới gói bằng ArchUnit.`))}
 
 <h3>${t('4. Worked Example on LabFlow AI: Why Modular Monolith Wins Here', '4. Ví dụ trên LabFlow AI: Vì sao Modular Monolith thắng tuyệt đối')} ${mu('C1', en)}</h3>
 <p>${t(
@@ -164,11 +182,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Modular Monolith (Đơn khối phân module)', t('A single deployable application whose internal codebase is partitioned into loosely coupled, high-cohesion business modules with strict boundaries.', 'Một ứng dụng triển khai duy nhất nhưng mã nguồn bên trong được chia thành các module nghiệp vụ gắn kết cao, phụ thuộc thấp với ranh giới nghiêm ngặt.')],
-  ['Conway\'s Law (Định luật Conway, 1968)', t('Melvin Conway\'s principle that system architecture inevitably mirrors the communication structure of the organization building it.', 'Nguyên lý của Melvin Conway cho thấy kiến trúc hệ thống luôn phản chiếu cấu trúc giao tiếp của tổ chức xây dựng nó.')],
-  ['MonolithFirst (Đơn khối trước — Fowler, 2015)', t('Strategy of building a well-modularized monolith first and only extracting microservices once domain boundaries and scaling bottlenecks are proven.', 'Chiến lược xây đơn khối phân module sạch trước rồi chỉ tách microservice khi ranh giới miền nghiệp vụ và nút thắt tải đã được chứng minh rõ.')],
-  ['ADR — Architecture Decision Record (Bản ghi Quyết định Kiến trúc)', t('A short, immutable, numbered record capturing the context, chosen architectural decision, rejected alternatives, and trade-offs.', 'Tài liệu ngắn, đánh số, bất biến ghi lại bối cảnh, quyết định kiến trúc đã chọn, các phương án bị bác và đánh đổi đi kèm.')],
-  ['Resume-Driven Development (Thiết kế theo từ khoá CV)', t('Anti-pattern of selecting complex trendy technologies (e.g. Kubernetes/microservices) to decorate a CV rather than solve actual project drivers.', 'Phản mẫu chọn công nghệ phức tạp theo trào lưu (như Kubernetes/microservices) chỉ để làm đẹp CV thay vì giải đúng bài toán dự án.')]
+  [t('Modular Monolith', 'Modular Monolith (Đơn khối phân module)'), t('A single deployable application whose internal codebase is partitioned into loosely coupled, high-cohesion business modules with strict boundaries.', 'Một ứng dụng triển khai duy nhất nhưng mã nguồn bên trong được chia thành các module nghiệp vụ gắn kết cao, phụ thuộc thấp với ranh giới nghiêm ngặt.')],
+  [t('Conway\'s Law', 'Conway\'s Law (Định luật Conway, 1968)'), t('Melvin Conway\'s principle that system architecture inevitably mirrors the communication structure of the organization building it.', 'Nguyên lý của Melvin Conway cho thấy kiến trúc hệ thống luôn phản chiếu cấu trúc giao tiếp của tổ chức xây dựng nó.')],
+  [t('MonolithFirst', 'MonolithFirst (Đơn khối trước — Fowler, 2015)'), t('Strategy of building a well-modularized monolith first and only extracting microservices once domain boundaries and scaling bottlenecks are proven.', 'Chiến lược xây đơn khối phân module sạch trước rồi chỉ tách microservice khi ranh giới miền nghiệp vụ và nút thắt tải đã được chứng minh rõ.')],
+  [t('ADR — Architecture Decision Record', 'ADR — Architecture Decision Record (Bản ghi Quyết định Kiến trúc)'), t('A short, immutable, numbered record capturing the context, chosen architectural decision, rejected alternatives, and trade-offs.', 'Tài liệu ngắn, đánh số, bất biến ghi lại bối cảnh, quyết định kiến trúc đã chọn, các phương án bị bác và đánh đổi đi kèm.')],
+  [t('Resume-Driven Development', 'Resume-Driven Development (Thiết kế theo từ khoá CV)'), t('Anti-pattern of selecting complex trendy technologies (e.g. Kubernetes/microservices) to decorate a CV rather than solve actual project drivers.', 'Phản mẫu chọn công nghệ phức tạp theo trào lưu (như Kubernetes/microservices) chỉ để làm đẹp CV thay vì giải đúng bài toán dự án.')]
 ], en)}
 
 ${tomTat([

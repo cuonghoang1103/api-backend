@@ -88,7 +88,7 @@ const QUIZ5 = [
       'Only GraphQL needs API contracts; REST never needs them|||Chỉ GraphQL mới cần hợp đồng API; REST không cần'
     ],
     1,
-    'Contract-First unlocks parallel BE/FE work (avoiding Mars Climate Orbiter-style mismatches) and forces narrow Request DTOs where actor identity comes strictly from the đã kiểm chứng JWT. Lesson 5.4.|||Contract-First cho phép BE/FE chạy song song (tránh lệch giao tiếp kiểu Mars Climate Orbiter) và ép dùng Request DTO gọn nơi danh tính người gọi lấy tuyệt đối từ JWT đã xác thực. Bài 5.4.'),
+    'Contract-First unlocks parallel BE/FE work (avoiding Mars Climate Orbiter-style mismatches) and forces narrow Request DTOs where actor identity comes strictly from the verified JWT. Lesson 5.4.|||Contract-First cho phép BE/FE chạy song song (tránh lệch giao tiếp kiểu Mars Climate Orbiter) và ép dùng Request DTO gọn nơi danh tính người gọi lấy tuyệt đối từ JWT đã xác thực. Bài 5.4.'),
 
   Q('dm5-5-q8',
     'In a React + TypeScript Frontend Design (Lesson 5.5), where should (A) the fetched list of available labs and (B) search/filter/page query controls on screen `S20` live?|||Trong Thiết kế Frontend React + TypeScript (Bài 5.5), (A) danh sách phòng lab trống gọi từ API và (B) bộ lọc tìm kiếm/số trang trên màn `S20` nên đặt ở nhóm State nào?',

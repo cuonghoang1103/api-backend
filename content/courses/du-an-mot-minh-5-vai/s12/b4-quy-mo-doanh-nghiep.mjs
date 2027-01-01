@@ -60,7 +60,7 @@ ${bang(
     'In a student project you often deploy straight from your laptop or CI to one demo server. In an enterprise, code NEVER jumps straight from a developer\'s branch to live customers. It promotes step-by-step through isolated environments, each with stricter access control:',
     'Ở đồ án sinh viên bạn thường deploy thẳng từ máy cá nhân hoặc CI lên một máy chủ demo duy nhất. Ở doanh nghiệp, code KHÔNG BAO GIỜ nhảy thẳng từ nhánh lập trình viên lên khách hàng thật. Nó đi từng nấc qua các môi trường cô lập, nấc sau khoá quyền chặt hơn nấc trước:')}</p>
 
-<pre><code>  +--------+     PR+CI      +--------+    Auto/QA     +------------+   UAT Sign-off  +------------+
+<pre><code>${t(`  +--------+     PR+CI      +--------+    Auto/QA     +------------+   UAT Sign-off  +------------+
   | LOCAL  | ------------&gt;  |  DEV   | ------------&gt;  | SIT / QA   | --------------&gt; |  STAGING / |
   | Laptop |                | Shared |                | Integrated |                 |  UAT Mirror|
   +--------+                +--------+                +------------+                 +-----+------+
@@ -70,7 +70,15 @@ ${bang(
                                                       +--------------------------------------------------------+
                                                       | PRODUCTION (Canary e.g. 1%-&gt;10%-&gt;50%-&gt;100% / BG)      |
                                                       | Zero direct dev DB access · 24/7 On-Call               |
-                                                      +--------------------------------------------------------+</code></pre>
+                                                      +--------------------------------------------------------+`, `  Máy cá nhân
+    ↓
+  Môi trường phát triển chung sau PR và CI
+    ↓
+  Kiểm tích hợp
+    ↓
+  Kiểm chấp nhận trên môi trường thử
+    ↓
+  Phát hành từng đợt, theo dõi lỗi và chuẩn bị khôi phục`)}</code></pre>
 
 ${bang(
   [t('Environment', 'Môi trường'), t('Who Uses It', 'Ai dùng'), t('Data &amp; Access Policy', 'Chính sách Dữ liệu &amp; Quyền'), t('Promotion Gate to Next Stage', 'Cổng lên tầng kế tiếp')],

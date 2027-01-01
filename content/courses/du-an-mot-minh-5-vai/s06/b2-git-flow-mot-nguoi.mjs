@@ -31,7 +31,7 @@ ${cl('warn', `<strong>⚖️ ${t('Academic Honesty Reminder (Solo 5-Role Rule)',
 <h3>${t('2. General Workflow: GitHub Flow tailored for 1–5 people (no duplication of Git basics)', '2. Quy trình tổng quát: GitHub Flow chuẩn cho đội 1–5 người (không lặp lại cơ bản Git)')}</h3>
 <p>${t('You already have full Git command tutorials in ', 'Bạn đã có toàn bộ hướng dẫn lệnh Git ở ')}${cs('git', 'git-7-1-chien-luoc-nhanh', 'Git 7.1 — Branching strategies')}${t(', ', ', ')}${cs('git', 'git-6-1-giai-phau-pr', 'Git 6.1 — Anatomy of a PR')}${t(', and team rules in ', ' và quy ước nhóm ở ')}${cs('agile-teamwork', 'agl-3-1-quy-uoc', 'Agile Teamwork 3.1')} / ${cs('agile-teamwork', 'agl-3-2-pr-tot', '3.2')}${t('. Here is the exact <strong>end-to-end 7-step solo-team cycle</strong> showing which hat acts at each gate:', '. Dưới đây là đúng <strong>vòng lặp 7 bước đầu-cuối cho công ty một người</strong> chỉ rõ mũ nào làm việc ở từng chốt:')}</p>
 
-<pre><code>  [CT Work Card: LF-22 (In Progress)]
+<pre><code>${t(`  [CT Work Card: LF-22 (In Progress)]
         |
         | 1. (C3/C4 Dev) Sync main &amp; cut short-lived branch (&lt;= 2-3 days)
         |    git switch main &amp;&amp; git pull &amp;&amp; git switch -c feat/lf-22-reservation-wizard
@@ -52,7 +52,15 @@ ${cl('warn', `<strong>⚖️ ${t('Academic Honesty Reminder (Solo 5-Role Rule)',
         v
   [C1 Maintainer Hat]
         | 6. Verify CI green + DoD + Evidence on card -&gt; Squash/Merge PR into main &amp; delete branch
-        | 7. Move CT Work card -&gt; "Done" (at Milestone end: C1 tags iter1 / iter2 / iter3)</code></pre>
+        | 7. Move CT Work card -&gt; "Done" (at Milestone end: C1 tags iter1 / iter2 / iter3)`, `  Thẻ LF-22 · C3/C4 cập nhật main và tạo nhánh ngắn
+    ↓
+  Ghi commit nhỏ, mở PR có minh chứng
+    ↓
+  Đợi CI, nghỉ rồi chuyển vai rà mã
+    ↓
+  Sửa lỗi, rà lại và gộp khi đủ điều kiện
+    ↓
+  C1 chốt thẻ, gắn tag theo mốc`)}</code></pre>
 
 <h3>${t('3. Branch, Commit &amp; Merge Policy Matrix (reusable blank rules + LabFlow mapping)', '3. Ma trận Luật Nhánh, Commit &amp; Merge (khung dùng lại được + ánh xạ LabFlow)')}</h3>
 ${bang(
@@ -70,7 +78,7 @@ ${bang(
 <h3>${t('4. Fillable Pull Request Template (commit at .github/PULL_REQUEST_TEMPLATE.md)', '4. Mẫu Pull Request điền được (lưu sẵn tại .github/PULL_REQUEST_TEMPLATE.md)')}</h3>
 <p>${t('GitHub automatically pre-fills every new PR body with this file. Even when working alone, filling it out forces your Dev hat to explain <em>why</em> and prove <em>how you tested</em> before your Reviewer hat reads a single line of code:', 'GitHub tự động điền sẵn tệp này vào mọi PR mới mở. Kể cả khi làm một mình, tự điền đủ 5 mục ép mũ Dev giải thích <em>vì sao làm vậy</em> và chứng minh <em>đã test thế nào</em> trước khi mũ Reviewer đọc bất kỳ dòng code nào:')}</p>
 
-${out(`## 1. Linked Ticket &amp; Scope
+${out(t(`## 1. Linked Ticket &amp; Scope
 - CT Work Card: LF-___ (Screen/Req: S___)
 - Hat authoring this PR: [ ] C3 Dev BE  [ ] C4 Dev FE  [ ] C1 Infra/Docs
 
@@ -90,7 +98,24 @@ ${out(`## 1. Linked Ticket &amp; Scope
 ## 5. Self-Review &amp; Honesty Sign-Off (filled AFTER cooling-off gap under C5/C1)
 - Cooling-off gap observed: ___ hours
 - [ ] 100% hand-coded (AI used strictly as reviewer/mentor, logged in Template5)
-- [ ] Reviewed diff line-by-line on GitHub; zero secrets or debug logs`)}
+- [ ] Reviewed diff line-by-line on GitHub; zero secrets or debug logs`, `## 1. Phạm vi
+- Thẻ LF-___, màn S___, vai viết [ ] C3 [ ] C4 [ ] C1
+
+## 2. Thay đổi và lý do
+- Ghi tối đa 5 ý.
+
+## 3. Minh chứng
+- [ ] Lệnh chạy và số ca đơn vị, tích hợp đạt ___
+- [ ] Đã thử ô trống, giá trị biên, xung đột, quyền 401/403.
+- Link ảnh, kết quả curl hoặc nhật ký kiểm thử ___
+
+## 4. Cập nhật
+- [ ] Thử Flyway trên CSDL sạch, ghi biến mới vào .env.example và README.
+- [ ] Sửa SRS, SDS, OpenAPI nếu đổi hợp đồng hoặc luật.
+
+## 5. Tự rà sau khi nghỉ ___ giờ
+- [ ] C5 xem từng dòng thay đổi, kiểm bí mật và mã gỡ lỗi.
+- [ ] Ghi rõ phần AI hỗ trợ và quyết định của mình.`))}
 
 <h3>${t('5. Protecting main on GitHub — even when you are the sole admin', '5. Khoá nhánh main trên GitHub — ngay cả khi bạn là admin duy nhất')}</h3>
 <p>${t('Under ', 'Dưới mũ ')}${mu('C1', en)}${t(', open GitHub → <strong>Settings → Rules → Rulesets (or Branch protection rules)</strong> for <code>main</code> (detailed walkthrough in ', ', vào GitHub → <strong>Settings → Rules → Rulesets (hoặc Branch protection rules)</strong> cho nhánh <code>main</code> (xem chi tiết từng nút ở ')}${cs('git', 'git-6-4-bao-ve-nhanh', 'Git 6.4 — Branch protection')}${t('). Turn on these 4 locks:', '). Bật đủ 4 ổ khoá sau:')}</p>
@@ -133,7 +158,7 @@ ${phongVan([
 ], en)}
 
 ${apDung([
-  [t('Different topic — Multi-vendor E-commerce Marketplace', 'Đề tài khác — Sàn thương mại điện tử nhiều người bán'), t('Replace the <code>LF-</code> prefix with your marketplace ticket prefix (e.g., <code>EC-14</code>): branch <code>feat/ec-14-cart-checkout</code>, commits <code>feat(EC-14): reserve stock with row lock</code>, and add a mandatory checkbox in <code>PULL_REQUEST_TEMPLATE.md</code> for "Money/tax rounding đã kiểm chứng with BigDecimal, never float/double."', 'Chỉ cần thay tiền tố <code>LF-</code> bằng mã thẻ sàn TMĐT (vd <code>EC-14</code>): nhánh <code>feat/ec-14-cart-checkout</code>, commit <code>feat(EC-14): giu ton kho bang khoa dong</code>, và thêm một ô tích bắt buộc trong <code>PULL_REQUEST_TEMPLATE.md</code>: "Tính tiền/thuế dùng BigDecimal, tuyệt đối không dùng float/double."')],
+  [t('Different topic — Multi-vendor E-commerce Marketplace', 'Đề tài khác — Sàn thương mại điện tử nhiều người bán'), t('Replace the <code>LF-</code> prefix with your marketplace ticket prefix (e.g., <code>EC-14</code>): branch <code>feat/ec-14-cart-checkout</code>, commits <code>feat(EC-14): reserve stock with row lock</code>, and add a mandatory checkbox in <code>PULL_REQUEST_TEMPLATE.md</code> for "Money/tax rounding verified with BigDecimal, never float/double."', 'Chỉ cần thay tiền tố <code>LF-</code> bằng mã thẻ sàn TMĐT (vd <code>EC-14</code>): nhánh <code>feat/ec-14-cart-checkout</code>, commit <code>feat(EC-14): giu ton kho bang khoa dong</code>, và thêm một ô tích bắt buộc trong <code>PULL_REQUEST_TEMPLATE.md</code>: "Tính tiền/thuế dùng BigDecimal, tuyệt đối không dùng float/double."')],
   [t('Real 5-person team (SEP490 Capstone)', 'Đồ án nhóm thật 5 người (SEP490)'), t('Add ONE extra rule in GitHub Branch Protection: <strong>"Require at least 1 approving review from someone other than the author"</strong> + enable "Dismiss stale pull request approvals when new commits are pushed." Rotate reviewers weekly so all 5 members know the codebase before Final Presentation (see ', 'Bật thêm ĐÚNG MỘT luật trong Branch Protection trên GitHub: <strong>"Bắt buộc ít nhất 1 lượt Approve từ người KHÁC tác giả"</strong> + bật tự huỷ duyệt cũ khi push commit mới. Xoay vòng người review mỗi tuần để cả 5 bạn đều hiểu mã trước ngày bảo vệ (xem ')+cs('agile-teamwork', 'agl-4-1-muc-dich', 'Agile Teamwork 4.1')+').'],
   [t('Large enterprise / outsourcing company (FPT Software, 20–100 people)', 'Công ty lớn / dự án outsourcing (FPT Software, 20–100 người)'), t('Teams often run Trunk-Based Development with feature flags (or Release Branches <code>release/2.4</code> when maintaining multiple client versions in parallel), Jira/Azure DevOps smart commits auto-transitioning tickets, <code>CODEOWNERS</code> requiring Tech Lead + Security approvals, and mandatory GPG/SSH signed commits.', 'Các đội lớn thường dùng Trunk-Based Development kèm feature flag (hoặc nhánh phát hành <code>release/2.4</code> khi phải bảo trì song song nhiều bản cho khách), smart commit của Jira/Azure DevOps tự chuyển trạng thái thẻ, <code>CODEOWNERS</code> ép Tech Lead + Bảo mật duyệt, và bắt buộc ký commit bằng GPG/SSH.')]
 ], en)}

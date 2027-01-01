@@ -14,7 +14,7 @@ const L104 = (en) => {
   return vo(en, 'Chapter 10 · Lesson 10.4', 'Chương 10 · Bài 10.4', `
 <h2>${t('10.4 — Release: versioning, changelog, Software Package &amp; demo deployment', '10.4 — Release: phiên bản, changelog, Software Package, deploy demo')}</h2>
 <p class="lead">${t(
-    'Writing code that runs on your own laptop is only half the job — shipping a <strong>sealed, reproducible, auditable Release</strong> that a stranger (your lecturer, examiner, or next teammate) can unpack on a clean machine and run in under 10 minutes is what makes you an engineer. Drawing directly from enterprise release practices and the official FPT SEP490/SWP391 Software Package framework, this lesson walks you through <strong>immutable Git tags &amp; versioning</strong>, traceable <strong>Release Notes / Changelogs</strong>, assembling the <strong>9-item Deliverable Package</strong>, staging deployment with a đã kiểm chứng <strong>backup/restore drill</strong>, and recording a <strong>Plan-B offline demo video</strong>.',
+    'Writing code that runs on your own laptop is only half the job — shipping a <strong>sealed, reproducible, auditable Release</strong> that a stranger (your lecturer, examiner, or next teammate) can unpack on a clean machine and run in under 10 minutes is what makes you an engineer. Drawing directly from enterprise release practices and the official FPT SEP490/SWP391 Software Package framework, this lesson walks you through <strong>immutable Git tags &amp; versioning</strong>, traceable <strong>Release Notes / Changelogs</strong>, assembling the <strong>9-item Deliverable Package</strong>, staging deployment with a verified <strong>backup/restore drill</strong>, and recording a <strong>Plan-B offline demo video</strong>.',
     'Viết code chạy được trên laptop của riêng mình mới chỉ đi được nửa chặng đường — giao nộp một <strong>Bản phát hành (Release) đóng gói kín, tái lập được và kiểm chứng được</strong> để một người lạ (giảng viên, hội đồng hoặc đồng đội tiếp quản) mở ra trên máy sạch và chạy được dưới 10 phút mới là đẳng cấp kỹ sư. Kết hợp chuẩn phát hành doanh nghiệp với khung Software Package của SEP490/SWP391, bài này hướng dẫn bạn trọn vẹn <strong>đánh phiên bản &amp; tag Git bất biến</strong>, viết <strong>Release Notes / Changelog</strong> có truy vết mã, đóng gói <strong>Software Package đủ 9 hạng mục</strong>, deploy staging kèm <strong>diễn tập sao lưu/khôi phục DB</strong> và quay <strong>video demo dự phòng Plan B</strong>.')}</p>
 
 <h3>${t('Everyday picture: shipping a sealed boxed product vs. handing someone loose parts', 'Liên tưởng đời thường: giao một hộp sản phẩm niêm phong vs. đưa một rổ linh kiện rời')}</h3>
@@ -22,10 +22,10 @@ const L104 = (en) => {
     'When you buy an espresso machine, the factory does not dump loose wires, screws, and an old blueprint into a plastic bag. It seals an exact model version inside a box, prints a packing list of every item inside, includes a 1-page Quick Start sheet, tests one sample from the batch, and stamps a serial number so any defect can be traced back to the exact build. A <strong>Software Package + Git Tag</strong> is that exact sealed box: immutable source + exact DB scripts + synchronized documents + runnable deployment recipe + proof that it actually boots from scratch.',
     'Khi bạn mua một chiếc máy pha cà phê, nhà máy không đổ dây điện rời, ốc vít và bản vẽ cũ vào túi ni-lông rồi đưa khách. Họ niêm phong đúng phiên bản máy trong hộp, in danh mục đóng gói đầy đủ từng món bên trong, kẹp tờ hướng dẫn chạy nhanh 1 trang, chạy thử mẫu kiểm tra xuất xưởng và đóng số sê-ri để truy vết chính xác bản dựng. <strong>Software Package + Git Tag</strong> chính là chiếc hộp niêm phong đó: mã nguồn bất biến + đúng script CSDL + tài liệu khớp phiên bản + công thức triển khai chạy được + bằng chứng đã khởi động thành công từ con số 0.')}</p>
 
-<h3>${t('1. Why chưa kiểm thử releases &amp; chưa kiểm thử backups fail — đã kiểm chứng real-world evidence', '1. Vì sao bản phát hành &amp; bản sao lưu chưa từng chạy thử sẽ phản bội bạn — nguồn thật')}</h3>
+<h3>${t('1. Why untested releases &amp; untested backups fail — verified real-world evidence', '1. Vì sao bản phát hành &amp; bản sao lưu chưa từng chạy thử sẽ phản bội bạn — nguồn thật')}</h3>
 <ul>
 <li>${t(
-    '<strong>GitLab.com Database Incident (January 31, 2017 — GitLab Official Postmortem):</strong> During maintenance, an engineer accidentally deleted the primary PostgreSQL directory. When the team reached for recovery, <strong>all five</strong> backup/replication mechanisms failed or were outdated/misconfigured (one silent cron failure, mismatched <code>pg_dump</code> versions, unmonitored snapshots) — only a 6-hour-old manual LVM snapshot saved the company. This incident strongly reinforced a well-known operations adage: an chưa kiểm thử backup — or a release package you have never booted on a clean environment — cannot be counted on as existing.',
+    '<strong>GitLab.com Database Incident (January 31, 2017 — GitLab Official Postmortem):</strong> During maintenance, an engineer accidentally deleted the primary PostgreSQL directory. When the team reached for recovery, <strong>all five</strong> backup/replication mechanisms failed or were outdated/misconfigured (one silent cron failure, mismatched <code>pg_dump</code> versions, unmonitored snapshots) — only a 6-hour-old manual LVM snapshot saved the company. This incident strongly reinforced a well-known operations adage: an untested backup — or a release package you have never booted on a clean environment — cannot be counted on as existing.',
     '<strong>Sự cố mất CSDL GitLab.com (31/01/2017 — Báo cáo Postmortem chính thức của GitLab):</strong> Trong lúc bảo trì, một kỹ sư lỡ tay xoá nhầm thư mục PostgreSQL chính. Khi đội ngũ tìm cách khôi phục, <strong>cả năm</strong> cơ chế sao lưu/nhân bản đều hỏng hoặc lệch phiên bản (cron lỗi âm thầm không báo, lệch phiên bản <code>pg_dump</code>, snapshot không ai kiểm) — chỉ một bản chụp LVM thủ công cách đó 6 tiếng cứu được công ty. Sự cố này củng cố một châm ngôn phổ biến trong ngành vận hành: một bản sao lưu chưa từng chạy thử khôi phục — hay gói phát hành chưa từng chạy thử trên môi trường sạch — thì coi như không thể trông cậy được.')}</li>
 <li>${t(
     '<strong>Semantic Versioning 2.0.0 (Tom Preston-Werner, <em>semver.org</em>) &amp; Keep a Changelog (<em>keepachangelog.com</em>):</strong> Industry-standard numbering (<code>MAJOR.MINOR.PATCH</code>) and structured human-readable changelogs (Added / Changed / Fixed / Known Issues) ensure teammates, users, and examiners instantly know what changed without reading 300 raw git commits.',
@@ -35,11 +35,17 @@ const L104 = (en) => {
 ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng — bài thao tác chi tiết đã có sẵn')}:</strong> ${t('For GitLab/GitHub tag UI basics, Docker Compose production files, and VPS deploy/backup scripts, review ', 'Về thao tác gắn tag cơ bản, viết Docker Compose production và script deploy/sao lưu VPS chi tiết, xem thêm ')}${ac('software-development-project', 'swp391-6-1-build-staging-cicd', t('SWP391 6.1 — What to submit & tagging', 'SWP391 6.1 — Nộp gì & gắn tag'))}, ${ac('software-development-project', 'swp391-6-2-db-script-demo-video', 'SWP391 6.2 — DB script & video demo')}, ${cs('git', 'git-16-3-phat-hanh-hotfix', 'Git 16.3 — Tag v1.0.0, release notes & hotfix')}, ${cs('docker', 'dk-16-2-compose-dev-prod', 'Docker 16.2 — Compose dev & prod')}, ${t('and ', 'và ')}${cs('deploy-vps', 'deploy-10-4-kiem-chung', t('Deploy VPS 10.4 — Proving a backup with a restore', 'Deploy VPS 10.4 — Chứng minh sao lưu bằng phục hồi'))}${t('. Here we unify everything into the <strong>5-Role Release &amp; Software Package Pipeline</strong>.', '. Bài này ráp tất cả thành <strong>Quy trình Phát hành &amp; Đóng gói Software Package 5 vai</strong>.')}</p>`)}
 
 <h3>${t('2. General Process: The 5-Stage Release Pipeline across the Five Hats', '2. Quy trình tổng quát: Dây chuyền Phát hành 5 bước xuyên suốt Năm chiếc mũ')}</h3>
-<pre><code>  [1. Freeze &amp; Tag]       [2. Release Notes]      [3. Assemble Package]    [4. Clean-Machine Drill]   [5. Deploy &amp; Plan B]
+<pre><code>${t(`  [1. Freeze &amp; Tag]       [2. Release Notes]      [3. Assemble Package]    [4. Clean-Machine Drill]   [5. Deploy &amp; Plan B]
   C1 verifies CI green -&gt; C1 + C2 draft           C1 + C3 + C4 pack        C5 clones tag in FRESH     C3/C4 deploy staging
   Creates ANNOTATED tag   RELEASE_NOTES.md        9 Deliverable items      dir + EMPTY DB, follows    + pg_dump/restore test
   (NEVER move/delete!)    traced to FE/UC/DF/LI   + README_RUN (&lt;=10 stp)  README_RUN blindly         + C5 records Plan-B
-  Logs in CT Work         + honest Known Issues   ZERO .env / PII / build  If 1 step trips -&gt; FIX!    offline video from tag</code></pre>
+  Logs in CT Work         + honest Known Issues   ZERO .env / PII / build  If 1 step trips -&gt; FIX!    offline video from tag`, `  Chốt mã và tag
+    ↓
+  Ghi chú phát hành
+    ↓
+  Dựng gói, thử trên máy sạch
+    ↓
+  Kiểm triển khai, quay video dự phòng theo tag`)}</code></pre>
 
 <h4>${t('Step 1 — Versioning &amp; Immutable Annotated Tags', 'Bước 1 — Đánh phiên bản &amp; Gắn Tag bất biến có chú thích')} ${mu('C1', en)}</h4>
 <ul>
@@ -49,8 +55,8 @@ ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng —
 
 ${bash(`# Generic immutable release tagging + integrity checksum (C1 Leader/PM)
 git switch main && git pull --ff-only
-# Confirm CI is 100% green on HEAD before tagging!
-git tag -a v1.0.0 -m "Release v1.0.0 — Final Software Package (CI đã kiểm chứng)"
+# ${t("Confirm CI is 100% green on HEAD before tagging!", "Kiểm CI trên HEAD trước khi gắn tag.")}
+git tag -a v1.0.0 -m "Release v1.0.0 — Final Software Package (CI verified)"
 git push origin v1.0.0
 # Optional integrity hash for submitted zip archives:
 shasum -a 256 Project_Release_Final.zip > SHA256SUMS`)}
@@ -58,7 +64,7 @@ shasum -a 256 Project_Release_Final.zip > SHA256SUMS`)}
 <h4>${t('Step 2 — Writing Traceable Release Notes (Changelog)', 'Bước 2 — Viết Release Notes (Changelog) có truy vết mã thật')} ${mu('C1', en)} ${mu('C2', en)}</h4>
 <p>${t('Even when a course template does not strictly mandate a separate <code>RELEASE_NOTES.md</code>, including one immediately signals enterprise maturity. Every line MUST point to real tracked IDs (<code>FE-xx</code>, <code>UC-xx</code>, Bug <code>LF-n</code>, <code>LI-x</code>) and real measured test reports — zero made-up numbers:', 'Dù mẫu trường đôi khi không bắt buộc file <code>RELEASE_NOTES.md</code> riêng, việc kẹp theo file này lập tức thể hiện tác phong doanh nghiệp. Mỗi dòng BẮT BUỘC trỏ đúng mã có thật (<code>FE-xx</code>, <code>UC-xx</code>, Bug <code>LF-n</code>, <code>LI-x</code>) và số liệu test có báo cáo kèm theo — tuyệt đối không bịa số:')}</p>
 
-${out(`# <Project Name> — Software Package <Version>
+${out(t(`# <Project Name> — Software Package <Version>
 Release date: dd/mm/yyyy | Tag: <tag> | Commit: <full-40-char-sha>
 
 ## Summary
@@ -82,7 +88,31 @@ One-paragraph summary of what this release delivers and which milestone/iteratio
 - System Test / UAT: Round 3 passed; UAT report attached in 06_TestEvidence/
 
 ## How to run
-See README_RUN.md (đã kiểm chứng on clean machine in <= 10 steps).`)}
+See README_RUN.md (verified on clean machine in <= 10 steps).`, `# [Tên dự án] · Gói phần mềm [phiên bản]
+Ngày phát hành ___ | Tag ___ | Mã commit đầy đủ ___
+
+## Tóm tắt
+Ghi mốc, vòng và kết quả chính.
+
+## Tính năng mới
+- FE-xx [Tên tính năng] (UC-xx, màn Sxx–Syy)
+
+## Lỗi đã sửa
+- LF-n [Mô tả và nguyên nhân]
+
+## Giới hạn
+- LI-x [Mục hoãn và cách xử lý tạm thời]
+
+## CSDL và cấu hình
+- Tệp migration đã thử trên CSDL sạch ___
+- Biến mới trong .env.example ___
+
+## Minh chứng
+- Số ca đơn vị, tích hợp, đồng thời ___ | CI ___
+- Kết quả kiểm thử hệ thống và UAT ___ | 06_TestEvidence/
+
+## Cách chạy
+Xem README_RUN.md, thử trên máy sạch trong tối đa 10 bước.`))}
 
 <h4>${t('Step 3 — Assembling the Software Package (Reusable 9-Item Deliverable Standard + LabFlow)', 'Bước 3 — Đóng gói Software Package (Chuẩn 9 hạng mục dùng lại được + Ví dụ LabFlow)')} ${mu('C1', en)} ${mu('C3', en)} ${mu('C4', en)}</h4>
 <p>${t('The official SEP490 Deliverable Package table (used in both Report 6 §1 and Report 7 §VI.1) lists <strong>9 mandatory items in fixed order</strong>, plus domain-specific additions for your project. Keep the folder structure clean and identical to your Deliverable Package table:', 'Bảng Deliverable Package chuẩn SEP490 (dùng chung cho cả Report 6 mục 1 và Report 7 mục VI.1) gồm <strong>9 hạng mục bắt buộc theo đúng thứ tự</strong>, cộng thêm các hạng mục đặc thù của đề tài. Giữ cấu trúc thư mục nén khớp 1-1 với từng dòng trong bảng:')}</p>
@@ -108,7 +138,7 @@ ${cl('info', `<p><strong>${t('SWP391 (SWP-M3) vs. SEP490 submission note', 'Lưu
 <h4>${t('Step 4 &amp; Step 5 — Clean-Machine Drill, Staging Deploy, Backup/Restore &amp; Plan-B Video', 'Bước 4 &amp; Bước 5 — Chạy thử trên máy sạch, Deploy Staging, Sao lưu/Khôi phục &amp; Video Plan B')} ${mu('C3', en)} ${mu('C4', en)} ${mu('C5', en)}</h4>
 <ol>
 <li>${t('<strong>The Clean-Machine / Empty-DB Drill:</strong> Under hat C5, clone your exact tag into a brand-new folder (<code>/tmp/clean-release-test</code> or a second laptop), destroy any previous Docker volumes (<code>docker compose down -v</code>), and follow <code>README_RUN.md</code> word-for-word (≤ 10 steps: prerequisites → clone &amp; checkout tag → copy <code>.env.example</code> → <code>docker compose up -d</code> → check <code>/actuator/health</code> = <code>UP</code> → login with demo account → run smoke flow → reset demo DB). Every single snag becomes a <code>README_RUN.md</code> fix!', '<strong>Bài diễn tập Máy sạch / DB trống:</strong> Dưới mũ C5, clone đúng tag vào một thư mục hoàn toàn mới (<code>/tmp/clean-release-test</code> hoặc máy thứ hai), xoá sạch volume Docker cũ (<code>docker compose down -v</code>), rồi làm đúng từng chữ trong <code>README_RUN.md</code> (≤ 10 bước: cài công cụ nền → clone &amp; checkout tag → copy <code>.env.example</code> → <code>docker compose up -d</code> → kiểm <code>/actuator/health</code> = <code>UP</code> → đăng nhập tài khoản demo → chạy luồng khói → reset dữ liệu demo). Vấp ở đâu, sửa <code>README_RUN.md</code> ngay ở đó!')}</li>
-<li>${t('<strong>Staging Deployment &amp; Backup/Restore Proof:</strong> Deploy the exact tagged build to your demo/staging server (HTTPS enabled so QR camera scanning works on phones!), run <code>pg_dump</code> to save a backup, drop/restore into a test database, and confirm the app boots and preserves all records. Remember GitLab 2017: chưa kiểm thử backups do not count.', '<strong>Deploy Staging &amp; Bằng chứng Sao lưu/Khôi phục:</strong> Triển khai đúng bản đã gắn tag lên máy chủ staging/demo (bật HTTPS để quét camera QR trên điện thoại chạy được!), chạy <code>pg_dump</code> tạo bản sao lưu, khôi phục thử sang DB kiểm chứng và xác nhận app lên bình thường đủ dữ liệu. Nhớ bài học GitLab 2017: backup chưa từng restore thử thì không được tính.')}</li>
+<li>${t('<strong>Staging Deployment &amp; Backup/Restore Proof:</strong> Deploy the exact tagged build to your demo/staging server (HTTPS enabled so QR camera scanning works on phones!), run <code>pg_dump</code> to save a backup, drop/restore into a test database, and confirm the app boots and preserves all records. Remember GitLab 2017: untested backups do not count.', '<strong>Deploy Staging &amp; Bằng chứng Sao lưu/Khôi phục:</strong> Triển khai đúng bản đã gắn tag lên máy chủ staging/demo (bật HTTPS để quét camera QR trên điện thoại chạy được!), chạy <code>pg_dump</code> tạo bản sao lưu, khôi phục thử sang DB kiểm chứng và xác nhận app lên bình thường đủ dữ liệu. Nhớ bài học GitLab 2017: backup chưa từng restore thử thì không được tính.')}</li>
 <li>${t('<strong>Record the Plan-B Offline Backup Demo Video:</strong> Record directly from the <strong>final tagged build</strong> on clean demo data (notifications off, readable browser zoom), covering all 3 core workflows <em>including failure paths</em> (e.g., LabFlow double-booking → <code>409 Conflict</code> → Join Waitlist; scanning used QR twice → rejected; turning off AI gateway → core booking still works). Store the MP4 in three places: presentation laptop (offline), USB drive, and unlisted cloud link — switchable within 30 seconds if campus Wi-Fi dies.', '<strong>Quay Video Demo dự phòng Plan B (mở offline):</strong> Quay từ đúng <strong>bản build của tag cuối</strong> trên dữ liệu demo sạch (tắt thông báo máy, phóng to trình duyệt dễ đọc), quay đủ 3 luồng lõi <em>kèm đường dẫn lỗi (failure path)</em> (vd đặt trùng giờ trên LabFlow → <code>409 Conflict</code> → vào hàng chờ; quét lại mã QR lần hai → từ chối; tắt AI gateway → lõi đặt lịch vẫn chạy). Lưu file MP4 ở ba chỗ: ngay máy trình chiếu (chạy offline), USB và link cloud không công khai — chuyển sang được trong 30 giây nếu Wi-Fi phòng bảo vệ sập.')}</li>
 <li>${t('<strong>Sync CT Work <code>releases</code> + Project Tracking + Weekly Report:</strong> Create the release entry in CT Work <code>releases</code> and fill the version\'s <strong>Git tag + commit SHA</strong> fields (also asked in the release dialog) — on release CT Work records the CI state at that SHA, and a project with <code>releaseRequireGreenCi</code> refuses to release on red CI; the AI release notes it drafts start with tag + SHA, so you only check and trim them; update Project Tracking (Package row → <code>Completed</code> + Actual Effort); record the shipped Package in that Sunday\'s Weekly Report.', '<strong>Đồng bộ CT Work <code>releases</code> + Project Tracking + Weekly Report:</strong> Tạo mục phát hành trong trang <code>releases</code> trên CT Work và điền hai trường <strong>Git tag + commit SHA</strong> của version (hộp thoại phát hành cũng hỏi lại) — lúc phát hành CT Work ghi lại trạng thái CI ở đúng SHA đó, dự án bật <code>releaseRequireGreenCi</code> sẽ từ chối phát hành khi CI đỏ; Release Notes do AI soạn mở đầu bằng tag + SHA nên bạn chỉ cần soát và cắt gọn; cập nhật Project Tracking (dòng Package → <code>Completed</code> + Actual Effort); ghi gói đã nộp vào Weekly Report Chủ nhật tuần đó.')}</li>
 </ol>
@@ -129,7 +159,7 @@ ${cl('info', `<p><strong>${t('SWP391 (SWP-M3) vs. SEP490 submission note', 'Lưu
 </ul>
 
 ${phongVan([
-  [t('"How do you verify a release package is actually ready before handing it to QA/clients or deploying to production?"', '"Bạn làm thế nào để chắc chắn một gói phát hành thật sự sẵn sàng trước khi giao QA/khách hàng hoặc đẩy lên production?"'), t('I never trust "it works on my laptop". I verify five concrete artifacts: (1) green CI on an immutable annotated Git tag with full commit SHA, (2) a traceable Release Notes file listing shipped features, fixed bugs, DB migrations, env var changes, and honest Known Issues, (3) a clean-machine / empty-DB smoke test following README_RUN step-by-step, (4) a đã kiểm chứng DB backup &amp; restore drill plus rollback plan, and (5) a secret/PII hygiene check ensuring zero credentials or build junk leaked into the artifact.', 'Em không bao giờ tin câu "máy em chạy được". Em kiểm năm bằng chứng cụ thể: (1) CI xanh trên một annotated Git tag bất biến có đủ commit SHA, (2) file Release Notes truy vết rõ tính năng mới, lỗi đã vá, migration DB, biến môi trường mới và Known Issues trung thực, (3) chạy thử trên máy sạch / DB trống theo đúng từng bước README_RUN, (4) diễn tập backup/restore DB kèm phương án rollback, và (5) rà sạch bí mật/PII bảo đảm không lọt credential hay rác build vào gói bàn giao.')]
+  [t('"How do you verify a release package is actually ready before handing it to QA/clients or deploying to production?"', '"Bạn làm thế nào để chắc chắn một gói phát hành thật sự sẵn sàng trước khi giao QA/khách hàng hoặc đẩy lên production?"'), t('I never trust "it works on my laptop". I verify five concrete artifacts: (1) green CI on an immutable annotated Git tag with full commit SHA, (2) a traceable Release Notes file listing shipped features, fixed bugs, DB migrations, env var changes, and honest Known Issues, (3) a clean-machine / empty-DB smoke test following README_RUN step-by-step, (4) a verified DB backup &amp; restore drill plus rollback plan, and (5) a secret/PII hygiene check ensuring zero credentials or build junk leaked into the artifact.', 'Em không bao giờ tin câu "máy em chạy được". Em kiểm năm bằng chứng cụ thể: (1) CI xanh trên một annotated Git tag bất biến có đủ commit SHA, (2) file Release Notes truy vết rõ tính năng mới, lỗi đã vá, migration DB, biến môi trường mới và Known Issues trung thực, (3) chạy thử trên máy sạch / DB trống theo đúng từng bước README_RUN, (4) diễn tập backup/restore DB kèm phương án rollback, và (5) rà sạch bí mật/PII bảo đảm không lọt credential hay rác build vào gói bàn giao.')]
 ], en)}
 
 ${apDung([
@@ -144,11 +174,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Annotated Git Tag (Tag có chú thích)', t('Full Git object storing tagger name, date, and release message pointing permanently to one commit SHA — always preferred over lightweight tags for releases.', 'Đối tượng Git đầy đủ lưu tên người tạo, ngày và thông điệp phát hành trỏ vĩnh viễn tới một commit SHA — luôn dùng thay vì lightweight tag khi phát hành.')],
+  [t('Annotated Git Tag', 'Annotated Git Tag (Tag có chú thích)'), t('Full Git object storing tagger name, date, and release message pointing permanently to one commit SHA — always preferred over lightweight tags for releases.', 'Đối tượng Git đầy đủ lưu tên người tạo, ngày và thông điệp phát hành trỏ vĩnh viễn tới một commit SHA — luôn dùng thay vì lightweight tag khi phát hành.')],
   ['Semantic Versioning (SemVer)', t('Version numbering scheme <code>MAJOR.MINOR.PATCH</code> communicating breaking changes, backward-compatible features, and bugfix patches.', 'Quy ước đánh số phiên bản <code>MAJOR.MINOR.PATCH</code> thể hiện thay đổi phá vỡ, tính năng mới tương thích ngược và bản vá lỗi.')],
   ['Software Package / Deliverable Package', t('Complete self-contained release bundle containing tagged source reference, DB scripts, runnable build/Compose config, synchronized reports, test evidence, and runbook.', 'Gói bàn giao hoàn chỉnh chứa tham chiếu mã nguồn đã tag, script CSDL, cấu hình build/Compose chạy được, bộ báo cáo đồng bộ, bằng chứng test và hướng dẫn chạy.')],
-  ['Clean-Machine Drill (Diễn tập máy sạch)', t('Unpacking and booting your release package in a fresh directory with an empty database using ONLY your written README to expose hidden dependencies.', 'Giải nén và khởi chạy gói phát hành trong thư mục mới toanh cùng CSDL trống, chỉ làm theo đúng README đã viết để bắt mọi phụ thuộc ẩn.')],
-  ['Plan-B Demo Video (Video dự phòng)', t('Offline MP4 recorded from the final tagged release showing core happy and failure paths, ready within 30 seconds if live Wi-Fi/cloud fails at defense.', 'File MP4 mở offline quay từ đúng tag cuối trình diễn cả luồng chính lẫn luồng lỗi, sẵn sàng chuyển sang trong 30 giây nếu mạng/server hỏng lúc bảo vệ.')]
+  [t('Clean-Machine Drill', 'Clean-Machine Drill (Diễn tập máy sạch)'), t('Unpacking and booting your release package in a fresh directory with an empty database using ONLY your written README to expose hidden dependencies.', 'Giải nén và khởi chạy gói phát hành trong thư mục mới toanh cùng CSDL trống, chỉ làm theo đúng README đã viết để bắt mọi phụ thuộc ẩn.')],
+  [t('Plan-B Demo Video', 'Plan-B Demo Video (Video dự phòng)'), t('Offline MP4 recorded from the final tagged release showing core happy and failure paths, ready within 30 seconds if live Wi-Fi/cloud fails at defense.', 'File MP4 mở offline quay từ đúng tag cuối trình diễn cả luồng chính lẫn luồng lỗi, sẵn sàng chuyển sang trong 30 giây nếu mạng/server hỏng lúc bảo vệ.')]
 ], en)}
 
 ${tomTat([

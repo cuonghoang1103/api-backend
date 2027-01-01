@@ -36,7 +36,7 @@ const QUIZ4 = [
     'Verbal nods vanish in 3 weeks; closing a Q&A requires updating the actual BR/UC artifact and recording the trace ID. Lesson 4.1.|||Cái gật đầu miệng sẽ bị quên sau 3 tuần; đóng Q&A phải cập nhật vào đúng BR/UC và gắn mã truy vết. Bài 4.1.'),
 
   Q('dm5-4-q3',
-    'Spot the classic Report 3 SRS error in this Use Case line: "Postcondition: System displays SM-10 and users cannot cancel within 2 hours (BR-07)."|||Tìm các lỗi Report 3 SRS kinh điển trong dòng Use Case sau: "Postcondition: System displays SM-10 and users cannot cancel within 2 hours (BR-07)."',
+    'Spot the classic Report 3 SRS error in this Use Case line: "Postcondition: System displays SM-10 and users cannot cancel with less than 2 hours left (BR-07)."|||Tìm các lỗi Report 3 SRS kinh điển trong dòng Use Case sau: "Postcondition: System displays SM-10 and users cannot cancel with less than 2 hours left (BR-07)."',
     [
       'It describes what the user sees and the rule that led to it, so it is complete|||Câu mô tả điều người dùng thấy và quy tắc tạo ra kết quả nên đã đủ',
       'It names the system generically and lists a message and a rule instead of the final state|||Câu dùng tên chung và ghi thông báo cùng quy tắc thay vì trạng thái cuối',

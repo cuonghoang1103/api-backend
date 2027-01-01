@@ -19,7 +19,7 @@ const L02 = (en) => {
     'Khi bạn đứng ninh một nồi súp suốt hai tiếng, bạn dễ nảy sinh cảm giác gắn bó với công sức mình vừa bỏ ra và không còn nhận ra lỗi của chính món mình nấu — đó là <strong>thiên kiến của tác giả với sản phẩm mình làm (author/ownership bias)</strong> (liên quan tới hiệu ứng sở hữu được nhắc trong sách <em>Thinking, Fast and Slow</em> của Daniel Kahneman, 2011). Nếu nếm ngay lúc vừa tắt bếp, bạn rất dễ bỏ qua việc nó hơi mặn. Nhà hàng giải quyết bằng cách để người thứ hai đứng ở quầy kiểm nếm lại lúc nguội. Khi bạn làm LabFlow một mình, không có người thứ hai ở quầy kiểm — nên bạn buộc phải chủ động tạo ra sự tách biệt bằng cơ chế <strong>đội mũ</strong>, khoảng nghỉ trước khi soát, checklist khách quan và một AI đóng vai phản biện.')}</p>
 <div class="callout info">
 <h4>${t('Syllabus in use', 'Đề cương đang dùng')}</h4>
-<p>${t('We checked the 8 November 2026 snapshot of SWP391 (sylID 14177, Decision 377/QĐ-ĐHFPT of 4 September 2026) on 2 January 2027. Join the team assigned by your lecturer and get approval for the topic and stack before implementation. Practising all five roles alone helps you understand the handoffs. In class, report who actually did each task.', 'Ngày 02/01/2027, khoá học đối chiếu bản chụp đề cương SWP391 ngày 08/11/2026, sylID 14177, theo Quyết định 377/QĐ-ĐHFPT ngày 04/09/2026. Bạn vào nhóm theo phân công của giảng viên và xin duyệt đề tài, công nghệ trước khi triển khai. Khi tự luyện, bạn có thể lần lượt đóng đủ 5 vai để hiểu cách bàn giao. Trong bài nộp của nhóm, hãy ghi đúng người thực hiện từng việc.')}</p>
+<p>${t('We checked the 8 November 2026 snapshot of SWP391 on 2 January 2027. Join the team assigned by your lecturer and get approval for the topic and stack before implementation. Practising all five roles alone helps you understand the handoffs. In class, report who actually did each task.', 'Ngày 02/01/2027, khoá học đối chiếu bản chụp đề cương SWP391 ngày 08/11/2026, sylID 14177, theo Quyết định 377/QĐ-ĐHFPT ngày 04/09/2026. Bạn vào nhóm theo phân công của giảng viên và xin duyệt đề tài, công nghệ trước khi triển khai. Khi tự luyện, bạn có thể lần lượt đóng đủ 5 vai để hiểu cách bàn giao. Trong bài nộp của nhóm, hãy ghi đúng người thực hiện từng việc.')}</p>
 ${bang(
   [t('Assessment', 'Lần chấm'), t('Weight', 'Tỷ trọng'), t('Time per team', 'Thời gian mỗi nhóm'), t('What to show', 'Nội dung cần trình bày')],
   [
@@ -29,11 +29,13 @@ ${bang(
     [t('Final presentation', 'Bảo vệ'), '40 %', t('60 min', '60 phút'), t('At least 2 lecturers grade independently. The board averages their scores. Minimum 4/10. Requirements 20 %, design 20 %, implementation 40 %, AI use and professionalism 20 %.', 'Ít nhất 2 giảng viên chấm độc lập, lấy điểm trung bình. Điểm sàn 4/10. Phân tích yêu cầu 20 %, thiết kế 20 %, triển khai 40 %, sử dụng AI và tác phong chuyên nghiệp 20 %.')]
   ]
 )}
+<p>${t('To qualify for the final, reach an ongoing average of at least 5/10 and complete data setup and the core functions. Use AI responsibly. Each member needs an active contribution score of at least 80 % based on peer review, task tracking and code contributions. Cheating means failure without a resit.', 'Để đủ điều kiện dự bảo vệ, bạn cần đạt điểm trung bình quá trình từ 5/10 và hoàn thành 2 luồng chính là khởi tạo dữ liệu và các chức năng cốt lõi. Hãy dùng AI có trách nhiệm. Mỗi thành viên cần đạt ít nhất 80 % điểm đóng góp tích cực dựa trên đánh giá đồng đẳng, theo dõi công việc và đóng góp mã. Gian lận dẫn đến trượt môn và mất quyền thi lại.')}</p>
 <p>${t('The syllabus says “Assessment 1 (Week3)Milestone 1: Requirement Analysis &amp; Design” and “Process (20%): ≥6 AI logs and 4 weekly reports with evidence.” Ask your lecturer how to submit the 4 weekly reports in Week 3.', 'Ở mốc 1, đề cương ghi nguyên văn “Assessment 1 (Week3)Milestone 1: Requirement Analysis &amp; Design” và “Process (20%): ≥6 AI logs and 4 weekly reports with evidence.” Bạn hãy hỏi giảng viên cách nộp 4 báo cáo tuần ở mốc tuần 3.')}</p>
 <p>${t('At the first meeting, ask which syllabus your class follows, whether it still uses LOC and what AI log format to use. For an older rubric, see the optional section in ', 'Buổi đầu, hãy hỏi lớp mình chấm theo bản nào, có dùng LOC không và mẫu nhật ký AI ra sao. Nếu lớp dùng bản cũ, bạn có thể mở phần thu gọn ở ')}${dm('dm5-2-1-charter-pham-vi', t('Lesson 2.1', 'Bài 2.1'))}.</p>
 </div>
 
 <h3>${t('1. The 10+10 week rhythm: study this course IN PARALLEL with building LabFlow', '1. Nhịp 10+10 tuần: học khoá này SONG SONG với lúc làm LabFlow')}</h3>
+<p>${t('Use Weeks 1–10 for SWP391 and enter your class dates. Ask your lecturer for the presentation date. Dates in sample records are examples.', 'Với SWP391, bạn lập kế hoạch từ Tuần 1 đến Tuần 10 rồi điền ngày của lớp bạn. Hãy hỏi giảng viên ngày bảo vệ. Ngày trong các hồ sơ mẫu chỉ là ngày ví dụ.')}</p>
 <p>${t(
     'Do <strong>not</strong> binge-read all 12 chapters before opening your IDE, and do <strong>not</strong> skip straight to coding without reading the chapter for the current phase. The LabFlow timeline (see ',
     'Đừng đọc ngấu nghiến hết cả 12 chương rồi mới mở IDE, và cũng đừng nhảy thẳng vào code mà bỏ qua chương của giai đoạn hiện tại. Lộ trình LabFlow (xem ')}${lf(t('20-week roadmap', 'Lộ trình 20 tuần'))}${t(
@@ -66,8 +68,8 @@ ${note(t(
 <li>${mu('C5', en)} ${t('<strong>Mode:</strong> Try to <strong>break</strong> what C3 and C4 just built. Ask: <em>"Can I bypass this button via curl? What if I submit spaces, 500 chars, or a stale QR?"</em>', '<strong>Chế độ:</strong> Cố tình <strong>phá</strong> thứ C3 và C4 vừa làm. Hỏi: <em>"Gọi thẳng API bằng curl có vượt quyền được không? Nhập toàn dấu cách, 500 ký tự, hay mã QR đã dùng thì sao?"</em>')}</li>
 </ul>
 <p>${t(
-    '<strong>The golden cooling-off rule:</strong> Never switch directly from writing code (C3/C4) to signing off QA (C5) in the same minute. Leave at least a 1–24 hour gap (sleep on it, or switch to another task) before reviewing your own PR or running your own test cases. Chapter 1 (',
-    '<strong>Luật vàng khoảng nghỉ:</strong> Đừng bao giờ vừa gõ xong code (C3/C4) là giây sau tự bấm duyệt QA (C5). Hãy cách ra ít nhất 1–24 giờ (để qua đêm, hoặc chuyển sang việc khác) rồi mới tự review PR hay chạy test case. Chương 1 (')}${dm('dm5-1-5-doi-mu', t('Lesson 1.5 — Hat-switching &amp; separation of duties', 'Bài 1.5 — Luật đổi mũ &amp; tách quyền'))}${t(') drills this technique in full.', ') sẽ rèn kỹ kỹ thuật này.')}</p>
+    '<strong>The golden cooling-off rule:</strong> Never switch directly from writing code (C3/C4) to signing off QA (C5) in the same minute. Leave at least a 1-hour gap for small edits or wait overnight for risky work (sleep on it, or switch to another task) before reviewing your own PR or running your own test cases. Chapter 1 (',
+    '<strong>Luật vàng khoảng nghỉ:</strong> Đừng bao giờ vừa gõ xong code (C3/C4) là giây sau tự bấm duyệt QA (C5). Hãy cách ra ít nhất 1 giờ cho việc nhỏ, qua đêm cho việc rủi ro (để qua đêm, hoặc chuyển sang việc khác) rồi mới tự review PR hay chạy test case. Chương 1 (')}${dm('dm5-1-5-doi-mu', t('Lesson 1.5 — Hat-switching &amp; separation of duties', 'Bài 1.5 — Luật đổi mũ &amp; tách quyền'))}${t(') drills this technique in full.', ') sẽ rèn kỹ kỹ thuật này.')}</p>
 
 <h3>${t('3. The academic honesty rule: transparent "1 person, 5 roles"', '3. Luật trung thực học thuật: công khai "1 người đóng 5 vai"')}</h3>
 <p>${t(
@@ -107,7 +109,7 @@ ${bang(
 
 <h3>📋 ${t('Fillable Kit: 4 Mentor Prompt Templates + Weekly Study Block', 'Bộ mẫu điền được: 4 câu lệnh hỏi AI Mentor + Khung giờ tuần')}</h3>
 <p>${t('Copy these four prompts into your CT Work notes and fill in the brackets every time you talk to your AI mentor:', 'Chép bốn mẫu câu lệnh sau vào ghi chú CT Work và điền vào phần trong ngoặc vuông mỗi khi hỏi AI mentor:')}</p>
-<pre><code>1. [EXPLAIN, DO NOT CODE]
+<pre><code>${t(`1. [EXPLAIN, DO NOT CODE]
    "I am working on [LF-xx] wearing hat [C3 Dev BE]. Explain how [concept] works
     using a short example on a DIFFERENT domain (not lab booking). Do NOT write
     my LabFlow code."
@@ -125,7 +127,22 @@ ${bang(
 4. [DEFENSE REHEARSAL]
    "Act as an SWP391 defense examiner. Ask me ONE hard question about [topic]
     at a time. Wait for my answer, grade it on clarity + technical accuracy,
-    and ask a follow-up probe."</code></pre>
+    and ask a follow-up probe."`, `1. [GIẢI THÍCH, KHÔNG VIẾT MÃ]
+   "Tôi đang làm thẻ [LF-xx] ở vai [C3 Dev BE]. Hãy giải thích [khái niệm] bằng
+    ví dụ ngắn ở lĩnh vực khác. Đừng viết mã LabFlow."
+
+2. [PHẢN BIỆN ĐẶC TẢ]
+   "Đọc bản nháp ca sử dụng và luật nghiệp vụ của [Sxx]. Với góc nhìn giảng viên
+    SWP391 và trưởng nhóm kiểm thử, hãy chỉ ra chỗ mơ hồ, ca lỗi còn thiếu và
+    mâu thuẫn. Hỏi tôi 3 câu khó để tôi tự sửa."
+
+3. [RÀ MÃ]
+   "Xem phần thay đổi của [LF-xx]. Chỉ kiểm quyền truy cập, dữ liệu nhập,
+    xử lý đồng thời, ranh giới giao dịch và dạng lỗi. Chỉ rõ dòng và rủi ro."
+
+4. [TẬP BẢO VỆ]
+   "Hãy hỏi từng câu khó về [chủ đề]. Đợi tôi trả lời, nhận xét độ rõ và
+    độ chính xác kỹ thuật rồi hỏi sâu hơn."`)}</code></pre>
 
 ${bang(
   [t('Day', 'Ngày'), t('Suggested study &amp; build block (aim 4–5h/day for full scope)', 'Khung học &amp; làm gợi ý (nhắm 4–5 giờ/ngày nếu làm trọn phạm vi)'), t('Primary hat', 'Mũ chính')],
@@ -174,11 +191,11 @@ ${apDung([
 ], en)}
 
 ${thuatNgu([
-  [t('author / ownership bias (thiên kiến của tác giả)', 'author / ownership bias (thiên kiến của tác giả với sản phẩm mình làm)'), t('The tendency to overvalue and overlook flaws in code or documents you just created yourself — why a developer rarely spots their own edge-case bugs immediately.', 'Xu hướng đánh giá cao quá mức và dễ bỏ qua lỗi trong đoạn code hay tài liệu mình vừa tự làm — lý do lập trình viên hiếm khi tự thấy lỗi ca biên ngay sau khi vừa code.')],
-  [t('cooling-off interval (khoảng nghỉ trước review)', 'cooling-off interval (khoảng nghỉ trước review)'), t('Waiting 1–24 hours between writing code/spec and reviewing it under a different hat so you read it with fresh eyes.', 'Chờ 1–24 giờ giữa lúc viết code/spec và lúc soát lại dưới mũ khác để đọc bằng đôi mắt mới.')],
+  [t('author / ownership bias', 'author / ownership bias (thiên kiến của tác giả với sản phẩm mình làm)'), t('The tendency to overvalue and overlook flaws in code or documents you just created yourself — why a developer rarely spots their own edge-case bugs immediately.', 'Xu hướng đánh giá cao quá mức và dễ bỏ qua lỗi trong đoạn code hay tài liệu mình vừa tự làm — lý do lập trình viên hiếm khi tự thấy lỗi ca biên ngay sau khi vừa code.')],
+  [t('cooling-off interval', 'cooling-off interval (khoảng nghỉ trước review)'), t('Waiting 1 hour for small edits or overnight for risky work between writing code/spec and reviewing it under a different hat so you read it with fresh eyes.', 'Chờ 1 giờ cho việc nhỏ hoặc qua đêm cho việc rủi ro giữa lúc viết code/spec và lúc soát lại dưới mũ khác để đọc bằng đôi mắt mới.')],
   [t('IDOR (Insecure Direct Object Reference)', 'IDOR (truy cập trực tiếp đối tượng trái phép)'), t('A bug where changing an ID in a URL lets a user read or cancel another user\'s record because backend ownership was not checked.', 'Lỗi cho phép đổi ID trên URL để xem hoặc huỷ dữ liệu của người khác vì backend quên kiểm quyền sở hữu.')],
-  [t('WIP limit (giới hạn việc dở dang)', 'WIP limit (giới hạn việc dở dang)'), t('A cap on how many cards may be In Progress at once (for solo work: max 2) to stop context-switching.', 'Trần số thẻ được phép mở In Progress cùng lúc (làm một mình: tối đa 2) để chặn tình trạng nhảy qua lại làm dở mọi thứ.')],
-  ['AI Usage Report (Template5)', t('Weekly log recording what AI tools were used, for what purpose, and how the student đã kiểm chứng the output.', 'Nhật ký hằng tuần ghi lại đã dùng công cụ AI nào, vào việc gì và sinh viên đã tự kiểm chứng kết quả ra sao.')]
+  [t('WIP limit', 'WIP limit (giới hạn việc dở dang)'), t('A cap on how many cards may be In Progress at once (for solo work: max 2) to stop context-switching.', 'Trần số thẻ được phép mở In Progress cùng lúc (làm một mình: tối đa 2) để chặn tình trạng nhảy qua lại làm dở mọi thứ.')],
+  ['AI Usage Report (Template5)', t('Weekly log recording what AI tools were used, for what purpose, and how the student verified the output.', 'Nhật ký hằng tuần ghi lại đã dùng công cụ AI nào, vào việc gì và sinh viên đã tự kiểm chứng kết quả ra sao.')]
 ], en)}
 
 ${tomTat([

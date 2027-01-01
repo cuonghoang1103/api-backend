@@ -29,7 +29,7 @@ const L66 = (en) => {
 </ul>
 
 <h3>${t('End-to-End Commissioning Map (how Tasks 1–6 verify each other)', 'Sơ đồ Nghiệm thu Đầu-Cuối (cách Nhiệm vụ 1–6 kiểm chứng chéo nhau)')}</h3>
-<pre><code>  SESSION A — Stand Up &amp; Wire Guardrails (75-90 min)
+<pre><code>${t(`  SESSION A — Stand Up &amp; Wire Guardrails (75-90 min)
   +-----------------------------------------------------------------------------+
   | [Task 1 · C1 Purple]  Commit #1 on UNLOCKED main (.gitignore, .env.example, |
   |        |              .editorconfig, CONTRIBUTING.md, README.md, PR template)|
@@ -57,7 +57,13 @@ const L66 = (en) => {
   | [Task 6 · C1 Purple]  Verify CI GREEN + Evidence on CT Work card + Template5|
   |        |              -&gt; Squash &amp; Merge PR -&gt; Card to Done -&gt; Score Rubric  |
   +--------v--------------------------------------------------------------------+
-           ===&gt; GREEN LIGHT: ENGINEERING FOUNDATION COMMISSIONED!</code></pre>
+           ===&gt; GREEN LIGHT: ENGINEERING FOUNDATION COMMISSIONED!`, `  Phiên A · Tạo kho, kết nối CT Work và cấu hình bảo vệ nhánh
+    ↓
+  Dựng CSDL mẫu, kiểm môi trường và CI
+    ↓
+  Phiên B · Mở PR, nghỉ, tự rà và sửa
+    ↓
+  Kiểm lại mã và minh chứng, tự chấm`)}</code></pre>
 
 <h3>${t('Step-by-step lab tasks (CT Work LF #2 + GitHub + Local Machine)', 'Hướng dẫn thực hành từng bước (CT Work LF #2 + GitHub + Máy cá nhân)')}</h3>
 
@@ -144,13 +150,13 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Walking Skeleton (Khung sườn biết đi)', t('The thinnest possible end-to-end vertical slice (UI → API → DB → CI) built first to prove the entire engineering pipeline works before adding features.', 'Lát cắt dọc mỏng nhất đi xuyên từ UI → API → DB → CI được dựng đầu tiên để chứng minh toàn bộ đường ống kỹ thuật chạy thật trước khi đắp tính năng.')],
-  ['Commissioning (Nghiệm thu vận hành)', t('Deliberately stress-testing guardrails (branch protection, red CI, clean clone, double seed) to prove they hold under real conditions.', 'Cố tình thử tải các hàng rào bảo vệ (khoá nhánh, CI đỏ, clone máy sạch, chạy seed hai lần) để chứng minh chúng thật sự chặn được lỗi.')],
+  [t('Walking Skeleton', 'Walking Skeleton (Khung sườn biết đi)'), t('The thinnest possible end-to-end vertical slice (UI → API → DB → CI) built first to prove the entire engineering pipeline works before adding features.', 'Lát cắt dọc mỏng nhất đi xuyên từ UI → API → DB → CI được dựng đầu tiên để chứng minh toàn bộ đường ống kỹ thuật chạy thật trước khi đắp tính năng.')],
+  [t('Commissioning', 'Commissioning (Nghiệm thu vận hành)'), t('Deliberately stress-testing guardrails (branch protection, red CI, clean clone, double seed) to prove they hold under real conditions.', 'Cố tình thử tải các hàng rào bảo vệ (khoá nhánh, CI đỏ, clone máy sạch, chạy seed hai lần) để chứng minh chúng thật sự chặn được lỗi.')],
   ['Sprint 0', t('The preparatory foundation iteration establishing repo, CI, dev environment, and team workflow before feature sprints begin.', 'Vòng chuẩn bị nền móng thiết lập repo, CI, môi trường dev và quy trình làm việc trước khi bắt đầu các sprint tính năng.')]
 ], en)}
 
 ${tomTat([
-  t('Never scale to 46 screens on an chưa kiểm thử foundation — pressure-test your repo, Docker Compose, seed script, CI, and branch protection on ONE walking-skeleton PR first.', 'Đừng mở rộng lên 46 màn hình trên một nền móng chưa thử áp — hãy kiểm chứng repo, Docker Compose, tệp seed, CI và khoá nhánh trên ĐÚNG MỘT PR khung sườn trước.'),
+  t('Never scale to 46 screens on an untested foundation — pressure-test your repo, Docker Compose, seed script, CI, and branch protection on ONE walking-skeleton PR first.', 'Đừng mở rộng lên 46 màn hình trên một nền móng chưa thử áp — hãy kiểm chứng repo, Docker Compose, tệp seed, CI và khoá nhánh trên ĐÚNG MỘT PR khung sườn trước.'),
   t('Prove every guardrail with real failures: direct push to <code>main</code> rejected, deliberate failing test turns CI RED and locks Merge, and double seed creates zero duplicates.', 'Chứng minh từng hàng rào bằng phép thử thật: push thẳng lên <code>main</code> bị chặn, test gài lỗi làm CI báo ĐỎ khoá nút Merge, và chạy seed hai lần tạo 0 dòng trùng.'),
   t('Keep Session A and Session B separated by a genuine cooling-off gap, run your 4-pass manual review before AI critic, and reach ≥ 8/10 on the Rubric before starting Chapter 7 (Iteration 1).', 'Giữ Phiên A và Phiên B cách nhau bằng khoảng nghỉ làm nguội thật, soi tay 4 lượt trước khi bấm AI phản biện và đạt ≥ 8/10 trên Rubric trước khi bước sang Chương 7 (Iteration 1).')
 ], en)}

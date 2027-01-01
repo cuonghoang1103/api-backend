@@ -12,7 +12,7 @@ const L111 = (en) => {
   return vo(en, 'Chapter 11 · Lesson 11.1', 'Chương 11 · Bài 11.1', `
 <h2>${t('11.1 — Report 7 (Final Project Report) &amp; Final RTM: Assembling a Consistent Dossier', '11.1 — Report 7 Final Report + RTM cuối: ghép hồ sơ nhất quán')}</h2>
 <p class="lead">${t(
-    'Two days before defense, many teams open six separate Word files and three Excel workbooks written across ten weeks, blindly Ctrl+C / Ctrl+V them into one giant document — and hand the panel a 250-page Frankenstein full of broken figure numbers, mismatched screen names, conflicting test counts, and leftover text from another team\'s template. <strong>Report 7 (Final Project Report)</strong> is NOT a brand-new essay; it is the single self-contained story of your entire project, đã kiểm chứng end-to-end by your <strong>Requirement Traceability Matrix (RTM)</strong>. In this lesson, you will learn the universal dossier-assembly workflow across all five hats — turning separate artifacts into one airtight, auditable final report.',
+    'Two days before defense, many teams open six separate Word files and three Excel workbooks written across ten weeks, blindly Ctrl+C / Ctrl+V them into one giant document — and hand the panel a 250-page Frankenstein full of broken figure numbers, mismatched screen names, conflicting test counts, and leftover text from another team\'s template. <strong>Report 7 (Final Project Report)</strong> is NOT a brand-new essay; it is the single self-contained story of your entire project, verified end-to-end by your <strong>Requirement Traceability Matrix (RTM)</strong>. In this lesson, you will learn the universal dossier-assembly workflow across all five hats — turning separate artifacts into one airtight, auditable final report.',
     'Hai ngày trước buổi bảo vệ, rất nhiều nhóm mở sáu file Word và ba file Excel viết rải rác suốt mười tuần, nhắm mắt Ctrl+C / Ctrl+V ghép lại thành một cục khổng lồ — rồi nộp lên hội đồng một cuốn báo cáo 250 trang chắp vá: số hình nhảy loạn, tên màn hình lúc thế này lúc thế khác, số test case vênh với Excel và thậm chí còn sót tên đề tài của bài mẫu. <strong>Report 7 (Final Project Report)</strong> KHÔNG phải viết mới từ đầu; nó là cuốn báo cáo tổng tự đứng được, kể trọn câu chuyện dự án từ bài toán tới bàn giao, được khoá chặt tính nhất quán bằng <strong>Ma trận truy vết yêu cầu (RTM)</strong>. Bài này dạy bạn quy trình tổng quát để ghép một bộ hồ sơ cuối sắc nét, đồng bộ 100% qua năm chiếc mũ.')}</p>
 
 <h3>${t('Everyday picture: the aircraft delivery logbook — not six loose folders', 'Liên tưởng đời thường: cuốn hồ sơ xuất xưởng máy bay — không phải sáu xấp giấy rời')}</h3>
@@ -37,7 +37,7 @@ const L111 = (en) => {
 <li>${t('<strong>Medical &amp; Safety-Critical Audits (IEC 62304 &amp; medical-device regulations):</strong> <strong>IEC 62304</strong> and medical-device regulations require traceability between software requirements and verification/testing, while <strong>ISO/IEC/IEEE 29148</strong> serves as a reference standard for how to structure requirements traceability (commonly via a bidirectional RTM). A requirement with no test case is an unverified safety hazard; a test case with no requirement is wasted effort or a hidden undocumented feature.', '<strong>Kiểm toán phần mềm y tế &amp; an toàn (IEC 62304 &amp; quy định thiết bị y tế):</strong> <strong>IEC 62304</strong> và quy định thiết bị y tế đòi hỏi truy vết giữa yêu cầu phần mềm và kiểm chứng/kiểm thử; còn <strong>ISO/IEC/IEEE 29148</strong> là chuẩn tham khảo cách làm (thường thể hiện qua Ma trận truy vết hai chiều RTM). Yêu cầu không có test case là lỗ hổng chưa kiểm chứng; test case không trỏ về yêu cầu nào là test thừa hoặc tính năng làm chui chưa ghi vào SRS.')}</li>
 </ul>
 
-<pre><code>  THE SINGLE-SOURCE-OF-TRUTH PIPELINE (Report 1-6 + RTM ---&gt; Report 7)
+<pre><code>${t(`  THE SINGLE-SOURCE-OF-TRUTH PIPELINE (Report 1-6 + RTM ---&gt; Report 7)
   ====================================================================================
   [R1: Intro]    FE-xx, LI-x, Actors, Context (cited market stats)  --+
   [R2: PMP/Trk]  WBS, Effort (Est vs Actual), Risks, Deliverables   --+
@@ -47,7 +47,19 @@ const L111 = (en) => {
   [R6: Guides]   Deliverable Package, Install Guide, User Manual    --+    + Acronyms
                                       ^                                    + Refs (IEEE)
                                       | (reconciles EVERY ID &amp; number)     + Appendices
-                    [FINAL RTM SHEET — 4 Coverage Metrics = 0 Gaps]</code></pre>
+                    [FINAL RTM SHEET — 4 Coverage Metrics = 0 Gaps]`, `  Report 1 · Phạm vi, tính năng và giới hạn
+    ↓
+  Report 2 · Kế hoạch
+    ↓
+  Report 3 · Yêu cầu
+    ↓
+  Report 4 · Thiết kế
+    ↓
+  Report 5 · Ca thử
+    ↓
+  Report 6 · Hướng dẫn
+    ↓
+  Report 7 · Tổng hợp, phụ lục và RTM`)}</code></pre>
 
 <h3>${t('2. Step-by-step: Mapping Report 1–6 into the Mandatory Report 7 Skeleton', '2. Từng bước ánh xạ Report 1–6 vào khung BẮT BUỘC của Report 7')}</h3>
 <p>${t(
@@ -88,7 +100,7 @@ ${bang(
     'Dù bộ mẫu của trường không bắt buộc nộp RTM, việc thêm sheet <code>RTM</code> ở CUỐI file Project Tracking (giữ nguyên 6 sheet mẫu) và tóm tắt vào Report 7 mang lại siêu năng lực phản xạ khi bảo vệ dưới mũ ')}${mu('C5', en)}${t(
     ' + ',
     ' + ')}${mu('C2', en)}${t(
-    ': <strong>Forward Traceability</strong> (UC → SDS → Code → Tests: "Has this requirement been built and đã kiểm chứng?") and <strong>Backward Traceability</strong> (Test → UC/BR: "Why does this test exist?"). Below is the reusable blank RTM structure + two filled LabFlow rows:',
+    ': <strong>Forward Traceability</strong> (UC → SDS → Code → Tests: "Has this requirement been built and verified?") and <strong>Backward Traceability</strong> (Test → UC/BR: "Why does this test exist?"). Below is the reusable blank RTM structure + two filled LabFlow rows:',
     ': <strong>Truy vết xuôi (Forward)</strong> (UC → SDS → Code → Test: "Yêu cầu này đã thiết kế, code và test chưa?") và <strong>Truy vết ngược (Backward)</strong> (Test → UC/BR: "Test này kiểm yêu cầu nào?"). Dưới đây là khung bảng RTM trống dùng lại cho mọi đề tài kèm 2 dòng ví dụ LabFlow:')}</p>
 
 ${bang(
@@ -102,7 +114,7 @@ ${bang(
 
 <p>${t('Use the exact <strong>14 columns (A–N)</strong> and <strong>5 statuses</strong> (<code>Planned → Analyzed → Designed → Coded → Tested</code>) so column letters stay consistent (<code>G</code> = SDS §, <code>K</code> = System Test, <code>M</code> = Status). Pair the main <code>RTM</code> sheet with three compact companion tables/sheets: (1) <strong><code>BR_Map</code></strong> (<code>BR ID | Rule | Used in | Unit Test | Integration Test | System Test | Notes</code> — proving every validation rule has ≥ 1 UT/IT), (2) <strong><code>NFR_Map</code></strong> (linking every NFR Goal/Minimum to measured results like "50 parallel requests → 1 CONFIRMED, 49 × 409" via <code>IT-RES-03</code>), and (3) <strong><code>Tests</code></strong> (<code>Test ID | UC | BR</code> — listing every UT/IT/ST so Excel can auto-detect orphan tests). Then compute all <strong>4 RTM Coverage Metrics</strong> right inside Excel (highlight blank cells red with Conditional Formatting when Status = Coded or Tested):', 'Giữ đúng <strong>14 cột (A–N)</strong> và <strong>5 trạng thái</strong> (<code>Planned → Analyzed → Designed → Coded → Tested</code>) để ký hiệu cột luôn chuẩn (<code>G</code> = SDS §, <code>K</code> = System Test, <code>M</code> = Status). Kèm sheet <code>RTM</code> chính là ba bảng/sheet phụ gọn: (1) <strong><code>BR_Map</code></strong> (<code>BR ID | Rule | Used in | Unit Test | Integration Test | System Test | Notes</code> — chứng minh mọi luật validate có ≥ 1 UT/IT), (2) <strong><code>NFR_Map</code></strong> (nối mục tiêu NFR với kết quả đo thật như "50 request song song → 1 CONFIRMED, 49 × 409" qua <code>IT-RES-03</code>), và (3) <strong><code>Tests</code></strong> (<code>Test ID | UC | BR</code> — liệt kê toàn bộ ca UT/IT/ST để Excel tự bắt test mồ côi). Sau đó tính trọn <strong>4 chỉ số độ phủ RTM</strong> ngay trong Excel (bật Conditional Formatting tô đỏ ô trống khi Status là Coded hoặc Tested):')}</p>
 
-${out(`RTM AUTO-AUDIT FORMULAS & 4 COVERAGE METRICS (RTM cols G=SDS, K=ST, M=Status)
+${out(t(`RTM AUTO-AUDIT FORMULAS & 4 COVERAGE METRICS (RTM cols G=SDS, K=ST, M=Status)
 ======================================================================================
 1. % Coded/Tested UCs with SDS § (Sequence + Class) -> Target: 100% (Report 4 trap!)
    Gap check (catches BOTH Coded and Tested lacking SDS):
@@ -125,7 +137,21 @@ ${out(`RTM AUTO-AUDIT FORMULAS & 4 COVERAGE METRICS (RTM cols G=SDS, K=ST, M=Sta
    Unlinked test count:
    =COUNTIFS(Tests!$A$2:$A$500,"<>",Tests!$B$2:$B$500,"",Tests!$C$2:$C$500,"")    --> 0
    (Optional typo check per row in col D:
-    =IF(AND(B2<>"",COUNTIF(RTM!$A$2:$A$200,B2)=0),"INVALID UC","OK"))`)}
+    =IF(AND(B2<>"",COUNTIF(RTM!$A$2:$A$200,B2)=0),"INVALID UC","OK"))`, `4 phép kiểm RTM. G là SDS, K là ST, M là trạng thái.
+1. Tất cả dòng Coded và Tested cần SDS.
+2. Tất cả dòng Tested cần ít nhất 1 kiểm thử hệ thống.
+3. Mỗi luật cần UT hoặc IT. BR_Map có A là mã BR, D là UT, E là IT.
+4. Đếm ca thiếu cả UC và BR trong Tests. A là mã test, B là UC, C là BR.
+   Cột D có thể kiểm lỗi gõ mã UC.
+Các phép đếm chỗ thiếu cần về 0. Công thức theo thứ tự trên
+======================================================================================
+   =COUNTIFS(RTM!$M$2:$M$200,"Coded",RTM!$G$2:$G$200,"")
+    +COUNTIFS(RTM!$M$2:$M$200,"Tested",RTM!$G$2:$G$200,"")   --> phải bằng 0
+   =COUNTIFS(RTM!$M$2:$M$200,"Tested",RTM!$K$2:$K$200,"")    --> phải bằng 0
+   =COUNTIFS(BR_Map!$A$2:$A$200,"<>",BR_Map!$D$2:$D$200,"",BR_Map!$E$2:$E$200,"") --> 0
+   =1-(Uncovered_BR / COUNTA(BR_Map!$A$2:$A$200))
+   =COUNTIFS(Tests!$A$2:$A$500,"<>",Tests!$B$2:$B$500,"",Tests!$C$2:$C$500,"")    --> 0
+    =IF(AND(B2<>"",COUNTIF(RTM!$A$2:$A$200,B2)=0),"INVALID UC","OK"))`))}
 
 <h3>🕵️ ${t('The audit &amp; integrity angle: catching silent "document fraud" traps before examiners do', 'Góc kiểm toán &amp; rủi ro: bắt sạch 6 cái bẫy "hồ sơ nói dối" trước khi hội đồng lật ra')}</h3>
 <p>${t(
@@ -162,7 +188,7 @@ ${viecLabflow([
 ${thuatNgu([
   ['Report 7 (Final Project Report)', t('The unified capstone handover document assembling final versions of Reports 1–6 into one self-contained narrative plus Acknowledgement, Acronyms, References, and Appendices.', 'Cuốn báo cáo tổng kết hợp nhất bản cuối của Report 1–6 thành một tài liệu tự đứng được kèm Lời cảm ơn, Bảng viết tắt, Tài liệu tham khảo và Phụ lục.')],
   ['Requirement Traceability Matrix (RTM)', t('A bidirectional cross-reference table linking every requirement (UC, BR, NFR) forward to design, code, and test cases, and backward from tests to requirements (ISO/IEC/IEEE 29148).', 'Bảng truy vết hai chiều nối mỗi yêu cầu (UC, BR, NFR) xuôi tới thiết kế, code, test case và ngược từ test về yêu cầu (ISO/IEC/IEEE 29148).')],
-  ['Orphan Test (Test mồ côi)', t('A test case that traces back to zero documented requirements — signalling either wasted test effort or an undocumented feature missing from SRS.', 'Test case không trỏ về bất kỳ yêu cầu nào trong SRS — dấu hiệu của test thừa hoặc tính năng đã làm nhưng quên ghi vào đặc tả.')],
+  [t('Orphan Test', 'Orphan Test (Test mồ côi)'), t('A test case that traces back to zero documented requirements — signalling either wasted test effort or an undocumented feature missing from SRS.', 'Test case không trỏ về bất kỳ yêu cầu nào trong SRS — dấu hiệu của test thừa hoặc tính năng đã làm nhưng quên ghi vào đặc tả.')],
   ['Use Destination Styles', t('Word paste mode that preserves tables and images while adopting the target document\'s heading/body typography so merged reports never break formatting.', 'Chế độ dán trong Word giữ nguyên bảng/ảnh nhưng ăn theo bộ style chữ và Heading của tài liệu đích để bản gộp không vỡ định dạng.')],
   ['IEEE Citation Style', t('Standard engineering citation format using numbered square brackets [1], [2] in order of first appearance matching a numbered References list at the end.', 'Chuẩn trích dẫn kỹ thuật dùng số trong ngoặc vuông [1], [2] theo thứ tự xuất hiện lần đầu khớp danh sách References ở cuối bài.')]
 ], en)}
@@ -170,10 +196,10 @@ ${thuatNgu([
 ${tomTat([
   t('Report 7 is assembled from FROZEN final versions of Report 1–6 — never merge drafts; watch every renamed/merged/new section in the official template.', 'Report 7 được ghép từ bản CUỐI ĐÃ CHỐT của Report 1–6 — không ghép bản nháp; chú ý kỹ từng mục đổi tên/gộp/viết mới của khung mẫu.'),
   t('Paste strictly via <em>Use Destination Styles</em>, use real Heading 1–5 styles + Cross-references + Landscape section breaks, run <code>F9</code>, and export a bookmarked PDF.', 'Chỉ dán bằng <em>Use Destination Styles</em>, dùng Heading 1–5 thật + Cross-reference + trang ngang đúng kỹ thuật, nhấn <code>F9</code> và xuất PDF có bookmark.'),
-  t('Use the bidirectional RTM (Main UC + BR + NFR tables) and its 4 coverage metrics to prove zero missing SDS diagrams, zero chưa kiểm thử requirements, and zero orphan tests.', 'Dùng RTM hai chiều (bảng UC + BR + NFR) và 4 chỉ số độ phủ để chứng minh không sót sơ đồ SDS, không bỏ trống test và không có test mồ côi.'),
+  t('Use the bidirectional RTM (Main UC + BR + NFR tables) and its 4 coverage metrics to prove zero missing SDS diagrams, zero untested requirements, and zero orphan tests.', 'Dùng RTM hai chiều (bảng UC + BR + NFR) và 4 chỉ số độ phủ để chứng minh không sót sơ đồ SDS, không bỏ trống test và không có test mồ côi.'),
   t('Under hat C5, scrub all 6 dossier-fraud traps (ghost features, number drift, unsourced claims, sample leftovers, missing diagrams, plagiarism) before submission.', 'Dưới mũ C5, quét sạch 6 bẫy hồ sơ (tính năng ma, số lệch, tuyên bố không nguồn, sót bài mẫu, thiếu sơ đồ, rủi ro đạo văn) trước khi nộp.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-development-project', 'swp391-7-4-rds-document', t('SWP391 7.4 — The RDS document', 'SWP391 7.4 — Tài liệu RDS'))} · ${ac('software-development-project', 'swp391-7-5-capstone-final-report', t('SWP391 7.5 — Reading a real capstone report', 'SWP391 7.5 — Đọc báo cáo capstone thật'))} · ${ac('software-requirements', 'swr302-7-8-ch29-rtm-procedure', t('SWR302 7.8 — Building an RTM', 'SWR302 7.8 — Quy trình lập RTM'))} · ${lf('Bộ tài liệu phải nộp — LabFlow AI')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-11-2-slide-demo-plan-b', t('11.2 — Defense Slides & Live Demo Script (with a 30-Second Plan B)', '11.2 — Slide & kịch bản demo (kế hoạch B khi demo hỏng)'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-development-project', 'swp391-7-4-rds-document', t('SWP391 7.4 — The RDS document', 'SWP391 7.4 — Tài liệu RDS'))} · ${ac('software-development-project', 'swp391-7-5-capstone-final-report', t('SWP391 7.5 — Reading a real capstone report', 'SWP391 7.5 — Đọc báo cáo capstone thật'))} · ${ac('software-requirements', 'swr302-7-8-ch29-rtm-procedure', t('SWR302 7.8 — Building an RTM', 'SWR302 7.8 — Quy trình lập RTM'))} · ${lf(t('LabFlow AI deliverables', 'Bộ tài liệu phải nộp — LabFlow AI'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-11-2-slide-demo-plan-b', t('11.2 — Defense Slides & Live Demo Script (with a 30-Second Plan B)', '11.2 — Slide & kịch bản demo (kế hoạch B khi demo hỏng)'))}.</p>
 `);
 };
 

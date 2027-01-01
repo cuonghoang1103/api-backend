@@ -27,7 +27,7 @@ const tested5 = (en) => {
 <h3>${t('2. Step 1 — Map Stakeholders using the Power / Interest Grid', '2. Bước 1 — Vẽ bản đồ Bên liên quan bằng Ma trận Quyền lực / Mức quan tâm')}</h3>
 <p>${t('First formalized by Aubrey Mendelow (1991), the <strong>Power–Interest Grid</strong> stops you from sending the same giant spreadsheet to everyone. Notice how a university project maps cleanly onto real corporate governance roles:', 'Được Aubrey Mendelow (1991) hệ thống hoá, <strong>Ma trận Quyền lực – Mức quan tâm</strong> giúp bạn không gửi cùng một file Excel khổng lồ cho tất cả mọi người. Hãy nhìn cách một đồ án đại học khớp thẳng vào mô hình quản trị công ty thật:')}</p>
 
-<pre><code>  POWER (Authority to approve / grade / stop release)
+<pre><code>${t(`  POWER (Authority to approve / grade / stop release)
     High  |  KEEP SATISFIED                   |  MANAGE CLOSELY (Top Cadence!)
           |  - Defense Jury (2 External GVs)  |  - Class Lecturer / Supervisor
           |    (Final 40% — formal package,   |    (= Client + Sponsor + Approver:
@@ -38,7 +38,10 @@ const tested5 = (en) => {
           |    (Indirect beneficiaries)       |    (Week 1 Survey, Wireframe check,
           |                                   |     Week 10/19 UAT via CT Work Portal)
           +-----------------------------------+------------------------------------
-                        Low                                    High      INTEREST</code></pre>
+                        Low                                    High      INTEREST`, `  Quyền quyết định     Ít quan tâm         Quan tâm cao
+  Cao                  Giữ hài lòng        Trao đổi thường xuyên
+  Thấp                 Theo dõi            Cập nhật tiến độ
+  Xếp từng bên theo quyền quyết định và mức quan tâm thực tế.`)}</code></pre>
 
 <h3>${t('3. Step 2 — Lock the Governance Rules: Written Q&amp;A, Decision Log &amp; Escalation Ladder', '3. Bước 2 — Khoá Luật Quản trị: Q&amp;A bằng văn bản, Sổ Quyết định &amp; Thang Leo thang')}</h3>
 <p>${t('Three concrete governance habits separate disciplined PMs from chaotic teams:', 'Ba thói quen quản trị cụ thể phân biệt rạch ròi PM kỷ luật với đội làm việc cảm tính:')}</p>
@@ -48,7 +51,7 @@ const tested5 = (en) => {
   <ul>
     <li>${t('<strong>Level 0 — Normal (Green):</strong> Tracked in daily CT Work log; rolled into Sunday Weekly Report.', '<strong>Bậc 0 — Bình thường (Xanh):</strong> Ghi vào daily log trên CT Work; gom vào Weekly Report Chủ nhật.')}</li>
     <li>${t('<strong>Level 1 — Amber (24–48h slip or pending decision):</strong> Flag in Wednesday mid-week check; send a short, structured message to Lecturer/Sponsor with <em>Problem + Impact + 2 Options + Your Recommendation</em>.', '<strong>Bậc 1 — Vàng (trễ 24–48 giờ hoặc chờ quyết định):</strong> Bật cờ ở buổi soát thứ Tư; nhắn gọn, có cấu trúc cho Giảng viên/Nhà tài trợ gồm <em>Vấn đề + Tác động + 2 Phương án + Đề xuất của bạn</em>.')}</li>
-    <li>${t('<strong>Level 2 — Red (Critical Path blocked &gt; 48h, gate at risk, or security incident):</strong> Escalate the SAME day with a concrete scope-trade proposal (e.g., cut P2 item to keep P0 booking with kiểm thử nhánh lỗi passing).', '<strong>Bậc 2 — Đỏ (tắc Đường găng &gt; 48 giờ, nguy cơ vỡ gate, hoặc sự cố bảo mật):</strong> Báo ngay TRONG NGÀY kèm phương án đánh đổi phạm vi cụ thể (vd cắt mục P2 để giữ lõi đặt phòng qua kiểm thử nhánh lỗi).')}</li>
+    <li>${t('<strong>Level 2 — Red (Critical Path blocked &gt; 48h, gate at risk, or security incident):</strong> Escalate the SAME day with a concrete scope-trade proposal (e.g., cut P2 item to keep P0 booking with exception tests passing).', '<strong>Bậc 2 — Đỏ (tắc Đường găng &gt; 48 giờ, nguy cơ vỡ gate, hoặc sự cố bảo mật):</strong> Báo ngay TRONG NGÀY kèm phương án đánh đổi phạm vi cụ thể (vd cắt mục P2 để giữ lõi đặt phòng qua kiểm thử nhánh lỗi).')}</li>
   </ul>
 </li>
 <li>${t('<strong>Single Source of Truth for Metrics:</strong> Your Weekly Report, Project Tracking, CT Work dashboard, and Supervisor meeting slides MUST pull from the exact same numbers (Done Reqs, real focus hours from TimeLogs, open Defects/Leakages fed by', '<strong>Một Nguồn Sự Thật Duy Nhất cho Số liệu:</strong> Weekly Report, Project Tracking, dashboard CT Work và slide báo cáo thầy PHẢI kéo từ cùng một bộ số (số Req Done, giờ tập trung thật từ TimeLogs, số Defect/Leakage mở do')} ${mu('C5', en)}${t('). Never hand-type optimistic percentages that contradict your own board.', ' cung cấp). Không bao giờ tự gõ phần trăm lạc quan trái ngược với bảng công việc của chính mình.')}</li>
@@ -103,7 +106,7 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Stakeholder (Bên liên quan)', t('Any person or group who can affect, be affected by, or approve/grade the project (Lecturer, Jury, End Users, Team).', 'Bất kỳ cá nhân hay nhóm nào có thể tác động, chịu tác động hoặc duyệt/chấm dự án (Giảng viên, Hội đồng, Người dùng, Đội ngũ).')],
+  [t('Stakeholder', 'Stakeholder (Bên liên quan)'), t('Any person or group who can affect, be affected by, or approve/grade the project (Lecturer, Jury, End Users, Team).', 'Bất kỳ cá nhân hay nhóm nào có thể tác động, chịu tác động hoặc duyệt/chấm dự án (Giảng viên, Hội đồng, Người dùng, Đội ngũ).')],
   ['Power–Interest Grid', t('2×2 matrix (Mendelow, 1991) classifying stakeholders to tailor communication frequency and depth.', 'Ma trận 2×2 (Mendelow, 1991) phân loại các bên liên quan để chọn tần suất và độ sâu truyền thông phù hợp.')],
   ['Escalation Ladder (Thang leo thang)', t('Pre-agreed rules defining when and how a blocker moves from routine tracking to immediate Sponsor/Manager attention.', 'Quy tắc chốt sẵn xác định khi nào và cách thức đưa một tắc nghẽn từ theo dõi thường sang báo khẩn cấp cho Nhà tài trợ/Quản lý.')],
   ['Minutes of Meeting (MoM)', t('Concise written record of decisions, action items, owners, and due dates captured right after a meeting.', 'Biên bản ngắn gọn chốt các quyết định, đầu việc, chủ sở hữu và hạn chót ghi ngay sau cuộc họp.')],

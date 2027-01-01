@@ -28,7 +28,7 @@ const L97 = (en) => {
 </ul>
 
 <h3>${t('Chapter 9 Full QA Pipeline Map (6 Integrated Tasks)', 'Sơ Đồ Chu Trình QA Toàn Diện Chương 9 (6 Nhiệm Vụ Liên Hoàn)')}</h3>
-<pre><code>  TASK 1 [C5+C1]  Report 5.0 Test Plan v1.0 (Scope In/Out + 4 Levels + Entry/Exit Gates)
+<pre><code>${t(`  TASK 1 [C5+C1]  Report 5.0 Test Plan v1.0 (Scope In/Out + 4 Levels + Entry/Exit Gates)
          |
          v
   TASK 2 [C5+C2]  SWT301 Test Design + RTM Traceability (EP/BVA/DT/State + 3 Abuse Cases)
@@ -43,7 +43,13 @@ const L97 = (en) => {
   TASK 5 [C5+C3+C1] Defect Lifecycle (Bug LF-n), Tracking Sync, DRE &amp; Permanent Regression Test
          |
          v
-  TASK 6 [C5+C1]  External UAT on CT Work Client Portal (portal/uat) + UAT Minutes in docs</code></pre>
+  TASK 6 [C5+C1]  External UAT on CT Work Client Portal (portal/uat) + UAT Minutes in docs`, `  Lập kế hoạch kiểm thử 4 cấp
+    ↓
+  Viết ca đơn vị, tích hợp và hệ thống
+    ↓
+  Chạy 3 vòng, ghi lỗi và kiểm hồi quy
+    ↓
+  Tổ chức UAT, lưu biên bản và đối chiếu RTM`)}</code></pre>
 
 <h3>${t('Step-by-step lab tasks (CT Work LF #2 + GitHub + Report 5.0–5.3 + Project Tracking/RTM)', 'Hướng dẫn thực hành từng bước (CT Work LF #2 + GitHub + Report 5.0–5.3 + Project Tracking/RTM)')}</h3>
 
@@ -129,7 +135,7 @@ ${viecLabflow([
 
 ${thuatNgu([
   ['Verification vs Validation (V&amp;V)', t('<strong>Verification</strong> (5.1–5.3): "Did we build the system right according to the spec?" <strong>Validation</strong> (UAT 9.6): "Did we build the right system for real users?"', '<strong>Verification</strong> (5.1–5.3): "Ta có xây đúng theo đặc tả không?" <strong>Validation</strong> (UAT 9.6): "Ta có xây đúng thứ người dùng thật cần không?"')],
-  ['QA Evidence Chain (Chuỗi bằng chứng QA)', t('End-to-end auditable link from SRS (<code>UC/BR</code>) → Test Cases (<code>UTCID/IT/ST</code>) → CI Reports &amp; Screenshots → Defects (Bug <code>LF-n</code>) → UAT Minutes.', 'Mạch bằng chứng kiểm chứng được xuyên suốt từ SRS (<code>UC/BR</code>) → Test Case (<code>UTCID/IT/ST</code>) → Báo cáo CI &amp; Ảnh → Lỗi (thẻ Bug <code>LF-n</code>) → Biên bản UAT.')],
+  [t('QA Evidence Chain', 'QA Evidence Chain (Chuỗi bằng chứng QA)'), t('End-to-end auditable link from SRS (<code>UC/BR</code>) → Test Cases (<code>UTCID/IT/ST</code>) → CI Reports &amp; Screenshots → Defects (Bug <code>LF-n</code>) → UAT Minutes.', 'Mạch bằng chứng kiểm chứng được xuyên suốt từ SRS (<code>UC/BR</code>) → Test Case (<code>UTCID/IT/ST</code>) → Báo cáo CI &amp; Ảnh → Lỗi (thẻ Bug <code>LF-n</code>) → Biên bản UAT.')],
   ['Release Readiness Review (RRR)', t('Final pre-release gate checking Exit Criteria, DRE, open defects, regression status, and UAT sign-off before tagging production.', 'Cổng rà soát cuối trước khi phát hành, kiểm tra Tiêu chí Ra, DRE, lỗi còn mở, kết quả hồi quy và ký duyệt UAT trước khi gắn tag chính thức.')]
 ], en)}
 

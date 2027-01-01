@@ -113,7 +113,7 @@ const QUIZ7 = [
     'The FPT Tracking template accidentally applies the Status dropdown to column G (Actual Effort); clearing validation and using SUMIF(TimeLogs)/8 keeps Scope numeric and honest. Lesson 7.6 & Lab Hint 2.|||File mẫu Project Tracking FPT vô tình đặt dropdown Status đè lên cột G (Actual Effort); xoá validation và dùng SUMIF(TimeLogs)/8 giữ số liệu Scope chuẩn và trung thực. Bài 7.6 & Gợi ý Lab 2.'),
 
   Q('dm5-7-q10',
-    'While auditing your 14-column RTM at the close of the first coding sprint, you see two rows with blank cells: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) has blank SDS § & Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, coding sprint) has blank SDS § & Unit Test. Which one is a RED-FLAG defect blocking submission?|||Khi soát bảng RTM 14 cột cuối sprint viết mã đầu tiên, bạn thấy hai dòng có ô trống: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) trống cột SDS § & Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, sprint viết mã) trống cột SDS § & Unit Test. Dòng nào là CỜ ĐỎ lỗi nặng chặn việc nộp bài?',
+    'While auditing your 14-column RTM at the close of the first coding sprint, you see two rows with blank cells: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) has blank SDS § & System Test; (B) UC-05 "Manage Labs" (Status = Coded, coding sprint) has blank SDS § & System Test. Which one is a RED-FLAG defect blocking submission?|||Khi soát bảng RTM 14 cột cuối sprint viết mã đầu tiên, bạn thấy hai dòng có ô trống: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) trống cột SDS § và kiểm thử hệ thống; (B) UC-05 "Manage Labs" (Status = Coded, sprint viết mã) trống cột SDS § và kiểm thử hệ thống. Dòng nào là CỜ ĐỎ lỗi nặng chặn việc nộp bài?',
     [
       'Flag both rows because every planned feature needs test evidence before coding|||Đánh dấu cả hai vì mọi tính năng dự kiến đều cần minh chứng test trước khi code',
       'Flag UC-12 because planned work needs final tests before coding|||Đánh dấu UC-12 vì việc dự kiến cần test hoàn chỉnh trước khi code',
@@ -121,7 +121,7 @@ const QUIZ7 = [
       'Flag only UC-05 because it is already coded|||Chỉ đánh dấu UC-05 vì đã code',
     ],
     3,
-    'RTM\'s superpower (preventing Mars-Climate-Orbiter-style sync drift) is flagging missing SDS diagrams or missing tests on Coded/Tested items BEFORE submitting LabFlow_Sprint1_Package (or Package v1 in SEP490). Lesson 7.6.|||Sức mạnh của RTM (chặn lệch đồng bộ kiểu Mars Climate Orbiter) là phát hiện ngay thiếu sơ đồ SDS hoặc thiếu test trên các mục đã Coded/Tested TRƯỚC KHI nộp LabFlow_Sprint1_Package (hay Package v1 ở SEP490). Bài 7.6.'),
+    'RTM\'s superpower (preventing Mars-Climate-Orbiter-style sync drift) is flagging missing SDS on Coded or Tested rows and missing System Tests on Tested rows BEFORE submitting LabFlow_Sprint1_Package (or Package v1 in SEP490). Lesson 7.6.|||Sức mạnh của RTM (chặn lệch đồng bộ kiểu Mars Climate Orbiter) là phát hiện ngay thiếu SDS ở Coded hoặc Tested và thiếu kiểm thử hệ thống ở Tested TRƯỚC KHI nộp LabFlow_Sprint1_Package (hay Package v1 ở SEP490). Bài 7.6.'),
 ];
 
 export default {

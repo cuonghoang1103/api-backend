@@ -20,7 +20,7 @@ const L65 = (en) => {
     'Everyone has submitted an email or essay after reading it three times on screen — only to spot an embarrassing typo the second after hitting Send. Writers call this the <em>"author\'s blindness"</em> effect: your brain reads what you <strong>intended</strong> to write, not the actual words on the screen. Professional editors defeat it by changing three things: <strong>time</strong> (sleep on it), <strong>medium</strong> (read in a different view/layout), and <strong>lens</strong> (do separate passes for logic, facts, and grammar instead of reading everything at once). Self-reviewing code uses the exact same trick: <strong>next-day gap + GitHub/CT Work diff view + 4 focused checklist passes.</strong>',
     'Ai cũng từng đọc đi đọc lại một email hay bài luận ba lần trên màn hình rồi bấm Gửi — để rồi đúng một giây sau đập trán thấy ngay lỗi chính tả lộ liễu. Người ta gọi đó là hiệu ứng <em>"mù lỗi của chính mình"</em>: người viết đọc điều mình <strong>định viết trong đầu</strong>, chứ không đọc từng chữ thật đang nằm trên màn hình. Biên tập viên chuyên nghiệp trị nó bằng ba thay đổi: <strong>thời gian</strong> (để qua đêm), <strong>môi trường đọc</strong> (đổi khung nhìn khác hẳn lúc viết), và <strong>lăng kính</strong> (đọc từng lượt riêng cho lập luận, số liệu và câu chữ thay vì đọc lướt một lần). Tự review code dùng đúng bí quyết đó: <strong>nghỉ qua đêm + đọc trên giao diện diff GitHub/CT Work + 4 lượt soi có mục tiêu.</strong>')}</p>
 
-<h3>${t('1. Why structured code review hunts invariants — two đã kiểm chứng real-world evidence points', '1. Vì sao code review có cấu trúc phải đi săn bất biến — hai bằng chứng thật có nguồn')}</h3>
+<h3>${t('1. Why structured code review hunts invariants — two verified real-world evidence points', '1. Vì sao code review có cấu trúc phải đi săn bất biến — hai bằng chứng thật có nguồn')}</h3>
 <ul>
 <li>${t('<strong>OpenSSL Heartbleed — CVE-2014-0160 (committed Dec 2011, disclosed April 2014 — NVD / Codenomicon):</strong> A single missing bounds check in the TLS Heartbeat extension (trusting the attacker-supplied payload length in <code>memcpy</code> without checking the actual packet length) passed code review and sat in production for over two years, letting attackers read up to 64 KB of server RAM per request (private keys, session cookies, passwords) across millions of websites. <strong>Takeaway:</strong> Reviewing only whether code "looks clean and compiles" misses lethal boundary and trust-boundary bugs.', '<strong>Lỗ hổng OpenSSL Heartbleed — CVE-2014-0160 (commit tháng 12/2011, công bố tháng 4/2014 — NVD / Codenomicon):</strong> Chỉ một lệnh thiếu kiểm tra cận biên trong phần mở rộng TLS Heartbeat (tin thẳng độ dài gói tin do người gửi khai báo rồi gọi <code>memcpy</code> mà không kiểm độ dài thật của gói) đã lọt qua vòng code review và nằm trên mạng hơn hai năm, cho phép kẻ tấn công đọc tới 64 KB bộ nhớ RAM máy chủ mỗi lượt gọi (lộ khoá riêng, cookie phiên, mật khẩu) trên hàng triệu website. <strong>Bài học:</strong> Review chỉ xem code "có gọn và biên dịch được không" sẽ để lọt những lỗi biên và ranh giới tin cậy chết người.')}</li>
 <li>${t('<strong>Stanford Study on AI Code Assistants (Perry et al., ACM CCS 2023):</strong> Developers assisted by AI wrote significantly <em>less secure</em> code than developers without AI — yet reported feeling <em>more confident</em> that their code was secure. <strong>Takeaway:</strong> Never ask AI to "fix my PR" and blindly paste its patch; use AI strictly to <strong>attack and question your diff</strong>, while YOU verify every finding and hand-code every fix.', '<strong>Nghiên cứu Đại học Stanford về Trợ lý Code AI (Perry và cộng sự, ACM CCS 2023):</strong> Lập trình viên có AI hỗ trợ viết ra mã <em>kém an toàn hơn đáng kể</em> so với nhóm tự viết — nhưng lại tự đánh giá mình <em>tự tin hơn</em> rằng mã đã an toàn. <strong>Bài học:</strong> Đừng bao giờ bảo AI "sửa hộ PR này" rồi dán mù quáng bản vá; chỉ dùng AI để <strong>tấn công và đặt câu hỏi ngược vào diff của bạn</strong>, còn CHÍNH BẠN xác minh từng điểm và tự gõ tay mọi dòng sửa.')}</li>
@@ -29,7 +29,7 @@ const L65 = (en) => {
 <h3>${t('2. The 4-Pass Next-Day Self-Review Protocol (30–45 minutes, max 400 lines)', '2. Quy trình Tự Review Code 4 Lượt vào Hôm Sau (30–45 phút, tối đa 400 dòng)')}</h3>
 <p>${t('General team review etiquette lives in ', 'Văn hoá review và cách viết bình luận trong nhóm thật nằm ở ')}${cs('agile-teamwork', 'agl-4-2-viet-review', 'Agile Teamwork 4.2')} / ${cs('agile-teamwork', 'agl-4-4-checklist', '4.4')} ${t('and static review theory in ', 'và lý thuyết kiểm thử tĩnh ở ')}${ac('software-testing', 'swt301-lab1-review-checklist', 'SWT301 Lab 1.7')}${t('. Here is the exact <strong>solo next-day execution workflow</strong> switching from Author (', '. Dưới đây là đúng <strong>quy trình thực chiến hôm sau khi làm một mình</strong> chuyển từ mũ Tác giả (')}${mu('C3', en)}/${mu('C4', en)}${t(') to Reviewer (', ') sang mũ Reviewer (')}${mu('C5', en)}/${mu('C1', en)}):</p>
 
-<pre><code>  Evening (Author Hat: C3/C4) --&gt; Open small PR (&lt;= 300-400 lines), CI GREEN, close laptop.
+<pre><code>${t(`  Evening (Author Hat: C3/C4) --&gt; Open small PR (&lt;= 300-400 lines), CI GREEN, close laptop.
                                                  |
                                     === SLEEP / COOLING-OFF GAP ===
                                                  |
@@ -44,7 +44,13 @@ const L65 = (en) => {
         |
         +-- Found &gt;= 1 real defect? --&gt; Post inline review comment on GitHub/CT Work
         |                               Switch back to C3/C4 -&gt; hand-code fix -&gt; push -&gt; re-verify
-        +-- All 4 passes clean?     --&gt; C1 Maintainer checks Evidence -&gt; Squash &amp; Merge -&gt; Done!</code></pre>
+        +-- All 4 passes clean?     --&gt; C1 Maintainer checks Evidence -&gt; Squash &amp; Merge -&gt; Done!`, `  Tối · C3/C4 mở PR nhỏ, đợi CI rồi nghỉ
+    ↓
+  Sáng · So phạm vi và thiết kế, rà lỗi, bảo mật, test và tài liệu
+    ↓
+  Ghi nhận xét, sửa rồi chạy lại CI
+    ↓
+  C1 kiểm minh chứng, gộp và đóng thẻ`)}</code></pre>
 
 <h3>${t('3. Reusable 4-Pass Code Self-Review Checklist (general + LabFlow concrete checks)', '3. Checklist Tự Review Code 4 Lượt (dùng lại được + ví dụ soi thật trên LabFlow)')}</h3>
 <p>${t('Never waste human review energy on indentation or unused imports — let ESLint/formatter/CI catch those automatically (Lesson 6.3). Spend 100% of your brain on what machines cannot understand:', 'Đừng phí sức người soi thụt lề hay import thừa — để ESLint/formatter/CI bắt tự động (Bài 6.3). Dành trọn 100% trí não cho những thứ máy không tự hiểu được:')}</p>
@@ -72,7 +78,7 @@ ${bang(
 )}
 
 <p>${t('<strong>Copy-ready Self-Review + AI Critic Log template</strong> (paste into your GitHub PR review summary or CT Work <code>reviews</code> session):', '<strong>Mẫu Nhật ký Tự Review + AI Phản biện điền được</strong> (dán vào phần tổng kết review trên PR GitHub hoặc phiên <code>reviews</code> của CT Work):')}</p>
-${out(`[PR Self-Review Record — PR #___ | Card: LF-___ | Diff: ___ lines | Gap: ___ hrs]
+${out(t(`[PR Self-Review Record — PR #___ | Card: LF-___ | Diff: ___ lines | Gap: ___ hrs]
 1. Manual 4-Pass Findings (found by MY OWN eyes before AI):
    - Pass 1 (Scope & Design) / Pass 2 (Security & Data Integrity):
      [File:Line] Issue: ________________________ -> Fix commit: _______
@@ -84,7 +90,13 @@ ${out(`[PR Self-Review Record — PR #___ | Card: LF-___ | Diff: ___ lines | Gap
 3. Verification after fixes:
    - Local tests + CI re-run GREEN: <CI run URL>
    - Logged in Template5 AI Usage Report? [ ] Yes (Role: Code Critic only)
-Verdict (Hat C5 -> C1): [ ] READY TO MERGE   [ ] NEEDS ANOTHER PASS`)}
+Verdict (Hat C5 -> C1): [ ] READY TO MERGE   [ ] NEEDS ANOTHER PASS`, `[Tự rà PR #___ | Thẻ LF-___ | Số dòng thay đổi ___ | Số giờ nghỉ ___]
+1. Tự kiểm trước khi hỏi AI.
+   Lượt 1 phạm vi và thiết kế. Lượt 2 quyền và toàn vẹn dữ liệu.
+   Lượt 3 giá trị biên và đồng thời. Lượt 4 ca thử và độ rõ của mã.
+   Tệp và dòng ___ | Vấn đề ___ | Commit sửa ___
+2. Ghi phần AI phản biện, cách kiểm và lý do giữ hay bỏ.
+3. C5 gửi C1 kết luận  [ ] Có thể gộp  [ ] Cần rà lại.`))}
 
 ${cl('tip', `<strong>💡 ${t('The "My Eyes First, AI Second" Rule', 'Mẹo vàng: "Mắt mình soi trước, AI soi sau"')}</strong><br>${t('Always complete all 4 manual passes (Passes 1–4) with your OWN eyes and write down what you caught BEFORE triggering AI review. Why? Because if you press the AI review button first, your brain becomes lazy and stops training its bug-spotting radar. Comparing what YOU caught vs what AI caught is the fastest feedback loop in existence for becoming a senior engineer.', 'Luôn tự soi xong đủ cả 4 lượt (Lượt 1–4) bằng ĐÔI MẮT CỦA MÌNH và ghi ra lỗi bạn tìm thấy TRƯỚC KHI bấm AI review. Vì sao? Nếu bấm AI trước, não bạn sẽ ỷ lại và không bao giờ luyện được cặp mắt săn bug. So sánh "lỗi MÌNH tự bắt" với "lỗi AI bắt thêm" chính là vòng phản hồi nhanh nhất thế giới để lên trình senior.')}`)}
 
@@ -111,10 +123,10 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Author\'s Blindness (Hiệu ứng mù lỗi của chính mình)', t('Tendency for an author to read what they intended to write instead of what is actually written in the code.', 'Hiện tượng người viết đọc điều mình định viết thay vì đọc đúng hành vi thật của đoạn mã đang nằm trên màn hình.')],
+  [t('Author\'s Blindness', 'Author\'s Blindness (Hiệu ứng mù lỗi của chính mình)'), t('Tendency for an author to read what they intended to write instead of what is actually written in the code.', 'Hiện tượng người viết đọc điều mình định viết thay vì đọc đúng hành vi thật của đoạn mã đang nằm trên màn hình.')],
   ['Four-Pass Code Review', t('Inspecting a diff in four focused lenses (Scope &amp; Design, Security &amp; Data Integrity, Boundaries &amp; Concurrency, Tests &amp; Cleanliness) rather than one vague skim.', 'Soi diff theo bốn lăng kính riêng (Phạm vi &amp; Thiết kế, Bảo mật &amp; Toàn vẹn dữ liệu, Biên &amp; Đồng thời, Test &amp; Độ sạch mã) thay vì đọc lướt một lần.')],
-  ['False Positive (Cảnh báo nhầm)', t('An issue flagged by a static analyzer or AI reviewer that is not actually a bug in context — requires engineering judgment to reject cleanly.', 'Điểm bị công cụ phân tích tĩnh hoặc AI báo lỗi nhưng thực tế không phải lỗi trong ngữ cảnh đó — cần tư duy kỹ sư để bác bỏ có lập luận.')],
-  ['Trust Boundary (Ranh giới tin cậy)', t('Any place where untrusted input (HTTP body, URL params, JWT claims, query strings) enters server logic and must be validated &amp; authorized.', 'Bất kỳ cửa ngõ nào dữ liệu không đáng tin (HTTP body, tham số URL, claim JWT, query string) đi vào logic máy chủ và bắt buộc phải kiểm tra + phân quyền.')],
+  [t('False Positive', 'False Positive (Cảnh báo nhầm)'), t('An issue flagged by a static analyzer or AI reviewer that is not actually a bug in context — requires engineering judgment to reject cleanly.', 'Điểm bị công cụ phân tích tĩnh hoặc AI báo lỗi nhưng thực tế không phải lỗi trong ngữ cảnh đó — cần tư duy kỹ sư để bác bỏ có lập luận.')],
+  [t('Trust Boundary', 'Trust Boundary (Ranh giới tin cậy)'), t('Any place where untrusted input (HTTP body, URL params, JWT claims, query strings) enters server logic and must be validated &amp; authorized.', 'Bất kỳ cửa ngõ nào dữ liệu không đáng tin (HTTP body, tham số URL, claim JWT, query string) đi vào logic máy chủ và bắt buộc phải kiểm tra + phân quyền.')],
   ['AI Usage Report (Template5)', t('Weekly SWP391 disclosure log documenting honestly where AI was used (e.g., review critic, concept Q&amp;A) and confirming code authorship.', 'Sổ khai báo hằng tuần của SWP391 ghi trung thực chỗ nào có dùng AI (vd phản biện review, hỏi khái niệm) và xác nhận quyền tác giả mã nguồn.')]
 ], en)}
 

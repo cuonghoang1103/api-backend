@@ -37,7 +37,7 @@ const L96 = (en) => {
 </ul>
 
 <h3>${t('3. The 6-Step UAT Execution Workflow on CT Work Client Portal (<code>portal/uat</code>)', '3. Quy Trình UAT 6 Bước Trên Cổng Khách CT Work (<code>portal/uat</code>)')}</h3>
-<pre><code>  [Step 1 - C5+C1]  Verify System Test Exit Gate passed on exact staging tag + fresh seed data
+<pre><code>${t(`  [Step 1 - C5+C1]  Verify System Test Exit Gate passed on exact staging tag + fresh seed data
         |
         v
   [Step 2 - C5+C2]  Open portal/uat, create Goal-Oriented UAT Tasks (NO step-by-step click hints!)
@@ -52,7 +52,13 @@ const L96 = (en) => {
   [Step 5 - C5+C1]  Collect Accept/Reject + 1-5 rating via portal/uat (Reject needs a reason)
         |           Every Critical/High finding -&gt; Bug card LF-n -&gt; Fix -&gt; Re-verify before Final Tag!
         v
-  [Step 6 - C1+C5]  Compile UAT Minutes in docs/09-UAT-Minutes -&gt; Archive in 06_TestEvidence + Report 5.0</code></pre>
+  [Step 6 - C1+C5]  Compile UAT Minutes in docs/09-UAT-Minutes -&gt; Archive in 06_TestEvidence + Report 5.0`, `  C5 kiểm điều kiện kết thúc kiểm thử hệ thống trên bản thử
+    ↓
+  Chuẩn bị dữ liệu và mời người dùng
+    ↓
+  Quan sát thao tác, ghi kết quả thật và vấn đề
+    ↓
+  Lưu biên bản trong docs/09-UAT-Minutes và 06_TestEvidence`)}</code></pre>
 
 ${note(t('<strong>Tooling note for CT Work:</strong> Open <code>portal/uat</code> to create your UAT tasks and collect participant feedback. On the UAT request, give each tester a code (<code>P1</code>, <code>P2</code>…); when the client decides, they rate the task <strong>1–5</strong>, and a Reject still requires a written reason. The <strong>sign-off sheet</strong> prints each tester code + rating, so you no longer copy scores by hand — keep <code>docs/09-UAT-Minutes</code> for your silent-observation notes (time, confusion points). After approval, turn on <strong>"close portal access after approval"</strong> on the staff client-portal page so the demo accounts stop working.', '<strong>Lưu ý thao tác trên CT Work:</strong> Mở <code>portal/uat</code> để tạo nhiệm vụ UAT và thu phản hồi từ người thử. Trên yêu cầu UAT, đặt mã cho từng người thử (<code>P1</code>, <code>P2</code>…); khi khách ra quyết định, họ chấm nhiệm vụ <strong>1–5</strong>, và Reject vẫn bắt buộc ghi lý do. <strong>Phiếu ký nghiệm thu (sign-off)</strong> in sẵn mã người thử + điểm, nên bạn không còn chép tay điểm số — trang <code>docs/09-UAT-Minutes</code> chỉ giữ ghi chú quan sát im lặng (thời gian, chỗ vướng). Sau khi duyệt, bật <strong>"close portal access after approval"</strong> (đóng quyền vào cổng sau khi duyệt) ở trang cổng khách phía nhân viên để tài khoản demo hết hiệu lực.'))}
 
@@ -93,7 +99,7 @@ ${bang(
 <ul>
 <li>${t('<strong>Self-testing and calling it "UAT":</strong> Instant credibility loss in front of the defense committee. <em>Fix:</em> Invite ≥ 2 real outsiders (classmates/lab staff/lecturer) and log their real times, struggles, and verdicts.', '<strong>Tự bấm rồi đặt tên là "UAT":</strong> Mất uy tín ngay trước hội đồng bảo vệ. <em>Cách tránh:</em> Mời ≥ 2 người ngoài thật (bạn học/nhân viên lab/giảng viên) và ghi đúng thời gian, chỗ vướng và kết luận thật của họ.')}</li>
 <li>${t('<strong>Guiding participants step-by-step ("Click the blue button top right!"):</strong> Hides real usability bugs. <em>Fix:</em> Give goal-based task sheets and stay silent; only intervene if completely blocked, and mark that task "Completed with help."', '<strong>Chỉ tay từng nút ("Bấm cái nút xanh góc phải ấy!"):</strong> Che mất toàn bộ lỗi trải nghiệm người dùng thật. <em>Cách tránh:</em> Phát phiếu nhiệm vụ theo mục tiêu rồi im lặng quan sát; chỉ hỗ trợ khi họ tắc hẳn và ghi rõ "Hoàn thành có trợ giúp".')}</li>
-<li>${t('<strong>Running UAT on the night before Final Defense with 0 hours left to fix findings:</strong> Finding <code>DF-22</code> (broken mobile QR camera) at 11 PM before defense is a nightmare. <em>Fix:</em> Invite participants and lock the UAT schedule at least 1 week in advance. In LabFlow\'s SEP490 calendar, UAT runs on <strong>Day 131 (12/02)</strong> — one day before Final Package on <strong>Day 132 (13/02)</strong> — so any Critical/High finding MUST be fixed the same day (for SWP391, run mid-Week 10 before the 12/12 milestone).', '<strong>Để sát đêm trước ngày Bảo vệ mới chạy UAT nên hết giờ sửa lỗi:</strong> Phát hiện lỗi <code>DF-22</code> (camera QR trắng xoá trên điện thoại) lúc 11 giờ đêm trước ngày bảo vệ là ác mộng. <em>Cách tránh:</em> Mời người thử và chốt lịch sớm ≥ 1 tuần. Lịch SEP490 chạy UAT <strong>ngày 131 (12/02)</strong>, một ngày trước Final Package <strong>ngày 132 (13/02)</strong>, nên lỗi Critical/High phải sửa gọn trong ngày (còn SWP391: chạy giữa Tuần 10, trước mốc 12/12).')}</li>
+<li>${t('<strong>Running UAT on the night before Final Defense with 0 hours left to fix findings:</strong> Finding <code>DF-22</code> (broken mobile QR camera) at 11 PM before defense is a nightmare. <em>Fix:</em> Invite participants and lock the UAT schedule at least 1 week in advance. In LabFlow\'s SEP490 calendar, UAT runs on <strong>Day 131</strong> — one day before Final Package on <strong>Day 132</strong> — so any Critical/High finding MUST be fixed the same day (for SWP391, run mid-Week 10 before the Week 10 milestone).', '<strong>Để sát đêm trước ngày Bảo vệ mới chạy UAT nên hết giờ sửa lỗi:</strong> Phát hiện lỗi <code>DF-22</code> (camera QR trắng xoá trên điện thoại) lúc 11 giờ đêm trước ngày bảo vệ là ác mộng. <em>Cách tránh:</em> Mời người thử và chốt lịch sớm ≥ 1 tuần. Lịch SEP490 chạy UAT <strong>ngày 131</strong>, một ngày trước Final Package <strong>ngày 132</strong>, nên lỗi Critical/High phải sửa gọn trong ngày (còn SWP391: chạy giữa Tuần 10, trước mốc Tuần 10).')}</li>
 <li>${t('<strong>Treating every UAT wish ("Add dark mode and AI voice!") as a Critical Bug:</strong> Mixes Defects with Change Requests! <em>Fix:</em> Separate genuine bugs (Bug card <code>LF-n</code> — violates SRS) from new enhancement wishes (log as future CR / Limitation for v2, just like P3\'s note in <code>UAT-03</code>).', '<strong>Coi mọi ý muốn mới của người thử ("Thêm dark mode và giọng nói AI đi!") là Lỗi Critical:</strong> Trộn lẫn Defect với Change Request! <em>Cách tránh:</em> Tách rõ lỗi thật (thẻ Bug <code>LF-n</code> — làm sai SRS) khỏi yêu cầu cải tiến mới (ghi vào backlog CR / hướng phát triển cho v2, như góp ý của P3 ở <code>UAT-03</code>).')}</li>
 </ul>
 
@@ -112,10 +118,10 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['UAT (User Acceptance Testing — Kiểm thử chấp nhận người dùng)', t('The 4th and final test level where real end-users/clients execute real business tasks to confirm the system is fit for use.', 'Cấp kiểm thử thứ 4 và cuối cùng, nơi người dùng cuối/khách hàng thật thực hiện nhiệm vụ nghiệp vụ thật để xác nhận hệ thống dùng được.')],
+  [t('UAT', 'UAT (User Acceptance Testing — Kiểm thử chấp nhận người dùng)'), t('The 4th and final test level where real end-users/clients execute real business tasks to confirm the system is fit for use.', 'Cấp kiểm thử thứ 4 và cuối cùng, nơi người dùng cuối/khách hàng thật thực hiện nhiệm vụ nghiệp vụ thật để xác nhận hệ thống dùng được.')],
   ['Client Portal (<code>portal/uat</code>)', t('CT Work\'s scoped external interface allowing invited clients/reviewers to view UAT tasks and provide feedback without accessing internal project internals.', 'Giao diện ngoài có phân quyền hẹp của CT Work giúp khách hàng/người thử được mời xem nhiệm vụ UAT và gửi phản hồi mà không chạm vào nội bộ dự án.')],
-  ['Goal-Oriented Task Card (Phiếu nhiệm vụ theo mục tiêu)', t('A UAT prompt describing WHAT business outcome to achieve without telling the user WHICH UI buttons to click — exposing genuine UX friction.', 'Phiếu giao việc UAT chỉ mô tả mục tiêu nghiệp vụ CẦN ĐẠT mà không chỉ từng nút bấm — giúp làm lộ điểm nghẽn UX thật.')],
-  ['UAT Sign-Off / Acceptance Minutes (Biên bản nghiệm thu UAT)', t('Formal record of date, tagged build, participants (P1–P3), task verdicts, defects/CRs logged, satisfaction rating, and final Accepted/Rejected conclusion.', 'Hồ sơ chính thức ghi ngày, bản tag, người tham gia (P1–P3), kết luận từng nhiệm vụ, lỗi/CR phát sinh, điểm hài lòng và kết luận cuối cùng.')]
+  [t('Goal-Oriented Task Card', 'Goal-Oriented Task Card (Phiếu nhiệm vụ theo mục tiêu)'), t('A UAT prompt describing WHAT business outcome to achieve without telling the user WHICH UI buttons to click — exposing genuine UX friction.', 'Phiếu giao việc UAT chỉ mô tả mục tiêu nghiệp vụ CẦN ĐẠT mà không chỉ từng nút bấm — giúp làm lộ điểm nghẽn UX thật.')],
+  [t('UAT Sign-Off / Acceptance Minutes', 'UAT Sign-Off / Acceptance Minutes (Biên bản nghiệm thu UAT)'), t('Formal record of date, tagged build, participants (P1–P3), task verdicts, defects/CRs logged, satisfaction rating, and final Accepted/Rejected conclusion.', 'Hồ sơ chính thức ghi ngày, bản tag, người tham gia (P1–P3), kết luận từng nhiệm vụ, lỗi/CR phát sinh, điểm hài lòng và kết luận cuối cùng.')]
 ], en)}
 
 ${tomTat([

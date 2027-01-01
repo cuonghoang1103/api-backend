@@ -25,12 +25,12 @@ const untested06 = (en) => {
 <h3>${t('Pre-flight setup &amp; two-session time budget', 'Chuẩn bị trước khi làm &amp; phân bổ thời gian hai phiên')}</h3>
 <ul>
 <li>${t('<strong>Time budget:</strong> 130–160 minutes split across <strong>TWO sessions</strong> (Session A: 70–90 min for Tasks 1, 3, and 4a under C1/C3/C4; mandatory <strong>≥ 1-hour or overnight cooling-off gap</strong>; Session B: 60–70 min for independent verification in Tasks 2, 4b, and 5 under C5 QA &amp; C2 BA + final C1 Go/No-Go sign-off).', '<strong>Quỹ thời gian:</strong> 130–160 phút tách thành <strong>HAI phiên</strong> (Phiên A: 70–90 phút cho Nhiệm vụ 1, 3 và 4a dưới mũ C1/C3/C4; bắt buộc <strong>khoảng nghỉ làm nguội ≥ 1 giờ hoặc qua đêm</strong>; Phiên B: 60–70 phút kiểm chứng độc lập Nhiệm vụ 2, 4b và 5 dưới mũ C5 QA &amp; C2 BA + chốt cổng Go/No-Go C1).')}</li>
-<li>${t('<strong>Tools ready:</strong> CT Work (<strong>LabFlow Studio · LF #2</strong>) across your 5 colour-coded browser profiles; your local LabFlow repository with Docker Compose + PostgreSQL running; terminal with <code>git</code>, <code>curl</code>, <code>psql</code>, and <code>docker</code>.', '<strong>Công cụ sẵn sàng:</strong> CT Work (<strong>LabFlow Studio · LF #2</strong>) trên đủ 5 profile trình duyệt gắn màu; repo LabFlow local có Docker Compose + PostgreSQL chạy được; terminal có <code>git</code>, <code>curl</code>, <code>psql</code> và <code>docker</code>.')}</li>
+<li>${t('<strong>Tools ready:</strong> CT Work (<strong>LabFlow Studio · LF #2</strong>) with role mode enabled on one account; your local LabFlow repository with Docker Compose + PostgreSQL running; terminal with <code>git</code>, <code>curl</code>, <code>psql</code>, and <code>docker</code>.', '<strong>Công cụ sẵn sàng:</strong> CT Work (<strong>LabFlow Studio · LF #2</strong>) đã bật chế độ đóng vai trên 1 tài khoản; repo LabFlow local có Docker Compose + PostgreSQL chạy được; terminal có <code>git</code>, <code>curl</code>, <code>psql</code> và <code>docker</code>.')}</li>
 <li>${t('<strong>Working on an earlier week?</strong> You can run this dry run right now on your current Iteration 1/2 build (tagging a practice tag like <code>v0.1-dryrun</code> on a practice clone) so you master the release machinery long before Week 10!', '<strong>Đang học sớm trước Tuần 10?</strong> Bạn hoàn toàn chạy được bài diễn tập này ngay trên bản build Iteration 1/2 hiện có (dùng tag thử như <code>v0.1-dryrun</code> trên bản clone tập) để thuần thục bộ máy phát hành từ sớm!')}</li>
 </ul>
 
 <h3>${t('Release Dry-Run Map (how all 5 tasks interlock)', 'Sơ đồ Diễn tập Phát hành (cách 5 nhiệm vụ móc xích với nhau)')}</h3>
-<pre><code>  SESSION A — Freeze, Measure &amp; Package (70-90 min)
+<pre><code>${t(`  SESSION A — Freeze, Measure &amp; Package (70-90 min)
   +--------------------------------------------------------------------------+
   | [Task 1 · C1 Purple]    Triage open cards (P0-P3), cut/defer P2 cleanly, |
   |         |               open Release in CT Work releases + Go/No-Go doc  |
@@ -57,14 +57,18 @@ const untested06 = (en) => {
   |                         §2.1 peak stats + 1 User Manual card w/ (1)-(4)) |
   |                         -&gt; Sign Go/No-Go Gate &amp; score 10-Pt Rubric!      |
   +------------------------------------v-------------------------------------+
-            ===&gt; GREEN LIGHT: RELEASE-READY · READY FOR CHAPTER 11 DEFENSE!</code></pre>
+            ===&gt; GREEN LIGHT: RELEASE-READY · READY FOR CHAPTER 11 DEFENSE!`, `  Phiên A · Phân loại lỗi, đo hiệu năng và đóng gói
+    ↓
+  Phiên B · Rà quyền, hướng dẫn và bản cài sạch
+    ↓
+  Ghi quyết định phát hành và tự chấm`)}</code></pre>
 
 <h3>${t('Step-by-step lab tasks on CT Work (LF #2) &amp; LabFlow repo', 'Hướng dẫn thực hành từng bước trên CT Work (LF #2) &amp; repo LabFlow')}</h3>
 
 <h4>${t('Task 1 — Execute Feature/Code Freeze, P0–P3 Triage &amp; Open Release (20 min · Session A)', 'Nhiệm vụ 1 — Chạy Feature/Code Freeze, phân loại P0–P3 &amp; mở Release (20 phút · Phiên A)')} ${mu('C1', en)}</h4>
 <ol>
 <li>${t('Open your <strong>Purple (C1)</strong> profile → CT Work <code>LF #2</code> → <code>board</code> / <code>backlog</code>. Review all open Iteration 3 (or current iteration) cards and label each with <code>P0</code>, <code>P1</code>, <code>P2</code>, or <code>P3</code> following ', 'Mở profile <strong>Tím (C1)</strong> → CT Work <code>LF #2</code> → <code>board</code> / <code>backlog</code>. Rà mọi thẻ đang mở của Iteration 3 (hoặc iteration hiện tại) và gắn nhãn <code>P0</code>, <code>P1</code>, <code>P2</code> hoặc <code>P3</code> theo ')}${dm('dm5-10-1-code-freeze', t('Lesson 10.1', 'Bài 10.1'))}.</li>
-<li>${t('Simulate (or execute) at least <strong>1 clean scope deferral</strong> of a P2 item: move it to the Post-v1 backlog, record the decision in a 1-line <em>Record of Changes</em> note so SRS/Tracking stay 100% synced, and verify zero dead UI links exist. Also link your Chapter 9 System Test / đã kiểm chứng completion evidence for Go/No-Go Row 3 (if rehearsing early on Iteration 1/2, note <code>N/A — early dry-run</code> for Row 3).', 'Mô phỏng (hoặc thực hiện thật) ít nhất <strong>1 lần cắt/hoãn gọn một mục P2</strong>: chuyển sang backlog Post-v1, ghi 1 dòng <em>Record of Changes</em> để SRS/Tracking khớp 100%, và xác nhận không để nút chết trên UI. Đồng thời gắn link bằng chứng kiểm thử qua kiểm thử nhánh lỗi từ Chương 9 cho dòng 3 bảng Go/No-Go (nếu diễn tập sớm ở Iteration 1/2, ghi rõ <code>N/A — diễn tập sớm</code> ở dòng 3).')}</li>
+<li>${t('Simulate (or execute) at least <strong>1 clean scope deferral</strong> of a P2 item: move it to the Post-v1 backlog, record the decision in a 1-line <em>Record of Changes</em> note so SRS/Tracking stay 100% synced, and verify zero dead UI links exist. Also link your Chapter 9 System Test / verified completion evidence for Go/No-Go Row 3 (if rehearsing early on Iteration 1/2, note <code>N/A — early dry-run</code> for Row 3).', 'Mô phỏng (hoặc thực hiện thật) ít nhất <strong>1 lần cắt/hoãn gọn một mục P2</strong>: chuyển sang backlog Post-v1, ghi 1 dòng <em>Record of Changes</em> để SRS/Tracking khớp 100%, và xác nhận không để nút chết trên UI. Đồng thời gắn link bằng chứng kiểm thử qua kiểm thử nhánh lỗi từ Chương 9 cho dòng 3 bảng Go/No-Go (nếu diễn tập sớm ở Iteration 1/2, ghi rõ <code>N/A — diễn tập sớm</code> ở dòng 3).')}</li>
 <li>${t('Open CT Work <code>releases</code> and create a release record (e.g., <code>iter3</code> or <code>v1.0.0-rc1</code>) with planned release date and Freeze milestones. Open <code>docs</code> → create <code>10-Release-Go-No-Go-Checklist</code> using the 10-point template from Lesson 10.1.', 'Mở trang <code>releases</code> trên CT Work và tạo một bản phát hành (vd <code>iter3</code> hoặc <code>v1.0.0-rc1</code>) kèm ngày chốt và các mốc Freeze. Vào <code>docs</code> → tạo trang <code>10-Release-Go-No-Go-Checklist</code> theo đúng mẫu 10 điểm ở Bài 10.1.')}</li>
 </ol>
 
@@ -96,8 +100,8 @@ const untested06 = (en) => {
 
 <h3>${t('Progressive hints (open only if stuck)', 'Gợi ý từng bậc (chỉ mở khi vướng)')}</h3>
 ${giai(t('Hint 1 — Clean-Machine Drill fails with "Connection refused" or missing Flyway tables', 'Gợi ý 1 — Bài Máy sạch báo "Connection refused" hoặc thiếu bảng Flyway'), `<p>${t('The most common clean-machine failures come from three causes: (1) backend started before PostgreSQL was ready — add a <code>healthcheck</code> + <code>depends_on: condition: service_healthy</code> in <code>docker-compose.yml</code>; (2) <code>README_RUN.md</code> forgot to copy <code>.env.example</code> to <code>.env</code>; or (3) a column was once added manually via pgAdmin instead of a Flyway <code>V__*.sql</code> script. Fixing this NOW saves your entire defense!', 'Ba nguyên nhân phổ biến nhất gây lỗi chạy trên máy sạch là: (1) backend khởi động trước khi PostgreSQL sẵn sàng — thêm <code>healthcheck</code> + <code>depends_on: condition: service_healthy</code> trong <code>docker-compose.yml</code>; (2) <code>README_RUN.md</code> quên bước copy <code>.env.example</code> sang <code>.env</code>; hoặc (3) trước đây bạn từng sửa tay cột trong pgAdmin thay vì viết file Flyway <code>V__*.sql</code>. Bắt được ngay lúc này cứu trọn buổi bảo vệ của bạn!')}</p>`)}
-${giai(t('Hint 2 — Reusable wording template for <code>docker stats</code> in Report 6 §2.1', 'Gợi ý 2 — Khung câu diễn đạt mẫu cho số liệu <code>docker stats</code> trong Report 6 §2.1'), `${out(`(ILLUSTRATIVE TEMPLATE ONLY — REPLACE EVERY ___ WITH YOUR OWN REAL MEASURED NUMBERS!)
-(CHỈ LÀ KHUNG MẪU MINH HOẠ — THAY MỌI CHỖ ___ BẰNG SỐ ĐO THẬT CỦA BẠN!)
+${giai(t('Hint 2 — Reusable wording template for <code>docker stats</code> in Report 6 §2.1', 'Gợi ý 2 — Khung câu diễn đạt mẫu cho số liệu <code>docker stats</code> trong Report 6 §2.1'), `${out(t(`${t('Replace each ___ with your real measurements.', 'Thay từng chỗ ___ bằng số đo thật của bạn.')}
+
 
 Server Hardware Requirements (Measured Evidence):
 - Sampled every 2s via docker stats --no-stream under Docker Compose (Spring Boot 3 +
@@ -105,7 +109,12 @@ Server Hardware Requirements (Measured Evidence):
   * Backend container peak    : ___ MB RAM, ___% of 1 vCPU
   * PostgreSQL container peak : ___ MB RAM, ___% of 1 vCPU
 - Minimum Server     : ___ vCPU, ___ GB RAM, ___ GB SSD (measured peak + OS &amp; safety headroom)
-- Recommended Server : ___ vCPU, ___ GB RAM, ___ GB SSD (~2x headroom for concurrent demo/UAT)`)}`)}
+- Recommended Server : ___ vCPU, ___ GB RAM, ___ GB SSD (~2x headroom for concurrent demo/UAT)`, `Thay từng chỗ ___ bằng số đo thật của bạn.
+Cấu hình máy chủ theo kết quả đo
+- Bộ dữ liệu và tải đồng thời ___
+- RAM cao nhất ___ | CPU cao nhất ___ | Đĩa ___
+- Tối thiểu ___ vCPU, ___ GB RAM, ___ GB SSD
+- Đề xuất ___ vCPU, ___ GB RAM, ___ GB SSD. Ghi lý do dự phòng cho demo và UAT.`))}`)}
 
 <h3>${t('Grading Rubric (10 points) &amp; Fillable Self-Assessment Table', 'Thang chấm Rubric (10 điểm) &amp; Bảng tự chấm điền được')}</h3>
 ${bang(
@@ -116,7 +125,7 @@ ${bang(
     [t('<strong>3. Performance &amp; Real Peak Capacity Data</strong>', '<strong>3. Hiệu năng &amp; Số đo đỉnh tải thật</strong>'), '2', t('<code>EXPLAIN (ANALYZE, BUFFERS)</code> run on realistic dataset; <code>?size=99999</code> cap verified; 50-parallel burst passes (<code>1×201 + 49×409</code>) and peak CPU/RAM sampled via <code>docker stats</code> loop.', 'Chạy <code>EXPLAIN (ANALYZE, BUFFERS)</code> trên dữ liệu đủ dày; kiểm trần <code>?size=99999</code>; bắn 50 request song song đạt (<code>1×201 + 49×409</code>) và lấy mẫu đỉnh CPU/RAM bằng vòng lặp <code>docker stats</code>.'), '___ / 2'],
     [t('<strong>4. Immutable Tag, Package, Restore Drill &amp; Plan-B Clip</strong>', '<strong>4. Tag bất biến, Gói nộp, Restore DB &amp; Clip Plan B</strong>'), '2', t('Annotated tag on green CI; traceable <code>RELEASE_NOTES.md</code> (w/ Known Issues) + <code>README_RUN.md</code>; package clean of <code>.env</code>/PII/build junk; after cooling-off gap, C5 boots tag on empty DB, verifies <code>pg_dump</code> restore, and records the Plan-B clip (or marks N/A on early dry-run).', 'Annotated tag trên CI xanh; <code>RELEASE_NOTES.md</code> truy vết (có Known Issues) + <code>README_RUN.md</code>; gói sạch <code>.env</code>/PII/rác build; sau khoảng nghỉ, C5 khởi chạy tag trên DB trống, xác minh khôi phục <code>pg_dump</code> và quay clip Plan B (hoặc ghi N/A nếu diễn tập sớm).'), '___ / 2'],
     [t('<strong>5. Report 6 Slice &amp; Label/Privacy Parity</strong>', '<strong>5. Lát cắt Report 6 &amp; Khớp tên/Riêng tư</strong>'), '2', t('Deliverable Package matches actual archive 1-to-1; §2.1 cites real sampled peak stats; 1 full LabFlow User Manual card has 1440 px callout screenshot ①②③④ matching Steps 1–4 &amp; SRS/UI 100% with zero leaked PII.', 'Deliverable Package khớp 1-1 gói thật; §2.1 trích đỉnh đo thật; 1 mục User Manual LabFlow đủ ảnh 1440 px đánh số ①②③④ khớp Step 1–4 &amp; SRS/UI 100% và sạch PII.'), '___ / 2'],
-    [t('<strong>TOTAL</strong>', '<strong>TỔNG CỘNG</strong>'), '<strong>10</strong>', t('<strong>Pass:</strong> ≥ 8/10 AND zero release-blocker violations (no secrets in package, no chưa kiểm thử backup, no unverified UI-only auth).', '<strong>Đạt:</strong> ≥ 8/10 VÀ không vi phạm lỗi chặn phát hành (không lộ bí mật, không bỏ diễn tập restore, không chỉ chặn quyền ở UI).'), '<strong>___ / 10</strong>']
+    [t('<strong>TOTAL</strong>', '<strong>TỔNG CỘNG</strong>'), '<strong>10</strong>', t('<strong>Pass:</strong> ≥ 8/10 AND zero release-blocker violations (no secrets in package, no untested backup, no unverified UI-only auth).', '<strong>Đạt:</strong> ≥ 8/10 VÀ không vi phạm lỗi chặn phát hành (không lộ bí mật, không bỏ diễn tập restore, không chỉ chặn quyền ở UI).'), '<strong>___ / 10</strong>']
   ]
 )}
 
@@ -133,9 +142,9 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Wet Dress Rehearsal (Diễn tập nạp nhiên liệu thật)', t('Running every single step of a real release end-to-end (freeze, security scan, load measure, clean deploy, backup restore) right before actual launch day.', 'Chạy trọn mọi bước của một lần phát hành thật từ đầu tới cuối (khoá phạm vi, quét bảo mật, đo tải, deploy sạch, khôi phục backup) ngay trước ngày ra mắt thật.')],
+  [t('Wet Dress Rehearsal', 'Wet Dress Rehearsal (Diễn tập nạp nhiên liệu thật)'), t('Running every single step of a real release end-to-end (freeze, security scan, load measure, clean deploy, backup restore) right before actual launch day.', 'Chạy trọn mọi bước của một lần phát hành thật từ đầu tới cuối (khoá phạm vi, quét bảo mật, đo tải, deploy sạch, khôi phục backup) ngay trước ngày ra mắt thật.')],
   ['Operational Readiness Review (ORR)', t('Structured enterprise gate checking security, performance, monitoring, backups, and runbooks before granting Go-Live approval.', 'Cổng thẩm định chính thức của doanh nghiệp kiểm tra bảo mật, hiệu năng, giám sát, sao lưu và runbook trước khi phê duyệt Go-Live.')],
-  ['DR Drill (Diễn tập khôi phục thảm hoạ)', t('Actively restoring a real database backup into a clean instance to prove recovery works under pressure rather than assuming it does.', 'Thực hành khôi phục bản sao lưu CSDL thật vào một môi trường sạch để chứng minh phục hồi chạy được thay vì chỉ đoán.')]
+  [t('DR Drill', 'DR Drill (Diễn tập khôi phục thảm hoạ)'), t('Actively restoring a real database backup into a clean instance to prove recovery works under pressure rather than assuming it does.', 'Thực hành khôi phục bản sao lưu CSDL thật vào một môi trường sạch để chứng minh phục hồi chạy được thay vì chỉ đoán.')]
 ], en)}
 
 ${tomTat([

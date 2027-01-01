@@ -51,7 +51,7 @@ ${bang(
     ],
     [
       t('<strong>2012 / 2013</strong> — Knight Capital (SEC Press Release 2013-222) &amp; HealthCare.gov (GAO-14-694)', '<strong>2012 / 2013</strong> — Knight Capital (Thông cáo SEC 2013-222) &amp; HealthCare.gov (Báo cáo GAO-14-694)'),
-      t('Knight Capital lost over $460 million in 45 minutes when a manual deploy missed 1 of 8 servers with no verification checklist. HealthCare.gov crashed on launch day because separate pieces were never integrated and load-đã kiểm chứng under one owner.', 'Knight Capital mất hơn 460 triệu USD trong 45 phút khi triển khai tay sót 1 trên 8 máy chủ mà không có checklist kiểm lại. HealthCare.gov sập ngày ra mắt vì các mảnh tách rời không có ai chịu trách nhiệm tích hợp và kiểm tải tổng thể.'),
+      t('Knight Capital lost over $460 million in 45 minutes when a manual deploy missed 1 of 8 servers with no verification checklist. HealthCare.gov crashed on launch day because separate pieces were never integrated and load-verified under one owner.', 'Knight Capital mất hơn 460 triệu USD trong 45 phút khi triển khai tay sót 1 trên 8 máy chủ mà không có checklist kiểm lại. HealthCare.gov sập ngày ra mắt vì các mảnh tách rời không có ai chịu trách nhiệm tích hợp và kiểm tải tổng thể.'),
       t('Code that "runs on my laptop" is not a delivered system. You need checklists, CI, repeatable Docker deployment, and end-to-end QA before defense day.', 'Code "chạy trên máy mình" chưa phải hệ thống bàn giao. Bạn cần checklist, CI, triển khai Docker lặp lại được và kiểm thử đầu-cuối trước ngày bảo vệ.')
     ],
     [
@@ -119,7 +119,7 @@ ${bang(
 <p>${t(
     'Every feature (Req) of LabFlow travels through five distinct hats before it can touch the <code>Done</code> column. Look at how responsibility passes cleanly instead of collapsing into a blur:',
     'Mỗi chức năng (Req) của LabFlow đều đi qua năm chiếc mũ rạch ròi trước khi được phép chạm cột <code>Done</code>. Hãy nhìn cách trách nhiệm truyền tay nhau thay vì trộn lẫn thành một mớ bòng bong:')}</p>
-<pre><code>  +-------------------------------------------------------------------+
+<pre><code>${t(`  +-------------------------------------------------------------------+
   |  [C1 Leader/PM]  Plan sprint, set scope/RAID, enforce DoD &amp; tag   |
   +---------------------------------+---------------------------------+
                                     | picks Req into Iteration
@@ -143,7 +143,17 @@ ${bang(
                                     v
   +-------------------------------------------------------------------+
   |  [C1 Leader/PM]  Verify DoD, move to Done, update Tracking/Weekly |
-  +-------------------------------------------------------------------+</code></pre>
+  +-------------------------------------------------------------------+`, `  [C1 · Điều phối] Chọn yêu cầu, lập kế hoạch, kiểm phạm vi và rủi ro
+    ↓
+  [C2 · Phân tích] Viết ca sử dụng, luật nghiệp vụ, bản phác và tiêu chí chấp nhận
+    ↓
+  [C3 · Backend] CSDL, API, dịch vụ và kiểm thử đơn vị, tích hợp
+  [C4 · Frontend] Bố cục chung, kiểm dữ liệu nhập và tích hợp API
+  Mỗi tính năng có vai phụ trách và vai rà soát.
+    ↓
+  [C5 · Kiểm thử] Chạy ca chính, ca lỗi và kiểm quyền
+    ↓
+  [C1] Kiểm điều kiện hoàn tất, đưa thẻ sang Done, cập nhật báo cáo`)}</code></pre>
 ${note(t(
     '<strong>Crucial distinction for SWP391:</strong> Notice the two ways we use C1–C5 in LabFlow. By <em>professional discipline</em> (how companies work), the 5 hats represent PM, BA, Dev BE, Dev FE, and QA. For planning, C1–C5 also divide the 46 screens into 5 vertical domains. For example, screen <code>S22</code> (Create reservation wizard) belongs to <strong>C1\'s vertical domain</strong>, yet when building <code>S22</code> you still rotate through the 5 process hats sequentially (C2 writes spec → C3/C4 code BE &amp; FE → C5 tests unhappy cases → C1 merges and signs off DoD). Lessons 0.3 and 1.3 unpack this further.',
     '<strong>Điểm phân biệt sống còn cho SWP391:</strong> Hãy để ý hai lớp nghĩa của C1–C5 trong LabFlow. Theo <em>kỷ luật nghề nghiệp doanh nghiệp</em>, năm chiếc mũ đại diện cho PM, BA, Dev BE, Dev FE và QA. Khi chia việc, C1–C5 cũng chia 46 màn hình thành 5 miền dọc. Ví dụ, màn <code>S22</code> (Create reservation wizard) thuộc <strong>miền dọc của C1</strong>, nhưng khi làm <code>S22</code> một mình bạn vẫn đội lần lượt 5 mũ quy trình (C2 viết spec → C3/C4 code BE &amp; FE → C5 test unhappy case → C1 merge và chốt DoD). Bài 0.3 và Bài 1.3 sẽ mổ xẻ kỹ hơn.'))}
@@ -166,7 +176,7 @@ ${bang(
 ${bang(
   [t('When you reach…', 'Khi bạn học tới…'), t('Open alongside', 'Mở học kèm'), t('Why', 'Để làm gì')],
   [
-    [t('Section 0 &amp; Ch 6 (Git/Repo)', 'Mục 0 &amp; Ch 6 (Git/Repo)'), `${cs('git', 'git-kd-10-noi-ct-work', 'Git KĐ.10')} · ${cs('huong-dan-ct-work', 'ctw-05-moi-nhom-phan-quyen', 'CT Work 05')}`, t('Connect GitHub webhook to CT Work and configure member permissions.', 'Nối webhook GitHub vào CT Work và cấu hình quyền thành viên.')],
+    [t('Section 0 &amp; Ch 6 (Git/Repo)', 'Mục 0 &amp; Ch 6 (Git/Repo)'), `${cs('git', 'git-kd-10-noi-ct-work', t('Git Introduction 10', 'Git KĐ.10'))} · ${cs('huong-dan-ct-work', 'ctw-05-moi-nhom-phan-quyen', 'CT Work 05')}`, t('Connect GitHub webhook to CT Work and configure member permissions.', 'Nối webhook GitHub vào CT Work và cấu hình quyền thành viên.')],
     [t('Ch 2–3 (Planning &amp; Agile)', 'Ch 2–3 (Kế hoạch &amp; Agile)'), `${cs('agile-teamwork', 'agl-1-4-chon', 'Agile Teamwork 1.4')} · ${ac('software-development-project', 'swp391-p-1-ban-do-ca-ky', 'SWP391 P.1')}`, t('Compare Scrum/Kanban rhythms and SWP391 grading milestones.', 'So sánh nhịp Scrum/Kanban và mốc chấm điểm SWP391.')],
     [t('Ch 4 (Requirements)', 'Ch 4 (Yêu cầu)'), ac('software-requirements', 'swr302-5-1-srs-ieee-830', 'SWR302 5.1'), t('Write testable requirements without ambiguous words.', 'Viết yêu cầu kiểm thử được, tránh từ mơ hồ.')],
     [t('Ch 5 (Design &amp; API)', 'Ch 5 (Thiết kế &amp; API)'), `${ac('software-architecture-and-design', 'swd392-bat-dau-tai-day', 'SWD392')} · ${cs('api-design', 'api-0-8-bat-dau-tai-day', 'API Design')}`, t('Map UML class/sequence diagrams to Spring Boot and clean REST contracts.', 'Ánh xạ sơ đồ class/sequence sang Spring Boot và hợp đồng REST sạch.')],
@@ -216,7 +226,7 @@ ${apDung([
 
 ${thuatNgu([
   [t('conceptual integrity (design coherence)', 'conceptual integrity (nhất quán về ý tưởng thiết kế)'), t('Fred Brooks\'s principle that a software system should reflect one coherent set of design ideas rather than conflicting styles.', 'Nguyên lý của Fred Brooks: hệ thống phần mềm cần phản ánh một bộ ý tưởng thiết kế nhất quán thay vì nhiều kiểu chắp vá đối lập.')],
-  [t('vertical slice (lát cắt dọc)', 'vertical slice (lát cắt dọc)'), t('Splitting work by end-to-end screen/feature (DB + API + UI + test) rather than by technical layer.', 'Chia việc theo trọn một màn hình/tính năng từ đầu tới cuối (CSDL + API + giao diện + test) thay vì chia theo tầng kỹ thuật.')],
+  [t('vertical slice', 'vertical slice (lát cắt dọc)'), t('Splitting work by end-to-end screen/feature (DB + API + UI + test) rather than by technical layer.', 'Chia việc theo trọn một màn hình/tính năng từ đầu tới cuối (CSDL + API + giao diện + test) thay vì chia theo tầng kỹ thuật.')],
   ['Workflow', t("A sequence of actions that takes a user from a goal to a result they can verify.", "Chuỗi thao tác giúp người dùng đạt mục tiêu và kiểm tra được kết quả.")],
   ['Definition of Done (DoD)', t('The shared checklist of conditions every ticket must satisfy before it can move to Done.', 'Danh sách điều kiện bắt buộc mọi thẻ việc phải đạt trước khi được kéo sang cột Done.')],
   ['RTM (Requirements Traceability Matrix)', t('A table linking each Requirement/Use Case to its design, code, and test cases so nothing is dropped.', 'Bảng nối từng Yêu cầu/Use Case tới thiết kế, mã nguồn và test case để không sót hạng mục nào.')]

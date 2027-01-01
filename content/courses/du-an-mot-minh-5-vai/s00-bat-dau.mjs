@@ -33,7 +33,7 @@ const QUIZ0 = [
     'Mars Climate Orbiter failed from a unit mismatch across an unverified interface; Knight Capital missed 1 of 8 servers during a manual deploy without a verification checklist. Lesson 0.1.|||Mars Climate Orbiter hỏng vì lệch đơn vị qua giao diện không được kiểm chứng; Knight Capital sót 1/8 máy chủ khi triển khai tay thiếu checklist xác minh. Bài 0.1.'),
 
   Q('dm5-0-q3',
-    'Why does the solo 5-role method require a cooling-off gap (1–24 hours) between coding under C3/C4 and reviewing/testing under C5?|||Vì sao phương pháp 1 mình 5 vai yêu cầu một khoảng nghỉ (1–24 giờ) giữa lúc code dưới mũ C3/C4 và lúc review/test dưới mũ C5?',
+    'Why does the solo 5-role method require a cooling-off gap (1 hour for small edits or overnight for risky work) between coding under C3/C4 and reviewing/testing under C5?|||Vì sao phương pháp 1 mình 5 vai yêu cầu một khoảng nghỉ (1 giờ cho việc nhỏ hoặc qua đêm cho việc rủi ro) giữa lúc code dưới mũ C3/C4 và lúc review/test dưới mũ C5?',
     [
       'To give the CI jobs time to finish before the review starts|||Để các job CI có thời gian hoàn tất trước khi review',
       'To weaken attachment to your own code and spot mistakes on review|||Để bớt thiên vị code của mình và dễ nhận ra lỗi khi review',

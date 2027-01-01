@@ -39,7 +39,7 @@ const QUIZ10 = [
       'Keep the menu link and show a work-in-progress message until the screen is ready|||Giữ link trên menu rồi báo đang làm đến khi màn hình xong',
       'Remove entry points and update the backlog and scope documents|||Bỏ lối vào rồi cập nhật backlog và tài liệu phạm vi',
       'Keep the screen in scope until the final report|||Giữ màn trong phạm vi đến báo cáo cuối',
-      'Ship the incomplete screen with chưa kiểm thử errors|||Phát hành màn chưa hoàn tất khi chưa kiểm thử',
+      'Ship the incomplete screen with untested errors|||Phát hành màn chưa hoàn tất khi chưa kiểm thử',
     ],
     1,
     'Clean scope cuts keep SRS, Tracking, RTM, and live UI 100% consistent, and preserve exception tests on core screens. Lesson 10.1.|||Cắt phạm vi sạch giữ SRS, Tracking, RTM và giao diện thật khớp 100%, đồng thời giữ đủ ca kiểm thử nhánh lỗi ở các màn lõi. Bài 10.1.'),

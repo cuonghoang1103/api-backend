@@ -29,7 +29,7 @@ const L75 = (en) => {
 <p>${t('General team retro formats (Start/Stop/Continue, 4Ls, Mad/Sad/Glad) are taught in ', 'Các khung retro nhóm tổng quát (Start/Stop/Continue, 4Ls, Mad/Sad/Glad) đã có ở ')}${cs('agile-teamwork', 'agl-6-2-planning-retro', 'Agile Teamwork 6.2 — Planning &amp; Retro')} ${t('and ', 'và ')}${cs('agile-teamwork', 'agl-9-3-ket-thuc', 'Agile Teamwork 12.3')}${t('. Here we build the <strong>Solo Data-First Retro Pipeline</strong> tied straight to your CT Work metrics and Day 7 review ritual.', '. Tại đây ta dựng <strong>Đường ống Retro Dữ Liệu Một Người</strong> gắn thẳng vào các con số thật trên CT Work và nhịp review Ngày 7 của bạn.')}</p>
 
 <h3>${t('2. The 4-Step Solo Retro Flow (30–45 minutes every Day 7 / Iteration Close)', '2. Luồng Retro Một Người 4 bước (30–45 phút mỗi Ngày 7 / Cuối Iteration)')}</h3>
-<pre><code>  [1. GATHER METRICS (10 min · C1 PM)]
+<pre><code>${t(`  [1. GATHER METRICS (10 min · C1 PM)]
       Pull 7 hard numbers from CT Work reports, TimeLogs, Defects, GitHub CI
                |
                v
@@ -43,7 +43,13 @@ const L75 = (en) => {
                v
   [4. LOCK &lt;= 2 PROCESS EXPERIMENTS (5-10 min · CT Work "retros")]
       Each experiment = [Exact Rule] + [Owner Hat] + [How we measure in Iter 2]
-      -&gt; Pin to top of Iter 2 Sprint Planning!</code></pre>
+      -&gt; Pin to top of Iter 2 Sprint Planning!`, `  C1 lấy 7 chỉ số từ báo cáo, nhật ký giờ, lỗi và GitHub
+    ↓
+  Tìm nguyên nhân, chọn việc bắt đầu, dừng và duy trì
+    ↓
+  Chốt tối đa 2 hành động có người phụ trách và hạn
+    ↓
+  Đưa vào đầu kế hoạch vòng 2`)}</code></pre>
 
 <h3>${t('3. The 7 Hard Metrics Table (Fillable Template + Illustrative LabFlow first coding sprint Data)', '3. Bảng 7 Chỉ Số Cứng (Mẫu điền được + Dữ liệu giả định minh hoạ cho LabFlow sprint viết mã đầu tiên)')}</h3>
 <p>${t('Before writing a single opinion in CT Work <code>retros</code>, fill these 7 rows from real evidence (numbers in the LabFlow column below are an <strong>illustrative example</strong> showing how to read patterns — replace them with your real logs!):', 'Trước khi viết bất kỳ dòng cảm nhận nào vào trang <code>retros</code> trên CT Work, hãy điền đủ 7 dòng này từ bằng chứng thật (các con số ở cột LabFlow bên dưới là <strong>ví dụ giả định minh hoạ</strong> cách đọc tín hiệu — khi làm hãy điền số thật từ nhật ký của bạn!):')}</p>
@@ -71,7 +77,7 @@ ${bang(
 <li>${t('<em>Resulting Experiments (ONLY 2 — never 10!):</em><br><strong>Experiment #1 [C5 QA]:</strong> Add a mandatory checkbox <em>"Whitespace-only input trimmed &amp; tested on all search/form fields"</em> to <code>PULL_REQUEST_TEMPLATE.md</code>. <em>Success metric in Iter 2:</em> 0 whitespace Leakage bugs.<br><strong>Experiment #2 [C3/C4 Dev]:</strong> Run one local pre-push check (<code>./mvnw test</code> + <code>npm run lint &amp;&amp; npm run build</code>) before every <code>git push</code>. <em>Success metric in Iter 2:</em> First-Pass CI Green Rate ≥ 85%.', '<em>Hai Thử nghiệm chốt ra (CHỈ TỐI ĐA 2 — không bao giờ chốt 10!):</em><br><strong>Thử nghiệm #1 [C5 QA]:</strong> Thêm ô tích bắt buộc <em>"Đã trim &amp; test đầu vào toàn dấu cách cho mọi ô tìm kiếm/form"</em> vào <code>PULL_REQUEST_TEMPLATE.md</code>. <em>Thước đo đạt ở Iter 2:</em> 0 lỗi Leakage dấu cách.<br><strong>Thử nghiệm #2 [C3/C4 Dev]:</strong> Chạy bộ kiểm cục bộ (<code>./mvnw test</code> + <code>npm run lint &amp;&amp; npm run build</code>) trước mọi lệnh <code>git push</code>. <em>Thước đo đạt ở Iter 2:</em> Tỷ lệ CI Xanh ngay lượt đầu ≥ 85%.')}</li>
 </ul>
 
-${out(`[DATA-FIRST SOLO RETRO CANVAS — Iteration: ___ | Date: ___ | Hat: C1 PM]
+${out(t(`[DATA-FIRST SOLO RETRO CANVAS — Iteration: ___ | Date: ___ | Hat: C1 PM]
 1. HARD NUMBERS (from CT Work + GitHub):
    - Reqs Done/Planned: ___ / ___ | Actual/Est Hrs: ___ / ___ (ratio: ___)
    - Defects (internal): ___ | Leakage (external): ___ | CI 1st-Pass Green: ___%
@@ -84,11 +90,14 @@ ${out(`[DATA-FIRST SOLO RETRO CANVAS — Iteration: ___ | Date: ___ | Hat: C1 PM
    - Did any secret, unvalidated input, or missing auth check reach a PR? [ ] No [ ] Yes -&gt; Guardrail added: ___
 5. NEXT-ITERATION EXPERIMENTS (MAX 2 — testable!):
    - Exp #1 [Owner Hat ___]: Action: ___ | Verify on Date: ___ | Pass Metric: ___
-   - Exp #2 [Owner Hat ___]: Action: ___ | Verify on Date: ___ | Pass Metric: ___`)}
+   - Exp #2 [Owner Hat ___]: Action: ___ | Verify on Date: ___ | Pass Metric: ___`, `[Cải tiến sau vòng ___ | Ngày ___ | Vai ___]
+1. Điền số giờ, thẻ xong, việc chuyển tiếp, lỗi và số liệu thật.
+2. Ghi nguyên nhân và ví dụ cụ thể. Việc nào nên bắt đầu, dừng, giữ?
+3. Chọn tối đa 2 hành động. Vai ___ | Việc ___ | Ngày kiểm ___ | Tiêu chí ___`))}
 
 <h3>🕵️ ${t('The security &amp; hacker angle: the 2-minute Security Retro Check', 'Góc bảo mật &amp; hacker: câu hỏi Kiểm Bảo Mật 2 phút cuối mỗi Retro')}</h3>
 <p>${t(
-    'Most vulnerabilities repeat in patterns inside a codebase: if you forgot an ownership check on <code>S06 Profile</code> in sprint viết mã đầu tiên, you are very likely to forget it again on <code>S24 Cancel Reservation</code> in Iteration 2 unless your retrospective turns that near-miss into an automated guardrail (a unit test pattern, a Spring Security annotation rule, or a PR checklist item). Adding ONE mandatory Security Retro Question ensures every iteration leaves your codebase <strong>structurally harder to hack</strong> than the iteration before.',
+    'Most vulnerabilities repeat in patterns inside a codebase: if you forgot an ownership check on <code>S06 Profile</code> in first coding sprint, you are very likely to forget it again on <code>S24 Cancel Reservation</code> in Iteration 2 unless your retrospective turns that near-miss into an automated guardrail (a unit test pattern, a Spring Security annotation rule, or a PR checklist item). Adding ONE mandatory Security Retro Question ensures every iteration leaves your codebase <strong>structurally harder to hack</strong> than the iteration before.',
     'Phần lớn lỗ hổng bảo mật lặp lại theo khuôn mẫu trong cùng một codebase: nếu bạn quên kiểm quyền sở hữu ở màn <code>S06 Profile</code> tại sprint viết mã đầu tiên, xác suất rất cao bạn sẽ quên lần nữa ở màn <code>S24 Huỷ đặt phòng</code> tại Iteration 2 trừ khi buổi retro biến cú suýt hớ đó thành hàng rào tự động (một mẫu unit test, một quy tắc annotation Spring Security, hay một ô tích trên mẫu PR). Chỉ cần thêm ĐÚNG MỘT câu hỏi Kiểm Bảo Mật vào mỗi buổi Retro sẽ bảo đảm sau mỗi vòng, hệ thống của bạn <strong>khó bị tấn công hơn về mặt cấu trúc</strong> so với vòng trước.')}</p>
 
 <h3>${t('5. Three Retro anti-patterns to avoid', '5. Ba kiểu làm Retro sai cần tránh')}</h3>
@@ -113,11 +122,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Sprint Retrospective (Buổi cải tiến sau Sprint)', t('A structured review of HOW the team worked (process, tools, quality, habits) — distinct from Sprint Review, which inspects WHAT product was built.', 'Buổi rà soát có cấu trúc về CÁCH làm việc (quy trình, công cụ, chất lượng, thói quen) — khác với Sprint Review vốn kiểm tra SẢN PHẨM làm ra.')],
-  ['Blameless Postmortem (Hậu kiểm không đổ lỗi)', t('An engineering culture (popularized by Google SRE &amp; Etsy) focused on fixing weak processes and missing guardrails rather than shaming individuals.', 'Văn hoá kỹ thuật (phổ biến bởi Google SRE &amp; Etsy) tập trung vá quy trình yếu và hàng rào thiếu thay vì đổ lỗi hay chỉ trích cá nhân.')],
-  ['5 Whys (5 lần hỏi Vì sao)', t('Toyota Production System root-cause technique asking "Why?" iteratively until uncovering an actionable systemic cause.', 'Kỹ thuật tìm nguyên nhân gốc của Toyota bằng cách hỏi "Vì sao?" lặp lại cho tới khi chạm tới nguyên nhân hệ thống sửa được.')],
+  [t('Sprint Retrospective', 'Sprint Retrospective (Buổi cải tiến sau Sprint)'), t('A structured review of HOW the team worked (process, tools, quality, habits) — distinct from Sprint Review, which inspects WHAT product was built.', 'Buổi rà soát có cấu trúc về CÁCH làm việc (quy trình, công cụ, chất lượng, thói quen) — khác với Sprint Review vốn kiểm tra SẢN PHẨM làm ra.')],
+  [t('Blameless Postmortem', 'Blameless Postmortem (Hậu kiểm không đổ lỗi)'), t('An engineering culture (popularized by Google SRE &amp; Etsy) focused on fixing weak processes and missing guardrails rather than shaming individuals.', 'Văn hoá kỹ thuật (phổ biến bởi Google SRE &amp; Etsy) tập trung vá quy trình yếu và hàng rào thiếu thay vì đổ lỗi hay chỉ trích cá nhân.')],
+  [t('5 Whys', '5 Whys (5 lần hỏi Vì sao)'), t('Toyota Production System root-cause technique asking "Why?" iteratively until uncovering an actionable systemic cause.', 'Kỹ thuật tìm nguyên nhân gốc của Toyota bằng cách hỏi "Vì sao?" lặp lại cho tới khi chạm tới nguyên nhân hệ thống sửa được.')],
   ['Defect Removal Efficiency (DRE)', t('Percentage of bugs caught internally BEFORE release/submission: Internal Defects ÷ (Internal Defects + External Leakage). Higher is better.', 'Tỷ lệ lỗi bắt được nội bộ TRƯỚC KHI phát hành/nộp bài: Lỗi nội bộ ÷ (Lỗi nội bộ + Leakage bên ngoài). Càng cao càng tốt.')],
-  ['Process Experiment (Thử nghiệm quy trình)', t('A single small, concrete habit or guardrail change tested for one sprint with a clear owner and pass metric.', 'Một thay đổi nhỏ, cụ thể về thói quen hoặc hàng rào kiểm tra được thử nghiệm trọn một sprint với người chịu trách nhiệm và thước đo đạt rõ ràng.')]
+  [t('Process Experiment', 'Process Experiment (Thử nghiệm quy trình)'), t('A single small, concrete habit or guardrail change tested for one sprint with a clear owner and pass metric.', 'Một thay đổi nhỏ, cụ thể về thói quen hoặc hàng rào kiểm tra được thử nghiệm trọn một sprint với người chịu trách nhiệm và thước đo đạt rõ ràng.')]
 ], en)}
 
 ${tomTat([

@@ -13,7 +13,7 @@ import B6 from './s08/b6-lab.mjs';
 
 const QUIZ8 = [
   Q('dm5-8-q1',
-    'At the start of Iteration 2 (SWP-M2, Weeks 4–8), why does Risk-First Sequencing (Boehm 1988) put LabFlow\'s concurrent booking engine (S22) and Gate G1 (07/11) in Wave 1 ahead of easy settings/UI screens?|||Khi mở màn Iteration 2 (SWP-M2, Tuần 4–8), vì sao nguyên tắc Xếp Thứ Tự Rủi-Ro-Đi-Trước (Boehm 1988) đặt lõi đặt lịch đồng thời (S22) và Gate G1 (07/11) vào Đợt 1 (P0) trước các màn cài đặt/UI dễ làm?',
+    'At the start of Iteration 2 (SWP-M2, Weeks 4–8), why does Risk-First Sequencing (Boehm 1988) put LabFlow\'s concurrent booking engine (S22) and Gate G1 (end of Week 5) in Wave 1 ahead of easy settings/UI screens?|||Khi mở màn Iteration 2 (SWP-M2, Tuần 4–8), vì sao nguyên tắc Xếp Thứ Tự Rủi-Ro-Đi-Trước (Boehm 1988) đặt lõi đặt lịch đồng thời (S22) và Gate G1 (cuối Tuần 5) vào Đợt 1 (P0) trước các màn cài đặt/UI dễ làm?',
     [
       'Finish easy screens first to build a buffer before testing the critical flow|||Xong màn dễ trước để có thời gian dự phòng rồi mới kiểm tra luồng chính',
       'Expose the critical risks before spending time on low-priority features|||Phát hiện rủi ro lớn khi còn thời gian xử lý',
@@ -125,7 +125,7 @@ const QUIZ8 = [
 
 export default {
   title: 'Chapter 8 — Iteration 2: Core Flows & Mid-Flight Changes|||Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng',
-  description: 'Điều phối Iteration 2 (SWP-M2, Tuần 4–8) khi dự án vào vùng giông gió thật: xếp thứ tự Rủi-Ro-Đi-Trước (3 đợt ưu tiên P0/P1/P2, Gate G1 07/11 với btree_gist + Testcontainers 2/10/50 chống đặt trùng & phòng TOCTOU CWE-362), sổ tay tích hợp BE–FE 5 phút (hợp đồng OpenAPI, mock, CORS/Auth an toàn OWASP API8), xử lý Change Request giữa vòng với Phân tích ảnh hưởng 6 chiều & đồng bộ nền 5 điểm, quản trị Nợ Kỹ Thuật 4 bước (Góc Fowler, bài học Netscape 6 & cấm khất Nợ Bảo Mật kiểu Equifax 2017), gỡ nghẽn cổ chai vai trò bằng WIP ≤ 2/cột & Thang Cắt Phạm Vi 4 nấc, kèm Lab thực chiến CT Work LF #2 và Kiểm tra 10 câu.',
+  description: 'Điều phối Iteration 2 (SWP-M2, Tuần 4–8) khi dự án vào vùng giông gió thật: xếp thứ tự Rủi-Ro-Đi-Trước (3 đợt ưu tiên P0/P1/P2, Gate G1 cuối Tuần 5 với btree_gist + Testcontainers 2/10/50 chống đặt trùng & phòng TOCTOU CWE-362), sổ tay tích hợp BE–FE 5 phút (hợp đồng OpenAPI, mock, CORS/Auth an toàn OWASP API8), xử lý Change Request giữa vòng với Phân tích ảnh hưởng 6 chiều & đồng bộ nền 5 điểm, quản trị Nợ Kỹ Thuật 4 bước (Góc Fowler, bài học Netscape 6 & cấm khất Nợ Bảo Mật kiểu Equifax 2017), gỡ nghẽn cổ chai vai trò bằng WIP ≤ 2/cột & Thang Cắt Phạm Vi 4 nấc, kèm Lab thực chiến CT Work LF #2 và Kiểm tra 10 câu.',
   lessons: [
     B1,
     B2,

@@ -23,10 +23,10 @@ const L105 = (en) => {
 
 <h3>${t('1. Purpose, Audience &amp; Standard — why Report 6 answers exactly THREE questions', '1. Mục đích, người đọc &amp; chuẩn mực — Report 6 trả lời đúng BA câu hỏi')}</h3>
 <p>${t(
-    'Under <strong>ISO/IEC/IEEE 26514</strong> (the international standard for user information design), great documentation is <em>task-oriented, audience-segmented, and đã kiểm chứng against the final build</em>. Remember Rule #1 of the document suite: <strong>when an international standard differs from your lecturer\'s template, the lecturer\'s template ALWAYS wins for heading structure</strong>; use the standard to raise content quality. Report 6 answers three concrete questions:',
+    'Under <strong>ISO/IEC/IEEE 26514</strong> (the international standard for user information design), great documentation is <em>task-oriented, audience-segmented, and verified against the final build</em>. Remember Rule #1 of the document suite: <strong>when an international standard differs from your lecturer\'s template, the lecturer\'s template ALWAYS wins for heading structure</strong>; use the standard to raise content quality. Report 6 answers three concrete questions:',
     'Theo chuẩn quốc tế <strong>ISO/IEC/IEEE 26514</strong> (thiết kế thông tin cho người dùng), tài liệu tốt phải <em>hướng theo tác vụ, tách theo đối tượng đọc và kiểm chứng trên bản build cuối</em>. Hãy nhớ Nguyên tắc số 1 của bộ hồ sơ: <strong>khi chuẩn quốc tế khác bố cục mẫu của giảng viên, mẫu của giảng viên LUÔN thắng về khung đề mục</strong>; ta dùng chuẩn quốc tế để nâng chất lượng nội dung bên trong. Report 6 trả lời đúng ba câu hỏi:')}</p>
 
-<pre><code>  REPORT 6 — SOFTWARE USER GUIDES (Data Flow &amp; Suggested 5-Hat Split for SEP490)
+<pre><code>${t(`  REPORT 6 — SOFTWARE USER GUIDES (Data Flow &amp; Suggested 5-Hat Split for SEP490)
   * Note for SWP391 (LabFlow): C5 compiles/owns Final Release Document (FRD22) in W10
     using inputs from C1-C4!
   ================================================================================
@@ -40,7 +40,13 @@ const L105 = (en) => {
        ^                        Input: C2 BA (exact SRS Screen Flow &amp; final UI labels!)
        |
   [Verification &amp; FRD22]    &lt;-- Lead: C5 QA (Clean-Machine Install + UAT "Stranger Test"
-                                + Screenshot PII/Secret Audit) ---&gt; Feeds Report 7!</code></pre>
+                                + Screenshot PII/Secret Audit) ---&gt; Feeds Report 7!`, `  Report 6 · Hướng dẫn cài và sử dụng
+    ↓
+  Rà nhãn màn hình, minh họa từng bước
+    ↓
+  Mời người mới thử, kiểm ảnh và dữ liệu riêng tư
+    ↓
+  Đưa kết quả vào Report 7`)}</code></pre>
 
 <h3>${t('2. Mandatory Report 6 Skeleton (keep exact English headings &amp; numbering)', '2. Khung đề mục BẮT BUỘC của Report 6 (giữ nguyên tên tiếng Anh &amp; số mục)')}</h3>
 <p>${t('Written in academic/technical English (confirm with your supervisor whether to insert <code>II. Definition and Acronyms</code> and shift <em>Release Package &amp; User Guides</em> to <code>III</code> for parity with other reports). Use real Word Heading 1–5 styles so the Table of Contents auto-updates cleanly. <strong>Role-ownership note:</strong> in LabFlow\'s SWP391 assignment table, <strong>C5</strong> owns and compiles the Week-10 Final Release Document (<code>FRD22</code>); the <em>Suggested Hat</em> column below shows the functional 5-hat contribution split used in SEP490 Report 6:', 'Viết bằng tiếng Anh kỹ thuật rõ gọn (hỏi thầy xem có chèn <code>II. Definition and Acronyms</code> để đẩy <em>Release Package &amp; User Guides</em> xuống <code>III</code> cho đồng bộ với các báo cáo khác không). Dùng style Heading 1–5 thật của Word để Mục lục tự động cập nhật chuẩn số trang. <strong>Lưu ý phân công vai:</strong> ở SWP391 (theo bảng phân công LabFlow), <strong>C5</strong> là người chủ trì tổng hợp Final Release Document (<code>FRD22</code>) vào Tuần 10; cột <em>Mũ gợi ý (SEP490)</em> dưới đây là cách chia đầu vào theo 5 vai cho Report 6 SEP490:')}</p>
@@ -66,7 +72,7 @@ ${bang(
 <h3>${t('4. How to write Section 3 (User Manual) &amp; Annotate Screenshots like a Pro', '4. Cách viết Mục 3 (User Manual) &amp; Chú thích ảnh màn hình chuẩn chuyên nghiệp')}</h3>
 <p>${t('First, always put a <strong>Role-to-Section Map</strong> right inside <code>3.1 Overview</code> so every reader jumps straight to their tasks (e.g., on LabFlow: Guest → 3.2 · Student → 3.2, 3.3, 3.5, 3.7, 3.8 · Lecturer → 3.2, 3.3, 3.4 · Lab Staff → 3.2, 3.5, 3.6 · Lab Manager → 3.2, 3.4, 3.6, 3.7, 3.9 · Admin → 3.2, 3.10). Then document EVERY function <code>3.x.y</code> using this exact 5-part reusable card:', 'Trước hết, luôn đặt một <strong>Bảng Vai trò → Mục cần đọc</strong> ngay trong <code>3.1 Overview</code> để mỗi đối tượng nhảy thẳng tới việc của mình (vd trên LabFlow: Guest → 3.2 · Student → 3.2, 3.3, 3.5, 3.7, 3.8 · Lecturer → 3.2, 3.3, 3.4 · Lab Staff → 3.2, 3.5, 3.6 · Lab Manager → 3.2, 3.4, 3.6, 3.7, 3.9 · Admin → 3.2, 3.10). Tiếp theo, viết MỌI chức năng <code>3.x.y</code> theo đúng khuôn 5 phần dùng lại được này:')}</p>
 
-${out(`[REUSABLE USER MANUAL FEATURE CARD — Section 3.x.y <Exact Screen/Function Name from SRS>]
+${out(t(`[REUSABLE USER MANUAL FEATURE CARD — Section 3.x.y <Exact Screen/Function Name from SRS>]
 Example filled on a different domain (E-commerce Marketplace — 3.2.3 Checkout &amp; Place Order)
 — write your own LabFlow screen cards from scratch in Lab 10.6!
 
@@ -89,14 +95,36 @@ Result:
 
 Notes / Common Errors:
   - "Item out of stock" -> Another buyer purchased the last unit; adjust quantity or remove the item.
-  - "Voucher expired or minimum spend not met" -> Check voucher terms before retrying.`)}
+  - "Voucher expired or minimum spend not met" -> Check voucher terms before retrying.`, `[Thẻ hướng dẫn · Mục 3.x.y · Tên đúng theo SRS]
+Ví dụ 3.2.3 Thanh toán trên sàn thương mại điện tử. Tự viết thẻ LabFlow ở bài 10.6.
+
+Mô tả
+  Kiểm giỏ hàng, áp mã giảm giá nếu có, xác nhận địa chỉ và đặt hàng.
+
+Thao tác
+  1. Mở Giỏ hàng, kiểm số lượng, bấm Thanh toán.
+  2. Chọn hoặc thêm địa chỉ và chọn cách giao hàng.
+  3. Nếu có mã giảm giá, nhập mã rồi bấm Áp dụng để tính lại tổng tiền.
+  4. Chọn cách thanh toán và bấm Đặt hàng.
+
+Giao diện
+  [Ảnh bản cuối rộng 1440 px, khoanh đỏ ①②③④ tương ứng các bước]
+  Hình 3.2.3-1. Màn hình thanh toán và đặt hàng.
+
+Kết quả
+  Hệ thống giữ hàng trong một giao dịch. Mục Đơn hàng của tôi báo Chờ thanh toán
+  hoặc Đã thanh toán khi dùng môi trường thử nghiệm.
+
+Lỗi thường gặp
+  - Hết hàng -&gt; Giảm số lượng hoặc bỏ mặt hàng.
+  - Mã hết hạn hoặc chưa đủ giá trị đơn tối thiểu -&gt; Kiểm điều kiện áp dụng.`))}
 
 <h4>${t('Five Non-Negotiable Screenshot &amp; Honesty Rules', 'Năm quy tắc không nhân nhượng về ảnh chụp &amp; sự trung thực')}</h4>
 <ol>
 <li>${t('<strong>100% Label Parity (SRS ↔ Real UI ↔ Report 6):</strong> Button names, screen titles, and system error messages in Report 6 MUST match both the live UI and your SRS Screen Flow letter for letter. If you spot a mismatch while taking screenshots, fix one of them AND record it in <em>Record of Changes</em>!', '<strong>Khớp tên 100% (SRS ↔ Giao diện thật ↔ Report 6):</strong> Tên nút, tên màn hình và câu báo lỗi trong Report 6 PHẢI giống hệt cả giao diện đang chạy lẫn Screen Flow trong SRS. Nếu lúc chụp ảnh thấy lệch, sửa một trong hai VÀ ghi vào <em>Record of Changes</em>!')}</li>
 <li>${t('<strong>Final Build + Uniform Framing + Numbered Callouts:</strong> Capture ONLY from the final Round-3 build using clean fake data at a fixed browser width (e.g., 1440 px desktop; mobile screens captured vertically side-by-side). Draw red circular callouts ①②③④ whose numbers match Steps 1–4 (or 1–N) 1-to-1, and add Word captions (<code>Figure 3.x.y</code>) referenced in text.', '<strong>Bản build cuối + Khung hình đồng đều + Đánh số khớp bước:</strong> Chỉ chụp từ bản build cuối sau Round 3 trên dữ liệu giả sạch ở một cỡ cửa sổ cố định (vd 1440 px desktop; màn điện thoại chụp dọc đặt cạnh nhau). Vẽ chấm tròn đỏ đánh số ①②③④ trùng khớp 1-1 với Step 1–4 (hoặc 1–N) và chèn caption chuẩn Word (<code>Figure 3.x.y</code>) có nhắc tới trong chữ.')}</li>
 <li>${t('<strong>Compress cleanly without ruining legibility:</strong> Use Word\'s <em>Compress Pictures</em> before exporting PDF so the file stays manageable while every button label remains sharp.', '<strong>Nén ảnh gọn nhưng vẫn đọc rõ chữ:</strong> Dùng tính năng <em>Compress Pictures</em> trước khi xuất PDF để file không nặng hàng trăm MB mà chữ trên nút vẫn sắc nét.')}</li>
-<li>${t('<strong>Document AI / IoT Boundaries Honestly (matching Report 1 Limitations):</strong> On LabFlow v2, explicitly guide users on system limits: <em>"Ask the Lab" answers ONLY from đã kiểm chứng lab documents — always check citations, and "not found in lab documents" is safe intended behaviour, not a bug; component vision suggests labels with confidence scores — inspect physically before wiring circuits; dangerous tools require valid safety training; IoT auto check-in marks No-show if the device is not powered on within the check-in window.</em>', '<strong>Nêu rõ giới hạn AI / IoT trung thực (khớp mục Limitations của Report 1):</strong> Với LabFlow v2, hướng dẫn thẳng cho người dùng: <em>"Ask the Lab" chỉ trả lời từ tài liệu lab — luôn xem trích dẫn, câu "không tìm thấy trong tài liệu" là hành vi an toàn đúng thiết kế chứ không phải lỗi; nhận diện linh kiện kèm độ tin cậy — kiểm tra mắt thường trước khi cắm mạch; thiết bị nguy hiểm cần chứng nhận an toàn còn hạn; auto check-in IoT sẽ tính No-show nếu máy không bật trong cửa sổ check-in.</em>')}</li>
+<li>${t('<strong>Document AI / IoT Boundaries Honestly (matching Report 1 Limitations):</strong> On LabFlow v2, explicitly guide users on system limits: <em>"Ask the Lab" answers ONLY from verified lab documents — always check citations, and "not found in lab documents" is safe intended behaviour, not a bug; component vision suggests labels with confidence scores — inspect physically before wiring circuits; dangerous tools require valid safety training; IoT auto check-in marks No-show if the device is not powered on within the check-in window.</em>', '<strong>Nêu rõ giới hạn AI / IoT trung thực (khớp mục Limitations của Report 1):</strong> Với LabFlow v2, hướng dẫn thẳng cho người dùng: <em>"Ask the Lab" chỉ trả lời từ tài liệu lab — luôn xem trích dẫn, câu "không tìm thấy trong tài liệu" là hành vi an toàn đúng thiết kế chứ không phải lỗi; nhận diện linh kiện kèm độ tin cậy — kiểm tra mắt thường trước khi cắm mạch; thiết bị nguy hiểm cần chứng nhận an toàn còn hạn; auto check-in IoT sẽ tính No-show nếu máy không bật trong cửa sổ check-in.</em>')}</li>
 <li>${t('<strong>Run the "Stranger Test" during UAT:</strong> Under hat ', '<strong>Chạy "Phép thử người lạ" trong buổi UAT:</strong> Dưới mũ ')}${mu('C5', en)}${t(', hand your draft Report 6 (v0.9) to 2–3 real UAT participants (or a classmate who never saw your code) and watch them complete tasks silently. Every time they hesitate ("Wait, where is the citation button?"), fix Report 6 BEFORE freezing v1.0!', ', đưa bản nháp Report 6 (v0.9) cho 2–3 người tham gia UAT (hoặc một bạn chưa từng xem code của bạn) và ngồi im quan sát họ làm theo hướng dẫn. Cứ chỗ nào họ khựng lại ("Khoan, nút trích dẫn ở đâu?"), sửa ngay Report 6 TRƯỚC khi chốt v1.0!')}</li>
 </ol>
 
@@ -127,15 +155,15 @@ ${apDung([
 ], en)}
 
 ${viecLabflow([
-  [t('Under hats <strong>C1 + C3/C4</strong>, draft Report 6 Section <code>1. Deliverable Package</code> (all 9 mandatory items + LabFlow items 10–12 matching Lesson 10.4) and Section <code>2. Installation Guides</code> (using your REAL <code>docker stats</code> numbers from Lesson 10.3 and exact đã kiểm chứng commands) in CT Work <code>docs</code> / Word.', 'Dưới mũ <strong>C1 + C3/C4</strong>, soạn Report 6 Mục <code>1. Deliverable Package</code> (đủ 9 hạng mục mẫu + mục 10–12 của LabFlow khớp Bài 10.4) và Mục <code>2. Installation Guides</code> (dùng SỐ ĐO <code>docker stats</code> thật từ Bài 10.3 và lệnh đã kiểm chứng) trên CT Work <code>docs</code> / Word.'), t('Every filename/tag matches the actual release archive; Installation Steps run cleanly on a fresh environment with zero exposed secrets.', 'Mọi tên file/tag khớp gói phát hành thật; các bước cài chạy trơn trên môi trường sạch và không lộ bất kỳ bí mật nào.')],
+  [t('Under hats <strong>C1 + C3/C4</strong>, draft Report 6 Section <code>1. Deliverable Package</code> (all 9 mandatory items + LabFlow items 10–12 matching Lesson 10.4) and Section <code>2. Installation Guides</code> (using your REAL <code>docker stats</code> numbers from Lesson 10.3 and exact verified commands) in CT Work <code>docs</code> / Word.', 'Dưới mũ <strong>C1 + C3/C4</strong>, soạn Report 6 Mục <code>1. Deliverable Package</code> (đủ 9 hạng mục mẫu + mục 10–12 của LabFlow khớp Bài 10.4) và Mục <code>2. Installation Guides</code> (dùng SỐ ĐO <code>docker stats</code> thật từ Bài 10.3 và lệnh đã kiểm chứng) trên CT Work <code>docs</code> / Word.'), t('Every filename/tag matches the actual release archive; Installation Steps run cleanly on a fresh environment with zero exposed secrets.', 'Mọi tên file/tag khớp gói phát hành thật; các bước cài chạy trơn trên môi trường sạch và không lộ bất kỳ bí mật nào.')],
   [t('Under hats <strong>C2 + C5</strong>, draft Section <code>3.1 Overview</code> (6-role table) + Section <code>3.2–3.10</code> (or SWP391 core screens) using the 5-part Feature Card with numbered callout screenshots ①②③④ matching Steps 1–4 from the final build, then run the C5 Privacy &amp; SRS-Parity Audit before exporting PDF.', 'Dưới mũ <strong>C2 + C5</strong>, soạn Mục <code>3.1 Overview</code> (bảng 6 vai) + Mục <code>3.2–3.10</code> (hoặc các màn lõi SWP391) theo khuôn 5 phần kèm ảnh đánh số bước ①②③④ khớp Step 1–4 từ bản build cuối, rồi chạy kiểm toán Riêng tư &amp; Khớp tên SRS của C5 trước khi xuất PDF.'), t('100% of screen/button labels match SRS &amp; live UI, zero real PII/tokens appear in screenshots, and Table of Contents + captions update cleanly.', '100% tên màn/tên nút khớp SRS &amp; UI thật, ảnh sạch PII/token thật và Mục lục + caption cập nhật chuẩn.')]
 ], en)}
 
 ${thuatNgu([
   ['ISO/IEC/IEEE 26514', t('International standard for designing and developing user documentation — emphasizing task orientation, audience clarity, and verification against the real product.', 'Tiêu chuẩn quốc tế về thiết kế và phát triển tài liệu người dùng — nhấn mạnh hướng tác vụ, phân đối tượng rõ và kiểm chứng trên sản phẩm thật.')],
-  ['Screenshot Callout (Chú thích đánh số trên ảnh)', t('Numbered visual marker (①②③④) placed directly over buttons/fields on a screenshot so each number maps 1-to-1 to Steps 1–4 in the written guide.', 'Ký hiệu số đánh trực tiếp lên nút/ô nhập trên ảnh chụp (①②③④) để mỗi số khớp 1-1 với Step 1–4 trong bài hướng dẫn.')],
-  ['Label Parity (Khớp tên nhất quán)', t('Ensuring every screen title, button label, and error code is written identically across SRS, live UI, test cases, and Report 6.', 'Bảo đảm mọi tên màn hình, tên nút và mã lỗi giống hệt nhau xuyên suốt SRS, giao diện thật, test case và Report 6.')],
-  ['Stranger Test (Phép thử người lạ)', t('Validating Installation Guides and User Manuals by letting someone unfamiliar with the codebase follow them silently with zero verbal hints.', 'Kiểm chứng tài liệu cài đặt và hướng dẫn dùng bằng cách để người chưa biết code tự làm theo trong im lặng không nhắc miệng.')],
+  [t('Screenshot Callout', 'Screenshot Callout (Chú thích đánh số trên ảnh)'), t('Numbered visual marker (①②③④) placed directly over buttons/fields on a screenshot so each number maps 1-to-1 to Steps 1–4 in the written guide.', 'Ký hiệu số đánh trực tiếp lên nút/ô nhập trên ảnh chụp (①②③④) để mỗi số khớp 1-1 với Step 1–4 trong bài hướng dẫn.')],
+  [t('Label Parity', 'Label Parity (Khớp tên nhất quán)'), t('Ensuring every screen title, button label, and error code is written identically across SRS, live UI, test cases, and Report 6.', 'Bảo đảm mọi tên màn hình, tên nút và mã lỗi giống hệt nhau xuyên suốt SRS, giao diện thật, test case và Report 6.')],
+  [t('Stranger Test', 'Stranger Test (Phép thử người lạ)'), t('Validating Installation Guides and User Manuals by letting someone unfamiliar with the codebase follow them silently with zero verbal hints.', 'Kiểm chứng tài liệu cài đặt và hướng dẫn dùng bằng cách để người chưa biết code tự làm theo trong im lặng không nhắc miệng.')],
   ['Docs-as-Code', t('Enterprise practice of storing technical docs in Git (Markdown), reviewing them in PRs alongside code changes, and publishing via CI.', 'Thực hành doanh nghiệp lưu tài liệu kỹ thuật trong Git (Markdown), review trong PR song song với code và xuất bản qua CI.')]
 ], en)}
 

@@ -22,7 +22,7 @@ const L103 = (en) => {
     'If an engineer walks one bicycle across a newly built bridge and declares "it holds!", would you drive a bus over it? Probably not. Yet testing a web app with 5 dummy database rows is literally the bicycle test: sequential table scans take 1 millisecond on 5 rows, N+1 queries fire only 6 tiny statements, and missing pagination looks totally harmless. Right-sized realistic data (a few thousand rows + a 20–50 concurrent-user burst) is driving a <strong>standard loaded bus</strong> across the bridge BEFORE opening day — big enough to expose real structural cracks, small enough to run right on your laptop.',
     'Nếu kỹ sư dắt đúng một chiếc xe đạp đi qua cây cầu mới xây rồi tuyên bố "cầu chịu tải tốt!", bạn có dám lái xe buýt qua không? Chắc chắn là không. Ấy vậy mà test ứng dụng web chỉ với 5 dòng dữ liệu mẫu chính là bài thử bằng xe đạp: quét toàn bảng trên 5 dòng chỉ tốn 1 mili-giây, lỗi N+1 chỉ bắn ra 6 câu SQL bé xíu và thiếu phân trang trông hoàn toàn vô hại. Dữ liệu giả quy mô vừa đủ (vài nghìn dòng + đợt tải 20–50 người dùng đồng thời) chính là cho <strong>một chiếc xe buýt đủ tải</strong> chạy thử qua cầu TRƯỚC ngày khánh thành — đủ nặng để làm lộ vết nứt thật, đủ gọn để chạy ngay trên laptop của bạn.')}</p>
 
-<h3>${t('1. Why "Measure First, Never Guess" matters — đã kiểm chứng references', '1. Vì sao phải "Đo trước, không đoán mò" — nguồn chuẩn &amp; sự cố thật')}</h3>
+<h3>${t('1. Why "Measure First, Never Guess" matters — verified references', '1. Vì sao phải "Đo trước, không đoán mò" — nguồn chuẩn &amp; sự cố thật')}</h3>
 <ul>
 <li>${t(
     '<strong>Jakob Nielsen\'s Response Time Limits (<em>Usability Engineering</em>, 1993):</strong> Human perception has three crisp thresholds: <strong>≤ 0.1 s (100 ms)</strong> feels instantaneous; <strong>≤ 1.0 s</strong> keeps the user\'s train of thought uninterrupted; <strong>&gt; 10 s</strong> causes users to abandon the task or mash the Submit button twice (triggering duplicate requests!). That is why NFR targets must use exact milliseconds (e.g., p95 ≤ 500 ms), NEVER the vague word "fast".',
@@ -35,7 +35,7 @@ const L103 = (en) => {
 ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng — bài kỹ thuật sâu đã có sẵn')}:</strong> ${t('For deep technical tuning of JPA N+1, PostgreSQL indexes, HikariCP pools, k6 load testing, React Profiler, and Docker OOM 137, see ', 'Để đào sâu kỹ thuật tối ưu N+1 JPA, chỉ mục PostgreSQL, HikariCP, đo tải k6, React Profiler và lỗi Docker OOM 137, xem ')}${cs('spring-boot', 'sb-7-1-n-cong-1', 'Spring Boot 7.1 — N+1')}, ${cs('spring-boot', 'sb-16-3-do-tai', t('Spring Boot 16.3 — Load testing & profiling', 'Spring Boot 16.3 — Đo tải & profiling'))}, ${ac('introduction-to-databases', 'dbi202-slide-cs3-2', t('DBI202 CS.3 — Composite indexes & execution plans', 'DBI202 CS.3 — Index ghép & kế hoạch thực thi'))}, ${cs('api-design', 'api-8-2-mot-may', t('API Design 8.2 — Measuring an API to find the bottleneck', 'API Design 8.2 — Đo API tìm nút thắt'))}, ${cs('react', 'rx-8-1-do', t('React 8.1 — Measuring with the Profiler', 'React 8.1 — Đo bằng Profiler'))}, ${t('and ', 'và ')}${cs('docker', 'dk-11-2-han-muc-137', t('Docker 11.2 — Limits & exit code 137', 'Docker 11.2 — Hạn mức & mã thoát 137'))}${t('. Here we orchestrate the <strong>5-role pre-release performance workflow</strong>.', '. Ở đây ta ghép thành <strong>quy trình kiểm hiệu năng 5 vai trước phát hành</strong>.')}</p>`)}
 
 <h3>${t('2. General Process: The 4-Step Right-Sized Performance Workflow', '2. Quy trình tổng quát: Kiểm hiệu năng vừa đủ trong 4 bước')}</h3>
-<pre><code>  [Step 1: C2 + C1]  Set concrete NFR budgets (p95 ms, max page size, concurrency, RAM cap)
+<pre><code>${t(`  [Step 1: C2 + C1]  Set concrete NFR budgets (p95 ms, max page size, concurrency, RAM cap)
           |
           v
   [Step 2: C3]       Seed RIGHT-SIZED synthetic data (e.g., 5k-20k history rows, NOT 5 rows!)
@@ -46,7 +46,11 @@ ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng —
           v
   [Step 4: C5 + C3]  Run repeatable smoke-load + concurrency test &amp; capture docker stats
           |
-          +---&gt; Feed REAL measured numbers directly into Report 6 §2.1 Hardware Requirements!</code></pre>
+          +---&gt; Feed REAL measured numbers directly into Report 6 §2.1 Hardware Requirements!`, `  Đặt ngưỡng p95, cỡ trang, tải đồng thời và RAM
+    ↓
+  Đo trên dữ liệu mẫu, lưu môi trường và kết quả
+    ↓
+  Ghi số đo thật vào Report 6 §2.1`)}</code></pre>
 
 <ol>
 <li>${mu('C2', en)} ${mu('C1', en)} ${t('<strong>Step 1 — Lock measurable NFR budgets (p95, NEVER average!):</strong> Why p95 (95th percentile) instead of average? If 95 requests take 50 ms and 5 requests hang for 10,000 ms, the average looks acceptable (~547 ms) while 1 in 20 users suffers a 10-second freeze (see ', '<strong>Bước 1 — Chốt ngân sách NFR đo được (dùng p95, ĐỪNG chỉ dùng trung bình!):</strong> Vì sao dùng p95 (phân vị thứ 95) thay vì trung bình? Nếu 95 request mất 50 ms và 5 request treo tới 10.000 ms, trung bình nhìn vẫn tạm ổn (~547 ms) nhưng cứ 20 người lại có 1 người đứng hình 10 giây (xem ')}${cs('deploy-vps', 'deploy-9-2-trung-binh', t('Deploy VPS 9.2 — The average lies too', 'Deploy VPS 9.2 — Trung bình cũng nói dối'))}${t('). Set simple, defensible targets for a capstone/SWP391 system: Read/List APIs p95 ≤ 300–500 ms · Write/Booking APIs p95 ≤ 500–800 ms · Concurrency spike = 0% 5xx errors.', '). Đặt mục tiêu gọn, bảo vệ được cho đồ án: API đọc/danh sách p95 ≤ 300–500 ms · API ghi/đặt lịch p95 ≤ 500–800 ms · Đợt đồng thời = 0% lỗi 5xx.')}</li>
@@ -70,6 +74,7 @@ ${bang(
 <h3>${t('4. Generic Measurement Commands (≤ 20 lines — run on ANY PostgreSQL + Docker app)', '4. Các lệnh đo tổng quát (≤ 20 dòng — chạy được trên MỌI ứng dụng PostgreSQL + Docker)')}</h3>
 <p>${t('Run these lightweight checks under ', 'Chạy các phép đo gọn nhẹ này dưới mũ ')}${mu('C3', en)} + ${mu('C5', en)}${t(' against your right-sized dataset and paste real results into your Performance Log:', ' trên bộ dữ liệu giả quy mô vừa đủ rồi dán số đo thật vào Bảng đo hiệu năng:')}</p>
 
+<p>${t('Example dates only. Enter your class dates when adapting this example.', 'Các ngày dưới đây là ngày ví dụ. Khi dùng mẫu, bạn điền ngày của lớp bạn.')}</p>
 ${bash(`# 1. Inspect real SQL execution plan &amp; buffer reads on PostgreSQL
 psql "$DATABASE_URL" -c "EXPLAIN (ANALYZE, BUFFERS)
   SELECT id, status, start_at FROM bookings
@@ -90,7 +95,7 @@ seq 1 50 | xargs -P 50 -I{} curl -s -o /dev/null -w "%{http_code}\\n" \\
   | sort | uniq -c`)}
 
 <h3>${t('5. Fillable Performance Budget &amp; Evidence Log (reusable template)', '5. Mẫu Bảng ngân sách &amp; Bằng chứng hiệu năng điền được (dùng lại cho mọi đề tài)')}</h3>
-${out(`[PERFORMANCE &amp; CAPACITY EVIDENCE LOG — Project: __________ | Tag/Commit: _______ | Date: __/__/____]
+${out(t(`[PERFORMANCE &amp; CAPACITY EVIDENCE LOG — Project: __________ | Tag/Commit: _______ | Date: __/__/____]
 Dataset Profile: ___ users | ___ resources | ___ bookings/orders | ___ audit rows
 Test Machine   : CPU ___ cores | RAM ___ GB | Docker Compose profile: _______
 
@@ -101,7 +106,11 @@ SCENARIO / ENDPOINT                 TARGET (NFR)      BEFORE FIX     AFTER FIX  
 3. Concurrency burst (50 parallel)  1 OK, 49x409, 0x5xx  ___         ___           [PASS]   _______
 4. Max page size abuse (?size=99999) Capped / 400     ___            ___           [PASS]   _______
 5. Container peak RAM (docker stats) App &lt;= ___ MB, DB &lt;= ___ MB    Measured: ___  [PASS]   _______
-Conclusion for Report 6 §2.1: Minimum Server = ___ vCPU / ___ GB RAM; Recommended = ___ vCPU / ___ GB RAM.`)}
+Conclusion for Report 6 §2.1: Minimum Server = ___ vCPU / ___ GB RAM; Recommended = ___ vCPU / ___ GB RAM.`, `[Bảng đo hiệu năng · Dự án ___ | Tag ___ | Ngày ___]
+Môi trường ___ | Dữ liệu ___ | Tải đồng thời ___
+p95 ___ ms | RAM ___ | CPU ___ | Minh chứng ___
+Ngưỡng ___ | Kết quả ___ | Việc cần sửa ___
+Máy chủ tối thiểu ___ vCPU, ___ GB RAM | Cấu hình đề xuất ___`))}
 
 <h3>🕵️ ${t('The hacker angle: OWASP API4:2023 Unrestricted Resource Consumption (1-click DoS)', 'Góc hacker: OWASP API4:2023 Tiêu thụ tài nguyên không giới hạn (Đánh sập bằng 1 cú click)')}</h3>
 <p>${t(
@@ -132,11 +141,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['p95 / p99 Latency (Độ trễ phân vị 95/99)', t('The response time below which 95% (or 99%) of all requests complete — far more honest than averages because it exposes tail slowness.', 'Mốc thời gian phản hồi mà 95% (hoặc 99%) request hoàn thành dưới mức đó — trung thực hơn hẳn giá trị trung bình vì phơi bày các ca chậm đuôi.')],
-  ['N+1 Query Problem (Lỗi truy vấn N+1)', t('Performance bug where fetching N parent rows triggers 1 initial query plus N separate child queries instead of 1–2 joined/batched queries.', 'Lỗi hiệu năng khi lấy N bản ghi cha lại bắn 1 câu SQL gốc cộng thêm N câu SQL con rời rạc thay vì 1–2 câu gộp.')],
+  [t('p95 / p99 Latency', 'p95 / p99 Latency (Độ trễ phân vị 95/99)'), t('The response time below which 95% (or 99%) of all requests complete — far more honest than averages because it exposes tail slowness.', 'Mốc thời gian phản hồi mà 95% (hoặc 99%) request hoàn thành dưới mức đó — trung thực hơn hẳn giá trị trung bình vì phơi bày các ca chậm đuôi.')],
+  [t('N+1 Query Problem', 'N+1 Query Problem (Lỗi truy vấn N+1)'), t('Performance bug where fetching N parent rows triggers 1 initial query plus N separate child queries instead of 1–2 joined/batched queries.', 'Lỗi hiệu năng khi lấy N bản ghi cha lại bắn 1 câu SQL gốc cộng thêm N câu SQL con rời rạc thay vì 1–2 câu gộp.')],
   ['EXPLAIN (ANALYZE, BUFFERS)', t('PostgreSQL command that actually executes a query and reports real timing, scan type (Index Scan vs. Seq Scan), and memory/disk buffer reads.', 'Lệnh PostgreSQL chạy thật câu truy vấn và báo thời gian thực, kiểu quét (Index Scan vs. Seq Scan) cùng số khối bộ nhớ/đĩa đã đọc.')],
-  ['Right-Sized Synthetic Data (Dữ liệu giả vừa đủ)', t('Generated test dataset large enough (thousands of rows) to expose missing indexes and paging bugs, kept separate from clean demo seed data.', 'Bộ dữ liệu thử nghiệm tự sinh đủ dày (vài nghìn dòng) để lộ lỗi thiếu index và phân trang, tách riêng với bộ dữ liệu demo sạch.')],
-  ['Exit Code 137 (SIGKILL / thường do OOM)', t('Linux termination code (128 + SIGKILL 9) — commonly caused by the OS Out-Of-Memory killer when a container exceeds its RAM limit, though other SIGKILL sources exist; confirm via <code>docker inspect &lt;id&gt; --format \'{{.State.OOMKilled}}\'</code>.', 'Mã thoát Linux (128 + SIGKILL 9) — thường gặp nhất khi container vượt trần RAM bị nhân hệ điều hành tiêu diệt (nhưng cũng có thể do nguồn SIGKILL khác); xác nhận chắc chắn bằng <code>docker inspect &lt;id&gt; --format \'{{.State.OOMKilled}}\'</code>.')]
+  [t('Right-Sized Synthetic Data', 'Right-Sized Synthetic Data (Dữ liệu giả vừa đủ)'), t('Generated test dataset large enough (thousands of rows) to expose missing indexes and paging bugs, kept separate from clean demo seed data.', 'Bộ dữ liệu thử nghiệm tự sinh đủ dày (vài nghìn dòng) để lộ lỗi thiếu index và phân trang, tách riêng với bộ dữ liệu demo sạch.')],
+  [t('Exit Code 137', 'Exit Code 137 (SIGKILL / thường do OOM)'), t('Linux termination code (128 + SIGKILL 9) — commonly caused by the OS Out-Of-Memory killer when a container exceeds its RAM limit, though other SIGKILL sources exist; confirm via <code>docker inspect &lt;id&gt; --format \'{{.State.OOMKilled}}\'</code>.', 'Mã thoát Linux (128 + SIGKILL 9) — thường gặp nhất khi container vượt trần RAM bị nhân hệ điều hành tiêu diệt (nhưng cũng có thể do nguồn SIGKILL khác); xác nhận chắc chắn bằng <code>docker inspect &lt;id&gt; --format \'{{.State.OOMKilled}}\'</code>.')]
 ], en)}
 
 ${tomTat([

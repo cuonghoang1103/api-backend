@@ -64,7 +64,7 @@ ${note(t('<strong>SAMPLE ROWS ONLY:</strong> <code>DF-07</code>, <code>DF-15</co
     'Running a single pass is never enough. System Testing on CT Work (<code>tests/cycles</code> + <code>fpt_it_*</code>) follows a strict 3-Round rhythm — and <strong>you MUST NEVER overwrite Round 1 history</strong> after fixing bugs:',
     'Chạy đúng 1 lượt không bao giờ đủ. System Test trên CT Work (<code>tests/cycles</code> + <code>fpt_it_*</code>) vận hành theo đúng nhịp 3 Vòng — và <strong>TUYỆT ĐỐI không được sửa đè xoá dấu vết Round 1</strong> sau khi sửa lỗi:')}</p>
 
-<pre><code>  [Round 1 — Discovery on Candidate Tag]  Run 100% cases on deployed build (e.g. Package v3 / iter3).
+<pre><code>${t(`  [Round 1 — Discovery on Candidate Tag]  Run 100% cases on deployed build (e.g. Package v3 / iter3).
         |                                  Every failure -&gt; log Real Actual + open Bug card LF-n!
         v
   [Fix Phase — Hats C3/C4]                Fix Critical/High defects + add regression unit tests.
@@ -74,7 +74,14 @@ ${note(t('<strong>SAMPLE ROWS ONLY:</strong> <code>DF-07</code>, <code>DF-15</co
         |                                  NEVER erase Round 1 "Failed"! Mark Round 2 "Passed".
         v
   [Round 3 — Full Regression on Final Tag] Run on the EXACT final commit tagged for submission
-                                           (with Playwright report + screenshots in TestEvidence).</code></pre>
+                                           (with Playwright report + screenshots in TestEvidence).`, `  [Vòng 1] Chạy toàn bộ ca trên bản ứng viên. Ghi kết quả thật và tạo thẻ lỗi LF-n.
+      ↓
+  [C3/C4] Sửa lỗi nghiêm trọng và bổ sung ca hồi quy.
+      ↓
+  [Vòng 2] Chạy lại ca hỏng và kiểm các màn liên quan. Giữ kết quả vòng 1.
+      ↓
+  [Vòng 3] Chạy hồi quy đầy đủ trên đúng commit nộp bài.
+           Lưu báo cáo Playwright và ảnh trong TestEvidence.`)}</code></pre>
 
 ${cl('danger', `<p><strong>${t('Audit these 3 Excel formula checkpoints in Report 5.2 / 5.3 / Template3 BEFORE submitting:', 'Soát kỹ 3 điểm công thức Excel sau ở Report 5.2 / 5.3 / Template3 TRƯỚC KHI nộp:')}</strong></p>
 <ol>
@@ -107,7 +114,7 @@ ${apDung([
 ], en)}
 
 ${viecLabflow([
-  [t('Under hat C5, open CT Work <strong>LF #2</strong> → <code>tests</code> (<code>fpt_it_*</code> &amp; <code>tests/cycles</code>): (1) Build 1 complete <strong>Report 5.2</strong> feature sheet (recommended: <code>Reservation</code>, ≥ 7 cases covering 201, 409 conflict, adjacent boundary, 401, 403, idempotency, and 50-thread Testcontainers concurrency); (2) Build 1 complete <strong>Report 5.3</strong> multi-role workflow sheet (recommended: <code>ReservationLifecycle</code>, ≥ 8 cases across Student → Manager → Staff with Happy + Error/403 scenarios); (3) Execute Round 1 on your real local/staging Docker build, log real failures (if any) as Bug cards (<code>LF-n</code>), fix, run Round 2/3, audit all 3 Excel formula checkpoints on export (especially fixing Round 2/3 COUNTIF columns), and archive screenshots/Playwright report.', 'Dưới mũ C5, mở CT Work <strong>LF #2</strong> → <code>tests</code> (<code>fpt_it_*</code> &amp; <code>tests/cycles</code>): (1) Dựng 1 sheet <strong>Report 5.2</strong> hoàn chỉnh (khuyên dùng: <code>Reservation</code>, ≥ 7 ca phủ 201, 409 trùng, chạm biên, 401, 403, idempotency và đồng thời 50 luồng Testcontainers); (2) Dựng 1 sheet <strong>Report 5.3</strong> workflow nhiều vai hoàn chỉnh (khuyên dùng: <code>ReservationLifecycle</code>, ≥ 8 ca xuyên Student → Manager → Staff đủ Happy + Error/403); (3) Chạy Round 1 trên bản Docker/staging thật, ghi thật ca Failed thành thẻ Bug (<code>LF-n</code>), sửa, chạy Round 2/3, soát đủ 3 điểm công thức Excel khi xuất (đặc biệt sửa cột COUNTIF Round 2/3) và lưu ảnh/báo cáo Playwright.'), t('5.2 contains real HTTP requests + Testcontainers/Newman CI proof; 5.3 contains purely UI steps with observable Expected Results; Round 1 history is preserved; all 3 Excel formula checkpoints are đã kiểm chứng; and <code>Test Statistics</code> reflects the final round accurately.', '5.2 chứa HTTP request thật + bằng chứng CI Testcontainers/Newman; 5.3 chỉ gồm thao tác UI với Expected Result quan sát được; giữ nguyên lịch sử Round 1; đã soát đủ 3 điểm công thức Excel; và <code>Test Statistics</code> phản ánh chuẩn vòng cuối.')]
+  [t('Under hat C5, open CT Work <strong>LF #2</strong> → <code>tests</code> (<code>fpt_it_*</code> &amp; <code>tests/cycles</code>): (1) Build 1 complete <strong>Report 5.2</strong> feature sheet (recommended: <code>Reservation</code>, ≥ 7 cases covering 201, 409 conflict, adjacent boundary, 401, 403, idempotency, and 50-thread Testcontainers concurrency); (2) Build 1 complete <strong>Report 5.3</strong> multi-role workflow sheet (recommended: <code>ReservationLifecycle</code>, ≥ 8 cases across Student → Manager → Staff with Happy + Error/403 scenarios); (3) Execute Round 1 on your real local/staging Docker build, log real failures (if any) as Bug cards (<code>LF-n</code>), fix, run Round 2/3, audit all 3 Excel formula checkpoints on export (especially fixing Round 2/3 COUNTIF columns), and archive screenshots/Playwright report.', 'Dưới mũ C5, mở CT Work <strong>LF #2</strong> → <code>tests</code> (<code>fpt_it_*</code> &amp; <code>tests/cycles</code>): (1) Dựng 1 sheet <strong>Report 5.2</strong> hoàn chỉnh (khuyên dùng: <code>Reservation</code>, ≥ 7 ca phủ 201, 409 trùng, chạm biên, 401, 403, idempotency và đồng thời 50 luồng Testcontainers); (2) Dựng 1 sheet <strong>Report 5.3</strong> workflow nhiều vai hoàn chỉnh (khuyên dùng: <code>ReservationLifecycle</code>, ≥ 8 ca xuyên Student → Manager → Staff đủ Happy + Error/403); (3) Chạy Round 1 trên bản Docker/staging thật, ghi thật ca Failed thành thẻ Bug (<code>LF-n</code>), sửa, chạy Round 2/3, soát đủ 3 điểm công thức Excel khi xuất (đặc biệt sửa cột COUNTIF Round 2/3) và lưu ảnh/báo cáo Playwright.'), t('5.2 contains real HTTP requests + Testcontainers/Newman CI proof; 5.3 contains purely UI steps with observable Expected Results; Round 1 history is preserved; all 3 Excel formula checkpoints are verified; and <code>Test Statistics</code> reflects the final round accurately.', '5.2 chứa HTTP request thật + bằng chứng CI Testcontainers/Newman; 5.3 chỉ gồm thao tác UI với Expected Result quan sát được; giữ nguyên lịch sử Round 1; đã soát đủ 3 điểm công thức Excel; và <code>Test Statistics</code> phản ánh chuẩn vòng cuối.')]
 ], en)}
 
 ${thuatNgu([

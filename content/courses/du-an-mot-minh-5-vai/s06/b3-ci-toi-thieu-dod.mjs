@@ -21,7 +21,7 @@ const L63 = (en) => {
     'Hãy tưởng tượng một hãng hàng không chỉ dán tờ áp phích lịch sự: "Xin quý khách tự kiểm hành lý xách tay sao cho vừa gầm ghế." Một nửa hành khách sẽ nhìn bằng mắt rồi cam đoan là vừa — cho tới khi cả chuyến bay tắc cứng trên khoang. Đó là lý do mọi cửa lên máy bay đều đặt khung sắt đo cỡ và cân điện tử: mất ba giây, không có cảm tính, và chặn vali quá khổ TRƯỚC KHI lên máy bay. <strong>CI tối thiểu chính là chiếc khung sắt đó đặt ngay trước cửa nhánh <code>main</code>.</strong> Nó không bao giờ buồn ngủ, không vội trước hạn nộp, và không bao giờ nói câu "chạy trên máy em bình thường mà."')}</p>
 
 <h3>${t('1. Why "automated gates that actually check real invariants" save projects', '1. Vì sao cổng kiểm tự động (và kiểm ĐÚNG thứ quan trọng) cứu cả dự án')}</h3>
-<p>${t('Martin Fowler defined Continuous Integration (2006) around one habit: every developer integrates work into the mainline frequently, and <em>each integration is đã kiểm chứng by an automated build (including test) to detect integration errors as quickly as possible.</em> Yet CI only protects you if its checks actually validate real invariants — not dummy green checkmarks:', 'Martin Fowler định nghĩa Continuous Integration (2006) xoay quanh một thói quen: mỗi lập trình viên tích hợp mã vào nhánh chính thường xuyên, và <em>mỗi lần tích hợp đều được xác minh bằng bản build + test tự động để phát hiện lỗi tích hợp sớm nhất có thể.</em> Tuy nhiên CI chỉ bảo vệ được bạn khi các bước kiểm thật sự soi đúng bất biến cốt lõi — chứ không phải dấu tích xanh giả:')}</p>
+<p>${t('Martin Fowler defined Continuous Integration (2006) around one habit: every developer integrates work into the mainline frequently, and <em>each integration is verified by an automated build (including test) to detect integration errors as quickly as possible.</em> Yet CI only protects you if its checks actually validate real invariants — not dummy green checkmarks:', 'Martin Fowler định nghĩa Continuous Integration (2006) xoay quanh một thói quen: mỗi lập trình viên tích hợp mã vào nhánh chính thường xuyên, và <em>mỗi lần tích hợp đều được xác minh bằng bản build + test tự động để phát hiện lỗi tích hợp sớm nhất có thể.</em> Tuy nhiên CI chỉ bảo vệ được bạn khi các bước kiểm thật sự soi đúng bất biến cốt lõi — chứ không phải dấu tích xanh giả:')}</p>
 
 ${cl('danger', `<strong>🚨 ${t('Real-world incident: CrowdStrike Falcon Outage (July 19, 2024 — CrowdStrike Root Cause Analysis, August 2024)', 'Sự cố thật có nguồn: Sập hệ thống toàn cầu CrowdStrike Falcon (19/07/2024 — Báo cáo RCA chính thức của CrowdStrike, tháng 8/2024)')}</strong><br>${t('A routine configuration update (Channel File 291) crashed approximately <strong>8.5 million Windows computers</strong> across airlines, hospitals, and banks worldwide. CrowdStrike\'s post-incident review revealed a chilling CI/validation lesson: their automated Content Validator DID run and passed — because a bug in the validator itself failed to check the 21st input field against the runtime parser expecting only 20! <strong>Lesson for your project:</strong> (1) never ship a "green-by-default" CI with zero assertions, and (2) deliberately test that your CI turns <strong>RED</strong> when you introduce a real bug (smoke-testing your own gate!).', 'Một bản cập nhật cấu hình thường lệ (Channel File 291) đã làm màn hình xanh khoảng <strong>8,5 triệu máy tính Windows</strong> tại các hãng bay, bệnh viện và ngân hàng toàn cầu. Báo cáo điều tra gốc rễ (RCA) của CrowdStrike chỉ ra bài học xương máu về kiểm thử tự động: bộ kiểm tra tự động Content Validator CÓ chạy và báo XANH — nhưng chính bộ kiểm đó bị lỗi bỏ sót trường dữ liệu thứ 21 trong khi trình phân tích thực tế chỉ nhận 20 trường! <strong>Bài học cho đồ án của bạn:</strong> (1) đừng bao giờ dựng một CI "xanh cho đẹp" mà chẳng assert gì thật, và (2) phải CỐ TÌNH thử gài một lỗi thật để chứng minh CI chịu báo <strong>ĐỎ</strong> và khoá được nút Merge!')}`)}
 
@@ -45,7 +45,7 @@ ${note(t('<strong>Let CT Work hold the DoD line:</strong> in <strong>Settings �
 <h3>${t('3. Anatomy of a Minimal CI Pipeline (under 5 minutes, zero bloat)', '3. Giải phẫu một Pipeline CI Tối Thiểu (chạy dưới 5 phút, không rườm rà)')}</h3>
 <p>${t('For full GitHub Actions syntax and YAML walkthroughs, see ', 'Để học chi tiết cú pháp GitHub Actions, xem thêm ')}${cs('git', 'git-11-2-actions', 'Git 11.2 — GitHub Actions from zero')}${t(', ', ', ')}${cs('spring-boot', 'sb-17-3-github-actions-spring', 'Spring Boot 17.3 — CI with GitHub Actions')}${t(', and ', ' và ')}${cs('testing', 'tst-9-1-github-actions', 'Testing 9.1 — Tests in GitHub Actions')}${t('. In Chapter 6, keep it crisp with <strong>2 mandatory parallel jobs (<code>backend</code> and <code>frontend</code>)</strong> so feedback stays fast (target ≤ 4–6 minutes total); once comfortable, you can add an optional 3rd job (<code>hygiene-and-secrets</code>) and frontend unit tests:', '. Ở Chương 6, chỉ cần <strong>2 job song song bắt buộc (<code>backend</code> và <code>frontend</code>)</strong> để phản hồi nhanh (mục tiêu tổng ≤ 4–6 phút); khi đã vững, bạn có thể mở rộng thêm job thứ 3 tuỳ chọn (<code>hygiene-and-secrets</code>) và bước unit test frontend:')}</p>
 
-<pre><code>  PR opened / updated or push to main on GitHub
+<pre><code>${t(`  PR opened / updated or push to main on GitHub
         |
         +---&gt; [Job 1: backend]              (~2-3m) Setup JDK 21 + Maven cache -&gt; ./mvnw -B verify
         |       (REQUIRED in Ch.6)                  (compiles + Flyway + JUnit 5 + Testcontainers)
@@ -58,7 +58,17 @@ ${note(t('<strong>Let CT Work hold the DoD line:</strong> in <strong>Settings �
         v
   [Both Required Status Checks (backend &amp; frontend) GREEN?] -- NO --&gt; Merge button LOCKED!
         |
-       YES --&gt; Ready for C5 QA review &amp; C1 Maintainer merge</code></pre>
+       YES --&gt; Ready for C5 QA review &amp; C1 Maintainer merge`, `  Mở hoặc cập nhật PR, hoặc đẩy mã lên main
+        |
+        +-&gt; [Backend · 2–3 phút] JDK 21, Maven -&gt; ./mvnw -B verify
+        |   Biên dịch, Flyway, JUnit 5 và Testcontainers
+        +-&gt; [Frontend · 1 phút] Node 22 -&gt; npm ci -&gt; lint -&gt; tsc --noEmit -&gt; npm run build
+        |   Thêm npm test khi đã có ca đơn vị.
+        +-&gt; [Tùy chọn] Kiểm thông điệp commit và quét bí mật
+        ↓
+  Cả backend và frontend đều đạt? -&gt; Chưa đạt thì chặn gộp.
+        ↓
+  C5 rà và C1 quyết định gộp.`)}</code></pre>
 
 <p>${t('Illustrative minimal skeleton for <code>.github/workflows/ci.yml</code> (generic structure ≤ 20 lines — write and tune your real file by hand):', 'Khung sườn minh hoạ tối giản cho <code>.github/workflows/ci.yml</code> (cấu trúc tổng quát ≤ 20 dòng — bạn tự gõ tay và tinh chỉnh tệp thật cho dự án mình):')}</p>
 ${out(`name: CI
@@ -124,10 +134,10 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Continuous Integration (CI — Tích hợp liên tục)', t('Practice of automatically building, linting, and testing every code change in a clean shared environment on every PR/commit.', 'Thực hành tự động biên dịch, soát lint và chạy test cho mọi thay đổi mã trên môi trường sạch dùng chung ở mỗi PR/commit.')],
+  [t('Continuous Integration', 'Continuous Integration (CI — Tích hợp liên tục)'), t('Practice of automatically building, linting, and testing every code change in a clean shared environment on every PR/commit.', 'Thực hành tự động biên dịch, soát lint và chạy test cho mọi thay đổi mã trên môi trường sạch dùng chung ở mỗi PR/commit.')],
   ['Required Status Check', t('A GitHub rule blocking PR merges unless named CI jobs finish with a passing (green) status.', 'Luật trên GitHub chặn nút merge PR trừ khi các job CI được chỉ định chạy đạt (xanh).')],
   ['Automated Quality Gate', t('Objective, machine-enforced pass/fail criteria (tests, type checks, lint, security scan) replacing subjective human promises.', 'Tiêu chí đạt/không đạt do máy tự động cưỡng chế (test, kiểm kiểu, lint, quét bảo mật) thay cho lời hứa cảm tính.')],
-  ['Flaky Test (Test chập chờn)', t('A test that passes and fails unpredictably on the exact same code (often due to timing, timezone, or shared state).', 'Bài test lúc xanh lúc đỏ thất thường trên cùng một đoạn mã (thường do chờ thời gian, múi giờ hoặc dùng chung trạng thái).')],
+  [t('Flaky Test', 'Flaky Test (Test chập chờn)'), t('A test that passes and fails unpredictably on the exact same code (often due to timing, timezone, or shared state).', 'Bài test lúc xanh lúc đỏ thất thường trên cùng một đoạn mã (thường do chờ thời gian, múi giờ hoặc dùng chung trạng thái).')],
   ['Least Privilege in CI', t('Granting a CI workflow only the minimum token permissions needed (e.g., <code>contents: read</code>) to limit blast radius.', 'Chỉ cấp cho workflow CI quyền token tối thiểu cần thiết (vd <code>contents: read</code>) để thu hẹp thiệt hại nếu bị xâm nhập.')]
 ], en)}
 

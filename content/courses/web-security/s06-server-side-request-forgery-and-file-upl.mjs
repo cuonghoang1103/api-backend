@@ -4897,16 +4897,16 @@ import express from 'express';
 
 const app = express();
 
-<span class="tok-comment">// 1. Tight global defaults: 64 KB max, disable gzip request inflation if unused, cap URL params</span>
-app.use(express.json({ limit: '64kb', inflate: false }));
-app.use(express.urlencoded({ limit: '64kb', extended: false, parameterLimit: 100 }));
-
-<span class="tok-comment">// 2. Only ONE authenticated route that truly needs a larger body gets its own parser</span>
+<span class="tok-comment">// 1. Only ONE authenticated route that truly needs a larger body gets its own parser</span>
 app.post('/api/admin/import-report',
   requireAdmin,
   express.json({ limit: '512kb', inflate: false }),
   handleImportReport,
 );
+
+<span class="tok-comment">// 2. Tight global defaults: 64 KB max, disable gzip request inflation if unused, cap URL params</span>
+app.use(express.json({ limit: '64kb', inflate: false }));
+app.use(express.urlencoded({ limit: '64kb', extended: false, parameterLimit: 100 }));
 
 <span class="tok-comment">// 3. Configure HTTP server timeouts against Slowloris</span>
 const server = app.listen(3000);
@@ -5667,16 +5667,16 @@ import express from 'express';
 
 const app = express();
 
-<span class="tok-comment">// 1. Mặc định toàn cục chặt: tối đa 64 KB, tắt inflate gzip nếu không dùng, giới hạn tham số</span>
-app.use(express.json({ limit: '64kb', inflate: false }));
-app.use(express.urlencoded({ limit: '64kb', extended: false, parameterLimit: 100 }));
-
-<span class="tok-comment">// 2. Chỉ DUY NHẤT tuyến đã xác thực thực sự cần body lớn mới gắn parser riêng</span>
+<span class="tok-comment">// 1. Chỉ DUY NHẤT tuyến đã xác thực thực sự cần body lớn mới gắn parser riêng</span>
 app.post('/api/admin/import-report',
   requireAdmin,
   express.json({ limit: '512kb', inflate: false }),
   handleImportReport,
 );
+
+<span class="tok-comment">// 2. Mặc định toàn cục chặt: tối đa 64 KB, tắt inflate gzip nếu không dùng, giới hạn tham số</span>
+app.use(express.json({ limit: '64kb', inflate: false }));
+app.use(express.urlencoded({ limit: '64kb', extended: false, parameterLimit: 100 }));
 
 <span class="tok-comment">// 3. Cấu hình timeout cho HTTP server chống Slowloris</span>
 const server = app.listen(3000);

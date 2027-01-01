@@ -1955,6 +1955,29 @@ export function safeJsonLd(data) {
     .replaceAll('&amp;', '&#92;&#92;u0026')
     .replaceAll('&#92;u2028', '&#92;&#92;u2028')
     .replaceAll('&#92;u2029', '&#92;&#92;u2029');
+}
+
+const element = Symbol.for('react.element');
+function escapeText(value) {
+  return String(value).replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;');
+}
+
+// Text and mark nodes only, for the local tests.
+export function el(type, props, ...children) {
+  return { &#36;&#36;typeof: element, type, props, children: children.flat() };
+}
+export function renderToHtml(node) {
+  if (Array.isArray(node)) return node.map(renderToHtml).join('');
+  if (typeof node === 'string') return escapeText(node);
+  if (node?.&#36;&#36;typeof !== element || node.type !== 'mark') throw new Error('Invalid element');
+  return '&lt;mark&gt;' + renderToHtml(node.children) + '&lt;/mark&gt;';
+}
+export function createMockDomNode() {
+  let text = '';
+  return {
+    set textContent(value) { text = escapeText(value); },
+    toHtml() { return '&lt;div&gt;' + text + '&lt;/div&gt;'; }
+  };
 }</code></pre>
 
 <div class="out">[Fix 1] Safe JSX highlight (no dangerouslySetInnerHTML):
@@ -2024,6 +2047,15 @@ import {
   safeReactHref, setRefTextSafely, pickCardProps, safeJsonLd
 } from './02-va-react-nextjs.mjs';
 
+test('1. JSX text escapes angle brackets', () =&gt; {
+  assert.equal(renderToHtml('&lt;mark&gt;'), '&amp;lt;mark&amp;gt;');
+});
+
+test('2. JSON cannot preserve the element symbol', () =&gt; {
+  const copy = JSON.parse(JSON.stringify(el('mark', {}, 'Room')));
+  assert.throws(() =&gt; renderToHtml(copy), /Invalid element/);
+});
+
 test('3. safeReactHref allows safe URLs and blocks javascript:, control chars, data:, // and /&#92;&#92;', () =&gt; {
   assert.equal(safeReactHref('https://labflow.local/rooms'), 'https://labflow.local/rooms');
   assert.equal(safeReactHref('/rooms/B301'), '/rooms/B301');
@@ -2032,15 +2064,38 @@ test('3. safeReactHref allows safe URLs and blocks javascript:, control chars, d
     'java&#92;nscript:alert(1)', 'data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;', '//evil.example/phish', '/&#92;&#92;evil.example/phish']) {
     assert.equal(safeReactHref(bad), '#');
   }
+});
+
+test('4. Highlight keeps literal text around the mark', () =&gt; {
+  assert.equal(renderToHtml(highlightToNodes('Room &lt;B301&gt;', 'B301')),
+    'Room &amp;lt;&lt;mark&gt;B301&lt;/mark&gt;&amp;gt;');
+});
+
+test('5. A ref receives text', () =&gt; {
+  const current = createMockDomNode();
+  setRefTextSafely({ current }, '&lt;mark&gt;');
+  assert.equal(current.toHtml(), '&lt;div&gt;&amp;lt;mark&amp;gt;&lt;/div&gt;');
+});
+
+test('6. Card props keep only approved fields', () =&gt; {
+  const card = { title: 'Room B301', 'data-room': 'B301' };
+  assert.deepEqual(pickCardProps({ ...card, dangerouslySetInnerHTML: {}, onClick: true }), card);
+});
+
+test('7. JSON-LD escapes markup and line separators without losing data', () =&gt; {
+  const data = { name: '&lt;/script&gt;&#92;u2028&#92;u2029' };
+  const text = safeJsonLd(data);
+  assert.doesNotMatch(text, /[&lt;&gt;&#92;u2028&#92;u2029]/);
+  assert.deepEqual(JSON.parse(text), data);
 });</code></pre>
 
-<div class="out">✔ 1. JSX text auto-escaping blocks HTML/script payloads (0.514542ms)
-✔ 2. $$typeof Symbol check blocks JSON-spoofed React element objects (0.677625ms)
-✔ 3. safeReactHref allows safe URLs and blocks javascript:, control chars, data:, // and /&#92; (0.230542ms)
-✔ 4. highlightToNodes renders &lt;mark&gt; without dangerouslySetInnerHTML (0.128583ms)
-✔ 5. setRefTextSafely writes textContent instead of raw innerHTML (0.105084ms)
-✔ 6. pickCardProps drops attacker-injected dangerouslySetInnerHTML and event handlers (0.439042ms)
-✔ 7. safeJsonLd escapes &lt;/script&gt; breakout and line separators (0.082917ms)
+<div class="out">✔ 1. JSX text escapes angle brackets (0.414208ms)
+✔ 2. JSON cannot preserve the element symbol (0.227959ms)
+✔ 3. safeReactHref allows safe URLs and blocks javascript:, control chars, data:, // and /&#92; (0.464875ms)
+✔ 4. Highlight keeps literal text around the mark (0.106666ms)
+✔ 5. A ref receives text (0.099958ms)
+✔ 6. Card props keep only approved fields (0.382791ms)
+✔ 7. JSON-LD escapes markup and line separators without losing data (0.12075ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -2048,7 +2103,7 @@ test('3. safeReactHref allows safe URLs and blocks javascript:, control chars, d
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 62.857292</div>
+ℹ duration_ms 55.680542</div>
 
 <h3>In Spring Boot / Java: the exact same auto-escape vs. escape-hatch pattern</h3>
 <p>If you also build backend-rendered pages or portals in <strong>Spring Boot + Thymeleaf</strong>, the mental model transfers 1-to-1! Quick Java syntax note: <code>@Controller</code> marks a Spring MVC class that returns HTML view names, <code>@GetMapping</code> binds a GET path, and <code>URI.create(str)</code> parses a URL so you can inspect its <code>getScheme()</code> safely. Just as React auto-escapes <code>{bio}</code> while <code>dangerouslySetInnerHTML</code> and <code>href</code> open holes, Thymeleaf auto-escapes <code>th:text</code> while <code>th:utext</code> (unescaped text) and unvalidated <code>th:href</code> open the exact same holes. Similarly, Thymeleaf's <code>th:inline="javascript"</code> with <code>/*[[&#36;{product}]]*/</code> safely escapes <code>&lt;/script&gt;</code>, whereas writing raw JSON into <code>&lt;script th:utext="..."&gt;</code> recreates Next.js's JSON-LD breakout bug (illustrative snippet below — not executed in this lesson; mirrors Demos 1 and 2 above):</p>
@@ -2634,6 +2689,29 @@ export function safeJsonLd(data) {
     .replaceAll('&amp;', '&#92;&#92;u0026')
     .replaceAll('&#92;u2028', '&#92;&#92;u2028')
     .replaceAll('&#92;u2029', '&#92;&#92;u2029');
+}
+
+const element = Symbol.for('react.element');
+function escapeText(value) {
+  return String(value).replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;');
+}
+
+// Text and mark nodes only, for the local tests.
+export function el(type, props, ...children) {
+  return { &#36;&#36;typeof: element, type, props, children: children.flat() };
+}
+export function renderToHtml(node) {
+  if (Array.isArray(node)) return node.map(renderToHtml).join('');
+  if (typeof node === 'string') return escapeText(node);
+  if (node?.&#36;&#36;typeof !== element || node.type !== 'mark') throw new Error('Invalid element');
+  return '&lt;mark&gt;' + renderToHtml(node.children) + '&lt;/mark&gt;';
+}
+export function createMockDomNode() {
+  let text = '';
+  return {
+    set textContent(value) { text = escapeText(value); },
+    toHtml() { return '&lt;div&gt;' + text + '&lt;/div&gt;'; }
+  };
 }</code></pre>
 
 <div class="out">[Fix 1] Safe JSX highlight (no dangerouslySetInnerHTML):
@@ -2703,6 +2781,15 @@ import {
   safeReactHref, setRefTextSafely, pickCardProps, safeJsonLd
 } from './02-va-react-nextjs.mjs';
 
+test('1. JSX text escapes angle brackets', () =&gt; {
+  assert.equal(renderToHtml('&lt;mark&gt;'), '&amp;lt;mark&amp;gt;');
+});
+
+test('2. JSON cannot preserve the element symbol', () =&gt; {
+  const copy = JSON.parse(JSON.stringify(el('mark', {}, 'Room')));
+  assert.throws(() =&gt; renderToHtml(copy), /Invalid element/);
+});
+
 test('3. safeReactHref allows safe URLs and blocks javascript:, control chars, data:, // and /&#92;&#92;', () =&gt; {
   assert.equal(safeReactHref('https://labflow.local/rooms'), 'https://labflow.local/rooms');
   assert.equal(safeReactHref('/rooms/B301'), '/rooms/B301');
@@ -2711,15 +2798,38 @@ test('3. safeReactHref allows safe URLs and blocks javascript:, control chars, d
     'java&#92;nscript:alert(1)', 'data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;', '//evil.example/phish', '/&#92;&#92;evil.example/phish']) {
     assert.equal(safeReactHref(bad), '#');
   }
+});
+
+test('4. Highlight keeps literal text around the mark', () =&gt; {
+  assert.equal(renderToHtml(highlightToNodes('Room &lt;B301&gt;', 'B301')),
+    'Room &amp;lt;&lt;mark&gt;B301&lt;/mark&gt;&amp;gt;');
+});
+
+test('5. A ref receives text', () =&gt; {
+  const current = createMockDomNode();
+  setRefTextSafely({ current }, '&lt;mark&gt;');
+  assert.equal(current.toHtml(), '&lt;div&gt;&amp;lt;mark&amp;gt;&lt;/div&gt;');
+});
+
+test('6. Card props keep only approved fields', () =&gt; {
+  const card = { title: 'Room B301', 'data-room': 'B301' };
+  assert.deepEqual(pickCardProps({ ...card, dangerouslySetInnerHTML: {}, onClick: true }), card);
+});
+
+test('7. JSON-LD escapes markup and line separators without losing data', () =&gt; {
+  const data = { name: '&lt;/script&gt;&#92;u2028&#92;u2029' };
+  const text = safeJsonLd(data);
+  assert.doesNotMatch(text, /[&lt;&gt;&#92;u2028&#92;u2029]/);
+  assert.deepEqual(JSON.parse(text), data);
 });</code></pre>
 
-<div class="out">✔ 1. JSX text auto-escaping blocks HTML/script payloads (0.514542ms)
-✔ 2. $$typeof Symbol check blocks JSON-spoofed React element objects (0.677625ms)
-✔ 3. safeReactHref allows safe URLs and blocks javascript:, control chars, data:, // and /&#92; (0.230542ms)
-✔ 4. highlightToNodes renders &lt;mark&gt; without dangerouslySetInnerHTML (0.128583ms)
-✔ 5. setRefTextSafely writes textContent instead of raw innerHTML (0.105084ms)
-✔ 6. pickCardProps drops attacker-injected dangerouslySetInnerHTML and event handlers (0.439042ms)
-✔ 7. safeJsonLd escapes &lt;/script&gt; breakout and line separators (0.082917ms)
+<div class="out">✔ 1. JSX text escapes angle brackets (0.417875ms)
+✔ 2. JSON cannot preserve the element symbol (0.221917ms)
+✔ 3. safeReactHref allows safe URLs and blocks javascript:, control chars, data:, // and /&#92; (0.485667ms)
+✔ 4. Highlight keeps literal text around the mark (0.081542ms)
+✔ 5. A ref receives text (0.082542ms)
+✔ 6. Card props keep only approved fields (0.363667ms)
+✔ 7. JSON-LD escapes markup and line separators without losing data (0.114167ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -2727,7 +2837,7 @@ test('3. safeReactHref allows safe URLs and blocks javascript:, control chars, d
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 62.857292</div>
+ℹ duration_ms 56.11975</div>
 
 <h3>Bên Spring Boot / Java: cùng một mô hình tự escape và cửa thoát hiểm</h3>
 <p>Nếu bạn cũng làm web dựng phía máy chủ bằng <strong>Spring Boot + Thymeleaf</strong>, tư duy hoàn toàn tương ứng 1-đối-1! Chú thích nhanh cú pháp Java: annotation <code>@Controller</code> đánh dấu lớp Spring MVC trả về tên trang HTML, <code>@GetMapping</code> gắn đường dẫn GET, còn <code>URI.create(str)</code> phân tích cú pháp URL để đọc <code>getScheme()</code> an toàn. Hệt như React tự escape <code>{bio}</code> còn <code>dangerouslySetInnerHTML</code> và <code>href</code> mở lỗ, bên Thymeleaf thuộc tính <code>th:text</code> tự thoát ký tự còn <code>th:utext</code> (unescaped text — chữ không thoát) và <code>th:href</code> chưa lọc mở đúng hai lỗ y chang. Tương tự, <code>th:inline="javascript"</code> kèm <code>/*[[&#36;{product}]]*/</code> trong Thymeleaf tự thoát <code>&lt;/script&gt;</code>, còn nhúng JSON thô bằng <code>th:utext</code> trong thẻ <code>&lt;script&gt;</code> sẽ tái hiện đúng lỗi vỡ thẻ JSON-LD của Next.js (đoạn dưới chỉ để minh hoạ, không chạy trong bài; cùng hành vi với Demo 1 và 2 ở trên):</p>
@@ -5216,6 +5326,18 @@ export function classifyReport(report) {
     return 'SECURITY_ALERT';
   }
   return 'APP_BUG_FIX_BEFORE_ENFORCE';
+}
+
+export function normalizeCspReports(raw) {
+  if (Buffer.byteLength(raw, 'utf8') &gt; MAX_REPORT_BYTES) throw new Error('REPORT_TOO_LARGE');
+  const payload = JSON.parse(raw);
+  const items = Array.isArray(payload) ? payload.filter(x =&gt; x?.type === 'csp-violation')
+    .map(x =&gt; x.body) : [payload?.['csp-report']];
+  return items.filter(x =&gt; x &amp;&amp; typeof x === 'object').map(x =&gt; ({
+    documentUri: redactUri(x['document-uri'] ?? x.documentURL),
+    blockedUri: String(x['blocked-uri'] ?? x.blockedURL ?? ''),
+    scriptSample: String(x['script-sample'] ?? x.sample ?? '')
+  }));
 }</code></pre>
 
 <div class="out">=== DEMO 3: REPORT-ONLY COLLECTOR &amp; DANH GIA SAN SANG ENFORCE ===
@@ -5249,7 +5371,7 @@ San sang chuyen sang Enforce?      : CHUA -&gt; sua het appBugs truoc!</div>
 <h4>Demo 4: Automated CI regression test suite (<code>node --test</code>)</h4>
 <p>Security headers silently regress all the time when someone refactors middleware or adds a marketing script. Run <code>node --test chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs</code> to lock your CSP invariants in CI:</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs (excerpt)</span>
+<pre><code class="language-javascript"><span class="tok-comment">// chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs</span>
 <span class="tok-comment">// Run: node --test chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs</span>
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5275,14 +5397,51 @@ test('2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors 
   assert.deepEqual(csp.get('frame-ancestors'), ["'none'"]);
   assert.equal(csp.get('script-src')?.includes("'unsafe-eval'"), false);
   assert.equal(csp.get('script-src')?.includes("'unsafe-inline'"), false);
+});
+
+test('3. Only the matching nonce authorizes this inline script', () =&gt; {
+  const nonce = generateCspNonce();
+  const { headerValue } = buildStrictNonceCsp(nonce);
+  const allowed = event =&gt; evaluateCsp(headerValue, event).allowed;
+  assert.equal(allowed({ kind: 'inline-script', nonce }), true);
+  for (const kind of ['inline-handler', 'inline-script', 'external-script', 'base-tag']) {
+    assert.equal(allowed({ kind }), false);
+  }
+});
+
+test('4. The static script hash covers every byte', () =&gt; {
+  const text = 'bookRoom(301)';
+  const header = "script-src '" + computeScriptSha256(text) + "'";
+  const allows = body =&gt; evaluateCsp(header, {
+    kind: 'inline-script', hash: computeScriptSha256(body)
+  }).allowed;
+  assert.equal(allows(text), true);
+  assert.equal(allows(text + ' '), false);
+});
+
+test('5. Redact the query token and classify extension noise', () =&gt; {
+  const url = 'https://labflow.local/rooms/B301?token=demo';
+  const [legacy] = normalizeCspReports(JSON.stringify({
+    'csp-report': { 'document-uri': url, 'blocked-uri': 'inline' }
+  }));
+  assert.equal(new URL(legacy.documentUri).searchParams.get('token'), '[REDACTED]');
+  assert.equal(classifyReport(legacy), 'APP_BUG_FIX_BEFORE_ENFORCE');
+  const [modern] = normalizeCspReports(JSON.stringify([
+    { type: 'csp-violation', body: { blockedURL: 'chrome-extension:' } }
+  ]));
+  assert.equal(classifyReport(modern), 'IGNORE_EXTENSION_NOISE');
+});
+
+test('6. Reject reports larger than 8 KiB before parsing', () =&gt; {
+  assert.throws(() =&gt; normalizeCspReports(' '.repeat(8193)), /REPORT_TOO_LARGE/);
 });</code></pre>
 
-<div class="out">✔ 1. Nonce sinh ra co it nhat 128 bit va khong trung nhau giua 2 request (0.582958ms)
-✔ 2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors none va khong co unsafe-eval (0.905917ms)
-✔ 3. Strict CSP chan inline XSS, JSONP CDN va &lt;base&gt; hijack nhung cho phep script co dung nonce (0.317625ms)
-✔ 4. Hash SHA-256 cho trang tinh khop dung byte va tu choi script bi sua doi du chi 1 dau cach (0.369ms)
-✔ 5. Endpoint bao cao CSP che token trong document-uri va loc bo nhieu browser extension (0.24575ms)
-✔ 6. Endpoint bao cao CSP chan payload vuot nguong 8 KB chong spam/DoS (0.081917ms)
+<div class="out">✔ 1. Nonce sinh ra co it nhat 128 bit va khong trung nhau giua 2 request (0.557833ms)
+✔ 2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors none va khong co unsafe-eval (0.4855ms)
+✔ 3. Only the matching nonce authorizes this inline script (0.192083ms)
+✔ 4. The static script hash covers every byte (0.665625ms)
+✔ 5. Redact the query token and classify extension noise (0.262666ms)
+✔ 6. Reject reports larger than 8 KiB before parsing (0.197709ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -5290,7 +5449,7 @@ test('2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors 
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 65.971459</div>
+ℹ duration_ms 61.483417</div>
 
 <h4>Want to see a real browser block a script live in Chrome DevTools?</h4>
 <p>Save this tiny local server on your own machine (illustrative snippet — does not run inside this lesson&#39;s sandbox; uses the exact same nonce header as Demo 2), run it with <code>node csp-local-demo.mjs</code>, open <code>http://127.0.0.1:18524/</code> in Chrome, and press <strong>F12 → Console</strong> to watch Chrome execute the nonced script and refuse the injected script in bright red — then switch <code>?mode=report-only</code> to watch it log without blocking:</p>
@@ -6066,6 +6225,18 @@ export function classifyReport(report) {
     return 'SECURITY_ALERT';
   }
   return 'APP_BUG_FIX_BEFORE_ENFORCE';
+}
+
+export function normalizeCspReports(raw) {
+  if (Buffer.byteLength(raw, 'utf8') &gt; MAX_REPORT_BYTES) throw new Error('REPORT_TOO_LARGE');
+  const payload = JSON.parse(raw);
+  const items = Array.isArray(payload) ? payload.filter(x =&gt; x?.type === 'csp-violation')
+    .map(x =&gt; x.body) : [payload?.['csp-report']];
+  return items.filter(x =&gt; x &amp;&amp; typeof x === 'object').map(x =&gt; ({
+    documentUri: redactUri(x['document-uri'] ?? x.documentURL),
+    blockedUri: String(x['blocked-uri'] ?? x.blockedURL ?? ''),
+    scriptSample: String(x['script-sample'] ?? x.sample ?? '')
+  }));
 }</code></pre>
 
 <div class="out">=== DEMO 3: REPORT-ONLY COLLECTOR &amp; DANH GIA SAN SANG ENFORCE ===
@@ -6099,7 +6270,7 @@ San sang chuyen sang Enforce?      : CHUA -&gt; sua het appBugs truoc!</div>
 <h4>Demo 4: Bộ test hồi quy tự động cho CI (<code>node --test</code>)</h4>
 <p>Header bảo mật rất dễ bị lỡ tay làm yếu đi khi ai đó sửa middleware hay thêm script theo dõi mới. Chạy <code>node --test chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs</code> để khoá chặt các bất biến CSP trong CI:</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs (trích đoạn)</span>
+<pre><code class="language-javascript"><span class="tok-comment">// chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs</span>
 <span class="tok-comment">// Chạy: node --test chay/sec-2-4-csp/04-test-hoi-quy-csp.mjs</span>
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6125,14 +6296,51 @@ test('2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors 
   assert.deepEqual(csp.get('frame-ancestors'), ["'none'"]);
   assert.equal(csp.get('script-src')?.includes("'unsafe-eval'"), false);
   assert.equal(csp.get('script-src')?.includes("'unsafe-inline'"), false);
+});
+
+test('3. Only the matching nonce authorizes this inline script', () =&gt; {
+  const nonce = generateCspNonce();
+  const { headerValue } = buildStrictNonceCsp(nonce);
+  const allowed = event =&gt; evaluateCsp(headerValue, event).allowed;
+  assert.equal(allowed({ kind: 'inline-script', nonce }), true);
+  for (const kind of ['inline-handler', 'inline-script', 'external-script', 'base-tag']) {
+    assert.equal(allowed({ kind }), false);
+  }
+});
+
+test('4. The static script hash covers every byte', () =&gt; {
+  const text = 'bookRoom(301)';
+  const header = "script-src '" + computeScriptSha256(text) + "'";
+  const allows = body =&gt; evaluateCsp(header, {
+    kind: 'inline-script', hash: computeScriptSha256(body)
+  }).allowed;
+  assert.equal(allows(text), true);
+  assert.equal(allows(text + ' '), false);
+});
+
+test('5. Redact the query token and classify extension noise', () =&gt; {
+  const url = 'https://labflow.local/rooms/B301?token=demo';
+  const [legacy] = normalizeCspReports(JSON.stringify({
+    'csp-report': { 'document-uri': url, 'blocked-uri': 'inline' }
+  }));
+  assert.equal(new URL(legacy.documentUri).searchParams.get('token'), '[REDACTED]');
+  assert.equal(classifyReport(legacy), 'APP_BUG_FIX_BEFORE_ENFORCE');
+  const [modern] = normalizeCspReports(JSON.stringify([
+    { type: 'csp-violation', body: { blockedURL: 'chrome-extension:' } }
+  ]));
+  assert.equal(classifyReport(modern), 'IGNORE_EXTENSION_NOISE');
+});
+
+test('6. Reject reports larger than 8 KiB before parsing', () =&gt; {
+  assert.throws(() =&gt; normalizeCspReports(' '.repeat(8193)), /REPORT_TOO_LARGE/);
 });</code></pre>
 
-<div class="out">✔ 1. Nonce sinh ra co it nhat 128 bit va khong trung nhau giua 2 request (0.582958ms)
-✔ 2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors none va khong co unsafe-eval (0.905917ms)
-✔ 3. Strict CSP chan inline XSS, JSONP CDN va &lt;base&gt; hijack nhung cho phep script co dung nonce (0.317625ms)
-✔ 4. Hash SHA-256 cho trang tinh khop dung byte va tu choi script bi sua doi du chi 1 dau cach (0.369ms)
-✔ 5. Endpoint bao cao CSP che token trong document-uri va loc bo nhieu browser extension (0.24575ms)
-✔ 6. Endpoint bao cao CSP chan payload vuot nguong 8 KB chong spam/DoS (0.081917ms)
+<div class="out">✔ 1. Nonce sinh ra co it nhat 128 bit va khong trung nhau giua 2 request (0.551ms)
+✔ 2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors none va khong co unsafe-eval (0.477458ms)
+✔ 3. Only the matching nonce authorizes this inline script (0.189375ms)
+✔ 4. The static script hash covers every byte (0.32925ms)
+✔ 5. Redact the query token and classify extension noise (0.235125ms)
+✔ 6. Reject reports larger than 8 KiB before parsing (0.195542ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -6140,7 +6348,7 @@ test('2. Strict CSP bat buoc co object-src none, base-uri none, frame-ancestors 
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 65.971459</div>
+ℹ duration_ms 58.943667</div>
 
 <h4>Muốn thấy trình duyệt Chrome thật chặn script đỏ rực trong DevTools?</h4>
 <p>Lưu máy chủ mini này trên máy của bạn (đoạn này không chạy trong bài; cùng hành vi với Demo 2 và Demo 3 ở trên), chạy <code>node csp-local-demo.mjs</code>, mở <code>http://127.0.0.1:18524/</code> bằng Chrome rồi bấm <strong>F12 → Console</strong> để nhìn Chrome chạy thẻ script có nonce và chặn đỏ rực thẻ script bị chèn — sau đó thử thêm <code>?mode=report-only</code> để thấy trình duyệt gửi báo cáo về terminal mà không chặn:</p>

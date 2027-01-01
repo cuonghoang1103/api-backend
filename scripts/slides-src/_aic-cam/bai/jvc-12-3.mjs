@@ -1,0 +1,23 @@
+export const title = "Thread dumps in practice: CPU at 100 %, a hung service and lock contention";
+export const pages = [
+  ["cover", "Can a running thread be doing nothing?", "Compare several thread dumps to tell a busy loop from a silent network call or a crowded lock."],
+  ["terminal", "Check what your JVM can include in a dump.", "The extra lock option exposes ownership information that a plain stack can miss.", "jcmd <pid> help Thread.print:::Inspect options", "Syntax : Thread.print [options]", "-l : [optional] print java.util.concurrent locks (BOOLEAN, false)"],
+  ["parts", "A thread header contains several different identifiers.", "Match the operating system thread with nid and compare CPU time separately from elapsed time.", "Thread/key-validator/Name", "Java ID/21/Inside JVM", "Native ID/27/Linux thread", "CPU/6406.36 ms/Accumulated"],
+  ["pairs", "The native ID format depends on the JVM.", "JDK 21 sample", "27 matches nid=27", "JDK 17 sample", "28 matches nid=0x1c", "Check the printed format before converting a thread number to hexadecimal."],
+  ["fork", "CPU usage narrows the first search.", "Start with the machine graph and then test the likely cause against thread stacks.", "Slow service/Check CPU", "One busy core/Compare CPU deltas", "Quiet CPU/Inspect waits and locks"],
+  ["readings", "The validator used nearly the entire interval.", "Its CPU counter rose by about 6244.7 ms between snapshots of the same thread.", "2", "First dump/Last dump", "Elapsed/3.81 s/10.08 s", "CPU time/3788.47 ms/10033.16 ms"],
+  ["path", "The hot stack leads back to key validation.", "Busy native thread", "Repeated regex frames", "validateKey line 60", "A simpler scan can check the key rule without repeated pattern backtracking."],
+  ["guess", "Is this RUNNABLE worker using a full core?", "The worker stays in SocketDispatcher.read0. Its CPU time is 1.13 ms in both dumps. What is most likely?", "A busy CPU loop", "A socket read waiting for data", "A monitor cycle"],
+  ["terminal", "B fits because a native read can wait without CPU work.", "A busy loop would increase CPU time while this stack stays inside a network read.", "java.lang.Thread.State: RUNNABLE:::State", "at sun.nio.ch.SocketDispatcher.read0(java.base@21.0.9/Native Method)", "at CtcacheSuCo.callBackend(01-ctcache-su-co.java:81):::Caller"],
+  ["slots", "Four occupied workers can hide sixteen waiting requests.", "Queued requests are objects, so they need a queue metric rather than another search for thread names.", "Active/Read/Read/Read/Read", "Queue/*16 pending", "Completed/0"],
+  ["same", "The blocked worker and the owner name the same monitor.", "req-1 waits", "req-2 holds", "…1fd338d8", "The owner can be sleeping while other requests wait for its lock."],
+  ["owners", "One snapshot shows a crowded monitor.", "Five blocked threads share one monitor while req-6 holds it in the first snapshot.", "0"],
+  ["owners", "The next snapshot shows a different owner.", "The waiting count stays at five even though req-2 has entered the protected section.", "1"],
+  ["owners", "A third owner confirms that the line is moving.", "Changing owners indicate ongoing progress despite the long queue.", "2"],
+  ["bars", "Moving slow audit work outside the lock raised completions.", "Original", "370 requests", "Shorter lock", "2199 requests", "Each run lasts ten seconds and counts completed requests under the same demo load."],
+  ["graph", "A parked lock uses different ownership clues.", "Thread.print with the lock option connects req-1 to report-job through the same synchronizer address.", "req-1/Parking", "…20133710/Shared address", "report-job/Owns lock"],
+  ["table", "Choose the capture that can see the missing work.", "A single stack snapshot cannot replace a history of CPU use and waiting.", "Platform locks/Thread.print -l", "Virtual stacks/Thread.dump_to_file", "Java history/Flight Recorder", "Node.js loop/CPU profile"],
+  ["interview", "Do five blocked threads prove a deadlock?", "No. I would match the lock to its owner.", "Then I would check for a cycle across the waiting threads.", "Restart before collecting any evidence."],
+  ["practice", "Compare three snapshots during the same incident.", "Run the CTCache incident demo.", "Save three dumps a few seconds apart.", "Match CPU changes and lock owners."],
+  ["recap", "A diagnosis needs both time and ownership.", "Compare CPU counters across dumps.", "Follow frames to application code.", "Count queued requests separately.", "Match each lock to its owner."],
+];

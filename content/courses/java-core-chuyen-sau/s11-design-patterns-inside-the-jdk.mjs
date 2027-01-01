@@ -298,6 +298,42 @@ static final class EvictionPolicy {
 
 <p><strong>Run it step by step (Demo 3):</strong> let's (1) compare <code>Integer</code> vs <code>Long</code> / <code>Short</code> / <code>Character</code> caches with default flags and with <code>-XX:AutoBoxCacheMax=500</code>, (2) estimate retained live heap for <strong>300,000 CTCache entries</strong> using fresh <code>EvictionPolicy</code> objects vs the 4-instance <code>ConcurrentHashMap</code> Flyweight pool, and (3) trigger the real <strong>JEP 390</strong> compiler warning on <code>Integer</code> (while noting that <code>synchronized</code> on <code>List.of()</code> and <code>"user:42"</code> produces zero compiler warnings!) and watch two unrelated modules block each other for ~190 ms on <code>Integer.valueOf(42)</code>:</p>
 
+<p>Save this standalone comparison as <code>WrapperCache.java</code>. Both operands are objects. With a primitive <code>(char)128</code> on the right, Java would unbox the left operand and compare values, giving <code>true</code>.</p>
+<pre><code class="language-java">class WrapperCache {
+    public static void main(String[] args) {
+        int high = 127;
+        while (Integer.valueOf(high + 1) == Integer.valueOf(high + 1)) high++;
+        System.out.println("Observed IntegerCache high = " + high);
+        System.out.println("Integer.valueOf(300) == Integer.valueOf(300): "
+                + (Integer.valueOf(300) == Integer.valueOf(300)));
+        System.out.println("Long.valueOf(300L) == Long.valueOf(300L): "
+                + (Long.valueOf(300L) == Long.valueOf(300L)));
+        System.out.println("Short.valueOf((short)300) == Short.valueOf((short)300): "
+                + (Short.valueOf((short)300) == Short.valueOf((short)300)));
+        System.out.println("Character.valueOf((char)127) == Character.valueOf((char)127): "
+                + (Character.valueOf((char)127) == Character.valueOf((char)127)));
+        System.out.println("Character.valueOf((char)128) == Character.valueOf((char)128): "
+                + (Character.valueOf((char)128) == Character.valueOf((char)128)));
+    }
+}</code></pre>
+<pre><code class="language-bash">java WrapperCache.java</code></pre>
+<div class="out">Observed IntegerCache high = 127
+Integer.valueOf(300) == Integer.valueOf(300): false
+Long.valueOf(300L) == Long.valueOf(300L): false
+Short.valueOf((short)300) == Short.valueOf((short)300): false
+Character.valueOf((char)127) == Character.valueOf((char)127): true
+Character.valueOf((char)128) == Character.valueOf((char)128): false</div>
+
+<p>Now raise the ceiling with <code>-XX:AutoBoxCacheMax=500</code> and notice that <strong>only <code>Integer</code> expands</strong> while <code>Long</code>, <code>Short</code>, and <code>Character</code> stay fixed:</p>
+<pre><code class="language-bash">java -XX:AutoBoxCacheMax=500 WrapperCache.java</code></pre>
+<div class="out">Observed IntegerCache high = 500
+Integer.valueOf(300) == Integer.valueOf(300): true
+Long.valueOf(300L) == Long.valueOf(300L): false
+Short.valueOf((short)300) == Short.valueOf((short)300): false
+Character.valueOf((char)127) == Character.valueOf((char)127): true
+Character.valueOf((char)128) == Character.valueOf((char)128): false</div>
+
+<p>Warnings and results from parts 2 and 3 of the original Demo 3 (excerpt):</p>
 <pre><code class="language-bash">java chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java</code></pre>
 <p>Measured on the author's machine (JDK 21.0.9, macOS arm64, 10 cores — single run; exact heap KB and wait ms vary on your machine):</p>
 <div class="out">chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java:107: warning: [synchronization] attempt to synchronize on an instance of a value-based class
@@ -307,13 +343,6 @@ chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java:117: warning: [sy
             synchronized (cacheShardId) {
             ^
 2 warnings
-=== 1. JDK Wrapper Flyweight caches: Integer vs Short / Long / Character ===
-Observed IntegerCache high = 127
-Integer.valueOf(300)   == Integer.valueOf(300):   false
-Long.valueOf(300L)     == Long.valueOf(300L):     false
-Short.valueOf((short)300) == Short.valueOf((short)300): false
-Character.valueOf((char)127) == (char)127:        true
-Character.valueOf((char)128) == (char)128:        false
 
 === 2. Flyweight vs Fresh Allocation (300,000 entries, retained live heap) ===
 Fresh objects  -&gt; distinct instances = 300000, retained heap = 8332 KB (checksum=360)
@@ -322,16 +351,6 @@ Flyweight pool -&gt; distinct instances = 4, retained heap = 1208 KB (checksum=3
 === 3. Trap: synchronizing on Integer Flyweight blocks unrelated modules ===
 cache-module waited 190 ms on Integer.valueOf(42) held by billing-module!
 Total elapsed: 191 ms</div>
-
-<p>Now raise the ceiling with <code>-XX:AutoBoxCacheMax=500</code> and notice that <strong>only <code>Integer</code> expands</strong> while <code>Long</code>, <code>Short</code>, and <code>Character</code> stay fixed:</p>
-<pre><code class="language-bash">java -XX:AutoBoxCacheMax=500 chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java</code></pre>
-<div class="out">=== 1. JDK Wrapper Flyweight caches: Integer vs Short / Long / Character ===
-Observed IntegerCache high = 500
-Integer.valueOf(300)   == Integer.valueOf(300):   true
-Long.valueOf(300L)     == Long.valueOf(300L):     false
-Short.valueOf((short)300) == Short.valueOf((short)300): false
-Character.valueOf((char)127) == (char)127:        true
-Character.valueOf((char)128) == (char)128:        false</div>
 
 <p>Check the rough memory math against HotSpot object layout from <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-1-3-vung-nho-doi-tuong">Lesson 1.3</a>: with compressed oops enabled, each <code>EvictionPolicy</code> instance lays out as <code>12 B</code> object header + <code>4 B</code> <code>String mode</code> reference + <code>4 B</code> <code>int ttlSeconds</code> + <code>4 B</code> alignment padding = <strong><code>24 B</code></strong>. The reference array <code>EvictionPolicy[300_000]</code> alone takes roughly <code>300,000 × 4 B ≈ 1,172 KB</code> (observed <code>1,208 KB</code> with the 4 shared Flyweights), whereas 300,000 fresh 24-byte objects add roughly <code>7,200 KB</code> of duplicates (observed <code>8,332 KB</code>). <em>Note:</em> measuring via <code>Runtime.totalMemory() - Runtime.freeMemory()</code> after <code>System.gc()</code> is only an approximate heap-delta estimate (not an exact per-object measurement from JOL), so treat the ~7 MB savings as an order-of-magnitude check rather than a byte-exact number.</p>
 
@@ -925,6 +944,42 @@ static final class EvictionPolicy {
 
 <p><strong>Chạy thử từng bước (Demo 3):</strong> ta sẽ (1) đối chiếu bộ đệm <code>Integer</code> với <code>Long</code> / <code>Short</code> / <code>Character</code> ở chế độ mặc định và khi bật <code>-XX:AutoBoxCacheMax=500</code>, (2) ước lượng lượng heap giữ lại (retained live heap) cho <strong>300.000 mục CTCache</strong> khi cấp phát mới <code>EvictionPolicy</code> so với kho <code>ConcurrentHashMap</code> 4 thực thể, và (3) thấy tận mắt cảnh báo <strong>JEP 390</strong> của <code>javac</code> trên <code>Integer</code> (trong khi <code>synchronized</code> lên <code>List.of()</code> và <code>"user:42"</code> không hề có cảnh báo!) kèm hai module chặn nhau ~190 ms trên <code>Integer.valueOf(42)</code>:</p>
 
+<p>Lưu phần so sánh độc lập sau thành <code>WrapperCache.java</code>. Cả hai vế đều là đối tượng. Nếu thay vế phải bằng <code>(char)128</code>, Java mở hộp vế trái và so giá trị, nên kết quả thành <code>true</code>.</p>
+<pre><code class="language-java">class WrapperCache {
+    public static void main(String[] args) {
+        int high = 127;
+        while (Integer.valueOf(high + 1) == Integer.valueOf(high + 1)) high++;
+        System.out.println("Observed IntegerCache high = " + high);
+        System.out.println("Integer.valueOf(300) == Integer.valueOf(300): "
+                + (Integer.valueOf(300) == Integer.valueOf(300)));
+        System.out.println("Long.valueOf(300L) == Long.valueOf(300L): "
+                + (Long.valueOf(300L) == Long.valueOf(300L)));
+        System.out.println("Short.valueOf((short)300) == Short.valueOf((short)300): "
+                + (Short.valueOf((short)300) == Short.valueOf((short)300)));
+        System.out.println("Character.valueOf((char)127) == Character.valueOf((char)127): "
+                + (Character.valueOf((char)127) == Character.valueOf((char)127)));
+        System.out.println("Character.valueOf((char)128) == Character.valueOf((char)128): "
+                + (Character.valueOf((char)128) == Character.valueOf((char)128)));
+    }
+}</code></pre>
+<pre><code class="language-bash">java WrapperCache.java</code></pre>
+<div class="out">Observed IntegerCache high = 127
+Integer.valueOf(300) == Integer.valueOf(300): false
+Long.valueOf(300L) == Long.valueOf(300L): false
+Short.valueOf((short)300) == Short.valueOf((short)300): false
+Character.valueOf((char)127) == Character.valueOf((char)127): true
+Character.valueOf((char)128) == Character.valueOf((char)128): false</div>
+
+<p>Giờ nâng trần bằng cờ <code>-XX:AutoBoxCacheMax=500</code> và để ý rằng <strong>chỉ <code>Integer</code> mở rộng</strong> còn <code>Long</code>, <code>Short</code>, <code>Character</code> vẫn giữ nguyên trần cũ:</p>
+<pre><code class="language-bash">java -XX:AutoBoxCacheMax=500 WrapperCache.java</code></pre>
+<div class="out">Observed IntegerCache high = 500
+Integer.valueOf(300) == Integer.valueOf(300): true
+Long.valueOf(300L) == Long.valueOf(300L): false
+Short.valueOf((short)300) == Short.valueOf((short)300): false
+Character.valueOf((char)127) == Character.valueOf((char)127): true
+Character.valueOf((char)128) == Character.valueOf((char)128): false</div>
+
+<p>Cảnh báo và kết quả phần 2, 3 của Demo 3 gốc (trích):</p>
 <pre><code class="language-bash">java chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java</code></pre>
 <p>Đo trên máy soạn (JDK 21.0.9, macOS arm64, 10 lõi — một lần chạy; số KB heap và số ms chờ trên máy bạn sẽ khác):</p>
 <div class="out">chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java:107: warning: [synchronization] attempt to synchronize on an instance of a value-based class
@@ -934,13 +989,6 @@ chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java:117: warning: [sy
             synchronized (cacheShardId) {
             ^
 2 warnings
-=== 1. JDK Wrapper Flyweight caches: Integer vs Short / Long / Character ===
-Observed IntegerCache high = 127
-Integer.valueOf(300)   == Integer.valueOf(300):   false
-Long.valueOf(300L)     == Long.valueOf(300L):     false
-Short.valueOf((short)300) == Short.valueOf((short)300): false
-Character.valueOf((char)127) == (char)127:        true
-Character.valueOf((char)128) == (char)128:        false
 
 === 2. Flyweight vs Fresh Allocation (300,000 entries, retained live heap) ===
 Fresh objects  -&gt; distinct instances = 300000, retained heap = 8332 KB (checksum=360)
@@ -949,16 +997,6 @@ Flyweight pool -&gt; distinct instances = 4, retained heap = 1208 KB (checksum=3
 === 3. Trap: synchronizing on Integer Flyweight blocks unrelated modules ===
 cache-module waited 190 ms on Integer.valueOf(42) held by billing-module!
 Total elapsed: 191 ms</div>
-
-<p>Giờ nâng trần bằng cờ <code>-XX:AutoBoxCacheMax=500</code> và để ý rằng <strong>chỉ <code>Integer</code> mở rộng</strong> còn <code>Long</code>, <code>Short</code>, <code>Character</code> vẫn giữ nguyên trần cũ:</p>
-<pre><code class="language-bash">java -XX:AutoBoxCacheMax=500 chay/jvc-11-1-pattern-khoi-tao/03-flyweight-integer-cache.java</code></pre>
-<div class="out">=== 1. JDK Wrapper Flyweight caches: Integer vs Short / Long / Character ===
-Observed IntegerCache high = 500
-Integer.valueOf(300)   == Integer.valueOf(300):   true
-Long.valueOf(300L)     == Long.valueOf(300L):     false
-Short.valueOf((short)300) == Short.valueOf((short)300): false
-Character.valueOf((char)127) == (char)127:        true
-Character.valueOf((char)128) == (char)128:        false</div>
 
 <p>Đối chiếu phép tính bộ nhớ xấp xỉ với bố cục đối tượng HotSpot từ <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-1-3-vung-nho-doi-tuong">Bài 1.3</a>: khi bật compressed oops (con trỏ nén 4 byte), mỗi đối tượng <code>EvictionPolicy</code> ở trên gồm <code>12 B</code> header + <code>4 B</code> tham chiếu <code>String mode</code> + <code>4 B</code> <code>int ttlSeconds</code> + <code>4 B</code> căn lề (padding) = <strong><code>24 B</code></strong>. Riêng mảng tham chiếu <code>EvictionPolicy[300_000]</code> tốn khoảng <code>300.000 × 4 B ≈ 1.172 KB</code> (đo được <code>1.208 KB</code> kèm 4 Flyweight), còn 300.000 đối tượng cấp mới ngốn thêm khoảng <code>7.200 KB</code> bản sao trùng lặp (đo được <code>8.332 KB</code>). <em>Lưu ý:</em> đo bằng <code>Runtime.totalMemory() - Runtime.freeMemory()</code> sau <code>System.gc()</code> chỉ là con số ước lượng xấp xỉ (không dùng JOL để đo chính xác từng byte đối tượng), nên mức tiết kiệm ~7 MB chỉ nhằm minh hoạ đúng bậc độ lớn.</p>
 

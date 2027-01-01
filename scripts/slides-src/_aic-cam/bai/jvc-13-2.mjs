@@ -1,0 +1,21 @@
+export const title = "Interview bank (2/3) — 1–2 years: 25 questions on collections internals, generics, streams and concurrency basics";
+export const pages = [
+  ["cover", "Where does a reasonable prediction go wrong?", "Test six claims about Java by following the hidden checks between a method call and its result."],
+  ["guess", "When does this bucket first become a tree?", "Every key has hash 42. A default HashMap receives distinct keys. Which insertion first produces a TreeNode here?", "The eighth", "The ninth", "The eleventh"],
+  ["treeify", "C wins because the first two attempts grow the table.", "The ninth insertion requests a tree, but the table still has fewer than 64 slots.", "42"],
+  ["code", "Do both counters reach the same total?", "Integer old = map.get(\"bad\");\nmap.put(\"bad\", old == null ? 1 : old + 1);\nmap.merge(\"good\", 1, Integer::sum);", "Four threads each repeat these updates 100000 times on one ConcurrentHashMap."],
+  ["bars", "Separate reads and writes lose increments in this run.", "Get then put", "369835 updates", "Merge", "400000 updates", "Two callers can read the same old value. Merge combines the update for one key."],
+  ["code", "At which line does the wrong type cause an exception?", "List<String> labs = new ArrayList<>();\nboolean added = ((List) labs).add(7);\nString s = labs.get(0);", "The middle line uses a list without its type argument."],
+  ["graph", "The read fails when Java checks the promised type.", "The unchecked write succeeds, so the line that throws is later than the line that caused the problem.", "Raw add/Integer 7", "List slot/Object", "String read/Cast fails"],
+  ["terminal", "How many messages will peek print here?", "The list has a known length and no step changes the number of elements.", "long n = List.of(1, 2, 3).stream()", "        .peek(x -> System.out.println(\"never printed \" + x))", "        .count();", "System.out.println(\"count = \" + n);"],
+  ["fork", "Count can use the known size and skip peek.", "No message appears in this run because the result requires no element visits.", "List size/Already known", "Count result/3 elements", "Element visits/None needed"],
+  ["parts", "Can volatile make an increment safe by itself?", "Four threads share the same field and each performs 100000 increments before the result is read.", "Field/hits/volatile int", "Operation/hits++/Repeated", "Expected/400000/Total"],
+  ["time", "A visible write can still overwrite another increment.", "This run reached 392483 because volatile does not join the read and write into one operation.", "getfield/Read hits", "iadd/Add one", "putfield/Store result"],
+  ["slots", "Which request gets the second worker?", "Five tasks arrive in order and none can finish until all five submissions have been attempted.", "Workers/*Core/Extra", "Queue/Slot/Slot", "Arrivals/1/2/3/4/5"],
+  ["trace", "Task four gets the second worker.", "Tasks two and three take both queue slots before the pool can grow.", "1", "Submit 2 and 3/Queue full/Worker runs 1", "Submit 4/New worker/Queue unchanged", "Submit 5/Rejected/Both busy"],
+  ["trace", "Task four goes straight to a new worker.", "Task four can start before task two because it never joins the queue.", "2", "Submit 2 and 3/Queue full/Worker runs 1", "Submit 4/New worker/Queue unchanged", "Submit 5/Rejected/Both busy"],
+  ["trace", "The fifth submission has nowhere to go.", "The default policy rejects work when both limits are reached.", "3", "Submit 2 and 3/Queue full/Worker runs 1", "Submit 4/New worker/Queue unchanged", "Submit 5/Rejected/Both busy"],
+  ["interview", "How would you count views across service instances?", "I use a per-key counter inside one JVM.", "For a shared total I need shared storage.", "Adding synchronized connects separate JVMs."],
+  ["practice", "A second run separates a rule from an observation.", "Use JDK 21 for 03-chm.java.", "Record both counters on each run.", "Explain which result can change and why."],
+  ["recap", "Good predictions depend on the exact check Java makes.", "Check capacity before tree conversion.", "Protect the whole update.", "Find the actual type check.", "Trace admission before assuming order."],
+];

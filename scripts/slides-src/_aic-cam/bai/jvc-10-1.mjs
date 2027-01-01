@@ -1,0 +1,21 @@
+export const title = "Deadlock, livelock and starvation in Java: detect them in code and in a thread dump";
+export const pages = [
+  ["cover", "Why is the cache quiet while requests pile up?", "Follow two transfers between Hanoi and Ho Chi Minh City until each waits for the other."],
+  ["table", "Progress can stop in three different ways.", "Completed work tells us more than a busy or quiet CPU alone.", "Deadlock/Each waits for another owner", "Livelock/Both retry without finishing", "Starvation/One worker rarely gets a turn"],
+  ["waitLoop", "Each transfer holds its starting lock.", "The green links show ownership before either transfer asks for the other lock.", "0"],
+  ["waitLoop", "The first transfer needs the second lock.", "Hanoi now waits for the owner of 0d28 while keeping its original lock.", "1"],
+  ["waitLoop", "The reverse request closes the cycle.", "Each transfer needs a lock that only the other transfer can release.", "2"],
+  ["terminal", "The dump names both owners directly.", "Each held-by line points back to the other waiting thread in this dump.", "Found one Java-level deadlock:", "\"rebalance-hn-to-hcm\":::Waiter", "which is held by \"rebalance-hcm-to-hn\":::Owner", "\"rebalance-hcm-to-hn\":::Waiter", "which is held by \"rebalance-hn-to-hcm\":::Owner"],
+  ["terminal", "The lock addresses confirm the same cycle.", "The first address belongs to the reverse transfer and the second belongs to Hanoi.", "waiting for ownable synchronizer 0x000000720aac0d28:::HN needs", "which is held by \"rebalance-hcm-to-hn\"", "waiting for ownable synchronizer 0x000000720aac0ca0:::HCM needs", "which is held by \"rebalance-hn-to-hcm\""],
+  ["mistake", "An empty detector result can hide a real wait.", "Monitor scan", "Misses ReentrantLock", "Broader scan", "Can still miss StampedLock", "The detector needs ownership information to connect the waiting threads."],
+  ["fork", "One shared lock order prevents opposite requests.", "Both transfers take the lower key first and use a tie lock when hashes match.", "Compare IDs/Choose order", "Different/Lower first", "Equal hashes/TIE_LOCK first"],
+  ["guess", "Can two polite workers still get stuck?", "Both release the first lock on failure and retry together. What happens in the lockstep run?", "Both finish every round", "Neither completes any work", "One worker always wins"],
+  ["bars", "B wins because every retry repeats the conflict.", "Same rhythm", "0 completions", "Random yield", "14215 completions", "Releasing a lock allows progress but does not guarantee it over 50000 rounds."],
+  ["code", "A retry needs a way to break the rhythm.", "boolean acquiredFirst = !skipNext && first.tryLock();\nskipNext = false;\nboolean acquiredSecond = acquiredFirst && second.tryLock();", "Skipping a turn can let the other worker acquire both locks."],
+  ["table", "A fair lock traded throughput for shorter waits.", "The fair run completed fewer turns but cut the longest observed wait in this sample.", "Policy/Total turns/Worst wait", "Nonfair/121491/44.53 ms", "Fair/83033/0.24 ms"],
+  ["slots", "A full pool can strand its own children.", "Both parent tasks wait for queued work that needs one of their occupied workers.", "Workers/Parent A/Parent B", "Waiting on/*Child A/*Child B", "Queue/Child A/Child B"],
+  ["graph", "A retry loop can crowd out useful work.", "Bound retries and waiting time so a failing request cannot occupy the service forever.", "Failed request/Retry budget", "Delay/Vary the wait", "Limit reached/Stop retrying"],
+  ["interview", "Can a service hang without a reported deadlock?", "Yes. Parents may occupy every pool worker.", "Their children stay queued while the parents wait.", "No detected cycle means the service is healthy."],
+  ["practice", "Rebuild the cycle from the dump alone.", "Run 02-dump-reentrant-deadlock.java.", "Match each waiting address to its owner.", "Draw both arrows before reading the summary."],
+  ["recap", "Progress needs more than correct locking.", "Match each wait to an owner.", "Use one acquisition order.", "Break synchronized retries.", "Leave workers available for dependencies."],
+];

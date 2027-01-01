@@ -1,0 +1,23 @@
+export const title = "Virtual threads from the inside: continuations, carriers, pinning, limits and structured concurrency";
+export const pages = [
+  ["cover", "Where does a sleeping virtual thread go?", "Watch a request leave one worker, keep its place in memory and wake up on another worker."],
+  ["carrier", "A carrier runs the virtual thread.", "Mounting lets a virtual thread use a platform thread to run Java code.", "0"],
+  ["carrier", "A supported wait releases the carrier.", "Unmounting saves Java frames in a heap object so the worker can run other tasks.", "1"],
+  ["carrier", "The same thread resumes on another worker.", "Its continuation restores the saved frames without changing the identity of the virtual thread.", "2"],
+  ["code", "The virtual thread asks to yield its continuation.", "try {\n    return Continuation.yield(VTHREAD_SCOPE);\n} finally {\n    notifyJvmtiMount(false);\n}", "A successful yield lets the carrier leave this call and pick up other work."],
+  ["time", "A changing worker name does not change thread identity.", "ThreadLocal data follows the virtual thread across these carrier changes in the sample.", "Start/worker-1", "After sleep/worker-5", "After take/worker-2"],
+  ["table", "A CPU loop can delay queued threads.", "The scheduler does not guarantee a time slice just because another task is ready.", "Two carriers/Start delay", "No yield/198 ms", "Thread.yield()/202 ms", "Thread.sleep(1)/0 ms"],
+  ["graph", "A wakeup returns work to the scheduler.", "The scheduler can add workers for some blocking operations such as Object.wait on JDK 21.", "Wakeup/UNPARKER", "Scheduler/FIFO queue", "Free carrier/Resume"],
+  ["guess", "Which JDK pins the carrier during sleep?", "Compare JDK 21 and JDK 24. A virtual thread sleeps inside synchronized with no native frame in the way.", "Both versions", "JDK 21 only", "Neither version"],
+  ["pairs", "B is right because JDK 24 changed monitor ownership.", "JDK 21 to 23", "Monitor can pin", "JDK 24 and later", "Monitor alone allows release", "JEP 491 removes this cause of pinning while native frames can still pin."],
+  ["bars", "On JDK 21 a pinned sleep occupies a worker.", "synchronized", "211 ms", "ReentrantLock", "70 ms", "Six sleeps of 60 ms share two carriers in this run, so blocked carriers delay later tasks."],
+  ["terminal", "A class initializer can also pin a carrier.", "The recording names the waiting virtual thread and measures its pinned time on JDK 21.", "jfr print --events jdk.VirtualThreadPinned pinning.jfr", "jdk.VirtualThreadPinned {:::Event", "duration = 88.2 ms:::Pinned time", "eventThread = \"vt-clinit\" (javaThreadId = 32, virtual)"],
+  ["mistake", "A shared fixed pool can delay fast requests.", "Shared pool", "Catalog waits 484–525 ms", "Separate permits", "Catalog takes 22–45 ms", "A limit on Payment alone leaves Catalog free to run."],
+  ["slots", "A semaphore limits the scarce service directly.", "Four permits bound Payment calls while a timed wait keeps excess requests from piling up.", "Payment permits/Busy/Busy/Busy/Busy", "Next request/*Wait up to 200 ms/*Reject if full"],
+  ["fork", "A checkout scope keeps related tasks together.", "ShutdownOnFailure interrupts unfinished work when a sibling fails in this JDK 21 preview example.", "Checkout/Parent scope", "Stock check/Fails near 30 ms", "Fraud check/Interrupted"],
+  ["bars", "Tiny lookups can cost less than scheduling them.", "Direct loop", "3 ms", "Thread per lookup", "99 ms", "Both paths produce the same sum for 100000 lookups but creating tasks adds work."],
+  ["table", "Waiting can be cheap without being free.", "A parked request still occupies memory, so CTCache needs deadlines and a limit on waiting work.", "Node.js/Event loop resumes after await", "Java/Continuation resumes on a carrier", "Diagnostics/Thread.dump_to_file"],
+  ["interview", "How would you protect a slow payment service?", "Give each task a virtual thread.", "Limit Payment with timed permits and release them in finally.", "Put all virtual threads in one fixed pool."],
+  ["practice", "Track one thread across two runs.", "Run the carrier hopping demo.", "Set scheduler parallelism to one.", "Compare distinct worker counts per thread."],
+  ["recap", "Virtual threads help when work spends time waiting.", "Mount to run code.", "Unmount during supported waits.", "Check pinning by JDK version.", "Limit the actual scarce resource."],
+];

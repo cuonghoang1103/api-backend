@@ -11,7 +11,7 @@ export const pages = [
   ["risk", "What if prevention makes the event less likely?", "Only the likelihood changes in this practice scenario.", "1", "3"],
   ["risk", "The remaining risk still needs attention", "A lower score does not remove the need for a fallback.", "1", "3", "review"],
   ["sheet", "The review records what changed and why", "The lower rating depends on evidence that prevention worked.", "R-01 example/Chance/Impact/Score", "Before/2/3/6", "After review/*1/3/*3", "Change/Lower/Same/Down by 3"],
-  ["split", "A response strategy changes what the team does", "Using a library alone does not transfer responsibility.", "Strategy", "Example action", "Avoid/Remove the cause", "Reduce/Test early", "Transfer/Agree contract terms", "Accept/Prepare a fallback"],
+  ["sheet", "A response strategy changes what the team does", "Using a library alone does not transfer responsibility.", "Strategy/Example action", "Avoid/Remove the cause", "Reduce/Test early", "Transfer/Agree contract terms", "Accept/Prepare a fallback"],
   ["interview", "When does a risk become an issue?", "A risk may happen later.", "Once it happens I open an issue with an owner.", "I just change the colour."],
   ["wire", "A triggered fallback becomes assigned work", "A linked task keeps the original reason visible.", "CT Work · risk register", "Plan B for scope growth", "Review optional work", "Issue for Plan B", "Assign an owner"],
   ["checklist", "Some risks matter even without a delay", "Access and authorship need their own checks.", "Weekly review", "*Check booking ownership", "*Disclose solo role changes", "Record AI assistance", "Review unresolved assumptions"],

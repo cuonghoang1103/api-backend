@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { bangKeMaMau, themMaMau, thuMucMa } from './lib/ma-mau.mjs';
 
-const KHO = { 'khoa-a': { url: 'https://media.cuongthai.com/files/ma-mau/khoa-a-v1.zip', mb: 1.2, tep: 9, bai: ['a-1-1-mo-dau', 'a-1-2-sau'] } };
+const KHO = { 'khoa-a': { url: 'https://media.cuongthai.com/files/ma-mau/khoa-a-v1.zip', mb: 1.2, tep: 9, bai: 'a-1-1-mo-dau a-1-2-sau' } };
 const bai = (ma) => `<div class="ml-en"><h2>📑 Slides</h2></div>\n<div class="ml-vi"><h2>📑 Slide</h2></div>\n<div class="ml-en"><h2>T</h2><p class="lead">Hi.</p><pre>node ${ma}</pre></div>\n<div class="ml-vi"><h2>T</h2><p class="lead">Chào.</p><pre>node ${ma}</pre></div>`;
 
 test('bài nhắc tệp có trong gói ⇒ đúng một thẻ cho mỗi ngôn ngữ, ngay sau đoạn mở', () => {

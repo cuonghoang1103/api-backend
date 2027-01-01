@@ -5,6 +5,14 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 02/01/2027 — Web — 23 khoá học — bài bảo chạy tệp mà web không cho tải (WEB-159)
+
+- **Triệu chứng:** khoảng 950 bài ghi lệnh kiểu `node chay/<bài>/<tệp>`, người học không có tệp đó nên không làm theo được.
+- **Nguyên nhân:** mã mẫu chỉ nằm trên máy soạn. Bài được đưa lên web, thư mục `chay/` thì không, và bộ kiểm nội dung không kiểm việc này.
+- **Cách sửa (commit cùng mục này):** mỗi khoá có một gói zip đã làm sạch (`content/ma-mau.json`), bộ seed chèn thẻ "Tải mã" vào đúng bài có tệp (`scripts/lib/ma-mau.mjs`, kiểm bằng `scripts/ma-mau.test.mjs`). Khoảng 20 bài chưa đủ tệp thì chưa hiện thẻ.
+- **Ảnh hưởng:** 22 khoá, 930 bài có nút tải.
+- **Bài học:** bài nhắc tới tệp nào thì phải kiểm người học lấy được tệp đó ở đâu. Chạy được trên máy soạn chưa phải là chạy được ở máy người học.
+
 ### 02/01/2027 — Web — Việc mẫu tự chen vào danh sách "Việc hôm nay" (WEB-158)
 - **Triệu chứng:** mở "Lịch trong ngày" (hoặc trang cài đặt, thông báo) rồi quay lại `/dashboard` thì danh sách có thêm "Đọc xong 2 chương sách", "Tiết kiệm đủ ngân sách"… dù mình không thêm.
 - **Nguyên nhân:** `frontend/src/app/dashboard/useDashboardStore.ts` tự nạp việc mẫu cho ngày, tuần và tháng mỗi khi có người đăng nhập mở một trang dùng kho này. Trang mới đọc cùng bảng việc.

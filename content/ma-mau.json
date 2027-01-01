@@ -1,0 +1,156 @@
+{
+ "api-gateway": {
+  "url": "https://media.cuongthai.com/files/ma-mau/api-gateway-v1.zip",
+  "mb": 0.5,
+  "tep": 134,
+  "npm": true,
+  "bai": "api-gateway-0-1-so-sanh api-gateway-0-2-cai-dat api-gateway-0-3-lab api-gateway-0-8-bat-dau-tai-day api-gateway-0-9-bat-dau-khi-nao-can api-gateway-1-1-service-route api-gateway-1-2-upstream-lb api-gateway-1-3-khai-bao api-gateway-1-4-lab-1 api-gateway-2-1-key-auth api-gateway-2-2-jwt api-gateway-2-3-oauth2-oidc api-gateway-2-4-acl-mtls api-gateway-2-5-lab api-gateway-3-1-thuat-toan api-gateway-3-2-redis-cum api-gateway-3-3-quota-goi api-gateway-3-4-kich-thuoc-bot api-gateway-3-5-lab api-gateway-4-1-bien-doi api-gateway-4-2-cache api-gateway-4-3-cors-nen api-gateway-4-4-bff-gop api-gateway-4-5-lab api-gateway-5-1-log api-gateway-5-2-metrics api-gateway-5-3-tracing api-gateway-5-4-canh-bao api-gateway-5-5-lab api-gateway-6-1-versioning api-gateway-6-2-canary api-gateway-6-3-circuit-breaker api-gateway-6-4-lab api-gateway-7-1-kong-vs-nginx api-gateway-7-2-cloud api-gateway-7-3-spring-node api-gateway-7-4-bang-chon api-gateway-7-5-lab api-gateway-8-1-diem-chet api-gateway-8-2-tan-cong api-gateway-8-3-bao-mat-admin api-gateway-8-4-lab api-gateway-9-1-phong-van"
+ },
+ "azure-devops": {
+  "url": "https://media.cuongthai.com/files/ma-mau/azure-devops-v1.zip",
+  "mb": 0.6,
+  "tep": 751,
+  "npm": true,
+  "bai": "azd-0-8-bat-dau-tai-day azd-1-2-phan-cap azd-1-5-quan-tri azd-10-1-bicep azd-11-1-chung-chi azd-11-2-cau-hoi azd-11-3-ho-so azd-12-1-ha-tang azd-12-2-pipeline azd-2-1-entra azd-2-2-rbac azd-2-3-managed-identity azd-3-1-vnet azd-3-2-private azd-3-4-dns-bastion-vpn azd-3-5-lab azd-4-2-vmss azd-4-3-app-service azd-4-4-functions azd-4-5-aci azd-5-1-acr azd-5-2-aks azd-6-1-storage azd-6-4-key-vault azd-7-1-monitor azd-7-2-app-insights azd-7-4-backup-dr azd-8-1-boards azd-8-2-repos azd-8-3-quy-trinh azd-8-4-wiki-dashboard azd-9-1-neu-da-hoc-ci azd-9-2-yaml azd-9-4-service-connection azd-9-5-environment azd-9-6-artifacts azd-9-7-bao-mat-pipeline azd-9-8-github-actions-azure"
+ },
+ "background-jobs": {
+  "url": "https://media.cuongthai.com/files/ma-mau/background-jobs-v1.zip",
+  "mb": 0.6,
+  "tep": 224,
+  "npm": true,
+  "bai": "job-0-1-mo-hinh job-0-2-cai-dat job-0-3-lab job-0-8-bat-dau-tai-day job-0-9-bat-dau-khi-khong-co job-1-1-vong-doi job-1-2-worker job-1-3-du-lieu job-1-4-tuy-chon job-1-5-lab job-10-1-thiet-ke job-10-2-xay-dung job-10-3-van-hanh job-10-4-tong-ket job-2-1-retry job-2-2-doc job-2-3-stalled job-2-4-timeout job-2-5-lab job-3-1-at-least-once job-3-2-idempotent job-3-3-dedup job-3-4-thu-tu job-3-5-lab job-4-1-cron job-4-2-lap-lich job-4-3-nhac-lich job-4-4-bao-tri job-4-5-lab job-5-1-flow job-5-2-rate-limit job-5-3-uu-tien job-5-4-batch job-5-5-lab job-6-1-dual-write job-6-2-outbox job-6-3-pubsub job-6-4-saga job-6-5-lab job-7-1-rabbitmq job-7-2-sqs job-7-3-kafka job-7-4-chon job-7-5-lab job-8-1-giam-sat job-8-2-docker job-8-3-mo-rong job-8-4-deploy job-8-5-lab job-8-6-quiz job-9-2-trace job-9-3-su-co job-9-4-phong-van job-9-5-lab job-9-6-quiz"
+ },
+ "deploy-vps": {
+  "url": "https://media.cuongthai.com/files/ma-mau/deploy-vps-v1.zip",
+  "mb": 0.1,
+  "tep": 10,
+  "npm": false,
+  "bai": "deploy-lab-1"
+ },
+ "devsecops": {
+  "url": "https://media.cuongthai.com/files/ma-mau/devsecops-v1.zip",
+  "mb": 0.5,
+  "tep": 634,
+  "npm": true,
+  "bai": "dso-1-1-sdlc dso-1-2-ban-do dso-1-3-canh-bao dso-1-4-champions dso-11-1-thiet-ke dso-11-2-xay dso-11-3-phat-hanh dso-11-4-dast dso-12-2-cau-hoi dso-12-3-ho-so dso-2-1-neu-da-hoc dso-2-2-pre-commit dso-5-1-neu-da-hoc-docker dso-5-2-trivy-ci dso-5-3-iac dso-5-6-quiz dso-6-6-quiz dso-7-3-cosign dso-7-4-slsa dso-7-7-quiz dso-8-1-neu-da-hoc-gha dso-8-2-ghim-action dso-8-6-scorecard dso-8-8-jenkins-gitlab-azure dso-8-8-quiz dso-9-2-cong dso-9-5-quiz phong-van"
+ },
+ "infrastructure-as-code": {
+  "url": "https://media.cuongthai.com/files/ma-mau/infrastructure-as-code-v1.zip",
+  "mb": 0.2,
+  "tep": 174,
+  "npm": true,
+  "bai": "iac-10-6-quiz iac-11-6-quiz iac-12-2-ansible iac-12-6-quiz iac-13-1-terraform-associate iac-13-2-ansible-cert iac-13-5-quiz iac-7-7-quiz"
+ },
+ "java-core-chuyen-sau": {
+  "url": "https://media.cuongthai.com/files/ma-mau/java-core-chuyen-sau-v1.zip",
+  "mb": 0.8,
+  "tep": 899,
+  "npm": false,
+  "bai": "jvc-0-1-doc-ma-nguon-jdk jvc-1-1-bytecode-javap jvc-1-4-gc-chuyen-sau jvc-1-5-jit jvc-1-6-lab jvc-1-7-quiz jvc-10-1-deadlock-livelock jvc-10-2-virtual-thread-ben-trong jvc-10-3-kiem-thu-dong-thoi jvc-10-4-lab jvc-10-5-quiz jvc-11-1-pattern-khoi-tao jvc-11-2-pattern-cau-truc-hanh-vi jvc-11-3-lab jvc-11-4-quiz jvc-12-1-do-hieu-nang-dung jvc-12-2-jfr-jmc jvc-2-3-hop-dong-doi-tuong jvc-2-4-lab jvc-2-5-quiz jvc-3-5-lab jvc-3-6-quiz jvc-4-4-lab jvc-4-5-quiz jvc-5-4-lab jvc-5-5-quiz jvc-6-3-lab jvc-6-4-quiz jvc-7-1-tung-phien-ban jvc-7-2-jpms-module jvc-7-3-nang-cap-java jvc-7-4-lab jvc-7-5-quiz jvc-8-1-thread-vong-doi jvc-8-4-lock-aqs jvc-8-5-atomic-cas jvc-8-6-lab jvc-8-7-quiz jvc-9-1-threadpoolexecutor jvc-9-2-forkjoin-scheduled jvc-9-3-completablefuture jvc-9-4-dong-bo-hoa jvc-9-5-threadlocal-scopedvalue jvc-9-6-lab jvc-9-7-quiz"
+ },
+ "kafka": {
+  "url": "https://media.cuongthai.com/files/ma-mau/kafka-v1.zip",
+  "mb": 0.5,
+  "tep": 224,
+  "npm": true,
+  "bai": "kafka-0-1-mo-hinh kafka-0-2-cai-dat kafka-0-3-lab kafka-0-8-bat-dau-tai-day kafka-0-9-bat-dau-khi-nao-can kafka-1-1-topic-partition kafka-1-2-broker-cluster kafka-1-3-replication kafka-1-4-luu-tru kafka-1-5-lab kafka-10-1-so-sanh kafka-10-2-su-co kafka-10-3-system-design kafka-10-4-phong-van kafka-10-5-lab kafka-11-1-thiet-ke kafka-11-2-xay-dung kafka-11-3-van-hanh kafka-11-4-tong-ket kafka-2-1-producer-co-ban kafka-2-2-key-partition kafka-2-3-acks-retry kafka-2-4-idempotent-batch kafka-2-5-lab kafka-3-1-consumer-co-ban kafka-3-2-consumer-group kafka-3-3-commit-offset kafka-3-4-rebalance kafka-3-5-lab kafka-4-1-ba-muc kafka-4-2-idempotent-consumer kafka-4-3-transaction kafka-4-4-thu-tu-dlq kafka-4-5-lab kafka-5-1-thiet-ke-su-kien kafka-5-2-so-partition kafka-5-3-schema kafka-5-4-retention-compaction kafka-5-5-lab kafka-6-1-spring-kafka kafka-6-2-spring-loi kafka-6-3-node-kafkajs kafka-6-4-test kafka-6-5-lab kafka-7-1-connect kafka-7-2-cdc-debezium kafka-7-3-outbox kafka-7-4-sink kafka-7-5-lab kafka-8-1-kafka-streams kafka-8-2-window-join kafka-8-3-ksqldb-flink kafka-8-4-event-sourcing kafka-8-5-lab kafka-9-1-giam-sat kafka-9-2-bao-mat kafka-9-3-mo-rong kafka-9-4-managed kafka-9-5-lab"
+ },
+ "kubernetes": {
+  "url": "https://media.cuongthai.com/files/ma-mau/kubernetes-v1.zip",
+  "mb": 1.0,
+  "tep": 1516,
+  "npm": true,
+  "bai": "k8s-0-1-cum-cuc-bo k8s-0-2-kien-truc k8s-0-3-lab k8s-0-8-bat-dau-tai-day k8s-0-9-bat-dau-khi-khong-co k8s-1-1-pod k8s-1-2-kubectl k8s-1-3-yaml k8s-1-4-label k8s-1-5-lab k8s-10-1-managed k8s-10-2-chi-phi k8s-10-3-phong-van k8s-10-4-chung-chi k8s-10-5-lab k8s-11-1-chuyen-doi k8s-11-2-helm-chart k8s-11-3-gitops k8s-11-4-tong-ket k8s-12-1-crd k8s-12-2-operator k8s-12-3-service-mesh k8s-12-4-mesh-hay-khong k8s-12-5-lab k8s-2-1-deployment k8s-2-2-rollout k8s-2-3-chien-luoc k8s-2-4-jobs k8s-2-5-lab k8s-3-1-service k8s-3-2-dns k8s-3-3-ingress k8s-3-4-gateway k8s-3-5-lab k8s-4-1-configmap k8s-4-2-secret k8s-4-3-sealed k8s-4-4-kustomize k8s-4-5-lab k8s-5-1-volume k8s-5-2-statefulset k8s-5-3-postgres k8s-5-4-sao-luu k8s-5-5-lab k8s-6-1-probe k8s-6-2-tai-nguyen k8s-6-3-hpa k8s-6-4-pdb k8s-6-5-lab k8s-7-1-helm k8s-7-2-gitops k8s-7-3-cicd k8s-7-4-moi-truong k8s-7-5-lab k8s-8-1-rbac k8s-8-2-network-policy k8s-8-3-pod-security k8s-8-4-chuoi-cung-ung k8s-8-5-lab k8s-9-1-go-loi k8s-9-2-log-metrics k8s-9-3-ephemeral k8s-9-4-su-co k8s-9-5-lab"
+ },
+ "kubernetes-admin-cka": {
+  "url": "https://media.cuongthai.com/files/ma-mau/kubernetes-admin-cka-v1.zip",
+  "mb": 2.0,
+  "tep": 2231,
+  "npm": true,
+  "bai": "cka-0-1-lab cka-0-2-lab cka-0-8-bat-dau-tai-day cka-0-9-bat-dau-khi-khong-co cka-1-1-neu-da-hoc-k8s cka-1-2-apiserver cka-1-3-etcd cka-1-4-scheduler-controller cka-1-5-kubelet-cri cka-1-6-lab cka-10-1-phuong-phap cka-10-2-node-notready cka-10-3-control-plane-hong cka-10-4-mang-hong cka-10-5-log-chi-so-cum cka-10-6-lab cka-11-1-addon-helm-kustomize cka-11-2-crd-operator cka-11-3-admission cka-11-4-lab cka-12-1-de-cuong cka-12-2-meo-thi cka-12-3-cau-hoi cka-12-4-cka-ckad-cks cka-12-5-lab cka-12-6-quiz cka-13-1-dung-cum cka-13-2-van-hanh cka-13-3-dien-tap-su-co cka-13-4-ban-giao cka-2-1-chuan-bi-node cka-2-2-kubeadm-init cka-2-3-cni-dau-tien cka-2-4-kubeadm-config cka-2-5-ha-control-plane cka-2-6-lab cka-3-1-lech-phien-ban cka-3-2-nang-cap cka-3-3-drain-cordon cka-3-4-them-bot-node cka-3-5-lab cka-4-1-etcdctl cka-4-2-snapshot cka-4-3-khoi-phuc cka-4-4-bao-tri-etcd cka-4-5-dien-tap cka-4-6-lab cka-4-7-quiz cka-5-1-pki cka-5-2-gia-han cka-5-3-nguoi-dung-csr cka-5-4-rbac-quan-tri cka-5-5-audit-ma-hoa cka-5-6-lab cka-5-7-quiz cka-6-1-mo-hinh-mang cka-6-2-calico-cilium cka-6-3-coredns cka-6-4-service-endpoint cka-6-5-ingress-gateway-van-hanh cka-6-6-lab cka-6-7-quiz cka-7-1-scheduler-hoat-dong cka-7-2-taint-toleration cka-7-3-affinity cka-7-4-priority cka-7-5-static-daemonset cka-7-6-lab cka-7-7-quiz cka-8-1-resource-quota cka-8-2-limit-range cka-8-3-da-nguoi-thue cka-8-4-co-gian-cum cka-8-5-lab cka-8-6-quiz cka-9-1-storageclass-csi cka-9-2-pv-thu-cong cka-9-3-mo-rong-snapshot cka-9-4-lab cka-9-5-quiz"
+ },
+ "llm-apps": {
+  "url": "https://media.cuongthai.com/files/ma-mau/llm-apps-v1.zip",
+  "mb": 0.8,
+  "tep": 257,
+  "npm": true,
+  "bai": "llm-0-1-goi-api-dau-tien llm-0-2-chon-model llm-0-3-lab llm-0-8-bat-dau-tai-day llm-0-9-bat-dau-khi-khong-co llm-1-1-cau-truc-message llm-1-2-tham-so-quan-trong llm-1-3-xu-ly-loi llm-1-4-sdk-vs-http llm-1-5-lab llm-10-1-thiet-ke-tinh-nang llm-10-2-xay-dung llm-10-3-chan-chi-phi-an-toan llm-10-4-tong-ket llm-2-1-system-prompt llm-2-2-few-shot llm-2-3-chain-of-thought llm-2-4-do-luong-prompt llm-2-5-lab llm-3-1-vi-sao-streaming llm-3-2-stream-api llm-3-3-sse-web llm-3-4-huy-stream llm-3-5-lab llm-4-1-vi-sao-structured llm-4-2-json-schema llm-4-3-xu-ly-loi-format llm-4-4-extraction llm-4-5-lab llm-5-1-tool-la-gi llm-5-2-dinh-nghia-tool llm-5-3-thuc-thi-tool llm-5-4-vi-du-tool llm-5-5-lab llm-6-1-token-la-gi llm-6-2-uoc-luong-chi-phi llm-6-3-rate-limit llm-6-4-chon-model-theo-viec llm-6-5-lab llm-7-1-prompt-injection llm-7-2-phong-thu llm-7-3-loc-output llm-7-4-du-lieu-nguoi-dung llm-7-5-lab llm-8-1-backend-node llm-8-2-frontend-stream llm-8-3-luu-lich-su llm-8-4-checkpoint-node llm-8-5-lab llm-9-1-backend-fastapi llm-9-2-pydantic-cho-llm llm-9-3-async-goi-nhieu llm-9-4-checkpoint-python llm-9-5-lab"
+ },
+ "nhung-iot-chuyen-sau": {
+  "url": "https://media.cuongthai.com/files/ma-mau/nhung-iot-chuyen-sau-v1.zip",
+  "mb": 1.3,
+  "tep": 867,
+  "npm": false,
+  "bai": "emb-0-1-chip-lam-the-nao emb-0-2-vi-sao-chip-tinh-duoc emb-0-3-ban-do-chip emb-0-4-lab emb-0-9-bat-dau-khi-khong-co emb-1-1-dien-ap-dong-dien emb-1-2-dinh-luat-ohm emb-1-3-noi-tiep-song-song emb-1-6-lab emb-1-7-quiz emb-10-1-uart-sau emb-10-2-i2c emb-10-3-spi emb-10-4-logic-analyzer emb-10-5-can-1wire emb-10-6-lab emb-10-7-quiz emb-11-1-esp32-tong-quan emb-11-2-wifi-http emb-11-3-ble emb-11-4-freertos emb-11-5-ota emb-11-6-lab emb-12-1-stm32-cortex-m emb-12-2-cubeide-hal emb-12-3-clock-tree emb-12-4-dma emb-13-4-http-mqtt-coap emb-13-5-home-assistant emb-13-7-quiz emb-14-4-do-tin-cay emb-14-6-quiz emb-15-1-den-giao-thong emb-15-2-thang-may-mini emb-15-3-khoa-cua emb-15-4-tram-thoi-tiet emb-15-5-nha-thong-minh emb-15-7-quiz emb-16-1-pid emb-16-2-xe-do-line emb-16-3-xe-tranh-vat-can emb-16-4-robot-can-bang emb-16-5-xe-tu-lai-camera emb-16-6-he-iot-day-du emb-16-7-lab emb-16-8-quiz emb-17-1-nghe-nhung emb-17-2-embedded-linux emb-17-3-edge-ai emb-17-4-phong-van-nhung emb-17-5-lab emb-17-6-quiz emb-2-1-dien-tro emb-2-5-datasheet emb-2-6-lab emb-2-7-quiz emb-3-3-bjt-cong-tac emb-3-4-mosfet emb-3-6-op-amp-adc emb-3-7-lab emb-3-8-quiz emb-4-1-so-do-nguyen-ly emb-4-2-breadboard-han emb-4-3-mo-phong-mach emb-4-4-muc-logic emb-4-5-pcb-kicad emb-4-6-lab emb-5-1-cau-truc-mcu emb-5-2-thanh-ghi emb-5-3-nhi-phan-bit emb-5-4-build-nap emb-5-5-khoi-dong emb-5-6-lab emb-5-7-quiz emb-6-1-c-cho-nhung emb-6-2-thanh-ghi-truc-tiep emb-6-3-bo-nho-han-che emb-6-4-may-trang-thai emb-6-5-cau-truc-du-an emb-6-6-kiem-thu-firmware emb-6-7-lab emb-7-1-gpio-dien emb-7-2-timer-pwm emb-7-3-ngat-isr emb-7-4-watchdog emb-7-5-tiet-kiem-dien emb-7-6-lab emb-7-7-quiz emb-8-1-adc-sau emb-8-2-loc-so emb-8-3-hieu-chuan emb-8-4-dac-pwm-rc emb-8-5-lab emb-8-6-quiz emb-9-1-cam-bien-moi-truong emb-9-2-cam-bien-chuyen-dong emb-9-3-do-khoang-cach emb-9-4-dong-co-dc emb-9-5-servo-stepper emb-9-6-tai-lon-hien-thi emb-9-7-lab emb-9-8-quiz"
+ },
+ "observability-monitoring": {
+  "url": "https://media.cuongthai.com/files/ma-mau/observability-monitoring-v1.zip",
+  "mb": 0.1,
+  "tep": 59,
+  "npm": false,
+  "bai": "obs-lab-1 obs-lab-11 obs-lab-2"
+ },
+ "performance-load-testing": {
+  "url": "https://media.cuongthai.com/files/ma-mau/performance-load-testing-v1.zip",
+  "mb": 1.3,
+  "tep": 450,
+  "npm": true,
+  "bai": "perf-0-1-neu-da-hoc perf-0-2-an-toan perf-0-3-cai-lab perf-0-4-lab perf-0-8-bat-dau-tai-day perf-0-9-bat-dau-hoc-xong perf-1-1-do-tre perf-1-2-thong-luong perf-1-3-bao-hoa perf-1-4-use-red perf-1-5-coordinated-omission perf-1-6-lab perf-10-1-60-giay perf-10-2-container perf-10-3-perf-ebpf perf-10-4-mang-nginx perf-10-5-lab perf-11-1-cwv perf-11-2-lab-field perf-11-3-bundle perf-11-4-lighthouse-ci perf-11-5-lab perf-12-1-uoc-luong perf-12-2-chi-phi perf-12-3-thoai-lui perf-12-4-continuous perf-12-5-van-hoa perf-12-6-lab perf-13-1-phong-van perf-13-2-tinh-huong perf-13-3-chung-chi perf-13-4-lab perf-14-1-moc perf-14-2-tim-nut-that perf-14-3-toi-uu perf-14-4-bao-cao perf-2-1-loai-test perf-2-2-mo-dong perf-2-3-kich-ban perf-2-4-tieu-chi perf-2-5-moi-truong perf-2-6-lab perf-3-1-gioi-thieu perf-3-2-script-dau perf-3-3-threshold perf-3-4-metric-tag perf-3-5-auth-data perf-3-6-lab perf-4-1-executor perf-4-2-nhieu-scenario perf-4-3-ws-browser perf-4-4-xuat-so-lieu perf-4-5-ci perf-4-6-phan-tan perf-4-7-lab perf-5-1-jmeter perf-5-2-gatling perf-5-3-cong-cu-nho perf-5-4-chon perf-5-5-lab perf-6-1-neu-da-hoc-obs perf-6-2-cpu-prof perf-6-3-flamegraph perf-6-4-clinic perf-6-5-bo-nho perf-6-6-sua-thuong-gap perf-6-7-lab perf-7-1-jfr perf-7-2-async-profiler perf-7-3-gc perf-7-4-thread-pool perf-7-5-spring-sua perf-7-6-lab perf-8-1-neu-da-hoc-pg perf-8-2-tim-cham perf-8-3-n-cong-1 perf-8-4-pool perf-8-5-phan-trang-khoa perf-8-6-lab perf-9-1-tang-cache perf-9-2-neu-da-hoc-redis perf-9-3-cdn perf-9-4-do-cache perf-9-5-lab"
+ },
+ "phong-van-big-tech": {
+  "url": "https://media.cuongthai.com/files/ma-mau/phong-van-big-tech-v1.zip",
+  "mb": 0.7,
+  "tep": 326,
+  "npm": false,
+  "bai": "pvbt-0-1-tu-danh-gia pvbt-0-2-lab pvbt-0-8-bat-dau-tai-day pvbt-0-9-bat-dau-khi-khong-co pvbt-1-1-neu-da-hoc pvbt-1-2-amazon pvbt-1-3-google pvbt-1-4-microsoft-apple-nvidia pvbt-1-5-khu-vuc pvbt-1-6-lay-phong-van pvbt-1-7-thuc-tap pvbt-1-8-cap-bac pvbt-1-8-lab pvbt-10-1-fpt pvbt-10-2-san-pham pvbt-10-3-big-tech pvbt-10-4-ho-so-cong-khai pvbt-10-5-lab pvbt-11-1-mock-coding pvbt-11-2-mock-design pvbt-11-3-mock-sre-ml pvbt-11-4-mock-behavioral pvbt-11-5-lab pvbt-12-1-ho-so pvbt-12-2-nam-buoi pvbt-12-3-ke-hoach pvbt-2-1-neu-da-hoc-dsa pvbt-2-2-oa pvbt-2-3-cham-big-tech pvbt-2-4-dang-khac pvbt-2-5-ke-hoach-luyen pvbt-2-6-lab pvbt-3-1-neu-da-hoc-mau pvbt-3-2-fenwick-segment pvbt-3-3-chuoi pvbt-3-4-dp-nang-cao pvbt-3-5-do-thi-nang-cao pvbt-3-6-toan pvbt-3-7-thiet-ke-ctdl pvbt-3-8-dong-thoi pvbt-3-8-lab pvbt-3-9-bo-luyen-kho pvbt-4-1-neu-da-hoc-sysd pvbt-4-2-khung-45 pvbt-4-3-de-mau pvbt-4-4-object-design pvbt-4-5-lab pvbt-5-1-neu-da-hoc-devops pvbt-5-2-troubleshooting pvbt-5-3-nalsd pvbt-5-4-on-call pvbt-5-5-postmortem pvbt-5-6-cloud-roles pvbt-5-7-lab pvbt-6-1-ml-co-ban pvbt-6-2-ml-system-design pvbt-6-3-llm-app-design pvbt-6-4-coding-ml pvbt-6-5-lab pvbt-7-1-neu-da-hoc-star pvbt-7-2-leadership-principles pvbt-7-3-van-hoa-hang pvbt-7-4-kho-chuyen pvbt-7-5-lab pvbt-8-1-neu-da-hoc-tieng-anh pvbt-8-2-lam-ro pvbt-8-3-luyen pvbt-8-4-lab pvbt-9-1-neu-da-hoc-offer pvbt-9-2-co-phieu pvbt-9-3-thuong-luong pvbt-9-4-sau-offer pvbt-9-5-ra-nuoc-ngoai pvbt-9-6-lab"
+ },
+ "redis": {
+  "url": "https://media.cuongthai.com/files/ma-mau/redis-v1.zip",
+  "mb": 0.2,
+  "tep": 117,
+  "npm": true,
+  "bai": "rd-du-an-cuoi-khoa rd-lab-1 rd-lab-10 rd-lab-11 rd-lab-12 rd-lab-2 rd-lab-3 rd-lab-9"
+ },
+ "socket-io": {
+  "url": "https://media.cuongthai.com/files/ma-mau/socket-io-v1.zip",
+  "mb": 0.3,
+  "tep": 114,
+  "npm": true,
+  "bai": "io-du-an-cuoi-khoa io-lab-1 io-lab-10 io-lab-2 io-lab-3 io-lab-4 io-lab-5 io-lab-6 io-lab-7 io-lab-8 io-lab-9"
+ },
+ "software-architecture": {
+  "url": "https://media.cuongthai.com/files/ma-mau/software-architecture-v1.zip",
+  "mb": 1.2,
+  "tep": 1012,
+  "npm": true,
+  "bai": "swarch-0-1-neu-da-hoc-swd392 swarch-0-2-neu-da-hoc-khoa-khac swarch-0-3-cai-dat swarch-0-4-lab swarch-0-8-bat-dau-tai-day swarch-0-9-bat-dau-lo-trinh swarch-1-1-dinh-nghia swarch-1-2-dac-tinh swarch-1-3-kich-ban-chat-luong swarch-1-4-danh-doi swarch-1-5-loai-kien-truc-su swarch-1-6-lab swarch-2-1-c4 swarch-2-2-so-do-ma swarch-2-3-adr swarch-2-4-arc42-42010 swarch-2-5-rfc swarch-2-6-lab swarch-3-1-layered swarch-3-2-modular-monolith swarch-3-3-microkernel swarch-3-4-pipeline swarch-3-5-lab swarch-4-1-service-based swarch-4-2-microservices swarch-4-3-event-driven-style swarch-4-4-space-serverless swarch-4-5-chon-phong-cach swarch-4-6-lab swarch-5-1-hexagonal swarch-5-2-onion-clean swarch-5-3-spring-hexagonal swarch-5-4-archunit swarch-5-5-khi-nao-qua-tay swarch-5-6-lab swarch-6-1-ngon-ngu-chung swarch-6-2-subdomain swarch-6-3-bounded-context swarch-6-4-context-map swarch-6-5-eventstorming swarch-6-6-lab swarch-7-1-entity-vo swarch-7-2-aggregate swarch-7-3-repository-service swarch-7-4-domain-event swarch-7-5-anemic-jpa swarch-7-6-lab swarch-8-1-bon-nghia swarch-8-2-choreography-orchestration swarch-8-3-hop-dong-su-kien swarch-8-4-nhat-quan-cuoi swarch-8-5-loi-su-kien swarch-8-6-lab"
+ },
+ "system-design": {
+  "url": "https://media.cuongthai.com/files/ma-mau/system-design-v1.zip",
+  "mb": 0.9,
+  "tep": 264,
+  "npm": true,
+  "bai": "sysd-0-1-cai-dat sysd-0-2-yeu-cau sysd-0-3-lab sysd-0-8-bat-dau-tai-day sysd-0-9-bat-dau-hoc-xong sysd-1-1-uoc-luong sysd-1-2-nut-that sysd-1-3-chi-phi sysd-1-4-slo-budget sysd-1-5-lab sysd-10-1-tim-kiem sysd-10-2-goi-y sysd-10-3-bang-xep-hang sysd-10-4-lab sysd-11-1-upload sysd-11-2-xu-ly sysd-11-3-phat sysd-11-4-lab sysd-12-1-design-doc sysd-12-2-adr sysd-12-3-monolith-micro sysd-12-4-review-migration sysd-12-5-lab sysd-12-6-quiz sysd-2-1-mot-may sysd-2-2-tach-cdn sysd-2-3-stateless-lb sysd-2-4-cache-replica-queue sysd-2-5-shard-multiregion sysd-2-6-lab sysd-3-1-csdl sysd-3-2-cache sysd-3-3-hang-doi sysd-3-4-luu-tru sysd-3-5-dinh-danh sysd-3-6-lab sysd-4-1-yeu-cau-uoc-luong sysd-4-2-sinh-ma sysd-4-3-doc-nhanh sysd-4-4-thong-ke-chong-lam-dung sysd-4-5-lab sysd-5-1-thuat-toan sysd-5-2-redis-lua sysd-5-3-phan-tan sysd-5-4-dat-dau sysd-5-5-lab sysd-6-1-mo-hinh-feed sysd-6-2-luu-feed sysd-6-3-xep-hang sysd-6-4-thong-bao sysd-6-5-lab sysd-7-1-ket-noi sysd-7-2-thu-tu sysd-7-3-luu-tru sysd-7-4-presence-nhom sysd-7-5-lab sysd-8-1-so-cai sysd-8-2-luong-thanh-toan sysd-8-3-nhat-quan sysd-8-4-kiem-toan sysd-8-5-lab sysd-9-1-bai-toan sysd-9-2-chong-trung sysd-9-3-hang-cho sysd-9-4-thanh-toan-giu-cho sysd-9-5-lab"
+ },
+ "ux-ui-for-developers": {
+  "url": "https://media.cuongthai.com/files/ma-mau/ux-ui-for-developers-v1.zip",
+  "mb": 0.1,
+  "tep": 20,
+  "npm": false,
+  "bai": "1-audit-script-en.mjs 1-audit-script-vi.mjs 1-en.mjs 1-fitts-en.mjs 1-fitts-vi.mjs 1-nielsen-curve-en.mjs 1-nielsen-curve-vi.mjs 1-vi.mjs 2-en.mjs 2-hick-miller-en.mjs 2-hick-miller-vi.mjs 2-score-notes-en.mjs 2-score-notes-vi.mjs 2-session-log-en.mjs 2-session-log-vi.mjs 2-vi.mjs 3-audit-ui-en.mjs 3-audit-ui-vi.mjs test-log.json"
+ },
+ "van-hanh-he-thong-lon": {
+  "url": "https://media.cuongthai.com/files/ma-mau/van-hanh-he-thong-lon-v1.zip",
+  "mb": 0.3,
+  "tep": 83,
+  "npm": true,
+  "bai": "vhl-0-1-cai-lab vhl-0-2-labflow-van-hanh vhl-0-3-lab vhl-0-8-bat-dau-tai-day vhl-0-9-bat-dau-hoc-xong vhl-1-1-so-chin vhl-1-2-chon-sli vhl-1-3-ngan-sach vhl-1-4-phu-thuoc vhl-1-5-lab vhl-2-1-du-bao vhl-2-2-headroom vhl-2-3-autoscale vhl-2-4-chi-phi vhl-2-5-lab"
+ },
+ "web-security": {
+  "url": "https://media.cuongthai.com/files/ma-mau/web-security-v1.zip",
+  "mb": 0.4,
+  "tep": 199,
+  "npm": true,
+  "bai": "sec-0-1-phong-thi-nghiem sec-0-2-mo-hinh-de-doa sec-0-3-lab sec-1-5-lab sec-10-1-checklist sec-10-2-cong-cu sec-10-3-ra-soat sec-10-4-phong-van sec-10-5-lab sec-11-1-tim-lo sec-11-2-va sec-11-3-test sec-11-4-bao-cao sec-11-5-lab sec-2-3-sanitize sec-2-5-lab sec-3-1-idor sec-3-2-vai-tro sec-3-3-mass-assignment sec-3-4-test-quyen sec-3-5-lab sec-4-1-mat-khau sec-4-2-phien sec-4-3-jwt sec-4-5-lab sec-5-1-csrf sec-8-1-npm-audit sec-8-2-goi-doc sec-8-3-dependabot sec-8-4-it-phu-thuoc sec-9-1-log sec-9-2-phat-hien sec-9-3-ung-pho sec-9-4-sao-luu"
+ }
+}

@@ -578,42 +578,42 @@ if (process.argv[1] &amp;&amp; path.resolve(process.argv[1]) === fileURLToPath(i
   const auth = createAuthService({ pepper: 'labflow-env-pepper-v1' });
 
   console.log('=== 1. DANG KY HAI TAI KHOAN CUNG MAT KHAU ===');
-  const r1 = auth.register({ email: 'an@fpt.edu.vn', displayName: 'An', password: 'HocBaoMat@2026' });
-  const r2 = auth.register({ email: 'chi@fpt.edu.vn', displayName: 'Chi', password: 'HocBaoMat@2026' });
+  const r1 = auth.register({ email: 'an@demo.local', displayName: 'An', password: 'HocBaoMat@2026' });
+  const r2 = auth.register({ email: 'chi@demo.local', displayName: 'Chi', password: 'HocBaoMat@2026' });
   console.log('Register An:', r1.status, JSON.stringify(r1.body));
-  const hAn = auth.inspectHash('an@fpt.edu.vn');
-  const hChi = auth.inspectHash('chi@fpt.edu.vn');
+  const hAn = auth.inspectHash('an@demo.local');
+  const hChi = auth.inspectHash('chi@demo.local');
   console.log('Hash An :', hAn.slice(0, 48) + '...');
   console.log('Hash Chi:', hChi.slice(0, 48) + '...');
   console.log('Hai hash khac nhau hoan toan:', hAn !== hChi);
 
   console.log('&#92;n=== 2. CHONG TIMING ENUMERATION KHI USER KHONG TON TAI ===');
   const tExist0 = performance.now();
-  const wrongPw = auth.login({ email: 'an@fpt.edu.vn', password: 'SaiMatKhau@2026' });
+  const wrongPw = auth.login({ email: 'an@demo.local', password: 'SaiMatKhau@2026' });
   const tExist = performance.now() - tExist0;
 
   const tMissing0 = performance.now();
-  const missingUser = auth.login({ email: 'khongtontai@fpt.edu.vn', password: 'SaiMatKhau@2026' });
+  const missingUser = auth.login({ email: 'khongtontai@demo.local', password: 'SaiMatKhau@2026' });
   const tMissing = performance.now() - tMissing0;
 
   console.log(&#96;User co that (sai pass) : status=&#36;{wrongPw.status} | msg="&#36;{wrongPw.body.error}" | &#36;{tExist.toFixed(1)} ms&#96;);
   console.log(&#96;User khong ton tai      : status=&#36;{missingUser.status} | msg="&#36;{missingUser.body.error}" | &#36;{tMissing.toFixed(1)} ms&#96;);
 
   console.log('&#92;n=== 3. TU DONG NANG CAP CHI PHI (LAZY REHASH) KHI DANG NHAP ===');
-  auth.seedLegacyUser({ email: 'cuong.cu@fpt.edu.vn', displayName: 'Cuong Legacy', password: 'LegacyPass@2026' });
-  console.log('Truoc login:', auth.inspectHash('cuong.cu@fpt.edu.vn').split('$').slice(0, 3).join('$'));
-  const loginRes = auth.login({ email: 'cuong.cu@fpt.edu.vn', password: 'LegacyPass@2026' });
+  auth.seedLegacyUser({ email: 'khanh.cu@demo.local', displayName: 'Khanh Legacy', password: 'LegacyPass@2026' });
+  console.log('Truoc login:', auth.inspectHash('khanh.cu@demo.local').split('$').slice(0, 3).join('$'));
+  const loginRes = auth.login({ email: 'khanh.cu@demo.local', password: 'LegacyPass@2026' });
   console.log('Ket qua login:', loginRes.status, 'rehashed=' + loginRes.body.rehashed);
-  console.log('Sau login  :', auth.inspectHash('cuong.cu@fpt.edu.vn').split('$').slice(0, 3).join('$'));
+  console.log('Sau login  :', auth.inspectHash('khanh.cu@demo.local').split('$').slice(0, 3).join('$'));
 
   console.log('&#92;n=== 4. PEPPER: CO DUMP DB NHUNG THIEU BIEN MOI TRUONG PEPPER ===');
-  const leakedHash = auth.inspectHash('an@fpt.edu.vn');
+  const leakedHash = auth.inspectHash('an@demo.local');
   console.log('Verify KHONG co pepper :', verifyPassword('HocBaoMat@2026', leakedHash, ''));
   console.log('Verify DUNG pepper     :', verifyPassword('HocBaoMat@2026', leakedHash, 'labflow-env-pepper-v1'));
 }</code></pre>
 
 <div class="out">=== 1. DANG KY HAI TAI KHOAN CUNG MAT KHAU ===
-Register An: 201 {"id":1,"email":"an@fpt.edu.vn","displayName":"An"}
+Register An: 201 {"id":1,"email":"an@demo.local","displayName":"An"}
 Hash An : $scrypt$n=32768,r=8,p=1$uxnvuIY/5+mUe+FlR3FB/A==...
 Hash Chi: $scrypt$n=32768,r=8,p=1$fGoKSw021dQz7sFbsKWqiQ==...
 Hai hash khac nhau hoan toan: true
@@ -794,11 +794,11 @@ import { createAuthService } from './03-luu-va-xac-thuc-chuan-va-rehash.mjs';
 
 test('1. Hai tai khoan dung chung mat khau phai tao hai hash khac nhau va khong luu plaintext', () =&gt; {
   const auth = createAuthService();
-  auth.register({ email: 'sv1@fpt.edu.vn', displayName: 'SV1', password: 'SameSecret@2026' });
-  auth.register({ email: 'sv2@fpt.edu.vn', displayName: 'SV2', password: 'SameSecret@2026' });
+  auth.register({ email: 'sv1@demo.local', displayName: 'SV1', password: 'SameSecret@2026' });
+  auth.register({ email: 'sv2@demo.local', displayName: 'SV2', password: 'SameSecret@2026' });
 
-  const h1 = auth.inspectHash('sv1@fpt.edu.vn');
-  const h2 = auth.inspectHash('sv2@fpt.edu.vn');
+  const h1 = auth.inspectHash('sv1@demo.local');
+  const h2 = auth.inspectHash('sv2@demo.local');
 
   assert.ok(h1.startsWith('$scrypt$n=32768,r=8,p=1$'));
   assert.notEqual(h1, h2);
@@ -807,11 +807,11 @@ test('1. Hai tai khoan dung chung mat khau phai tao hai hash khac nhau va khong 
 
 test('2. Dang nhap dung tra 200, sai mat khau hoac sai email tra 401 cung thong bao', () =&gt; {
   const auth = createAuthService();
-  auth.register({ email: 'an@fpt.edu.vn', displayName: 'An', password: 'ValidPass@2026!' });
+  auth.register({ email: 'an@demo.local', displayName: 'An', password: 'ValidPass@2026!' });
 
-  const ok = auth.login({ email: 'an@fpt.edu.vn', password: 'ValidPass@2026!' });
-  const badPw = auth.login({ email: 'an@fpt.edu.vn', password: 'WrongPass@2026!' });
-  const badEmail = auth.login({ email: 'nobody@fpt.edu.vn', password: 'WrongPass@2026!' });
+  const ok = auth.login({ email: 'an@demo.local', password: 'ValidPass@2026!' });
+  const badPw = auth.login({ email: 'an@demo.local', password: 'WrongPass@2026!' });
+  const badEmail = auth.login({ email: 'nobody@demo.local', password: 'WrongPass@2026!' });
 
   assert.equal(ok.status, 200);
   assert.equal(badPw.status, 401);
@@ -821,8 +821,8 @@ test('2. Dang nhap dung tra 200, sai mat khau hoac sai email tra 401 cung thong 
 
 test('3. Response dang ky va dang nhap khong duoc ro ri truong password_hash', () =&gt; {
   const auth = createAuthService();
-  const reg = auth.register({ email: 'binh@fpt.edu.vn', displayName: 'Binh', password: 'BinhSecret@2026' });
-  const log = auth.login({ email: 'binh@fpt.edu.vn', password: 'BinhSecret@2026' });
+  const reg = auth.register({ email: 'binh@demo.local', displayName: 'Binh', password: 'BinhSecret@2026' });
+  const log = auth.login({ email: 'binh@demo.local', password: 'BinhSecret@2026' });
 
   assert.equal('password_hash' in reg.body, false);
   assert.equal('passwordHash' in reg.body, false);
@@ -833,11 +833,11 @@ test('3. Response dang ky va dang nhap khong duoc ro ri truong password_hash', (
 test('4. Chan mat khau qua 128 byte de chong Password Length DoS', () =&gt; {
   const auth = createAuthService();
   const hugePassword = 'A'.repeat(5000);
-  const reg = auth.register({ email: 'dos@fpt.edu.vn', displayName: 'DoS', password: hugePassword });
+  const reg = auth.register({ email: 'dos@demo.local', displayName: 'DoS', password: hugePassword });
   assert.equal(reg.status, 400);
 
   const t0 = performance.now();
-  const log = auth.login({ email: 'dos@fpt.edu.vn', password: hugePassword });
+  const log = auth.login({ email: 'dos@demo.local', password: hugePassword });
   const elapsedMs = performance.now() - t0;
   assert.equal(log.status, 401);
   assert.ok(elapsedMs &lt; 20, &#96;Qua lau khi chan mat khau qua dai: &#36;{elapsedMs.toFixed(1)} ms&#96;);
@@ -845,15 +845,15 @@ test('4. Chan mat khau qua 128 byte de chong Password Length DoS', () =&gt; {
 
 test('5. Tai khoan cost thap (n=16384) tu dong nang len n=32768 sau lan dang nhap dung', () =&gt; {
   const auth = createAuthService();
-  auth.seedLegacyUser({ email: 'legacy@fpt.edu.vn', displayName: 'Old', password: 'OldAccount@2026' });
-  assert.ok(auth.inspectHash('legacy@fpt.edu.vn').startsWith('$scrypt$n=16384,'));
+  auth.seedLegacyUser({ email: 'legacy@demo.local', displayName: 'Old', password: 'OldAccount@2026' });
+  assert.ok(auth.inspectHash('legacy@demo.local').startsWith('$scrypt$n=16384,'));
 
-  const res1 = auth.login({ email: 'legacy@fpt.edu.vn', password: 'OldAccount@2026' });
+  const res1 = auth.login({ email: 'legacy@demo.local', password: 'OldAccount@2026' });
   assert.equal(res1.status, 200);
   assert.equal(res1.body.rehashed, true);
-  assert.ok(auth.inspectHash('legacy@fpt.edu.vn').startsWith('$scrypt$n=32768,'));
+  assert.ok(auth.inspectHash('legacy@demo.local').startsWith('$scrypt$n=32768,'));
 
-  const res2 = auth.login({ email: 'legacy@fpt.edu.vn', password: 'OldAccount@2026' });
+  const res2 = auth.login({ email: 'legacy@demo.local', password: 'OldAccount@2026' });
   assert.equal(res2.status, 200);
   assert.equal(res2.body.rehashed, false);
 });
@@ -861,7 +861,7 @@ test('5. Tai khoan cost thap (n=16384) tu dong nang len n=32768 sau lan dang nha
 test('6. User khong ton tai van chay dummy hash verify (khong tra ve tuc thi &lt; 10 ms)', () =&gt; {
   const auth = createAuthService();
   const t0 = performance.now();
-  const res = auth.login({ email: 'ghost@fpt.edu.vn', password: 'SomePassword@2026' });
+  const res = auth.login({ email: 'ghost@demo.local', password: 'SomePassword@2026' });
   const elapsedMs = performance.now() - t0;
 
   assert.equal(res.status, 401);
@@ -1576,42 +1576,42 @@ if (process.argv[1] &amp;&amp; path.resolve(process.argv[1]) === fileURLToPath(i
   const auth = createAuthService({ pepper: 'labflow-env-pepper-v1' });
 
   console.log('=== 1. DANG KY HAI TAI KHOAN CUNG MAT KHAU ===');
-  const r1 = auth.register({ email: 'an@fpt.edu.vn', displayName: 'An', password: 'HocBaoMat@2026' });
-  const r2 = auth.register({ email: 'chi@fpt.edu.vn', displayName: 'Chi', password: 'HocBaoMat@2026' });
+  const r1 = auth.register({ email: 'an@demo.local', displayName: 'An', password: 'HocBaoMat@2026' });
+  const r2 = auth.register({ email: 'chi@demo.local', displayName: 'Chi', password: 'HocBaoMat@2026' });
   console.log('Register An:', r1.status, JSON.stringify(r1.body));
-  const hAn = auth.inspectHash('an@fpt.edu.vn');
-  const hChi = auth.inspectHash('chi@fpt.edu.vn');
+  const hAn = auth.inspectHash('an@demo.local');
+  const hChi = auth.inspectHash('chi@demo.local');
   console.log('Hash An :', hAn.slice(0, 48) + '...');
   console.log('Hash Chi:', hChi.slice(0, 48) + '...');
   console.log('Hai hash khac nhau hoan toan:', hAn !== hChi);
 
   console.log('&#92;n=== 2. CHONG TIMING ENUMERATION KHI USER KHONG TON TAI ===');
   const tExist0 = performance.now();
-  const wrongPw = auth.login({ email: 'an@fpt.edu.vn', password: 'SaiMatKhau@2026' });
+  const wrongPw = auth.login({ email: 'an@demo.local', password: 'SaiMatKhau@2026' });
   const tExist = performance.now() - tExist0;
 
   const tMissing0 = performance.now();
-  const missingUser = auth.login({ email: 'khongtontai@fpt.edu.vn', password: 'SaiMatKhau@2026' });
+  const missingUser = auth.login({ email: 'khongtontai@demo.local', password: 'SaiMatKhau@2026' });
   const tMissing = performance.now() - tMissing0;
 
   console.log(&#96;User co that (sai pass) : status=&#36;{wrongPw.status} | msg="&#36;{wrongPw.body.error}" | &#36;{tExist.toFixed(1)} ms&#96;);
   console.log(&#96;User khong ton tai      : status=&#36;{missingUser.status} | msg="&#36;{missingUser.body.error}" | &#36;{tMissing.toFixed(1)} ms&#96;);
 
   console.log('&#92;n=== 3. TU DONG NANG CAP CHI PHI (LAZY REHASH) KHI DANG NHAP ===');
-  auth.seedLegacyUser({ email: 'cuong.cu@fpt.edu.vn', displayName: 'Cuong Legacy', password: 'LegacyPass@2026' });
-  console.log('Truoc login:', auth.inspectHash('cuong.cu@fpt.edu.vn').split('$').slice(0, 3).join('$'));
-  const loginRes = auth.login({ email: 'cuong.cu@fpt.edu.vn', password: 'LegacyPass@2026' });
+  auth.seedLegacyUser({ email: 'khanh.cu@demo.local', displayName: 'Khanh Legacy', password: 'LegacyPass@2026' });
+  console.log('Truoc login:', auth.inspectHash('khanh.cu@demo.local').split('$').slice(0, 3).join('$'));
+  const loginRes = auth.login({ email: 'khanh.cu@demo.local', password: 'LegacyPass@2026' });
   console.log('Ket qua login:', loginRes.status, 'rehashed=' + loginRes.body.rehashed);
-  console.log('Sau login  :', auth.inspectHash('cuong.cu@fpt.edu.vn').split('$').slice(0, 3).join('$'));
+  console.log('Sau login  :', auth.inspectHash('khanh.cu@demo.local').split('$').slice(0, 3).join('$'));
 
   console.log('&#92;n=== 4. PEPPER: CO DUMP DB NHUNG THIEU BIEN MOI TRUONG PEPPER ===');
-  const leakedHash = auth.inspectHash('an@fpt.edu.vn');
+  const leakedHash = auth.inspectHash('an@demo.local');
   console.log('Verify KHONG co pepper :', verifyPassword('HocBaoMat@2026', leakedHash, ''));
   console.log('Verify DUNG pepper     :', verifyPassword('HocBaoMat@2026', leakedHash, 'labflow-env-pepper-v1'));
 }</code></pre>
 
 <div class="out">=== 1. DANG KY HAI TAI KHOAN CUNG MAT KHAU ===
-Register An: 201 {"id":1,"email":"an@fpt.edu.vn","displayName":"An"}
+Register An: 201 {"id":1,"email":"an@demo.local","displayName":"An"}
 Hash An : $scrypt$n=32768,r=8,p=1$uxnvuIY/5+mUe+FlR3FB/A==...
 Hash Chi: $scrypt$n=32768,r=8,p=1$fGoKSw021dQz7sFbsKWqiQ==...
 Hai hash khac nhau hoan toan: true
@@ -1792,11 +1792,11 @@ import { createAuthService } from './03-luu-va-xac-thuc-chuan-va-rehash.mjs';
 
 test('1. Hai tai khoan dung chung mat khau phai tao hai hash khac nhau va khong luu plaintext', () =&gt; {
   const auth = createAuthService();
-  auth.register({ email: 'sv1@fpt.edu.vn', displayName: 'SV1', password: 'SameSecret@2026' });
-  auth.register({ email: 'sv2@fpt.edu.vn', displayName: 'SV2', password: 'SameSecret@2026' });
+  auth.register({ email: 'sv1@demo.local', displayName: 'SV1', password: 'SameSecret@2026' });
+  auth.register({ email: 'sv2@demo.local', displayName: 'SV2', password: 'SameSecret@2026' });
 
-  const h1 = auth.inspectHash('sv1@fpt.edu.vn');
-  const h2 = auth.inspectHash('sv2@fpt.edu.vn');
+  const h1 = auth.inspectHash('sv1@demo.local');
+  const h2 = auth.inspectHash('sv2@demo.local');
 
   assert.ok(h1.startsWith('$scrypt$n=32768,r=8,p=1$'));
   assert.notEqual(h1, h2);
@@ -1805,11 +1805,11 @@ test('1. Hai tai khoan dung chung mat khau phai tao hai hash khac nhau va khong 
 
 test('2. Dang nhap dung tra 200, sai mat khau hoac sai email tra 401 cung thong bao', () =&gt; {
   const auth = createAuthService();
-  auth.register({ email: 'an@fpt.edu.vn', displayName: 'An', password: 'ValidPass@2026!' });
+  auth.register({ email: 'an@demo.local', displayName: 'An', password: 'ValidPass@2026!' });
 
-  const ok = auth.login({ email: 'an@fpt.edu.vn', password: 'ValidPass@2026!' });
-  const badPw = auth.login({ email: 'an@fpt.edu.vn', password: 'WrongPass@2026!' });
-  const badEmail = auth.login({ email: 'nobody@fpt.edu.vn', password: 'WrongPass@2026!' });
+  const ok = auth.login({ email: 'an@demo.local', password: 'ValidPass@2026!' });
+  const badPw = auth.login({ email: 'an@demo.local', password: 'WrongPass@2026!' });
+  const badEmail = auth.login({ email: 'nobody@demo.local', password: 'WrongPass@2026!' });
 
   assert.equal(ok.status, 200);
   assert.equal(badPw.status, 401);
@@ -1819,8 +1819,8 @@ test('2. Dang nhap dung tra 200, sai mat khau hoac sai email tra 401 cung thong 
 
 test('3. Response dang ky va dang nhap khong duoc ro ri truong password_hash', () =&gt; {
   const auth = createAuthService();
-  const reg = auth.register({ email: 'binh@fpt.edu.vn', displayName: 'Binh', password: 'BinhSecret@2026' });
-  const log = auth.login({ email: 'binh@fpt.edu.vn', password: 'BinhSecret@2026' });
+  const reg = auth.register({ email: 'binh@demo.local', displayName: 'Binh', password: 'BinhSecret@2026' });
+  const log = auth.login({ email: 'binh@demo.local', password: 'BinhSecret@2026' });
 
   assert.equal('password_hash' in reg.body, false);
   assert.equal('passwordHash' in reg.body, false);
@@ -1831,11 +1831,11 @@ test('3. Response dang ky va dang nhap khong duoc ro ri truong password_hash', (
 test('4. Chan mat khau qua 128 byte de chong Password Length DoS', () =&gt; {
   const auth = createAuthService();
   const hugePassword = 'A'.repeat(5000);
-  const reg = auth.register({ email: 'dos@fpt.edu.vn', displayName: 'DoS', password: hugePassword });
+  const reg = auth.register({ email: 'dos@demo.local', displayName: 'DoS', password: hugePassword });
   assert.equal(reg.status, 400);
 
   const t0 = performance.now();
-  const log = auth.login({ email: 'dos@fpt.edu.vn', password: hugePassword });
+  const log = auth.login({ email: 'dos@demo.local', password: hugePassword });
   const elapsedMs = performance.now() - t0;
   assert.equal(log.status, 401);
   assert.ok(elapsedMs &lt; 20, &#96;Qua lau khi chan mat khau qua dai: &#36;{elapsedMs.toFixed(1)} ms&#96;);
@@ -1843,15 +1843,15 @@ test('4. Chan mat khau qua 128 byte de chong Password Length DoS', () =&gt; {
 
 test('5. Tai khoan cost thap (n=16384) tu dong nang len n=32768 sau lan dang nhap dung', () =&gt; {
   const auth = createAuthService();
-  auth.seedLegacyUser({ email: 'legacy@fpt.edu.vn', displayName: 'Old', password: 'OldAccount@2026' });
-  assert.ok(auth.inspectHash('legacy@fpt.edu.vn').startsWith('$scrypt$n=16384,'));
+  auth.seedLegacyUser({ email: 'legacy@demo.local', displayName: 'Old', password: 'OldAccount@2026' });
+  assert.ok(auth.inspectHash('legacy@demo.local').startsWith('$scrypt$n=16384,'));
 
-  const res1 = auth.login({ email: 'legacy@fpt.edu.vn', password: 'OldAccount@2026' });
+  const res1 = auth.login({ email: 'legacy@demo.local', password: 'OldAccount@2026' });
   assert.equal(res1.status, 200);
   assert.equal(res1.body.rehashed, true);
-  assert.ok(auth.inspectHash('legacy@fpt.edu.vn').startsWith('$scrypt$n=32768,'));
+  assert.ok(auth.inspectHash('legacy@demo.local').startsWith('$scrypt$n=32768,'));
 
-  const res2 = auth.login({ email: 'legacy@fpt.edu.vn', password: 'OldAccount@2026' });
+  const res2 = auth.login({ email: 'legacy@demo.local', password: 'OldAccount@2026' });
   assert.equal(res2.status, 200);
   assert.equal(res2.body.rehashed, false);
 });
@@ -1859,7 +1859,7 @@ test('5. Tai khoan cost thap (n=16384) tu dong nang len n=32768 sau lan dang nha
 test('6. User khong ton tai van chay dummy hash verify (khong tra ve tuc thi &lt; 10 ms)', () =&gt; {
   const auth = createAuthService();
   const t0 = performance.now();
-  const res = auth.login({ email: 'ghost@fpt.edu.vn', password: 'SomePassword@2026' });
+  const res = auth.login({ email: 'ghost@demo.local', password: 'SomePassword@2026' });
   const elapsedMs = performance.now() - t0;
 
   assert.equal(res.status, 401);

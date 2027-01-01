@@ -166,11 +166,11 @@ function code(kind,[file,raw,focus,note],keepDelimiters){
     snippet(raw,focus,x,312,w,360,kind,keepDelimiters)+
     line(150,691,1770,691,'#476682',3)+label(960,743,note,1580,'#ffd09e',42);
 }
-function delta([before,after,a,b]){
+function delta([before,after,a,b,first='Before',second='After']){
   return map([before,after],(raw,i)=>{
     const y=221+301*i;
     return rect(94,y,1732,265,i?soft:ink)+rect(94,y,235,265,i?G:R)+
-      label(211,y+130,i?'After':'Before',215,W,43)+snippet(raw,i?b:a,341,y+10,1470,245,i?'response':'editor');
+      label(211,y+130,i?second:first,215,W,43)+snippet(raw,i?b:a,341,y+10,1470,245,i?'response':'editor');
   });
 }
 // A decision is tied to a specific observation, with the alternative below it.
@@ -218,7 +218,22 @@ function layers([first,second,visible,heading='Saved image layers']){
     label(1451,384,'Container view',501,B,46)+line(1216,455,1688,455,L)+
     label(1451,563,visible,485,K,46,3);
 }
-const draw={layers,clickView,verdict,review,ledger,screen,records,tree,delta,answer,timeline,gate,matrix,fork,check,compare,quiz,interview,evidence,batch};
+function worksheet([name,...rows]){
+  return frame(130,217,1660,578)+rect(133,220,1654,95,ink)+
+    text(198,266,name,1450,45,W)+map(rows,(item,i)=>{
+      const [key,value]=item.split('|'),y=398+i*147;
+      return text(190,y,key,520,44,B)+rect(744,y-55,981,110,i===rows.length-1?nen(O):soft)+
+        text(790,y,value,884,42,i===rows.length-1?O:K);
+    });
+}
+function trail([a,b,c,d,...steps]){
+  return line(234,495,1670,495,L,18)+map([a,b,c,d],(s,i)=>{
+    const x=303+i*438,m=i===3?O:B;
+    return ring(x,495,26,m,nen(m))+line(x,521,x,584,m,4)+
+      label(x,380,s,393,m,48,3)+label(x,650,steps[i]??['Source','Boundary','Decision','Evidence'][i],370,K,40);
+  });
+}
+const draw={trail,worksheet,layers,clickView,verdict,review,ledger,screen,records,tree,delta,answer,timeline,gate,matrix,fork,check,compare,quiz,interview,evidence,batch};
 const hide='<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
 export function lesson(key,title,pages){
   const [,chapter,n]=key.match(/^sec-(\d\d)-(\d+)$/),bai=Number(chapter)+'.'+n;
@@ -232,7 +247,7 @@ export function lesson(key,title,pages){
   const inside=lamBo({khoa:course,duong:'courses/web-security',chuong:name,bai,chang:[['book-open'],['list'],['flag']]},items);
   const slides=[cover,...inside].map((s,i)=>{
     const footer=text(46,1044,'cuongthai.com/courses/web-security',688,36,'#ffe9d6')+
-      label(905,1044,course,303,W,36,1)+label(chapter==='06'?1424:1435,1044,name,chapter==='06'?768:706,W,36,1)+T(1856,1057,i+1,{c:39,m:W});
+      label(905,1044,course,303,W,36,1)+label(['06','09'].includes(chapter)?1424:1435,1044,name,['06','09'].includes(chapter)?768:706,W,36,1)+T(1856,1057,i+1,{c:39,m:W});
     const body=(i?hide:'')+s.body.replace(/(<rect y="1008"[^>]+\/>).*?<\/svg>/s,'$1'+footer+'</svg>')
       .replace('Java Core · Lesson',course+' · Lesson').replace('font-size="25"','font-size="36"')
       .replace('font-size="30" font-weight="800"','font-size="36" font-weight="800"');

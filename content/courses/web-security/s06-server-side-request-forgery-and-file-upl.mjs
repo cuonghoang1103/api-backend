@@ -1991,11 +1991,11 @@ export function buildSafeDownloadHeaders(contentType, displayName) {
 <div class="out">=== DEMO 3: PIPELINE UPLOAD CHUAN PRODUCTION (2 PASS + 6 BLOCK) ===
 
 [PASS 1] Avatar PNG hop le (ten file doc bi doi thanh UUID):
-  status=201 | key=uploads/sv_cuong/80301c98-50e2-42de-adc6-f91d8cc4aad9.png
+  status=201 | key=uploads/sv_khanh/80301c98-50e2-42de-adc6-f91d8cc4aad9.png
   headers={"Content-Type":"image/png","X-Content-Type-Options":"nosniff","Content-Disposition":"attachment; filename=&#92;"my-avatar.png&#92;"","Content-Security-Policy":"default-src 'none'; sandbox"}
 
 [PASS 2 — HA CAP AN TOAN] Presigned URL voi diagram.svg (image/svg+xml):
-  signedContentType=application/octet-stream | key=uploads/sv_cuong/c068ed7e-7610-41ad-a9e0-9ae98a85a559.bin
+  signedContentType=application/octet-stream | key=uploads/sv_khanh/c068ed7e-7610-41ad-a9e0-9ae98a85a559.bin
   downloadHeaders={"Content-Type":"application/octet-stream","X-Content-Type-Options":"nosniff","Content-Disposition":"attachment; filename=&#92;"diagram.svg&#92;"","Content-Security-Policy":"default-src 'none'; sandbox"}
 
 [BLOCK 1] HTML doi lot PNG: {"status":415,"code":"UNKNOWN_FILE_SIGNATURE"}
@@ -2005,7 +2005,7 @@ export function buildSafeDownloadHeaders(contentType, displayName) {
 [BLOCK 5] IDOR tren /complete (key cua nguoi khac): {"status":403,"code":"KEY_NOT_OWNED"}
 [BLOCK 6] Object qua 10 MB tren R2: {"status":413,"code":"OBJECT_TOO_LARGE_DELETED","deletedFromBucket":true} | con trong bucket? false</div>
 
-<p>Read every line of that output — that is defense in depth working in harmony! Even when <code>[PASS 1]</code> receives the hostile filename <code>../../evil/my-avatar.png</code>, the key on R2 is a pure UUID (<code>uploads/sv_cuong/80301c98-50e2-42de-adc6-f91d8cc4aad9.png</code>) and the download header only exposes the safe basename <code>my-avatar.png</code>. In <code>[PASS 2]</code>, a teammate uploading <code>diagram.svg</code> to a work-issue attachment endpoint is not broken — it still uploads and downloads cleanly — yet its signed <code>Content-Type</code> is downgraded to <code>application/octet-stream</code> with <code>.bin</code> key extension so no browser will ever execute it as XSS. And in <code>[BLOCK 5]</code> &amp; <code>[BLOCK 6]</code>, key hijacking returns <code>403 KEY_NOT_OWNED</code> while oversized R2 objects are deleted immediately (<code>con trong bucket? false</code>).</p>
+<p>Read every line of that output — that is defense in depth working in harmony! Even when <code>[PASS 1]</code> receives the hostile filename <code>../../evil/my-avatar.png</code>, the key on R2 is a pure UUID (<code>uploads/sv_khanh/80301c98-50e2-42de-adc6-f91d8cc4aad9.png</code>) and the download header only exposes the safe basename <code>my-avatar.png</code>. In <code>[PASS 2]</code>, a teammate uploading <code>diagram.svg</code> to a work-issue attachment endpoint is not broken — it still uploads and downloads cleanly — yet its signed <code>Content-Type</code> is downgraded to <code>application/octet-stream</code> with <code>.bin</code> key extension so no browser will ever execute it as XSS. And in <code>[BLOCK 5]</code> &amp; <code>[BLOCK 6]</code>, key hijacking returns <code>403 KEY_NOT_OWNED</code> while oversized R2 objects are deleted immediately (<code>con trong bucket? false</code>).</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — hardening your main Multer upload route while leaving a "side door" unguarded.</strong> Teams often write clean magic-byte + Sharp validation for <code>POST /api/avatar</code>, write a comment saying <em>"// active files rejected on every upload path"</em>, and then six months later another feature adds a Presigned URL endpoint or an "Import from URL" feature that skips the shared gate. Comments do not enforce security — grep your codebase for every <code>multer</code>, <code>getSignedUrl</code>, <code>PutObjectCommand</code>, and <code>fetch</code> call, and route ALL of them through one central <code>uploadPolicy</code> module.</p></div>
 
@@ -2736,11 +2736,11 @@ export function buildSafeDownloadHeaders(contentType, displayName) {
 <div class="out">=== DEMO 3: PIPELINE UPLOAD CHUAN PRODUCTION (2 PASS + 6 BLOCK) ===
 
 [PASS 1] Avatar PNG hop le (ten file doc bi doi thanh UUID):
-  status=201 | key=uploads/sv_cuong/80301c98-50e2-42de-adc6-f91d8cc4aad9.png
+  status=201 | key=uploads/sv_khanh/80301c98-50e2-42de-adc6-f91d8cc4aad9.png
   headers={"Content-Type":"image/png","X-Content-Type-Options":"nosniff","Content-Disposition":"attachment; filename=&#92;"my-avatar.png&#92;"","Content-Security-Policy":"default-src 'none'; sandbox"}
 
 [PASS 2 — HA CAP AN TOAN] Presigned URL voi diagram.svg (image/svg+xml):
-  signedContentType=application/octet-stream | key=uploads/sv_cuong/c068ed7e-7610-41ad-a9e0-9ae98a85a559.bin
+  signedContentType=application/octet-stream | key=uploads/sv_khanh/c068ed7e-7610-41ad-a9e0-9ae98a85a559.bin
   downloadHeaders={"Content-Type":"application/octet-stream","X-Content-Type-Options":"nosniff","Content-Disposition":"attachment; filename=&#92;"diagram.svg&#92;"","Content-Security-Policy":"default-src 'none'; sandbox"}
 
 [BLOCK 1] HTML doi lot PNG: {"status":415,"code":"UNKNOWN_FILE_SIGNATURE"}
@@ -2750,7 +2750,7 @@ export function buildSafeDownloadHeaders(contentType, displayName) {
 [BLOCK 5] IDOR tren /complete (key cua nguoi khac): {"status":403,"code":"KEY_NOT_OWNED"}
 [BLOCK 6] Object qua 10 MB tren R2: {"status":413,"code":"OBJECT_TOO_LARGE_DELETED","deletedFromBucket":true} | con trong bucket? false</div>
 
-<p>Đọc kỹ từng dòng output đó — đó chính là phòng thủ nhiều lớp (defense in depth) phối hợp ăn khớp! Ngay cả khi <code>[PASS 1]</code> nhận tên tệp mang ý đồ xấu <code>../../evil/my-avatar.png</code>, khoá lưu trên R2 vẫn là UUID sạch bóng (<code>uploads/sv_cuong/80301c98-50e2-42de-adc6-f91d8cc4aad9.png</code>), còn header tải về chỉ giữ phần tên cơ sở an toàn <code>my-avatar.png</code>. Ở <code>[PASS 2]</code>, đồng đội tải <code>diagram.svg</code> lên mục đính kèm công việc không bị báo lỗi khó chịu — tệp vẫn tải lên và tải về ngon lành — nhưng <code>Content-Type</code> đã ký bị hạ xuống <code>application/octet-stream</code> kèm đuôi khoá <code>.bin</code> để không trình duyệt nào chạy nó thành XSS được. Còn ở <code>[BLOCK 5]</code> và <code>[BLOCK 6]</code>, hành vi cướp key bị chặn bằng <code>403 KEY_NOT_OWNED</code> và object quá cỡ trên R2 bị xoá sạch ngay tức khắc (<code>con trong bucket? false</code>).</p>
+<p>Đọc kỹ từng dòng output đó — đó chính là phòng thủ nhiều lớp (defense in depth) phối hợp ăn khớp! Ngay cả khi <code>[PASS 1]</code> nhận tên tệp mang ý đồ xấu <code>../../evil/my-avatar.png</code>, khoá lưu trên R2 vẫn là UUID sạch bóng (<code>uploads/sv_khanh/80301c98-50e2-42de-adc6-f91d8cc4aad9.png</code>), còn header tải về chỉ giữ phần tên cơ sở an toàn <code>my-avatar.png</code>. Ở <code>[PASS 2]</code>, đồng đội tải <code>diagram.svg</code> lên mục đính kèm công việc không bị báo lỗi khó chịu — tệp vẫn tải lên và tải về ngon lành — nhưng <code>Content-Type</code> đã ký bị hạ xuống <code>application/octet-stream</code> kèm đuôi khoá <code>.bin</code> để không trình duyệt nào chạy nó thành XSS được. Còn ở <code>[BLOCK 5]</code> và <code>[BLOCK 6]</code>, hành vi cướp key bị chặn bằng <code>403 KEY_NOT_OWNED</code> và object quá cỡ trên R2 bị xoá sạch ngay tức khắc (<code>con trong bucket? false</code>).</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — khoá rất kỹ tuyến upload Multer chính nhưng lại để hở "cửa ngách".</strong> Nhiều đội ngũ viết kiểm tra magic bytes + Sharp cực kỳ cẩn thận cho tuyến <code>POST /api/avatar</code>, viết dòng chú thích <em>"// đã chặn tệp độc trên mọi đường tải lên"</em>, rồi sáu tháng sau một tính năng mới thêm tuyến Presigned URL hoặc "Nhập ảnh từ URL" mà quên gọi hàm kiểm chung. Dòng chú thích không có tác dụng chặn hacker — hãy <code>grep</code> toàn bộ dự án mọi chỗ gọi <code>multer</code>, <code>getSignedUrl</code>, <code>PutObjectCommand</code> và <code>fetch</code>, rồi ép TẤT CẢ đi qua duy nhất một module <code>uploadPolicy</code> dùng chung.</p></div>
 
@@ -3102,7 +3102,7 @@ test('6. Chan IDOR tren /complete khi nguoi goi truyen key R2 cua nguoi khac (40
 <div class="callout warn"><strong>Ethical boundary first:</strong> every XML attack, YAML tag payload, deserialisation gadget, and Prototype Pollution demo in this lesson runs strictly inside local Node.js scripts (using disposable temp files in <code>os.tmpdir()</code>) or on <code>127.0.0.1</code> on your own machine. Never send XXE probes, XML bombs, YAML gadgets, or <code>__proto__</code> payloads to any university portal, classmate's VPS, or production API without explicit written permission.</div>
 
 <h3>1. Why merely "reading data" can lose your entire server (from zero)</h3>
-<p>Start with an everyday picture. Imagine you manage a modern automated warehouse. Every morning, customers mail in a simple paper packing slip listing what they want: <em>"Room B301, owner Cuong"</em>. You hire a smart warehouse robot to scan each slip and type the fields into your database. The problem is that the robot's factory settings also obey <em>special macro commands</em> printed on the slip — commands you never knew were turned on.</p>
+<p>Start with an everyday picture. Imagine you manage a modern automated warehouse. Every morning, customers mail in a simple paper packing slip listing what they want: <em>"Room B301, owner Khanh"</em>. You hire a smart warehouse robot to scan each slip and type the fields into your database. The problem is that the robot's factory settings also obey <em>special macro commands</em> printed on the slip — commands you never knew were turned on.</p>
 <p>One day, an outsider mails in a packing slip that looks ordinary on the outside, except one hidden line tells the robot: <em>"Before filling in the owner's name, walk into the manager's locked safe, photocopy the master password sheet, and staple it onto the receipt you mail back to me."</em> Another slip tells the robot: <em>"Assemble a working chainsaw from spare parts in the storage room and turn it on."</em> A third slip tells the robot: <em>"Walk over to the master rulebook hanging on the warehouse wall and write 'Everyone is a Manager' at the bottom."</em></p>
 <p>You thought you were only <strong>reading text</strong>. In reality, your parser crossed the line between <strong>data</strong> and <strong>executable instructions</strong>.</p>
 
@@ -3219,7 +3219,7 @@ export function parseXmlSafe(xml) {
 
 [UNSAFE] 1) Normal XML booking
   room=B301
-  owner=Cuong &amp;amp; Team
+  owner=Khanh &amp;amp; Team
 
 [UNSAFE] 2) XXE Attack — Local File Read (file://)
   room=B301
@@ -3236,7 +3236,7 @@ export function parseXmlSafe(xml) {
 === PHASE B: HARDENED XML PARSER (DTD &amp; ENTITY DISABLED) ===
 
 [SAFE] 1) Normal XML booking
-  PASS -&gt; room=B301 | owner=Cuong &amp; Team
+  PASS -&gt; room=B301 | owner=Khanh &amp; Team
 
 [SAFE] 2) XXE Attack — Local File Read (file://)
   BLOCKED -&gt; ERR_XML_DTD_FORBIDDEN: DOCTYPE and ENTITY declarations are disabled
@@ -3249,7 +3249,7 @@ export function parseXmlSafe(xml) {
 
 <p>Read two details in the output carefully:</p>
 <ul>
-  <li><strong>On Payload #1 (<code>[UNSAFE] 1)</code>):</strong> notice <code>owner=Cuong &amp;amp; Team</code> does not decode <code>&amp;amp;</code> into <code>&amp;</code> — the simplified vulnerable demo parser does not decode XML's five standard entities; that is purely a detail of the simulation, whereas <code>parseXmlSafe()</code> decodes standard entities into <code>Cuong &amp; Team</code>.</li>
+  <li><strong>On Payload #1 (<code>[UNSAFE] 1)</code>):</strong> notice <code>owner=Khanh &amp;amp; Team</code> does not decode <code>&amp;amp;</code> into <code>&amp;</code> — the simplified vulnerable demo parser does not decode XML's five standard entities; that is purely a detail of the simulation, whereas <code>parseXmlSafe()</code> decodes standard entities into <code>Khanh &amp; Team</code>.</li>
   <li><strong>On Payload #4 (XML Bomb):</strong> just <strong>381 bytes</strong> of XML with <strong>five nested levels ×8</strong> (expanding <code>e0</code> 32,768 times) blew up to <strong>524,362 bytes</strong>, where the demo stopped right after crossing its built-in <code>204,800</code>-byte safety cap. Remember that <strong>524,362 bytes is only this demo's safety ceiling</strong>, not the true size a classic 9–10-level ×10 Billion Laughs payload reaches in RAM (billions of characters / gigabytes).</li>
 </ul>
 
@@ -3323,7 +3323,7 @@ export function deserializeSafeUserPreference(jsonText) {
 <p>Now you might ask: <em>"Great! In Node.js we only use <code>JSON.parse()</code>. It never runs functions and never instantiates arbitrary classes. Does that mean our JSON APIs are immune to dangerous parsing?"</em></p>
 <p><strong>No — because JavaScript has a hidden superpower called the Prototype Chain, and abusing it causes Prototype Pollution (CWE-1321)!</strong></p>
 
-<p>Let us build the mental model from zero with an everyday picture. Imagine a university classroom where every student has their own personal notebook (an ordinary JS object like <code>const student = { name: "Cuong" }</code>). Hanging on the front wall of the school is one shared <strong>Master Rulebook</strong> (<code>Object.prototype</code>). Whenever a teacher asks a question about a student — say, <code>student.isAdmin</code> — JavaScript checks the student's personal notebook first. If <code>isAdmin</code> is not written there, JavaScript does <em>not</em> give up yet: it walks up to the shared Master Rulebook (<code>Object.prototype</code>) and checks there! Normally, <code>Object.prototype</code> has no <code>isAdmin</code> entry, so <code>student.isAdmin</code> safely returns <code>undefined</code>.</p>
+<p>Let us build the mental model from zero with an everyday picture. Imagine a university classroom where every student has their own personal notebook (an ordinary JS object like <code>const student = { name: "Khanh" }</code>). Hanging on the front wall of the school is one shared <strong>Master Rulebook</strong> (<code>Object.prototype</code>). Whenever a teacher asks a question about a student — say, <code>student.isAdmin</code> — JavaScript checks the student's personal notebook first. If <code>isAdmin</code> is not written there, JavaScript does <em>not</em> give up yet: it walks up to the shared Master Rulebook (<code>Object.prototype</code>) and checks there! Normally, <code>Object.prototype</code> has no <code>isAdmin</code> entry, so <code>student.isAdmin</code> safely returns <code>undefined</code>.</p>
 <p>Now imagine an attacker discovers a way to sneak a pen up to the front wall and scribble <code>isAdmin = true</code> onto the shared <strong>Master Rulebook</strong> (<code>Object.prototype</code>). Suddenly, <strong>every single plain object in the entire Node.js server process</strong> that does not explicitly define its own <code>isAdmin</code> property now evaluates <code>user.isAdmin === true</code> — even brand-new objects created five minutes later for completely different users!</p>
 
 <p><strong>How does an attacker reach <code>Object.prototype</code> from plain JSON?</strong> Watch a subtle JavaScript detail that surprises even experienced Node.js developers:</p>
@@ -3911,7 +3911,7 @@ export function parseXmlSafe(xml) {
 
 [UNSAFE] 1) Normal XML booking
   room=B301
-  owner=Cuong &amp;amp; Team
+  owner=Khanh &amp;amp; Team
 
 [UNSAFE] 2) XXE Attack — Local File Read (file://)
   room=B301
@@ -3928,7 +3928,7 @@ export function parseXmlSafe(xml) {
 === PHASE B: HARDENED XML PARSER (DTD &amp; ENTITY DISABLED) ===
 
 [SAFE] 1) Normal XML booking
-  PASS -&gt; room=B301 | owner=Cuong &amp; Team
+  PASS -&gt; room=B301 | owner=Khanh &amp; Team
 
 [SAFE] 2) XXE Attack — Local File Read (file://)
   BLOCKED -&gt; ERR_XML_DTD_FORBIDDEN: DOCTYPE and ENTITY declarations are disabled
@@ -3941,7 +3941,7 @@ export function parseXmlSafe(xml) {
 
 <p>Đọc kỹ hai chi tiết trong kết quả trên:</p>
 <ul>
-  <li><strong>Ở Payload #1 (<code>[UNSAFE] 1)</code>):</strong> bạn sẽ thấy <code>owner=Cuong &amp;amp; Team</code> không đổi <code>&amp;amp;</code> thành <code>&amp;</code> — đó là vì parser demo có lỗ không giải mã (decode) năm thực thể chuẩn của XML, chỉ là chi tiết đơn giản hoá của bản mô phỏng, còn <code>parseXmlSafe()</code> giải mã thực thể chuẩn ra <code>Cuong &amp; Team</code>.</li>
+  <li><strong>Ở Payload #1 (<code>[UNSAFE] 1)</code>):</strong> bạn sẽ thấy <code>owner=Khanh &amp;amp; Team</code> không đổi <code>&amp;amp;</code> thành <code>&amp;</code> — đó là vì parser demo có lỗ không giải mã (decode) năm thực thể chuẩn của XML, chỉ là chi tiết đơn giản hoá của bản mô phỏng, còn <code>parseXmlSafe()</code> giải mã thực thể chuẩn ra <code>Khanh &amp; Team</code>.</li>
   <li><strong>Ở Payload #4 (XML Bomb):</strong> chỉ <strong>381 byte</strong> XML với <strong>năm tầng lồng ×8</strong> (nhân <code>e0</code> lên 32.768 lần) đã nở lên <strong>524.362 byte</strong>, rồi dừng ngay khi vượt ngưỡng trần an toàn <code>204.800</code> byte của script. Hãy nhớ <strong>524.362 byte chỉ là mức trần an toàn của bản demo</strong> để tránh làm đứng máy bạn, không phải kích thước thật (hàng tỷ ký tự / hàng GB RAM) của đòn Billion Laughs bản gốc 9–10 tầng ×10!</li>
 </ul>
 
@@ -4015,7 +4015,7 @@ export function deserializeSafeUserPreference(jsonText) {
 <p>Tới đây bạn có thể hỏi: <em>"Tuyệt vời! Bên Node.js tụi em chỉ dùng <code>JSON.parse()</code> thôi. Nó không chạy hàm, không tự dựng class lạ. Vậy API JSON của tụi em miễn nhiễm hoàn toàn với phân tích nguy hiểm rồi chứ?"</em></p>
 <p><strong>CHƯA! Vì JavaScript có một cơ chế kế thừa đặc biệt gọi là Chuỗi nguyên mẫu (Prototype Chain), và lạm dụng nó sẽ gây ra Prototype Pollution (Ô nhiễm nguyên mẫu — CWE-1321)!</strong></p>
 
-<p>Hãy dựng mô hình tư duy từ con số 0 bằng một ví dụ ở trường đại học. Tưởng tượng mỗi sinh viên trong lớp có một cuốn sổ tay cá nhân (tương ứng một object JS bình thường như <code>const student = { name: "Cuong" }</code>). Treo ở bảng thông báo chung trước sảnh trường có đúng một cuốn <strong>Sổ Nội Quy Tổng</strong> (chính là <code>Object.prototype</code>). Mỗi lần giảng viên hỏi một thuộc tính của sinh viên — ví dụ <code>student.isAdmin</code> — JavaScript sẽ mở sổ tay riêng của sinh viên ra xem trước. Nếu không thấy <code>isAdmin</code> ở đó, JavaScript <em>chưa chịu dừng lại</em>: nó chạy lên soi tiếp trong <strong>Sổ Nội Quy Tổng</strong> (<code>Object.prototype</code>)! Bình thường, Sổ Nội Quy Tổng không có dòng <code>isAdmin</code>, nên <code>student.isAdmin</code> trả về <code>undefined</code> rất an toàn.</p>
+<p>Hãy dựng mô hình tư duy từ con số 0 bằng một ví dụ ở trường đại học. Tưởng tượng mỗi sinh viên trong lớp có một cuốn sổ tay cá nhân (tương ứng một object JS bình thường như <code>const student = { name: "Khanh" }</code>). Treo ở bảng thông báo chung trước sảnh trường có đúng một cuốn <strong>Sổ Nội Quy Tổng</strong> (chính là <code>Object.prototype</code>). Mỗi lần giảng viên hỏi một thuộc tính của sinh viên — ví dụ <code>student.isAdmin</code> — JavaScript sẽ mở sổ tay riêng của sinh viên ra xem trước. Nếu không thấy <code>isAdmin</code> ở đó, JavaScript <em>chưa chịu dừng lại</em>: nó chạy lên soi tiếp trong <strong>Sổ Nội Quy Tổng</strong> (<code>Object.prototype</code>)! Bình thường, Sổ Nội Quy Tổng không có dòng <code>isAdmin</code>, nên <code>student.isAdmin</code> trả về <code>undefined</code> rất an toàn.</p>
 <p>Giờ hãy tưởng tượng kẻ xấu tìm ra cách lẻn lên bảng thông báo chung và viết thêm một dòng <code>isAdmin = true</code> vào <strong>Sổ Nội Quy Tổng</strong> (<code>Object.prototype</code>). Ngay lập tức, <strong>mọi object bình thường trên toàn bộ tiến trình máy chủ Node.js</strong> mà không tự khai báo riêng thuộc tính <code>isAdmin</code> đều bỗng dưng có <code>user.isAdmin === true</code> — kể cả những object sinh viên hoàn toàn mới được tạo ra năm phút sau đó cho người dùng khác!</p>
 
 <p><strong>Làm sao kẻ tấn công chạm được vào <code>Object.prototype</code> chỉ từ một chuỗi JSON thường?</strong> Đây là điểm tinh vi trong JavaScript mà ngay cả nhiều lập trình viên Node.js đi làm rồi cũng bất ngờ:</p>
@@ -4656,7 +4656,7 @@ Pattern: /^([a-zA-Z0-9]+)+$/  |  Evil input: "a".repeat(n) + "!"
   n=8000 -&gt; match=false | time=104.43 ms
 
 === PHASE D: HARDENED VALIDATOR (LENGTH CAP + LINEAR REGEX) ===
-  [normal_user] ok=true | time=0.056 ms | value=cuong2026
+  [normal_user] ok=true | time=0.056 ms | value=khanh2026
   [evil_26    ] ok=false | time=0.003 ms | ERR_FORMAT: only 3-64 ASCII letters/digits allowed
   [evil_50000 ] ok=false | time=0.002 ms | ERR_TOO_LONG: length 50001 exceeds max 64</div>
 
@@ -5426,7 +5426,7 @@ Pattern: /^([a-zA-Z0-9]+)+$/  |  Evil input: "a".repeat(n) + "!"
   n=8000 -&gt; match=false | time=104.43 ms
 
 === PHASE D: HARDENED VALIDATOR (LENGTH CAP + LINEAR REGEX) ===
-  [normal_user] ok=true | time=0.056 ms | value=cuong2026
+  [normal_user] ok=true | time=0.056 ms | value=khanh2026
   [evil_26    ] ok=false | time=0.003 ms | ERR_FORMAT: only 3-64 ASCII letters/digits allowed
   [evil_50000 ] ok=false | time=0.002 ms | ERR_TOO_LONG: length 50001 exceeds max 64</div>
 

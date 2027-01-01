@@ -1,0 +1,21 @@
+export const title = "JSON and APIs: curl together with jq";
+export const pages = [
+  ["cover","Can the shop trust this reply?","Check the status and the cart data before you say the shop is ready."],
+  ["terminal","Where do we send the request?","Use the local practice server in gio-hang-6.","Bash · same window for all calls","BASE=\"http://127.0.0.1:21526\"","BASE","The variable holds the common part of the address."],
+  ["question","What will the health check print?","Ask the server if it is ready.","Your turn","curl -si \"$BASE/health\"","-si","Say your answer before you turn the page."],
+  ["result","The server answers with 200","The first line gives the status.","Answer","HTTP/1.1 200 OK\ncontent-type: application/json; charset=utf-8\n{\"ok\":true,\"service\":\"gio-hang\",\"version\":\"1.6.0\"}","200 OK","Look at the marked line."],
+  ["flow","Keep the two parts separate","Use a fresh body.json file. The next call writes over it.","curl|Get the reply","Status|Keep the code in a variable","Body|Save the data in a file"],
+  ["tree","Choose a file for the body","Check that you can replace the file before running the next call.","One reply","Status","CODE","Data","body.json","In the shell","On disk"],
+  ["terminal","Which part goes into the file?","This replaces body.json in the practice folder.","Terminal","CODE=$(curl -s -o body.json -w '%{http_code}' \"$BASE/health\")\necho \"HTTP status: $CODE\"\ncat body.json","http_code","Follow the green text."],
+  ["terminal","The status is 200","The file holds only the data from the reply.","Terminal","HTTP status: 200\n{\"ok\":true,\"service\":\"gio-hang\",\"version\":\"1.6.0\"}","HTTP status: 200","Follow the green text."],
+  ["terminal","Save the cart for a closer look","Check that cart.json is free before writing.","Bash · cart fields","curl -sS \"$BASE/api/cart\" > cart.json\njq 'keys' cart.json\n[\n  \"currency\",\n  \"items\",\n  \"promoCode\",\n  \"summary\"\n]","cart.json","The four names are at the top level."],
+  ["terminal","Find the total inside the summary","Each dot takes us one level deeper.","jq · selected value","jq '.summary.total' cart.json\n813000",".summary.total","The total is in VND."],
+  ["terminal","How many types of item are there?","Count the entries in the list.","jq · list size","jq '.items | length' cart.json\n3","length","The bar passes the list to length."],
+  ["terminal","Print one product code per line","The square brackets open the list one entry at a time.","jq · product codes","jq -r '.items[].sku' cart.json\nAO-THUN-01\nMU-LUOI-02\nBALO-03",".sku","Each SKU identifies one product."],
+  ["delta","Why do quotes matter?","A script may send the quotes as part of a value.","jq '.promoCode' cart.json\n\"FREESHIP10\"","jq -r '.promoCode' cart.json\nFREESHIP10","\"FREESHIP10\"","FREESHIP10"],
+  ["terminal","Why did curl return 22?","The reply may still contain a useful reason.","curl · failed order","curl: (22) The requested URL returned error: 400\nexit=22","400","The HTTP code and the exit code differ."],
+  ["terminal","Check a number in a script","Use the saved cart to test a condition.","jq · expected total","jq -e '.summary.total == 813000' cart.json\ntrue","-e","The check is true for the sample cart."],
+  ["terminal","Try a different condition","Ask if the total is above one million.","Your turn · same file","jq -e '.summary.total > 1000000' cart.json\nfalse","false","This time jq exits with status 1."],
+  ["terminal","A missing page can pass a test","The test expects this route to be missing.","Smoke test · selected checks","PASS  GET /health                          HTTP 200\nPASS  POST /api/cart/items (no token)      HTTP 401\nPASS  GET /api/khong-ton-tai               HTTP 404\nexit=0","HTTP 404","Read what each check expects."],
+  ["records","What counts as a good reply?","Match the answer to the question you asked.","Hoa's checks","Request|Expected|Meaning","Health|200|Ready","Cart total|813000|Matches the sample","Missing page|404|Expected result"],
+];

@@ -1,0 +1,20 @@
+export const title = "The working loop: small edit, run the test, read the error, look at the diff";
+export const pages = [
+  ["cover","A coupon takes off just 10 dong","Make one change and check it before moving on."],
+  ["records","Remember the price rule","Start with a 200000 VND order.","Two ways to read 10","Rule|Work|Price","Flat cut|200000 − 10|199990","Ten percent off|200000 × 0.9|180000"],
+  ["terminal","Read the test before the code","The test gives us a price to aim for.","Test file · coupon case","test('ap ma GIAM10 giam 10 phan tram', () => {\n  assert.strictEqual(apMaGiamGia(200000, 'GIAM10'), 180000);\n});","180000","The second value is the expected result."],
+  ["terminal","How many checks failed?","Run all the tests before editing.","Node · selected totals","node --test\nℹ tests 4\nℹ pass 3\nℹ fail 1","fail 1","Three checks already pass."],
+  ["terminal","Read the two prices in order","The value on the left came from the program.","Node · failure details","  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n199990 !== 180000\nactual: 199990\nexpected: 180000","199990","Actual means what the program returned."],
+  ["terminal","Where did the check fail?","Read the file, line and column from the end.","Node · two locations","test at test/tinh-tien.test.mjs:13:1\nat TestContext.<anonymous> (.../test/tinh-tien.test.mjs:14:10)","14:10","The second line points to the check itself."],
+  ["terminal","Run only the coupon check","Filter by part of the test name.","Node · one test","node --test --test-name-pattern=\"GIAM10\"\nℹ tests 1\nℹ pass 0\nℹ fail 1","GIAM10","The other three checks stay out of this run."],
+  ["terminal","Find the wrong step","The code takes away a fixed amount.","Source · coupon branch","  if (ma === 'GIAM10') {\n    return tamTinh - 10;\n  }","tamTinh - 10","The number 10 here means ten dong."],
+  ["flow","Why does multiplying work?","You can skip this part on your first pass.","Full price|100%","Take away|10%","Pay|90% of the price"],
+  ["delta","Change only the return line","Save a backup before writing over the sample.","-    return tamTinh - 10;","+    return Math.round(tamTinh * 0.9);","10;","0.9"],
+  ["terminal","Check the line you just saved","Compare the file with the starting version.","Git · selected change","git diff\n  if (ma === 'GIAM10') {\n-    return tamTinh - 10;\n+    return Math.round(tamTinh * 0.9);","GIAM10","The coupon name stayed the same."],
+  ["question","What will the test print now?","Use the exact same filter as before.","Your turn","node --test --test-name-pattern=\"GIAM10\"","GIAM10","Say your answer before you turn the page."],
+  ["result","One check passes now","The filter still selects a single test.","Answer","ℹ tests 1\nℹ pass 1\nℹ fail 0","pass 1","Look at the marked line."],
+  ["terminal","Run all four again","The full run checks the other prices too.","Node · after the fix","node --test\nℹ tests 4\nℹ pass 4\nℹ fail 0","pass 4","All four pass in the sample."],
+  ["terminal","Check the size of your edit","Look for one file with one line replaced.","Git · change summary","git diff --stat\n src/tinh-tien.mjs | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)","--stat","One line went in and one came out."],
+  ["terminal","Try a closer look","Read the old and new text on one line.","Your turn · selected line","git diff --word-diff\n    return [-tamTinh - 10;-]{+Math.round(tamTinh * 0.9);+}","--word-diff","Find the removed text between [- and -]."],
+  ["check","What should Huy show the reviewer?","A small change is easy to check again.","Review the fix","Show the wrong price","Show the one changed line","Show all four passing tests"],
+];

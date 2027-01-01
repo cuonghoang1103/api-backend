@@ -2650,10 +2650,10 @@ test('scope guard allows local lab targets and blocks spoofed, LAN, and cloud me
   assert.equal(assertInLabScope('http://169.254.169.254/latest/meta-data/').allowed, false);
   assert.equal(assertInLabScope('http://192.168.1.10:3000/').allowed, false);
 });</code></pre>
-<div class="out">✔ patched mini-lab blocks SQL injection while keeping normal search working (13.772875ms)
-✔ patched mini-lab disables leftover /api/debug/config endpoint (0.302292ms)
-✔ lab container audit catches exposed port and docker.sock mount, passes safe config (0.154709ms)
-✔ scope guard allows local lab targets and blocks spoofed, LAN, and cloud metadata hosts (0.118375ms)
+<div class="out">✔ patched mini-lab blocks SQL injection while keeping normal search working (12.845292ms)
+✔ patched mini-lab disables leftover /api/debug/config endpoint (0.276333ms)
+✔ lab container audit catches exposed port and docker.sock mount, passes safe config (0.157709ms)
+✔ scope guard allows local lab targets and blocks spoofed, LAN, and cloud metadata hosts (0.11ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -2661,7 +2661,7 @@ test('scope guard allows local lab targets and blocks spoofed, LAN, and cloud me
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 74.5865</div>
+ℹ duration_ms 69.660125</div>
 
 <h3>On the Spring Boot / Java side: OWASP WebGoat and locking down a lab profile</h3>
 <p>If you are also studying <a href="/courses/spring-boot">Spring Boot</a> for your upcoming internship, two practical points map straight onto what you just built in Node.js:</p>
@@ -2720,7 +2720,7 @@ public class LabDebugController {
   <li><strong>Verify the Scope Guard edge case:</strong> call <code>assertInLabScope</code> on one extra URL of your choice (for example <code>http://[::1]:3000/</code> vs. <code>file:///etc/passwd</code>) inside your test or script and check why each is allowed or blocked.</li>
   <li><strong>(Optional, if Docker Desktop is installed):</strong> launch OWASP Juice Shop using the hardened <code>docker run</code> command above with <code>-p 127.0.0.1:3000:3000</code>, confirm <code>docker ps</code> prints <code>127.0.0.1:3000-&gt;3000/tcp</code>, open <code>http://127.0.0.1:3000/#/score-board</code> in your browser, and shut the container down cleanly with <code>Ctrl+C</code>.</li>
 </ol>
-<p><strong>Done when:</strong> running <code>node --test --test-reporter=spec chay/sec-0-1-phong-thi-nghiem/04-test-phong-lab.mjs</code> reports <code>tests 5</code>, <code>pass 5</code>, <code>fail 0</code>, and if you launched Juice Shop in Docker, <code>docker ps</code> shows no leftover vulnerable container running after you stop it.</p>
+<p><strong>Done when:</strong> running <code>node --test --test-reporter=spec chay/sec-0-1-phong-thi-nghiem/04-test-phong-lab.mjs</code> reports <code>tests 4</code>, <code>pass 4</code>, <code>fail 0</code>, and if you launched Juice Shop in Docker, <code>docker ps</code> shows no leftover vulnerable container running after you stop it.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -3343,10 +3343,10 @@ test('scope guard allows local lab targets and blocks spoofed, LAN, and cloud me
   assert.equal(assertInLabScope('http://169.254.169.254/latest/meta-data/').allowed, false);
   assert.equal(assertInLabScope('http://192.168.1.10:3000/').allowed, false);
 });</code></pre>
-<div class="out">✔ patched mini-lab blocks SQL injection while keeping normal search working (13.772875ms)
-✔ patched mini-lab disables leftover /api/debug/config endpoint (0.302292ms)
-✔ lab container audit catches exposed port and docker.sock mount, passes safe config (0.154709ms)
-✔ scope guard allows local lab targets and blocks spoofed, LAN, and cloud metadata hosts (0.118375ms)
+<div class="out">✔ patched mini-lab blocks SQL injection while keeping normal search working (13.022625ms)
+✔ patched mini-lab disables leftover /api/debug/config endpoint (0.286875ms)
+✔ lab container audit catches exposed port and docker.sock mount, passes safe config (0.157542ms)
+✔ scope guard allows local lab targets and blocks spoofed, LAN, and cloud metadata hosts (0.111542ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -3354,7 +3354,7 @@ test('scope guard allows local lab targets and blocks spoofed, LAN, and cloud me
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 74.5865</div>
+ℹ duration_ms 69.449042</div>
 
 <h3>Bên Spring Boot / Java: OWASP WebGoat và khoá hồ sơ cấu hình lab an toàn</h3>
 <p>Vì bạn cũng học thêm <a href="/courses/spring-boot">Spring Boot</a> cho kỳ OJT sắp tới, có hai điểm thực chiến ánh xạ trực tiếp từ những gì bạn vừa làm bên Node.js:</p>
@@ -3413,7 +3413,7 @@ public class LabDebugController {
   <li><strong>Kiểm tra ca biên của Bộ gác cổng phạm vi:</strong> gọi <code>assertInLabScope</code> với thêm ít nhất hai địa chỉ mới (ví dụ <code>http://[::1]:3000/</code> so với <code>file:///etc/passwd</code>) trong script hoặc tệp test để tự xác nhận vì sao từng địa chỉ được cho qua hay bị chặn.</li>
   <li><strong>(Tuỳ chọn, nếu máy đã cài Docker Desktop):</strong> khởi chạy OWASP Juice Shop bằng lệnh <code>docker run</code> đã tăng cứng với <code>-p 127.0.0.1:3000:3000</code>, kiểm tra <code>docker ps</code> in ra <code>127.0.0.1:3000-&gt;3000/tcp</code>, mở <code>http://127.0.0.1:3000/#/score-board</code> trên trình duyệt, rồi dừng gọn bằng <code>Ctrl+C</code>.</li>
 </ol>
-<p><strong>Đạt khi:</strong> chạy <code>node --test --test-reporter=spec chay/sec-0-1-phong-thi-nghiem/04-test-phong-lab.mjs</code> báo <code>tests 5</code>, <code>pass 5</code>, <code>fail 0</code>, và nếu bạn có chạy Juice Shop trong Docker thì sau khi dừng, <code>docker ps</code> không còn container cố ý có lỗ nào đang chạy sót lại.</p>
+<p><strong>Đạt khi:</strong> chạy <code>node --test --test-reporter=spec chay/sec-0-1-phong-thi-nghiem/04-test-phong-lab.mjs</code> báo <code>tests 4</code>, <code>pass 4</code>, <code>fail 0</code>, và nếu bạn có chạy Juice Shop trong Docker thì sau khi dừng, <code>docker ps</code> không còn container cố ý có lỗ nào đang chạy sót lại.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

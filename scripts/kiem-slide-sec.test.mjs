@@ -108,3 +108,54 @@ test('SEC không lặp thứ tự bố cục giữa các bài hoặc dùng một
     }
   }
 });
+
+const batch = decks.filter(file => /^sec-0[4-7]-/.test(file));
+
+test('SEC 4–7 đủ bài lý thuyết, có lời giải liền câu hỏi và thẻ duyệt thay đổi', async () => {
+  const expected = [4, 5, 6, 7].flatMap(ch => [1, 2, 3, 4].map(part => 'sec-0' + ch + '-' + part + '.mjs'));
+  assert.deepEqual([...batch].sort(), expected);
+  let direct = 0, reviews = 0;
+  for (const file of batch) {
+    const { slides } = await import('./slides-src/' + file);
+    const kinds = slides.map(s => s.kind);
+    const quiz = kinds.indexOf('quiz');
+    assert.ok(quiz > 0 && quiz < kinds.length - 1, file);
+    const answer = kinds[quiz + 1];
+    assert.ok(['patch', 'response', 'verdict', 'answer'].includes(answer), file);
+    if (answer === 'patch' || answer === 'response') direct++;
+    if (kinds.includes('review')) reviews++;
+    const { default: html } = await import(new URL('giang/' + file, course));
+    assert.doesNotMatch(html, /cuong@labflow\.local/i, file);
+    for (const { body } of slides) assert.doesNotMatch(body, /cuong@labflow\.local/i, file);
+  }
+  assert.ok(direct >= batch.length / 2, 'Ít nhất nửa số bài trả lời ngay trên mã hoặc phản hồi');
+  assert.ok(reviews >= batch.length / 2, 'Ít nhất nửa số bài có thẻ PR');
+});
+
+test('SEC 4–7 giữ nguyên chữ trong SVG và không ngắt giữa tên trong mã', async () => {
+  for (const file of batch) {
+    const { slides } = await import('./slides-src/' + file);
+    const { pages } = await import('./slides-src/_aic-cam/bai/' + file);
+    for (const [i, { kind, body }] of slides.entries()) {
+      if (!['editor', 'terminal', 'patch', 'response', 'delta'].includes(kind)) continue;
+      const expected = kind === 'delta' ? pages[i].slice(3, 5) : [pages[i][4]];
+      const groups = [...body.matchAll(/<g data-sec-code="1">(.*?)<\/g>/gs)];
+      const label = file + ' trang ' + (i + 1);
+      assert.equal(groups.length, expected.length, label);
+      for (const [j, raw] of expected.entries()) {
+        const lines = [...groups[j][1].matchAll(/<text [^>]*font-family="Menlo[^>]*>(.*?)<\/text>/gs)]
+          .map(m => m[1].replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'));
+        const flat = raw.replaceAll('\n', '');
+        assert.equal(lines.join(''), flat, label);
+        // Chỉ xét chỗ xuống dòng do khuôn tự thêm, bỏ qua ngắt dòng có sẵn của bài.
+        let pos = 0;
+        const breaks = new Set(raw.split('\n').map(line => pos += line.length));
+        pos = 0;
+        for (const line of lines) {
+          pos += line.length;
+          if (!breaks.has(pos)) assert.doesNotMatch(flat.slice(pos - 1, pos + 1), /[\w$]{2}/, label);
+        }
+      }
+    }
+  }
+});

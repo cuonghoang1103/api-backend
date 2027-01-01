@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 02/01/2027 — Web — Việc mẫu tự chen vào danh sách "Việc hôm nay" (WEB-158)
+- **Triệu chứng:** mở "Lịch trong ngày" (hoặc trang cài đặt, thông báo) rồi quay lại `/dashboard` thì danh sách có thêm "Đọc xong 2 chương sách", "Tiết kiệm đủ ngân sách"… dù mình không thêm.
+- **Nguyên nhân:** `frontend/src/app/dashboard/useDashboardStore.ts` tự nạp việc mẫu cho ngày, tuần và tháng mỗi khi có người đăng nhập mở một trang dùng kho này. Trang mới đọc cùng bảng việc.
+- **Cách sửa (commit cùng mục này):** chỉ khách mới được nạp việc mẫu; người đã đăng nhập chỉ có khi bấm "Mặc định" hoặc "Reset". Dòng việc có bài học nay có nút mở bài ngay tại chỗ.
+- **Ảnh hưởng:** việc mẫu đã nạp từ trước vẫn còn, tự xoá hoặc cất được. Không mất dữ liệu.
+- **Bài học:** hai trang dùng chung một bảng thì phải thử mở trang cũ rồi quay lại trang mới, không chỉ thử từng trang riêng.
+
 ### 02/01/2027 — Web — Bỏ đánh dấu đã trả một kỳ nợ USD thì ví được cộng lại sai số tiền (WEB-157)
 - **Triệu chứng:** trả một kỳ nợ USD bằng ví VND, sau đó tỷ giá đổi, rồi bỏ đánh dấu đã trả ⇒ ví nhận lại số khác với số đã trừ. Tổng "đã trả tháng này" cũng đổi theo tỷ giá mới.
 - **Nguyên nhân:** `src/services/finance/debt.service.ts` tính lại tiền hoàn theo tỷ giá hiện tại vì bảng khoản trả không lưu số thực trừ.

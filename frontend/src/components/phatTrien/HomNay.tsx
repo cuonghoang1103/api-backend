@@ -4,13 +4,13 @@ import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, 
 import { api, s, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { gioPhong, Phong, type Canh } from './Phong'
 import { conLai, daXongNgay, gop, hienNgay, loiNhan, lyDo, ngaySau } from './tinh'
-import { DongViec, SuaViec, ViecCu } from './Viec'
+import { coLienKet, DongViec, SuaViec, ViecCu } from './Viec'
 import type { Viec } from './types'
 
 function MoBai({v}:{v:Viec}){
   const t=useT()
-  if(!v.linkUrl || !/^(\/[^/\\]|https:\/\/)/.test(v.linkUrl))return null
-  return <a className={s.secondary} href={v.linkUrl} target="_blank" rel="noopener noreferrer">
+  if(!coLienKet(v.linkUrl))return null
+  return <a className={s.secondary} href={v.linkUrl!} target="_blank" rel="noopener noreferrer">
     <BookOpen/>{t('Mở bài','Open lesson')}
   </a>
 }

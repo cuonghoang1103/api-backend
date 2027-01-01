@@ -69,13 +69,7 @@ export default function DashboardPage() {
     replaceSeedTasks,
   } = useDashboardStore();
 
- // Note: ensureScopeSeeded is no longer called from here.
- // The auth-driven effect inside useDashboardStore
- // (frontend/src/app/dashboard/useDashboardStore.ts:92-142)
- // already calls it for BOTH the guest path (line 101-108)
- // and the logged-in path (line 131-141), so an extra
- // re-seed here only produced duplicate POST /dashboard/
- // tasks/bulk requests on every page mount.
+ // Việc mẫu chỉ được nạp cho khách, hoặc khi bấm Reset bên dưới.
 
  const todayTasks = tasks.filter((t) => t.scope === 'today');
   const doneToday = todayTasks.filter((t) => t.done).length;
@@ -151,7 +145,7 @@ export default function DashboardPage() {
     if (result.alreadyCelebrated) {
       toast.info('Hom nay ban da tong ket roi — EXP da duoc ghi nhan');
     } else if (!result.ok) {
-      toast.error('Khong the tong ket — vui long thu lai');
+      toast.error('Không thể tổng kết, vui lòng thử lại');
     }
   };
 
@@ -160,9 +154,9 @@ export default function DashboardPage() {
   const handlePlanTomorrow = async (titles: string[]) => {
     try {
       await planTomorrow(titles);
-      toast.success('Da luu ke hoach cho ngay mai!');
+      toast.success('Đã lưu kế hoạch cho ngày mai!');
     } catch {
-      toast.error('Khong the luu ke hoach — vui long thu lai');
+      toast.error('Không thể lưu kế hoạch, vui lòng thử lại');
     }
   };
 
@@ -178,7 +172,7 @@ export default function DashboardPage() {
 
   const handleExport = useCallback(async () => {
     if (!isAuthenticated) {
-      toast.error('Vui long dang nhap de su dung backup');
+      toast.error('Vui lòng đăng nhập để sao lưu');
       return;
     }
     setBackupBusy(true);
@@ -197,10 +191,10 @@ export default function DashboardPage() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast.success('Da tai xuong file backup');
+      toast.success('Đã tải tệp sao lưu');
     } catch (err) {
       console.error(err);
-      toast.error('Khong the export — vui long thu lai');
+      toast.error('Không thể xuất dữ liệu, vui lòng thử lại');
     } finally {
       setBackupBusy(false);
     }
@@ -208,7 +202,7 @@ export default function DashboardPage() {
 
   const handleImport = useCallback(async (file: File) => {
     if (!isAuthenticated) {
-      toast.error('Vui long dang nhap de su dung backup');
+      toast.error('Vui lòng đăng nhập để sao lưu');
       return;
     }
     if (!confirm('Import se thay the toan bo task hien tai (luu tru task cu vao archive). Tiep tuc?')) {
@@ -220,7 +214,7 @@ export default function DashboardPage() {
       const data = JSON.parse(text);
       await dashboardApi.import(data);
       await hydrateFromServer(currentUserId);
-      toast.success('Da import thanh cong');
+      toast.success('Đã nhập dữ liệu');
     } catch (err) {
       console.error(err);
       toast.error('File khong hop le — vui long kiem tra lai');
@@ -231,13 +225,13 @@ export default function DashboardPage() {
 
   const handleReset = useCallback(async () => {
     if (!isAuthenticated) {
-      toast.error('Vui long dang nhap');
+      toast.error('Vui lòng đăng nhập');
       return;
     }
     if (!confirm('Reset se xoa TAT CA task hien tai va dua dashboard ve mac dinh. Tiep tuc?')) {
       return;
     }
-    if (!confirm('That su muon reset? Hanh dong nay khong the hoan tac (ban nen Export truoc).')) {
+    if (!confirm('Thật sự muốn đặt lại? Không hoàn tác được, bạn nên xuất dữ liệu trước.')) {
       return;
     }
     setBackupBusy(true);
@@ -249,10 +243,10 @@ export default function DashboardPage() {
       await ensureScopeSeeded('today');
       await ensureScopeSeeded('week');
       await ensureScopeSeeded('month');
-      toast.success('Da reset dashboard ve mac dinh');
+      toast.success('Đã đặt lại về mặc định');
     } catch (err) {
       console.error(err);
-      toast.error('Khong the reset');
+      toast.error('Không thể đặt lại');
     } finally {
       setBackupBusy(false);
     }
@@ -260,7 +254,7 @@ export default function DashboardPage() {
 
   const handleReseedDefaults = useCallback(async () => {
     if (!isAuthenticated) {
-      toast.error('Vui long dang nhap');
+      toast.error('Vui lòng đăng nhập');
       return;
     }
     if (!confirm('Se thay the task hien tai bang mac dinh. Tiep tuc?')) {
@@ -284,10 +278,10 @@ export default function DashboardPage() {
         'Hoc duoc ky nang moi',
       ]);
       await hydrateFromServer(currentUserId);
-      toast.success('Da khoi phuc task mac dinh');
+      toast.success('Đã khôi phục việc mặc định');
     } catch (err) {
       console.error(err);
-      toast.error('Khong the khoi phuc');
+      toast.error('Không thể khôi phục');
     } finally {
       setBackupBusy(false);
     }
@@ -321,7 +315,7 @@ export default function DashboardPage() {
             <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-violet-500 animate-spin" style={{ animationDuration: '0.8s' }} />
           </div>
           <p className="text-sm text-slate-400 font-medium animate-pulse">
-            Dang dong bo dashboard tu server...
+            Đang đồng bộ từ máy chủ…
           </p>
         </div>
       ) : (
@@ -347,7 +341,7 @@ export default function DashboardPage() {
             {isAuthenticated && (
               <div className="mt-2 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-400/70">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {isHydrating ? 'Dang dong bo tu server...' : 'Da dong bo voi server'}
+                {isHydrating ? 'Đang đồng bộ…' : 'Đã đồng bộ'}
               </div>
             )}
           </div>
@@ -398,14 +392,14 @@ export default function DashboardPage() {
                   className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
-                  Mac dinh
+                  Mặc định
                 </motion.button>
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleReset}
                   disabled={backupBusy}
-                  title="Xoa het task va dua ve mac dinh"
+                  title="Xoá hết việc và đưa về mặc định"
                   className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-medium text-red-300 hover:text-red-200 hover:bg-red-500/10 transition-colors disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -562,7 +556,7 @@ export default function DashboardPage() {
         <p className="text-center text-[11px] text-slate-700 pb-4">
           {isAuthenticated
             ? 'Du lieu duoc dong bo len server — theo ban tren moi thiet bi'
-            : 'Dang nhap de dong bo dashboard len server va su dung nhieu thiet bi'}
+            : 'Đăng nhập để đồng bộ và dùng trên nhiều thiết bị'}
         </p>
         </div>
         </>

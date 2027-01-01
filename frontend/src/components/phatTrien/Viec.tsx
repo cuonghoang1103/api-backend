@@ -10,6 +10,7 @@ const local=(iso?:string|null)=>{
   const d=new Date(iso)
   return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
 }
+export const coLienKet=(url?:string|null)=>!!url && /^(\/[^/\\]|https:\/\/)/.test(url)
 function BaiHoc({chon}:{chon:(link:LienKet)=>void}){
   const t=useT()
   const chu=useChu()
@@ -116,6 +117,7 @@ export function DongViec({v,ngay=false}:{v:Viec;ngay?:boolean}){
       <button className={s.name} title={chu(v.title)} onClick={()=>modeSet('edit')}><span className={s.clamp}>{v.done?<s>{chu(v.title)}</s>:chu(v.title)}</span></button>
       <small>{ngay?hienNgay(v.date,t,true):v.estimateMinutes?`${v.estimateMinutes} ${t('phút','min')}`:null}</small>
       {!v.done && <div className={s.icons}>
+        {coLienKet(v.linkUrl) && <a href={v.linkUrl!} target="_blank" rel="noopener noreferrer" title={t('Mở bài','Open lesson')} aria-label={t('Mở bài','Open lesson')+' '+chu(v.title)}><BookOpen/></a>}
         <button title={edit} aria-label={edit+' '+chu(v.title)} onClick={()=>modeSet('edit')}><Pencil/></button>
         <button title={move} aria-label={move+' '+chu(v.title)} onClick={()=>modeSet('date')}><CalendarDays/></button>
         <button title={split} aria-label={split+' '+chu(v.title)} onClick={()=>modeSet('split')}><GitBranch/></button>

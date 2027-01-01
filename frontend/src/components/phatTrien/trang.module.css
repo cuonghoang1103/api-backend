@@ -52,7 +52,8 @@
 .page .primary:hover {background:var(--c-accent-hover);color:var(--c-on-accent)}
 .page .secondary {background:var(--bg);border:1px solid var(--line)}
 .page .square,.icons button,.scrub button {width:44px;flex:none}
-.page :is(.secondary,.square,.icons button,.item,.compare,.skill a,.notice):hover {background:var(--soft)}
+.icons a {display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:10px;color:var(--muted)}
+.page :is(.secondary,.square,.icons button,.icons a,.item,.compare,.skill a,.notice):hover {background:var(--soft)}
 .page .text,.eyebrow,.page .journal h3,.growth svg,.aside h2 svg,.skill svg:first-child {color:var(--violet)}
 .page .text:hover {text-decoration:underline}
 .page .nav {display:flex;align-items:center;gap:30px;border-bottom:1px solid var(--line)}

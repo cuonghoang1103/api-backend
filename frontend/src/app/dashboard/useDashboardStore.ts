@@ -197,9 +197,6 @@ export function useDashboardStore() {
  void (async () => {
  try {
  await hydrateFromServer(userId);
- await ensureScopeSeeded('today');
- await ensureScopeSeeded('week');
- await ensureScopeSeeded('month');
  } finally {
  setIsHydrating(false);
  }
@@ -209,10 +206,9 @@ export function useDashboardStore() {
 
  void (async () => {
  try {
+ // Người đã đăng nhập KHÔNG được đổ việc mẫu: cùng bảng với trang
+ // "Phiên bản của mình", việc mẫu sẽ chen vào danh sách hôm nay (WEB-158).
  await hydrateFromServer(newId);
- await ensureScopeSeeded('today');
- await ensureScopeSeeded('week');
- await ensureScopeSeeded('month');
  } finally {
  clearTimeout(timeoutId);
  setIsHydrating(false);

@@ -1,0 +1,22 @@
+export const title = "Inside a Java String";
+export const pages = [
+  ["cover", "How long is one smiling face?", "Java can count two units where you see one symbol. The answer depends on what you measure."],
+  ["graph", "A String keeps its text in a separate array.", "The reference points to the bytes. The coder tells Java how to read them.", "String object/Fields", "value/Array reference", "byte array/Text data"],
+  ["parts", "A string can remember its hash after the first calculation.", "The text stays fixed, so later calls can reuse the saved number.", "value/Bytes/Text data", "coder/Format/How to read", "hash/Saved result/Faster reuse"],
+  ["pairs", "Changing a variable leaves the original text intact.", "Before assignment", "s points to a", "After assignment", "s points to b", "The old object still holds a for anyone sharing it."],
+  ["terminal", "A small substring can own a small array.", "This JDK copies the selected bytes, so the short result need not retain the large array.", "lon.length()=10000003 value.length=10000003:::Original", "con=KET length()=3 value.length=3:::Slice"],
+  ["fork", "Different words can share the same hash.", "The map must still compare the keys. A crowded bucket can make that work expensive.", "Hash 2112/One bucket", "Aa/First key", "BB/Another key"],
+  ["trace", "The first literal gives the pool a shared object.", "The pool lets equal text literals refer to one object instead of separate copies.", "1", "Read literal a/Shared text/Pool entry", "Read literal b/Same object/Reuse a", "Construct c/New object/Equal text"],
+  ["trace", "A second literal reuses the same object.", "Both references end at one pooled string, so the identity comparison succeeds.", "2", "Read literal a/Shared text/Pool entry", "Read literal b/Same object/Reuse a", "Construct c/New object/Equal text"],
+  ["trace", "A constructor creates a separate String object.", "The new object can share the byte array while keeping its own identity.", "3", "Read literal a/Shared text/Pool entry", "Read literal b/Same object/Reuse a", "Construct c/New object/Equal text"],
+  ["guess", "Which expression gets the pooled object back?", "The variable c holds a separate String with the same text as a. Which result shares its identity?", "c itself", "c.intern()", "new String(c)"],
+  ["terminal", "The return value of intern shares identity with a.", "B returns the pooled object. A keeps the separate object even though its text matches.", "java 02-pool-intern.java", "a == b            : true:::Two literals", "a == c            : false:::New object", "a == c.intern()   : true:::Pool result"],
+  ["bars", "Repeated status values can make sharing worthwhile.", "Separate strings", "16500 KB", "With intern", "1969 KB", "The test stores 300000 strings with only five different values."],
+  ["table", "One character can change the whole array.", "A character outside Latin-1 makes every UTF-16 unit in this string take two bytes.", "Text/Units/Array bytes", "hello/5/5", "One emoji/2/4", "99 plain letters/99/99", "Plus one accented letter/100/200"],
+  ["time", "The compiler can leave string joining to the runtime.", "A modern call site lets the runtime choose how to assemble the final text.", "Source/Text plus value", "Bytecode/invokedynamic", "Runtime/StringConcatFactory"],
+  ["mistake", "Repeated addition can copy the growing prefix again.", "Inside the loop", "Keep replacing s", "One local builder", "Append in place", "A reusable buffer avoids rebuilding the whole prefix for every new piece."],
+  ["parts", "One smile can have several correct lengths.", "A user sees one symbol while length counts the two UTF-16 units used for it.", "Display/One symbol/Visible text", "Unicode/One point/Assigned number", "Java/Two units/Two char values"],
+  ["interview", "Why can several callers safely share a String?", "Its text stays fixed after construction.", "Sharing preserves both content and a saved hash.", "Every String variable must be final."],
+  ["practice", "Test the difference between identity and text.", "Run the pool example", "Compare a with c before and after intern", "Count a smile with length and codePointCount"],
+  ["recap", "Four distinctions make string behavior predictable.", "Separate text from its reference", "Distinguish sharing from copying", "Choose a buffer for loops", "Name the unit you count"],
+];

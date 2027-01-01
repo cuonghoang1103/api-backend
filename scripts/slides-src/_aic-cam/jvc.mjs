@@ -153,7 +153,7 @@ function terminal([tip,...rows]){
   return hop(100,y-36,1720,h*rows.length+72,{n:M.toi})+
     join(rows,(s,i)=>{
       const [code,tag]=s.split(':::'),cy=y+h*(i+.5);
-      return T(152,cy,code,{mono:true,dam:false,a:'start',giua:true,m:s.startsWith('java ')?'#ffd784':'#fff',w:tag?1160:1615,c:44,d:1})+
+      return T(152,cy,code,{mono:true,dam:false,a:'start',giua:true,m:s.startsWith('java ')?'#ffd784':'#fff',w:tag?1160:1615,c:code.length>65?35:44,d:1})+
         (tag?mark(1360,cy-38,415,76,tag,luc):'');
     })+note(tip);
 }
@@ -243,7 +243,7 @@ function guess([q,...choices]){
 }
 
 const draw = {
-  path,cards,tree,cycle,arrays,pairs,memory,bars,stack,code,shared,bucket,store,table,time,graph,parts,terminal,trace,frame,pool,heap,tiers,interview,guess,
+  treeify,diBeans,txRows,casValue,moveBin,keysTree,recency,splitBin,binChain,binTree,arrayEdit,slots,movedKey,path,cards,tree,cycle,arrays,pairs,memory,bars,stack,code,shared,bucket,store,table,time,graph,parts,terminal,trace,frame,pool,heap,tiers,interview,guess,
   fork: data=>graph(data,true),
   shapes: data=>path(data,shapes),
   mistake: data=>pairs(data,true),
@@ -260,7 +260,7 @@ export function lesson(key, title, pages) {
     const body = draw[kind](data);
     return trang(t,`<g data-hinh="1">${body}</g>`,{ buoc: Math.min(5,Math.ceil(i*5/(pages.length-1))) });
   });
-  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:bai[0]==='0'?'Sources':'JVM',
+  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:['Sources','JVM','Data types','Collections','Generics'][Number(bai[0])],
     bai, chang:['book-open','list','clock','users','flag'].map(icon => [icon]) };
   const hide = '<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   // Nới chữ ở phần khung cho riêng JVC và dời tên chương để chừa chỗ cho URL.
@@ -300,4 +300,176 @@ function cards([tip]){
     join(Array.from({length:6}),(_,i)=>strip(108+155*i,616,146,65,i===4?nau:M.nenXam))+
     label(800,745,'Dirty card',460,nau)+ten(801,556,801,610,{m:nau,day:7})+
     label(1510,638,'Write barrier marks the card',610,xam,44)+note(tip);
+}
+
+// Một dãy ô theo chỉ số. Dấu * đánh dấu ô đang thay đổi, dấu - là ô trống.
+function slots([tip,...rows]) {
+  return join(rows,(r,i)=>{
+    const [name,...cells]=r.split('/'), y=505+(i-(rows.length-1)/2)*184, w=1250/cells.length;
+    return line(108,y,name,395,lam,44)+join(cells,(s,j)=>{
+      const x=542+j*w,active=s.startsWith('*');
+      return active?mark(x,y-68,w-10,136,s.slice(1),nau):box(x,y-68,w-10,136,s==='-'?'':s,s==='-'?M.nhat:lam);
+    });
+  })+note(tip);
+}
+
+function movedKey([tip,step]){
+  const k=+step;
+  return label(960,263,k?'Key: role=admin, active=true':'Key: role=admin',1500,k===1?nau:lam,48)+
+    join(Array.from({length:16}),(_,i)=>{
+      const x=105+i*107;
+      return label(x+47,386,i,100,xam,36)+(i===5||k===2&&i===12?mark(x,438,95,115,i===5?'K':'?',i===5?lam:nau):strip(x,438,95,115,M.nenXam));
+    })+ten(687,566,687,643,{m:lam})+box(248,658,870,120,'Stored hash 835862677',lam)+
+    (k===2?ten(1436,566,1436,643)+box(1160,658,590,120,'Find: −940409748',nau):'')+note(tip);
+}
+
+function arrayEdit([tip,step]){
+  const k=+step, data=[['A','B','C','D','E'],['A','C','D','E'],['A','X','C','D','E']][k];
+  return label(960,280,['Original list','After remove(1)','After add(1, "X")'][k],1300,nau,54)+
+    join(Array.from({length:8}),(_,j)=>{
+      const x=125+j*210;
+      return label(x+94,402,j,185,xam,38)+
+        (j===1?mark(x,464,190,159,data[j],nau):box(x,464,190,159,data[j]??'null',data[j]?lam:M.nhat));
+    })+label(960,728,'Size '+data.length+'   ·   Capacity 8',1180,lam,48)+note(tip);
+}
+
+// Bảng là mảng đầu ngăn. Các nút tiếp theo nằm ngoài mảng.
+function binChain([tip,head,index,action,...keys]){
+  return label(960,253,head,1570,lam,49)+join(Array.from({length:16}),(_,i)=>{
+    const x=111+i*107;
+    return label(x+46,350,i,100,xam,38)+(i===+index?mark(x,399,93,101,'•',nau):strip(x,399,93,101,M.nenXam));
+  })+ten(157+107*index,507,424,620,{day:8,m:nau})+
+    join(keys,(s,i)=>{
+      const x=328+i*260;
+      return (i?ten(x-65,692,x-10,692,{day:8,m:lam}):'')+
+        (s.startsWith('*')?mark(x,632,186,120,s.slice(1),nau):box(x,632,186,120,s,lam));
+    })+label(1425,690,action,670,luc,44)+note(tip);
+}
+
+function splitBin([tip,step]){
+  const k=+step,keys=['5','21','37','53','69','101'];
+  return join(['16 slots','hash & 16','32 · bin 5','32 · bin 21'],(s,i)=>{
+    const y=279+i*147;
+    return line(120,y,s,320,i===k?nau:lam,45)+join(keys,(v,j)=>{
+      const hi=j===1||j===3,x=445+j*230;
+      const on=i<=k&&(i<2||hi===(i===3)),val=i===1?(hi?'16':'0'):v;
+      return on?mark(x,y-53,175,106,val,i===k?nau:hi?luc:lam):strip(x,y-53,175,106,M.nenXam);
+    });
+  })+note(tip);
+}
+
+function binTree([tip,head,root,left,right,foot]){
+  const S=sodo();
+  return label(960,249,head,1560,nau,47)+
+    S.nut('root',960,401,root,{w:550,h:125,m:lam,c:48})+
+    S.nut('left',503,650,left,{w:674,h:122,m:luc,c:46})+
+    S.nut('right',1417,650,right,{w:674,h:122,m:red,c:46})+
+    S.day('root','left')+S.day('root','right')+label(960,774,foot,1600,xam,42)+note(tip);
+}
+
+function recency([tip,step]){
+  const k=+step,seq=['ABC','BCA','CAB','ABD'][k];
+  return label(960,271,['Insert A, B and C','Read A','Update B','Insert D and drop C'][k],1400,nau,53)+
+    join([...seq],(key,i)=>{
+      const x=262+i*537;
+      return (i===2?mark:box)(x,430,326,190,key,i===2?nau:lam)+
+        (i?ten(x-190,482,x-22,482,{m:lam})+ten(x-22,563,x-190,563,{m:luc}):'');
+    })+label(426,728,'Head · least recent',605,lam,44)+label(1500,728,'Tail · most recent',605,nau,44)+note(tip);
+}
+
+// Dùng đúng vị trí nút trong hai ví dụ của bài 3.3.
+function keysTree([tip,kind]){
+  const heap=kind==='heap',S=sodo();
+  const nodes=heap?[[10,944,283],[30,546,482],[20,1342,482],[50,303,700],[90,789,700],[80,1099,700],[70,1585,700]]:
+    [[2,708,268],[1,403,426],[4,1013,426],[3,751,579],[6,1275,579],[5,1054,732],[7,1496,732]];
+  const edges=join([1,2,3,4,5,6],i=>{
+    const [,x,y]=nodes[heap?Math.floor((i-1)/2):[0,0,0,2,2,4,4][i]], [,u,v]=nodes[i];
+    return `<path d="M${x} ${y} L${u} ${v}" stroke="${lam}" stroke-width="8"/>`;
+  });
+  return edges+join(nodes,([v,x,y],i)=>S.nut('n'+i,x,y,String(v),{w:181,h:99,c:47,m:heap?i?lam:nau:[4,5,7].includes(v)?red:xam}))+
+    (heap?label(385,271,'Smallest first',445,nau,43)+label(1530,271,'Parent ≤ child',500,lam,43):
+      label(1455,266,'Red nodes have black children',648,red,42)+label(400,694,'Equal black counts on all paths',541,xam,44))+note(tip);
+}
+
+// Phóng to ngăn 1 trong lúc transfer, dùng các khoá của thí nghiệm giữ nút đầu.
+function moveBin([tip,step]){
+  const k=+step;
+  const row=(y,name,n,keys)=>line(111,y,name,339,lam,44)+
+    join(Array.from({length:n}),(_,i)=>strip(482+i*24,y-39,21,78,i===1?nau:M.nenXam))+
+    ten(517,y+46,938,y+60,{day:6,m:nau,cong:-46})+join(keys,(s,i)=>{
+      const x=923+292*i;
+      return (i?ten(x-98,y,x-9,y,{m:lam}):'')+
+        (s==='MOVED'?mark(x,y-56,266,112,s,nau):box(x,y-56,179,112,s,lam));
+    });
+  return row(277,'Old table',16,k>1?['MOVED']:['1','17','33'])+
+    label(1330,410,['One chain in bin 1','Split on hash & 16','ForwardingNode · hash −1','get(17) follows nextTable'][k],1470,nau,47)+
+    join(['1','17'],(s,i)=>{
+      const y=552+i*174;
+      return line(111,y,'New bin '+s,360,lam,45)+join(i?['17']:['1','33'],(v,j)=>{
+        const x=965+j*339;
+        return !k?strip(x,y-60,242,120,M.nenXam):(j?ten(x-85,y,x-8,y,{m:lam}):'')+
+          (k===1||k===3&&i?mark:box)(x,y-60,242,120,v,k===1||k===3&&i?nau:luc);
+      });
+    })+(k>1?ten(1003,343,687,533,{m:nau,cong:-115})+box(449,553,390,130,'nextTable',lam)+
+      ten(853,590,949,552,{m:lam,day:7})+ten(853,651,949,726,{m:k===3?nau:lam,day:7}):'')+note(tip);
+}
+
+function casValue([tip,step]){
+  const k=+step;
+  return label(964,265,'VarHandle · int field',1000,lam,49)+
+    hop(667,384,586,309,{n:M.nenXam,v:lam})+label(960,465,'Current value',515,xam,44)+
+    mark(755,525,410,119,k?'7':'6',k===1?nau:lam)+
+    join(['6 → 7','6 → 8'],(s,i)=>{
+      const x=i?1376:112,on=k===i+1,m=on?i?red:luc:xam;
+      return label(x+218,361,'Expected → new',485,m,41)+
+        (on?mark:box)(x,444,436,169,s,m)+label(x+218,703,k>i?i?'Rejected':'Accepted':'Pending',460,m,46)+
+        (on?ten(i?1352:570,529,i?1270:650,529,{m,day:9}):'');
+    })+note(tip);
+}
+
+function diBeans([tip]){
+  const S=sodo();
+  return S.nut('repo',380,335,'RepoRam',{w:475,h:140,m:lam,c:46})+
+    S.nut('mail',380,657,'MailSender',{w:475,h:140,m:lam,c:46})+
+    S.nut('service',976,496,'DiemService',{w:469,h:169,m:nau,c:47})+
+    S.nut('report',1572,496,'BaoCao',{w:430,h:169,m:luc,c:47})+
+    S.day('repo','service')+S.day('mail','service')+S.day('service','report')+
+    label(1300,280,'Dependencies are built first',964,nau,47)+
+    label(1300,718,'Repeat request · same instance',965,lam,45)+note(tip);
+}
+
+function txRows([tip,step]){
+  const k=+step;
+  return label(465,268,'Proxy',590,lam,49)+label(1390,268,'Real object',710,luc,49)+
+    box(160,347,604,138,'ghiHaiLan()',lam)+ten(785,416,1078,416,{m:lam})+
+    box(1103,347,604,138,'ghiHaiLan()',luc)+
+    join(['binh=5','chi=−1'],(s,i)=>{
+      const y=536+i*144;
+      return (k>i?ten(1401,y-(i?26:46),1401,y-6,{m:luc,day:6})+
+        (k===i+1?mark:box)(1096,y,610,114,'this.ghi() · '+s,k===i+1?nau:luc):
+        strip(1096,y,610,114,M.nenXam));
+    })+label(472,586,'No transaction started',694,red,43)+
+    label(472,722,['Rows · empty','Rows · binh=5','Rows · binh=5, chi=−1'][k],766,nau,47)+note(tip);
+}
+
+// Cùng mã 7 suốt bốn lượt put. Cây cuối chỉ biểu diễn hình dạng, không suy đoán thứ tự khoá.
+function treeify([tip]){
+  return join(['Put 8','Put 9','Put 10','Put 11'],(s,i)=>{
+    const y=282+i*145,n=[16,32,64,64][i],m=i===3?nau:lam;
+    const table=join(Array.from({length:n}),(_,j)=>
+      hop(405+j%16*31,y-13*n/16+Math.floor(j/16)*26,26,21,{r:3,v:j===7?nau:lam,n:j===7?nau:M.nenLam,day:2}));
+    const nodes=[[1390,638],[1250,680],[1530,680],[1180,723],[1320,723],[1460,723],[1600,723],[1130,770],[1230,770],[1550,770],[1650,770]];
+    const tree=join(nodes,([x,v],j)=>{
+      if(!j)return '';
+      const [a,b]=nodes[[0,0,0,1,1,2,2,3,3,6,6][j]];
+      return `<path d="M${x} ${v} L${a} ${b}" stroke="${xam}" stroke-width="7"/>`;
+    })+join(nodes,([x,v],j)=>`<circle cx="${x}" cy="${v}" r="17" fill="${j>6?red:xam}"/>`);
+    const chain=join(Array.from({length:i+8}),(_,j)=>{
+      const x=1105+j*63;
+      return (j?`<path d="M${x-27} ${y} h30" stroke="${lam}" stroke-width="7"/>`:'')+
+        hop(x,y-29,42,58,{r:8,n:j===i+7?nau:lam});
+    });
+    return line(103,y,s,168,m,44)+table+ten(934,y,1053,y,{m,day:8})+(i===3?tree:chain)+
+      label(1780,y,i===3?'Tree':'List',188,m,44)+label(323,y,n+' slots',148,m,35);
+  })+note(tip);
 }

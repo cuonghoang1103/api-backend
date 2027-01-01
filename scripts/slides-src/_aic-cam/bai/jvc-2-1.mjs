@@ -1,0 +1,22 @@
+export const title = "Primitives, wrappers and precise numbers";
+export const pages = [
+  ["cover", "How can thirty days turn negative?", "The calculation can overflow before Java stores the result. The type of each input matters."],
+  ["table", "Each primitive type has an object partner.", "A primitive holds a value directly. A wrapper variable holds a reference and can be null.", "byte, short/Byte, Short", "int, long/Integer, Long", "float, double/Float, Double", "char, boolean/Character, Boolean"],
+  ["terminal", "An int wraps around at its limits.", "Overflow crosses the signed boundary without an automatic warning. Even the absolute value can remain negative.", "MAX_VALUE + 1        = -2147483648:::Lowest int", "MIN_VALUE - 1        = 2147483647:::Highest int", "Math.abs(MIN_VALUE)  = -2147483648:::Still negative"],
+  ["pairs", "One letter changes the multiplication itself.", "msPerDay * 30", "−1702967296", "msPerDay * 30L", "2592000000", "A long input widens the calculation before the result can overflow an int."],
+  ["trace", "Adding two wrappers starts by opening them.", "The compiler calls intValue on both inputs before it can add their numbers.", "1", "Open a and b/1000, 2000/Two int values", "Run iadd/3000/Primitive sum", "Call valueOf/Integer/Return object"],
+  ["trace", "The addition works on two ordinary integers.", "Both objects have supplied their numbers. The intermediate sum is still a primitive value.", "2", "Open a and b/1000, 2000/Two int values", "Run iadd/3000/Primitive sum", "Call valueOf/Integer/Return object"],
+  ["trace", "The return type brings the wrapper back.", "The compiler calls valueOf because the method promises to return an Integer object.", "3", "Open a and b/1000, 2000/Two int values", "Run iadd/3000/Primitive sum", "Call valueOf/Integer/Return object"],
+  ["guess", "Which comparison is false on the default JDK here?", "Each pair contains two boxed integers with equal values. Which test fails?", "127 with ==", "128 with ==", "128 with equals"],
+  ["split", "The two boxes for 128 are separate here.", "First variable", "Second variable", "128", "B fails because identity differs. C checks the contents, so it still passes."],
+  ["terminal", "The cache can extend beyond the required range.", "These results describe the default run. A larger cache can change identity without changing equality.", "127 == 127 : true:::Shared", "128 == 128 : false:::Separate", "128 equals 128 : true:::Equal values"],
+  ["graph", "A missing key can break an innocent assignment.", "Assigning to int forces Java to open the result even when the map returns null.", "Map.get/Missing key", "intValue/No receiver", "Exception/No number"],
+  ["bars", "Boxing changes how much memory a loop allocates.", "int array", "40000016 bytes", "Boxed list", "326140440 bytes", "These totals count allocations during the run, including storage used as the list grows."],
+  ["parts", "A double stores a binary approximation.", "The repeating binary digits of 0.1 must stop when the available fraction bits run out.", "Sign/1 bit/Positive or negative", "Exponent/11 bits/Power of two", "Fraction/52 bits/Significant digits"],
+  ["mistake", "A rounded sum can miss an exact test.", "0.1 + 0.2", "0.30000000000000004", "Decimal text inputs", "Exact decimal sum", "A printed decimal can hide a small difference in the stored number."],
+  ["fork", "Decimal equality can include the number of places.", "The numbers have equal size, but equals also checks how many decimal places were recorded.", "2.0 and 2.00/Same amount", "compareTo/Returns zero", "equals/Returns false"],
+  ["time", "A price calculation needs a rounding rule.", "Dividing one by three has no finite decimal result, so the calculation must specify how to round.", "Input/Decimal text", "Calculation/BigDecimal", "Division/Choose precision", "Result/Round as agreed"],
+  ["interview", "Why can a positive duration become negative?", "Both operands were int, so multiplication overflowed.", "Using a long operand widens the calculation in time.", "A long result variable fixes everything."],
+  ["practice", "Repair three calculations and explain each change.", "Compare boxed values by content", "Add prices from decimal text", "Widen the duration before multiplying"],
+  ["recap", "Four questions catch common number mistakes.", "Can the calculation overflow?", "Could the box be empty?", "Are we comparing values or references?", "Does the amount need exact decimals?"],
+];

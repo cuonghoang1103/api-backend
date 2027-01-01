@@ -25,7 +25,7 @@ export const TRANG_HOI: Readonly<Record<string, readonly string[]>> = {
   '/ct-courses': ['học lập trình trên iphone', 'app học khoá it trên ipad', 'tải app ct courses', 'learn to code on my iphone'],
   '/ct-work': ['app quản lý dự án trên điện thoại', 'app chia việc cho nhóm', 'ct work là app gì', 'project management app for iphone'],
   '/cv': ['làm cv xin việc it', 'viết cv cho sinh viên chưa có kinh nghiệm', 'sửa cv bằng ai', 'build a resume'],
-  '/dashboard': ['xem tổng quan của mình', 'bảng điều khiển cá nhân', 'hôm nay mình có việc gì trên web', 'my dashboard'],
+  '/dashboard': ['xem tổng quan của mình', 'bảng điều khiển cá nhân', 'hôm nay mình có việc gì trên web', 'my dashboard', 'theo dõi mục tiêu và điểm yếu của mình mỗi ngày', 'nhân vật lớn lên cùng mình', 'phiên bản của mình hôm nay', 'grow a little every day'],
   '/dev-lab': ['xem event loop javascript chạy', 'xem câu join sql ghép từng dòng', 'mô phỏng container docker sống chết', 'xem câu lệnh sql ghép bảng thế nào', 'step through a sql join', 'see how a join matches rows'],
   '/download': ['tải app cho máy tính', 'cài cuongthai trên windows', 'cài trên mac', 'cài trên linux', 'download the desktop app'],
   '/download/ct-work': ['tải ct work cho máy tính', 'ct work bản windows', 'ct work desktop app', 'cài ct work trên mac'],

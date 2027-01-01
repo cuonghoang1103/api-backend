@@ -71,6 +71,7 @@ export const DUONG_TINH: readonly string[] = [
   "/cv/xem",
   "/dashboard",
   "/dashboard/cyber-tasks",
+  "/dashboard/lich",
   "/dev-lab",
   "/dieu-khoan-su-dung",
   "/download",

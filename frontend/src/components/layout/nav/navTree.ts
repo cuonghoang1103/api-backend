@@ -494,7 +494,7 @@ export const NAV_TREE: NavMenu[] = [
 /** Avatar-menu destinations (also searchable in ⌘K). Order = menu order. */
 export const ACCOUNT_LINKS: NavItem[] = [
   { href: '/dashboard', icon: SquaresFour, gate: 'auth',
-    title: { en: 'Dashboard', vi: 'Bảng điều khiển' }, desc: { en: 'Your overview.', vi: 'Tổng quan của bạn.' } },
+    title: { en: 'Dashboard', vi: 'Bảng điều khiển' }, desc: { en: 'Today, your goals, and a 3D you that grows with them.', vi: 'Việc hôm nay, mục tiêu và nhân vật 3D lớn lên cùng bạn.' } },
   { href: '/profile', icon: UserCircle, gate: 'auth',
     title: { en: 'Profile', vi: 'Trang cá nhân' }, desc: { en: 'Your public profile.', vi: 'Trang cá nhân công khai.' } },
   { href: '/bang-hoc', icon: CalendarCheck, gate: 'admin',

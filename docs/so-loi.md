@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 02/01/2027 — Web — Bỏ đánh dấu đã trả một kỳ nợ USD thì ví được cộng lại sai số tiền (WEB-157)
+- **Triệu chứng:** trả một kỳ nợ USD bằng ví VND, sau đó tỷ giá đổi, rồi bỏ đánh dấu đã trả ⇒ ví nhận lại số khác với số đã trừ. Tổng "đã trả tháng này" cũng đổi theo tỷ giá mới.
+- **Nguyên nhân:** `src/services/finance/debt.service.ts` tính lại tiền hoàn theo tỷ giá hiện tại vì bảng khoản trả không lưu số thực trừ.
+- **Cách sửa (commit cùng mục này):** lưu `walletAmount` và lịch trước khi trả; hoàn đúng số đó; khoá cả khoản nợ khi trả/hoàn/sửa để hai tab không đè nhau; thêm màn sửa một khoản đã trả. Khoản trả cũ chưa có số lưu thì vẫn tính theo tỷ giá như trước.
+- **Ảnh hưởng:** chỉ nợ khác đồng tiền với ví. Xoá khoản nợ vẫn KHÔNG cộng tiền lại vào ví, vì tiền đã trả là tiền thật đã đi.
+- **Bài học:** bút toán hoàn phải đảo đúng số đã ghi, không được tính lại từ dữ liệu có thể đổi.
+
+### 02/01/2027 — Web — Đăng nhập xong không quay lại trang đang định mở (WEB-156)
+- **Triệu chứng:** mở một trang cần đăng nhập bằng đường dẫn có `next=…`, đăng nhập xong thì về trang mặc định.
+- **Nguyên nhân:** `frontend/src/lib/duongQuayVe.ts` chỉ đọc tên tham số cũ, không đọc `next`.
+- **Cách sửa (commit cùng mục này):** nhận thêm `next`, vẫn qua bộ lọc chỉ cho đường nội bộ của web; có phép kiểm.
+- **Ảnh hưởng:** người mở liên kết từ lời nhắc phải tự tìm lại trang.
+- **Bài học:** hai chỗ cùng nói một việc thì dùng chung một tên tham số, và phép kiểm phải đi hết vòng mở trang → đăng nhập → quay lại.
+
 ### 01/01/2027 — Video — giọng đánh vần chữ viết hoa ("HOẶC" ⇒ "họt kê") (WEB-155)
 - **Triệu chứng:** từ tiếng Việt viết hoa để nhấn mạnh (KHÔNG, HOẶC, TRƯỚC…) nghe thành từng chữ cái. 648 chỗ nghi trong 247 tập đã thu; điểm chấm cả câu vẫn trên 0,9 nên lọt lưới.
 - **Nguyên nhân:** `video-bai-giang/giong/phienAmBai.ts › _chuGoc` chỉ hạ thường các chữ CÓ DẤU, để lại chữ không dấu viết hoa ("HOặC", "KHôNG"), giọng hiểu là chữ viết tắt.

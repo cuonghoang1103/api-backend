@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T12:49. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-5.mjs';
+
 export default {
   title: "Chapter 5 — Clean, hexagonal and onion architecture|||Chương 5 — Clean, hexagonal và onion architecture",
   description: "Giữ lõi nghiệp vụ độc lập khỏi framework, CSDL và giao diện.",
@@ -182,6 +184,7 @@ export default {
   <li><strong>Transaction boundaries (<code>BEGIN…COMMIT</code> / <code>@Transactional</code>) &amp; external side effects:</strong> A single <strong>Inbound Use Case</strong> is the natural unit of work. Wrap the use case boundary in a transaction at the <strong>Composition Root</strong> (for example, a transactional decorator / Unit-of-Work wrapper in Node.js, or <code>@Transactional</code> at the application/configuration boundary in Spring Boot — Lesson 5.3) rather than passing raw SQL transaction handles into domain logic. Crucially, when a use case does both <code>repo.save(job)</code> and <code>notifier.notify(...)</code>, <strong>do NOT call an external SMTP/HTTP server inside an open DB transaction</strong> (slow networks hold DB locks, and a DB rollback after sending mail creates phantom notifications). Instead, write the job and an outbox event in the <strong>same DB transaction</strong>, and deliver the email asynchronously <strong>after commit</strong> — the <strong>Transactional Outbox</strong> pattern covered in <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Lesson 9.3</a>.</li>
 </ul>
 
+${hinh[0][0][0]}
 <h3>3. Swapping the Database and UI without touching the core — and the Attacker’s Angle</h3>
 <p>Before we run the code, pause and ask three concrete <strong>"What if…?"</strong> questions from student capstones and real production backends:</p>
 <ul>
@@ -234,6 +237,7 @@ export default {
   </div>
 </div>
 
+${hinh[0][1][0]}
 <h3>4. Hands-on step by step: build, swap, and audit on your machine (Node.js &amp; TypeScript)</h3>
 <p>Every script below lives in <code>chay/swarch-5-1-hexagonal/</code> and runs directly with zero external npm installs. <strong>Node version note:</strong> On Node <code>22.18+</code> and <code>23.6+</code> (including the authoring machine: <code>macOS arm64</code>, <code>Node v26.8.1</code>), <code>node file.ts</code> executes erasable TypeScript directly; if your machine has an earlier Node 22.x release, add <code>--experimental-strip-types</code>. Built-in <code>node:sqlite</code> (<code>DatabaseSync</code>) requires Node <code>22.13+</code> / <code>23.4+</code>.</p>
 
@@ -905,6 +909,7 @@ Meanwhile, lookup modules (Room Directory, FAQ) are pure CRUD with no invariants
   <li><strong>Ranh giới giao dịch (<code>BEGIN…COMMIT</code> / <code>@Transactional</code>) &amp; tác dụng phụ ra ngoài:</strong> Một <strong>Use Case cổng vào</strong> chính là đơn vị giao dịch tự nhiên. Hãy bọc giao dịch quanh lời gọi use case ở <strong>Composition Root</strong> (dạng transactional decorator / Unit-of-Work bên Node.js, hoặc <code>@Transactional</code> ở lớp application/cấu hình bên Spring Boot — Bài 5.3) để không rò tay cầm kết nối SQL vào luật miền. Quan trọng hơn: khi một use case vừa <code>repo.save(job)</code> vừa <code>notifier.notify(...)</code>, <strong>KHÔNG gọi SMTP/HTTP ra mạng bên trong giao dịch CSDL đang mở</strong> (mạng chậm làm treo khoá bảng, và nếu CSDL rollback sau khi đã gửi mail thì người dùng nhận thư "ma"). Thay vào đó, ghi đơn in cùng bản ghi hàng đợi thông báo trong <strong>cùng một giao dịch CSDL</strong>, rồi mới gửi thư bất đồng bộ <strong>sau khi commit</strong> — đó là mẫu <strong>Transactional Outbox</strong> sẽ học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Bài 9.3</a>.</li>
 </ul>
 
+${hinh[0][0][1]}
 <h3>3. Đổi CSDL, đổi giao diện không đụng lõi — và Góc kẻ xấu</h3>
 <p>Trước khi chạy code, hãy đặt ba câu hỏi <strong>"Nếu… thì sao?"</strong> rất thật từ đồ án SWP391/SEP490 và công việc OJT:</p>
 <ul>
@@ -957,6 +962,7 @@ Meanwhile, lookup modules (Room Directory, FAQ) are pure CRUD with no invariants
   </div>
 </div>
 
+${hinh[0][1][1]}
 <h3>4. Chạy thử từng bước trên máy bạn (Node.js &amp; TypeScript)</h3>
 <p>Mọi kịch bản dưới đây nằm sẵn trong <code>chay/swarch-5-1-hexagonal/</code> và chạy thẳng không cần <code>npm install</code>. <strong>Lưu ý phiên bản Node:</strong> Từ Node <code>22.18+</code> và <code>23.6+</code> (gồm máy soạn: <code>macOS arm64</code>, <code>Node v26.8.1</code>), lệnh <code>node file.ts</code> chạy thẳng TypeScript có kiểu xoá được; nếu máy bạn dùng bản Node 22 cũ hơn thì thêm cờ <code>--experimental-strip-types</code>. Module dựng sẵn <code>node:sqlite</code> (<code>DatabaseSync</code>) chạy không cần cờ từ Node <code>22.13+</code> / <code>23.4+</code>.</p>
 
@@ -1612,6 +1618,7 @@ Trong khi đó các module danh mục (Danh sách phòng, FAQ) là CRUD thuần 
 
 <p><strong>What data is allowed to cross a ring boundary?</strong> Only <strong>simple, flat data structures</strong> (plain TypeScript interfaces/objects or Java <code>record</code>s) owned by the inner side of the boundary! Never pass a raw SQLite row, a Prisma generated model, a JPA <code>@Entity</code>, or an Express <code>Request</code> across the Ring 3 → Ring 2 boundary. If you pass a database row into a Use Case, you have silently violated the Dependency Rule: the inner ring is now coupled to the outer ring’s schema format.</p>
 
+${hinh[1][0][0]}
 <h3>3. Connecting to DIP in SOLID: how runtime flow goes outward while source dependencies point inward</h3>
 <p>At first glance, the Dependency Rule looks impossible. Look at step 4 of returning a lab kit: <code>ReturnEquipmentInteractor</code> (Ring 2) MUST save the updated loan to SQLite (Ring 3/4) and MUST send the result to <code>HttpJsonLoanPresenter</code> or <code>CliReceiptPresenter</code> (Ring 3). If Ring 2 calls Ring 3 at runtime, how can Ring 2 avoid importing Ring 3?</p>
 
@@ -1653,6 +1660,7 @@ Trong khi đó các module danh mục (Danh sách phòng, FAQ) là CRUD thuần 
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Putting the <code>LoanGateway</code> or <code>OutputBoundary</code> interface inside <code>03-interface-adapters/</code> (the wrong ring!).</strong> Many developers understand "code to an interface" from SOLID, so they create <code>interface LoanGateway</code> right next to <code>SqliteLoanGateway</code> inside <code>03-interface-adapters/</code> and then import it into <code>02-use-cases/return-equipment-interactor.ts</code>. Look at what just happened: Ring 2 is now importing Ring 3! Even though it is an interface, <strong>interface ownership matters</strong>. Under DIP (and Clean/Onion), the <em>client</em> (Ring 2 Use Case) MUST own the interface it calls; the <em>provider</em> (Ring 3 Gateway/Presenter) reaches inward to implement it.</p></div>
 
+${hinh[1][1][0]}
 <h3>4. "What if…?", real-world incidents, and the Attacker’s Angle</h3>
 <p>Before we run code, stress-test this 4-ring model against three realistic "What if…?" changes you will face during SWP391 or an OJT internship:</p>
 <ol>
@@ -2299,6 +2307,7 @@ suspension thresholds) with screen orchestration and HTTP/CLI formatting.
 
 <p><strong>Dữ liệu nào được phép đi qua ranh giới giữa các vòng?</strong> Chỉ có <strong>cấu trúc dữ liệu đơn giản, phẳng (plain data structures)</strong> — như interface/object TypeScript thuần hoặc Java <code>record</code> — do vòng bên trong định nghĩa! Tuyệt đối không truyền dòng bảng SQLite, model do Prisma sinh ra, JPA <code>@Entity</code> hay Express <code>Request</code> vượt qua biên Vòng 3 → Vòng 2. Chỉ cần bạn truyền một dòng CSDL vào Use Case, bạn đã âm thầm phá vỡ Quy tắc phụ thuộc vì vòng trong nay bị buộc chặt vào định dạng bảng của vòng ngoài.</p>
 
+${hinh[1][0][1]}
 <h3>3. Liên hệ chữ D trong SOLID (DIP): làm sao luồng chạy đi ra ngoài mà mũi tên import vẫn chĩa vào trong?</h3>
 <p>Thoạt nhìn, Quy tắc phụ thuộc nghe như điều bất khả thi. Hãy nhìn bước 4 khi sinh viên trả thiết bị: <code>ReturnEquipmentInteractor</code> (Vòng 2) BẮT BUỘC phải lưu phiếu vào SQLite (Vòng 3/4) và BẮT BUỘC phải gửi kết quả tới <code>HttpJsonLoanPresenter</code> hoặc <code>CliReceiptPresenter</code> (Vòng 3). Nếu lúc chạy Vòng 2 gọi ra Vòng 3, làm sao Vòng 2 không cần <code>import</code> Vòng 3 được?</p>
 
@@ -2340,6 +2349,7 @@ suspension thresholds) with screen orchestration and HTTP/CLI formatting.
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Đặt interface <code>LoanGateway</code> hoặc <code>OutputBoundary</code> nhầm vào thư mục <code>03-interface-adapters/</code>!</strong> Nhiều bạn nhớ câu "lập trình theo interface" trong SOLID nên tạo <code>interface LoanGateway</code> nằm ngay cạnh <code>SqliteLoanGateway</code> trong <code>03-interface-adapters/</code>, rồi cho <code>02-use-cases/return-equipment-interactor.ts</code> import từ đó. Hãy nhìn mũi tên vừa tạo ra: Vòng 2 đang import Vòng 3! Dù đó là interface, <strong>quyền sở hữu interface (interface ownership) mới là thứ quyết định chiều phụ thuộc</strong>. Theo DIP (và Onion/Clean), <em>bên gọi</em> (Vòng 2 Use Case) PHẢI sở hữu interface mà nó cần; <em>bên cài đặt</em> (Vòng 3 Gateway/Presenter) phải vươn vào trong để cài đặt nó.</p></div>
 
+${hinh[1][1][1]}
 <h3>4. "Nếu… thì sao?", sự cố thực tế và Góc kẻ xấu</h3>
 <p>Trước khi chạy mã thật, hãy thử ba tình huống <strong>"Nếu… thì sao?"</strong> rất dễ gặp ở đồ án SWP391 hoặc kỳ thực tập OJT:</p>
 <ol>
@@ -3025,6 +3035,7 @@ ngưỡng đình chỉ) với logic điều phối từng màn hình và định
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Using <code>BeanUtils.copyProperties(entity, domain)</code> or spreading raw Prisma rows (<code>{ ...row }</code>) to "save time".</strong> Reflection copy helpers and object spreads fail silently the day someone renames <code>bookingDate</code> to <code>reservationDate</code>, force mutable setters on your domain model, skip <code>reconstitute()</code> integrity checks, and accidentally copy DB-only columns like <code>internal_audit_note</code> straight into response payloads! <strong>Fix:</strong> Write a short, explicit <code>PersistenceMapper</code> (or compile-time MapStruct mapper with explicit factory methods) so the TypeScript or Java compiler immediately catches any missing or renamed field.</p></div>
 
+${hinh[2][0][0]}
 <h3>4. Wiring beans and transactions at the edge: zero <code>@Service</code> in the core</h3>
 <p>Now comes the subtle part that trips up even experienced Spring Boot developers: <strong>if <code>ReserveLabRoomService</code> has NO <code>@Service</code> and NO <code>@Transactional</code> annotation, how does Spring Boot discover it, inject its ports, and manage database transactions?</strong></p>
 
@@ -3078,6 +3089,7 @@ ngưỡng đình chỉ) với logic điều phối từng màn hình và định
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Calling a <code>@Transactional</code> method from inside the same class (self-invocation).</strong> Remember <a href="/courses/spring-boot/learn?lessonSlug=sb-3-5-proxy-aop">Spring Boot Course · Lesson 3.5</a>: Spring’s <code>@Transactional</code> works through a runtime proxy wrapping the bean. If <code>methodA()</code> calls <code>this.methodB()</code> on the same object, the call bypasses the proxy and <code>@Transactional</code> silently does <strong>nothing</strong> — your partial writes never roll back! Using an explicit <code>TransactionRunnerPort</code> backed by Spring’s <code>TransactionTemplate</code> completely eliminates self-invocation surprises because the transaction executes imperatively around the lambda every single time.</p></div>
 
+${hinh[2][1][0]}
 <h3>5. "What if…?", real-world incidents, and the Attacker’s Angle</h3>
 <p>Stress-test this implementation blueprint against three realistic "What if…?" changes you will encounter on SWP391 or an FPT Software OJT project:</p>
 <ol>
@@ -3872,6 +3884,7 @@ broken invariants via no-arg constructors/setters, hidden column leaks, and slow
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Dùng <code>BeanUtils.copyProperties(entity, domain)</code> hoặc trải nguyên hàng Prisma (<code>{ ...row }</code>) cho "nhanh".</strong> Công cụ sao chép bằng reflection và toán tử spread hỏng âm thầm vào đúng ngày ai đó đổi <code>bookingDate</code> thành <code>reservationDate</code>, ép bạn mở setter lung tung trên mô hình miền, bỏ qua chốt kiểm của <code>reconstitute()</code>, và vô tình chép cả cột nội bộ như <code>internal_audit_note</code> ra ngoài API! <strong>Cách tránh:</strong> Viết một <code>PersistenceMapper</code> tường minh ngắn gọn (hoặc dùng MapStruct lúc biên dịch kèm factory method rõ ràng) để trình biên dịch TypeScript/Java báo đỏ ngay nếu thiếu hoặc sai tên trường.</p></div>
 
+${hinh[2][0][1]}
 <h3>4. Cấu hình bean và ranh giới giao dịch ở rìa: lõi sạch bóng <code>@Service</code></h3>
 <p>Tới đây xuất hiện câu hỏi hay làm cả dev Spring Boot có kinh nghiệm cũng phải khựng lại: <strong>nếu <code>ReserveLabRoomService</code> KHÔNG có <code>@Service</code> và KHÔNG có <code>@Transactional</code>, thì Spring Boot biết nó ở đâu để tạo bean, tiêm các port vào, và quản lý giao dịch CSDL bằng cách nào?</strong></p>
 
@@ -3925,6 +3938,7 @@ broken invariants via no-arg constructors/setters, hidden column leaks, and slow
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Gọi một hàm <code>@Transactional</code> từ bên trong chính lớp đó (self-invocation).</strong> Nhớ lại <a href="/courses/spring-boot/learn?lessonSlug=sb-3-5-proxy-aop">Khoá Spring Boot · Bài 3.5</a>: <code>@Transactional</code> của Spring hoạt động nhờ một lớp proxy bọc bên ngoài bean. Nếu <code>methodA()</code> gọi <code>this.methodB()</code> trên cùng đối tượng, lời gọi đi xuyên qua chính nó mà KHÔNG đi qua proxy nên <code>@Transactional</code> âm thầm <strong>vô tác dụng</strong> — ghi hỏng giữa chừng sẽ không rollback! Dùng <code>TransactionRunnerPort</code> tường minh chạy trên <code>TransactionTemplate</code> của Spring loại bỏ hoàn toàn bẫy tự gọi này vì giao dịch luôn mở chủ động quanh lambda ở mọi lần gọi.</p></div>
 
+${hinh[2][1][1]}
 <h3>5. "Nếu… thì sao?", liên hệ sự cố thật và Góc kẻ xấu</h3>
 <p>Thử đặt bộ khung này trước ba tình huống "Nếu… thì sao?" cực sát với đồ án SWP391 và kỳ OJT tại FPT Software:</p>
 <ol>
@@ -4622,6 +4636,7 @@ broken invariants via no-arg constructors/setters, hidden column leaks, and slow
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Only banning <code>domain</code> from calling outward while forgetting to ban <code>adapter.in</code> from calling <code>adapter.out</code>.</strong> Many first-time ArchUnit setups check only <em>"domain must not depend on adapter"</em> and celebrate. Meanwhile, a hurried developer imports <code>JpaCalibrationAdapter</code> straight into <code>CalibrationHttpController</code>, completely skipping <code>CertifySensorService</code> and its domain validation! Your domain looks spotless, yet production data gets corrupted through the back door. <strong>Fix:</strong> Always enforce adapter isolation (via ArchUnit’s <code>onionArchitecture()</code> or explicit rules forbidding <code>adapter.in..</code> and sibling <code>adapter.out..</code> packages from accessing each other).</p></div>
 
+${hinh[3][0][0]}
 <h3>3. jMolecules: semantic architecture stereotypes that survive package renames</h3>
 <p>Package-based rules like <code>resideInAPackage("..adapter.out..")</code> work great — until they hit two subtle weaknesses in real projects:</p>
 <ul>
@@ -4740,6 +4755,7 @@ freeze.refreeze=false</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Freezing a brand-new greenfield module, flipping <code>allowStoreCreation=true</code> or <code>freeze.refreeze=true</code> on CI, or leaving <code>archunit_store/</code> unguarded in Git.</strong> Many developers mistakenly assume <code>allowStoreUpdate=true</code> is what adds new violations, or casually enable <code>allowStoreCreation=true</code> / <code>freeze.refreeze=true</code> on CI to "make the build pass." In reality, <code>allowStoreCreation</code> defaults to <code>false</code> for a reason: if set to <code>true</code> on CI and the store directory is missing, ArchUnit creates a brand-new store from the broken code and turns CI green; and <code>freeze.refreeze=true</code> overwrites the store with new violations! Meanwhile, turning <code>allowStoreUpdate=false</code> only stops the baseline from shrinking as old debt is fixed. <strong>Fix:</strong> Never use <code>freeze()</code> on greenfield modules; generate the initial legacy baseline locally with <code>allowStoreCreation=true</code> once and commit it; keep <code>freeze.store.default.allowStoreCreation=false</code> and <code>freeze.refreeze=false</code> on CI (leaving <code>allowStoreUpdate=true</code> so resolved debt shrinks the ratchet); and protect architecture tests, <code>archunit.properties</code>, and every diff in <code>archunit_store/</code> with GitHub <code>CODEOWNERS</code> requiring tech-lead review.</p></div>
 
+${hinh[3][1][0]}
 <h3>5. When a boundary breaks, the build turns red: CI gates, "What if…?", real incidents, and the attacker’s angle</h3>
 <p>An architecture test that developers only run "when they remember" is barely better than a wiki page. The real leverage arrives when the suite runs automatically on every pull request in GitHub Actions (or GitLab CI / Jenkins) as a <strong>required status check</strong>: compile/typecheck → unit tests → <strong>architecture boundary tests</strong>. If even a single forbidden dependency slips in, the process exits with code <code>1</code>, GitHub marks the PR red, and the <strong>Merge</strong> button locks until the code is fixed.</p>
 
@@ -5343,6 +5359,7 @@ or utils/ detours, while enabling strict rules on legacy modules at once would h
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Chỉ cấm <code>domain</code> gọi ra ngoài mà quên cấm <code>adapter.in</code> gọi thẳng <code>adapter.out</code>.</strong> Rất nhiều đội mới cài ArchUnit chỉ viết đúng một luật <em>"domain không được phụ thuộc vào adapter"</em> rồi yên tâm ăn mừng. Trong lúc đó, một lập trình viên đang vội import thẳng <code>JpaCalibrationAdapter</code> vào <code>CalibrationHttpController</code>, bỏ qua hoàn toàn <code>CertifySensorService</code> cùng mọi kiểm tra bất biến nghiệp vụ! Tầng domain trông vẫn sạch bóng, nhưng dữ liệu production bị ghi thẳng qua cửa hậu và hỏng lúc nào không hay. <strong>Cách tránh:</strong> Luôn khoá cả sự cô lập giữa các adapter (dùng <code>onionArchitecture()</code> có sẵn của ArchUnit hoặc viết luật tường minh cấm <code>adapter.in..</code> và các gói <code>adapter.out..</code> gọi chéo nhau).</p></div>
 
+${hinh[3][0][1]}
 <h3>3. jMolecules: gắn nhãn ngữ nghĩa kiến trúc để luật không vỡ khi đổi tên thư mục</h3>
 <p>Các luật dựa theo tên package kiểu <code>resideInAPackage("..adapter.out..")</code> chạy rất tốt — cho tới khi gặp hai điểm yếu tinh vi trong dự án thật:</p>
 <ul>
@@ -5461,6 +5478,7 @@ freeze.refreeze=false</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Đóng băng cả module xây mới (greenfield), bật <code>allowStoreCreation=true</code> hay <code>freeze.refreeze=true</code> trên CI, hoặc bỏ ngỏ <code>archunit_store/</code> trong Git không ai review.</strong> Nhiều người dễ nhầm rằng <code>allowStoreUpdate=true</code> là nguyên nhân khiến CI tự ghi thêm vi phạm mới, hoặc tiện tay bật <code>allowStoreCreation=true</code> / <code>freeze.refreeze=true</code> trên CI để "build xanh cho kịp giao". Thực tế, mặc định của <code>allowStoreCreation</code> là <code>false</code> có lý do rất rõ: bật <code>true</code> trên CI thì chỉ cần thiếu thư mục kho, ArchUnit sẽ tự dựng kho mới từ mã hiện tại và nuốt sạch mọi lỗi; còn <code>freeze.refreeze=true</code> sẽ ghi đè vi phạm mới thẳng vào kho! Trong khi đó, đặt <code>allowStoreUpdate=false</code> chỉ làm cơ chế ratchet không co baseline xuống được khi nợ cũ được sửa. <strong>Cách tránh:</strong> Tuyệt đối không dùng <code>freeze()</code> cho module xây mới; chỉ bật tạm <code>allowStoreCreation=true</code> ở máy dev lúc tạo baseline lần đầu rồi commit lên Git; giữ <code>freeze.store.default.allowStoreCreation=false</code> và <code>freeze.refreeze=false</code> trên CI (giữ <code>allowStoreUpdate=true</code> để baseline co lại khi nợ cũ giảm); và khoá bộ test kiến trúc, <code>archunit.properties</code> cùng mọi thay đổi (diff) trong <code>archunit_store/</code> bằng GitHub <code>CODEOWNERS</code> bắt buộc tech lead duyệt.</p></div>
 
+${hinh[3][1][1]}
 <h3>5. Ranh giới hỏng thì build đỏ: nối vào CI/CD, "Nếu… thì sao?", sự cố thật và Góc kẻ xấu</h3>
 <p>Một bài test kiến trúc chỉ chạy khi lập trình viên "nhớ thì bấm" chẳng hơn trang wiki là bao. Sức mạnh thật sự chỉ phát huy khi bộ test đó chạy tự động trên từng Pull Request trong GitHub Actions (hoặc GitLab CI / Jenkins) dưới dạng <strong>cổng kiểm tra bắt buộc (required status check)</strong>: biên dịch/kiểm kiểu → unit test → <strong>architecture boundary test</strong>. Hễ lọt dù chỉ một dòng phụ thuộc sai, tiến trình thoát với mã <code>1</code>, GitHub tô đỏ PR, và nút <strong>Merge</strong> bị khoá cứng cho đến khi lỗi được sửa.</p>
 
@@ -6108,6 +6126,7 @@ or utils/ detours, while enabling strict rules on legacy modules at once would h
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — The "100% Mocked Green" Illusion (skipping real DB &amp; adapter tests).</strong> Pure-core tests with fakes verify <em>business logic</em>, not <em>infrastructure truth</em>. An in-memory <code>Map</code> never enforces SQL <code>CHECK(remaining_ml &gt;= 0)</code> constraints, <code>UNIQUE</code> indexes, foreign keys, transaction isolation levels, SQL dialect bugs, or ORM schema drift. If your test suite has 200 pure-core unit tests and <strong>zero</strong> integration tests against a real database adapter, your build can glow green while production crashes on the first real SQL query. <strong>Fix:</strong> Pair a wide base of fast pure-core tests with a thin, focused layer of real-DB contract and constraint tests (Test #4 &amp; Test #5 in Demo 3; Testcontainers in PostgreSQL/Spring Boot).</p></div>
 
+${hinh[4][0][0]}
 <h3>2. Thin CRUD applications do not need many layers: recognizing when Clean Architecture is overkill</h3>
 <p>After experiencing how fast and tidy <code>chemical-dispense</code> is, many developers fall into the <strong>Golden Hammer</strong> trap: <em>"Hexagonal Architecture is cleaner, so let’s use all 6 layers for every single table in LabFlow AI!"</em> Now test that belief on a second LabFlow slice: <strong>Lab Noticeboard &amp; Announcements</strong> (<code>modules/lab-announcements/</code>) — an admin page where lab staff create, list, pin/unpin, and delete notices (<code>id</code>, <code>title</code>, <code>body</code>, <code>category</code>, <code>pinned</code>, <code>publishedAtIso</code>, <code>expiresAtIso</code>). There are zero multi-entity calculations, zero state machines, and zero external hardware/payment gateways.</p>
 
@@ -6284,6 +6303,7 @@ or utils/ detours, while enabling strict rules on legacy modules at once would h
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Reaching for reflection auto-mappers (<code>BeanUtils.copyProperties</code>, <code>ModelMapper</code>, unchecked object spread <code>{ ...row }</code>) to "solve" mapping fatigue.</strong> When developers get exhausted writing mappers across 11 files, they often swap explicit mapping for runtime reflection or JS object spreads. That hides the problem and makes it <em>more</em> dangerous: a renamed field silently stops copying with zero compiler error, and an extra DB column (<code>internal_audit_note</code>) leaks straight into JSON responses. <strong>Fix:</strong> First ask whether the module even needs two models (Tier B Thin CRUD doesn’t!). Where two models ARE justified (Tier A), use short explicit mapper functions (TypeScript) or compile-time code generation like <strong>MapStruct</strong> with <code>unmappedTargetPolicy = ReportingPolicy.ERROR</code> (Java/Spring Boot) to catch omitted/unmapped target fields — and <strong>always</strong> pair them with DB round-trip tests (Test #7) because neither TypeScript strict mode nor MapStruct <code>ERROR</code> catches a nullable field hardcoded to <code>null</code> or mapped to the wrong value.</p></div>
 
+${hinh[4][1][0]}
 <h3>4. "What if…?", real incidents, and the Attacker’s Perspective</h3>
 <p>Before touching code, stress-test your judgment on three realistic "What if…?" situations you will face in SWP391 and during OJT:</p>
 <ul>
@@ -6747,6 +6767,7 @@ Review / Graduation Triggers (illustrative team thresholds):
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Ảo giác "100% Mock Xanh" (bỏ hẳn test CSDL thật và adapter).</strong> Test lõi thuần bằng fake chỉ chứng minh <em>logic nghiệp vụ</em>, hoàn toàn không chứng minh <em>sự thật ở tầng hạ tầng</em>. Một <code>Map</code> trong RAM không bao giờ thực thi ràng buộc SQL <code>CHECK(remaining_ml &gt;= 0)</code>, chỉ mục <code>UNIQUE</code>, khoá ngoại (foreign key), mức cô lập giao dịch (isolation level), lỗi cú pháp SQL hay sai lệch schema ORM. Nếu dự án có 200 unit test lõi thuần nhưng <strong>0</strong> test tích hợp chạm CSDL thật, CI có thể xanh mướt trong khi production sập ngay câu truy vấn đầu tiên. <strong>Cách tránh:</strong> Kết hợp nền rộng các test lõi thuần siêu nhanh với một lớp mỏng, trúng đích các bài test hợp đồng &amp; ràng buộc trên CSDL thật (Test #4 &amp; Test #5 ở Demo 3; Testcontainers với PostgreSQL/Spring Boot).</p></div>
 
+${hinh[4][0][1]}
 <h3>2. Ứng dụng CRUD mỏng không cần nhiều tầng: nhận diện khi Clean Architecture trở thành quá tay</h3>
 <p>Sau khi thấy <code>chemical-dispense</code> chạy gọn và test sướng tay, rất nhiều lập trình viên rơi vào bẫy <strong>Cây búa vàng (Golden Hammer)</strong>: <em>"Hexagonal sạch thế này thì mọi bảng trong LabFlow AI ta đều làm đủ 6 tầng hết cho đồng bộ!"</em> Giờ hãy kiểm chứng niềm tin đó trên lát cắt thứ hai của LabFlow: <strong>Bảng Thông báo &amp; Nội quy Phòng Lab</strong> (<code>modules/lab-announcements/</code>) — trang quản trị cho phép cán bộ lab tạo, liệt kê, ghim/bỏ ghim và xoá thông báo (<code>id</code>, <code>title</code>, <code>body</code>, <code>category</code>, <code>pinned</code>, <code>publishedAtIso</code>, <code>expiresAtIso</code>). Không có phép tính liên thực thể, không có máy trạng thái, không có cổng phần cứng hay thanh toán nào cả.</p>
 
@@ -6923,6 +6944,7 @@ Review / Graduation Triggers (illustrative team thresholds):
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Dùng mapper phản chiếu tự động (reflection auto-mapper như <code>BeanUtils.copyProperties</code>, <code>ModelMapper</code>, hay spread <code>{ ...row }</code> không kiểm soát) để "chữa" mệt mỏi ánh xạ.</strong> Khi chán cảnh gõ mapper qua 11 tệp, nhiều bạn thay bằng reflection lúc chạy hoặc spread nguyên hàng DB. Cách này chỉ giấu vấn đề đi và khiến nó <em>nguy hiểm hơn</em>: đổi tên một trường thì mapper lẳng lặng bỏ qua không báo lỗi biên dịch, còn thêm một cột DB nội bộ (<code>internal_audit_note</code>) thì nó tự chép thẳng ra JSON trả về người dùng. <strong>Cách tránh:</strong> Trước hết hỏi xem module đó có thật sự cần tách hai mô hình không (Hạng B thì KHÔNG!). Nơi thật sự cần tách (Hạng A), hãy dùng hàm mapper ngắn tường minh (TypeScript) hoặc công cụ sinh mã lúc biên dịch như <strong>MapStruct</strong> kèm <code>unmappedTargetPolicy = ReportingPolicy.ERROR</code> (Java/Spring Boot) để bắt lỗi quên trường bắt buộc / target chưa ánh xạ — và <strong>luôn</strong> ghép cùng test khứ hồi CSDL (Test #7) vì cả TypeScript strict lẫn MapStruct <code>ERROR</code> đều không bắt được trường nullable gán cứng <code>null</code> hay ánh xạ sai giá trị.</p></div>
 
+${hinh[4][1][1]}
 <h3>4. "Nếu… thì sao?", sự cố thật và Góc kẻ xấu</h3>
 <p>Trước khi gõ lệnh chạy thử, hãy rèn phản xạ đánh giá qua ba tình huống "Nếu… thì sao?" cực sát với đồ án SWP391 và kỳ thực tập OJT:</p>
 <ul>

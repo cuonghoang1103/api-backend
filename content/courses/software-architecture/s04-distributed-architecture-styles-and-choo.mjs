@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T10:32. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-4.mjs';
+
 export default {
   title: "Chapter 4 — Distributed architecture styles and choosing one|||Chương 4 — Các phong cách kiến trúc phân tán và cách chọn",
   description: "Nhiều đơn vị triển khai — được gì, trả giá gì.",
@@ -46,6 +48,7 @@ export default {
 
 <p>Richards &amp; Ford emphasize three core structural traits that make Service-Based Architecture uniquely adaptable. First, <strong>domain partitioning with familiar internal structure</strong>: each coarse-grained service represents a broad business domain (not a single table) and internally stays organized as a clean layered or modular application. Second, <strong>flexible topology variants</strong>: the API/reverse-proxy layer is <em>optional</em> (clients or separate domain UIs can either route through a thin proxy or talk straight to domain services), you can run one unified UI or multiple domain UIs, and you can start with one logically partitioned database and later split just <em>one</em> hot domain’s tables (such as <code>tel_readings</code>) into its own database while the remaining three still share PostgreSQL. Third, watch out for <strong>shared-library coupling</strong>: because coarse services often start in the same language and repository, teams are tempted to put shared domain models, ORM entities, or business helpers into a common library — any breaking edit to that shared library then forces coordinated rebuilds and lockstep deployments across every service, silently erasing independent deployability.</p>
 
+${hinh[0][0][0]}
 <h3>2. How Service-Based Architecture differs from Enterprise SOA (SWD392 Ch.16)</h3>
 <p>Students who took <strong>SWD392 Chapter 16</strong> often hear "Service-Based Architecture" and immediately think: <em>"Wait — isn’t that just SOA (Service-Oriented Architecture) with a shorter name?"</em> No — and confusing the two in a backend or architect interview is a classic red flag.</p>
 
@@ -229,6 +232,7 @@ export default {
 <span class="tok-keyword">GRANT SELECT, INSERT ON</span> tel_readings <span class="tok-keyword">TO</span> telemetry_app;
 <span class="tok-keyword">GRANT SELECT ON</span> v_lab_rooms_v1 <span class="tok-keyword">TO</span> telemetry_app;</code></pre>
 
+${hinh[0][1][0]}
 <h3>4. When Service-Based is "good enough" — real-world evidence, LabFlow perspective, and ADR-0024</h3>
 <p>The biggest myth in modern backend engineering is that every growing system must graduate from a monolith straight into dozens of microservices. In reality, <strong>for a huge number of real products, Service-Based Architecture is not a temporary compromise — it is the optimal long-term architecture</strong>.</p>
 
@@ -537,6 +541,7 @@ spring:
 
 <p>Richards &amp; Ford nhấn mạnh ba đặc điểm cốt lõi giúp Kiến trúc dựa trên dịch vụ linh hoạt vượt trội. Thứ nhất, <strong>chia dịch vụ theo miền nhưng giữ cấu trúc nội bộ quen thuộc</strong>: mỗi dịch vụ thô ôm trọn một miền nghiệp vụ lớn (không phải 1 bảng CRUD đơn lẻ) và bên trong vẫn có thể tổ chức theo phân tầng (layered) hoặc mô-đun sạch sẽ. Thứ hai, <strong>biến thể cấu trúc (topology variants) linh hoạt</strong>: lớp API/reverse proxy là <em>tuỳ chọn</em> (client hoặc các UI theo miền có thể đi qua proxy mỏng hoặc gọi thẳng vào từng dịch vụ miền), có thể giữ 1 UI chung hay tách nhiều UI theo miền, và có thể dùng 1 CSDL chung phân vùng logic rồi sau này tách riêng CSDL của <em>một vài</em> miền nóng (như <code>tel_readings</code>) khi thực sự cần trong khi các dịch vụ còn lại vẫn dùng chung PostgreSQL. Thứ ba, cần cảnh giác rủi ro <strong>mã dùng chung (shared library) gây ghép nối</strong>: vì các dịch vụ thô thường viết cùng ngôn ngữ và ở chung kho mã, đội ngũ rất dễ gom các model nghiệp vụ, thực thể ORM hay hàm xử lý chung vào một thư viện nội bộ — chỉ cần sửa phá vỡ một chút trong thư viện đó là kéo theo tất cả dịch vụ phải build lại và triển khai đồng bộ, âm thầm xoá sổ lợi thế phát hành độc lập.</p>
 
+${hinh[0][0][1]}
 <h3>2. Service-Based khác gì với Enterprise SOA đã học ở SWD392 Ch.16?</h3>
 <p>Nhiều sinh viên học xong <strong>SWD392 Chương 16</strong> vừa nghe tên "Service-Based Architecture" liền nghĩ ngay: <em>"Ủa, cái này chẳng phải là SOA (Service-Oriented Architecture — Kiến trúc hướng dịch vụ) viết gọn lại hay sao?"</em> Không hề — và đánh đồng hai khái niệm này trong buổi phỏng vấn backend hay kiến trúc là điểm trừ rất nặng.</p>
 
@@ -720,6 +725,7 @@ spring:
 <span class="tok-keyword">GRANT SELECT, INSERT ON</span> tel_readings <span class="tok-keyword">TO</span> telemetry_app;
 <span class="tok-keyword">GRANT SELECT ON</span> v_lab_rooms_v1 <span class="tok-keyword">TO</span> telemetry_app;</code></pre>
 
+${hinh[0][1][1]}
 <h3>4. Khi nào Service-Based là "đủ tốt"</h3>
 <p>Hiểu lầm lớn nhất trong ngành backend hiện nay là hễ hệ thống lớn lên thì bắt buộc phải nhảy từ nguyên khối thẳng lên hàng chục microservice. Sự thật ngoài thực tế là: <strong>với rất nhiều sản phẩm thật, Service-Based Architecture không phải giải pháp tạm bợ — mà là kiến trúc dài hạn tối ưu nhất</strong>.</p>
 
@@ -1068,6 +1074,7 @@ spring:
 
 <p>And what about <strong>writes spanning multiple databases</strong>? When a student books <code>LAB-A301</code> with oscilloscope <code>OSC-204</code> for 2 hours, <code>inventory-svc</code> deducts stock in <code>inventory.sqlite</code> and <code>quota-svc</code> deducts hours in <code>quota.sqlite</code>. There is <strong>no single local <code>BEGIN … COMMIT</code> transaction</strong> covering both files. If <code>quota-svc</code> crashes right after <code>inventory-svc</code> reserved the oscilloscope (which you will watch happen live in Demo 1), you cannot call <code>ROLLBACK</code> across processes — you must run an explicit <strong>compensating action</strong> (<code>RELEASE_EQUIPMENT</code>) to restore stock. Designing multi-service write workflows safely using Sagas and Transactional Outbox is the dedicated subject of <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-2-saga-thiet-ke">Lesson 9.2</a> and <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Lesson 9.3</a> (and you can review the practical API-level outbox preview already published in <a href="/courses/api-design/learn?lessonSlug=api-12-3-mo-rong">API Design 12.5</a>).</p>
 
+${hinh[1][0][0]}
 <h3>2. Service granularity: how big is "just right"? Disintegrators vs. integrators</h3>
 <p>The word <em>"micro"</em> in microservices has caused more broken architectures than almost any other prefix in software engineering. Beginners hear "micro" and assume a microservice must be under 100 lines of code or represent a single database table. That misconception spawns <strong>nano-services</strong> (dozens of tiny CRUD wrappers around individual tables), where rendering one checkout or booking page triggers a storm of network calls.</p>
 
@@ -1150,6 +1157,7 @@ spring:
 <p><strong>How an attacker exploits this:</strong> suppose a low-risk peripheral service — say an <code>avatar-upload-svc</code> or webhook fetcher — has a Server-Side Request Forgery (SSRF) bug or a compromised dependency. The attacker uses that foothold inside the private VPC/Docker network to send a direct request straight to <code>quota-svc</code> with a forged header <code>X-User-Role: admin</code>, completely bypassing the API Gateway! Because <code>quota-svc</code> never verifies <em>who</em> called it, the attacker drains or manipulates anyone’s lab quota. Meanwhile, splitting one app into 15 services also creates 15 sets of database credentials, API keys, and cloud bucket secrets</p>
 <p><strong>How to defend:</strong> apply internal <strong>Zero Trust</strong>. Never trust plain internal headers alone — authenticate every service-to-service hop using <strong>mutual TLS (mTLS)</strong> or <strong>short-lived cryptographically signed service tokens</strong> (HMAC/JWT specifying caller, target audience, and trace context, demonstrated live in Demo 1), enforce authorization checks inside the target service itself, and isolate dev/test sandboxes so local runs can never touch production secrets.</p>
 
+${hinh[1][1][0]}
 <h3>4. Distributed Monolith: the worst of both worlds — and how to measure and block it</h3>
 <p>Picture <strong>buying four separate apartments on four different streets</strong> — paying four mortgages, four HOA fees, and wasting an hour commuting between them — <strong>yet wiring all four apartments to one shared circuit breaker and one shared front-door lock</strong>. Whenever you fix a lamp in Apartment A, power goes out in all four apartments. That is a <strong>Distributed Monolith</strong>: a system deployed as multiple separate processes over the network that remains <em>tightly coupled</em> underneath. You pay 100% of the microservices tax (network latency, partial failures, complex deployment, distributed tracing) while gaining <strong>0%</strong> of independent deployability.</p>
 
@@ -1531,6 +1539,7 @@ public class InventoryApiClient {
 
 <p>Còn các thao tác <strong>ghi xuyên qua nhiều CSDL</strong> thì sao? Khi sinh viên đặt phòng <code>LAB-A301</code> kèm máy hiện sóng <code>OSC-204</code> trong 2 giờ, <code>inventory-svc</code> trừ tồn kho trong <code>inventory.sqlite</code> còn <code>quota-svc</code> trừ giờ trong <code>quota.sqlite</code>. Lúc này <strong>KHÔNG tồn tại lệnh <code>BEGIN … COMMIT</code> chung</strong> phủ cả hai tệp CSDL! Nếu <code>quota-svc</code> đột ngột chết ngay sau khi <code>inventory-svc</code> đã giữ thiết bị (bạn sẽ chứng kiến tận mắt ở Demo 1), bạn không thể gọi <code>ROLLBACK</code> xuyên tiến trình — mà phải gọi một <strong>hành động bù trừ (compensating action)</strong> tường minh là <code>RELEASE_EQUIPMENT</code> để trả lại máy vào kho. Cách thiết kế quy trình ghi đa dịch vụ an toàn bằng Saga và Transactional Outbox là chủ đề trọng tâm của <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-2-saga-thiet-ke">Bài 9.2</a> và <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Bài 9.3</a> (bạn cũng có thể xem trước bản thực hành mức API đã có ở <a href="/courses/api-design/learn?lessonSlug=api-12-3-mo-rong">API Design 12.5</a>).</p>
 
+${hinh[1][0][1]}
 <h3>2. Kích cỡ dịch vụ: bao nhiêu là vừa? Lực kéo tách và lực kéo gộp</h3>
 <p>Chữ <em>"micro"</em> (siêu nhỏ) trong tên gọi microservices có lẽ là chữ gây hiểu lầm tai hại nhất ngành phần mềm. Người mới nghe "micro" thường tưởng một microservice chỉ nên dài dưới 100 dòng code hoặc tương ứng với đúng một bảng CSDL. Hiểu lầm đó đẻ ra <strong>nano-services (dịch vụ siêu vụn)</strong> — hàng chục dịch vụ CRUD mỏng dính bọc quanh từng bảng riêng lẻ, khiến một cú bấm chuột phải bắn ra cả cơn mưa gọi mạng.</p>
 
@@ -1613,6 +1622,7 @@ public class InventoryApiClient {
 <p><strong>Kẻ xấu lợi dụng điều này thế nào?</strong> Giả sử một dịch vụ rìa ít được để ý</p>
 <p><strong>Cách phòng thủ:</strong> áp dụng <strong>Zero Trust (không tin mặc định)</strong> ngay cả bên trong mạng nội bộ. Không bao giờ chỉ dựa vào header trần — bắt buộc xác thực từng chặng gọi giữa dịch vụ bằng <strong>mTLS (TLS hai chiều)</strong> hoặc <strong>token dịch vụ ký mật mã sống ngắn hạn</strong> (HMAC/JWT chốt rõ bên gọi, bên nhận và mã vết — chứng minh chạy thật ở Demo 1), tự kiểm quyền ngay tại dịch vụ đích, và bật "hộp cát" cách ly hoàn toàn để máy dev/test không bao giờ chạm được khoá production.</p>
 
+${hinh[1][1][1]}
 <h3>4. Distributed Monolith: cơn ác mộng tệ nhất của cả hai thế giới — và cách đo để chặn</h3>
 <p>Hãy tưởng tượng bạn <strong>mua 4 căn hộ riêng biệt trên 4 con phố khác nhau</strong> — trả gấp 4 tiền nhà, gấp 4 phí dịch vụ, ngày nào cũng kẹt xe chạy đi chạy lại giữa 4 căn — <strong>nhưng cả 4 căn hộ lại đấu chung MỘT cầu dao điện và dùng chung MỘT ổ khoá cửa</strong>. Hễ sửa bóng đèn ở căn A là cúp điện cả 4 căn. Đó chính là <strong>Distributed Monolith (Nguyên khối phân tán)</strong>: hệ thống được triển khai thành nhiều tiến trình chạy qua mạng nhưng bên dưới vẫn <em>dính chặt (tightly coupled)</em> vào nhau. Bạn gánh trọn 100% thuế microservices (độ trễ mạng, lỗi một phần, triển khai phức tạp, truy vết khó) trong khi thu về <strong>0%</strong> quyền triển khai độc lập.</p>
 
@@ -1993,6 +2003,7 @@ public class InventoryApiClient {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Pinball Architecture" and Accidental Event Cycles in Broker Topology.</strong> Because nobody owns the global workflow map in a pure Broker topology, teams keep wiring new listeners to existing topics over several sprints: <code>lab.checked_in</code> triggers <code>bench.power_enabled</code>, which triggers <code>sensor.alert</code>, which triggers <code>lighting.reset</code>, and six months later a new developer accidentally makes <code>lighting.reset</code> emit <code>bench.power_enabled</code> again. The moment one check-in fires, events ricochet around the broker in an <strong>infinite feedback loop</strong> (<code>A → B → C → A</code>), saturating CPU, filling logs, and racking up cloud messaging bills in minutes. Always cap unmediated broker chain depth (illustrative rule: <code>&lt;= 3</code> hops) and run an automated cycle-detection fitness test on your event topology manifest in CI (Demo 2 &amp; Demo 4).</p></div>
 
+${hinh[2][0][0]}
 <h3>3. Mediator topology: a central coordinator — workflow control at the price of coupling</h3>
 <p>When a business process has <strong>strict step ordering, conditional branching, state tracking, or mandatory rollback on partial failure</strong>, switch from a Broker to a <strong>Mediator topology</strong> (implemented as <strong>orchestration</strong>). Think of an <strong>Air Traffic Controller</strong> at Tan Son Nhat Airport or a <strong>Wedding Coordinator holding a master checklist</strong>. Planes do not shout on an open bulletin board and hope nobody collides on Runway 25R; the controller tracks every aircraft’s state, issues clear sequential clearances on dedicated radio channels, notices immediately if a plane aborts takeoff, and reroutes the next flight safely.</p>
 
@@ -2071,6 +2082,7 @@ public class InventoryApiClient {
 
 <p><strong>Hybrid is the real-world default:</strong> Notice that you do <em>not</em> have to pick one topology for your entire system. Most mature architectures run a <strong>Hybrid EDA</strong> — using a Mediator for critical multi-step booking/payment flows, and having that Mediator emit a final domain fact (<code>booking.confirmed.v1</code>) onto a Broker so notifications, analytics, and audit processors fan out freely without cluttering the Mediator.</p>
 
+${hinh[2][1][0]}
 <h3>4. Failures, observability, security, and real-world lessons (plus Chapter 8 roadmap)</h3>
 
 <h4>4.1 Five failure modes that bite every first-time EDA team</h4>
@@ -2489,6 +2501,7 @@ public class AttendanceEventConsumer {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Kiến trúc bóng bàn" (Pinball Architecture) và vòng lặp sự kiện vô hạn trong topology Broker.</strong> Vì không ai giữ bản đồ quy trình tổng thể trong Broker thuần, qua vài sprint các nhóm cứ nối thêm listener vào topic có sẵn: <code>lab.checked_in</code> kéo theo <code>bench.power_enabled</code>, kéo theo <code>sensor.alert</code>, kéo theo <code>lighting.reset</code>, rồi sáu tháng sau một lập trình viên mới vô tình cho <code>lighting.reset</code> phát ngược lại <code>bench.power_enabled</code>. Ngay giây đầu tiên một sinh viên quẹt thẻ, sự kiện bật qua bật lại trong broker thành <strong>vòng lặp vô hạn (<code>A → B → C → A</code>)</strong>, ăn kịch CPU, tràn ổ đĩa log và đốt sạch tiền cloud chỉ trong vài phút. Hãy luôn đặt trần độ sâu chuỗi sự kiện không điều phối (quy ước minh hoạ: <code>&lt;= 3</code> chặng) và chạy bài kiểm phát hiện chu trình tự động trên bản khai topology ngay trong CI (Demo 2 &amp; Demo 4).</p></div>
 
+${hinh[2][0][1]}
 <h3>3. Topology Mediator: có bộ điều phối trung tâm — đổi một chút ghép nối lấy quyền kiểm soát quy trình</h3>
 <p>Khi một quy trình nghiệp vụ đòi hỏi <strong>đúng thứ tự bước, có rẽ nhánh điều kiện, cần biết đang dừng ở bước nào, hoặc bắt buộc hoàn trả khi hỏng nửa chừng</strong>, hãy chuyển sang <strong>topology Mediator</strong> (gắn liền với kiểu <strong>điều phối — orchestration</strong>). Hãy liên tưởng tới <strong>đài kiểm soát không lưu (Air Traffic Controller)</strong> ở sân bay Tân Sơn Nhất hoặc <strong>người điều phối tiệc cưới cầm danh sách kiểm tra (checklist)</strong>. Máy bay không thể tự đăng tin lên bảng thông báo chung rồi hy vọng không đâm nhau trên đường băng; đài kiểm soát theo dõi trạng thái từng chuyến bay, cấp lệnh tuần tự qua từng kênh radio riêng, phát hiện ngay lập tức nếu một chuyến phải huỷ cất cánh, và điều chỉnh chuyến tiếp theo an toàn.</p>
 
@@ -2567,6 +2580,7 @@ public class AttendanceEventConsumer {
 
 <p><strong>Thực tế ngoài đời đa số là mô hình Lai (Hybrid EDA):</strong> Bạn không hề bị ép chọn duy nhất một topology cho cả hệ thống. Các hệ thống chín muồi kết hợp cả hai rất mượt: dùng <strong>Mediator</strong> điều phối các bước đặt lịch/thanh toán cần hoàn trả chắc chắn, rồi sau khi xong, chính Mediator phát một sự kiện kết quả (<code>booking.confirmed.v1</code>) lên <strong>Broker</strong> để các dịch vụ gửi email, thống kê, kiểm toán tự do phát tán mà không làm phình Mediator.</p>
 
+${hinh[2][1][1]}
 <h3>4. Lỗi, khả năng quan sát, góc kẻ xấu và bằng chứng thực tế (cùng ranh giới đi sâu ở Chương 8)</h3>
 
 <h4>4.1 Năm kiểu hỏng kinh điển mọi đội mới làm EDA đều dính</h4>
@@ -2994,6 +3008,7 @@ public class AttendanceEventConsumer {
   <li><strong>When NOT to use Space-Based:</strong> Do <strong>not</strong> use it for routine enterprise CRUD, financial ledgers requiring strict synchronous ACID durability on every commit, datasets vastly larger than available RAM with random cold access, or small student/startup apps whose peak write load easily fits on one well-indexed PostgreSQL instance!</li>
 </ul>
 
+${hinh[3][0][0]}
 <h3>3. Serverless as an architectural style: FaaS + BaaS beyond "writing a Lambda"</h3>
 <p>Many beginners think "Serverless" simply means "uploading a JavaScript file to AWS Lambda so I do not run <code>ssh</code>". Rooted in cloud-native elasticity patterns (such as those cataloged in Bill Wilder’s <em>Cloud Architecture Patterns</em>), <strong>Serverless Architecture</strong> evolved into a distinct distributed style composed of two halves: <strong>FaaS (Function as a Service)</strong> — tiny, stateless, short-lived event-triggered compute units managed by the cloud provider — paired with <strong>BaaS (Backend as a Service)</strong> — fully managed external services for state, auth, storage, and messaging (such as Object Storage like S3/R2, managed queues like SQS, managed NoSQL/SQL databases, and API Gateways). Of course servers still exist physically; "serverless" means <strong>server capacity planning, OS patching, and idle scaling disappear from your architecture’s operational boundary</strong>.</p>
 
@@ -3029,6 +3044,7 @@ public class AttendanceEventConsumer {
   <li><strong>When NOT to use Serverless:</strong> Sustained 24/7 high-throughput data streams (cost inversion), ultra-low-latency p99 APIs intolerant of cold starts, long-lived stateful WebSockets/TCP connections, heavy continuous CPU/GPU jobs exceeding timeouts, or tightly coupled CRUD backends talking heavily to a single unpooled relational database.</li>
 </ul>
 
+${hinh[3][1][0]}
 <h3>4. Head-to-head comparison, security angle, real-world evidence &amp; Cloud Architecture Ch4</h3>
 <p>Before deciding where Space-Based or Serverless fits inside LabFlow AI, compare both styles directly against an always-on Service-Based / Modular Monolith baseline (you will expand this into the full multi-style star-rating matrix in <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-5-chon-phong-cach">Lesson 4.5</a>):</p>
 
@@ -3432,6 +3448,7 @@ public class ThumbnailFunctionConfig {
   <li><strong>Khi nào KHÔNG dùng Space-Based:</strong> Tuyệt đối KHÔNG dùng cho ứng dụng CRUD doanh nghiệp thông thường, sổ cái tài chính cần ACID bền vững đồng bộ ở từng giao dịch, tập dữ liệu khổng lồ vượt xa dung lượng RAM với truy cập ngẫu nhiên, hay đồ án sinh viên / startup nhỏ mà một máy chủ PostgreSQL đánh chỉ mục tử tế vẫn dư sức gánh tải ghi!</li>
 </ul>
 
+${hinh[3][0][1]}
 <h3>3. Serverless như một phong cách kiến trúc: FaaS + BaaS vượt xa chuyện "viết một hàm Lambda"</h3>
 <p>Nhiều người mới tưởng "Serverless" đơn giản là "tải một tệp JavaScript lên AWS Lambda để khỏi phải gõ <code>ssh</code>". Bắt nguồn từ các mẫu co giãn đám mây (như hệ thống mẫu trong cuốn <em>Cloud Architecture Patterns</em> của Bill Wilder), <strong>Kiến trúc Serverless (không máy chủ)</strong> phát triển thành một phong cách phân tán riêng biệt gồm hai nửa ghép chặt với nhau: <strong>FaaS (Function as a Service — hàm như một dịch vụ)</strong> là các đơn vị tính toán nhỏ, không trạng thái, sống ngắn ngủi chạy khi có sự kiện do nhà cung cấp cloud tự cấp phát; đi kèm với <strong>BaaS (Backend as a Service — backend như một dịch vụ)</strong> là các dịch vụ quản lý sẵn giữ toàn bộ trạng thái, xác thực, tệp tin và hàng đợi (như kho đối tượng S3/R2, hàng đợi SQS, CSDL quản lý sẵn và API Gateway). Tất nhiên máy chủ vật lý vẫn ở đó; "không máy chủ" có nghĩa là <strong>việc dự trù cỡ máy, vá hệ điều hành và nuôi máy chủ lúc nhàn rỗi biến mất khỏi ranh giới vận hành của đội bạn</strong>.</p>
 
@@ -3467,6 +3484,7 @@ public class ThumbnailFunctionConfig {
   <li><strong>Khi nào KHÔNG dùng Serverless:</strong> Dòng dữ liệu lớn chạy liên tục 24/7 (đảo chiều chi phí), API yêu cầu p99 siêu thấp không chấp nhận nổi cold start, kết nối WebSocket/TCP giữ trạng thái dài, tác vụ CPU/GPU nặng vượt trần thời gian, hay backend CRUD gắn chặt với một CSDL quan hệ chưa có proxy gom kết nối.</li>
 </ul>
 
+${hinh[3][1][1]}
 <h3>4. Đối chiếu trực diện, góc kẻ xấu, bằng chứng thực tế &amp; Bản đồ sang Cloud Architecture Ch4</h3>
 <p>Trước khi chốt vị trí cho Space-Based và Serverless trong LabFlow AI, hãy đặt cả hai phong cách này lên cùng bàn cân với nền tảng chuẩn là Container / Service-Based chạy thường trực (bạn sẽ mở rộng sang bảng chấm sao đủ cả 8 phong cách ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-5-chon-phong-cach">Bài 4.5</a>):</p>
 
@@ -4119,6 +4137,7 @@ public class ThumbnailFunctionConfig {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Resume-Driven Microservices" and Fake Quanta.</strong> Splitting a 4-developer project into 7 microservices before the domain boundaries are even understood does not make your system scalable — it maximizes <em>accidental complexity</em>. Worse, teams in a hurry almost always leave those 7 services pointing at the same PostgreSQL database or chaining synchronous HTTP calls without fallbacks, getting all the operational pain of distributed systems with <strong>zero</strong> quantum independence.</p></div>
 
+${hinh[4][0][0]}
 <h3>4. Starting simple, security trade-offs, real-world evidence &amp; choosing for LabFlow AI (ADR-0028)</h3>
 <p>Martin Fowler’s well-known <strong>MonolithFirst</strong> heuristic captures his practical observation: <em>almost all the successful microservice stories he has encountered started with a monolith that grew too big and was broken up, whereas teams that started directly with microservices often ran into trouble.</em> Fowler explicitly notes that this is an observation from stories he has heard, not statistical data. Why does this pattern recur so often? Because at Day 1, your domain model is still changing every week. Refactoring a module boundary inside a Modular Monolith costs one Pull Request and zero network migrations; redrawing a service boundary across two deployed databases and Kafka topics costs months.</p>
 
@@ -4199,6 +4218,7 @@ Note: Thresholds below (12+ engineers, &gt;70% CPU/IOPS, 2 consecutive months) a
 
 <p><em>Where this connects next:</em> In <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab">Lab 4.6</a> you will run a full style-selection workshop on your own capstone topic; in <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">Chapter 5 (Hexagonal Architecture)</a> and <a href="/courses/software-architecture/learn?lessonSlug=swarch-6-3-bounded-context">Chapter 6 (Bounded Contexts)</a> you will design the clean internals of Quantum 1; in <a href="/courses/software-architecture/learn?lessonSlug=swarch-11-1-atam">Chapter 11 (ATAM &amp; Fitness Functions)</a> you will stress-test these trade-offs formally; and for cloud-specific compute choices (VM vs. Container vs. Kubernetes vs. Serverless and internal platforms), watch for the upcoming lessons in <a href="/courses/cloud-architecture/learn?lessonSlug=cloudarch-4-1-cay-quyet-dinh">Cloud Architecture 4.1</a>, <a href="/courses/cloud-architecture/learn?lessonSlug=cloudarch-4-5-nen-tang-noi-bo">Cloud Architecture 4.5</a>, and <a href="/courses/system-design/learn?lessonSlug=sysd-12-3-monolith-micro">System Design 12.3</a>.</p>
 
+${hinh[4][1][0]}
 <h3>5. Run it step by step on your machine (Demos 1–4 &amp; Spring Boot equivalent)</h3>
 <p>All four demos below run locally with zero external packages and zero open network ports. On Node 22.18+ / 23.6+ (including Node 26.8.1 on the authoring machine), <code>node file.ts</code> executes erasable TypeScript directly; if your machine has an older Node 22.x release, add <code>--experimental-strip-types</code>. Outputs below were captured on the authoring machine (<code>macOS arm64, Node v26.8.1, OpenJDK 21.0.9</code>) — timing numbers on your machine will vary slightly.</p>
 
@@ -4742,6 +4762,7 @@ public record AiSafetyReviewRequested(String bookingId, String studentId, String
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Microservices để làm đẹp CV" (Resume-Driven Development) và Quantum giả.</strong> Xé một đồ án 4 sinh viên thành 7 microservice khi ranh giới miền nghiệp vụ còn chưa kịp ổn định không làm hệ thống của bạn "xịn" hơn — nó chỉ phóng đại <em>độ phức tạp tự chuốc (accidental complexity)</em>. Tệ hơn nữa, vì chạy gấp deadline, các đội gần như luôn để 7 dịch vụ đó chọc chung một PostgreSQL hoặc gọi HTTP dây chuyền không có fallback — thế là lãnh đủ nỗi khổ vận hành phân tán mà nhận về <strong>0</strong> tính độc lập quantum.</p></div>
 
+${hinh[4][0][1]}
 <h3>4. Bắt đầu đơn giản, góc bảo mật, bằng chứng thực tế &amp; chọn cho LabFlow AI (ADR-0028)</h3>
 <p>Quy tắc thực dụng nổi tiếng <strong>MonolithFirst (Nguyên khối trước)</strong> của Martin Fowler xuất phát từ kinh nghiệm quan sát của ông: <em>Fowler quan sát thấy hầu hết các câu chuyện microservices thành công đều khởi đầu từ một khối nguyên khối lớn dần rồi mới tách ra, còn các đội bắt đầu bằng microservices thường gặp rắc rối.</em> Ông nói rõ đây là quan sát từ các câu chuyện mình gặp, chưa phải dữ liệu thống kê. Vì sao hiện tượng này lặp lại nhiều như vậy? Bởi ở Ngày 1, mô hình miền của bạn còn đổi gần như mỗi tuần. Dời một ranh giới module trong Modular Monolith chỉ tốn một Pull Request và 0 lần di chuyển dữ liệu qua mạng; vẽ lại ranh giới giữa hai microservice đã tách CSDL và topic Kafka có thể tốn hàng tháng trời.</p>
 
@@ -4822,6 +4843,7 @@ Note: Thresholds below (12+ engineers, &gt;70% CPU/IOPS, 2 consecutive months) a
 
 <p><em>Bản đồ đi tiếp sau bài này:</em> Ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab">Lab 4.6</a> bạn sẽ tự chạy trọn quy trình chọn phong cách và viết ADR cho đề tài dự án cuối khoá của mình; sang <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">Chương 5 (Hexagonal Architecture)</a> và <a href="/courses/software-architecture/learn?lessonSlug=swarch-6-3-bounded-context">Chương 6 (Bounded Context)</a> bạn sẽ thiết kế sạch bên trong Quantum 1; ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-11-1-atam">Chương 11 (ATAM &amp; Fitness Function)</a> bạn sẽ phản biện đánh đổi bài bản; còn cây quyết định nền chạy cloud (máy ảo, container, Kubernetes, serverless) và nền tảng cho đội nhỏ vs tổ chức lớn sẽ được đào sâu ở các bài sắp ra mắt <a href="/courses/cloud-architecture/learn?lessonSlug=cloudarch-4-1-cay-quyet-dinh">Cloud Architecture 4.1</a>, <a href="/courses/cloud-architecture/learn?lessonSlug=cloudarch-4-5-nen-tang-noi-bo">Cloud Architecture 4.5</a> và <a href="/courses/system-design/learn?lessonSlug=sysd-12-3-monolith-micro">System Design 12.3</a>.</p>
 
+${hinh[4][1][1]}
 <h3>5. Chạy thử từng bước trên máy bạn (Demo 1–4 &amp; Bên Spring Boot)</h3>
 <p>Cả bốn demo dưới đây đều chạy cục bộ không cần cài gói ngoài và không mở cổng mạng. Từ Node 22.18+ / 23.6+ (gồm Node 26.8.1 trên máy soạn), lệnh <code>node file.ts</code> chạy thẳng cú pháp TypeScript xoá được kiểu; nếu máy bạn dùng bản Node 22 cũ hơn, hãy thêm cờ <code>--experimental-strip-types</code>. Output dưới đây đo trực tiếp trên máy soạn (<code>macOS arm64, Node v26.8.1, OpenJDK 21.0.9</code>) — thời gian chạy trên máy bạn sẽ chênh nhẹ.</p>
 

@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-07T04:46. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-7.mjs';
+
 export default {
   title: "Chapter 7 — Tactical domain-driven design|||Chương 7 — Domain-Driven Design chiến thuật",
   description: "Các khối xây dựng mô hình miền bên trong một bounded context.",
@@ -138,6 +140,7 @@ export default {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Confusing a DDD Entity with a database ORM <code>@Entity</code> / Prisma <code>model</code>.</strong> Beginners hear "Entity" and immediately turn every Value Object into its own SQL table (<code>money_amounts</code>, <code>time_slots</code>) with an auto-increment <code>id</code> and foreign key! Now reading bookings adds extra SQL <code>JOIN</code>s for every Value Object, and updating a booking’s time slot risks mutating a shared row referenced by another booking. <strong>Fix:</strong> Reserve SQL tables for real Entities/Aggregates; flatten single-valued Value Objects into prefixed columns on the owning Entity’s table (we prove this on <code>node:sqlite</code> in Demo 2).</p></div>
 
+${hinh[0][0][0]}
 <h3>2. Immutable, self-validating Value Objects: curing Primitive Obsession</h3>
 <p><strong>Primitive Obsession</strong> is the habit of representing rich domain concepts with bare language primitives: <code>roomCode: string</code>, <code>studentId: string</code>, <code>depositAmount: number</code>, <code>startIso: string</code>, <code>endIso: string</code>. On Day 1 it looks fast. By Week 4, four nasty bugs sneak in:</p>
 <ol>
@@ -251,6 +254,7 @@ export default {
 
 <p>Note that in <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-2-aggregate">Lesson 7.2</a>, we will take the next step and wrap Entities + Value Objects into an <strong>Aggregate</strong> that protects multi-object invariants (such as preventing double-booking a room across concurrent requests).</p>
 
+${hinh[0][1][0]}
 <h3>4. "What if…?", real lessons, and the Attacker’s Perspective</h3>
 <p>Stress-test your understanding against three real questions that show up in capstones and OJT:</p>
 <ul>
@@ -733,6 +737,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Nhầm DDD Entity với <code>@Entity</code> của ORM / <code>model</code> trong Prisma.</strong> Người mới nghe chữ "Entity" là lập tức biến mọi Value Object thành một bảng SQL riêng (<code>money_amounts</code>, <code>time_slots</code>) có <code>id</code> tự tăng và khoá ngoại! Thế là mỗi lần đọc phiếu đặt phòng lại phát sinh thêm nhiều lệnh <code>JOIN</code> (mỗi Value Object kéo thêm một bảng), còn lúc sửa khung giờ của phiếu B lại dễ sửa nhầm dòng dùng chung với phiếu A. <strong>Cách tránh:</strong> Chỉ tạo bảng SQL riêng cho Entity/Aggregate thật sự; các Value Object đơn trị hãy trải phẳng thành các cột có tiền tố ngay trong bảng của Entity sở hữu (bạn sẽ chạy thật trên <code>node:sqlite</code> ở Demo 2).</p></div>
 
+${hinh[0][0][1]}
 <h3>2. Value Object bất biến, tự kiểm tra — diệt tận gốc bệnh Ám ảnh kiểu nguyên thuỷ</h3>
 <p><strong>Primitive Obsession (Ám ảnh kiểu nguyên thuỷ)</strong> là thói quen dùng các kiểu trần của ngôn ngữ cho mọi khái niệm nghiệp vụ: <code>roomCode: string</code>, <code>studentId: string</code>, <code>depositAmount: number</code>, <code>startIso: string</code>, <code>endIso: string</code>. Ngày đầu code rất nhanh. Tới tuần thứ tư, bốn lỗi dai dẳng bắt đầu nở rộ:</p>
 <ol>
@@ -846,6 +851,7 @@ Consequences:
 
 <p>Lưu ý: sang <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-2-aggregate">Bài 7.2</a>, bạn sẽ gom Entity và Value Object vào trong ranh giới <strong>Aggregate</strong> để bảo vệ bất biến giữa nhiều đối tượng (ví dụ chống đặt trùng cùng một phòng khi có hai request đồng thời).</p>
 
+${hinh[0][1][1]}
 <h3>4. "Nếu… thì sao?", bài học thật và Góc kẻ xấu</h3>
 <p>Kiểm thử mô hình tư duy của bạn qua ba tình huống "nếu… thì sao?" cực hay gặp khi làm đồ án SWP391 và đi OJT:</p>
 <ul>
@@ -1271,6 +1277,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Designing an Aggregate to match a UI screen instead of write invariants.</strong> A frontend screen shows the lab room name, its 50 upcoming bookings, each student’s full name and avatar, and live oscilloscope stock. Developers then stuff <code>FacilityRoom</code>, <code>LabBooking[]</code>, <code>Student</code>, and <code>EquipmentStock</code> into one giant object graph so "one query loads the page." That confuses <em>read composition</em> with <em>write consistency</em>. <strong>Fix:</strong> Aggregates exist strictly to protect <strong>write invariants</strong>. For read screens, run a flat SQL <code>JOIN</code> query or dedicated read model (we deepen read/write separation with CQRS in <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-4-cqrs">Lesson 9.4</a>).</p></div>
 
+${hinh[1][0][0]}
 <h3>2. Vaughn Vernon’s four rules for aggregate design (2011 / 2013)</h3>
 <p>In his influential 2011 three-part essay series <em>"Effective Aggregate Design"</em> and his 2013 book <em>Implementing Domain-Driven Design</em>, Vaughn Vernon noticed that teams kept failing with DDD for the exact same reason: they drew huge object-graph aggregates straight from UML class diagrams. He distilled aggregate design into <strong>four practical rules</strong> that remain the industry benchmark today:</p>
 
@@ -1550,6 +1557,7 @@ Verdict: PASS | violations=0</div>
 ℹ todo 0
 ℹ duration_ms 119.784084</div>
 
+${hinh[1][1][0]}
 <h3>5. On the Spring Boot &amp; Java 21 side: Aggregate Root, <code>List.copyOf()</code>, and ID-only JPA mapping</h3>
 <p>The exact same Vernon rules translate cleanly to Java 21 and Spring Boot. First, run the pure JDK 21 Aggregate Root demo (<code>chay/swarch-7-2-aggregate/05-JavaAggregateRootDemo.java</code>) using Java 21 <code>record</code> Value Objects (<code>BookingId</code>, <code>StudentId</code>, <code>EquipmentAssetId</code>, <code>Money</code>) and defensive <code>List.copyOf(lines)</code> encapsulation:</p>
 
@@ -1858,6 +1866,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Thiết kế Aggregate theo màn hình giao diện thay vì theo bất biến ghi.</strong> Màn hình web hiển thị tên phòng lab, 50 phiếu đặt sắp tới, họ tên và ảnh đại diện từng sinh viên, kèm số máy hiện sóng còn lại trong kho. Lập trình viên liền nhét cả <code>FacilityRoom</code>, <code>LabBooking[]</code>, <code>Student</code> và <code>EquipmentStock</code> vào chung một cụm đối tượng khổng lồ cho "1 câu query nạp xong cả trang". Đó là nhầm lẫn giữa <em>gom dữ liệu để đọc</em> với <em>ranh giới nhất quán để ghi</em>. <strong>Cách tránh:</strong> Aggregate chỉ sinh ra để bảo vệ <strong>bất biến lúc ghi</strong>. Còn màn hình đọc thì cứ viết câu SQL <code>JOIN</code> phẳng hoặc mô hình đọc riêng (ta đi sâu tách đọc/ghi với CQRS ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-4-cqrs">Bài 9.4</a>).</p></div>
 
+${hinh[1][0][1]}
 <h3>2. Bốn quy tắc thiết kế Aggregate của Vaughn Vernon (2011 / 2013)</h3>
 <p>Trong loạt bài kinh điển gồm 3 phần <em>"Effective Aggregate Design"</em> (2011) và cuốn sách <em>Implementing Domain-Driven Design</em> (2013), Vaughn Vernon chỉ ra rằng lý do phổ biến nhất khiến các đội áp dụng DDD thất bại là bê nguyên biểu đồ lớp UML vẽ thành những Aggregate khổng lồ. Ông cô đọng kinh nghiệm thực chiến thành <strong>bốn quy tắc thiết kế Aggregate</strong> đến nay vẫn là chuẩn mực của ngành:</p>
 
@@ -2137,6 +2146,7 @@ Verdict: PASS | violations=0</div>
 ℹ todo 0
 ℹ duration_ms 119.784084</div>
 
+${hinh[1][1][1]}
 <h3>5. Bên Spring Boot &amp; Java 21: Aggregate Root, <code>List.copyOf()</code> và JPA ánh xạ bằng ID</h3>
 <p>Bốn quy tắc của Vernon chuyển sang Java 21 và Spring Boot mượt mà y hệt. Trước hết, hãy chạy demo Aggregate Root thuần JDK 21 (<code>chay/swarch-7-2-aggregate/05-JavaAggregateRootDemo.java</code>) dùng Java 21 <code>record</code> cho các Value Object (<code>BookingId</code>, <code>StudentId</code>, <code>EquipmentAssetId</code>, <code>Money</code>) và đóng gói danh sách con bằng <code>List.copyOf(lines)</code>:</p>
 
@@ -2462,6 +2472,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Exposing <code>update(id, Partial&lt;BookingRow&gt;)</code> on a Repository interface.</strong> It feels convenient for a <code>PATCH /api/bookings/:id</code> endpoint: just pass <code>req.body</code> straight to <code>repo.update(id, patch)</code>. The moment you do that, your Aggregate Root is dead — any caller can send <code>{"status": "CONFIRMED", "paidDepositMinor": 0}</code> and skip every domain rule. <strong>How to avoid:</strong> A DDD Repository NEVER accepts partial column patches. Every state change loads the Aggregate Root (<code>findById</code>), invokes an intention-revealing method (<code>booking.confirm()</code>), and saves the whole Aggregate (<code>save(booking)</code>).</p></div>
 
+${hinh[2][0][0]}
 <h3>2. Where does each piece of logic live? The 5-way decision guide</h3>
 <p>Once teams adopt Entities, Value Objects, and Aggregates, they hit a second wall: <em>"Where should I put the rule that students on academic probation pay a 150% deposit, lab assistants get a 50% discount ONLY on non-calibrated kits, students with 3 active bookings cannot create a 4th, and HIGH_VOLTAGE templates require HIGH_VOLTAGE safety clearance?"</em></p>
 
@@ -2597,6 +2608,7 @@ Consequences:
 <p><strong>Why the transaction boundary belongs to the Application Service (NOT the Repository):</strong> Suppose <code>ConfirmLabBookingService</code> must load a booking, verify ownership, record deposit payment, transition to <code>CONFIRMED</code>, and save both the parent row and child lines (and later in <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Lesson 9.3</a>, write a row to an outbox table in the <em>same</em> local transaction). If <code>repo.save()</code> committed its own hidden transaction, you could never roll back cleanly if a second step failed — or hold a consistent read-check-write transaction. Wrapping the use case in <code>UnitOfWork.runInTransaction()</code> (Node.js) or <code>@Transactional</code> (Spring Boot) keeps atomicity right at the use-case boundary, while keeping external side effects (emails, webhooks, R2 uploads) strictly <em>outside</em> the DB transaction so you never hold database locks across slow network calls — or email a student about a booking that later rolled back!</p>
 
 
+${hinh[2][1][0]}
 <h3>4. "What if…?" and the attacker’s view: table-CRUD backdoors, BOLA, and client-forged pricing</h3>
 <p>Before writing code, ask three "What if…?" questions — and look at how a malicious user exploits sloppy Repository/Service boundaries:</p>
 
@@ -3142,6 +3154,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Mở hàm <code>update(id, Partial&lt;BookingRow&gt;)</code> ngay trên Repository.</strong> Mới nhìn thì rất tiện cho endpoint <code>PATCH /api/bookings/:id</code>: cứ truyền thẳng <code>req.body</code> vào <code>repo.update(id, patch)</code> là xong. Nhưng ngay giây phút đó, Aggregate Root của bạn coi như vô hiệu — bất kỳ nơi gọi nào cũng có thể gửi <code>{"status": "CONFIRMED", "paidDepositMinor": 0}</code> để bỏ qua toàn bộ luật nghiệp vụ. <strong>Cách tránh:</strong> Repository DDD TUYỆT ĐỐI không nhận bản vá cột rời (<code>Partial</code>). Mọi thay đổi trạng thái đều phải nạp Aggregate Root (<code>findById</code>), gọi phương thức mang ý định nghiệp vụ (<code>booking.confirm()</code>), rồi lưu cả Aggregate (<code>save(booking)</code>).</p></div>
 
+${hinh[2][0][1]}
 <h3>2. Logic nào vào đâu? Cây quyết định 5 bước cho DDD chiến thuật</h3>
 <p>Sau khi dựng xong Entity, Value Object và Aggregate, gần như đội nào cũng vấp câu hỏi thứ hai: <em>"Luật 'sinh viên đang bị cảnh cáo học vụ (<code>PROBATION</code>) phải cọc 150%', 'trợ giảng phòng lab được giảm 50% CHỈ KHI không mượn thiết bị hiệu chuẩn', 'sinh viên đã có 3 phiếu đang hoạt động thì không được đặt phiếu thứ 4', và 'bài lab điện cao áp <code>HIGH_VOLTAGE</code> đòi hỏi chứng chỉ an toàn tương ứng' — đặt hết đống luật này vào đâu?"</em></p>
 
@@ -3277,6 +3290,7 @@ Consequences:
 <p><strong>Vì sao ranh giới giao dịch (Transaction Boundary) nằm ở Application Service chứ KHÔNG nằm trong Repository?</strong> Giả sử <code>ConfirmLabBookingService</code> cần nạp phiếu, kiểm chủ sở hữu, ghi nhận khoản thanh toán cọc, chuyển trạng thái sang <code>CONFIRMED</code>, lưu cả bảng cha lẫn bảng con (và sau này ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Bài 9.3</a> còn ghi thêm một dòng vào bảng outbox trong <em>cùng</em> giao dịch cục bộ). Nếu <code>repo.save()</code> tự mở và tự commit giao dịch riêng, bạn không thể rollback trọn vẹn khi một bước lỗi giữa chừng. Đặt <code>UnitOfWork.runInTransaction()</code> (Node.js) hay <code>@Transactional</code> (Spring Boot) ngay ở lớp Application Service giúp giao dịch khớp đúng ranh giới use case, đồng thời đẩy các tác vụ mạng ngoài (email, webhook, đẩy tệp R2) ra <em>ngoài</em> giao dịch để không giữ khoá CSDL chờ mạng chậm — và không bao giờ gửi email xác nhận cho một phiếu cuối cùng bị rollback!</p>
 
 
+${hinh[2][1][1]}
 <h3>4. "Nếu… thì sao?" và Góc kẻ xấu: cửa hậu CRUD theo bảng, BOLA và giả mạo giá từ client</h3>
 <p>Trước khi gõ code, hãy tự hỏi ba câu "Nếu… thì sao?" và đặt mình vào góc nhìn kẻ tấn công khai thác một thiết kế Repository/Service cẩu thả:</p>
 
@@ -3845,6 +3859,7 @@ Hệ quả:
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Broadcasting raw internal Domain Events directly onto Kafka or stuffing live Entities / PII into payloads.</strong> If you publish your internal <code>LabBookingConfirmed</code> object straight to a shared broker, renaming one internal field like <code>roomBaseDepositMinor</code> silently breaks the Billing team’s consumer in production! Even inside a single monolith, stuffing live Aggregate references or sensitive PII (student national ID, phone number, JWT) into an event leaks secrets into every audit log and analytics sink that subscribes to <code>*</code>. <strong>How to avoid:</strong> Keep internal Domain Events slim, frozen, and private to their Bounded Context; translate explicitly to versioned Published Language Integration Events at the boundary.</p></div>
 
+${hinh[3][0][0]}
 <h3>2. Record inside the Aggregate, publish AFTER saving: the 6-step lifecycle &amp; 3 dispatch timings</h3>
 <p>Beginners who adopt Domain Events almost always ask: <em>"Where do I call <code>eventBus.emit()</code>?"</em> If you inject Node’s <code>EventEmitter</code> or Spring’s <code>ApplicationEventPublisher</code> directly into <code>LabBooking</code> and emit inside <code>booking.confirm()</code>, two disasters happen immediately:</p>
 <ol>
@@ -3946,6 +3961,7 @@ pullDomainEvents(): ReadonlyArray&lt;LabDomainEvent&gt; {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Infinite Event Loops (<code>A → B → A</code>) and hidden ripple chains.</strong> Suppose Listener 1 reacts to <code>LabBookingConfirmed</code> by updating <code>EquipmentStock</code>, which emits <code>EquipmentReservedForBooking</code>. Six months later, another developer adds Listener 2 on <code>EquipmentReservedForBooking</code> that reloads <code>LabBooking</code> and triggers a re-confirmation event — instantly crashing the Node process with <code>Maximum call stack size exceeded</code>! <strong>How to avoid:</strong> Always propagate <code>correlationId</code> and <code>causationId</code>, enforce a hard <code>MAX_DISPATCH_DEPTH</code> guard on your in-process bus (proven in Demo 2 Step 4), and draw the policy chain on an EventStorming board before wiring listeners.</p></div>
 
+${hinh[3][1][0]}
 <h3>3. On the Spring Boot &amp; Java 21 side: <code>ApplicationEvent</code>, <code>@TransactionalEventListener</code>, and the <code>REQUIRES_NEW</code> trap</h3>
 <p>In Java 21 and Spring Boot, the exact same tactical DDD architecture maps cleanly onto Spring’s built-in event infrastructure — <em>without</em> polluting your pure Hexagonal domain layer (<a href="/courses/software-architecture/learn?lessonSlug=swarch-5-3-spring-hexagonal">Lesson 5.3</a>):</p>
 <ul>
@@ -4375,6 +4391,7 @@ Decision:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Bắn thẳng Domain Event nội bộ lên Kafka hoặc nhét thực thể sống / dữ liệu cá nhân nhạy cảm (PII) vào payload.</strong> Nếu bạn phát nguyên si đối tượng <code>LabBookingConfirmed</code> nội bộ ra broker dùng chung, chỉ cần đổi tên một trường nội bộ như <code>roomBaseDepositMinor</code> là consumer của đội Billing trên production gãy ngay trong im lặng! Ngay cả trong một monolith, việc nhét tham chiếu Aggregate sống hay PII nhạy cảm (số CCCD, số điện thoại, JWT) vào sự kiện sẽ làm rò rỉ bí mật vào mọi bảng audit log và hệ thống phân tích đăng ký nghe dấu sao <code>*</code>. <strong>Cách tránh:</strong> Giữ Domain Event nội bộ gọn, đóng băng và riêng tư trong Bounded Context; dịch tường minh sang Integration Event có phiên bản theo Ngôn ngữ công bố (Published Language) ở ngay rìa biên giới.</p></div>
 
+${hinh[3][0][1]}
 <h3>2. Ghi nhận trong Aggregate, phát SAU khi lưu: vòng đời 6 bước &amp; 3 thời điểm phát</h3>
 <p>Người mới áp dụng Domain Event gần như ai cũng hỏi câu đầu tiên: <em>"Mình gọi <code>eventBus.emit()</code> ở đâu?"</em> Nếu bạn tiêm thẳng <code>EventEmitter</code> của Node hay <code>ApplicationEventPublisher</code> của Spring vào <code>LabBooking</code> rồi phát ngay trong <code>booking.confirm()</code>, hai thảm hoạ xảy ra lập tức:</p>
 <ol>
@@ -4476,6 +4493,7 @@ pullDomainEvents(): ReadonlyArray&lt;LabDomainEvent&gt; {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Vòng lặp sự kiện vô tận (<code>A → B → A</code>) và chuỗi dây chuyền ẩn.</strong> Giả sử Listener 1 phản ứng với <code>LabBookingConfirmed</code> bằng cách cập nhật <code>EquipmentStock</code>, sinh ra <code>EquipmentReservedForBooking</code>. Sáu tháng sau, đồng nghiệp khác thêm Listener 2 nghe <code>EquipmentReservedForBooking</code> rồi nạp lại <code>LabBooking</code> và vô tình kích hoạt lại sự kiện xác nhận — lập tức đánh sập tiến trình Node bằng <code>Maximum call stack size exceeded</code>! <strong>Cách tránh:</strong> Luôn truyền tiếp <code>correlationId</code> và <code>causationId</code>, áp trần cứng <code>MAX_DISPATCH_DEPTH</code> trên bus trong tiến trình (đã chứng minh ở Demo 2 Bước 4), và vẽ chuỗi chính sách (policy chain) trên bảng EventStorming trước khi nối dây listener.</p></div>
 
+${hinh[3][1][1]}
 <h3>3. Bên Spring Boot &amp; Java 21: <code>ApplicationEvent</code>, <code>@TransactionalEventListener</code> và cái bẫy <code>REQUIRES_NEW</code></h3>
 <p>Sang hệ sinh thái Java 21 và Spring Boot, toàn bộ kiến trúc DDD chiến thuật vừa học khớp gọn vào hạ tầng sự kiện có sẵn của Spring — mà <em>không</em> làm bẩn tầng miền Hexagonal thuần (<a href="/courses/software-architecture/learn?lessonSlug=swarch-5-3-spring-hexagonal">Bài 5.3</a>):</p>
 <ul>
@@ -5014,6 +5032,7 @@ Decision:
   </tbody>
 </table>
 
+${hinh[4][0][0]}
 <h3>4. "What if...?" &amp; Attacker’s perspective: Mass Assignment, TOCTOU limit overrun,</h3>
 
 
@@ -5025,6 +5044,7 @@ Decision:
   <div class="lz-step"><span class="lz-k">Defense 2 · Root Version</span><span class="lz-t">Atomic <code>WHERE id=? AND version=?</code></span><span class="lz-d">Repository forces Root <code>version</code> increment on every child-line write. Request #2 sees <code>changes = 0</code>, rolls back cleanly, and receives <code>409 Conflict</code> / <code>412 Precondition Failed</code>.</span></div>
 </div>
 
+${hinh[4][1][0]}
 <h3>5. On the Spring Boot &amp; Java 21 side: clean JPA mapping, <code>OSIV=false</code>, and <code>OPTIMISTIC_FORCE_INCREMENT</code></h3>
 <p>When you write Spring Boot (for university courses, FPT Software OJT, or Java backend interviews), here is the exact idiomatic setup that eliminates all four JPA pitfalls while keeping your domain clean (<em>illustrative Spring Boot / JPA code — not executed in this sandbox because Maven/Spring Boot/Hibernate are not installed here; the equivalent behaviors for Anemic bypass, OSIV N+1, Root version force-increment, and Java 21 immutable Aggregates run live in Demos 1, 2, 3, and 6 below</em>):</p>
 
@@ -5549,6 +5569,7 @@ Decision:
   </tbody>
 </table>
 
+${hinh[4][0][1]}
 <h3>4. "Nếu… thì sao?" &amp; Góc kẻ xấu: Mass Assignment, đòn TOCTOU vượt trần</h3>
 
 
@@ -5560,6 +5581,7 @@ Decision:
   <div class="lz-step"><span class="lz-k">Chặn 2 · Root Version</span><span class="lz-t"><code>WHERE id=? AND version=?</code> nguyên tử</span><span class="lz-d">Repository luôn ép tăng <code>version</code> của Root ở mọi thao tác sửa bảng con. Request thứ 2 nhận <code>changes = 0</code>, rollback sạch và nhận <code>409 Conflict</code> / <code>412 Precondition Failed</code>.</span></div>
 </div>
 
+${hinh[4][1][1]}
 <h3>5. Bên Spring Boot &amp; Java 21: tách JPA Entity sạch, tắt OSIV và <code>OPTIMISTIC_FORCE_INCREMENT</code></h3>
 <p>Khi làm dự án Spring Boot (môn trên trường, thực tập OJT FPT Software hay phỏng vấn Java backend), đây là cấu hình chuẩn giúp chặn sạch cả bốn bẫy JPA mà vẫn giữ lõi miền tinh khiết (<em>đoạn mã minh hoạ đúng API Spring Boot / JPA — không chạy trong sandbox này vì máy soạn không cài Maven/Spring Boot/Hibernate; các hành vi tương đương về vượt qua Anemic, bão N+1 do OSIV, ép tăng version trên Root và Aggregate Java 21 bất biến đã chạy thật ở Demo 1, 2, 3 và 6 phía dưới</em>):</p>
 

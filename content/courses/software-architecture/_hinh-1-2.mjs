@@ -1,11 +1,4 @@
-import { banDo, cay, doiChieu, lan, maTran, thang } from './_chung-v2.mjs';
-
-// Dùng câu chú thích của bộ vẽ làm câu dẫn ngay trước hình.
-function dan(ve, en, vi, ...args) {
-  const captions = [en, vi];
-  return ve(captions, ...args).map((html, i) =>
-    `<div class="hinh-bo-sung"><p>${captions[i]}</p>${html.replace(`<br>${captions[i]}</p>`, '</p>')}</div>`);
-}
+import { banDo, cay, dan, doiChieu, lan, maTran, thang } from './_chung-v2.mjs';
 
 export const hinh = {
   a: [

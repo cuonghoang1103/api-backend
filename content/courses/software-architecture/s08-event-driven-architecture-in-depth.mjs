@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-07T07:59. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-8.mjs';
+
 export default {
   title: "Chapter 8 — Event-driven architecture in depth|||Chương 8 — Kiến trúc hướng sự kiện chuyên sâu",
   description: "Bốn nghĩa khác nhau của \"event-driven\" và cách thiết kế cho đúng.",
@@ -122,6 +124,7 @@ export default {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — The "CQRS = Event Sourcing + Kafka + 2 Databases" myth.</strong> Many developers read one blog post and assume that wanting a fast analytics dashboard (CQRS) forces them to adopt Event Sourcing, deploy Kafka, and maintain MongoDB alongside PostgreSQL. Demo 2 below proves the opposite in 30 lines of SQLite: you can run clean CQRS on a plain CRUD write table + a pre-aggregated read view in the same database, adding asynchronous projections only when scale or cross-service boundaries truly demand it.</p></div>
 
+${hinh[0][0][0]}
 <h3>3. Do not mix them up in design meetings: Two axes, 4 clean combos, comparison table, "What if…?", and the Attacker’s angle</h3>
 <p>When someone proposes an "event-driven" feature in a review meeting, stop the conversation politely and ask: <strong>"Which of Fowler’s four meanings are we choosing here — Notification, ECST, Event Sourcing, or CQRS?"</strong> Before scanning the detailed reference table, orient yourself with this compact <strong>two-axis map</strong> — because patterns on Axis A and Axis B are chosen independently:</p>
 
@@ -228,6 +231,7 @@ export default {
 
 <div class="note-ct"><p><strong>Consider a hypothetical LabFlow module.</strong> A room directory needs current names. A booking audit needs the sequence of changes. Keep the directory as CRUD and record booking events where the history matters.</p></div>
 
+${hinh[0][1][0]}
 <h3>4. Architecture Decision Record for LabFlow AI: ADR-0048</h3>
 <p>Continuing our LabFlow AI architecture log from <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-3-event-driven-style">ADR-0026 (Lesson 4.3)</a> and <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-4-domain-event">ADR-0045 (Lesson 7.4)</a>, here is the complete, copy-pasteable <strong>ADR-0048</strong> (also saved in <code>chay/swarch-8-1-bon-nghia/ADR-0048-labflow-four-event-driven-meanings.md</code>) assigning the right Fowler pattern to each LabFlow flow instead of treating "event-driven" as one hammer:</p>
 
@@ -617,6 +621,7 @@ CQRS without Event Sourcing -&gt; room_utilization_view: {"room_code":"LAB-IOT-0
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Ngộ nhận "làm CQRS là phải kéo cả Event Sourcing + Kafka + 2 CSDL".</strong> Rất nhiều lập trình viên đọc lướt một bài blog rồi tưởng rằng muốn có bảng thống kê nhanh (CQRS) thì bắt buộc phải viết Event Sourcing, dựng cụm Kafka và nuôi song song PostgreSQL + MongoDB. Demo 2 ở dưới chứng minh điều ngược lại chỉ trong 30 dòng SQLite: bạn chạy CQRS sạch sẽ trên bảng ghi CRUD bình thường + bảng đọc cộng dồn sẵn trong cùng một CSDL, chỉ tách sang bất đồng bộ khi quy mô hoặc ranh giới dịch vụ thật sự đòi hỏi.</p></div>
 
+${hinh[0][0][1]}
 <h3>3. Đừng trộn lẫn khi bàn thiết kế: Hai trục độc lập, 4 tổ hợp sạch, bảng đối chiếu, "Nếu… thì sao?" và Góc kẻ xấu</h3>
 <p>Trong buổi review thiết kế ở công ty hay khi họp nhóm đồ án, hễ ai nói <em>"luồng này ta làm event-driven"</em>, bạn hãy lịch sự hỏi lại ngay một câu: <strong>"Ý bạn là kiểu nào trong 4 nghĩa của Fowler — Notification, ECST, Event Sourcing hay CQRS?"</strong> Trước khi đọc bảng đối chiếu chi tiết, hãy nắm sơ đồ <strong>2 trục độc lập</strong> này — vì lựa chọn trên Trục A và Trục B hoàn toàn tách rời nhau:</p>
 
@@ -723,6 +728,7 @@ CQRS without Event Sourcing -&gt; room_utilization_view: {"room_code":"LAB-IOT-0
 
 <div class="note-ct"><p><strong>Giả sử LabFlow có danh mục phòng và lịch đặt.</strong> Danh mục chỉ cần tên hiện tại. Khi kiểm toán lượt đặt, ta cần biết thứ tự thay đổi. Dùng CRUD cho danh mục và ghi sự kiện ở nơi cần lịch sử.</p></div>
 
+${hinh[0][1][1]}
 <h3>4. Bản ghi quyết định kiến trúc cho LabFlow AI: ADR-0048</h3>
 <p>Nối tiếp chuỗi hồ sơ kiến trúc LabFlow AI từ <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-3-event-driven-style">ADR-0026 (Bài 4.3)</a> và <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-4-domain-event">ADR-0045 (Bài 7.4)</a>, dưới đây là mẫu hoàn chỉnh <strong>ADR-0048</strong> (đã lưu sẵn tại <code>chay/swarch-8-1-bon-nghia/ADR-0048-labflow-four-event-driven-meanings.md</code> để bạn chép dùng cho đồ án) phân định rõ từng luồng dùng đúng nghĩa nào của Fowler thay vì cầm một cây búa "event-driven" đập mọi thứ:</p>
 
@@ -1093,6 +1099,7 @@ CQRS without Event Sourcing -&gt; room_utilization_view: {"room_code":"LAB-IOT-0
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Pinball Choreography" and hidden event cycles.</strong> Once a choreographed workflow grows past 3–4 hops, the architecture behaves like a pinball machine: an event bounces from Service A → B → C → D, and nobody can tell where it ends. Worse, when Service D emits a retry or corrective event that Service A accidentally subscribes to (<code>A → B → C → A</code>), you create an <strong>infinite event storm</strong> that melts your broker and database CPU. Demo 2’s static DFS cycle detector exists specifically to catch this before merge.</p></div>
 
+${hinh[1][0][0]}
 <h3>3. Orchestration done right — and the trap of the "God Orchestrator"</h3>
 <p>Now run the exact same 5-step <code>LASER-07</code> flow through a <strong>Thin Explicit Orchestrator</strong> (<code>EquipmentCheckoutOrchestrator</code>) backed by a state table (<code>checkout_workflows</code> + <code>workflow_transitions</code>) and cleanly separated Bounded Context ports (<code>SafetyCertService</code>, <code>GrantBudgetService</code>, <code>EquipmentInventoryService</code>, <code>SmartPlugService</code>). Every command, reply, branch, deadline, and compensation lives in <strong>one readable state machine</strong>:</p>
 
@@ -1156,6 +1163,7 @@ CQRS without Event Sourcing -&gt; room_utilization_view: {"room_code":"LAB-IOT-0
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — The "God Orchestrator" (turning Bounded Contexts into anemic CRUD wrappers).</strong> Orchestration has an equally dangerous dark side! Lazy teams start putting <em>domain business rules and domain state</em> inside the orchestrator: holding grant ledger balances, consumable fee formulas, or available equipment sets right inside <code>CheckoutOrchestrator</code>. Soon the orchestrator becomes a 4,000-line bloated monolith that knows every table in the company, while downstream services shrink into dumb getters/setters. <strong>Golden rule of Thin Orchestration:</strong> the orchestrator owns <em>ONLY sequencing, workflow state, deadlines, and compensation triggers</em> ("when to call whom"). Notice in Demo 1 Part 3 how <code>GrantBudgetService</code> owns the ledger &amp; 150,000 VND fee and <code>EquipmentInventoryService</code> owns the equipment slots behind ports — the orchestrator NEVER mutates them directly (<a href="/courses/software-architecture/learn?lessonSlug=swarch-6-3-bounded-context">Lesson 6.3</a>).</p></div>
 
+${hinh[1][1][0]}
 <h3>4. Choosing by business complexity, Hybrid Architecture, "What if…?", and the Attacker’s angle</h3>
 
 <h4>4.1 Trade-off matrix: what you gain, what you lose, and when NOT to use each</h4>
@@ -2768,6 +2776,7 @@ public class JavaWorkflowOrchestratorDemo {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Kiến trúc bắn bi" (Pinball Choreography) và vòng lặp sự kiện ẩn.</strong> Một khi chuỗi vũ đạo dài quá 3–4 chặng, hệ thống giống như bàn máy bắn bi: sự kiện nảy từ Dịch vụ A → B → C → D mà không ai nhìn ra điểm dừng. Nguy hiểm hơn, khi Dịch vụ D phát một sự kiện sửa lỗi mà Dịch vụ A vô tình đăng ký nghe lại (<code>A → B → C → A</code>), bạn tạo ra một <strong>cơn bão sự kiện vô hạn (infinite event storm)</strong> làm sập broker và CPU cơ sở dữ liệu. Bộ quét vòng lặp DFS tĩnh ở Demo 2 sinh ra đúng để chặn thảm hoạ này ngay trong CI.</p></div>
 
+${hinh[1][0][1]}
 <h3>3. Làm Orchestration cho đúng — và cái bẫy "Nhạc trưởng ôm đồm" (God Orchestrator)</h3>
 <p>Giờ hãy chạy đúng luồng 5 bước <code>LASER-07</code> đó qua một <strong>Bộ điều phối mỏng tường minh (Thin Explicit Orchestrator)</strong> là <code>EquipmentCheckoutOrchestrator</code>, có bảng trạng thái (<code>checkout_workflows</code> + <code>workflow_transitions</code>) và tách hẳn các port của từng Bounded Context (<code>SafetyCertService</code>, <code>GrantBudgetService</code>, <code>EquipmentInventoryService</code>, <code>SmartPlugService</code>). Toàn bộ lệnh gửi đi, phản hồi nhận về, rẽ nhánh, hạn chót và bù trừ nằm gọn trong <strong>một máy trạng thái đọc một lần là hiểu</strong>:</p>
 
@@ -2831,6 +2840,7 @@ public class JavaWorkflowOrchestratorDemo {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Nhạc trưởng ôm đồm" (God Orchestrator) biến các Bounded Context thành vỏ CRUD rỗng.</strong> Điều phối cũng có mặt tối nguy hiểm không kém! Nhiều đội lười tách ranh giới nên nhét luôn <em>luật nghiệp vụ và dữ liệu miền</em> vào trong orchestrator: tự giữ số dư quỹ đồ án, tự tính mức phí 150.000 VNĐ, tự giữ danh sách máy trống ngay trong <code>CheckoutOrchestrator</code>. Chẳng mấy chốc orchestrator phình thành khối nguyên khối 4.000 dòng biết tuốt mọi bảng của công ty, còn các dịch vụ kia teo thành lớp getter/setter vô hồn. <strong>Luật vàng của Thin Orchestrator (Bộ điều phối mỏng):</strong> bộ điều phối CHỈ sở hữu <em>thứ tự bước, trạng thái quy trình, hạn chót và kích hoạt bù trừ</em> ("khi nào gọi ai"). Xem Demo 1 Phần 3: <code>GrantBudgetService</code> giữ sổ quỹ &amp; mức phí, <code>EquipmentInventoryService</code> giữ lịch máy phía sau các port — orchestrator KHÔNG BAO GIỜ tự sửa chúng (<a href="/courses/software-architecture/learn?lessonSlug=swarch-6-3-bounded-context">Bài 6.3</a>).</p></div>
 
+${hinh[1][1][1]}
 <h3>4. Chọn theo độ phức tạp nghiệp vụ, mô hình Lai, "Nếu… thì sao?" và Góc kẻ xấu</h3>
 
 <h4>4.1 Bảng đánh đổi: được gì, mất gì, và khi nào KHÔNG được dùng</h4>
@@ -4471,6 +4481,7 @@ public class JavaWorkflowOrchestratorDemo {
 <div class="pitfall co-tieu-de"><p><strong>Trap — Serializing your Prisma/JPA entity straight onto the message broker ("Distributed Monolith via Event").</strong> It feels super convenient on day 1 to write <code>broker.publish("equipment.updated", prismaEquipmentRow)</code>. Three months later, a developer renames a database column or adds a <code>vendorApiKey</code> / <code>studentPhone</code> column to the table — and instantly breaks 4 downstream services AND leaks PII onto a shared topic! Always map internal entities into an explicit public contract DTO/record at the producer boundary, and forbid ORM names (<code>*JpaEntity</code>, <code>*PrismaModel</code>) in public event schemas.</p></div>
 
 
+${hinh[2][0][0]}
 <h3>2. Schema evolution &amp; compatibility: Backward, Forward, Full — and deployment order</h3>
 <p>In a monolith, you deploy one binary, so old and new code rarely talk to each other. In an event-driven architecture, <strong>old producers, new producers, old consumers, new consumers, AND old messages sitting inside a broker retention log all coexist at the exact same time</strong>. You cannot pause the whole company and redeploy six services at the exact same millisecond.</p>
 
@@ -4572,6 +4583,7 @@ public class JavaWorkflowOrchestratorDemo {
 <p><em>When to finish Contract on a new major channel (<code>.v2</code>) vs. a controlled same-channel breaking exception?</em> Remember that Phases 1–3 (dual-field Expand on <code>.v1</code>) stay <code>FULL</code>-compatible with zero downtime, whereas Phase 4 (removing a previously <code>required</code> field) is <strong>always a breaking Forward change</strong> (<code>FORWARD_REQUIRED_FIELD_REMOVED</code>). Default to a <strong>new major channel (<code>.v2</code>) + dual-publishing</strong> whenever you have unknown/external consumers, long broker retention/replay, or a major semantic redesign (such as splitting <code>OrderUpdated</code> into <code>OrderPaid</code> and <code>OrderShipped</code>). Only remove a required field on the same channel as a formally reviewed <strong>ADR exception</strong> when every consumer is known and migrated and retained/replayable history has been accounted for. And if you also use <strong>Event Sourcing</strong>, historical events in your Event Store live forever, so pair schema versions with <strong>upcasting</strong> (<a href="/courses/software-architecture/learn?lessonSlug=swarch-9-5-event-sourcing">Lesson 9.5</a>).</p>
 
 
+${hinh[2][1][0]}
 <h3>3. Documenting event contracts with AsyncAPI 3.0</h3>
 <p>For synchronous HTTP APIs, the industry settled on <strong>OpenAPI 3.1</strong> (<a href="/courses/api-design/learn?lessonSlug=api-7-1-openapi">API Design 7.1</a>). For asynchronous, event-driven APIs (Kafka, RabbitMQ, MQTT, WebSockets, Redis Streams), the open standard is <strong>AsyncAPI</strong> (<a href="https://www.asyncapi.com/" target="_blank" rel="noopener">asyncapi.com</a>), hosted under the Linux Foundation.</p>
 
@@ -6298,6 +6310,7 @@ public record EquipmentCalibrationCompletedV1(
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tuần tự hoá thẳng Prisma/JPA entity đẩy lên broker ("Distributed Monolith qua đường sự kiện").</strong> Ngày đầu viết <code>broker.publish("equipment.updated", prismaEquipmentRow)</code> nghe có vẻ rất nhanh gọn. Ba tháng sau, một thành viên đổi tên cột trong bảng CSDL hoặc thêm cột <code>vendorApiKey</code> / <code>studentPhone</code> — lập tức 4 dịch vụ phía sau sập hàng loạt ĐỒNG THỜI dữ liệu nhạy cảm rò thẳng lên topic dùng chung! Luôn ánh xạ entity nội bộ qua một DTO/record hợp đồng công khai riêng ở biên bên phát, và cấm tiệt tên mô hình ORM (<code>*JpaEntity</code>, <code>*PrismaModel</code>) xuất hiện trong schema sự kiện công khai.</p></div>
 
 
+${hinh[2][0][1]}
 <h3>2. Tiến hoá schema và tính tương thích: Ngược (Backward), Tiến (Forward), Đầy đủ (Full) — và thứ tự deploy</h3>
 <p>Trong một ứng dụng nguyên khối, bạn chỉ deploy một bản dựng nên mã cũ và mã mới hiếm khi phải nói chuyện với nhau. Trong kiến trúc hướng sự kiện, <strong>producer cũ, producer mới, consumer cũ, consumer mới VÀ cả những thông điệp cũ nằm sẵn trong nhật ký lưu trữ của broker đều cùng tồn tại tại một thời điểm</strong>. Bạn không thể bấm tạm dừng cả công ty để deploy sáu dịch vụ cùng lúc trong đúng một mili-giây.</p>
 
@@ -6399,6 +6412,7 @@ public record EquipmentCalibrationCompletedV1(
 <p><em>Khi nào chốt pha Thu hẹp bằng kênh mới (<code>.v2</code>) và khi nào xin ngoại lệ gỡ trên cùng kênh?</em> Hãy nhớ: Pha 1–3 (phát song song hai trường trên <code>.v1</code>) vẫn đạt <code>FULL</code> và không gây downtime, nhưng Pha 4 (gỡ một trường vốn <code>required</code>) <strong>luôn là thay đổi phá vỡ Forward</strong> (<code>FORWARD_REQUIRED_FIELD_REMOVED</code>). Mặc định hãy chọn <strong>kênh major mới (<code>.v2</code>) + phát song song</strong> mỗi khi có consumer bên ngoài, log broker giữ lâu cần replay, hoặc ngữ nghĩa cả sự kiện đổi lớn (như tách <code>OrderUpdated</code> thành <code>OrderPaid</code> và <code>OrderShipped</code>). Chỉ gỡ trường bắt buộc trên cùng kênh như một <strong>ngoại lệ có ADR được duyệt</strong> khi bạn biết chắc mọi consumer đều đã nâng cấp và đã xử lý xong dữ liệu tồn/replay. Và nếu bạn dùng thêm <strong>Event Sourcing</strong>, sự kiện lịch sử trong Event Store tồn tại mãi mãi nên bạn sẽ kết hợp phiên bản schema với kỹ thuật <strong>upcasting (nâng phiên bản sự kiện khi đọc)</strong> ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-5-event-sourcing">Bài 9.5</a>.</p>
 
 
+${hinh[2][1][1]}
 <h3>3. Tài liệu hoá hợp đồng sự kiện bằng AsyncAPI 3.0</h3>
 <p>Với HTTP API đồng bộ, cả ngành đã thống nhất dùng <strong>OpenAPI 3.1</strong> (<a href="/courses/api-design/learn?lessonSlug=api-7-1-openapi">API Design 7.1</a>). Với API bất đồng bộ và hướng sự kiện (Kafka, RabbitMQ, MQTT, WebSockets, Redis Streams), chuẩn mở tương đương là <strong>AsyncAPI</strong> (<a href="https://www.asyncapi.com/" target="_blank" rel="noopener">asyncapi.com</a>), nằm dưới sự bảo trợ của Linux Foundation.</p>
 
@@ -8125,6 +8139,7 @@ public record EquipmentCalibrationCompletedV1(
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Sending EVERY read after a write unconditionally to Primary.</strong> If your app routes <em>all</em> reads of a user (including heavy analytics dashboards and global search) to Primary for 60 seconds after any write, you quietly erase the whole scalability reason you added read replicas or CQRS projections in the first place. Scope Read-Your-Writes narrowly to the <strong>specific resource or owner view</strong> the user just touched, and keep the watermark TTL short (a few seconds).</p></div>
 
+${hinh[3][0][0]}
 <h3>3. Explicit "Processing" states vs. Optimistic UI: honesty beats fake speed</h3>
 <p>Frontend frameworks love showing off <strong>Optimistic UI</strong> (for example React’s <code>useOptimistic</code>): the user clicks a button and the interface immediately paints the final green success state <em>before</em> the server responds. Optimistic UI feels magical — <strong>when used in the right place</strong>. When used in the wrong place inside an eventually consistent system, it turns into a credibility disaster.</p>
 
@@ -8185,6 +8200,7 @@ public record EquipmentCalibrationCompletedV1(
 </ol>
 
 
+${hinh[3][1][0]}
 <h3>4. Notifying the user when background work finishes</h3>
 <p>Once you return <code>202 Accepted</code> and display an honest <code>PENDING_VERIFICATION</code> screen, how does the user learn the final outcome? In <a href="/courses/api-design/learn?lessonSlug=api-10-3-realtime">API Design 10.4</a> you measured the wire protocols; here we map them to <strong>eventual-consistency architecture and proxy realities</strong>.</p>
 
@@ -9056,6 +9072,7 @@ public class BookingAsyncController {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Đẩy MỌI lệnh đọc sau khi ghi thẳng về Primary vô điều kiện.</strong> Nếu ứng dụng chuyển hướng <em>toàn bộ</em> lệnh đọc của một người dùng (kể cả trang biểu đồ thống kê nặng và tìm kiếm toàn hệ thống) về Primary suốt 60 giây sau mỗi lần ghi, bạn đã âm thầm phá sạch lý do thêm read replica hay CQRS projection ngay từ đầu. Hãy khoanh phạm vi Read-Your-Writes thật hẹp vào <strong>đúng tài nguyên hoặc danh sách của chính chủ</strong> vừa sửa, và giữ thời hạn sống (TTL) của watermark thật ngắn (vài giây).</p></div>
 
+${hinh[3][0][1]}
 <h3>3. Trạng thái "Đang xử lý" tường minh (Explicit Pending State) vs. Optimistic UI: thành thật luôn thắng tốc độ giả</h3>
 <p>Các framework frontend rất thích trình diễn <strong>Optimistic UI (giao diện lạc quan)</strong> — ví dụ <code>useOptimistic</code> trong React: người dùng vừa bấm nút, giao diện lập tức tô xanh "Thành công" <em>trước khi</em> server trả lời. Optimistic UI cho cảm giác siêu mượt — <strong>khi đặt đúng chỗ</strong>. Đặt sai chỗ trong hệ nhất quán cuối cùng, nó biến thành thảm hoạ mất uy tín.</p>
 
@@ -9116,6 +9133,7 @@ public class BookingAsyncController {
 </ol>
 
 
+${hinh[3][1][1]}
 <h3>4. Thông báo khi xong: chọn đúng kênh giữa Polling, SSE, WebSocket và Push/Email</h3>
 <p>Sau khi trả về <code>202 Accepted</code> và hiện trạng thái <code>PENDING_VERIFICATION</code> trung thực, làm sao người dùng biết kết quả cuối cùng? Ở <a href="/courses/api-design/learn?lessonSlug=api-10-3-realtime">API Design 10.4</a> bạn đã đo giao thức trên dây mạng; ở đây ta ánh xạ chúng vào <strong>kiến trúc nhất quán cuối cùng và thực tế hạ tầng proxy</strong>.</p>
 
@@ -10017,6 +10035,7 @@ public class BookingAsyncController {
 <div class="callout warn"><p><strong>Crucial architectural nuance — why Redis deduplication + PostgreSQL write is NOT atomic (and why external APIs need extra care):</strong> Beginners often write <code>if (await redis.exists(eventId)) return; await pg.query(...); await redis.set(eventId, 1);</code>. Look at the gap: if Node.js crashes after <code>pg.query</code> commits and before <code>redis.set</code> runs, the redelivered event bypasses Redis and double-applies! Keeping <code>processed_events</code> in the <strong>same PostgreSQL database and transaction</strong> closes that crash window completely. Similarly, in production you should <strong>never</strong> make an external HTTP call (Resend email, Stripe charge, IoT gateway) <em>inside</em> a database transaction — an external server cannot roll back with PostgreSQL. Either pass a deterministic <code>Idempotency-Key</code> derived from <code>eventId</code> to the downstream provider, or write an Outbox intent inside the same DB transaction and let a dedicated worker dispatch it (covered in <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Lesson 9.3</a>).</p></div>
 
 
+${hinh[4][0][0]}
 <h3>4. Ordering: why events arrive scrambled, and how to handle it without stalling the whole system</h3>
 <p>Even if a producer emits <code>KitReserved (seq=1)</code> → <code>KitCheckedOut (seq=2)</code> → <code>KitReturned (seq=3)</code> in perfect order, consumers routinely receive them as <code>seq=1</code> → <code>seq=3</code> → <code>seq=2</code>. Why? Four everyday mechanisms scramble order:</p>
 <ol>
@@ -10077,6 +10096,7 @@ public class BookingAsyncController {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Using a Monotonic Version Guard on delta events.</strong> Imagine <code>KIT-STM32-07</code> starts with stock = <code>1</code>. <code>seq=3 (KitReturned, +1)</code> arrives early and bumps <code>currentSeq</code> to <code>3</code> (stock becomes <code>2</code>). A second later, <code>seq=2 (KitCheckedOut, -1)</code> arrives late; the version guard sees <code>2 &lt;= 3</code> and drops it! Your inventory is now permanently inflated to <code>2</code> even though only one kit exists. Demo 2 proves this exact contrast: use Version Guard for <strong>full snapshots</strong>, and Causal Gap Buffer (or strict per-entity quarantine) for <strong>deltas</strong>.</p></div>
 
+${hinh[4][1][0]}
 <h3>5. Replay to rebuild state: the superpower of event logs — and its deadliest trap</h3>
 <p>One of the biggest payoffs of retaining an immutable event log (whether in Kafka, an Event Store, or an archive table) is <strong>replay</strong> — resetting a consumer’s offset to the beginning (or a specific timestamp) to re-process historical events. Engineering teams replay events for three concrete reasons:</p>
 <ol>
@@ -11640,6 +11660,7 @@ public void onDeadLetter(ConsumerRecord&lt;String, String&gt; record,
 <div class="callout warn"><p><strong>Chi tiết kiến trúc sống còn — vì sao kiểm trùng bằng Redis rồi mới ghi PostgreSQL KHÔNG nguyên tử (và cẩn thận với API ngoài):</strong> Người mới hay viết <code>if (await redis.exists(eventId)) return; await pg.query(...); await redis.set(eventId, 1);</code>. Nhìn khe hở chết người ở giữa: nếu Node.js sập ngay sau khi <code>pg.query</code> commit nhưng trước khi <code>redis.set</code> kịp chạy, lần giao lại kế tiếp lọt qua Redis và trừ kho lần hai! Đặt bảng <code>processed_events</code> trong <strong>chính cơ sở dữ liệu PostgreSQL và cùng một transaction</strong> đóng kín hoàn toàn khe hở này. Tương tự, trên production bạn <strong>không nên</strong> gọi HTTP ra bên ngoài (gửi email, trừ thẻ, gọi cổng IoT) <em>nằm bên trong</em> giao dịch CSDL — máy chủ bên ngoài không thể rollback cùng PostgreSQL. Hãy truyền một <code>Idempotency-Key</code> sinh từ <code>eventId</code> cho nhà cung cấp ngoài, hoặc ghi một bản ghi Outbox trong cùng giao dịch CSDL rồi để worker riêng gửi đi (học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-3-outbox-inbox">Bài 9.3</a>).</p></div>
 
 
+${hinh[4][0][1]}
 <h3>4. Thứ tự sự kiện: vì sao sự kiện đến đảo lộn và cách xử lý mà không làm tắc toàn hệ thống</h3>
 <p>Ngay cả khi producer phát ra <code>KitReserved (seq=1)</code> → <code>KitCheckedOut (seq=2)</code> → <code>KitReturned (seq=3)</code> theo đúng trình tự hoàn hảo, consumer vẫn thường xuyên nhận về theo thứ tự <code>seq=1</code> → <code>seq=3</code> → <code>seq=2</code>. Vì sao? Có bốn nguyên nhân cực kỳ phổ biến:</p>
 <ol>
@@ -11700,6 +11721,7 @@ public void onDeadLetter(ConsumerRecord&lt;String, String&gt; record,
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Dùng Monotonic Version Guard cho sự kiện dạng delta (cộng/trừ).</strong> Hãy tưởng tượng <code>KIT-STM32-07</code> đang có tồn kho = <code>1</code>. Sự kiện <code>seq=3 (KitReturned, +1)</code> đến sớm nâng <code>currentSeq</code> lên <code>3</code> (tồn kho thành <code>2</code>). Một giây sau, <code>seq=2 (KitCheckedOut, -1)</code> mới tới; bộ chắn phiên bản thấy <code>2 &lt;= 3</code> nên vứt đi! Tồn kho trên hệ thống bị phồng vĩnh viễn thành <code>2</code> dù thực tế chỉ có một bộ kit. Demo 2 chứng minh tận mắt sự khác biệt này: dùng Version Guard cho <strong>ảnh chụp đầy đủ (snapshot)</strong>, còn <strong>delta</strong> phải dùng Causal Gap Buffer (hoặc cách ly chặt theo thực thể).</p></div>
 
+${hinh[4][1][1]}
 <h3>5. Phát lại (Replay) để dựng lại trạng thái: siêu năng lực của nhật ký sự kiện — và cái bẫy chết người nhất</h3>
 <p>Một trong những lợi ích lớn nhất của việc lưu giữ nhật ký sự kiện bất biến (trên Kafka, Event Store hay bảng lưu trữ) là khả năng <strong>phát lại (replay)</strong> — kéo con trỏ đọc của consumer về đầu (hoặc một mốc thời gian) để chạy lại lịch sử sự kiện. Đội kỹ thuật dùng phát lại trong ba tình huống thực tế:</p>
 <ol>

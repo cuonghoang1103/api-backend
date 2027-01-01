@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-02T02:24. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-1-2.mjs';
+
 export default {
   title: "Chapter 1 — The architect’s job and thinking in trade-offs|||Chương 1 — Việc của kiến trúc sư và tư duy đánh đổi",
   description: "Kiến trúc sư làm gì, đặc tính kiến trúc, và vì sao mọi thứ đều là đánh đổi.",
@@ -37,6 +39,7 @@ export default {
 
 <p>We will dedicate <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-2-dac-tinh">Lesson 1.2</a> and <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-3-kich-ban-chat-luong">Lesson 1.3</a> to extracting and testing <strong>Architecture Characteristics</strong>, and <a href="/courses/software-architecture/learn?lessonSlug=swarch-3-2-modular-monolith">Chapters 3–4</a> to choosing <strong>Structure</strong>. In this lesson, let us sharpen the two distinctions that trip up interns and mid-level developers most often: <strong>Decision vs. Principle</strong> and <strong>Architecture vs. Detailed Design</strong>.</p>
 
+${hinh.a[0][0]}
 <h3>2. Architecture Decisions (hard rules) vs. Design Principles (soft guidelines)</h3>
 <p>Students frequently blur these two dimensions into one messy "coding conventions" wiki page. In production teams, separating them changes how code reviews and CI pipelines behave:</p>
 
@@ -62,6 +65,7 @@ export default {
 <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Expire &amp; close</span><span class="lz-d">Before the expiry date, either refactor to comply or promote the lesson into a new ADR that supersedes the old rule.</span></div>
 </div>
 
+${hinh.a[1][0]}
 <h3>3. Architecture vs. Detailed Design: a continuum, not a brick wall</h3>
 <p>Older textbooks often drew a rigid horizontal line: <em>"Architects sit upstairs making architecture; developers sit downstairs writing detailed design and code."</em> Richards &amp; Ford show why that one-way wall fails in real companies: when architects hand down diagrams without feedback from code, assumptions collide with real framework limits, database locks, and deployment bugs — and developers silently work around the diagram until the documentation becomes fiction.</p>
 
@@ -476,6 +480,7 @@ choice as an architectural review slows delivery.
 
 <p>Ta sẽ dành trọn <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-2-dac-tinh">Bài 1.2</a> và <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-3-kich-ban-chat-luong">Bài 1.3</a> để mổ xẻ cách rút và viết kịch bản đo cho <strong>Đặc tính kiến trúc</strong>, rồi sang <a href="/courses/software-architecture/learn?lessonSlug=swarch-3-2-modular-monolith">Chương 3–4</a> để chọn <strong>Cấu trúc</strong>. Ở bài mở đầu Chương 1 này, ta làm sắc hai ranh giới khiến sinh viên và dev 1–2 năm hay vấp nhất: <strong>Quyết định cứng vs. Nguyên tắc mềm</strong> và <strong>Kiến trúc vs. Thiết kế chi tiết</strong>.</p>
 
+${hinh.a[0][1]}
 <h3>2. Quyết định kiến trúc (luật cứng) vs. Nguyên tắc thiết kế (hướng dẫn mềm)</h3>
 <p>Nhiều đội hay trộn hai chiều này vào chung một trang wiki "Coding Guidelines" dài dằng dặc. Ở công ty làm bài bản, tách rạch ròi hai thứ này quyết định trực tiếp việc <em>CI sẽ đánh đỏ PR hay chỉ nhắc góp ý</em>:</p>
 
@@ -501,6 +506,7 @@ choice as an architectural review slows delivery.
 <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Đóng khi hết hạn</span><span class="lz-d">Trước hạn, hoặc refactor về đúng chuẩn, hoặc nếu thử nghiệm chứng minh luật cũ sai thì viết ADR mới thay thế (<em>Supersede</em>).</span></div>
 </div>
 
+${hinh.a[1][1]}
 <h3>3. Kiến trúc vs. Thiết kế chi tiết: một phổ liên tục, không phải bức tường gạch</h3>
 <p>Tài liệu cũ hay vẽ một đường kẻ ngang cứng nhắc: <em>"Kiến trúc sư ngồi tầng trên vẽ kiến trúc; lập trình viên ngồi tầng dưới thiết kế chi tiết và code."</em> Richards &amp; Ford chỉ ra vì sao bức tường một chiều đó sụp đổ ngoài đời: khi người vẽ không nhận phản hồi từ người code, các giả định trên giấy lập tức va vào giới hạn framework, khoá CSDL và lỗi hạ tầng — còn lập trình viên thì âm thầm code vòng qua sơ đồ cho tới khi tài liệu kiến trúc biến thành tiểu thuyết.</p>
 
@@ -984,6 +990,7 @@ thì chậm tiến độ.
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — The "Wishlist Architecture" (rating all 9 attributes as 5/5 priority).</strong> In countless SWP391/SEP490 slides and real kickoff decks, teams copy nine attributes from a textbook and write "High Priority" next to every single one. When everyone’s wish is P0, <strong>nothing is P0</strong>: as soon as caching conflicts with live seat availability or a tight 6 GB RAM budget conflicts with running six microservices, the team has no compass to decide. Force every stakeholder to fit the driving list into <strong>at most three slots</strong> — and write down what you deliberately deprioritized so nobody sneaks it back in mid-sprint.</p></div>
 
+${hinh.b[0][0]}
 <h3>4. You cannot manage what you cannot measure</h3>
 <p>Once you pick your Top 3 Driving Characteristics and Baseline thresholds, strip away every vague adjective. Words like <em>"fast"</em>, <em>"highly available"</em>, or <em>"clean and modular"</em> cannot be tested in CI, cannot settle an argument in a code review, and cannot warn you before production fails. Every characteristic needs an <strong>objective metric</strong> across three families:</p>
 
@@ -1185,6 +1192,7 @@ public class BookingMetricsService {
     }
 }</code></pre>
 
+${hinh.b[1][0]}
 <h3>6. Trade-offs and a copy-ready ADR-0008 for LabFlow AI</h3>
 <p>Committing to a strict Top-3 shortlist and objective measurements is itself an architectural trade-off:</p>
 <ul>
@@ -1414,6 +1422,7 @@ operating on one 6 GB RAM VPS with a capped monthly LLM budget.
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Danh sách điều ước" (Wishlist Architecture: đánh dấu 5/5 ưu tiên cho cả 9 thuộc tính).</strong> Rất nhiều slide bảo vệ đồ án SWP391/SEP490 và bản mở màn dự án chép đủ 9 thuộc tính từ giáo trình rồi ghi "Ưu tiên cao" cho tất cả. Khi mọi thứ đều là số 1 thì <strong>chẳng có thứ gì là số 1</strong>: hễ cache nhanh đụng độ với dữ liệu đặt phòng mới nhất, hoặc VPS 6 GB đụng độ với việc tách 6 microservice, cả đội mất la bàn và cãi nhau không dứt. Hãy ép dự án chỉ chọn <strong>tối đa ba đặc tính chủ đạo</strong> — và viết rõ những gì chủ động gác lại để không ai lén nhét vào giữa sprint.</p></div>
 
+${hinh.b[0][1]}
 <h3>4. Đo được thì mới quản được</h3>
 <p>Sau khi chốt xong Top 3 và ngưỡng Baseline, hãy gạch bỏ sạch các tính từ mơ hồ. Những câu như <em>"hệ thống nhanh"</em>, <em>"sẵn sàng cao"</em> hay <em>"code sạch dễ bảo trì"</em> không chạy được trong CI, không phân thắng bại được khi review PR, và không kịp báo động trước lúc production sập. Mọi đặc tính cần được neo vào <strong>ba nhóm chỉ số đo được (measurable metrics)</strong>:</p>
 
@@ -1615,6 +1624,7 @@ public class BookingMetricsService {
     }
 }</code></pre>
 
+${hinh.b[1][1]}
 <h3>6. Đánh đổi và mẫu ADR-0008 hoàn chỉnh cho LabFlow AI</h3>
 <p>Ngay cả kỷ luật ép chọn Top 3 Đặc tính chủ đạo và bắt buộc đo đạc cũng mang theo đánh đổi rõ ràng:</p>
 <ul>
@@ -1842,6 +1852,7 @@ Cố tối ưu cả 7 cùng lúc tạo áp lực kiến trúc xung đột lên �
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Stuffing an implementation tool into the Response ("Use Redis Cluster / Kafka").</strong> A classic mistake in student specs is writing: <em>"Response: Cache rooms in Redis and push jobs to Kafka."</em> That mixes up <strong>requirements (what must happen)</strong> with <strong>architectural mechanisms (how we solve it)</strong>. If you bake "use Redis" into your scenario, you short-circuit trade-off analysis in <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-4-danh-doi">Lesson 1.4</a> — maybe a single PostgreSQL composite index already hits <code>p95 &lt;= 250 ms</code> without adding Redis memory overhead on a 6 GB VPS! Keep the <strong>Artifact</strong> and <strong>Response</strong> solution-neutral ("return paginated availability on time", "switch to a backup gateway inside the same request") so multiple design options can compete fairly against the same numeric measure.</p></div>
 
+${hinh.c[0][0]}
 <h3>4. Bridging straight to ATAM in Chapter 11: the Utility Tree and (Importance, Difficulty)</h3>
 <p>You might wonder: <em>"Once I write 6–15 quality scenarios, what happens to them?"</em> They become the centerpiece of <strong>ATAM (Architecture Tradeoff Analysis Method)</strong> — the SEI’s structured architecture review method you will run step by step in <a href="/courses/software-architecture/learn?lessonSlug=swarch-11-1-atam">Lesson 11.1</a> and practice in a 2-hour lightweight session in <a href="/courses/software-architecture/learn?lessonSlug=swarch-11-2-atam-rut-gon">Lesson 11.2</a>.</p>
 
@@ -1863,6 +1874,7 @@ Cố tối ưu cả 7 cùng lúc tạo áp lực kiến trúc xung đột lên �
 
 <p>Notice the continuity across Chapter 1 and Chapter 11: <strong>Lesson 1.2</strong> selects your Top 3 characteristics → <strong>Lesson 1.3</strong> turns them into testable 6-part scenarios and tags <code>(Importance, Difficulty)</code> → <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-4-danh-doi">Lesson 1.4</a> evaluates competing options against those exact scenarios → <strong>Chapter 11</strong> feeds the exact same Utility Tree into your ATAM evaluation and CI fitness suite. Nothing you write today gets thrown away.</p>
 
+${hinh.c[1][0]}
 <h3>5. Run it yourself: lint six-part scenarios, execute them as tests, and build an ATAM Utility Tree</h3>
 <p>All four scripts below run locally with zero external installs on Node 22+ (direct <code>.ts</code> execution works out of the box from Node <code>22.18</code> / <code>23.6+</code>; on older Node 22 builds pass <code>--experimental-strip-types</code>; <code>node:sqlite</code> needs no flag from Node <code>22.13+</code>) and JDK 21.</p>
 
@@ -2263,6 +2275,7 @@ load testing, and capstone defense ("under what load?", "normal day or provider 
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Nhồi công cụ cài đặt vào ô Phản hồi ("Dùng Redis Cluster / Kafka").</strong> Rất nhiều nhóm sinh viên viết trong tài liệu: <em>"Phản hồi: Cache danh sách phòng vào Redis và đẩy việc sang Kafka."</em> Viết vậy là trộn lẫn <strong>yêu cầu (cần đạt điều gì)</strong> với <strong>giải pháp kỹ thuật (dùng công cụ gì)</strong>. Nếu bạn khoá cứng "dùng Redis" ngay trong kịch bản, bạn tự bịt cửa bước so sánh đánh đổi ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-4-danh-doi">Bài 1.4</a> — biết đâu chỉ một composite index PostgreSQL đã đạt <code>p95 &lt;= 250 ms</code> mà không phải gánh thêm RAM Redis trên VPS 6 GB! Hãy giữ ô <strong>Tạo tác</strong> và <strong>Phản hồi</strong> trung lập về giải pháp ("trả danh sách phòng trống có phân trang đúng hạn", "chuyển cổng dự phòng ngay trong cùng request") để các phương án thiết kế được thi đấu công bằng trên cùng một thước đo.</p></div>
 
+${hinh.c[0][1]}
 <h3>4. Nối thẳng sang ATAM Chương 11: Cây tiện ích (Utility Tree) và nhãn (Importance, Difficulty)</h3>
 <p>Nhiều bạn sẽ hỏi: <em>"Viết xong 6–15 kịch bản chất lượng rồi thì cất vào kho hay dùng để làm gì tiếp?"</em> Toàn bộ bộ kịch bản đó sẽ được đưa thẳng vào trung tâm của <strong>ATAM (Architecture Tradeoff Analysis Method — Phương pháp phân tích đánh đổi kiến trúc)</strong> của Viện SEI mà bạn sẽ học từng bước ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-11-1-atam">Bài 11.1</a> và thực hành phiên rút gọn 2 giờ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-11-2-atam-rut-gon">Bài 11.2</a>.</p>
 
@@ -2284,6 +2297,7 @@ load testing, and capstone defense ("under what load?", "normal day or provider 
 
 <p>Bạn thấy mạch kiến thức xuyên suốt từ Chương 1 tới Chương 11 chưa: <strong>Bài 1.2</strong> lọc ra Top 3 đặc tính → <strong>Bài 1.3</strong> biến chúng thành kịch bản 6 phần kiểm được và gắn nhãn <code>(Importance, Difficulty)</code> → <a href="/courses/software-architecture/learn?lessonSlug=swarch-1-4-danh-doi">Bài 1.4</a> đặt các phương án kiến trúc lên bàn cân đánh đổi dựa vào chính bộ kịch bản này → <strong>Chương 11</strong> nạp nguyên Cây tiện ích hôm nay vào buổi ATAM và CI. Không một dòng nào bạn viết hôm nay bị bỏ phí.</p>
 
+${hinh.c[1][1]}
 <h3>5. Chạy thử từng bước: kiểm kịch bản 6 phần, biến kịch bản thành test thật và dựng Cây tiện ích</h3>
 <p>Cả bốn chương trình dưới đây đều chạy ngay trên máy bạn không cần <code>npm install</code> trên Node 22+ (chạy thẳng <code>.ts</code> mặc định từ Node <code>22.18</code> / <code>23.6+</code>; bản Node 22 cũ hơn thêm cờ <code>--experimental-strip-types</code>; <code>node:sqlite</code> không cần cờ từ Node <code>22.13+</code>) và JDK 21.</p>
 
@@ -2706,6 +2720,7 @@ chạy kiểm thử tải và bảo vệ đồ án ("dưới mức tải nào?",
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Sunk Cost Fallacy and Resume-Driven Development (RDD).</strong> Two psychological traps distort cost-of-change math. First, <strong>Resume-Driven Development</strong>: choosing Kafka, Elasticsearch, and six microservices for a 4-student SWP391 project simply because those buzzwords look shiny on an OJT resume — turning a simple Two-Way Door into a Horizon-4 maintenance nightmare right before defense week. Second, the <strong>Sunk Cost Fallacy</strong>: refusing to roll back a broken architecture because <em>"we already spent three weeks building it!"</em> Money and weeks already spent are gone forever; the only rational question is <strong>what costs less from today forward</strong> — keeping the painful design for the next twelve months, or spending three days reverting to the least worst path now.</p></div>
 
+${hinh.d[0][0]}
 <h3>4. Run it yourself: expose weighted-matrix bias, benchmark Index vs. Cache, and test Two-Way Door seams</h3>
 <p>All four scripts below run locally with zero external dependencies on Node 22+ (direct <code>.ts</code> execution works natively from Node <code>22.18</code> / <code>23.6+</code>; on older Node 22 builds pass <code>--experimental-strip-types</code>; <code>node:sqlite</code> needs no flag from Node <code>22.13+</code>) and JDK 21.</p>
 
@@ -2921,6 +2936,7 @@ public class RedisCachedAvailabilityAdapter implements RoomAvailabilityPort {
     }
 }</code></pre>
 
+${hinh.d[1][0]}
 <h3>5. Trade-offs of formal trade-off analysis — and copy-ready ADR-0010 for LabFlow AI</h3>
 <p>Even structured trade-off analysis itself obeys the First Law — it has gains, costs, and limits:</p>
 <ul>
@@ -3153,6 +3169,7 @@ registration bursts.</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Ngụy biện Chi phí chìm (Sunk Cost Fallacy) và Thiết kế theo CV (Resume-Driven Development — RDD).</strong> Hai cái bẫy tâm lý làm méo sạch phép tính chi phí thay đổi. Thứ nhất, <strong>Thiết kế theo CV</strong>: nhồi Kafka, Elasticsearch và 6 microservices vào đồ án SWP391 4 sinh viên chỉ vì mấy từ khoá đó trông "oách" khi đi phỏng vấn OJT — tự biến một Cửa hai chiều đơn giản thành cơn ác mộng bảo trì Tầng 4 ngay sát tuần bảo vệ. Thứ hai, <strong>Ngụy biện Chi phí chìm</strong>: cố ôm một kiến trúc đang hành hạ cả nhóm chỉ vì <em>"nhưng tụi mình lỡ bỏ ba tuần dựng nó rồi!"</em> Ba tuần đã bỏ đi là mất vĩnh viễn rồi; câu hỏi duy nhất có lý trí là <strong>từ hôm nay trở về sau, cách nào ít tốn hơn</strong> — tiếp tục chịu trận suốt mười hai tháng tới, hay bỏ ba ngày quay về phương án ít tệ nhất ngay lúc này.</p></div>
 
+${hinh.d[0][1]}
 <h3>4. Chạy thử từng bước: vạch trần bẫy trọng số, đo thật Index vs. Cache và kiểm đường nối Cửa hai chiều</h3>
 <p>Cả bốn kịch bản dưới đây đều chạy ngay trên máy bạn mà không cần cài thêm gói nào trên Node 22+ (chạy thẳng tệp <code>.ts</code> mặc định từ Node <code>22.18</code> / <code>23.6+</code>; bản Node 22 cũ hơn truyền thêm cờ <code>--experimental-strip-types</code>; <code>node:sqlite</code> dùng không cần cờ từ Node <code>22.13+</code>) và JDK 21.</p>
 
@@ -3368,6 +3385,7 @@ public class RedisCachedAvailabilityAdapter implements RoomAvailabilityPort {
     }
 }</code></pre>
 
+${hinh.d[1][1]}
 <h3>5. Đánh đổi của chính việc phân tích đánh đổi — và mẫu ADR-0010 hoàn chỉnh cho LabFlow AI</h3>
 <p>Ngay cả việc lập bảng phân tích đánh đổi bài bản cũng tuân theo Định luật Thứ nhất — có được, có mất và có chỗ không nên dùng:</p>
 <ul>
@@ -3611,6 +3629,7 @@ các đợt cao điểm đăng ký phòng.</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Treating architect titles as a boss hierarchy (or letting wider scope dictate local code).</strong> When an Enterprise Architect tries to approve variable naming inside a squad’s utility file (<code>DEC-05</code> in Demo 1), delivery grinds to a halt. Conversely, when a Tech Lead quietly picks an unapproved cloud vendor or copies a shared admin key without consulting Solution/Enterprise guardrails, security and cost explode. Match every decision to its true blast radius — and write decision rights down explicitly.</p></div>
 
+${hinh.e[0][0]}
 <h3>2. Architects still have to code — without becoming the team’s bottleneck</h3>
 <p>If there is one caricature that ruins the reputation of software architects, it is the <strong>Ivory Tower Architect</strong> — someone who stopped reading code, tests, and production logs years ago, yet still hands down rigid 60-slide mandates from an upper floor. Think of a <strong>chief surgeon who never enters an operating room anymore</strong>, or a bridge designer who never inspects real steel or soil samples: their blueprints look gorgeous on a projector and crack the moment builders touch real materials.</p>
 
@@ -3875,6 +3894,7 @@ public record DirectoryClientProps(String baseUrl, String requiredScope) {
     }
 }</code></pre>
 
+${hinh.e[1][0]}
 <h3>5. Trade-offs of formalizing architect roles — and copy-ready ADR-0011 for LabFlow AI</h3>
 <p>Just like every architectural pattern in this course, splitting architecture into distinct roles obeys the First Law — it has clear gains, costs, and places where it backfires:</p>
 <ul>
@@ -4100,6 +4120,7 @@ the cracks into unreviewed "shadow shortcuts."
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Coi chức danh kiến trúc sư là cấp bậc "làm sếp" (hoặc để tầng rộng can thiệp việc nhỏ).</strong> Khi Enterprise Architect đòi duyệt cả tên hàm tiện ích trong một tệp nội bộ của đội (<code>DEC-05</code> ở Demo 1), tiến độ cả đội bị đóng băng. Ngược lại, khi Tech Lead tự ý thuê dịch vụ cloud ngoài chuẩn hoặc dán khoá siêu quản trị dùng chung mà không hỏi rào chắn Solution/Enterprise, rủi ro bảo mật và hoá đơn sẽ nổ tung. Hãy khớp từng quyết định với đúng bán kính ảnh hưởng — và ghi rõ quyền quyết định thành văn bản.</p></div>
 
+${hinh.e[0][1]}
 <h3>2. Kiến trúc sư vẫn phải code — nhưng không được trở thành nút cổ chai của đội</h3>
 <p>Nếu có một hình mẫu khiến lập trình viên dị ứng nhất với chức danh kiến trúc sư, đó là <strong>Kiến trúc sư tháp ngà (Ivory Tower Architect)</strong> — người đã bỏ đọc code, bỏ chạy test và bỏ xem log vận hành nhiều năm, nhưng vẫn đều đặn gửi từ tầng trên xuống những bộ slide quy định cứng nhắc dài 60 trang. Hãy liên tưởng tới <strong>một bác sĩ trưởng khoa phẫu thuật nhiều năm không còn cầm dao mổ</strong>, hay một kỹ sư thiết kế cầu chưa từng kiểm tra mẫu đất và thép ngoài công trường: bản vẽ trên máy chiếu nhìn rất lung linh, nhưng đổ bê tông thật thì nứt ngay tuần đầu.</p>
 
@@ -4364,6 +4385,7 @@ public record DirectoryClientProps(String baseUrl, String requiredScope) {
     }
 }</code></pre>
 
+${hinh.e[1][1]}
 <h3>5. Đánh đổi khi phân vai kiến trúc — và mẫu ADR-0011 hoàn chỉnh cho LabFlow AI</h3>
 <p>Cũng như mọi mẫu kiến trúc khác trong khoá học, việc tách rõ các vai kiến trúc sư tuân theo Định luật Thứ nhất — luôn có được, có mất và có lúc không nên dùng:</p>
 <ul>
@@ -4554,6 +4576,7 @@ ranh giới liên module và bảo mật tích hợp ngoài lại rơi vào khe 
   <li><strong>Fix Gate 6 (<code>docs/adr/0012-chapter1-architecture-charter.md</code>, <code>src/ai/ai-cost-guard.ts</code> &amp; Java 21 parity):</strong> Write <code>ADR-0012</code> with all six required sections, implement the 10 req/min per-student HTTP 429 rate limit + two-tier daily cap (<code>&#36;1.00</code> soft cap shedding <code>BACKGROUND_SUMMARY</code> with HTTP 503; <code>&#36;2.00</code> hard cap halting all calls with HTTP 503), pass all four tests in <code>02-lab1-verify.test.ts</code>, and verify <code>03-JavaChapter1CharterAudit.java</code>.</li>
 </ol>
 
+${hinh.f[0][0]}
 <h3>2. Starter codebase — run the audit and benchmark to see every flaw live</h3>
 <p>Before changing a single line, inspect the layout of <code>chay/swarch-1-6-lab/</code>. Keeping <code>starter/</code> (broken) and <code>solution/</code> (reference) side by side lets you reproduce all six RED gates first, copy <code>starter/</code> into <code>my-fix/</code> to solve independently, and verify your work with the exact same automated test suite.</p>
 
@@ -4682,6 +4705,7 @@ export class TelemetryIngestionService {
 </ol>
 </div>
 
+${hinh.f[1][0]}
 <h3>4. Grading rubric (10 points total)</h3>
 <p>Grade your own branch strictly before opening the reference solution — this is the exact style of architecture review rubric used in FPTU SEP490 defenses and OJT onboarding.</p>
 
@@ -5085,6 +5109,7 @@ Summary: 6/6 gates passed</div>
   <li><strong>Sửa Cổng 6 (<code>docs/adr/0012-chapter1-architecture-charter.md</code>, <code>src/ai/ai-cost-guard.ts</code> &amp; đối chiếu Java 21):</strong> Viết trọn bộ <code>ADR-0012</code> đủ 6 mục bắt buộc, cài bộ chặn 10 câu/phút theo sinh viên (HTTP 429) + trần tiền hai mức theo ngày (mức mềm <code>&#36;1,00</code> cắt <code>BACKGROUND_SUMMARY</code> trả HTTP 503; mức cứng <code>&#36;2,00</code> chặn mọi lời gọi trả HTTP 503), chạy xanh cả 4 bài test trong <code>02-lab1-verify.test.ts</code> và kiểm tra <code>03-JavaChapter1CharterAudit.java</code>.</li>
 </ol>
 
+${hinh.f[0][1]}
 <h3>2. Mã khởi đầu lỗi — chạy kiểm toán và đo thật để thấy 6 cổng báo ĐỎ</h3>
 <p>Trước khi sửa bất kỳ dòng nào, hãy xem bản đồ thư mục trong <code>chay/swarch-1-6-lab/</code>. Đặt song song <code>starter/</code> (bản lỗi) và <code>solution/</code> (lời giải tham khảo) giúp bạn tự mắt thấy đủ 6 cổng báo ĐỎ, chép <code>starter/</code> sang <code>my-fix/</code> để tự tay sửa, rồi chạy cùng một bộ test tự động để đối chiếu.</p>
 
@@ -5213,6 +5238,7 @@ export class TelemetryIngestionService {
 </ol>
 </div>
 
+${hinh.f[1][1]}
 <h3>4. Bảng chấm điểm (Rubric — tổng 10 điểm)</h3>
 <p>Hãy tự chấm nhánh bài làm của mình thật nghiêm khắc trước khi mở lời giải tham khảo — đây là cấu trúc bảng chấm được dùng khi bảo vệ đồ án SEP490 và đánh giá onboarding OJT.</p>
 

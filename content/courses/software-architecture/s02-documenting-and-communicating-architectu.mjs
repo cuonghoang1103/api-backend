@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T05:27. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-1-2.mjs';
+
 export default {
   title: "Chapter 2 — Documenting and communicating architecture: C4, ADR, arc42|||Chương 2 — Ghi lại và truyền đạt kiến trúc: C4, ADR, arc42",
   description: "Sơ đồ người ta đọc được và quyết định có lý do được lưu lại.",
@@ -55,6 +57,7 @@ export default {
 
 <p><strong>What if…</strong> your four-student SWP391 team puts every actor, Docker service, Express router, Prisma client, and 12 SQL tables onto one giant "System Architecture" slide for your midterm review? Within two minutes, your lecturer asks: <em>"Does the Next.js frontend query PostgreSQL directly, or does it go through the API? Where does the ESP32 sensor send data?"</em> Because Level 1, Level 2, Level 3, and database schema details are tangled together, nobody — not even your own teammates — can trace a single request path. Splitting that monster slide into one crisp Level 1 Context diagram and one Level 2 Container diagram answers most structural committee questions before they are even asked.</p>
 
+${hinh.g[0][0]}
 <h3>2. Minimalist notation, labeling discipline, and legends</h3>
 <p>Unlike UML — where a hollow diamond means aggregation and a filled diamond means composition — <strong>C4 is deliberately notation-independent</strong>. Simon Brown’s core insight is simple: <em>people rarely misread a diagram because of box shapes; they misread it because of missing labels, vague arrows, and missing legends</em>. Think of a <strong>metro map or highway sign</strong>: you do not need fancy 3D clip-art of a train to know which line to board; you need a crisp station name, a line color backed by a text code (for colorblind riders), a one-way direction, and a legend in the corner.</p>
 
@@ -138,6 +141,7 @@ export default {
 
 <div class="note-ct"><p><strong>Imagine a small site with one server.</strong> A build starts and the database slows down. The container view shows two applications. The deployment view reveals that build cache and database writes share a disk. Move builds to CI and monitor available space. Also label the runtime and native dependencies. An image may build successfully yet fail at startup if a library is missing. Run a smoke test on the exact image before switching traffic.</p></div>
 
+${hinh.g[1][0]}
 <h3>4. C4 vs. UML from SWD392: partners, not enemies</h3>
 <p>Students who took <strong>SWD392</strong> (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-1-2-uml">1.2</a> and <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on">CS.1</a>) often ask: <em>"Does C4 replace UML completely?"</em> The honest architectural answer is <strong>no — they solve different zoom levels</strong>. UML (standardized by OMG in 1997; 14 diagram types in UML 2.5.1) was built during the 1990s object-oriented era. Its <strong>Class</strong>, <strong>Sequence</strong>, and <strong>Statechart</strong> diagrams remain razor-sharp for detailed design. Where UML struggles in modern backend teams is <em>high-level runtime architecture</em>: UML Component and Deployment diagrams carry heavy formal notation that two engineers draw in two incompatible ways, and non-technical stakeholders rarely read them.</p>
 
@@ -614,6 +618,7 @@ equipment.uses(db, "Reads and locks IoT kit inventory", "JDBC / Spring Data JPA"
 
 <p><strong>Nếu… thì sao?</strong> Giả sử nhóm SWP391 bốn người nhồi cả người dùng, dịch vụ Docker, Express router, Prisma client và 12 bảng SQL lên chung một slide "Kiến trúc hệ thống" khi bảo vệ giữa kỳ. Chỉ sau hai phút, giảng viên hỏi: <em>"Frontend Next.js có nối thẳng PostgreSQL không hay qua API? Cảm biến ESP32 bắn dữ liệu vào đâu?"</em> Vì Mức 1, Mức 2, Mức 3 và bảng dữ liệu bị trộn làm một, không ai — kể cả thành viên trong nhóm — lần nổi đường đi của một request. Chỉ cần tách slide đó thành một sơ đồ Mức 1 (Context) gọn gàng và một sơ đồ Mức 2 (Container) sắc nét, phần lớn câu hỏi cấu trúc của hội đồng đã tự có lời đáp.</p>
 
+${hinh.g[0][1]}
 <h3>2. Ký hiệu tối giản, kỷ luật dán nhãn và chú giải (Legend)</h3>
 <p>Khác với UML — nơi hình thoi rỗng là aggregation còn hình thoi đặc là composition — <strong>C4 cố ý độc lập ký hiệu (notation-independent)</strong>. Simon Brown nhận ra một sự thật rất đời: <em>người ta hiếm khi hiểu sai sơ đồ vì hình hộp vuông hay bo góc; họ hiểu sai vì hộp thiếu nhãn, mũi tên mù mờ và không có chú giải</em>. Hãy nghĩ tới <strong>bản đồ tàu điện ngầm hay biển báo giao thông</strong>: bạn không cần hình vẽ 3D cầu kỳ của đoàn tàu mới biết lên tuyến nào; bạn cần tên ga rõ ràng, màu tuyến đi kèm mã chữ (để người mù màu vẫn đọc được), chiều đi một hướng và bảng chú giải ở góc.</p>
 
@@ -697,6 +702,7 @@ equipment.uses(db, "Reads and locks IoT kit inventory", "JDBC / Spring Data JPA"
 
 <div class="note-ct"><p><strong>Giả sử một web nhỏ chạy trên một máy chủ.</strong> Vừa bắt đầu dựng ảnh thì CSDL chậm hẳn. Sơ đồ container cho thấy hai ứng dụng. Sơ đồ triển khai mới cho thấy cache bản dựng và CSDL dùng chung đĩa. Hãy chuyển việc dựng sang CI và theo dõi dung lượng trống. Ghi cả môi trường chạy và thư viện native. Ảnh có thể dựng thành công nhưng không khởi động được nếu thiếu thư viện. Hãy kiểm tra nhanh trên đúng ảnh trước khi chuyển lưu lượng.</p></div>
 
+${hinh.g[1][1]}
 <h3>4. So sánh C4 với UML đã học ở SWD392: bạn đồng hành, không phải đối thủ</h3>
 <p>Sinh viên đã học <strong>SWD392</strong> (<a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-1-2-uml">1.2</a> và <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on">CS.1</a>) rất hay hỏi: <em>"Học C4 rồi thì có bỏ hẳn UML không?"</em> Câu trả lời thẳng thắn là <strong>không — hai công cụ này phục vụ các mức phóng to khác nhau</strong>. UML (tổ chức OMG chuẩn hoá năm 1997; bản 2.5.1 có 14 loại sơ đồ) sinh ra ở thời lập trình hướng đối tượng thập niên 1990. Ba sơ đồ <strong>Class</strong>, <strong>Sequence</strong> và <strong>Statechart</strong> của UML đến nay vẫn cực sắc cho thiết kế chi tiết. Điểm yếu của UML trong đội backend hiện đại nằm ở <em>kiến trúc chạy thật tầm cao</em>: sơ đồ Component và Deployment của UML mang ký pháp quá nặng, hai kỹ sư vẽ hai kiểu khác nhau, và người không chuyên kỹ thuật hầu như không đọc được.</p>
 
@@ -2609,6 +2615,7 @@ accepting 3 extra bytes at the start of CSV files that automated CLI parsers mus
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Justification Theater" (writing a biased ADR AFTER coding just to check a box).</strong> Many teams write an ADR only after the code is already merged, cherry-picking arguments to glorify the library they already installed and inventing fake strawman flaws for alternatives they never seriously investigated. Reviewers immediately smell the bias — and worse, you lose the whole point of an ADR, which is to <em>expose hidden trade-offs while changing direction is still cheap</em>. Draft the ADR as <code>status: proposed</code> <strong>before</strong> writing heavy production code, and force yourself to write at least one genuine <code>Good, because</code> and at least one honest <code>Bad, because</code> under <strong>every</strong> <code>### &lt;Option&gt;</code> subsection — both chosen and rejected (enforced per option automatically by Rule 6 in Demo 2 &amp; Demo 4!).</p></div>
 
+${hinh.h[0][0]}
 <h3>3. ADR lifecycle and append-only immutability</h3>
 <p>Think of an <strong>accounting ledger</strong> at a bank. If an accountant booked a 5,000,000 VND expense in July and later discovered the supplier refunded it in August, the accountant is strictly forbidden from ripping out July’s page or painting over the number with correction fluid. Instead, they append a new August entry referencing July’s entry so auditors can reconstruct the full financial truth at any point in history.</p>
 
@@ -2627,6 +2634,7 @@ accepting 3 extra bytes at the start of CSV files that automated CLI parsers mus
 
 <p><strong>Security &amp; bad-actor perspective (what attackers look for in leaked ADR logs):</strong> ADRs are written in plain English and often explain <em>everything</em> an attacker dreams of knowing: your exact internal topology, private IP subnets (<code>10.0.14.22</code>), database connection strings, third-party API providers, rate-limit thresholds, and known architectural weaknesses (such as "we postponed rate limiting on endpoint X until Q3"). If a team carelessly publishes a <code>Log4brains</code> static portal to <strong>public GitHub Pages</strong> for a private company product — or commits real tokens/credentials inside an ADR example — they hand attackers a pre-digested reconnaissance map. <strong>Defenses:</strong> (1) never write real IP addresses, credentials, passwords, or vendor keys in ADRs (use logical names like <code>Primary Database</code> or <code>&lt;R2_BUCKET&gt;</code>); (2) deploy internal ADR sites strictly behind company SSO / private intranet; (3) run an automated CI secret &amp; private-IP scanner on <code>docs/adr/</code> on every Pull Request (demonstrated in Demo 2 &amp; Demo 3).</p>
 
+${hinh.h[1][0]}
 <h3>4. Reviewing ADRs in Pull Requests — and a complete LabFlow MADR template</h3>
 <p>An ADR that nobody reviews is just a personal diary. Treating an ADR like source code — opening a dedicated Pull Request while it is still <code>proposed</code> — turns architecture governance into a fast, asynchronous engineering habit instead of a dreaded two-hour committee meeting:</p>
 
@@ -3228,6 +3236,7 @@ accepting 3 extra bytes at the start of CSV files that automated CLI parsers mus
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Sân khấu hợp thức hoá" (Justification Theater — viết ADR thiên vị SAU KHI đã code xong chỉ để đối phó quy trình).</strong> Nhiều đội đợi merge code xong xuôi mới viết ADR, nhặt toàn lời hay ý đẹp cho thư viện mình đã cài sẵn và bịa ra khuyết điểm giả cho các phương án khác chưa từng khảo sát nghiêm túc. Người review đọc qua là thấy ngay mùi thiên vị — tệ hơn nữa, bạn đánh mất mục đích lớn nhất của ADR là <em>phơi bày đánh đổi ẩn ngay lúc đổi hướng còn rẻ</em>. Hãy mở nháp ADR ở trạng thái <code>proposed</code> <strong>trước khi</strong> viết phần code nặng, và tự ép mình viết ít nhất một dòng <code>Good, because</code> chân thật cùng ít nhất một dòng <code>Bad, because</code> thẳng thắn dưới <strong>từng</strong> tiểu mục <code>### &lt;Option&gt;</code> — cả phương án thắng lẫn phương án bị loại (được kiểm tự động trên từng phương án ở Luật 6 trong Demo 2 &amp; Demo 4!).</p></div>
 
+${hinh.h[0][1]}
 <h3>3. Vòng đời ADR và tính bất biến chỉ thêm (Append-Only Immutability)</h3>
 <p>Hãy liên tưởng tới <strong>sổ cái kế toán</strong> trong ngân hàng. Nếu tháng 7 kế toán đã ghi nhận một khoản chi 5.000.000 đồng rồi tháng 8 nhà cung cấp hoàn tiền lại, kế toán bị cấm tuyệt đối việc xé tờ tháng 7 đi hay lấy bút xoá sửa đè con số cũ. Thay vào đó, họ phải ghi thêm một bút toán điều chỉnh mới ở tháng 8 có dẫn chiếu ngược về bút toán tháng 7 để kiểm toán viên tái dựng được sự thật lịch sử ở bất kỳ thời điểm nào.</p>
 
@@ -3246,6 +3255,7 @@ accepting 3 extra bytes at the start of CSV files that automated CLI parsers mus
 
 <p><strong>Góc kẻ xấu &amp; bảo mật (kẻ tấn công tìm gì trong kho ADR bị rò rỉ):</strong> ADR được viết bằng ngôn ngữ tự nhiên rõ ràng và thường phơi bày <em>mọi thứ</em> kẻ tấn công mong muốn biết: sơ đồ mạng nội bộ, dải IP riêng (<code>10.0.14.22</code>), chuỗi kết nối CSDL, danh sách nhà cung cấp API, ngưỡng giới hạn request và cả những điểm yếu kiến trúc đang nợ (ví dụ "tạm hoãn gắn rate limit cho endpoint X tới quý 3"). Nếu một đội bất cẩn đẩy trang tĩnh <code>Log4brains</code> của dự án nội bộ lên <strong>GitHub Pages công khai</strong> — hoặc dán nhầm token/mật khẩu vào ví dụ ADR — họ đang trao cho kẻ xấu một bản đồ trinh sát soạn sẵn. <strong>Cách phòng:</strong> (1) tuyệt đối không ghi IP thật, mật khẩu, chuỗi kết nối có credential hay API key trong ADR (chỉ dùng tên logic như <code>Primary Database</code> hoặc biến giữ chỗ <code>&lt;R2_BUCKET&gt;</code>); (2) triển khai cổng ADR của dự án kín sau đăng nhập nội bộ / intranet; (3) gắn máy quét bí mật &amp; IP riêng tự động trên <code>docs/adr/</code> trong CI cho mọi Pull Request (chạy thật ở Demo 2 &amp; Demo 3).</p>
 
+${hinh.h[1][1]}
 <h3>4. Quy trình review ADR trên Pull Request — và mẫu MADR hoàn chỉnh cho LabFlow AI</h3>
 <p>Một bản ADR không có ai review chỉ là nhật ký cá nhân. Coi ADR như mã nguồn thật — mở một Pull Request riêng ngay khi nó còn ở trạng thái <code>proposed</code> — sẽ biến quản trị kiến trúc thành thói quen bất đồng bộ nhanh gọn thay vì những buổi họp hội đồng lê thê hai tiếng đồng hồ:</p>
 
@@ -3924,6 +3934,7 @@ class AdrGovernanceTest {
 </table>
 
 
+${hinh.i[0][0]}
 <h3>3. Which stakeholder needs which view? Building a Stakeholder × Viewpoint matrix</h3>
 <p><strong>What if…</strong> tomorrow morning you walk into your FPTU SEP490 defense — or your first OJT kickoff at FPT Software with a Japanese client Product Owner, a Bridge Software Engineer (BrSE), two backend developers, and a DevOps engineer — and hand everyone the same 40-page document? The client stops reading on page 3 because it is full of Prisma schemas. The DevOps engineer skips 25 pages looking for memory limits and backup schedules. And the backend intern still misses the trust boundary rule because it was buried inside an operations paragraph.</p>
 
@@ -3995,6 +4006,7 @@ class AdrGovernanceTest {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Cross-view drift ("Ghost Containers").</strong> A backend developer swaps Redis for Kafka in <code>06-runtime-view.md</code>, or an ops script adds a standalone <code>legacy-cron-node</code> container in <code>07-deployment-view.md</code>, without ever updating <code>05-building-block-view.md</code>. Six months later during a 2 AM outage, the on-call engineer sees two contradictory documents and loses trust in the entire docs folder. That is why ISO/IEC/IEEE 42010 explicitly defines <strong>Correspondence Rules</strong>: every container appearing in Runtime or Deployment views MUST exist in the Building Block View — and you should let CI catch violations automatically rather than relying on human memory.</p></div>
 
+${hinh.i[1][0]}
 <h3>4. Just-enough documentation: avoiding 200-page "Shelfware" — plus a complete LabFlow arc42 skeleton</h3>
 <p>Think of an airline cockpit. Pilots rely on a laminated <strong>pre-flight checklist</strong> and clear instruments — they do not flip through a 500-page Boeing factory engineering manual before takeoff. Architecture documentation obeys the exact same rule: <strong>every paragraph you write carries a lifelong maintenance tax.</strong> Write too little, and teammates repeat old outages or break boundaries; write too much ("Big Design Up Front" / 200-page Word "shelfware" that sits unread on a shelf), and the document rots faster than anyone can update it.</p>
 
@@ -4752,6 +4764,7 @@ Verified on every Pull Request by &#96;node --test chay/swarch-2-4-arc42-42010/0
 </table>
 
 
+${hinh.i[0][1]}
 <h3>3. Mỗi bên liên quan cần góc nhìn nào? Ma trận Bên liên quan × Điểm nhìn</h3>
 <p><strong>Nếu… thì sao?</strong> Sáng mai bạn bước vào phòng bảo vệ đồ án FPTU SEP490 — hoặc buổi họp khởi động dự án thực tập OJT tại FPT Software gồm Product Owner khách hàng Nhật, kỹ sư cầu nối (BrSE), hai lập trình viên backend và một kỹ sư DevOps — rồi phát cho tất cả cùng một tệp Word dài 40 trang. Khách hàng dừng đọc ở trang 3 vì toàn schema Prisma. Kỹ sư DevOps lật mỏi tay qua 25 trang mà chẳng thấy trần RAM hay lịch sao lưu đâu. Còn bạn thực tập sinh backend vẫn vi phạm ranh giới tin cậy vì câu luật đó bị chôn giữa một đoạn văn vận hành dài lê thê.</p>
 
@@ -4823,6 +4836,7 @@ Verified on every Pull Request by &#96;node --test chay/swarch-2-4-arc42-42010/0
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Lệch pha giữa các góc nhìn ("Container ma" — Ghost Containers).</strong> Một bạn backend đổi Redis sang Kafka trong <code>06-runtime-view.md</code>, hoặc một script vận hành tự thêm container <code>legacy-cron-node</code> vào <code>07-deployment-view.md</code> mà quên cập nhật <code>05-building-block-view.md</code>. Sáu tháng sau, lúc hệ thống sập 2 giờ sáng, người trực nhìn thấy hai góc nhìn đá nhau và mất sạch niềm tin vào cả thư mục tài liệu. Đó chính là lý do ISO/IEC/IEEE 42010 đặt ra <strong>Quy tắc tương ứng (Correspondence Rules)</strong>: mọi container xuất hiện ở Góc nhìn Thực thi hay Triển khai BẮT BUỘC phải có mặt ở Góc nhìn Khối xây dựng — và bạn nên để CI bắt lỗi này tự động thay vì trông cậy vào trí nhớ con người.</p></div>
 
+${hinh.i[1][1]}
 <h3>4. Tài liệu đủ, không thừa: tránh bẫy "tài liệu cất tủ" 200 trang — kèm bộ khung arc42 hoàn chỉnh cho LabFlow AI</h3>
 <p>Hãy nghĩ về buồng lái máy bay. Phi công dựa vào một <strong>bảng kiểm trước khi cất cánh (pre-flight checklist)</strong> ép nhựa gọn gàng và bảng đồng hồ rõ ràng — họ không bao giờ giở cuốn sổ tay chế tạo 500 trang của nhà máy Boeing ra đọc trước giờ bay. Tài liệu kiến trúc tuân theo đúng quy luật đó: <strong>mỗi đoạn văn bạn viết ra đều mang theo một khoản "thuế bảo trì" suốt đời.</strong> Viết quá ít thì đồng đội lặp lại sự cố cũ hoặc phá ranh giới; viết quá nhiều ("Big Design Up Front" — thiết kế nặng từ đầu thành tệp Word 200 trang <em>"Shelfware" — tài liệu cất tủ</em>) thì tài liệu cũ mốc nhanh hơn tốc độ bất kỳ ai cập nhật nổi.</p>
 
@@ -5465,6 +5479,7 @@ Verified on every Pull Request by &#96;node --test chay/swarch-2-4-arc42-42010/0
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — "RFC Fatigue" on one extreme, and "Rubber-Stamp RFCs" on the other.</strong> Forcing a 6-page RFC to rename a REST query parameter or add a minor CRUD field makes engineers hate documentation and bypass the process. The opposite trap is equally common in student projects and outsourcing teams: coding for three weeks in secret, then pasting an RFC the night before merge asking for approval by tomorrow morning. Once code is already written, nobody gives honest architectural critique — they only nitpick typos because challenging the structure feels like throwing away a teammate’s weeks of work. Write the RFC <em>before</em> the heavy code, and keep small changes out of the RFC queue.</p></div>
 
+${hinh.j[0][0]}
 <h3>2. Anatomy of an RFC people actually finish — plus a complete LabFlow AI template</h3>
 <p>Why do most design documents sit unread with zero comments until ten minutes before the meeting? Because authors write them like <strong>mystery novels</strong>: three pages of background lore, vague buzzwords ("scalable, modern, clean"), a huge wall of prose, and the actual decision buried on page 7. Busy engineers do not read mystery novels between standup and debugging a production bug.</p>
 
@@ -5601,6 +5616,7 @@ LabFlow AI needs live temperature and current telemetry from 40 ESP32 lab benche
   <li><strong>Disagree and Commit with explicit review triggers:</strong> If the difference is a pure trade-off preference (e.g., HTTP batching vs Mosquitto MQTT), the Decider picks the simpler reversible option, logs the dissenting concern inside the resulting ADR, and writes a concrete revisit trigger (<em>"Re-evaluate MQTT if campus count exceeds 200 sensors or persistent bidirectional commands are required"</em>).</li>
 </ol>
 
+${hinh.j[1][0]}
 <h3>4. Asking questions to make the design better, not to win</h3>
 <p>Here is the mindset shift that separates junior nitpickers from respected senior engineers and architects: picture a <strong>medical case conference</strong> versus a <strong>courtroom trial</strong>. In a courtroom, one lawyer tries to destroy the other side’s credibility to win. In a medical case conference, every doctor stands on the <em>same side of the table</em> — the enemy is the hidden disease, never the doctor presenting the chart.</p>
 
@@ -6223,6 +6239,7 @@ and &#96;java chay/swarch-2-5-rfc/04-JavaRfcReadinessAuditor.java&#96; (0 violat
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Mệt mỏi RFC (RFC Fatigue)" ở cực này, và "RFC đóng dấu cho có (Rubber-Stamp RFC)" ở cực kia.</strong> Bắt viết RFC 6 trang chỉ để đổi tên một tham số query REST hay thêm một cột CRUD nhỏ sẽ khiến cả đội ghét tài liệu và tìm cách lách quy trình. Cực đối diện cũng phổ biến không kém ở đồ án sinh viên lẫn công ty outsourcing: âm thầm code suốt ba tuần rồi tối trước ngày merge mới dán một bản RFC dài ngoằng xin "duyệt gấp trong đêm". Một khi code đã viết xong, chẳng ai dám góp ý thẳng về kiến trúc nữa — họ chỉ nhặt lỗi chính tả vì đụng vào cấu trúc chẳng khác nào ném công sức ba tuần của đồng đội vào sọt rác. Hãy viết RFC <em>trước</em> khi code phần nặng, và giữ việc nhỏ ra ngoài quy trình RFC.</p></div>
 
+${hinh.j[0][1]}
 <h3>2. Giải phẫu một bản RFC người ta thật sự đọc hết — kèm mẫu hoàn chỉnh cho LabFlow AI</h3>
 <p>Vì sao phần lớn tài liệu thiết kế nằm im không một bình luận cho tới sát giờ họp mới có người mở ra lướt vội? Bởi tác giả viết chúng như <strong>tiểu thuyết trinh thám</strong>: ba trang đầu kể lể lịch sử dự án cùng đủ loại mỹ từ sáo rỗng ("hiện đại, mở rộng vô hạn, sạch sẽ"), một bức tường chữ đặc kín, còn đề xuất thật và chỗ cần hỏi thì chôn tận trang 7. Kỹ sư đang kẹt giữa cuộc họp standup và một bug production sẽ không bao giờ đọc tiểu thuyết trinh thám.</p>
 
@@ -6367,6 +6384,7 @@ LabFlow AI needs live temperature and current telemetry from 40 ESP32 lab benche
   <li><strong>Disagree and Commit (Không đồng ý vẫn đồng lòng thực thi) kèm mốc xem xét lại:</strong> Nếu chỉ là khác biệt khẩu vị đánh đổi (HTTP batching vs Mosquitto MQTT), Decider chọn phương án đơn giản dễ đảo ngược hơn, ghi rõ lo ngại của bên phản đối vào ADR, và viết một điều kiện kích hoạt cụ thể (<em>"Mở lại phương án MQTT nếu vượt 200 cảm biến hoặc cần gửi lệnh hai chiều liên tục xuống mạch"</em>).</li>
 </ol>
 
+${hinh.j[1][1]}
 <h3>4. Hỏi để thiết kế tốt lên, không để thắng</h3>
 <p>Đây là bước chuyển tư duy phân biệt người soi lỗi vặt ở mức junior với kỹ sư senior / kiến trúc sư được cả đội tôn trọng: hãy so sánh <strong>buổi hội chẩn bác sĩ cứu bệnh nhân</strong> với <strong>phiên toà tranh tụng</strong>. Ở phiên toà, luật sư tìm cách hạ uy tín đối thủ để giành phần thắng. Ở buổi hội chẩn, mọi bác sĩ đứng <em>cùng một phía của chiếc bàn</em> — kẻ thù chung là căn bệnh ẩn, tuyệt đối không phải bác sĩ đang trình bày bệnh án.</p>
 
@@ -6968,6 +6986,7 @@ and &#96;java chay/swarch-2-5-rfc/04-JavaRfcReadinessAuditor.java&#96; (0 violat
   <li><strong>Fix Gate 6 (<code>ADR-0018</code>, Traceability &amp; Java 21 parity):</strong> Create <code>docs/adr/20261206-chapter2-documentation-governance.md</code> with all required MADR sections (<code>Decision Drivers</code>, <code>Considered Options</code>, <code>Revisit Trigger</code>, <code>When NOT to use</code>, <code>Confirmation</code>), list both <code>20261120-outbox-overdue-notice-dispatch</code> and <code>20261206-chapter2-documentation-governance</code> in <code>docs/arc42/09-decisions.md</code>, pass all 5 tests in <code>02-lab2-verify.test.ts</code>, and verify <code>03-JavaChapter2DocsGate.java</code>.</li>
 </ol>
 
+${hinh.k[0][0]}
 <h3>2. Starter codebase — run the audit to see all six documentation gates turn RED</h3>
 <p>Before editing anything, inspect the workspace layout inside <code>chay/swarch-2-6-lab/</code>. Keeping broken <code>starter/</code> and reference <code>solution/</code> side by side lets you observe all six RED gates first, copy <code>starter/</code> into <code>my-fix/</code> to work independently, and verify your repairs with the exact same automated test suite.</p>
 
@@ -7113,6 +7132,7 @@ dynamic labflow "CheckoutOverdueFlow" {
 </ol>
 </div>
 
+${hinh.k[1][0]}
 <h3>4. Grading rubric (10 points total)</h3>
 <p>Grade your <code>my-fix/</code> folder strictly before peeking at <code>solution/</code> — this mirrors the exact rubric used in FPTU SEP490 architecture reviews and OJT onboarding documentation gates.</p>
 
@@ -7574,6 +7594,7 @@ Summary: 6/6 gates passed</div>
   <li><strong>Chữa Cổng 6 (<code>ADR-0018</code>, Truy vết &amp; Java 21):</strong> Tạo <code>docs/adr/20261206-chapter2-documentation-governance.md</code> đủ các mục MADR bắt buộc (<code>Decision Drivers</code>, <code>Considered Options</code>, <code>Revisit Trigger</code>, <code>When NOT to use</code>, <code>Confirmation</code>), liệt kê cả <code>20261120-outbox-overdue-notice-dispatch</code> và <code>20261206-chapter2-documentation-governance</code> trong <code>docs/arc42/09-decisions.md</code>, chạy xanh cả 5 test trong <code>02-lab2-verify.test.ts</code> và kiểm chứng <code>03-JavaChapter2DocsGate.java</code>.</li>
 </ol>
 
+${hinh.k[0][1]}
 <h3>2. Mã khởi đầu lỗi — chạy kiểm toán để thấy 6 cổng báo ĐỎ</h3>
 <p>Trước khi sửa bất kỳ dòng nào, hãy quan sát bố cục thư mục <code>chay/swarch-2-6-lab/</code>. Đặt <code>starter/</code> (bản lỗi) cạnh <code>solution/</code> (bản chuẩn tham khảo) giúp bạn tái hiện đủ 6 cổng ĐỎ trước, chép <code>starter/</code> sang <code>my-fix/</code> để tự giải độc lập, rồi kiểm lại bài làm bằng đúng bộ test tự động.</p>
 
@@ -7719,6 +7740,7 @@ dynamic labflow "CheckoutOverdueFlow" {
 </ol>
 </div>
 
+${hinh.k[1][1]}
 <h3>4. Bảng chấm điểm (Rubric — tổng 10 điểm)</h3>
 <p>Tự chấm thật chặt thư mục <code>my-fix/</code> trước khi mở <code>solution/</code> — đây là kiểu rubric thẩm định tài liệu kiến trúc sát thực tế bảo vệ đồ án SEP490 và onboarding OJT.</p>
 

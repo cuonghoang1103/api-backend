@@ -271,14 +271,14 @@ export async function taoGoc(khung,banDau={}){
   }
   // Render từng ngày bằng cùng renderer. Chuyển ảnh cho nút chọn ngày riêng
   // để người dùng bàn phím cũng chọn được từng phiên bản.
-  function cacAnh(ds){
+  function cacAnh(ds,bongMo=[]){
     return xep(async()=>{
       const frames=[]
-      for(const item of ds){
+      for(const item of [...ds,...bongMo]){
         const data=duLieu(macDinh,item)
         await nap(data)
         if(chet)return []
-        frames.push(anh(data,768,false))
+        frames.push(anh(data,768,frames.length>=ds.length))
       }
       return frames
     })
@@ -327,13 +327,28 @@ export async function taoGoc(khung,banDau={}){
       for(let i=0;i<pixels.length;i+=4){
         if(i/4/cv.width<cv.height*(1-muc)){
           const x=pixels[i]*.18+pixels[i+1]*.57+pixels[i+2]*.25
-          pixels[i]=65+.49*x;pixels[i+1]=123+.54*x;pixels[i+2]=171+.37*x;pixels[i+3]*=.69
+          pixels[i]=74+.5*x;pixels[i+1]=118+.52*x;pixels[i+2]=174+.32*x;pixels[i+3]*=.92
         }
       }
       ctx.putImageData(image,0,0)
-      mo=tamAnh(cv,1.86,1.86)
-      mo.material.opacity=muc===1?1:.83
-      mo.position.set(.83,.98,.02)
+      // Viền nở theo đúng nền trong suốt của từng thân và bộ đồ.
+      const halo=new OffscreenCanvas(cv.width,cv.height)
+      const glow=halo.getContext('2d')
+      glow.shadowColor='#acddff'
+      glow.shadowBlur=32
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6
+        glow.drawImage(cv,Math.cos(a)*7,Math.sin(a)*7)
+      }
+      glow.globalCompositeOperation='source-in'
+      glow.fillStyle='#ecfaff'
+      glow.fillRect(0,0,cv.width,cv.height)
+      glow.globalCompositeOperation='source-over'
+      glow.shadowBlur=0
+      glow.drawImage(cv,0,0)
+      mo=tamAnh(halo,1.86,1.86)
+      mo.material.opacity=muc===1?1:.84
+      mo.position.set(.94,1.01,.02)
       ban.san.scene.add(mo)
       if(muc===1)bat('nhapMo',2.3)
     })

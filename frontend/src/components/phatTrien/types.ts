@@ -28,6 +28,7 @@ export type DuLieu = {
   "GET /phien-ban": NgayTrongThang[]
   "GET /phien-ban/:ngay": PhienBan
   "GET /so-sanh": SoSanh
+  "GET /so-sanh/:ma": ChiTietSoSanh
   "GET /goc": Goc
   "GET /nhan-vat/:ngay": NhanVat
   "GET /thu": PhongBi[]
@@ -138,6 +139,7 @@ export type PhienBan = {
   ghiLai: NgayNay & { tapTrung: SuKien[] }
 }
 export type Ky = { tu: Ngay, den: Ngay }
+export type ChiTietSoSanh = { nay: SuKien[], truoc: SuKien[] }
 export type SoSanh = {
   nay: Ky, truoc: Ky, cachTinh: string,
   chiSo: { ma: 'DISCIPLINE' | Exclude<Loai, 'CUSTOM'>, nay: number, truoc: number }[],
@@ -148,7 +150,7 @@ export type NgoaiNgu = ThongKe & {
   language: Tieng, kyNang: (ThongKe & { skill: KyNang })[], mucTieu: MucTieu[], ganDay: SuKien[]
 }
 export type LienKet = {
-  linkLabel: string, linkUrl: string, activityKey: string | null, language?: Tieng, skill?: 'VOCAB'
+  linkLabel: string, linkUrl: string, activityKey: string | null, khoa?: string, language?: Tieng, skill?: 'VOCAB'
 }
 export type Vi = Id & {
   userId: number, name: string, type: string, icon: string | null, color: string | null,

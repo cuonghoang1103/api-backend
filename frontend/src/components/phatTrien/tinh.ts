@@ -8,11 +8,16 @@ export function conLai(start: string, now: number) {
   return Number.isFinite(seconds) ? Math.min(300, Math.max(0, seconds)) : 0
 }
 
+export function daXongNgay(h: Pick<HomNay,'vong'|'viecTiep'>) {
+  return h.vong.tong>0 && h.vong.xong===h.vong.tong && !h.viecTiep?.viec.focusStartedAt
+}
+
 export function gop(ds: Viec[], tiep: HomNay['viecTiep']) {
   const map = new Map(ds.map(v => [v.id, v]))
   // Việc được gợi ý có thể đến từ việc cũ. Số trên vòng luôn lấy từ vong.
   if (tiep && !map.has(tiep.viec.id)) map.set(tiep.viec.id, tiep.viec)
   return [...map.values()].sort((a,b) => Number(a.done)-Number(b.done)
+    || (a.done && b.done ? (b.completedAt||'').localeCompare(a.completedAt||'') : 0)
     || Number(b.id === tiep?.viec.id)-Number(a.id === tiep?.viec.id))
 }
 

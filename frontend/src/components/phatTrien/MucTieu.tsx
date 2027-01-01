@@ -1,30 +1,44 @@
 import { useState } from 'react'
 import { Check, Pencil, Plus, Target } from 'lucide-react'
-import { api, s, Hop, LuaChon, Tai, TienDo, useDoc, useGhi, useT, useTrang } from './chung'
+import { api, s, Hop, LuaChon, Tai, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { Phong, gioPhong } from './Phong'
 import { hienNgay, ngonNgu, kyNang, loai } from './tinh'
 import { DongViec, SuaViec } from './Viec'
 import type { MucTieuDayDu, GhiChuDayDu, CotMoc, Loai } from './types'
 
-function SuaMucTieu({g,close}:{g?:MucTieuDayDu;close:()=>void}){
+function SuaMucTieu({g,close,nextDream=false}:{g?:MucTieuDayDu;close:()=>void;nextDream?:boolean}){
   const t=useT()
+  const chu=useChu()
   const [category,setCategory]=useState<Loai>(g?.category||'SCHOOL')
   const {run,loi,pending}=useGhi()
-  return <Hop title={g?t('Sửa mục tiêu','Edit goal'):t('Thêm mục tiêu','Add goal')} close={close}>
+  return <Hop title={nextDream?t('Đặt ước mơ tiếp theo','Set my next dream'):g?t('Sửa mục tiêu','Edit goal'):t('Thêm mục tiêu','Add goal')} close={close}>
     <form className={s.stack} onSubmit={e=>{
       e.preventDefault()
       const f=new FormData(e.currentTarget)
-      const body={title:f.get('title'),category,categoryName:f.get('custom')||null,why:f.get('why')||null,
-        targetDate:f.get('date')||null,horizon:f.get('horizon'),status:f.get('status'),language:f.get('language')||null,skill:f.get('skill')||null}
-      run(async()=>{await api(g?'PATCH /muc-tieu/:id':'POST /muc-tieu',{id:g?.id,body});close()})
+      const body={title:g && f.get('title')===chu(g.title)?g.title:f.get('title'),category,categoryName:f.get('custom')||null,why:f.get('why')||null,
+        targetDate:f.get('date')||null,horizon:nextDream?'DREAM':f.get('horizon'),status:nextDream?'ACTIVE':f.get('status'),language:f.get('language')||null,skill:f.get('skill')||null}
+      // Khi thử lại, tiếp tục từ bước đã lưu để không nhân đôi mục tiêu.
+      let id=g?.id,hasStep=false
+      run(async()=>{
+        if(!id || g)id=(await api(g?'PATCH /muc-tieu/:id':'POST /muc-tieu',{id,body})).id
+        if(nextDream){
+          if(!hasStep){
+            await api('POST /muc-tieu/:id/cot-moc',{id,body:{title:f.get('first')}})
+            hasStep=true
+          }
+          await api('PUT /ho-so',{body:{dreamText:body.title}})
+        }
+        close()
+      })
     }}>
-      <label>{t('Mình muốn làm gì?','What do I want to achieve?')}<input name="title" maxLength={200} required defaultValue={g?.title}/></label>
+      <label>{t('Mình muốn làm gì?','What do I want to achieve?')}<input name="title" maxLength={200} required defaultValue={chu(g?.title)}/></label>
+      {nextDream && <label>{t('Cột mốc đầu tiên','First milestone')}<input name="first" required maxLength={200}/></label>}
       <label>{t('Vì sao?','Why?')}<textarea rows={2} name="why" maxLength={4000} defaultValue={g?.why||''}/></label>
       <div className={s.pair}>
-        <label>{t('Thời gian','Horizon')}<select name="horizon" defaultValue={g?.horizon||'SHORT'}><LuaChon ds={{DREAM:t('Ước mơ','Dream'),LONG:t('Dài hạn','Long term'),SHORT:t('Ngắn hạn','Short term')}}/></select></label>
+        {!nextDream && <label>{t('Thời gian','Horizon')}<select name="horizon" defaultValue={g?.horizon||'SHORT'}><LuaChon ds={{DREAM:t('Ước mơ','Dream'),LONG:t('Dài hạn','Long term'),SHORT:t('Ngắn hạn','Short term')}}/></select></label>}
         <label>{t('Ngày đích','Target date')}<input type="date" name="date" defaultValue={g?.targetDate||''}/></label>
         <label>{t('Nhóm','Category')}<select value={category} onChange={e=>setCategory(e.target.value as Loai)}><LuaChon ds={loai(t)}/></select></label>
-        <label>{t('Trạng thái','Status')}<select name="status" defaultValue={g?.status}><LuaChon ds={{ACTIVE:t('Đang làm','Active'),PAUSED:t('Tạm dừng','Paused'),DONE:t('Hoàn thành','Done'),DROPPED:t('Đã bỏ','Dropped')}}/></select></label>
+        {!nextDream && <label>{t('Trạng thái','Status')}<select name="status" defaultValue={g?.status}><LuaChon ds={{ACTIVE:t('Đang làm','Active'),PAUSED:t('Tạm dừng','Paused'),DONE:t('Hoàn thành','Done'),DROPPED:t('Đã bỏ','Dropped')}}/></select></label>}
         {category==='CUSTOM' && <label>{t('Tên nhóm','Category name')}<input name="custom" maxLength={60} defaultValue={g?.categoryName||''} required/></label>}
         {category==='LANGUAGE' && <>
           <label>{t('Ngôn ngữ','Language')}<select name="language" defaultValue={g?.language||'en'}><LuaChon ds={ngonNgu(t)}/></select></label>
@@ -38,14 +52,15 @@ function SuaMucTieu({g,close}:{g?:MucTieuDayDu;close:()=>void}){
 
 function Goal({g}:{g:MucTieuDayDu}){
   const t=useT()
+  const chu=useChu()
   const [edit,setEdit]=useState(false)
   const [task,setTask]=useState<number>()
   const [step,setStep]=useState<CotMoc|null>()
   const {run,pending,loi}=useGhi()
   const progress=g.tienDo
   return <details className={s.goal}>
-    <summary><small>{g.categoryName||loai(t)[g.category]} {g.targetDate && ' · '+hienNgay(g.targetDate,t,true)}</small>
-      <h3>{g.title}</h3>
+    <summary><small>{chu(g.categoryName)||loai(t)[g.category]} {g.targetDate && ' · '+hienNgay(g.targetDate,t,true)}</small>
+      <h3>{chu(g.title)}</h3>
       <small>{progress.xong}/{progress.tong} {progress.theo==='COT_MOC'?t('cột mốc','milestones'):t('việc','tasks')} · {progress.phanTram}%</small>
       <TienDo value={progress.phanTram}/>
     </summary>
@@ -60,25 +75,25 @@ function Goal({g}:{g:MucTieuDayDu}){
         e.preventDefault()
         const f=new FormData(e.currentTarget)
         run(async()=>{
-          await api(step?'PATCH /cot-moc/:id':'POST /muc-tieu/:id/cot-moc',{id:step?.id??g.id,body:{title:f.get('title'),dueDate:f.get('date')||null}})
+          await api(step?'PATCH /cot-moc/:id':'POST /muc-tieu/:id/cot-moc',{id:step?.id??g.id,body:{title:step && f.get('title')===chu(step.title)?step.title:f.get('title'),dueDate:f.get('date')||null}})
           setStep(undefined)
         })
       }}>
-        <label>{t('Tên cột mốc','Milestone name')}<input name="title" required maxLength={200} defaultValue={step?.title}/></label>
+        <label>{t('Tên cột mốc','Milestone name')}<input name="title" required maxLength={200} defaultValue={chu(step?.title)}/></label>
         <label>{t('Hạn','Due')}<input name="date" type="date" defaultValue={step?.dueDate||''}/></label>
         {loi}<button disabled={pending} className={s.primary}>{t('Lưu','Save')}</button>
       </form>
     </Hop>}
     {[...g.cotMoc,null].map(m=><section key={m?.id||0} className={s.line}>
       {m && <div className={s.row}>
-        <button className={s.tick} role="checkbox" aria-checked={!!m.doneAt} aria-label={m.title} disabled={pending}
+        <button className={s.tick} role="checkbox" aria-checked={!!m.doneAt} aria-label={chu(m.title)} disabled={pending}
           onClick={()=>run(()=>api('PATCH /cot-moc/:id',{id:m.id,body:{done:!m.doneAt}}))}><span>{m.doneAt && <Check/>}</span></button>
-        <button onClick={()=>setStep(m)}><Target/>{m.title} {hienNgay(m.dueDate,t,true)}<Pencil/></button>
+        <button onClick={()=>setStep(m)}><Target/>{chu(m.title)} {hienNgay(m.dueDate,t,true)}<Pencil/></button>
       </div>}
       {g.viec.filter(v=>v.milestoneId===(m?.id??null)).map(v=><DongViec v={v} key={v.id} ngay/>)}
       <button className={s.text} onClick={()=>setTask(m?.id||0)}><Plus/>{m?t('Việc cho cột mốc','Milestone task'):t('Việc cho mục tiêu','Goal task')}</button>
     </section>)}
-    {task!==undefined && <Hop title={g.title} close={()=>setTask(undefined)}>
+    {task!==undefined && <Hop title={chu(g.title)} close={()=>setTask(undefined)}>
       <SuaViec goalId={g.id} milestoneId={task} close={()=>setTask(undefined)}/>
     </Hop>}
     {step===undefined && loi}
@@ -119,24 +134,31 @@ function GhiChu({kind,notes}:{kind:GhiChuDayDu['kind'];notes:GhiChuDayDu[]}){
 
 export function MucTieu(){
   const t=useT()
+  const chu=useChu()
   const {h,suaVai}=useTrang()
-  const [add,setAdd]=useState(false)
+  const [add,setAdd]=useState<'goal'|'dream'>()
+  const achieved=h.nhanVat.mo.phanTram>=100
+  const n=achieved?{...h.nhanVat,doMac:h.nhanVat.mo.doMac,trangThai:'KHOE' as const,dangLam:null}:h.nhanVat
   const goals=useDoc('GET /muc-tieu')
   const notes=useDoc('GET /ghi-chu')
   const g=useDoc('GET /goc')
   return <>
     <div className={s.heading}><h1>{t('Mục tiêu','Goals')}</h1>
-      <button className={s.text} onClick={()=>setAdd(true)}><Plus/>{t('Thêm mục tiêu','Add goal')}</button>
+      <button className={s.text} onClick={()=>setAdd('goal')}><Plus/>{t('Thêm mục tiêu','Add goal')}</button>
     </div>
-    {add && <SuaMucTieu close={()=>setAdd(false)}/>}
+    {add && <SuaMucTieu nextDream={add==='dream'} close={()=>setAdd(undefined)}/>}
     <section className={s.hero}>
       <div className={s.intro}>
         <div className={s.eyebrow}><Target/>{t('Ước mơ','My dream')}</div>
-        <h2>{h.hoSo.dreamText||t('Mình muốn trở thành ai?','Who do I want to become?')}</h2>
+        <h2>{chu(h.hoSo.dreamText)||t('Mình muốn trở thành ai?','Who do I want to become?')}</h2>
         <p>{t('Cột mốc đã hoàn thành','Milestones reached')} · {h.nhanVat.mo.phanTram}%</p>
+        {achieved && <button className={s.primary} onClick={()=>setAdd('dream')}><Plus/>{t('Đặt ước mơ tiếp theo','Set my next dream')}</button>}
         <button className={s.text} onClick={suaVai}><Pencil/>{t('Sửa ước mơ và trang phục','Edit dream and outfit')}</button>
       </div>
-      <div className={s.room}><Phong n={h.nhanVat} g={g.data} mo gio={gioPhong(h.hoSo.timezone)}/></div>
+      <div className={s.room}>
+        <Phong n={n} g={g.data} mo={!achieved} gio={gioPhong(h.hoSo.timezone)}/>
+        {achieved && <div role="status" className={s.speech}>{t('Mình đã làm được rồi!','I made it!')}</div>}
+      </div>
     </section>
     <div className={s.split}>
       <div className={s.stack}><Tai q={goals}/>
@@ -144,7 +166,7 @@ export function MucTieu(){
           const list=goals.data?.filter(g=>g.horizon===key)
           return list?.length?<section key={key}><h2>{label}</h2>{list.map(g=><Goal g={g} key={g.id}/>)}</section>:null
         })}
-        {goals.data?.length===0 && <button className={s.secondary} onClick={()=>setAdd(true)}><Plus/>{t('Thêm mục tiêu đầu tiên','Add my first goal')}</button>}
+        {goals.data?.length===0 && <button className={s.secondary} onClick={()=>setAdd('goal')}><Plus/>{t('Thêm mục tiêu đầu tiên','Add my first goal')}</button>}
       </div>
       <aside className={s.stack}><Tai q={notes}/>{(['STRENGTH','IMPROVE'] as const).map(k=><GhiChu key={k} kind={k} notes={notes.data?.filter(n=>n.kind===k)||[]}/>)}</aside>
     </div>

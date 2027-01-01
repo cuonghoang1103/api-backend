@@ -33,12 +33,20 @@ function useHieuUng(){
   return bat
 }
 
+function anhMo(n:NhanVat){
+  const doMac=n.mo.doMac
+  return doMac && /^[a-z-]+$/.test(doMac)
+    ? `/mascots/3d/mo/${n.than}-${doMac}.webp`
+    : anh({...n,trangThai:'THUONG'})
+}
+
 export type Canh = {cu:number; moi:number; title:string; xp:number; truoc:{muc:number;soViec:number}; soViec:number}
 type Props = {n:NhanVat; g?:Goc; gio:string; soViec?:number; canh?:Canh; mo?:boolean; nhap?:boolean}
 export function Phong({n,g,gio,soViec,canh,mo,nhap}: Props) {
   const t=useT()
   const ref=useRef<HTMLDivElement>(null)
   const san=useRef<San>()
+  const [GoiY,setGoiY]=useState<typeof import('./MonSapCo').default>()
   const [hien,setHien]=useState('')
   const [loi,setLoi]=useState(false)
   const choPhep=useHieuUng() && !loi && !!g
@@ -88,13 +96,24 @@ export function Phong({n,g,gio,soViec,canh,mo,nhap}: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[choPhep,khoa,canh,mo,nhap])
   const ok=choPhep && hien===n.than
-  return <div className={s.scene} role="img" aria-label={t('Góc của mình','My room')+' · '+n.ten}>
+  const muc=data?.goc.muc??0
+  const xem=ok && soViec!==undefined && !canh && muc>=1 && muc<20
+  useEffect(()=>{
+    if(!xem || GoiY)return
+    let live=true
+    import('./MonSapCo').then(m=>{if(live)setGoiY(()=>m.default)}).catch(()=>{})
+    return ()=>{live=false}
+  },[xem,GoiY])
+  return <><div className={s.scene} role="img" aria-label={t('Góc của mình','My room')+' · '+n.ten}>
     <div className={s.stage} aria-hidden ref={ref} style={{visibility:ok?'visible':'hidden'}}/>
-    {!ok && <img className={s.fallback} src={anh(n)} alt=""/>}
+    {!ok && <img className={s.fallback} data-dream={mo} src={mo===false?anhMo(n):anh(n)} alt=""/>}
+    {!ok && mo && <img className={s.dreamShadow} src={anhMo(n)} alt=""/>}
   </div>
+    {xem && GoiY && <GoiY key={muc} muc={muc}/>}
+  </>
 }
 
-export function useAnhBan(ds:SoSanh['cacBan'],gio:string) {
+export function useAnhBan(ds:SoSanh['cacBan'],gio:string,n:NhanVat) {
   const [frames,setFrames]=useState<OffscreenCanvas[]>([])
   const enabled=useHieuUng()
   useEffect(()=>{
@@ -109,22 +128,32 @@ export function useAnhBan(ds:SoSanh['cacBan'],gio:string) {
         const list=ds.map(({nhanVat,goc},i)=>duLieu(nhanVat,goc,i===ds.length-1?gio:i?'chieu':'sang'))
         stage=await taoGoc(document.createElement('div'),list[0])
         if(!live)return
-        const images=await stage.cacAnh(list)
+        const ghosts=[]
+        if(ds.length<3){
+          const base={...list[list.length-1],...n,trangThai:'THUONG',dangLam:null,thuToiHan:0,cao:1}
+          if(ds.length===1)ghosts.push(base)
+          ghosts.push({...base,doMac:n.mo.doMac})
+        }
+        const images=await stage.cacAnh(list,ghosts)
         if(live)setFrames(images)
       }catch{ /* Giữ ảnh dự phòng của từng bản. */ }
       finally{await stage?.huy()}
     })
     return ()=>{live=false}
-  },[enabled,ds,gio])
+  },[enabled,ds,gio,n])
   return enabled?frames:[]
 }
 
-export function AnhBan({frame,n}:{frame?:OffscreenCanvas;n:NhanVat}){
+export function AnhBan({frame,n,ghost=false,dream=false}:{frame?:OffscreenCanvas;n:NhanVat;ghost?:boolean;dream?:boolean}){
   const ref=useRef<HTMLCanvasElement>(null)
   useEffect(()=>{
-    if(frame)ref.current?.getContext('2d')?.drawImage(frame,0,144,768,480,0,0,768,480)
-  },[frame])
-  return <span className={s.frame}>{frame?<canvas width="768" height="480" ref={ref}/>:<img src={anh(n)} alt=""/>}</span>
+    const c=ref.current?.getContext('2d')
+    if(!c || !frame)return
+    c.clearRect(0,0,768,480)
+    if(ghost)c.drawImage(frame,144,0,480,480)
+    else c.drawImage(frame,0,144,768,480,0,0,768,480)
+  },[frame,ghost])
+  return <span className={s.frame}>{frame?<canvas width="768" height="480" ref={ref}/>:<img src={dream?anhMo(n):anh(n)} alt=""/>}</span>
 }
 
 // Khi chụp thẻ chỉ cần nhân vật. Sân khấu so sánh đã giải phóng trước

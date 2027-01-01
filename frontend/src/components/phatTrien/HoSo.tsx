@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, Pencil } from 'lucide-react'
-import { api, s, Hop, LuaChon, useDoc, useGhi, useT, useTrang } from './chung'
+import { api, s, Hop, LuaChon, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { Phong, gioPhong } from './Phong'
 import { anh, tenThan } from './tinh'
 import type { Than } from './types'
@@ -8,6 +8,7 @@ import type { Than } from './types'
 export function NhapVai({close}:{close:()=>void}){
   const {h}=useTrang()
   const {hoSo:p}=h
+  const chu=useChu()
   const t=useT()
   const [than,setThan]=useState(p.companion)
   const [mac,setMac]=useState(p.outfit || '')
@@ -26,7 +27,7 @@ export function NhapVai({close}:{close:()=>void}){
       <form className={s.stack} onSubmit={e=>{
         e.preventDefault()
         const f=new FormData(e.currentTarget)
-        const body={companion:than,avatarName:String(f.get('name')).trim()||null,dreamText:String(f.get('dream')).trim()||null,
+        const body={companion:than,avatarName:String(f.get('name')).trim()||null,dreamText:f.get('dream')===chu(p.dreamText)?p.dreamText:String(f.get('dream')).trim()||null,
           outfit:mac||null,dreamOutfit:f.get('future')||null}
         run(async()=>{await api('PUT /ho-so',{body});close()})
       }}>
@@ -37,7 +38,7 @@ export function NhapVai({close}:{close:()=>void}){
           </button>)}</div>
         <label>{t('Tên của mình','My name')}<input name="name" maxLength={40} defaultValue={p.avatarName||''} placeholder={tenThan[than]}/></label>
         <label>{t('Mình muốn trở thành ai?','Who do I want to become?')}
-          <textarea rows={2} name="dream" maxLength={200} defaultValue={p.dreamText||''} placeholder={t('Mình muốn…','I want to…')}/></label>
+          <textarea rows={2} name="dream" maxLength={200} defaultValue={chu(p.dreamText)} placeholder={t('Mình muốn…','I want to…')}/></label>
         <div className={s.pair}>
           <label>{t('Trang phục','Outfit')}<select value={mac} onChange={e=>setMac(e.target.value)}><LuaChon ds={outfits}/></select></label>
           <label>{t('Bộ đồ ước mơ','Dream outfit')}<select name="future" defaultValue={p.dreamOutfit||''}><LuaChon ds={outfits}/></select></label>

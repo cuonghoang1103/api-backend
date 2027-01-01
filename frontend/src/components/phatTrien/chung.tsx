@@ -4,11 +4,16 @@ import { X, RefreshCw } from 'lucide-react'
 import { phatTrienApi as api } from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
 import { useTranslation } from '@/context/LocaleContext'
+import { pickLang } from '@/lib/pickLang'
 import { dich } from './tinh'
 import type { DuLieu, HomNay, KetQuaXong } from './types'
 import s from './trang.module.css'
 
 export { api, s }
+export function useChu() {
+  const {locale}=useTranslation()
+  return (text?:string|null)=>pickLang(text,locale)
+}
 export const useT = () => dich(useTranslation().locale === 'en')
 export const Trang = createContext<{
   h: HomNay
@@ -25,9 +30,9 @@ export function useDoc<K extends keyof DuLieu & `GET ${string}`>(
 ) {
   const key = useKey()
   return useQuery<DuLieu[K]>({
-    queryKey: [...key, route, options], enabled, retry: false, staleTime: 0,
+    queryKey: [...key, route, options], enabled, retry: false, staleTime: route==='GET /so-sanh/:ma'?60000:0,
     gcTime: route === 'GET /tien' ? 0 : 60000,
-    queryFn: () => api(route, options),
+    queryFn: ({signal}) => api(route, {...options,signal}),
     networkMode:'always',
   })
 }

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, Focus, Lightbulb, Mail, Maximize, Play, Plus, Settings, Sparkles, Wallet } from 'lucide-react'
-import { api, s, TienDo, useDoc, useGhi, useT, useTrang } from './chung'
+import { api, s, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { gioPhong, Phong, type Canh } from './Phong'
-import { conLai, gop, hienNgay, loiNhan, lyDo, ngaySau } from './tinh'
+import { conLai, daXongNgay, gop, hienNgay, loiNhan, lyDo, ngaySau } from './tinh'
 import { DongViec, SuaViec, ViecCu } from './Viec'
 import type { Viec } from './types'
 
@@ -47,20 +47,27 @@ function DongHo({v}:{v:Viec}){
 function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
   const {h,suaVai}=useTrang()
   const t=useT()
+  const chu=useChu()
   const q=useDoc('GET /goc')
   const {run,pending,loi}=useGhi()
-  const v=h.viecTiep?.viec
+  const het=daXongNgay(h)
+  const v=het?undefined:h.viecTiep?.viec
   const tap=v?.focusStartedAt
-  const ma=canh?(canh.moi>canh.cu?'LEN_MUC':'XONG'):tap?'TAP_TRUNG':h.loiNhan.ma
-  const speech=loiNhan(ma,t,h.ngay,h.vong.xong,canh?.title)
+  const ma=canh?(canh.moi>canh.cu?'LEN_MUC':'XONG'):tap?'TAP_TRUNG':het?'NGHI_NGOI':h.loiNhan.ma
+  const speech=loiNhan(ma,t,h.ngay,h.vong.xong,chu(canh?.title))
   return <section className={s.hero}>
     <div className={s.intro}>
-      <div className={s.eyebrow}><Focus/>{tap?t('Đang tập trung','Focusing'):t('Việc bây giờ','Right now')}</div>
-      <h2 title={v?.title}>{v?.title || (h.vong.tong?t('Mình đã xong việc hôm nay!','I’m done for today!'):t('Bắt đầu bằng một việc nhỏ','I’ll start with one small task'))}</h2>
+      <div className={s.eyebrow}><Focus/>{het?t('Đã xong hôm nay','All done today'):tap?t('Đang tập trung','Focusing'):t('Việc bây giờ','Right now')}</div>
+      <h2 title={chu(v?.title)}>{chu(v?.title) || (het?t('Mình làm xong rồi. Nghỉ thôi.','I’m all done. Time to rest.'):t('Bắt đầu bằng một việc nhỏ','I’ll start with one small task'))}</h2>
       {v && h.viecTiep && !tap && <p>{lyDo(h.viecTiep.lyDo,t)}</p>}
       {v && tap && <DongHo v={v} key={tap}/>}
       {!tap && <div className={s.row}>
-        {!v?<button className={s.primary} onClick={them}><Plus/>{t('Thêm việc','Add task')}</button>:
+        {het && <button className={s.primary} onClick={()=>{
+          const field=document.getElementById('pt-learned')
+          field?.focus({preventScroll:true})
+          field?.scrollIntoView({block:'center'})
+        }}><Sparkles/>{t('Khép lại hôm nay','Wrap up today')}</button>}
+        {!v?<button className={het?s.secondary:s.primary} onClick={them}><Plus/>{t('Thêm việc','Add task')}</button>:
           <button className={s.primary} disabled={pending} onClick={()=>run(()=>api('POST /viec/:id/tap-trung',{id:v.id,body:{hanhDong:'bat-dau'}}))}>
             <Play fill="currentColor"/>{t('Bắt đầu 5 phút','Start 5 min')}</button>}
         {v && <MoBai v={v}/>}
@@ -92,7 +99,7 @@ function GhiLai({end=false}:{end?:boolean}){
   }}>
     <h2 className={s.row}>{end?<Sparkles/>:<Lightbulb/>}{end?t('Khép lại hôm nay','Wrap up today'):t('Một phút động não','One minute to reflect')}</h2>
     <label>{end?t('Hôm nay mình học được gì?','What did I learn today?'):t(d.cauHoi.vi,d.cauHoi.en)}
-      <textarea rows={2} placeholder={t('Viết vài dòng cho mình…','A few words for myself…')} maxLength={4000} value={value} onChange={e=>setValue(e.target.value)}/>
+      <textarea id={'pt-'+field} rows={2} placeholder={t('Viết vài dòng cho mình…','A few words for myself…')} maxLength={4000} value={value} onChange={e=>setValue(e.target.value)}/>
     </label>
     {loi}<button className={s.text} disabled={pending||saved||!value.trim()}>{saved?t('Đã lưu','Saved'):t('Lưu vào phiên bản','Save to version')}</button>
   </form>
@@ -100,11 +107,12 @@ function GhiLai({end=false}:{end?:boolean}){
 function CanDeY(){
   const {h}=useTrang()
   const t=useT()
+  const chu=useChu()
   return <aside className={s.aside}><section className={s.attention}>
     <h2>{t('Cần để ý','Coming up')}</h2>
     {h.sapHan.length===0 && !h.tien && !h.nhanVat.thuToiHan && <p>{t('Chưa có hạn nào trong 3 ngày tới.','Nothing due in the next 3 days.')}</p>}
     {h.sapHan.map(({loai,id,href,title,con,ngay},i)=>{
-      const text=<><i><CalendarDays/></i><span>{title} · {con===1?t('ngày mai','tomorrow'):con===0?t('hôm nay','today'):con<0?t('đã qua hạn','overdue'):hienNgay(ngay,t)}</span></>
+      const text=<><i><CalendarDays/></i><span>{chu(title)} · {con===1?t('ngày mai','tomorrow'):con===0?t('hôm nay','today'):con<0?t('đã qua hạn','overdue'):hienNgay(ngay,t)}</span></>
       const link=loai==='COT_MOC'?'/dashboard?muc=muc-tieu':href
       return link && /^(\/[^/\\]|https:\/\/)/.test(link)?<a key={i} className={s.notice} href={link}>{text}</a>:<div className={s.notice} key={loai+id+i}>{text}</div>
     })}
@@ -122,7 +130,7 @@ export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
   const {run,loi,pending}=useGhi()
   const {ngayNay:{energy},vong:{xong,tong},muc}=h
   const date=new Date(h.ngay).toLocaleDateString(t('vi-VN','en-US'),{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'})
-  const tasks=gop(h.viec,h.viecTiep)
+  const tasks=gop(h.viec,daXongNgay(h)?null:h.viecTiep)
   const limit=energy===1?1:energy===3?5:3
   const firstDone=tasks.findIndex(v=>v.done)
   const visible=more?tasks:tasks.filter((_,i)=>i<limit || i===firstDone)
@@ -148,7 +156,7 @@ export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
       </div>
     </div>{loi}
     <BayGio them={()=>setAdd(true)} canh={canh}/>
-    <div className={s.split} data-today>
+    <div className={s.split} data-today data-short={visible.length<=2}>
       <section className={s.todayList}>
         <div className={s.listBody}>
         <div className={s.between}>

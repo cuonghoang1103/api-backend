@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Plus, Headphones, Mic, PenLine, BookOpen, Languages } from 'lucide-react'
-import { api, s, Hop, Tai, useDoc, useGhi, useT, useTrang } from './chung'
+import { api, s, Hop, Tai, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { hienNgay, hienThang, thangSau, ngonNgu, kyNang } from './tinh'
 import type { KyNang, Tieng } from './types'
 
@@ -28,6 +28,7 @@ function Buoi({language,skill,close}:{language:Tieng;skill:KyNang;close:()=>void
 
 export function NgoaiNgu(){
   const t=useT()
+  const chu=useChu()
   const q=useDoc('GET /ngoai-ngu')
   const [buoi,setBuoi]=useState<{language:Tieng;skill:KyNang}>()
   return <>
@@ -53,9 +54,9 @@ export function NgoaiNgu(){
           </div>
         })}
         {!!data?.mucTieu.length && <h3>{t('Mục tiêu','Goals')}</h3>}
-        {data?.mucTieu.map(g=><Link key={g.id} href="/dashboard?muc=muc-tieu" className={s.item}>{g.title}<ArrowUpRight/></Link>)}
+        {data?.mucTieu.map(g=><Link key={g.id} href="/dashboard?muc=muc-tieu" className={s.item}>{chu(g.title)}<ArrowUpRight/></Link>)}
         {!!data?.ganDay.length && <h3>{t('Buổi học gần đây','Recent sessions')}</h3>}
-        {data?.ganDay.slice(0,3).map(e=><p key={e.id}>{e.title} · {hienNgay(e.ngay,t)}</p>)}
+        {data?.ganDay.slice(0,3).map(e=><p key={e.id}>{chu(e.title)} · {hienNgay(e.ngay,t)}</p>)}
       </section>
     })}</div>}
     {buoi && <Buoi {...buoi} close={()=>setBuoi(undefined)}/>}

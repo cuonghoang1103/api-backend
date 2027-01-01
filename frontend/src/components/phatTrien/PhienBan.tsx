@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import Link from 'next/link'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ChevronLeft, ChevronRight, Download, House, Mail } from 'lucide-react'
-import { api, s, Hop, Tai, TienDo, useDoc, useGhi, useKey, useT, useTrang } from './chung'
-import { anh, chang, hienNgay, loai, ngaySau, thangSau, trongKy } from './tinh'
+import { api, s, Hop, Tai, TienDo, useDoc, useGhi, useKey, useChu, useT, useTrang } from './chung'
+import { anh, chang, hienNgay, loai, ngaySau, thangSau } from './tinh'
 import { AnhBan, gioPhong, useAnhBan, useThe3D } from './Phong'
-import type { DuLieu, NhanVat, PhienBan as Ban, SoSanh, SuKien, ThuDaMo } from './types'
+import type { NhanVat, PhienBan as Ban, SoSanh, ThuDaMo } from './types'
 
 function Thu({close}:{close:()=>void}){
   const t=useT()
@@ -47,9 +48,10 @@ function Thu({close}:{close:()=>void}){
 
 function The({n,b}:{n:NhanVat;b:Ban}){
   const t=useT()
+  const chu=useChu()
   const {run,pending,loi}=useGhi()
   const [open,setOpen]=useState(false)
-  const ds=[...b.moi,...b.totHon,...b.daSua].filter(e=>e.category!=='MONEY'&&!/[$€¥£₫]|USD|VND|VNĐ|\d[\d., ]*(?:đ|k\b|tr\b|triệu|nghìn|ngàn)|\d{4,}/iu.test(e.title)).slice(0,3)
+  const ds=[...b.moi,...b.totHon,...b.daSua].filter(e=>e.category!=='MONEY'&&!/[$€¥£₫]|USD|VND|VNĐ|\d[\d., ]*(?:đ|k\b|tr\b|triệu|nghìn|ngàn)|\d{4,}/iu.test(e.title)).slice(0,3).map(e=>({...e,title:chu(e.title)}))
   const label=t('Phiên bản ','Version ')+b.phienBan
   const url=useThe3D(open,n,b.phienBan,ds.map(e=>e.title))
   async function save(){
@@ -88,6 +90,7 @@ function The({n,b}:{n:NhanVat;b:Ban}){
 
 function NhatKy({day}:{day:string}){
   const t=useT()
+  const chu=useChu()
   const {h}=useTrang()
   const b=useDoc('GET /phien-ban/:ngay',{ngay:day})
   const nv=useDoc('GET /nhan-vat/:ngay',{ngay:day},day!==h.ngay)
@@ -105,7 +108,7 @@ function NhatKy({day}:{day:string}){
         <small>{n.ten} · {chang(n.chang,t)}</small></div></div>
       {groups?.map(([name,ds],i)=>ds.length || (i===3 && (note?.answer||note?.learned))?
         <div key={name} className={s.line}><h3>{name}</h3>
-          {ds.map(e=><p key={e.id}>{e.title} {e.minutes?'· '+e.minutes+' '+t('phút','min'):null}</p>)}
+          {ds.map(e=><p key={e.id}>{chu(e.title)} {e.minutes?'· '+e.minutes+' '+t('phút','min'):null}</p>)}
           {i===3 && note && <>
             {note.answer && <><small>{t(note.cauHoi.vi,note.cauHoi.en)}</small><p className={s.writing}>{note.answer}</p></>}
             {note.learned && <><small>{t('Hôm nay mình học được gì?','What did I learn today?')}</small><p className={s.writing}>{note.learned}</p></>}
@@ -119,46 +122,16 @@ function NhatKy({day}:{day:string}){
 
 type Metric=SoSanh['chiSo'][number]['ma']
 function ChiTiet({data,ma}:{data:SoSanh;ma:Metric}){
-  const key=useKey()
   const t=useT()
-  const client=useQueryClient()
-  const q=useQuery({
-    queryKey:[...key,'events',data.truoc.tu,data.nay.den],retry:false,staleTime:60000,
-    refetchOnWindowFocus:false,refetchOnReconnect:false,networkMode:'always',
-    queryFn:async({signal})=>{
-      const result:SuKien[]=[]
-      const days=new Set<string>()
-      // Chỉ đọc lại dữ liệu cũ. Tín hiệu huỷ thuộc về hộp so sánh, không
-      // gắn vào yêu cầu đang dùng chung với lịch hoặc nhật ký.
-      function cache<T>(route:string,opt:object){
-        const state=client.getQueryState<T>([...key,route,opt])
-        return state && !state.isInvalidated && Date.now()-state.dataUpdatedAt<60000 ? state.data : undefined
-      }
-      for(let thang=data.truoc.tu.slice(0,7);thang<=data.nay.den.slice(0,7);thang=thangSau(thang,1)){
-        signal.throwIfAborted()
-        const params={thang}
-        const list=cache<DuLieu['GET /phien-ban']>('GET /phien-ban',{params})
-          ?? await api('GET /phien-ban',{params,signal})
-        for(const {ngay,soLuong} of list){
-          if(soLuong && ngay>=data.truoc.tu && ngay<=data.nay.den && days.size<60)days.add(ngay)
-        }
-      }
-      const dates=[...days]
-      for(let i=0;i<dates.length;i+=4){
-        signal.throwIfAborted()
-        const batch=await Promise.all(dates.slice(i,i+4).map(ngay=>
-          cache<Ban>('GET /phien-ban/:ngay',{ngay}) ?? api('GET /phien-ban/:ngay',{ngay,signal})
-        ))
-        batch.forEach(b=>result.push(...b.moi,...b.totHon))
-      }
-      return result
-    }
-  })
-  if(q.isFetching)return <p role="status">{t('Đang tải các việc trong hai kỳ…','Loading activities for both periods…')}</p>
-  return <><Tai q={q}/>{q.data && <div className={s.pair}>{[data.nay,data.truoc].map(ky=>{
-    const list=q.data.filter(e=>trongKy(e,ky,ma))
-    return <div key={ky.tu}><b>{hienNgay(ky.tu,t,true)} – {hienNgay(ky.den,t,true)}</b>
-      {list.map(e=><p key={e.id}>{hienNgay(e.ngay,t)} · {e.title}</p>)}
+  const chu=useChu()
+  const q=useDoc('GET /so-sanh/:ma',{ma})
+  const totals=data.chiSo.find(k=>k.ma===ma)!
+  if(q.isPending)return <p role="status">{t('Đang tải các việc trong hai kỳ…','Loading activities for both periods…')}</p>
+  return <><Tai q={q}/>{q.data && <div className={s.pair}>{(['nay','truoc'] as const).map(key=>{
+    const ky=data[key],list=q.data[key]
+    return <div key={key}><b>{hienNgay(ky.tu,t,true)} – {hienNgay(ky.den,t,true)}</b>
+      {totals[key]>list.length && <small>{t(`Hiện ${list.length} việc gần nhất trong ${totals[key]} việc`,`Latest ${list.length} of ${totals[key]} activities`)}</small>}
+      {list.map(e=><p key={e.id}>{hienNgay(e.ngay,t)} · {chu(e.title)}</p>)}
       {!list.length && <p>{t('Chưa có việc.','No entries.')}</p>}</div>
   })}</div>}</>
 }
@@ -185,7 +158,7 @@ function Lich({data}:{data:SoSanh}){
   const [month,setMonth]=useState(day.slice(0,7))
   const ds=data.cacBan
   const first=ds[0]?.ngay||h.ngay
-  const frames=useAnhBan(ds,gioPhong(h.hoSo.timezone))
+  const frames=useAnhBan(ds,gioPhong(h.hoSo.timezone),h.nhanVat)
   const q=useDoc('GET /phien-ban',{params:{thang:month}})
   const key=useKey()
   const client=useQueryClient()
@@ -221,14 +194,25 @@ function Lich({data}:{data:SoSanh}){
         <AnhBan n={b.nhanVat} frame={frames[i]}/>
         <b>{b.ngay===h.ngay?t('Hôm nay','Today'):i===0?t('Ngày đầu','First day'):t('30 ngày trước','30 days ago')}</b>
         <small>{hienNgay(b.ngay,t)} · {t('mức','level')} {b.goc.muc.level}</small>
-      </button>)}</div>
+      </button>)}
+      {ds.length===1 && <div className={s.future}>
+        <AnhBan n={h.nhanVat} frame={frames[1]} ghost/>
+        <b>{t('Mình của 30 ngày nữa','Me in 30 days')}</b>
+        <small>{hienNgay(ngaySau(h.ngay,30),t,true)}</small>
+      </div>}
+      {ds.length<3 && <Link className={s.future} href="/dashboard?muc=muc-tieu">
+        <AnhBan n={h.nhanVat} frame={frames[2]} ghost dream/>
+        <b>{t('Bản mơ ước','My dream self')}</b>
+        <small>{t('Mục tiêu','Goals')} →</small>
+      </Link>}
+    </div>
     {history.isError && <Tai q={history}/>}
-    <div className={s.scrub}>
+    {days.length>=2 && <div className={s.scrub}>
       <button aria-label={t('Ngày trước','Previous day')} disabled={!index} onClick={()=>select(days[index-1])}><ChevronLeft/></button>
       <input type="range" aria-label={t('Kéo để xem phiên bản theo ngày','Browse versions by day')} aria-valuetext={hienNgay(day,t,true)}
         min="0" max={days.length-1} value={index} disabled={days.length<=1} onChange={e=>select(days[+e.target.value])}/>
       <button aria-label={t('Ngày sau','Next day')} disabled={index===days.length-1} onClick={()=>select(days[index+1])}><ChevronRight/></button>
-    </div>
+    </div>}
     <div className={s.review}>
       <NhatKy day={day}/>
       <section>

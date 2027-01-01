@@ -120,7 +120,7 @@ ALTER TABLE dashboard_tasks
   ADD COLUMN language VARCHAR(2),
   ADD COLUMN skill VARCHAR(12),
   ADD COLUMN link_url VARCHAR(300),
-  ADD COLUMN link_label VARCHAR(120),
+  ADD COLUMN link_label VARCHAR(600),
   ADD COLUMN activity_key VARCHAR(120),
   ADD COLUMN estimate_minutes INTEGER,
   ADD COLUMN postponed_count INTEGER NOT NULL DEFAULT 0,

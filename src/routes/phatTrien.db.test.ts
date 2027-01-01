@@ -402,4 +402,131 @@ describe('Phiên bản của mình · HTTP và PostgreSQL', { skip: process.env.
     await goi(a, 'DELETE', url);
     assert.equal(await du(), 800000);
   });
+
+  it('tìm từng từ trên cả bài lẫn khoá công khai, ưu tiên ghi danh trước khi giới hạn 12', async () => {
+    const a = await tao(), b = await tao();
+    const title = 'First lesson ' + 'x'.repeat(130) + '|||Buổi đầu tiên';
+    const khoa = 'Linux ' + tag + '|||Làm quen với Linux';
+    const slugs: string[] = [];
+    async function taoKhoa(status: string, n: number, isPublished = true) {
+      const slug = tag + '-linux-' + slugs.length;
+      slugs.push(slug);
+      return prisma.course.create({ data: { slug, status, title: khoa, isPublished, sections: { create: {
+        title: tag, lessons: { create: [
+          ...Array.from({ length: n }, (_, i) => ({ title, isPublished: true, sortOrder: i })),
+          { title, isPublished: false, isFreePreview: true },
+          { title: 'Chỉ có chữ đầu', isPublished: true },
+        ] },
+      } } }, include: { sections: { include: { lessons: true } } } });
+    }
+    const tim = async (u: U, q: string) => (await goi(u, 'GET', '/goi-y-lien-ket?q=' + encodeURIComponent(tag + ' ' + q)))
+      .filter((x: any) => x.activityKey?.startsWith('lesson:'));
+    try {
+      await taoKhoa('COMING_SOON', 1);
+      await taoKhoa('ADMIN_ONLY', 1);
+      await taoKhoa('PUBLISHED', 1, false);
+      const kh = await taoKhoa('PUBLISHED', 1);
+      const id = kh.sections[0].lessons.find(l => l.isPublished && l.title === title)!.id;
+      const ds = await tim(a, 'bài linux đầu tiên');
+      assert.equal(ds.length, 1);
+      assert.equal(ds[0].activityKey, 'lesson:' + id);
+      assert.equal(ds[0].linkLabel, title);
+      assert.equal(ds[0].khoa, khoa);
+      assert.equal((await tim(a, 'linux')).length, 2);
+      assert.deepEqual(await tim(a, 'linux thiếu'), []);
+      const v = await goi(a, 'POST', '/viec', { title: tag, linkLabel: ds[0].linkLabel, linkUrl: ds[0].linkUrl });
+      assert.equal(v.linkLabel, title);
+      await taoKhoa('PUBLISHED', 13);
+      const uuTien = await taoKhoa('PUBLISHED', 1);
+      const lessonId = uuTien.sections[0].lessons.find(l => l.isPublished && l.title === title)!.id;
+      const { id: enrollmentId } = await prisma.enrollment.create({ data: { userId: a.id, courseId: uuTien.id } });
+      const ds2 = await tim(a, 'HỌC khoá KHÓA LINUX đầu tiên');
+      assert.equal(ds2.length, 12);
+      assert.equal(ds2[0].activityKey, 'lesson:' + lessonId);
+      assert.equal((await tim(b, 'linux đầu tiên'))[0].activityKey, 'lesson:' + id);
+      await prisma.lessonProgress.create({ data: { enrollmentId, lessonId, isCompleted: true, completedAt: new Date() } });
+      assert.equal((await goi(a, 'GET', '/hom-nay')).daLam[0].title, title);
+    } finally {
+      await prisma.course.deleteMany({ where: { slug: { in: slugs } } });
+    }
+  });
+
+  it('lưu đủ 600 ký tự nhãn và giữ cả hai nửa của tiêu đề sự kiện dài', async () => {
+    const a = await tao();
+    const linkLabel = 'E'.repeat(300) + '|||' + 'Đ'.repeat(297);
+    const title = 'English ' + 'e'.repeat(235) + '|||Tiếng Việt ' + 'v'.repeat(220);
+    const v = await goi(a, 'POST', '/viec', { title, linkLabel });
+    assert.equal(v.linkLabel, linkLabel);
+    await goi(a, 'PATCH', '/viec/' + v.id, { linkLabel: linkLabel + 'x' }, 400);
+    const kq = await xong(a, v.id);
+    assert.equal(kq.viec.linkLabel, linkLabel);
+    assert.equal(kq.suKien.title.length, 300);
+    assert.match(kq.suKien.title, /^English e+[|]{3}Tiếng Việt v+$/);
+    assert.equal((await goi(a, 'GET', '/phien-ban/' + hn())).moi[0].title, kq.suKien.title);
+  });
+
+  it('đồng bộ tên chủ đề từ vựng và ngày học, không lộ mã trong nhật ký', async () => {
+    const a = await tao();
+    const ja = await prisma.language.upsert({ where: { code: 'ja' }, update: {},
+      create: { code: 'ja', name: 'Tiếng Nhật', nameEn: 'Japanese', flagEmoji: 'JP' } });
+    const c = await prisma.langVocabCategory.create({ data: { languageId: ja.id, name: 'Food|||Đồ ăn' } });
+    try {
+      const lessonKey = 'vocab:' + c.id;
+      await prisma.langLessonProgress.create({ data: { userId: a.id, languageId: ja.id, lessonKey, lastCompletedAt: new Date() } });
+      await prisma.ieltsProgress.create({ data: { userId: a.id, stage: 'nentang1', kind: 'bai', muc: 'a0d1-nghe-hieu' } });
+      const h = await goi(a, 'GET', '/hom-nay');
+      assert.deepEqual(h.daLam.map((x: any) => x.title).sort(), [
+        'English foundations: day 1|||Nền tảng tiếng Anh: ngày 1', 'Japanese vocabulary: Food|||Từ vựng tiếng Nhật: Đồ ăn',
+      ]);
+      const localDate = doiNgay(h.ngay, -15);
+      await prisma.growthEvent.create({ data: { userId: a.id, localDate, sourceType: 'LANGUAGE', language: 'ja',
+        sourceKey: 'lang:' + lessonKey + ':' + localDate, title: 'Tiếng Nhật · ' + lessonKey, skill: 'VOCAB', xp: 10 } });
+      assert.equal((await goi(a, 'GET', '/phien-ban/' + localDate)).totHon[0].title,
+        'Japanese vocabulary: Food|||Từ vựng tiếng Nhật: Đồ ăn');
+    } finally {
+      await prisma.langVocabCategory.delete({ where: { id: c.id } });
+    }
+  });
+
+  it('chi tiết chỉ số đúng hai kỳ, đúng người, mới trước và tối đa 100 mỗi kỳ', async () => {
+    const a = await tao(), b = await tao(), ngay = hn();
+    const dong = (key: string, i: number) => ({ userId: a.id, sourceKey: key, sourceType: 'TASK',
+      title: key, category: 'WORK', xp: 0, localDate: doiNgay(ngay, -i) });
+    await prisma.growthEvent.createMany({ data: [
+      ...[0, 30].flatMap(d => Array.from({ length: 101 }, (_, i) => ({
+        ...dong(d + '-' + i, d + (i === 0 ? 29 : 0)), createdAt: new Date(Date.now() - (101 - i) * 1000),
+      }))),
+      dong('ngoài kỳ', 60), { ...dong('thu hồi', 0), revokedAt: new Date() },
+      { ...dong('tập trung', 0), sourceType: 'FOCUS' }, { ...dong('khác', 0), category: 'HEALTH' },
+      { ...dong('học', 30), sourceType: 'LESSON', category: 'SCHOOL' },
+    ] });
+    const tong = await goi(a, 'GET', '/so-sanh');
+    assert.deepEqual(tong.chiSo.find((x: any) => x.ma === 'WORK'), { ma: 'WORK', nay: 101, truoc: 101 });
+    const { nay, truoc } = await goi(a, 'GET', '/so-sanh/WORK');
+    for (const [ds, d] of [[nay, 0], [truoc, 30]] as const) {
+      assert.deepEqual(ds.map((x: any) => x.title), Array.from({ length: 100 }, (_, i) => d + '-' + (100 - i)));
+    }
+    const tatCa = await goi(a, 'GET', '/so-sanh/DISCIPLINE');
+    assert.equal(tatCa.nay[0].title, 'khác');
+    assert.equal(tatCa.truoc[0].title, 'học');
+    assert.deepEqual(await goi(b, 'GET', '/so-sanh/DISCIPLINE'), { nay: [], truoc: [] });
+    await goi(a, 'GET', '/so-sanh/CUSTOM', undefined, 400);
+  });
+
+  it('hoãn một nhắc đã nhận, việc khác vẫn đến hạn, người khác không hoãn được', async () => {
+    const a = await tao(), b = await tao();
+    await goi(a, 'PUT', '/ho-so', { remindFrom: '00:00', remindTo: '00:00' });
+    const taoNhac = () => goi(a, 'POST', '/viec', { title: tag, remindAt: new Date(Date.now() - 60000).toISOString() });
+    const { id } = await taoNhac(), khac = await taoNhac();
+    assert.equal((await goi(a, 'POST', '/nhac/nhan', { id })).nhan, true);
+    await goi(b, 'POST', '/nhac/hoan', { id, phut: 5 }, 404);
+    const truoc = Date.now();
+    const { snoozedUntil } = await goi(a, 'POST', '/nhac/hoan', { id, phut: 10 });
+    assert.ok(Date.parse(snoozedUntil) >= truoc + 600000 && Date.parse(snoozedUntil) <= Date.now() + 600000);
+    const v = await prisma.dashboardTask.findUniqueOrThrow({ where: { id } });
+    assert.equal(v.remindAt?.toISOString(), snoozedUntil);
+    assert.equal(v.remindedAt, null);
+    assert.equal((await prisma.growthProfile.findUniqueOrThrow({ where: { userId: a.id } })).snoozedUntil, null);
+    assert.deepEqual((await goi(a, 'GET', '/nhac')).map((x: any) => x.id), [khac.id]);
+  });
 });

@@ -36,7 +36,7 @@ export const viec = z.object({
   title: chu(500), date: ngay.optional(), priority: z.number().int().min(0).max(3).optional(),
   repeat: z.enum(['none', 'daily', 'weekly', 'monthly']).optional(), dueAt: moc.nullish(), remindAt: moc.nullish(),
   goalId: id.nullish(), milestoneId: id.nullish(), noteId: id.nullish(), category: category.nullish(), ...ngonNgu,
-  linkUrl: link.nullish(), linkLabel: chu(120).nullish(), estimateMinutes: id.max(1440).nullish(),
+  linkUrl: link.nullish(), linkLabel: chu(600).nullish(), estimateMinutes: id.max(1440).nullish(),
   note: z.string().max(5000).nullish(),
   activityKey: chu(120).regex(/^(?:(?:lesson|study):[1-9]\d{0,9}|lang:[\w:.-]{1,104})$/).nullish(),
 }).strict();

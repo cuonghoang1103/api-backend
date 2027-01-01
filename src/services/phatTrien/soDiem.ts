@@ -1,6 +1,7 @@
 import type { GrowthEvent, GrowthProfile, Prisma } from '@prisma/client';
 import { diemCong, muc, xpKhoiDiem } from './luat.js';
 import { MUI_GIO } from './ngay.js';
+import { catTieuDe, tenNhatKy } from './tenSuKien.js';
 
 export type Tx = Prisma.TransactionClient;
 
@@ -22,7 +23,8 @@ export async function docMuc(tx: Tx, p: GrowthProfile) {
 }
 
 export function suKien(e: GrowthEvent) {
-  const { id, sourceType: loai, title, xp, localDate: ngay, category, language, skill, minutes, link } = e;
+  const { id, sourceType: loai, xp, localDate: ngay, category, language, skill, minutes, link } = e;
+  const title = tenNhatKy(e);
   return { id, loai, title, xp, ngay, category, language, skill, minutes, link };
 }
 
@@ -43,12 +45,15 @@ export async function ghiSo(tx: Tx, p: GrowthProfile, ds: DongSo[], dongBo = fal
   let tang = 0;
   for (const d of ds) {
     const { localDate, sourceKey } = d;
+    const title = catTieuDe(d.title);
     const old = daCo.get(sourceKey);
     if (old && (!old.revokedAt || dongBo)) {
       // Gắn thông tin còn thiếu khi người dùng học và tích việc theo thứ tự bất kỳ.
-      if (!old.revokedAt && (old.language == null && d.language || old.skill == null && d.skill
+      const doiTen = dongBo && old.title !== title && tenNhatKy(old) !== old.title;
+      if (!old.revokedAt && (doiTen || old.language == null && d.language || old.skill == null && d.skill
         || old.minutes == null && d.minutes || old.taskId == null && d.taskId)) {
         const boSung = await tx.growthEvent.update({ where: { userId, id: old.id }, data: {
+          title: doiTen ? title : undefined,
           language: old.language ?? d.language, skill: old.skill ?? d.skill, minutes: old.minutes ?? d.minutes,
           taskId: old.taskId ?? d.taskId, goalId: old.goalId ?? d.goalId, noteId: old.noteId ?? d.noteId,
         } });
@@ -59,7 +64,7 @@ export async function ghiSo(tx: Tx, p: GrowthProfile, ds: DongSo[], dongBo = fal
     }
     const daCong = ngay.get(localDate) ?? 0;
     const xp = diemCong(d.sourceType, daCong);
-    const data = { ...d, userId, xp, title: [...d.title].slice(0, 300).join(''), revokedAt: null };
+    const data = { ...d, userId, xp, title, revokedAt: null };
     const e = await tx.growthEvent.upsert({
       where: { userId_sourceKey: { userId, sourceKey } }, create: data, update: data,
     });

@@ -5,6 +5,18 @@ import G1_3 from './dm5-01-3.mjs';
 import G1_4 from './dm5-01-4.mjs';
 import G1_5 from './dm5-01-5.mjs';
 import G1_6 from './dm5-01-6.mjs';
+import G2_1 from './dm5-02-1.mjs';
+import G2_2 from './dm5-02-2.mjs';
+import G2_3 from './dm5-02-3.mjs';
+import G2_4 from './dm5-02-4.mjs';
+import G2_5 from './dm5-02-5.mjs';
+import G2_6 from './dm5-02-6.mjs';
+import G3_1 from './dm5-03-1.mjs';
+import G3_2 from './dm5-03-2.mjs';
+import G3_3 from './dm5-03-3.mjs';
+import G3_4 from './dm5-03-4.mjs';
+import G3_5 from './dm5-03-5.mjs';
+import G3_6 from './dm5-03-6.mjs';
 import G4_1 from './dm5-04-1.mjs';
 import G4_2 from './dm5-04-2.mjs';
 import G4_3 from './dm5-04-3.mjs';
@@ -32,6 +44,18 @@ export const GIANG = {
   'dm5-1-4-qa-tester': G1_4,
   'dm5-1-5-doi-mu': G1_5,
   'dm5-1-6-raci-lich-tuan': G1_6,
+  'dm5-2-1-charter-pham-vi': G2_1,
+  'dm5-2-2-wbs-ct-work': G2_2,
+  'dm5-2-3-uoc-luong-lich': G2_3,
+  'dm5-2-4-quan-ly-rui-ro-raid': G2_4,
+  'dm5-2-5-truyen-thong-quan-tri': G2_5,
+  'dm5-2-6-report1-report2': G2_6,
+  'dm5-3-1-nhip-ngay': G3_1,
+  'dm5-3-2-nhip-tuan-weekly-report': G3_2,
+  'dm5-3-3-bao-cao-rag-dashboard': G3_3,
+  'dm5-3-4-xu-ly-tre-escalation': G3_4,
+  'dm5-3-5-quan-ly-thay-doi-cr': G3_5,
+  'dm5-3-6-hop-bien-ban-action-item': G3_6,
   'dm5-4-1-khoi-goi-yeu-cau': G4_1,
   'dm5-4-2-use-case-dac-ta': G4_2,
   'dm5-4-3-business-rule-du-lieu': G4_3,

@@ -8060,19 +8060,19 @@
           },
           {
            "v": "",
-           "t": " (lost signal / wrong-role wakeup)! consumed="
+           "t": " (timeout): consumed="
           },
           {
            "v": "xa",
-           "t": "2/400"
+           "t": "1/400"
           },
           {
            "v": "",
-           "t": " | "
+           "t": " "
           },
           {
            "v": "ca",
-           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING"
+           "t": "P0=WAITING P1=WAITING C0=WAITING C1=WAITING"
           }
          ],
          "truong": [
@@ -8083,12 +8083,12 @@
           },
           {
            "v": "xa",
-           "t": "2/400",
-           "nghia": "Mới làm được 2 trong 400 việc."
+           "t": "1/400",
+           "nghia": "Mới làm được 1 trong 400 việc."
           },
           {
            "v": "ca",
-           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING",
+           "t": "P0=WAITING P1=WAITING C0=WAITING C1=WAITING",
            "nghia": "Người giao gọi trúng một người giao khác, và người nhận thì không ai gọi."
           }
          ]
@@ -8110,7 +8110,7 @@
           },
           {
            "v": "xa",
-           "t": "55"
+           "t": "9"
           },
           {
            "v": "",
@@ -8132,8 +8132,8 @@
          "truong": [
           {
            "v": "xa",
-           "t": "55",
-           "nghia": "55 lần tỉnh dậy mà hàng đợi trống. Với `if` là lấy luôn, hỏng."
+           "t": "9",
+           "nghia": "9 lần tỉnh dậy mà hàng đợi trống. Với `if` là lấy luôn, hỏng."
           },
           {
            "v": "ok",
@@ -8223,19 +8223,19 @@
           },
           {
            "v": "",
-           "t": " (lost signal / wrong-role wakeup)! consumed="
+           "t": " (timeout): consumed="
           },
           {
            "v": "xa",
-           "t": "2/400"
+           "t": "1/400"
           },
           {
            "v": "",
-           "t": " | "
+           "t": " "
           },
           {
            "v": "ca",
-           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING"
+           "t": "P0=WAITING P1=WAITING C0=WAITING C1=WAITING"
           }
          ],
          "truong": [
@@ -8246,12 +8246,12 @@
           },
           {
            "v": "xa",
-           "t": "2/400",
-           "nghia": "2 of 400 jobs done."
+           "t": "1/400",
+           "nghia": "1 of 400 jobs done."
           },
           {
            "v": "ca",
-           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING",
+           "t": "P0=WAITING P1=WAITING C0=WAITING C1=WAITING",
            "nghia": "A producer woke another producer, and no consumer was ever called."
           }
          ]
@@ -8273,7 +8273,7 @@
           },
           {
            "v": "xa",
-           "t": "55"
+           "t": "9"
           },
           {
            "v": "",
@@ -8295,8 +8295,8 @@
          "truong": [
           {
            "v": "xa",
-           "t": "55",
-           "nghia": "55 times a thread woke to an empty queue. With `if` it grabs anyway and breaks."
+           "t": "9",
+           "nghia": "9 times a thread woke to an empty queue. With `if` it grabs anyway and breaks."
           },
           {
            "v": "ok",

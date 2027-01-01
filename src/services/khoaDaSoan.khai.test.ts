@@ -17,7 +17,6 @@ const LA_DE_CUONG = /This lesson is being written/;
  */
 const CHO_QUYET: Record<string, string> = {
   'cloud-aws': '25 bài chữ là đề cương, cả 25 đã có video', 'nang-cap-ban-than': 'khoá riêng, 4 bài',
-  'software-architecture': '30/92',
 };
 
 it('khoá tự khai thì còn nhãn dù quá 20%; khoá khác theo tỉ lệ như cũ; không có số liệu ⇒ không đoán', () => {

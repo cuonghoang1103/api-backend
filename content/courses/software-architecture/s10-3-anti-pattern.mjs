@@ -25,7 +25,7 @@ export default bai({
     maTran(['A test matrix for one column rename.', 'Ma trận thử cho một lần đổi tên cột.'],
       [['Old report','Báo cáo cũ'],['New report','Báo cáo mới']],
       [['Old booking','Đặt cũ'],['New booking','Đặt mới']],
-      [[['Works','Chạy được'],['Fails','Lỗi']],[['Fails','Lỗi'],['Works','Chạy được']]]),
+      [[['Works','Chạy được'],['Fails','Lỗi']],[['Fails','Lỗi'],['Works','Chạy được']]], [[0,0],[1,1]]),
     p('This matrix describes the example, not a verdict about the whole system. Look at recent changes. How many required another team to release at the same time? Which failures were caused by a shared table, and which by a changed response? A single coordinated release for a new feature may be perfectly reasonable.',
       'Ma trận này chỉ mô tả ví dụ. Hãy xem các lần sửa gần đây. Có bao nhiêu lần phải nhờ nhóm khác phát hành cùng lúc? Lỗi nào do bảng dùng chung, lỗi nào do phản hồi đổi dạng? Một lần phối hợp để ra tính năng mới có thể hoàn toàn hợp lý.'),
     p('Look for the same pattern at runtime. If the reminder service stops and students cannot book a room, the dependency reaches further than the team intended. Lesson 10.1 gave us a question to ask here. Does the student need a reminder result before receiving a booking receipt?',

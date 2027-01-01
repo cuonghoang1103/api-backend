@@ -20,7 +20,7 @@ export default bai({
     maTran(['The rule concerns the direction of the dependency.', 'Quy tắc xét chiều phụ thuộc.'],
       ['lab.web','lab.domain'],
       [['From web','Từ web'],['From domain','Từ nghiệp vụ']],
-      [[['Local','Nội bộ'],['Allowed','Được phép']],[['Blocked','Cấm'],['Local','Nội bộ']]]),
+      [[['Local','Nội bộ'],['Allowed','Được phép']],[['Blocked','Cấm'],['Local','Nội bộ']]], [[0,1]]),
     h('What exactly can the checker see?', 'Bộ kiểm nhìn thấy gì?'),
     p('A Java package groups related classes. A source file can declare a package and import names from other packages. A simple text search finds imports in comments and misses alternative formatting. For the exercise, ask the Java compiler to parse the source into a structure that separates package declarations from imports.',
       'Gói Java (package) gom các lớp liên quan. Một tệp mã nguồn có thể khai báo gói và nhập tên từ gói khác. Tìm chữ đơn thuần có thể bắt cả import trong chú thích và bỏ sót cách xuống dòng khác. Trong bài này, hãy nhờ trình biên dịch Java phân tích mã nguồn thành cấu trúc tách riêng khai báo gói và các câu import.'),

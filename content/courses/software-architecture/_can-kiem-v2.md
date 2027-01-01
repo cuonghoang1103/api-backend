@@ -14,6 +14,14 @@
 - 10.1 đo thời gian thật bằng đồng hồ Java với 3 lần chờ mô phỏng. Tỷ lệ thành công là giả định độc lập để tập tính. Cần đo lại trên đường gọi thật và kiểm tra lỗi chung. Các biểu thức NumPy ở 10.1 và 11.4 chỉ minh hoạ, chưa chạy vì môi trường thiếu NumPy.
 - 10.2–10.4 dùng mô hình cục bộ để minh hoạ cách trình bày, đếm lượt gọi và chọn đường đọc. Kiểm tra lại phiên bản cũ mới cùng dữ liệu, quyền đọc và cách xử lý khi dịch vụ chậm trước khi triển khai.
 - 10.4 lấy mốc Fowler 2004 từ khung khoá. 10.5 dùng thông tin Pact do người giao cung cấp ngày 02/01/2027. Đoạn Pact chỉ minh hoạ. Kiểm tra cấu hình kiểm tương tác với dự án Spring cụ thể.
-- 11.1 trình bày ATAM theo 9 bước ở mức nguyên tắc. 11.2 là buổi rút gọn do nhóm tổ chức. Thử điền biên bản trên trang học để kiểm tra bộ lọc HTML có giữ thuộc tính contenteditable hay không. Bản HTML tĩnh không lưu nội dung sau khi đóng.
+- 11.1 trình bày ATAM theo 9 bước ở mức nguyên tắc. 11.2 là buổi rút gọn do nhóm tổ chức. Chép mẫu sang ghi chú của nhóm để điền.
 - 11.3 kiểm import trong mã nguồn bằng Java 21. Kiểm tra quy tắc trên lớp đã biên dịch và cấu hình chạy trong CI của dự án nếu cần. Đoạn ArchUnit chỉ minh hoạ.
 - 11.4 dùng bảng thời gian giả định để minh hoạ phép tính. Chỉ lấy công phát sinh và tần suất sửa có ghi nhận của nhóm khi chọn việc thực tế. 11.5 là đề luyện, mọi ràng buộc thuộc tình huống hư cấu.
+
+# Chương 12–14 · Các điểm cần kiểm lại
+
+- 12.1 dùng mô tả Team Topologies và mốc bản thứ hai theo danh sách người giao. 12.2–12.5 dùng tình huống giả định cho nhóm 5 người. Kiểm quyền quyết định và yêu cầu thực tế trước khi dùng mẫu tin nhắn.
+- 13.1–13.2 dùng thông tin ngày 02/01/2027 do người giao cung cấp. Xem lại trang chính thức trước khi đăng ký. Số câu thi CPSA-F chưa xác nhận.
+- 13.3–13.4 dùng dữ liệu ví dụ cho phỏng vấn. Kiểm lại vai trò và kết quả thật trước khi kể về một dự án.
+- 14.1–14.5 là đề bài. Mã Java chỉ minh hoạ ở miền thư viện. Kiểm các phiên bản, lệnh chạy, quy tắc ArchUnit, CI và cách dựng sơ đồ trong kho của nhóm thực hiện. Đồng bộ Spring Modulith 2.x với Spring Boot 4 nếu nhóm chọn dùng.
+- Cần đối chiếu liên kết Academy trên bản dữ liệu có đủ khoá SWD392 và STM301. Bản repo này thiếu nội dung đích. Các liên kết ngoài chưa được kiểm qua mạng.

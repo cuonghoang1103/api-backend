@@ -26,7 +26,7 @@ export default bai({
     maTran(['A slot is available only when both checks pass.', 'Chỉ cho đặt khi cả hai điều kiện đều đạt.'],
       [['No booking','Chưa có đơn'],['Booked','Đã có đơn']],
       [['Open','Mở phòng'],['Maintenance','Bảo trì']],
-      [[['Available','Đặt được'],['Taken','Đã giữ']],[['Blocked','Đóng'],['Review','Kiểm tra']]]),
+      [[['Available','Đặt được'],['Taken','Đã giữ']],[['Blocked','Đóng'],['Review','Kiểm tra']]], [[0,0]]),
     p('The lower right cell is worth a conversation. A maintenance slot with an existing booking may mean the desk closed the room after accepting a reservation. The translation layer can raise the conflict, but deciding whether to move the group belongs to the lab staff.',
       'Ô dưới bên phải đáng để hỏi lại. Khung bảo trì đã có đơn có thể do quầy đóng phòng sau khi nhận đặt. Lớp dịch có thể báo xung đột. Còn quyết định chuyển nhóm sang phòng khác hay không thuộc về người phụ trách lab.'),
     h('Compare before switching', 'So kết quả trước khi chuyển'),

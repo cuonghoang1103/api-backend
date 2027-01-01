@@ -1,0 +1,397 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "math-for-ml-practice",
+  "name": "Math for Machine Learning",
+  "language": "python",
+  "color": "#5B4BC4",
+  "docsUrl": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Luyện trọn khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, SVD, đạo hàm, lan truyền ngược, gradient descent, xác suất, entropy, attention và sai số của số thực, rồi ghép lại thành một dự án phát hiện bất thường.",
+  "modules": [
+    {
+      "slug": "math-ml-0-8-bat-dau-tai-day",
+      "name": "Start here (1/2) What \"math for ML\" really is, where it came from, and the failures caused by not understanding it",
+      "level": "BEGINNER",
+      "description": "Ba việc trong một mô hình bé xíu · Đài phun nước chơi nhạc trễ"
+    },
+    {
+      "slug": "math-ml-0-9-bat-dau-hoc-xong",
+      "name": "Start here (2/2) What you can do after this course, where it sits in the AI/Data roadmap, and how to study it",
+      "level": "BEGINNER",
+      "description": "Đổi một số rồi đoán lại · Đổi gì mà nến cháy đẹp hơn?"
+    },
+    {
+      "slug": "math-ml-0-1-cai-dat",
+      "name": "0.1 Your math lab: Python, Jupyter, numpy, SymPy and matplotlib",
+      "level": "BEGINNER",
+      "description": "Một số trung bình, hai đường đi · Nhãn dưa bị ướt"
+    },
+    {
+      "slug": "math-ml-0-2-neu-da-hoc-ml",
+      "name": "0.2 If you took Machine Learning Ch1–2: what this course adds",
+      "level": "BEGINNER",
+      "description": "Chuyến xe đêm tưởng như đoán trúng · Máy gắp thú rộng rãi tới đâu? · Một núm vặn cho hai thước nước · Độ dốc bằng 0 mà vẫn đoán sai"
+    },
+    {
+      "slug": "math-ml-1-1-ky-hieu",
+      "name": "1.1 Reading the notation: Σ, Π, ∈, ∀, argmax, ‖x‖ and indices",
+      "level": "BEGINNER",
+      "description": "Thợ khoá đọc công thức · Tò he và ba giám khảo · Khâu yếu nhất của dây chuyền nước mắm"
+    },
+    {
+      "slug": "math-ml-1-2-ham-so",
+      "name": "1.2 Functions as machines: domain, composition and plotting",
+      "level": "BEGINNER",
+      "description": "Giảm giá trước hay cộng phí giao trước? · Ba cái máy trên một băng chuyền · Cảm biến này có thẳng không?"
+    },
+    {
+      "slug": "math-ml-1-3-mu-log",
+      "name": "1.3 Exponentials and logarithms, and why ML loves log",
+      "level": "BEGINNER",
+      "description": "Bèo phủ mặt ao · Hai nghìn giây tiếng cú · Điểm quá lớn, màn hình hiện nan"
+    },
+    {
+      "slug": "math-ml-1-4-tap-hop-logic",
+      "name": "1.4 Sets, logic and proofs you actually need (very little)",
+      "level": "BEGINNER",
+      "description": "Vé đêm ở vườn đèn lồng · Một tấm ảnh nằm ở cả hai ngăn · Nội quy hồ bơi và câu nói ngược · Cánh cửa nhà bướm"
+    },
+    {
+      "slug": "math-ml-2-1-vector-la-gi",
+      "name": "2.1 What a vector is: arrows, lists of numbers and data points",
+      "level": "BEGINNER",
+      "description": "Con robot quét sân khấu · Theo dấu con rùa biển · Hai người chăm, một con hươu cao cổ"
+    },
+    {
+      "slug": "math-ml-2-2-phep-toan-vector",
+      "name": "2.2 Vector addition, scaling and linear combinations",
+      "level": "BEGINNER",
+      "description": "Hai xô sơn · Pha men cho bộ ấm trà · Chó con với chó, mèo con với gì?"
+    },
+    {
+      "slug": "math-ml-2-3-tich-vo-huong",
+      "name": "2.3 Dot product, length (norms) and angle",
+      "level": "BEGINNER",
+      "description": "Hoá đơn mua đồ của gánh xiếc · Hai con mèo cùng khẩu vị · Tiệm đồ câu lúc nào cũng gợi ý lưới"
+    },
+    {
+      "slug": "math-ml-2-4-chieu",
+      "name": "2.4 Projection: the shadow of one vector on another",
+      "level": "BEGINNER",
+      "description": "Bóng của cột cờ · Gió thổi chéo đường băng · Ảnh mèo chụp giữa trưa · Mảnh vải vụn này từ cây nào?"
+    },
+    {
+      "slug": "math-ml-3-1-ma-tran-la-gi",
+      "name": "3.1 Matrices as data tables and as transformations",
+      "level": "BEGINNER",
+      "description": "Bảng hoa lan rơi mất một chiều · Mở cái máy đóng dấu bí ẩn · Xoay sàn gạch khảm"
+    },
+    {
+      "slug": "math-ml-3-2-nhan-ma-tran",
+      "name": "3.2 Matrix multiplication, and why the shapes must match",
+      "level": "BEGINNER",
+      "description": "Dấu sao khác dấu a còng · Gian hàng hội chợ và ba nhà cung cấp · Hai kho hàng, hai bảng ghép không khớp"
+    },
+    {
+      "slug": "math-ml-3-3-chuyen-vi-nghich-dao",
+      "name": "3.3 Transpose, identity, inverse and determinant",
+      "level": "BEGINNER",
+      "description": "Có gỡ lại được không? · Mật thư của hai anh em họ · Chiếc kính thiên văn bị xoay"
+    },
+    {
+      "slug": "math-ml-3-4-he-phuong-trinh",
+      "name": "3.4 Systems of linear equations and least squares",
+      "level": "BEGINNER",
+      "description": "Hai tờ phiếu của sạp trái cây · Nước chảy qua ba cái ống · Năm bưu kiện, không có giá chuẩn"
+    },
+    {
+      "slug": "math-ml-3-5-tensor",
+      "name": "3.5 From matrices to tensors: batches, images and attention shapes",
+      "level": "BEGINNER",
+      "description": "Vẫn các con số đó mà hình rối tung · Bẫy ảnh ghi theo thứ tự khác · Phiên dịch nào nghe ai? · Bàn dự báo của hãng phà"
+    },
+    {
+      "slug": "math-ml-4-1-doc-lap-hang",
+      "name": "4.1 Linear independence, basis, dimension and rank",
+      "level": "INTERMEDIATE",
+      "description": "Ba cột mà chỉ có hai tin · Địa chỉ trong khu phố cổ xiên · Những cột không nói thêm điều gì"
+    },
+    {
+      "slug": "math-ml-4-2-tri-rieng",
+      "name": "4.2 Eigenvalues and eigenvectors, visually",
+      "level": "INTERMEDIATE",
+      "description": "Mũi tên không đổi hướng · Mặt trống giãn mạnh nhất theo hướng nào · Chòi nào trên núi sẽ đông?"
+    },
+    {
+      "slug": "math-ml-4-3-svd",
+      "name": "4.3 Singular Value Decomposition (SVD)",
+      "level": "INTERMEDIATE",
+      "description": "Ép nhỏ tấm vé đã quét · Ảnh X-quang vỏ ốc · Gửi bản đồ qua sóng vô tuyến yếu"
+    },
+    {
+      "slug": "math-ml-4-4-pca-tu-dau",
+      "name": "4.4 PCA from scratch: covariance, eigenvectors and explained variance",
+      "level": "INTERMEDIATE",
+      "description": "Chim cánh cụt lên cân · Bốn cây thước đo lá phong · Ghi lại dáng đi của chó dẫn đường"
+    },
+    {
+      "slug": "math-ml-4-5-chuan-ma-tran",
+      "name": "4.5 Matrix norms, condition number and numerical stability",
+      "level": "INTERMEDIATE",
+      "description": "Ba con số nói về một hộp số · Hai nhiệt kế trong một lò bánh · Gam, tấn và bộ giải hay giật mình · Khám sức khoẻ cho một bảng mới"
+    },
+    {
+      "slug": "math-ml-5-1-gioi-han",
+      "name": "5.1 Limits and continuity, just enough",
+      "level": "INTERMEDIATE",
+      "description": "Giá giữ hành lý nhảy bậc ở giờ thứ ba · Nhìn cửa âu thuyền từ hai phía · Chữ \"có\" mong manh ở phòng khám mắt"
+    },
+    {
+      "slug": "math-ml-5-2-dao-ham",
+      "name": "5.2 The derivative: slope, rate of change and numerical derivatives",
+      "level": "INTERMEDIATE",
+      "description": "Thang máy trong mỏ muối cổ · Quá to, quá nhỏ, vừa đẹp · Độ dốc bạn tính có thật không?"
+    },
+    {
+      "slug": "math-ml-5-3-quy-tac",
+      "name": "5.3 Derivative rules and the chain rule",
+      "level": "INTERMEDIATE",
+      "description": "Nơ-ron buồn ngủ trên đoạn phẳng · Núm chỉnh đèn có một chuỗi bên trong · Lời thì thầm qua hai mươi căn phòng"
+    },
+    {
+      "slug": "math-ml-5-4-cuc-tri",
+      "name": "5.4 Minima, maxima and convexity in one dimension",
+      "level": "INTERMEDIATE",
+      "description": "Những chỗ phẳng trên đường trượt ván · Đoán mực nước hồ ngày mai · Làm mấy chiếc đèn cho đêm hội?"
+    },
+    {
+      "slug": "math-ml-5-5-tich-phan",
+      "name": "5.5 Integrals as area and expectation (intuition only)",
+      "level": "INTERMEDIATE",
+      "description": "Đếm khách nhà kính bằng diện tích · Thùng hứng mưa và cảm biến lười · Người ngắm sao chổi ngủ gật lúc nào? · Hộp đen của đoàn tàu chạy thử"
+    },
+    {
+      "slug": "math-ml-6-1-dao-ham-rieng",
+      "name": "6.1 Partial derivatives and the gradient vector",
+      "level": "INTERMEDIATE",
+      "description": "Hai vòi nước, một nhiệt độ bồn tắm · Nhích từng núm của cây đàn điện tử · Dù lượn tìm đường xuống thung lũng"
+    },
+    {
+      "slug": "math-ml-6-2-jacobian-hessian",
+      "name": "6.2 Jacobian and Hessian matrices",
+      "level": "INTERMEDIATE",
+      "description": "Ba núm xoay điều khiển hai cây kim · Cần cẩu đặt tấm gương · Đèo này là thung lũng hay yên ngựa?"
+    },
+    {
+      "slug": "math-ml-6-3-chuoi-nhieu-bien",
+      "name": "6.3 The multivariable chain rule and computational graphs",
+      "level": "INTERMEDIATE",
+      "description": "Một con sông, hai nhánh, một biển · Đi ngược qua xưởng làm diều · Tiếng ồn là do đâu?"
+    },
+    {
+      "slug": "math-ml-6-4-backprop-tay",
+      "name": "6.4 Backpropagation by hand for a tiny network",
+      "level": "INTERMEDIATE",
+      "description": "Hai người giúp việc trên cầu kéo · Giật dây con rối · Những người gác bảo tàng ngủ mãi · Robot bắn cung chỉnh lại đường ngắm"
+    },
+    {
+      "slug": "math-ml-7-1-gradient-descent",
+      "name": "7.1 Gradient descent from scratch, and the learning rate",
+      "level": "INTERMEDIATE",
+      "description": "Chiếc đèn phải treo ở độ cao 6 mét · Viên bi trong chiếc bát hình bầu dục · Hai nhân viên dùng chung một tốc độ học"
+    },
+    {
+      "slug": "math-ml-7-2-sgd-minibatch",
+      "name": "7.2 Stochastic and mini-batch gradient descent",
+      "level": "INTERMEDIATE",
+      "description": "Năm hũ mật ong trong hai thùng · Nhạc trưởng nghe từng nhóm nhỏ · Nhật ký huấn luyện của xưởng tàu điện"
+    },
+    {
+      "slug": "math-ml-7-3-momentum-adam",
+      "name": "7.3 Momentum, RMSProp and Adam — the math behind the optimizers",
+      "level": "INTERMEDIATE",
+      "description": "Chiếc xe trượt tuyết vẫn trôi · Con la trên đường núi · Mất điện ở đài thiên văn"
+    },
+    {
+      "slug": "math-ml-7-4-loi-khong-loi",
+      "name": "7.4 Convex vs non-convex problems, local minima and saddle points",
+      "level": "INTERMEDIATE",
+      "description": "Sợi dây căng qua hai thung lũng · Mặt đất nhô cao hơn dây ở đâu? · Sương mù trên hai thung lũng"
+    },
+    {
+      "slug": "math-ml-7-5-rang-buoc",
+      "name": "7.5 Constrained optimization and Lagrange multipliers",
+      "level": "INTERMEDIATE",
+      "description": "Con dê buộc dây · Con dê đi từng bước nhỏ · Hàng rào hay tiền phạt ở chợ đêm"
+    },
+    {
+      "slug": "math-ml-7-6-khoi-tao-bac-hai",
+      "name": "7.6 Weight initialization and second-order optimization: Xavier/He, Newton's method and L-BFGS",
+      "level": "INTERMEDIATE",
+      "description": "Tám tay trống, hai micro · Bản photo của bản photo · Một cú nhảy tới ga thấp nhất · Bàn huấn luyện cho máy in vé"
+    },
+    {
+      "slug": "math-ml-8-1-neu-da-hoc-ml-ch2",
+      "name": "8.1 If you took Machine Learning Ch2: the parts we go deeper on",
+      "level": "INTERMEDIATE",
+      "description": "Giá ô trước cửa bảo tàng · Khi chó cứu hộ sủa · Cabin trên chuyến phà đêm"
+    },
+    {
+      "slug": "math-ml-8-2-xac-suat-dieu-kien",
+      "name": "8.2 Events, conditional probability and independence",
+      "level": "INTERMEDIATE",
+      "description": "Hai con xúc xắc bốn mặt · Người hát và người chèo thuyền trong làng · Thám tử ở phiên đấu giá trà"
+    },
+    {
+      "slug": "math-ml-8-3-bayes",
+      "name": "8.3 Bayes' theorem and the base-rate trap",
+      "level": "INTERMEDIATE",
+      "description": "Ngọc trai trong một nghìn con trai · Quét lại đúng con trai đó · Thư trong chai từ hòn đảo nào?"
+    },
+    {
+      "slug": "math-ml-8-4-bien-ngau-nhien",
+      "name": "8.4 Random variables, expectation and variance",
+      "level": "INTERMEDIATE",
+      "description": "Vòng quay có một ô vàng · Máy bán hàng này thất thường cỡ nào? · Hai tay chèo, một thời gian về đích"
+    },
+    {
+      "slug": "math-ml-8-5-phan-phoi",
+      "name": "8.5 The distributions ML uses: Bernoulli, binomial, categorical, Poisson, uniform, normal",
+      "level": "INTERMEDIATE",
+      "description": "Đêm nay những hải đăng nào sáng? · Máy pha trà bốc vị ngẫu nhiên · Số giường ở bệnh viện nhím"
+    },
+    {
+      "slug": "math-ml-8-6-nhieu-bien",
+      "name": "8.6 Joint, marginal and conditional distributions; covariance and the multivariate normal",
+      "level": "INTERMEDIATE",
+      "description": "Tuyết rơi và trường đóng cửa · Bánh phô mai to thì vỏ có dày không? · Con thiên nga nào có vẻ ốm?"
+    },
+    {
+      "slug": "math-ml-8-7-xac-suat-chuoi",
+      "name": "8.7 The probability of a sequence: the chain rule, next-token probabilities and perplexity",
+      "level": "INTERMEDIATE",
+      "description": "Chiếc hộp nhạc bốn nốt · Con vẹt mới nghe vài bài hát · Đài phát thanh đêm ngạc nhiên cỡ nào? · Tấm thẻ công thức này của ai?"
+    },
+    {
+      "slug": "math-ml-9-1-mle",
+      "name": "9.1 Maximum likelihood estimation (MLE)",
+      "level": "INTERMEDIATE",
+      "description": "Nắp chai rơi nghiêng · Danh sách ứng viên của thầy bói · Đường chuông nào khớp giờ tàu tới?"
+    },
+    {
+      "slug": "math-ml-9-2-map",
+      "name": "9.2 MAP estimation, priors and regularization",
+      "level": "INTERMEDIATE",
+      "description": "Ba ngày nắng ở thị trấn mới · Hai kế toán khó tính · Chuyến đi xem ma nào hay nhất?"
+    },
+    {
+      "slug": "math-ml-9-3-entropy",
+      "name": "9.3 Entropy and information (Shannon, 1948)",
+      "level": "INTERMEDIATE",
+      "description": "Bất ngờ lớn cỡ nào? · Phòng đồ thất lạc · Đoán con vật bằng một câu hỏi"
+    },
+    {
+      "slug": "math-ml-9-4-cross-entropy-kl",
+      "name": "9.4 Cross-entropy, KL divergence and why classifiers use log loss",
+      "level": "INTERMEDIATE",
+      "description": "Ba người chơi đố vui · Tín hiệu cờ cho hai bến cảng · Ba ứng dụng thời tiết, cùng một độ chính xác"
+    },
+    {
+      "slug": "math-ml-9-5-softmax-on-dinh",
+      "name": "9.5 Softmax, sigmoid and log-sum-exp: computing them without overflow",
+      "level": "INTERMEDIATE",
+      "description": "Kéo co giữa hai đội · Cuộc bình chọn khổng lồ ở hội hoa · Còi báo hét lên một con số · Phiếu điểm cho mô hình nghe tiếng chim"
+    },
+    {
+      "slug": "math-ml-10-1-hoi-quy-tuyen-tinh",
+      "name": "10.1 Linear regression three ways: normal equation, gradient descent, SVD",
+      "level": "INTERMEDIATE",
+      "description": "Đường này đã là tốt nhất chưa? · Cần bao nhiêu cọc lều? · Một manh mối bị ghi hai lần"
+    },
+    {
+      "slug": "math-ml-10-2-logistic",
+      "name": "10.2 Logistic regression: deriving the gradient of log loss",
+      "level": "INTERMEDIATE",
+      "description": "Đặt cược cuộc đua ếch · Tối nay con mèo có về nhà không? · Khi nào cứu hộ nên thổi còi?"
+    },
+    {
+      "slug": "math-ml-10-3-mang-hai-lop",
+      "name": "10.3 A two-layer neural network with backprop, from scratch",
+      "level": "INTERMEDIATE",
+      "description": "Ba người kéo màn sân khấu · Đọc mã bưu chính bị nhoè, chiều xuôi · Đọc mã bưu chính bị nhoè, chiều ngược"
+    },
+    {
+      "slug": "math-ml-10-4-attention-toan",
+      "name": "10.4 Attention as matrix math: QKᵀ, scaling by √d and softmax",
+      "level": "INTERMEDIATE",
+      "description": "Hỏi thăm đám đông ngoài chợ · Cô thủ thư trộn các câu trả lời · Người kể chuyện không được nhìn trước · Trang nhật ký này vui hay buồn?"
+    },
+    {
+      "slug": "math-ml-11-1-float",
+      "name": "11.1 Floating point: float32, float16, bfloat16 and FP8",
+      "level": "INTERMEDIATE",
+      "description": "Ba hũ bụi vàng · Cây thước có vạch thưa dần · Dàn nhạc chuyển nhà có nguyên vẹn không?"
+    },
+    {
+      "slug": "math-ml-11-2-tran-so",
+      "name": "11.2 Overflow, underflow and catastrophic cancellation",
+      "level": "INTERMEDIATE",
+      "description": "Bộ đếm chỉ biết nói \"rất nhiều\" · Cân lông vũ bằng cân nhà bếp · Bánh răng nào gãy trước?"
+    },
+    {
+      "slug": "math-ml-11-3-luong-tu-hoa",
+      "name": "11.3 The math of quantization: scale, zero-point and error",
+      "level": "INTERMEDIATE",
+      "description": "Tô bầu trời bằng 16 cây bút sáp · Mực thủy triều trên chiếc thang ngắn · Giám khảo thi chó làm tròn sổ tay"
+    },
+    {
+      "slug": "math-ml-11-4-flops-bo-nho",
+      "name": "11.4 Counting FLOPs and memory: how big a model fits on your GPU",
+      "level": "INTERMEDIATE",
+      "description": "Hai loại gigabyte · Sơ đồ dây cho rạp múa rối · Nhiều khách, một chiếc bàn dài · Trình dịch cho đội cứu hộ núi"
+    },
+    {
+      "slug": "math-ml-12-1-doc-paper",
+      "name": "12.1 Reading an ML paper: \"Attention Is All You Need\" section by section",
+      "level": "INTERMEDIATE",
+      "description": "Bài báo khoa học là bản kê linh kiện · Dịch một dòng trong bài báo"
+    },
+    {
+      "slug": "math-ml-12-2-phong-van",
+      "name": "12.2 Math interview questions for AI/ML and Data Science roles",
+      "level": "INTERMEDIATE",
+      "description": "Câu hỏi một: cái nào giống hơn? · Câu hỏi hai: đừng dùng vòng lặp nhé"
+    },
+    {
+      "slug": "math-ml-12-3-hoc-tiep",
+      "name": "12.3 Where to go next: real courses and books (there is no \"math for ML\" certificate)",
+      "level": "INTERMEDIATE",
+      "description": "Giảng lại quy tắc cho em trai · Mỗi ngày tung bóng đóng vai người lạ một lần"
+    },
+    {
+      "slug": "math-ml-13-1-bai-toan",
+      "name": "13.1 The problem: lab sensor readings (temperature, humidity, power) and what \"abnormal\" means",
+      "level": "INTERMEDIATE",
+      "description": "Bác gác đêm lúc nào cũng nói \"yên ổn\" · Nhật ký hầm rượu · Máy canh em bé gọi trễ bao lâu?"
+    },
+    {
+      "slug": "math-ml-13-2-pca-gaussian",
+      "name": "13.2 PCA plus a multivariate Gaussian: an anomaly score from first principles",
+      "level": "INTERMEDIATE",
+      "description": "Trung bình của ai? · Chuồng ngựa học thế nào là bình thường · Từ đâu thì gọi là \"lạ\"?"
+    },
+    {
+      "slug": "math-ml-13-3-logistic-canh-bao",
+      "name": "13.3 A logistic-regression alert model trained with your own Adam",
+      "level": "INTERMEDIATE",
+      "description": "Trọng số lớn phải trả tiền thuê · Hoá đơn và độ dốc của nó · Đàn ong có cảnh báo sớm"
+    },
+    {
+      "slug": "math-ml-13-4-so-sanh-bao-cao",
+      "name": "13.4 Compare with scikit-learn, write it up, and tell the story in an interview",
+      "level": "INTERMEDIATE",
+      "description": "Máy báo khói được cập nhật · Hai trọng tài, một vạch · Đồng hồ nước ngủ quên · Một đêm trong phòng điều khiển nhà kính"
+    }
+  ]
+}

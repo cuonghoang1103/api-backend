@@ -1,0 +1,480 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-10-4-attention-toan",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-10-4-attention-toan"
+  },
+  "exercises": [
+    {
+      "title": "Asking the crowd at the market",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You ask a market crowd one question. Every seller carries a sign saying what he knows about (his key) and has something to tell (his value). The better a sign fits your question (your query), the more you listen.</p>\n<p>The fit is a dot product: multiply the numbers position by position and add. With long lists these sums become large by pure chance, about as large as the square root of the length. That is why attention divides the fit by √d, where d is the number of positions in a key.</p>\n<p>A seller who may not be heard gets the score minus infinity. Then e^(-infinity) = 0, and his share is really 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>fit(signs[0])</code>, <code>fit(signs[1])</code>, <code>exp(float('-inf'))</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn hỏi đám đông ngoài chợ một câu. Mỗi người bán đeo tấm biển ghi mình rành chuyện gì (key) và có điều để kể (value). Biển càng khớp với câu hỏi của bạn (query) thì bạn càng lắng nghe người đó.</p>\n<p>Độ khớp là tích vô hướng: nhân từng vị trí rồi cộng lại. Với danh sách dài, tổng này tự nhiên lớn lên chỉ do ngẫu nhiên, cỡ bằng căn bậc hai của độ dài. Vì vậy attention chia độ khớp cho √d, với d là số vị trí trong một key.</p>\n<p>Người bán không được phép nghe thì nhận điểm âm vô cực. Khi đó e^(-vô cực) = 0, và phần của người đó đúng bằng 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>fit(signs[0])</code>, <code>fit(signs[1])</code>, <code>exp(float('-inf'))</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The query looks only at the first and the third position.|||Query chỉ nhìn vị trí thứ nhất và thứ ba.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import exp, sqrt\n\nquery = [1, 0, 2, 0]\nsigns = [[2, 5, 1, 5], [0, 9, 3, 9]]\n\ndef fit(sign):\n    return sum(q * k for q, k in zip(query, sign)) / sqrt(len(sign))\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import exp, sqrt\n\nquery = [1, 0, 2, 0]\nsigns = [[2, 5, 1, 5], [0, 9, 3, 9]]\n\ndef fit(sign):\n    return sum(q * k for q, k in zip(query, sign)) / sqrt(len(sign))\n\ndef predict():\n    return (2.0, 3.0, 0.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The nines in the second sign are impressive and useless, because the question does not ask for them. And note the last line: to silence somebody, a score of 0 is not enough.</p>\n<p>Where this lives in a real model: a language model asks such a question for every word, in many heads at once. The lists are then 64 numbers long or more.</p>",
+      "solutionExplanationHtmlVi": "<p>Những số 9 trên tấm biển thứ hai trông oai mà vô dụng, vì câu hỏi không hỏi tới chúng. Và để ý dòng cuối: muốn ai đó im lặng thì điểm 0 là chưa đủ.</p>\n<p>Trong một mô hình thật: mô hình ngôn ngữ đặt câu hỏi như vậy cho từng từ, ở nhiều head cùng lúc. Khi đó mỗi danh sách dài 64 số hoặc hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · fit(signs[0]) · The query looks only at the first and the third position.",
+              "vi": "predict()[0] · fit(signs[0]) · Query chỉ nhìn vị trí thứ nhất và thứ ba."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · fit(signs[1]) · The query looks only at the first and the third position.",
+              "vi": "predict()[1] · fit(signs[1]) · Query chỉ nhìn vị trí thứ nhất và thứ ba."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · exp(float('-inf')) · The query looks only at the first and the third position.",
+              "vi": "predict()[2] · exp(float('-inf')) · Query chỉ nhìn vị trí thứ nhất và thứ ba."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 3.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "(2 + 0 + 2 + 0) / √4. Divide by 2, not by 4.|||(2 + 0 + 2 + 0) / √4. Bạn chia cho 2, đừng chia cho 4."
+        },
+        {
+          "loi": "Where the query has 0, large numbers in the sign do not count.|||Chỗ query là 0 thì số lớn trên biển không được tính."
+        },
+        {
+          "loi": "A score of 0 would give e^0 = 1. Minus infinity gives 0.|||Điểm 0 thì cho e^0 = 1. Âm vô cực mới cho 0."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The librarian mixes the answers",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A librarian receives several questions at once. She compares each question with the label of every book, turns the fits into shares, and mixes the contents of the books by these shares. The whole trick is one line:</p>\n<p><code>softmax(Q @ Kᵀ / √d) @ V</code></p>\n<p>Q holds the questions, one per row. K holds the labels and V the contents, one row per book. d is the number of columns of K. Softmax works on each row by itself: subtract the largest score of the row, apply e^x, divide by the sum of the row.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>mix_answers(Q, K, V)</code> in <code>main.py</code>.</li>\n  <li><code>Q</code> (questions × d), <code>K</code> (books × d) and <code>V</code> (books × m) are nested lists. Scores may be as large as 1000.</li>\n  <li>Return <code>(shares, answers)</code> as nested lists of floats: <code>shares</code> has one row per question and one column per book, <code>answers</code> has one row per question and m columns.</li>\n  <li>By hand: Q = [[2]], K = [[1], [1]], V = [[4], [8]]. Both scores are 2, so both shares are 0.5 and the answer is 0.5 × 4 + 0.5 × 8 = 6.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import mix_answers; print(mix_answers([[2]], [[1], [1]], [[4], [8]]))\"</code>. You should see <code>([[0.5, 0.5]], [[6.0]])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cô thủ thư nhận nhiều câu hỏi cùng lúc. Cô so mỗi câu hỏi với nhãn của từng cuốn sách, đổi độ khớp thành tỷ lệ, rồi trộn nội dung các cuốn theo tỷ lệ đó. Cả mẹo gói trong một dòng:</p>\n<p><code>softmax(Q @ Kᵀ / √d) @ V</code></p>\n<p>Q chứa các câu hỏi, mỗi câu một hàng. K chứa các nhãn và V chứa nội dung, mỗi cuốn sách một hàng. d là số cột của K. Softmax làm riêng trên từng hàng: trừ điểm lớn nhất của hàng, áp e^x, chia cho tổng của hàng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>mix_answers(Q, K, V)</code> trong <code>main.py</code>.</li>\n  <li><code>Q</code> (câu hỏi × d), <code>K</code> (sách × d) và <code>V</code> (sách × m) là danh sách lồng nhau. Điểm có thể lớn tới 1000.</li>\n  <li>Bạn trả <code>(shares, answers)</code> dạng danh sách lồng nhau gồm số thực: <code>shares</code> có mỗi câu hỏi một hàng, mỗi cuốn sách một cột; <code>answers</code> có mỗi câu hỏi một hàng và m cột.</li>\n  <li>Tính tay: Q = [[2]], K = [[1], [1]], V = [[4], [8]]. Cả hai điểm đều là 2 nên hai tỷ lệ là 0,5 và câu trả lời là 0,5 × 4 + 0,5 × 8 = 6.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import mix_answers; print(mix_answers([[2]], [[1], [1]], [[4], [8]]))\"</code>. Màn hình phải hiện <code>([[0.5, 0.5]], [[6.0]])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mix_answers([[2]], [[1], [1]], [[4], [8]])",
+          "output": "([[0.5, 0.5]], [[6.0]])",
+          "explanation": null
+        },
+        {
+          "input": "mix_answers([[1, 0]], [[0, 1], [2, 0]], [[10], [20]])",
+          "output": "≈ ([[0.1955703175, 0.8044296825]], [[18.0442968251]])",
+          "explanation": null
+        },
+        {
+          "input": "mix_answers([[1, 1, 0, 0], [0, 0, 0, 0]], [[1, 1, 0, 0], [1, -1, 3, 0], [-1, -1, 0, 2]], [[3, 0], [6, 3], [0, 9]])",
+          "output": "≈ ([[0.6652409558, 0.2447284711, 0.0900305732], [0.3333333333, 0.3333333333, 0.3333333333]], [[3.4640936937, 1.5444605717], [3.0, 4.0]])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Follow the shapes: (questions × d) @ (d × books) gives questions × books.|||Bạn lần theo shape: (câu hỏi × d) @ (d × sách) cho ra câu hỏi × sách.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mix_answers(Q, K, V):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mix_answers(Q, K, V):\n    import numpy as np\n    Q, K, V = (np.array(a, dtype=float) for a in (Q, K, V))\n    scores = Q @ K.T / np.sqrt(K.shape[1])\n    shares = np.exp(scores - scores.max(axis=1, keepdims=True))\n    shares /= shares.sum(axis=1, keepdims=True)\n    return shares.tolist(), (shares @ V).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The number of books does not have to match the number of questions, only the widths of Q and K must agree. The answers live in the width of V, which may be something else entirely.</p>\n<p>Where this lives in a real model: this is <code>scaled_dot_product_attention</code> in PyTorch. When Q, K and V come from the same text, it is called self-attention.</p>",
+      "solutionExplanationHtmlVi": "<p>Số cuốn sách không cần bằng số câu hỏi, chỉ bề rộng của Q và K phải khớp nhau. Câu trả lời mang bề rộng của V, có thể khác hẳn.</p>\n<p>Trong một mô hình thật: đây là <code>scaled_dot_product_attention</code> trong PyTorch. Khi Q, K và V đến từ cùng một văn bản thì gọi là self-attention.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix_answers([[2]], [[1], [1]], [[4], [8]]) · Follow the shapes: (questions × d) @ (d × books) gives questions × books.",
+              "vi": "mix_answers([[2]], [[1], [1]], [[4], [8]]) · Bạn lần theo shape: (câu hỏi × d) @ (d × sách) cho ra câu hỏi × sách."
+            },
+            "goi": "mix_answers([[2]], [[1], [1]], [[4], [8]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[0.5, 0.5]], [[6.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix_answers([[1, 0]], [[0, 1], [2, 0]], [[10], [20]]) · Scores 0 and 2/√2.",
+              "vi": "mix_answers([[1, 0]], [[0, 1], [2, 0]], [[10], [20]]) · Hai điểm là 0 và 2/√2."
+            },
+            "goi": "mix_answers([[1, 0]], [[0, 1], [2, 0]], [[10], [20]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[0.19557031749304313, 0.8044296825069569]], [[18.04429682506957]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix_answers([[1, 1, 0, 0], [0, 0, 0, 0]], [[1, 1, 0, 0], [1, -1, 3, 0], [-1, -1, 0, 2]], [[3, 0], [6, 3], [0, 9]]) · A question of zeros asks for nothing and gets the plain average.",
+              "vi": "mix_answers([[1, 1, 0, 0], [0, 0, 0, 0]], [[1, 1, 0, 0], [1, -1, 3, 0], [-1, -1, 0, 2]], [[3, 0], [6, 3], [0, 9]]) · Câu hỏi toàn số 0 chẳng hỏi gì nên nhận trung bình thường."
+            },
+            "goi": "mix_answers([[1, 1, 0, 0], [0, 0, 0, 0]], [[1, 1, 0, 0], [1, -1, 3, 0], [-1, -1, 0, 2]], [[3, 0], [6, 3], [0, 9]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[0.6652409557748218, 0.24472847105479764, 0.09003057317038046], [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]], [[3.4640936936532514, 1.544460571697817], [3.0, 4.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix_answers([[1000, 0]], [[1, 0], [0, 1]], [[7, 1], [2, 2]]) · Follow the shapes: (questions × d) @ (d × books) gives questions × books.",
+              "vi": "mix_answers([[1000, 0]], [[1, 0], [0, 1]], [[7, 1], [2, 2]]) · Bạn lần theo shape: (câu hỏi × d) @ (d × sách) cho ra câu hỏi × sách."
+            },
+            "goi": "mix_answers([[1000, 0]], [[1, 0], [0, 1]], [[7, 1], [2, 2]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[1.0, 8.08028751644722e-308]], [[7.0, 1.0]])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by √d before softmax.|||Bạn chia cho √d trước softmax."
+        },
+        {
+          "loi": "d is the number of columns of K, not the number of books.|||d là số cột của K, không phải số cuốn sách."
+        },
+        {
+          "loi": "Every question shares out 1 among the books: sum over the row.|||Mỗi câu hỏi chia 1 phần cho các cuốn sách: cộng theo hàng."
+        },
+        {
+          "loi": "The shares mix V, not K.|||Các tỷ lệ trộn V, không trộn K."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The storyteller must not peek",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A storyteller learns to continue stories. For every word she may use this word and all earlier ones, but never a later one, otherwise she would simply copy the ending.</p>\n<p>Here every word is a row of X, and X plays all three parts: questions, labels and contents. The scores are <code>X @ Xᵀ / √d</code>, where d is the number of columns of X. Before softmax, every score of a later word is set to minus infinity. That is the causal mask.</p>\n<p>Setting such a score to 0 would be a mistake: e^0 is 1, and the later word would still be heard.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>no_peeking(X)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a nested list (words × d) with at least one word.</li>\n  <li>In row i of the scores only the columns 0 to i are allowed. All later columns become minus infinity. Then apply softmax to each row and multiply by X.</li>\n  <li>Return the results as a nested list of floats with the shape of X. The first row is always equal to the first word, because it may only listen to itself.</li>\n  <li>By hand: X = [[1, 0], [0, 1]]. Row 0 stays [1, 0]. Row 1 has the scores 0 and 1/√2 ≈ 0.7071. e^0 = 1 and e^0.7071 ≈ 2.0281, so the shares are 0.3302 and 0.6698.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import no_peeking; print(no_peeking([[1, 0], [0, 1]]))\"</code>. You should see about <code>[[1.0, 0.0], [0.3302384507, 0.6697615493]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người kể chuyện tập kể tiếp những câu chuyện. Ở mỗi từ, chị được dùng chính từ đó và mọi từ đứng trước, không bao giờ được dùng từ đứng sau, nếu không thì chỉ là chép lại phần kết.</p>\n<p>Ở đây mỗi từ là một hàng của X, và X đóng cả ba vai: câu hỏi, nhãn và nội dung. Điểm là <code>X @ Xᵀ / √d</code>, với d là số cột của X. Trước softmax, mọi điểm của từ đứng sau bị đặt thành âm vô cực. Đó là mặt nạ nhân quả (causal mask).</p>\n<p>Đặt điểm đó bằng 0 là sai: e^0 bằng 1, nên từ đứng sau vẫn được nghe.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>no_peeking(X)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách lồng nhau (từ × d), có ít nhất một từ.</li>\n  <li>Ở hàng i của bảng điểm, chỉ các cột từ 0 tới i được phép. Mọi cột sau thành âm vô cực. Rồi áp softmax cho từng hàng và nhân với X.</li>\n  <li>Bạn trả kết quả dạng danh sách lồng nhau gồm số thực, cùng shape với X. Hàng đầu luôn bằng đúng từ đầu tiên, vì nó chỉ được nghe chính nó.</li>\n  <li>Tính tay: X = [[1, 0], [0, 1]]. Hàng 0 giữ nguyên [1, 0]. Hàng 1 có điểm 0 và 1/√2 ≈ 0,7071. e^0 = 1 và e^0,7071 ≈ 2,0281, nên hai tỷ lệ là 0,3302 và 0,6698.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import no_peeking; print(no_peeking([[1, 0], [0, 1]]))\"</code>. Màn hình phải hiện xấp xỉ <code>[[1.0, 0.0], [0.3302384507, 0.6697615493]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "no_peeking([[1, 0], [0, 1]])",
+          "output": "≈ [[1.0, 0.0], [0.3302384507, 0.6697615493]]",
+          "explanation": null
+        },
+        {
+          "input": "no_peeking([[1, 0], [0, 2], [3, 1]])",
+          "output": "≈ [[1.0, 0.0], [0.0558072192, 1.8883855616], [2.9756071803, 0.9964458892]]",
+          "explanation": null
+        },
+        {
+          "input": "no_peeking([[1, 0], [0, 2], [-5, 9]])",
+          "output": "≈ [[1.0, 0.0], [0.0558072192, 1.8883855616], [-5.0, 9.0]]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print the table of shares. Everything above the diagonal must be 0, and every row must add up to 1.|||Bạn in bảng tỷ lệ. Mọi ô phía trên đường chéo phải bằng 0, và mỗi hàng phải cộng lại bằng 1.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def no_peeking(X):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def no_peeking(X):\n    import numpy as np\n    X = np.array(X, dtype=float)\n    scores = X @ X.T / np.sqrt(X.shape[1])\n    later = np.triu(np.ones(scores.shape, dtype=bool), k=1)\n    scores[later] = -np.inf\n    shares = np.exp(scores - scores.max(axis=1, keepdims=True))\n    shares /= shares.sum(axis=1, keepdims=True)\n    return (shares @ X).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The test with a changed last word is the best leak detector: if an earlier row moves, the future got in. Looking only at the row sums does not help, they are 1 even with a wrong mask.</p>\n<p>Where this lives in a real model: this mask is what makes a model of the GPT kind trainable on whole texts at once: every position learns to predict its next word without seeing it.</p>",
+      "solutionExplanationHtmlVi": "<p>Ca đổi từ cuối là cách dò rò rỉ tốt nhất: hàng đứng trước mà nhúc nhích thì tương lai đã lọt vào. Chỉ nhìn tổng hàng thì vô ích, vì mặt nạ sai chúng vẫn bằng 1.</p>\n<p>Trong một mô hình thật: nhờ mặt nạ này, mô hình kiểu GPT được huấn luyện trên cả đoạn văn cùng lúc: vị trí nào cũng học đoán từ kế tiếp mà không nhìn thấy nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no_peeking([[1, 0], [0, 1]]) · Print the table of shares. Everything above the diagonal must be 0, and every row must add up to 1.",
+              "vi": "no_peeking([[1, 0], [0, 1]]) · Bạn in bảng tỷ lệ. Mọi ô phía trên đường chéo phải bằng 0, và mỗi hàng phải cộng lại bằng 1."
+            },
+            "goi": "no_peeking([[1, 0], [0, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1.0, 0.0], [0.3302384506733431, 0.6697615493266569]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no_peeking([[1, 0], [0, 2], [3, 1]]) · Print the table of shares. Everything above the diagonal must be 0, and every row must add up to 1.",
+              "vi": "no_peeking([[1, 0], [0, 2], [3, 1]]) · Bạn in bảng tỷ lệ. Mọi ô phía trên đường chéo phải bằng 0, và mỗi hàng phải cộng lại bằng 1."
+            },
+            "goi": "no_peeking([[1, 0], [0, 2], [3, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1.0, 0.0], [0.055807219207169745, 1.8883855615856606], [2.9756071802996265, 0.9964458891633303]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no_peeking([[1, 0], [0, 2], [-5, 9]]) · Only the last word differs from the test before. The first two rows must stay the same, otherwise you peeked.",
+              "vi": "no_peeking([[1, 0], [0, 2], [-5, 9]]) · So với ca trước chỉ có từ cuối khác. Hai hàng đầu phải y nguyên, nếu không là đã nhìn trước."
+            },
+            "goi": "no_peeking([[1, 0], [0, 2], [-5, 9]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1.0, 0.0], [0.055807219207169745, 1.8883855615856606], [-5.0, 9.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no_peeking([[4, 4]]) · Print the table of shares. Everything above the diagonal must be 0, and every row must add up to 1.",
+              "vi": "no_peeking([[4, 4]]) · Bạn in bảng tỷ lệ. Mọi ô phía trên đường chéo phải bằng 0, và mỗi hàng phải cộng lại bằng 1."
+            },
+            "goi": "no_peeking([[4, 4]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[4.0, 4.0]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "0 is not silence. Use minus infinity before softmax.|||Số 0 chưa phải là im lặng. Bạn dùng âm vô cực trước softmax."
+        },
+        {
+          "loi": "A word may listen to itself.|||Một từ được nghe chính nó."
+        },
+        {
+          "loi": "Block the later words, not the earlier ones.|||Bạn chặn các từ đứng sau, đừng chặn các từ đứng trước."
+        },
+        {
+          "loi": "Without a mask every word sees the ending.|||Không có mặt nạ thì từ nào cũng thấy phần kết."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Is this diary page happy or sad?",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A diary app guesses whether a page is happy (1) or sad (0). It puts this chapter together in one row: attention gathers the page into one list, a weighted sum turns the list into a score, the sigmoid makes a chance, and <code>p - y</code> says how to learn.</p>\n<p>Pages have different lengths, so short ones are filled up with empty words. The list <code>real</code> says which positions are real words. Empty positions must get the share 0: give them the score minus infinity before softmax.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>read_page(q, K, V, real, v, y)</code> in <code>main.py</code>.</li>\n  <li><code>q</code> is one question (list of d numbers). <code>K</code> (words × d) and <code>V</code> (words × m) belong to the words of the page. <code>real</code> is a list of bools, at least one is True. <code>v</code> has m numbers, <code>y</code> is 1 or 0.</li>\n  <li>shares = softmax of the scores (K @ q) / √d, with minus infinity at the empty positions. page = shares @ V, a list of m numbers.</li>\n  <li>s = page · v (dot product), p = 1 / (1 + e^(-s)). The loss is -log(p) for y = 1 and -log(1 - p) for y = 0. The slope of the loss for v is (p - y) × page.</li>\n  <li>Return <code>(shares, p, loss, slope)</code>: list, float, float, list. All scores s lie between -30 and 30. By hand: q = [0, 0] gives equal shares to the real words. With two of them and V = [[2, 0], [4, 2]] the page is [3, 1].</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import read_page; print(read_page([0, 0], [[1, 0], [0, 1], [5, 5]], [[2, 0], [4, 2], [9, 9]], [True, True, False], [1, 0], 1))\"</code>. You should see about <code>([0.5, 0.5, 0.0], 0.9525741268, 0.0485873516, [-0.1422776195, -0.0474258732])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một ứng dụng nhật ký đoán trang viết vui (1) hay buồn (0). Nó ghép cả chương vào một mạch: attention gom trang viết thành một danh sách, tổng có trọng số biến danh sách thành điểm, sigmoid đổi thành khả năng, và <code>p - y</code> cho biết phải học thế nào.</p>\n<p>Các trang dài ngắn khác nhau nên trang ngắn được độn thêm từ rỗng. Danh sách <code>real</code> cho biết vị trí nào là từ thật. Vị trí rỗng phải nhận tỷ lệ 0: bạn cho chúng điểm âm vô cực trước softmax.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>read_page(q, K, V, real, v, y)</code> trong <code>main.py</code>.</li>\n  <li><code>q</code> là một câu hỏi (danh sách d số). <code>K</code> (từ × d) và <code>V</code> (từ × m) thuộc về các từ trên trang. <code>real</code> là danh sách bool, có ít nhất một True. <code>v</code> có m số, <code>y</code> là 1 hoặc 0.</li>\n  <li>shares = softmax của các điểm (K @ q) / √d, đặt âm vô cực ở vị trí rỗng. page = shares @ V, một danh sách m số.</li>\n  <li>s = page · v (tích vô hướng), p = 1 / (1 + e^(-s)). Mất mát là -log(p) khi y = 1 và -log(1 - p) khi y = 0. Độ dốc của mất mát theo v là (p - y) × page.</li>\n  <li>Bạn trả <code>(shares, p, loss, slope)</code>: danh sách, số thực, số thực, danh sách. Mọi điểm s nằm giữa -30 và 30. Tính tay: q = [0, 0] cho các từ thật tỷ lệ bằng nhau. Có hai từ thật và V = [[2, 0], [4, 2]] thì page là [3, 1].</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import read_page; print(read_page([0, 0], [[1, 0], [0, 1], [5, 5]], [[2, 0], [4, 2], [9, 9]], [True, True, False], [1, 0], 1))\"</code>. Màn hình phải hiện xấp xỉ <code>([0.5, 0.5, 0.0], 0.9525741268, 0.0485873516, [-0.1422776195, -0.0474258732])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_page([0, 0], [[1, 0], [0, 1], [5, 5]], [[2, 0], [4, 2], [9, 9]], [True, True, False], [1, 0], 1)",
+          "output": "≈ ([0.5, 0.5, 0.0], 0.9525741268, 0.0485873516, [-0.1422776195, -0.0474258732])",
+          "explanation": null
+        },
+        {
+          "input": "read_page([1, 0], [[0, 1], [2, 0], [1, 1]], [[1, 0], [0, 1], [1, 1]], [True, True, True], [1, -1], 0)",
+          "output": "≈ ([0.140029245, 0.5759753452, 0.2839954097], 0.3927073552, 0.4987444875, [0.1665176007, 0.3377168408])",
+          "explanation": null
+        },
+        {
+          "input": "read_page([3, 1, 0, 0], [[1, 0, 0, 0], [0, 1, 0, 0]], [[2], [-2]], [False, True], [1], 1)",
+          "output": "≈ ([0.0, 1.0], 0.119202922, 2.126928011, [1.761594156])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Work through the first test by hand: shares [0.5, 0.5, 0], page [3, 1], s = 3.|||Bạn làm tay ca đầu: shares [0,5; 0,5; 0], page [3, 1], s = 3.",
+        "Check the shares first. If they are right, the rest is the logistic regression of lesson 10.2.|||Bạn kiểm shares trước. Nếu chúng đúng thì phần còn lại là hồi quy logistic của bài 10.2."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_page(q, K, V, real, v, y):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_page(q, K, V, real, v, y):\n    import numpy as np\n    q, K, V, v = (np.array(a, dtype=float) for a in (q, K, V, v))\n    scores = K @ q / np.sqrt(len(q))\n    scores = np.where(np.array(real, dtype=bool), scores, -np.inf)\n    shares = np.exp(scores - scores.max())\n    shares /= shares.sum()\n    page = shares @ V\n    s = page @ v\n    p = 1 / (1 + np.exp(-s))\n    loss = -np.log(p if y == 1 else 1 - p)\n    return shares.tolist(), float(p), float(loss), ((p - y) * page).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Nothing here is new: a dot product, a softmax, a weighted average, a sigmoid, p - y. Large models consist of the same few parts, repeated many times and with more numbers.</p>\n<p>Where this lives in a real model: text classifiers pool words in this way before the last layer. Some libraries use True for \"allowed\" and others for \"blocked\", so read the documentation of the mask twice.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở đây không có gì mới: tích vô hướng, softmax, trung bình có trọng số, sigmoid, p - y. Mô hình lớn cũng gồm đúng vài mảnh này, lặp lại nhiều lần và nhiều con số hơn.</p>\n<p>Trong một mô hình thật: bộ phân loại văn bản gom các từ theo cách này trước tầng cuối. Có thư viện dùng True cho \"được phép\", có thư viện dùng True cho \"bị chặn\", nên bạn hãy đọc kỹ tài liệu về mặt nạ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_page([0, 0], [[1, 0], [0, 1], [5, 5]], [[2, 0], [4, 2], [9, 9]], [True, True, False], [1, 0], 1) · The third position is empty. Its large numbers must not leak in.",
+              "vi": "read_page([0, 0], [[1, 0], [0, 1], [5, 5]], [[2, 0], [4, 2], [9, 9]], [True, True, False], [1, 0], 1) · Vị trí thứ ba rỗng. Các số lớn ở đó không được lọt vào."
+            },
+            "goi": "read_page([0, 0], [[1, 0], [0, 1], [5, 5]], [[2, 0], [4, 2], [9, 9]], [True, True, False], [1, 0], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.5, 0.5, 0.0], 0.9525741268224334, 0.04858735157374191, [-0.1422776195326999, -0.047425873177566635])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_page([1, 0], [[0, 1], [2, 0], [1, 1]], [[1, 0], [0, 1], [1, 1]], [True, True, True], [1, -1], 0) · Work through the first test by hand: shares [0.5, 0.5, 0], page [3, 1], s = 3.",
+              "vi": "read_page([1, 0], [[0, 1], [2, 0], [1, 1]], [[1, 0], [0, 1], [1, 1]], [True, True, True], [1, -1], 0) · Bạn làm tay ca đầu: shares [0,5; 0,5; 0], page [3, 1], s = 3."
+            },
+            "goi": "read_page([1, 0], [[0, 1], [2, 0], [1, 1]], [[1, 0], [0, 1], [1, 1]], [True, True, True], [1, -1], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.14002924504337802, 0.575975345215362, 0.28399540974126003], 0.39270735522815914, 0.49874448751068445, [0.1665176007320084, 0.33771684075257835])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_page([3, 1, 0, 0], [[1, 0, 0, 0], [0, 1, 0, 0]], [[2], [-2]], [False, True], [1], 1) · Here d = 4, and only one real word is left.",
+              "vi": "read_page([3, 1, 0, 0], [[1, 0, 0, 0], [0, 1, 0, 0]], [[2], [-2]], [False, True], [1], 1) · Ở đây d = 4 và chỉ còn một từ thật."
+            },
+            "goi": "read_page([3, 1, 0, 0], [[1, 0, 0, 0], [0, 1, 0, 0]], [[2], [-2]], [False, True], [1], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0, 1.0], 0.11920292202211755, 2.1269280110429727, [1.7615941559557649])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Empty positions must be silenced before softmax.|||Vị trí rỗng phải bị chặn trước softmax."
+        },
+        {
+          "loi": "True means real word: keep it.|||True nghĩa là từ thật: phải giữ lại."
+        },
+        {
+          "loi": "The slope is (p - y) × page, so the label takes part.|||Độ dốc là (p - y) × page, nên nhãn có góp mặt."
+        },
+        {
+          "loi": "Divide by the root of d.|||Bạn chia cho căn của d."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

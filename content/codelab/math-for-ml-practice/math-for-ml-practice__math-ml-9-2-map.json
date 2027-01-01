@@ -1,0 +1,374 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-9-2-map",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-9-2-map"
+  },
+  "exercises": [
+    {
+      "title": "Three sunny days in a new town",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You move to a new town. The sun shines on your first 3 days. Is the chance of sun now 100 %? Counting says 3 of 3. Common sense says: too early.</p>\n<p>MAP adds common sense as invented days: with a = 2 and b = 2 you act as if you had already seen one sunny and one grey day. The formula is (sunny + a - 1) / (days + a + b - 2).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>careful(3, 3)</code>, <code>careful(0, 2)</code>, <code>careful(98, 98)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn dọn tới một thị trấn mới. Ba ngày đầu trời đều nắng. Vậy khả năng nắng là 100 % ư? Đếm thì ra 3 trên 3. Lẽ thường thì bảo: còn sớm quá.</p>\n<p>MAP thêm lẽ thường vào dưới dạng những ngày tưởng tượng: với a = 2 và b = 2, bạn làm như mình đã thấy trước một ngày nắng và một ngày âm u. Công thức là (số ngày nắng + a - 1) / (số ngày + a + b - 2).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>careful(3, 3)</code>, <code>careful(0, 2)</code>, <code>careful(98, 98)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "With a = b = 2 the formula is (sunny + 1) / (days + 2).|||Với a = b = 2, công thức thành (số ngày nắng + 1) / (số ngày + 2).",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def careful(sunny, days, a=2, b=2):\n    return (sunny + a - 1) / (days + a + b - 2)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def careful(sunny, days, a=2, b=2):\n    return (sunny + a - 1) / (days + a + b - 2)\n\ndef predict():\n    return (0.8, 0.25, 0.99)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After 3 days the invented days still count a lot and pull 1.0 down to 0.8. After 98 days they hardly matter. The more you see, the less your first opinion counts.</p>\n<p>Where this lives in a real model: shops smooth the ratings of new products like this, so that a single five-star review does not jump to first place.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau 3 ngày, những ngày tưởng tượng còn nặng ký và kéo 1,0 xuống 0,8. Sau 98 ngày thì chúng gần như không đáng kể. Thấy càng nhiều, ý kiến ban đầu càng nhẹ đi.</p>\n<p>Trong một mô hình thật: các trang bán hàng làm trơn điểm của sản phẩm mới theo cách này, để một lượt đánh giá năm sao không nhảy ngay lên hạng nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · careful(3, 3) · With a = b = 2 the formula is (sunny + 1) / (days + 2).",
+              "vi": "predict()[0] · careful(3, 3) · Với a = b = 2, công thức thành (số ngày nắng + 1) / (số ngày + 2)."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.8"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · careful(0, 2) · With a = b = 2 the formula is (sunny + 1) / (days + 2).",
+              "vi": "predict()[1] · careful(0, 2) · Với a = b = 2, công thức thành (số ngày nắng + 1) / (số ngày + 2)."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · careful(98, 98) · With a = b = 2 the formula is (sunny + 1) / (days + 2).",
+              "vi": "predict()[2] · careful(98, 98) · Với a = b = 2, công thức thành (số ngày nắng + 1) / (số ngày + 2)."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.99"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.8, 0.25, 0.99)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "(3 + 1) / (3 + 2)."
+        },
+        {
+          "loi": "Even without any sunny day the answer is not 0: (0 + 1) / (2 + 2).|||Chưa có ngày nắng nào thì đáp số cũng không bằng 0: (0 + 1) / (2 + 2)."
+        },
+        {
+          "loi": "(98 + 1) / (98 + 2)."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two strict accountants",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Several departments ask for a budget. Two accountants think that less is better, but each has a different style.</p>\n<p>Ridge divides every wish by the same number: wish / (1 + s). Everybody shrinks in proportion, nobody ever gets exactly 0.</p>\n<p>Lasso takes the same amount s away from everybody, towards 0. Whoever wished for less than s gets nothing. This is called soft thresholding: small wishes become exactly 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>two_accountants(wishes, s)</code> in <code>main.py</code>.</li>\n  <li><code>wishes</code> is a list of numbers; negative numbers mean giving money back. <code>s</code> is the strictness, 0 or more.</li>\n  <li>Ridge: wish / (1 + s). Lasso: if the size of the wish (without its sign) is at most s, the result is 0; otherwise move the wish by s towards 0 and keep its sign.</li>\n  <li>Return <code>(ridge, lasso, zeros)</code>: two lists of floats, and the number of results of lasso that are 0 (int).</li>\n  <li>By hand with s = 1: the wish 3 becomes 1.5 (ridge) and 2 (lasso). The wish -4 becomes -2 and -3. The wish 0.5 becomes 0.25 and 0.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import two_accountants; print(two_accountants([3, -4, 0.5], 1))\"</code>. You should see <code>([1.5, -2.0, 0.25], [2.0, -3.0, 0.0], 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Vài phòng ban xin ngân sách. Hai kế toán đều nghĩ càng ít càng tốt, nhưng mỗi người một kiểu.</p>\n<p>Ridge chia mọi mong muốn cho cùng một số: mong muốn / (1 + s). Ai cũng co lại theo tỷ lệ, không ai về đúng 0.</p>\n<p>Lasso bớt của mỗi người cùng một khoản s, về phía 0. Ai xin ít hơn s thì chẳng được gì. Cách này gọi là soft thresholding: mong muốn nhỏ trở thành đúng 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>two_accountants(wishes, s)</code> trong <code>main.py</code>.</li>\n  <li><code>wishes</code> là danh sách số; số âm nghĩa là trả lại tiền. <code>s</code> là độ khó tính, từ 0 trở lên.</li>\n  <li>Ridge: mong muốn / (1 + s). Lasso: nếu độ lớn của mong muốn (bỏ dấu) không quá s thì kết quả là 0; nếu lớn hơn thì dời mong muốn một đoạn s về phía 0 và giữ nguyên dấu.</li>\n  <li>Bạn trả <code>(ridge, lasso, zeros)</code>: hai danh sách số thực và số kết quả bằng 0 của lasso (số nguyên).</li>\n  <li>Tính tay với s = 1: mong muốn 3 thành 1,5 (ridge) và 2 (lasso). Mong muốn -4 thành -2 và -3. Mong muốn 0,5 thành 0,25 và 0.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import two_accountants; print(two_accountants([3, -4, 0.5], 1))\"</code>. Màn hình phải hiện <code>([1.5, -2.0, 0.25], [2.0, -3.0, 0.0], 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "two_accountants([3, -4, 0.5], 1)",
+          "output": "([1.5, -2.0, 0.25], [2.0, -3.0, 0.0], 1)",
+          "explanation": null
+        },
+        {
+          "input": "two_accountants([8, 2, -1, -6], 3)",
+          "output": "([2.0, 0.5, -0.25, -1.5], [5.0, 0.0, 0.0, -3.0], 2)",
+          "explanation": null
+        },
+        {
+          "input": "two_accountants([2, -5], 0)",
+          "output": "([2.0, -5.0], [2.0, -5.0], 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Handle the three cases of lasso one by one: small, positive, negative.|||Bạn xử lý lần lượt ba trường hợp của lasso: nhỏ, dương, âm.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def two_accountants(wishes, s):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def two_accountants(wishes, s):\n    ridge = [w / (1 + s) for w in wishes]\n    lasso = []\n    for w in wishes:\n        if abs(w) <= s:\n            lasso.append(0.0)\n        elif w > 0:\n            lasso.append(float(w - s))\n        else:\n            lasso.append(float(w + s))\n    return ridge, lasso, lasso.count(0.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Behind both stands an opinion about the weights before seeing data. Ridge believes in a bell around 0, lasso in a sharp peak at 0. The peak is why lasso produces real zeros.</p>\n<p>Where this lives in a real model: use lasso when you suspect that many columns are useless and want them gone. Use ridge when every column may help a little.</p>",
+      "solutionExplanationHtmlVi": "<p>Đằng sau mỗi cách là một ý kiến về trọng số trước khi thấy dữ liệu. Ridge tin vào một đường chuông quanh 0, lasso tin vào một đỉnh nhọn tại 0. Chính đỉnh nhọn đó làm lasso sinh ra những số 0 thật sự.</p>\n<p>Trong một mô hình thật: bạn dùng lasso khi nghi nhiều cột vô ích và muốn loại hẳn chúng. Dùng ridge khi cột nào cũng có thể góp một chút.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_accountants([3, -4, 0.5], 1) · Handle the three cases of lasso one by one: small, positive, negative.",
+              "vi": "two_accountants([3, -4, 0.5], 1) · Bạn xử lý lần lượt ba trường hợp của lasso: nhỏ, dương, âm."
+            },
+            "goi": "two_accountants([3, -4, 0.5], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.5, -2.0, 0.25], [2.0, -3.0, 0.0], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_accountants([8, 2, -1, -6], 3) · Lasso drops the two small ones completely. Ridge keeps all four.",
+              "vi": "two_accountants([8, 2, -1, -6], 3) · Lasso bỏ hẳn hai số nhỏ. Ridge giữ lại cả bốn."
+            },
+            "goi": "two_accountants([8, 2, -1, -6], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.0, 0.5, -0.25, -1.5], [5.0, 0.0, 0.0, -3.0], 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_accountants([2, -5], 0) · With strictness 0 nothing changes.",
+              "vi": "two_accountants([2, -5], 0) · Độ khó tính bằng 0 thì không có gì thay đổi."
+            },
+            "goi": "two_accountants([2, -5], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.0, -5.0], [2.0, -5.0], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_accountants([2, -2], 2) · Handle the three cases of lasso one by one: small, positive, negative.",
+              "vi": "two_accountants([2, -2], 2) · Bạn xử lý lần lượt ba trường hợp của lasso: nhỏ, dương, âm."
+            },
+            "goi": "two_accountants([2, -2], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.6666666666666666, -0.6666666666666666], [0.0, 0.0], 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_accountants([], 5) · Handle the three cases of lasso one by one: small, positive, negative.",
+              "vi": "two_accountants([], 5) · Bạn xử lý lần lượt ba trường hợp của lasso: nhỏ, dương, âm."
+            },
+            "goi": "two_accountants([], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A negative wish moves up towards 0.|||Mong muốn âm thì dời lên về phía 0."
+        },
+        {
+          "loi": "Lasso never changes the sign. Small wishes end at 0.|||Lasso không bao giờ đổi dấu. Mong muốn nhỏ dừng ở 0."
+        },
+        {
+          "loi": "Ridge divides by 1 + s, it does not subtract.|||Ridge chia cho 1 + s chứ không trừ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which ghost tour is the best?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>An old town offers several ghost tours. After the tour people vote with thumbs up or down. A tour with 2 votes, both up, has 100 %. A tour with 200 votes has 95 %. Which one would you put first?</p>\n<p>Give every tour the same invented votes before you compare: a - 1 thumbs up and b - 1 thumbs down. The fair score is (up + a - 1) / (votes + a + b - 2).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rank_tours(tours, a, b)</code> in <code>main.py</code>.</li>\n  <li><code>tours</code> is a dict name → (up, votes) with 0 ≤ up ≤ votes; a tour may have 0 votes. <code>a</code> and <code>b</code> are whole numbers of at least 2.</li>\n  <li>Return <code>(ranking, scores)</code>. <code>scores</code> is a dict name → fair score (float), in the order of <code>tours</code>. <code>ranking</code> is the list of names from the highest to the lowest fair score.</li>\n  <li>On equal scores the tour with more votes comes first. If this is equal too, keep the order of <code>tours</code>.</li>\n  <li>By hand with a = b = 2: 2 of 2 gives 3/4 = 0.75. 8 of 8 gives 9/10 = 0.9. No votes at all give 1/2.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rank_tours; print(rank_tours({'crypt': (2, 2), 'tower': (8, 8), 'well': (0, 0)}, 2, 2))\"</code>. You should see <code>(['tower', 'crypt', 'well'], {'crypt': 0.75, 'tower': 0.9, 'well': 0.5})</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một phố cổ có vài chuyến đi xem ma. Đi xong, khách bỏ phiếu khen hoặc chê. Một chuyến có 2 phiếu, cả hai đều khen, được 100 %. Một chuyến có 200 phiếu, được 95 %. Bạn xếp chuyến nào lên đầu?</p>\n<p>Trước khi so, bạn tặng mỗi chuyến số phiếu tưởng tượng như nhau: a - 1 phiếu khen và b - 1 phiếu chê. Điểm công bằng là (khen + a - 1) / (số phiếu + a + b - 2).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rank_tours(tours, a, b)</code> trong <code>main.py</code>.</li>\n  <li><code>tours</code> là dict từ tên tới (khen, số phiếu), 0 ≤ khen ≤ số phiếu; có thể có chuyến 0 phiếu. <code>a</code> và <code>b</code> là số nguyên, ít nhất là 2.</li>\n  <li>Bạn trả <code>(ranking, scores)</code>. <code>scores</code> là dict từ tên tới điểm công bằng (số thực), theo thứ tự của <code>tours</code>. <code>ranking</code> là danh sách tên từ điểm cao nhất tới thấp nhất.</li>\n  <li>Điểm bằng nhau thì chuyến nhiều phiếu hơn đứng trước. Nếu số phiếu cũng bằng nhau thì giữ thứ tự trong <code>tours</code>.</li>\n  <li>Tính tay với a = b = 2: 2 trên 2 cho ra 3/4 = 0,75. 8 trên 8 cho ra 9/10 = 0,9. Không có phiếu nào thì ra 1/2.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rank_tours; print(rank_tours({'crypt': (2, 2), 'tower': (8, 8), 'well': (0, 0)}, 2, 2))\"</code>. Màn hình phải hiện <code>(['tower', 'crypt', 'well'], {'crypt': 0.75, 'tower': 0.9, 'well': 0.5})</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rank_tours({'crypt': (2, 2), 'tower': (8, 8), 'well': (0, 0)}, 2, 2)",
+          "output": "(['tower', 'crypt', 'well'], {'crypt': 0.75, 'tower': 0.9, 'well': 0.5})",
+          "explanation": null
+        },
+        {
+          "input": "rank_tours({'new': (2, 2), 'classic': (190, 200)}, 6, 6)",
+          "output": "≈ (['classic', 'new'], {'new': 0.5833333333, 'classic': 0.9285714286})",
+          "explanation": null
+        },
+        {
+          "input": "rank_tours({'small': (1, 2), 'large': (49, 98), 'empty': (0, 0)}, 2, 2)",
+          "output": "(['large', 'small', 'empty'], {'small': 0.5, 'large': 0.5, 'empty': 0.5})",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute all scores first. Then sort with a key made of two parts.|||Bạn tính hết điểm trước, rồi sắp xếp bằng khoá gồm hai phần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rank_tours(tours, a, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rank_tours(tours, a, b):\n    scores = {name: (up + a - 1) / (votes + a + b - 2) for name, (up, votes) in tours.items()}\n    ranking = sorted(tours, key=lambda name: (-scores[name], -tours[name][1]))\n    return ranking, scores\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Larger a and b mean a stronger first opinion: with a = b = 6 the new tour starts at 0.5 and needs many votes to climb. This score is the most likely chance (the mode). The average belief is (up + a) / (votes + a + b), a slightly different number.</p>\n<p>Where this lives in a real model: adding a weight penalty to a loss is the same act for a neural network: an opinion that weights are small, which many rows of data can overrule.</p>",
+      "solutionExplanationHtmlVi": "<p>a và b lớn hơn nghĩa là ý kiến ban đầu mạnh hơn: với a = b = 6, chuyến mới xuất phát từ 0,5 và cần nhiều phiếu mới leo lên được. Điểm này là khả năng dễ xảy ra nhất (mode). Niềm tin trung bình lại là (khen + a) / (số phiếu + a + b), một con số hơi khác.</p>\n<p>Trong một mô hình thật: thêm khoản phạt trọng số vào mất mát là cùng một việc đối với mạng nơ-ron: một ý kiến rằng trọng số nên nhỏ, và nhiều hàng dữ liệu có thể lấn át ý kiến đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rank_tours({'crypt': (2, 2), 'tower': (8, 8), 'well': (0, 0)}, 2, 2) · Compute all scores first. Then sort with a key made of two parts.",
+              "vi": "rank_tours({'crypt': (2, 2), 'tower': (8, 8), 'well': (0, 0)}, 2, 2) · Bạn tính hết điểm trước, rồi sắp xếp bằng khoá gồm hai phần."
+            },
+            "goi": "rank_tours({'crypt': (2, 2), 'tower': (8, 8), 'well': (0, 0)}, 2, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['tower', 'crypt', 'well'], {'crypt': 0.75, 'tower': 0.9, 'well': 0.5})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rank_tours({'new': (2, 2), 'classic': (190, 200)}, 6, 6) · Two happy guests cannot beat two hundred votes.",
+              "vi": "rank_tours({'new': (2, 2), 'classic': (190, 200)}, 6, 6) · Hai vị khách vui vẻ không thắng nổi hai trăm phiếu."
+            },
+            "goi": "rank_tours({'new': (2, 2), 'classic': (190, 200)}, 6, 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['classic', 'new'], {'new': 0.5833333333333334, 'classic': 0.9285714285714286})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rank_tours({'small': (1, 2), 'large': (49, 98), 'empty': (0, 0)}, 2, 2) · Three equal scores. The tour with more votes goes first.",
+              "vi": "rank_tours({'small': (1, 2), 'large': (49, 98), 'empty': (0, 0)}, 2, 2) · Ba điểm bằng nhau. Chuyến nhiều phiếu hơn đứng trước."
+            },
+            "goi": "rank_tours({'small': (1, 2), 'large': (49, 98), 'empty': (0, 0)}, 2, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['large', 'small', 'empty'], {'small': 0.5, 'large': 0.5, 'empty': 0.5})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rank_tours({'x': (0, 3), 'y': (3, 3), 'z': (0, 3)}, 3, 2) · Compute all scores first. Then sort with a key made of two parts.",
+              "vi": "rank_tours({'x': (0, 3), 'y': (3, 3), 'z': (0, 3)}, 3, 2) · Bạn tính hết điểm trước, rồi sắp xếp bằng khoá gồm hai phần."
+            },
+            "goi": "rank_tours({'x': (0, 3), 'y': (3, 3), 'z': (0, 3)}, 3, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['y', 'x', 'z'], {'x': 0.3333333333333333, 'y': 0.8333333333333334, 'z': 0.3333333333333333})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rank_tours({}, 2, 2) · Compute all scores first. Then sort with a key made of two parts.",
+              "vi": "rank_tours({}, 2, 2) · Bạn tính hết điểm trước, rồi sắp xếp bằng khoá gồm hai phần."
+            },
+            "goi": "rank_tours({}, 2, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], {})"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Plain shares let two votes win. Add the invented votes.|||Tỷ lệ thô để hai phiếu thắng. Bạn cộng thêm phiếu tưởng tượng."
+        },
+        {
+          "loi": "a belongs to the thumbs up, and both a and b count below.|||a thuộc về phiếu khen, còn ở mẫu số thì tính cả a lẫn b."
+        },
+        {
+          "loi": "On a tie the tour with more votes comes first.|||Bằng điểm thì chuyến nhiều phiếu hơn đứng trước."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

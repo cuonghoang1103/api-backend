@@ -1,0 +1,390 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-13-1-bai-toan",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-13-1-bai-toan"
+  },
+  "exercises": [
+    {
+      "title": "The night guard who always says \"all quiet\"",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A museum has a night guard who writes \"all quiet\" every single night without looking. In 100 nights a window stood open 3 times. The guard was right in 97 of 100 nights and proudly shows his 97 %.</p>\n<p>Before you build a model for rare events, always compute what this guard would reach. Anything that is not better than him is worthless, however high the percentage sounds.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>right / 100</code>, <code>caught</code>, <code>sum(report) == 0</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảo tàng nọ có bác gác đêm đêm nào cũng ghi \"yên ổn\" mà chẳng đi xem. Trong 100 đêm, có 3 đêm cửa sổ bị mở. Bác đúng 97 trên 100 đêm và tự hào khoe con số 97 %.</p>\n<p>Trước khi làm mô hình cho chuyện hiếm, bạn hãy luôn tính xem bác gác đêm này đạt bao nhiêu. Thứ gì không hơn được bác thì vô giá trị, dù phần trăm nghe cao tới đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>right / 100</code>, <code>caught</code>, <code>sum(report) == 0</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Go through the two kinds of nights one after the other.|||Bạn xét lần lượt hai loại đêm.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "open_window = [0] * 97 + [1] * 3\nreport = [0] * 100\n\nright = sum(t == r for t, r in zip(open_window, report))\ncaught = sum(t == 1 and r == 1 for t, r in zip(open_window, report))\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "open_window = [0] * 97 + [1] * 3\nreport = [0] * 100\n\nright = sum(t == r for t, r in zip(open_window, report))\ncaught = sum(t == 1 and r == 1 for t, r in zip(open_window, report))\n\ndef predict():\n    return (0.97, 0, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>High accuracy, zero use. For rare events ask two other questions: how many of the real cases were caught (recall), and how many of the alarms were justified (precision)?</p>\n<p>Where this lives in a real model: fraud, faults and rare illnesses all look like this. The first line of every report should be the result of the simplest possible rule.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ chính xác cao mà ích lợi bằng 0. Với chuyện hiếm, bạn hỏi hai câu khác: bắt được bao nhiêu ca thật (recall), và bao nhiêu báo động là có lý do (precision)?</p>\n<p>Trong một mô hình thật: gian lận, hỏng hóc và bệnh hiếm đều có dạng này. Dòng đầu của mọi báo cáo nên là kết quả của quy tắc đơn giản nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · right / 100 · Go through the two kinds of nights one after the other.",
+              "vi": "predict()[0] · right / 100 · Bạn xét lần lượt hai loại đêm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.97"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · caught · Go through the two kinds of nights one after the other.",
+              "vi": "predict()[1] · caught · Bạn xét lần lượt hai loại đêm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(report) == 0 · Go through the two kinds of nights one after the other.",
+              "vi": "predict()[2] · sum(report) == 0 · Bạn xét lần lượt hai loại đêm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.97, 0, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "97 quiet nights were reported correctly.|||97 đêm yên ổn được ghi đúng."
+        },
+        {
+          "loi": "He never reported anything, so he caught nothing.|||Bác chưa báo gì bao giờ nên chẳng phát hiện được gì."
+        },
+        {
+          "loi": "No alarm at all. The share of correct alarms would be 0 / 0, which has no value.|||Không có báo động nào. Tỷ lệ báo động đúng sẽ là 0 / 0, tức không có giá trị."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The wine cellar diary",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A thermometer in a wine cellar writes one line per hour. You want to learn from the old lines, choose settings on newer ones and test on the newest. If you shuffled the lines, the model would learn from tomorrow to predict yesterday.</p>\n<p>So cut by time. The hour of the cut itself always belongs to the later part. That way no line is used twice and none is forgotten. And check the diary: sometimes the thermometer slept, and hours are missing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cut_by_time(lines, cut1, cut2)</code> in <code>main.py</code>.</li>\n  <li><code>lines</code> is a list of pairs <code>(hour, value)</code>, sorted by hour, perhaps empty. The hours are different whole numbers.</li>\n  <li><code>learn</code>: the values with hour &lt; <code>cut1</code>. <code>choose</code>: the values with <code>cut1</code> ≤ hour &lt; <code>cut2</code>. <code>test</code>: the values with hour ≥ <code>cut2</code>. cut1 &lt; cut2 always holds.</li>\n  <li><code>missing</code>: how many whole hours are missing between the first and the last line. Between the hours 4 and 7, for example, 2 hours are missing. An empty diary misses 0.</li>\n  <li>Return <code>(learn, choose, test, missing)</code>: three lists in the old order and an int.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cut_by_time; print(cut_by_time([(0, 12), (1, 13), (2, 12), (3, 14), (4, 15)], 2, 4))\"</code>. You should see <code>([12, 13], [12, 14], [15], 0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhiệt kế trong hầm rượu ghi mỗi giờ một dòng. Bạn muốn học từ những dòng cũ, chọn thiết lập trên những dòng mới hơn và kiểm tra trên những dòng mới nhất. Nếu xáo trộn các dòng, mô hình sẽ học từ ngày mai để đoán hôm qua.</p>\n<p>Vì vậy hãy cắt theo thời gian. Giờ nằm đúng chỗ cắt luôn thuộc về phần sau. Như thế không dòng nào bị dùng hai lần và cũng không dòng nào bị bỏ quên. Và nhớ soát nhật ký: đôi khi nhiệt kế ngủ quên, vài giờ bị thiếu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cut_by_time(lines, cut1, cut2)</code> trong <code>main.py</code>.</li>\n  <li><code>lines</code> là danh sách các cặp <code>(hour, value)</code>, đã xếp theo giờ, có thể rỗng. Các giờ là số nguyên khác nhau.</li>\n  <li><code>learn</code>: các giá trị có hour &lt; <code>cut1</code>. <code>choose</code>: các giá trị có <code>cut1</code> ≤ hour &lt; <code>cut2</code>. <code>test</code>: các giá trị có hour ≥ <code>cut2</code>. Luôn có cut1 &lt; cut2.</li>\n  <li><code>missing</code>: số giờ bị thiếu giữa dòng đầu và dòng cuối. Ví dụ giữa giờ 4 và giờ 7 thiếu 2 giờ. Nhật ký rỗng thì thiếu 0.</li>\n  <li>Bạn trả <code>(learn, choose, test, missing)</code>: ba danh sách giữ thứ tự cũ và một số nguyên.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cut_by_time; print(cut_by_time([(0, 12), (1, 13), (2, 12), (3, 14), (4, 15)], 2, 4))\"</code>. Màn hình phải hiện <code>([12, 13], [12, 14], [15], 0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cut_by_time([(0, 12), (1, 13), (2, 12), (3, 14), (4, 15)], 2, 4)",
+          "output": "([12, 13], [12, 14], [15], 0)",
+          "explanation": null
+        },
+        {
+          "input": "cut_by_time([(4, 11), (7, 10), (8, 12), (12, 9)], 7, 10)",
+          "output": "([11], [10, 12], [9], 5)",
+          "explanation": null
+        },
+        {
+          "input": "cut_by_time([(3, 8), (5, 9)], 10, 20)",
+          "output": "([8, 9], [], [], 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Three conditions, and every hour satisfies exactly one of them.|||Ba điều kiện, và mỗi giờ thoả đúng một điều kiện.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cut_by_time(lines, cut1, cut2):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cut_by_time(lines, cut1, cut2):\n    learn = [v for h, v in lines if h < cut1]\n    choose = [v for h, v in lines if cut1 <= h < cut2]\n    test = [v for h, v in lines if h >= cut2]\n    missing = lines[-1][0] - lines[0][0] + 1 - len(lines) if lines else 0\n    return learn, choose, test, missing\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The half-open ranges \"from here on, up to but not including there\" fit together without gaps and overlaps. Python uses the same idea in <code>range</code> and in slices.</p>\n<p>Where this lives in a real model: averages and spreads for standardising must also come from the learning part only. Otherwise the future sneaks in through the back door.</p>",
+      "solutionExplanationHtmlVi": "<p>Các khoảng nửa mở kiểu \"từ đây trở đi, tới trước chỗ kia\" ghép khít nhau, không hở và không chồng. Python dùng đúng ý này trong <code>range</code> và khi cắt danh sách.</p>\n<p>Trong một mô hình thật: trung bình và độ trải để chuẩn hoá cũng chỉ được lấy từ phần học. Nếu không, tương lai sẽ lẻn vào bằng cửa sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut_by_time([(0, 12), (1, 13), (2, 12), (3, 14), (4, 15)], 2, 4) · The hours 2 and 4 are the cuts. They belong to the later part.",
+              "vi": "cut_by_time([(0, 12), (1, 13), (2, 12), (3, 14), (4, 15)], 2, 4) · Giờ 2 và 4 là chỗ cắt. Chúng thuộc về phần sau."
+            },
+            "goi": "cut_by_time([(0, 12), (1, 13), (2, 12), (3, 14), (4, 15)], 2, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "([12, 13], [12, 14], [15], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut_by_time([(4, 11), (7, 10), (8, 12), (12, 9)], 7, 10) · Missing are 5, 6, 9, 10 and 11.",
+              "vi": "cut_by_time([(4, 11), (7, 10), (8, 12), (12, 9)], 7, 10) · Thiếu các giờ 5, 6, 9, 10 và 11."
+            },
+            "goi": "cut_by_time([(4, 11), (7, 10), (8, 12), (12, 9)], 7, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "([11], [10, 12], [9], 5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut_by_time([(3, 8), (5, 9)], 10, 20) · Three conditions, and every hour satisfies exactly one of them.",
+              "vi": "cut_by_time([(3, 8), (5, 9)], 10, 20) · Ba điều kiện, và mỗi giờ thoả đúng một điều kiện."
+            },
+            "goi": "cut_by_time([(3, 8), (5, 9)], 10, 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "([8, 9], [], [], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut_by_time([], 1, 2) · Three conditions, and every hour satisfies exactly one of them.",
+              "vi": "cut_by_time([], 1, 2) · Ba điều kiện, và mỗi giờ thoả đúng một điều kiện."
+            },
+            "goi": "cut_by_time([], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], [], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut_by_time([(6, 7)], 2, 6) · Three conditions, and every hour satisfies exactly one of them.",
+              "vi": "cut_by_time([(6, 7)], 2, 6) · Ba điều kiện, và mỗi giờ thoả đúng một điều kiện."
+            },
+            "goi": "cut_by_time([(6, 7)], 2, 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], [7], 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The hour of the cut belongs to the later part.|||Giờ đúng chỗ cắt thuộc về phần sau."
+        },
+        {
+          "loi": "No line may fall between two parts.|||Không dòng nào được rơi vào giữa hai phần."
+        },
+        {
+          "loi": "Count hours, not lines: 4 and 7 lie three hours apart, but two are missing.|||Bạn đếm giờ, đừng đếm dòng: 4 và 7 cách nhau ba giờ nhưng thiếu hai."
+        },
+        {
+          "loi": "Cut by the hour in the line, not by its position.|||Bạn cắt theo giờ ghi trong dòng, đừng cắt theo vị trí."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How late does the baby monitor call?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A baby monitor listens minute by minute. When the baby wakes up, it cries for several minutes in a row. Such a run of crying minutes is called an episode. For the parents it matters little how many of these minutes were noticed. What matters: was the episode noticed at all, and how late?</p>\n<p>So besides the usual shares you measure the delay of every episode.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>monitor_report(crying, alarm)</code> in <code>main.py</code>.</li>\n  <li><code>crying</code> and <code>alarm</code> are lists of 0 and 1 of the same length, one entry per minute, perhaps empty.</li>\n  <li><code>precision</code> = minutes with crying and alarm / all alarm minutes. <code>recall</code> = minutes with crying and alarm / all crying minutes. If the denominator is 0, the value is <code>None</code>.</li>\n  <li><code>delays</code> has one entry per episode, in order: minutes from the start of the episode to the first alarm inside this episode (0 = at once), or <code>None</code> if no alarm came during the episode. Alarms outside an episode do not count here.</li>\n  <li>Return <code>(precision, recall, delays)</code>. By hand: crying [0, 1, 1, 1, 0], alarm [0, 0, 1, 1, 1]: both shares are 2/3, and the delay is 1 minute.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import monitor_report; print(monitor_report([0, 1, 1, 1, 0], [0, 0, 1, 1, 1]))\"</code>. You should see about <code>(0.6666666667, 0.6666666667, [1])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy canh em bé nghe từng phút một. Khi thức giấc, em bé khóc liền vài phút. Một chuỗi phút khóc liên tiếp như vậy gọi là một đợt. Với bố mẹ, có bao nhiêu phút trong đó được phát hiện không quan trọng lắm. Điều quan trọng là: đợt khóc có được phát hiện không, và trễ bao lâu?</p>\n<p>Vậy ngoài các tỷ lệ thông thường, bạn đo thêm độ trễ của từng đợt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>monitor_report(crying, alarm)</code> trong <code>main.py</code>.</li>\n  <li><code>crying</code> và <code>alarm</code> là hai danh sách gồm 0 và 1, dài bằng nhau, mỗi phút một giá trị, có thể rỗng.</li>\n  <li><code>precision</code> = số phút vừa khóc vừa có báo động / tổng số phút báo động. <code>recall</code> = số phút vừa khóc vừa có báo động / tổng số phút khóc. Mẫu số bằng 0 thì giá trị là <code>None</code>.</li>\n  <li><code>delays</code> có mỗi đợt một phần tử, theo thứ tự: số phút từ đầu đợt tới báo động đầu tiên nằm trong đợt đó (0 = ngay lập tức), hoặc <code>None</code> nếu trong đợt không có báo động nào. Báo động ngoài đợt không tính ở đây.</li>\n  <li>Bạn trả <code>(precision, recall, delays)</code>. Tính tay: crying [0, 1, 1, 1, 0], alarm [0, 0, 1, 1, 1]: cả hai tỷ lệ là 2/3, độ trễ là 1 phút.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import monitor_report; print(monitor_report([0, 1, 1, 1, 0], [0, 0, 1, 1, 1]))\"</code>. Màn hình phải hiện xấp xỉ <code>(0.6666666667, 0.6666666667, [1])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "monitor_report([0, 1, 1, 1, 0], [0, 0, 1, 1, 1])",
+          "output": "≈ (0.6666666667, 0.6666666667, [1])",
+          "explanation": null
+        },
+        {
+          "input": "monitor_report([0, 0, 1, 1, 0, 0, 1, 0], [1, 0, 1, 0, 0, 0, 0, 0])",
+          "output": "≈ (0.5, 0.3333333333, [0, None])",
+          "explanation": null
+        },
+        {
+          "input": "monitor_report([1, 1, 0, 1], [0, 0, 0, 0])",
+          "output": "(None, 0.0, [None, None])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Find the start of each episode first and print it.|||Bạn tìm điểm bắt đầu của mỗi đợt trước rồi in ra.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def monitor_report(crying, alarm):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def monitor_report(crying, alarm):\n    both = sum(c and a for c, a in zip(crying, alarm))\n    precision = both / sum(alarm) if sum(alarm) else None\n    recall = both / sum(crying) if sum(crying) else None\n    delays = []\n    start = None\n    for t, (c, a) in enumerate(zip(crying, alarm)):\n        if not c:\n            start = None\n            continue\n        if start is None:\n            start = t\n            delays.append(None)\n        if a and delays[-1] is None:\n            delays[-1] = t - start\n    return precision, recall, delays\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the fifth test recall is only 0.25, and yet the parents were called, 3 minutes late. Whether 3 minutes are fine is no question for mathematics. The report only makes the question visible.</p>\n<p>Where this lives in a real model: monitoring systems count episodes, because ten alarms for the same fault are one problem for the person on duty, not ten.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ca thứ năm, recall chỉ có 0,25, vậy mà bố mẹ vẫn được gọi, trễ 3 phút. Trễ như vậy có chấp nhận được hay không, toán học không trả lời thay bạn. Báo cáo chỉ làm cho câu hỏi hiện ra.</p>\n<p>Trong một mô hình thật: hệ thống giám sát đếm theo đợt, vì mười báo động cho cùng một lỗi là một vấn đề với người trực, không phải mười.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "monitor_report([0, 1, 1, 1, 0], [0, 0, 1, 1, 1]) · Find the start of each episode first and print it.",
+              "vi": "monitor_report([0, 1, 1, 1, 0], [0, 0, 1, 1, 1]) · Bạn tìm điểm bắt đầu của mỗi đợt trước rồi in ra."
+            },
+            "goi": "monitor_report([0, 1, 1, 1, 0], [0, 0, 1, 1, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.6666666666666666, 0.6666666666666666, [1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "monitor_report([0, 0, 1, 1, 0, 0, 1, 0], [1, 0, 1, 0, 0, 0, 0, 0]) · The second episode was missed completely.",
+              "vi": "monitor_report([0, 0, 1, 1, 0, 0, 1, 0], [1, 0, 1, 0, 0, 0, 0, 0]) · Đợt thứ hai bị bỏ sót hoàn toàn."
+            },
+            "goi": "monitor_report([0, 0, 1, 1, 0, 0, 1, 0], [1, 0, 1, 0, 0, 0, 0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.3333333333333333, [0, None])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "monitor_report([1, 1, 0, 1], [0, 0, 0, 0]) · Without a single alarm, precision has no value. It is not 0.",
+              "vi": "monitor_report([1, 1, 0, 1], [0, 0, 0, 0]) · Không có báo động nào thì precision không có giá trị. Nó không phải là 0."
+            },
+            "goi": "monitor_report([1, 1, 0, 1], [0, 0, 0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0.0, [None, None])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "monitor_report([0, 0, 0], [0, 1, 0]) · Find the start of each episode first and print it.",
+              "vi": "monitor_report([0, 0, 0], [0, 1, 0]) · Bạn tìm điểm bắt đầu của mỗi đợt trước rồi in ra."
+            },
+            "goi": "monitor_report([0, 0, 0], [0, 1, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, None, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "monitor_report([1, 1, 1, 1], [0, 0, 0, 1]) · Find the start of each episode first and print it.",
+              "vi": "monitor_report([1, 1, 1, 1], [0, 0, 0, 1]) · Bạn tìm điểm bắt đầu của mỗi đợt trước rồi in ra."
+            },
+            "goi": "monitor_report([1, 1, 1, 1], [0, 0, 0, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.25, [3])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "monitor_report([], []) · Find the start of each episode first and print it.",
+              "vi": "monitor_report([], []) · Bạn tìm điểm bắt đầu của mỗi đợt trước rồi in ra."
+            },
+            "goi": "monitor_report([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, None, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "No alarms: precision is None, not 0.|||Không có báo động: precision là None, không phải 0."
+        },
+        {
+          "loi": "Precision divides by the alarms, recall by the crying minutes.|||Precision chia cho số báo động, recall chia cho số phút khóc."
+        },
+        {
+          "loi": "Only the first alarm of an episode counts.|||Chỉ báo động đầu tiên của đợt được tính."
+        },
+        {
+          "loi": "A quiet minute ends the episode.|||Một phút im lặng là hết đợt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

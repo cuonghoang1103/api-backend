@@ -1,0 +1,461 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-3-5-tensor",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-3-5-tensor"
+  },
+  "exercises": [
+    {
+      "title": "Same numbers, scrambled picture",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A bee camera stores a tiny picture as a table with 2 rows and 3 columns. Another program wants 3 rows and 2 columns. Two calls give that shape, and only one of them is right.</p>\n<p><code>T</code> (transpose) turns columns into rows: each number keeps its neighbours. <code>reshape(3, 2)</code> reads all numbers row by row and pours them into the new boxes. No error appears, but the picture is scrambled.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>photo.T.tolist()</code>, <code>photo.reshape(3, 2).tolist()</code>, <code>batch.transpose(0, 2, 3, 1).shape</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy quay tổ ong lưu một bức hình bé xíu thành bảng 2 hàng 3 cột. Chương trình khác lại cần 3 hàng 2 cột. Có hai lệnh cho ra đúng shape đó, và chỉ một lệnh là đúng ý.</p>\n<p><code>T</code> (chuyển vị) đổi cột thành hàng: con số nào cũng vẫn giữ hàng xóm của mình. <code>reshape(3, 2)</code> thì đọc hết các số theo từng hàng rồi đổ vào những ô mới. Không có lỗi nào hiện ra, còn bức hình thì rối tung.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>photo.T.tolist()</code>, <code>photo.reshape(3, 2).tolist()</code>, <code>batch.transpose(0, 2, 3, 1).shape</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "For the last one, write the sizes 8, 3, 32, 48 above the numbers 0, 1, 2, 3.|||Với câu cuối, bạn viết các kích thước 8, 3, 32, 48 lên trên các số 0, 1, 2, 3.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\nphoto = np.array([[1, 2, 3],\n                  [4, 5, 6]])\nbatch = np.zeros((8, 3, 32, 48))     # photos, colours, height, width\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\nphoto = np.array([[1, 2, 3],\n                  [4, 5, 6]])\nbatch = np.zeros((8, 3, 32, 48))     # photos, colours, height, width\n\ndef predict():\n    return ([[1, 4], [2, 5], [3, 6]], [[1, 2], [3, 4], [5, 6]], (8, 32, 48, 3))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In photo the numbers 1 and 4 stand above each other. After T they stand side by side, still together. After reshape, 1 sits next to 2 and 4 is one row lower. A tensor is a table with more than two axes, and transpose lets you choose their order.</p>\n<p>Where this lives in a real model: one library wants photos as (batch, colours, height, width), another wants colours last. Using reshape for that change trains a model on noise, without any warning.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong photo, số 1 nằm ngay trên số 4. Sau T, chúng đứng cạnh nhau, vẫn đi cùng nhau. Sau reshape thì 1 đứng cạnh 2, còn 4 rơi xuống hàng dưới. Tensor là bảng có nhiều hơn hai trục, và transpose cho bạn chọn thứ tự các trục.</p>\n<p>Trong một mô hình thật: thư viện này muốn ảnh theo (lô, màu, cao, rộng), thư viện kia muốn màu ở cuối. Dùng reshape để đổi thì mô hình học trên ảnh nhiễu mà không có cảnh báo nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · photo.T.tolist() · For the last one, write the sizes 8, 3, 32, 48 above the numbers 0, 1, 2, 3.",
+              "vi": "predict()[0] · photo.T.tolist() · Với câu cuối, bạn viết các kích thước 8, 3, 32, 48 lên trên các số 0, 1, 2, 3."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1, 4], [2, 5], [3, 6]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · photo.reshape(3, 2).tolist() · For the last one, write the sizes 8, 3, 32, 48 above the numbers 0, 1, 2, 3.",
+              "vi": "predict()[1] · photo.reshape(3, 2).tolist() · Với câu cuối, bạn viết các kích thước 8, 3, 32, 48 lên trên các số 0, 1, 2, 3."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[[1, 2], [3, 4], [5, 6]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · batch.transpose(0, 2, 3, 1).shape · For the last one, write the sizes 8, 3, 32, 48 above the numbers 0, 1, 2, 3.",
+              "vi": "predict()[2] · batch.transpose(0, 2, 3, 1).shape · Với câu cuối, bạn viết các kích thước 8, 3, 32, 48 lên trên các số 0, 1, 2, 3."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(8, 32, 48, 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([[1, 4], [2, 5], [3, 6]], [[1, 2], [3, 4], [5, 6]], (8, 32, 48, 3))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "T turns the first column [1, 4] into the first row.|||T biến cột đầu [1, 4] thành hàng đầu."
+        },
+        {
+          "loi": "reshape keeps the reading order 1, 2, 3, 4, 5, 6.|||reshape giữ nguyên thứ tự đọc 1, 2, 3, 4, 5, 6."
+        },
+        {
+          "loi": "transpose(0, 2, 3, 1) puts old axis 1, the colours, at the end.|||transpose(0, 2, 3, 1) đưa trục 1 cũ, tức màu, ra cuối."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The camera trap speaks another order",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A camera trap in the forest saves each photo as height × width × colour: for every pixel, a small list of colour numbers. Your model wants colour × height × width: one full table per colour. Before you call a library, move the axes by hand once and see where each number goes: <code>new[c][i][j] = photo[i][j][c]</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>colours_first(photo)</code> in <code>main.py</code>.</li>\n  <li><code>photo</code> is a list of rows. Each row is a list of pixels. Each pixel is a list of colour numbers. No list is empty and the shape is regular. Do not use numpy.</li>\n  <li>Return <code>(tables, means)</code>. <code>tables</code> holds one table per colour with tables[c][i][j] = photo[i][j][c].</li>\n  <li><code>means</code> is a list with the average of each colour over all pixels, as floats.</li>\n  <li>By hand: one row with the pixels [1, 9] and [3, 5] gives the tables [[1, 3]] and [[9, 5]] and the means 2 and 7.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import colours_first; print(colours_first([[[1, 9], [3, 5]]]))\"</code>. You should see <code>([[[1, 3]], [[9, 5]]], [2.0, 7.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bẫy ảnh trong rừng lưu mỗi tấm theo cao × rộng × màu: mỗi điểm ảnh có một danh sách nhỏ các con số màu. Mô hình của bạn lại cần màu × cao × rộng: mỗi màu một bảng đầy đủ. Trước khi gọi thư viện, bạn thử dời các trục bằng tay một lần để thấy từng con số đi đâu: <code>new[c][i][j] = photo[i][j][c]</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>colours_first(photo)</code> trong <code>main.py</code>.</li>\n  <li><code>photo</code> là danh sách các hàng. Mỗi hàng là danh sách điểm ảnh. Mỗi điểm ảnh là danh sách các con số màu. Không danh sách nào rỗng và kích thước đều đặn. Bạn đừng dùng numpy.</li>\n  <li>Bạn trả <code>(tables, means)</code>. <code>tables</code> chứa mỗi màu một bảng, với tables[c][i][j] = photo[i][j][c].</li>\n  <li><code>means</code> là danh sách trung bình của từng màu tính trên mọi điểm ảnh, kiểu số thực.</li>\n  <li>Tính tay: một hàng có hai điểm ảnh [1, 9] và [3, 5] cho ra hai bảng [[1, 3]] và [[9, 5]], trung bình là 2 và 7.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import colours_first; print(colours_first([[[1, 9], [3, 5]]]))\"</code>. Màn hình phải hiện <code>([[[1, 3]], [[9, 5]]], [2.0, 7.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "colours_first([[[1, 9], [3, 5]]])",
+          "output": "([[[1, 3]], [[9, 5]]], [2.0, 7.0])",
+          "explanation": null
+        },
+        {
+          "input": "colours_first([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]])",
+          "output": "([[[1, 4], [7, 10]], [[2, 5], [8, 11]], [[3, 6], [9, 12]]], [5.5, 6.5, 7.5])",
+          "explanation": null
+        },
+        {
+          "input": "colours_first([[[7]], [[8]], [[0]]])",
+          "output": "([[[7], [8], [0]]], [5.0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Build the table of the first colour alone, then repeat it for the others.|||Bạn dựng riêng bảng của màu thứ nhất, rồi lặp lại cho các màu khác.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def colours_first(photo):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def colours_first(photo):\n    height, width, colours = len(photo), len(photo[0]), len(photo[0][0])\n    tables = [[[photo[i][j][c] for j in range(width)] for i in range(height)] for c in range(colours)]\n    means = [sum(sum(row) for row in table) / (height * width) for table in tables]\n    return tables, means\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>No number changes, only its address: photo[i][j][c] moves to tables[c][i][j]. The average per colour is a cheap test. If the colours were mixed by accident, these averages change.</p>\n<p>Where this lives in a real model: photos are normalised with one average per colour, so the axis must be right before that step. In numpy the move is transpose(2, 0, 1).</p>",
+      "solutionExplanationHtmlVi": "<p>Không con số nào đổi, chỉ có địa chỉ đổi: photo[i][j][c] dời sang tables[c][i][j]. Trung bình theo màu là một phép thử rẻ tiền. Lỡ làm lẫn màu thì các số trung bình này sẽ khác ngay.</p>\n<p>Trong một mô hình thật: ảnh được chuẩn hoá bằng trung bình của từng màu nên trục phải đúng trước bước đó. Trong numpy, việc dời này là transpose(2, 0, 1).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "colours_first([[[1, 9], [3, 5]]]) · Build the table of the first colour alone, then repeat it for the others.",
+              "vi": "colours_first([[[1, 9], [3, 5]]]) · Bạn dựng riêng bảng của màu thứ nhất, rồi lặp lại cho các màu khác."
+            },
+            "goi": "colours_first([[[1, 9], [3, 5]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[[1, 3]], [[9, 5]]], [2.0, 7.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "colours_first([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]]) · Every colour table keeps 2 rows and 2 columns.",
+              "vi": "colours_first([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]]) · Bảng của màu nào cũng giữ 2 hàng và 2 cột."
+            },
+            "goi": "colours_first([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[[1, 4], [7, 10]], [[2, 5], [8, 11]], [[3, 6], [9, 12]]], [5.5, 6.5, 7.5])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "colours_first([[[7]], [[8]], [[0]]]) · Three rows, one column, one colour.",
+              "vi": "colours_first([[[7]], [[8]], [[0]]]) · Ba hàng, một cột, một màu."
+            },
+            "goi": "colours_first([[[7]], [[8]], [[0]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[[7], [8], [0]]], [5.0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Height stays before width.|||Chiều cao vẫn đứng trước chiều rộng."
+        },
+        {
+          "loi": "Pouring the numbers in reading order is reshape. The colours get mixed.|||Đổ số theo thứ tự đọc là reshape. Các màu sẽ lẫn vào nhau."
+        },
+        {
+          "loi": "Average over all pixels, height times width.|||Bạn chia cho mọi điểm ảnh, tức cao nhân rộng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which interpreter listens to whom?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In a meeting room, several interpreters write what they look for (a query) and what they offer (a key). Both are vectors of length d. The score \"how well does the offer of j fit the search of i\" is a dot product, and all scores of one room form <code>Q @ K.T</code>, divided by <code>√d</code> so that long vectors do not explode.</p>\n<p>Now there are several rooms at once, so <code>Q</code> and <code>K</code> have shape (rooms, people, d). Here <code>.T</code> is a trap: it flips all three axes. You only want to swap the last two: <code>K.swapaxes(-1, -2)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>room_scores(Q, K)</code> in <code>main.py</code>.</li>\n  <li><code>Q</code> and <code>K</code> are nested lists with the same shape (rooms, people, d), all sizes at least 1.</li>\n  <li>Return <code>(scores, picks)</code>. <code>scores</code> has shape (rooms, people, people); scores[r][i][j] is the dot product of Q[r][i] and K[r][j], divided by √d. Use nested lists of floats.</li>\n  <li><code>picks[r][i]</code> is the position j with the largest score for person i in room r, an int. On a tie take the smaller j.</li>\n  <li>By hand: d = 4, query [2, 0, 0, 0], key [3, 0, 0, 0]: 6 / √4 = 3.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import room_scores; print(room_scores([[[2, 0, 0, 0], [0, 4, 0, 0]]], [[[3, 0, 0, 0], [1, 1, 0, 0]]]))\"</code>. You should see <code>([[[3.0, 1.0], [0.0, 2.0]]], [[0, 1]])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong một phòng họp, mỗi phiên dịch viết ra thứ mình cần nghe (query) và thứ mình nói được (key). Cả hai là vector dài d. Điểm \"lời của j hợp với nhu cầu của i tới đâu\" là một tích vô hướng, và mọi điểm trong phòng gói lại thành <code>Q @ K.T</code>, chia cho <code>√d</code> để vector dài không làm số phình to.</p>\n<p>Giờ có nhiều phòng cùng lúc nên <code>Q</code> và <code>K</code> có shape (số phòng, số người, d). Ở đây <code>.T</code> là cái bẫy: nó lật cả ba trục. Bạn chỉ cần đổi chỗ hai trục cuối: <code>K.swapaxes(-1, -2)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>room_scores(Q, K)</code> trong <code>main.py</code>.</li>\n  <li><code>Q</code> và <code>K</code> là danh sách lồng nhau có cùng shape (số phòng, số người, d), kích thước nào cũng ít nhất bằng 1.</li>\n  <li>Bạn trả <code>(scores, picks)</code>. <code>scores</code> có shape (số phòng, số người, số người); scores[r][i][j] là tích vô hướng của Q[r][i] với K[r][j], chia cho √d. Dùng danh sách lồng nhau gồm số thực.</li>\n  <li><code>picks[r][i]</code> là vị trí j có điểm cao nhất đối với người i trong phòng r, kiểu số nguyên. Bằng nhau thì lấy j nhỏ hơn.</li>\n  <li>Tính tay: d = 4, query [2, 0, 0, 0], key [3, 0, 0, 0]: 6 / √4 = 3.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import room_scores; print(room_scores([[[2, 0, 0, 0], [0, 4, 0, 0]]], [[[3, 0, 0, 0], [1, 1, 0, 0]]]))\"</code>. Màn hình phải hiện <code>([[[3.0, 1.0], [0.0, 2.0]]], [[0, 1]])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "room_scores([[[2, 0, 0, 0], [0, 4, 0, 0]]], [[[3, 0, 0, 0], [1, 1, 0, 0]]])",
+          "output": "([[[3.0, 1.0], [0.0, 2.0]]], [[0, 1]])",
+          "explanation": null
+        },
+        {
+          "input": "room_scores([[[1], [2]], [[0], [3]], [[5], [1]]], [[[1], [4]], [[2], [2]], [[-1], [0]]])",
+          "output": "([[[1.0, 4.0], [2.0, 8.0]], [[0.0, 0.0], [6.0, 6.0]], [[-5.0, 0.0], [-1.0, 0.0]]], [[1, 1], [0, 0], [1, 1]])",
+          "explanation": null
+        },
+        {
+          "input": "room_scores([[[1, 1, 1, 1], [2, 0, 0, 0]]], [[[0, 2, 0, 2], [4, 0, 0, 0]]])",
+          "output": "([[[2.0, 2.0], [0.0, 4.0]]], [[0, 1]])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the shapes under the @: (rooms, people, d) and (rooms, d, people).|||Bạn viết shape xuống dưới dấu @: (phòng, người, d) và (phòng, d, người).",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def room_scores(Q, K):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def room_scores(Q, K):\n    import numpy as np\n    Q = np.array(Q, dtype=float)\n    K = np.array(K, dtype=float)\n    scores = Q @ K.swapaxes(-1, -2) / np.sqrt(Q.shape[-1])\n    return scores.tolist(), scores.argmax(axis=-1).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>numpy treats the first axis as \"do this for every room\" and multiplies the last two axes. After swapaxes the inner sizes d and d meet and disappear. In the first room, person 1 is served best by person 1 with score 2.</p>\n<p>Where this lives in a real model: this is the score step of attention in every transformer. A softmax on each row comes next and turns the scores into weights.</p>",
+      "solutionExplanationHtmlVi": "<p>numpy coi trục đầu là \"làm việc này cho từng phòng\" rồi nhân trên hai trục cuối. Sau swapaxes thì hai kích thước d ở giữa gặp nhau và biến mất. Ở phòng đầu, người số 1 hợp nhất với chính người số 1, được 2 điểm.</p>\n<p>Trong một mô hình thật: đây là bước tính điểm của attention trong mọi transformer. Ngay sau đó là softmax trên từng hàng để đổi điểm thành trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "room_scores([[[2, 0, 0, 0], [0, 4, 0, 0]]], [[[3, 0, 0, 0], [1, 1, 0, 0]]]) · Write the shapes under the @: (rooms, people, d) and (rooms, d, people).",
+              "vi": "room_scores([[[2, 0, 0, 0], [0, 4, 0, 0]]], [[[3, 0, 0, 0], [1, 1, 0, 0]]]) · Bạn viết shape xuống dưới dấu @: (phòng, người, d) và (phòng, d, người)."
+            },
+            "goi": "room_scores([[[2, 0, 0, 0], [0, 4, 0, 0]]], [[[3, 0, 0, 0], [1, 1, 0, 0]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[[3.0, 1.0], [0.0, 2.0]]], [[0, 1]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "room_scores([[[1], [2]], [[0], [3]], [[5], [1]]], [[[1], [4]], [[2], [2]], [[-1], [0]]]) · Three rooms with two people each. Rooms must not mix.",
+              "vi": "room_scores([[[1], [2]], [[0], [3]], [[5], [1]]], [[[1], [4]], [[2], [2]], [[-1], [0]]]) · Ba phòng, mỗi phòng hai người. Các phòng không được lẫn vào nhau."
+            },
+            "goi": "room_scores([[[1], [2]], [[0], [3]], [[5], [1]]], [[[1], [4]], [[2], [2]], [[-1], [0]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[[1.0, 4.0], [2.0, 8.0]], [[0.0, 0.0], [6.0, 6.0]], [[-5.0, 0.0], [-1.0, 0.0]]], [[1, 1], [0, 0], [1, 1]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "room_scores([[[1, 1, 1, 1], [2, 0, 0, 0]]], [[[0, 2, 0, 2], [4, 0, 0, 0]]]) · Rows are the searching people, columns the offering ones.",
+              "vi": "room_scores([[[1, 1, 1, 1], [2, 0, 0, 0]]], [[[0, 2, 0, 2], [4, 0, 0, 0]]]) · Hàng là người cần nghe, cột là người nói."
+            },
+            "goi": "room_scores([[[1, 1, 1, 1], [2, 0, 0, 0]]], [[[0, 2, 0, 2], [4, 0, 0, 0]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[[2.0, 2.0], [0.0, 4.0]]], [[0, 1]])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by the root of d, not by d.|||Bạn chia cho căn của d, đừng chia cho d."
+        },
+        {
+          "loi": "Queries are the rows, keys the columns.|||Query nằm ở hàng, key nằm ở cột."
+        },
+        {
+          "loi": ".T flips all three axes and mixes rooms with vectors.|||.T lật cả ba trục nên phòng lẫn với vector."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Forecast desk of the ferry company",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The ferry company predicts passengers from a table of days: one row per day, one column per clue (heat, holiday). Yesterday someone sent the table flipped and the numbers came out wrong. You write the whole desk: learn the weights from past days, refuse a table with the wrong shape, and forecast several weeks in one go.</p>\n<p>One forecast is: every clue times its weight, all added up, plus a fixed number <code>b</code>. For a whole table this is <code>X @ w + b</code>.</p>\n<p>A tiny example with one clue. The past days are X = [[0], [1], [2]] with y = [10, 12, 14] passengers. Every degree brings 2 more, and a day with 0 degrees has 10, so w = [2] and b = 10. Now a week with two days arrives, [[3], [4]]. The forecasts are 2 × 3 + 10 = 16 and 2 × 4 + 10 = 18.</p>\n<p>How does the computer find w and b at once? Put a column of ones behind X: [[0, 1], [1, 1], [2, 1]]. Then b is simply the weight of that column, and <code>np.linalg.lstsq(table, y, rcond=None)[0]</code> returns all weights in one list, here [2, 10].</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>forecast_weeks(X, y, weeks)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a list of rows (days × clues), <code>y</code> a list with one number per day. There are more days than clues, and there is exactly one best fit.</li>\n  <li>Learn the w and b that miss least on the past days: square the difference between forecast and y for every day, add, and make this sum as small as possible. <code>lstsq</code> does this.</li>\n  <li><code>weeks</code> is a nested list with shape (weeks, days, clues). If its last size differs from the number of clues in X, return <code>None</code>.</li>\n  <li>Otherwise return the forecasts as nested lists of floats with shape (weeks, days). In the example the week [[3], [4]] gives <code>[[16.0, 18.0]]</code>.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import forecast_weeks; print(forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 0], [5, 1]], [[0, 0], [10, 1]]]))\"</code>. You should see about <code>[[20.0, 30.0], [10.0, 40.0]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãng phà đoán số khách từ một bảng ngày: mỗi ngày một hàng, mỗi dấu hiệu một cột (độ nóng, ngày lễ). Hôm qua có người gửi bảng bị lật và con số ra sai bét. Bạn viết trọn bàn dự báo: học trọng số từ những ngày đã qua, từ chối bảng sai shape, và dự báo nhiều tuần trong một lần.</p>\n<p>Một con số dự báo là: từng dấu hiệu nhân trọng số của nó, cộng hết lại, rồi cộng thêm một số cố định <code>b</code>. Tính cho cả bảng thì viết là <code>X @ w + b</code>.</p>\n<p>Một ví dụ thật nhỏ với một dấu hiệu. Những ngày đã qua là X = [[0], [1], [2]] với y = [10, 12, 14] khách. Cứ thêm một độ thì thêm 2 khách, còn ngày 0 độ có 10 khách, vậy w = [2] và b = 10. Giờ có một tuần gồm hai ngày gửi tới, [[3], [4]]. Dự báo là 2 × 3 + 10 = 16 và 2 × 4 + 10 = 18.</p>\n<p>Máy tìm w và b cùng lúc bằng cách nào? Bạn ghép một cột toàn số 1 vào sau X: [[0, 1], [1, 1], [2, 1]]. Khi đó b chỉ là trọng số của cột ấy, và <code>np.linalg.lstsq(table, y, rcond=None)[0]</code> trả mọi trọng số trong một danh sách, ở đây là [2, 10].</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>forecast_weeks(X, y, weeks)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách các hàng (ngày × dấu hiệu), <code>y</code> là danh sách mỗi ngày một con số. Số ngày nhiều hơn số dấu hiệu và chỉ có đúng một bộ số khớp tốt nhất.</li>\n  <li>Bạn học w và b sao cho sai ít nhất trên những ngày đã qua: bình phương hiệu giữa dự báo và y của từng ngày, cộng lại, và tổng này phải nhỏ nhất. <code>lstsq</code> làm đúng việc đó.</li>\n  <li><code>weeks</code> là danh sách lồng nhau có shape (số tuần, số ngày, số dấu hiệu). Nếu kích thước cuối của nó khác số dấu hiệu trong X thì trả <code>None</code>.</li>\n  <li>Nếu khớp, bạn trả các con số dự báo dưới dạng danh sách lồng nhau gồm số thực, shape (số tuần, số ngày). Trong ví dụ, tuần [[3], [4]] cho ra <code>[[16.0, 18.0]]</code>.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import forecast_weeks; print(forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 0], [5, 1]], [[0, 0], [10, 1]]]))\"</code>. Màn hình phải hiện xấp xỉ <code>[[20.0, 30.0], [10.0, 40.0]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 0], [5, 1]], [[0, 0], [10, 1]]])",
+          "output": "≈ [[20.0, 30.0], [10.0, 40.0]]",
+          "explanation": null
+        },
+        {
+          "input": "forecast_weeks([[0], [1], [2]], [1, 1, 4], [[[3]], [[4]], [[0]]])",
+          "output": "≈ [[5.0], [6.5], [0.5]]",
+          "explanation": null
+        },
+        {
+          "input": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 5, 5], [0, 1, 0]]])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Split it: check the shape, learn, predict. Each part is one or two lines.|||Bạn chia thành ba phần: kiểm shape, học, dự báo. Mỗi phần chỉ một hai dòng.",
+        "Print weeks.shape and w.shape next to each other before you multiply.|||Bạn in weeks.shape và w.shape cạnh nhau trước khi nhân."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def forecast_weeks(X, y, weeks):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def forecast_weeks(X, y, weeks):\n    import numpy as np\n    X = np.array(X, dtype=float)\n    y = np.array(y, dtype=float)\n    weeks = np.array(weeks, dtype=float)\n    if weeks.shape[-1] != X.shape[1]:\n        return None\n    table = np.column_stack([X, np.ones(len(X))])\n    coef, *_ = np.linalg.lstsq(table, y, rcond=None)\n    w, b = coef[:-1], coef[-1]\n    return (weeks @ w + b).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last axis of the table meets the weights and disappears, whatever stands before it. So the same line handles one day, one week or a year of weeks. The shape check turns a silent wrong answer into a clear \"no\".</p>\n<p>Where this lives in a real model: every prediction service has these three parts, learned weights, an input check and a batch of rows. Most incidents after a release come from the middle one being absent.</p>",
+      "solutionExplanationHtmlVi": "<p>Trục cuối của bảng gặp trọng số rồi biến mất, phía trước có bao nhiêu trục cũng được. Vì vậy cùng một dòng mã lo được một ngày, một tuần hay cả năm. Phép kiểm shape biến một kết quả sai trong im lặng thành một chữ \"không\" rõ ràng.</p>\n<p>Trong một mô hình thật: dịch vụ dự báo nào cũng có ba phần này: trọng số đã học, phép kiểm đầu vào và một lô các hàng. Nhiều sự cố sau khi phát hành là do thiếu phần ở giữa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 0], [5, 1]], [[0, 0], [10, 1]]]) · The past days follow 2 × heat + 10 × holiday + 10.",
+              "vi": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 0], [5, 1]], [[0, 0], [10, 1]]]) · Những ngày đã qua đi theo 2 × độ nóng + 10 × ngày lễ + 10."
+            },
+            "goi": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 0], [5, 1]], [[0, 0], [10, 1]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[20.000000000000007, 30.000000000000007], [10.000000000000002, 40.000000000000014]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "forecast_weeks([[0], [1], [2]], [1, 1, 4], [[[3]], [[4]], [[0]]]) · No line fits exactly here, so take the least squares one.",
+              "vi": "forecast_weeks([[0], [1], [2]], [1, 1, 4], [[[3]], [[4]], [[0]]]) · Ở đây không đường nào khớp trọn nên bạn lấy đường bình phương tối thiểu."
+            },
+            "goi": "forecast_weeks([[0], [1], [2]], [1, 1, 4], [[[3]], [[4]], [[0]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[5.0], [6.5], [0.4999999999999994]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 5, 5], [0, 1, 0]]]) · This week has 3 clues per day, the model knows 2.",
+              "vi": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 5, 5], [0, 1, 0]]]) · Tuần này có 3 dấu hiệu mỗi ngày, còn mô hình chỉ biết 2."
+            },
+            "goi": "forecast_weeks([[1, 0], [2, 0], [3, 1], [4, 1]], [12, 14, 26, 28], [[[5, 5, 5], [0, 1, 0]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "forecast_weeks([[1, 1], [1, 2], [2, 1], [3, 5]], [0, 1, -1, 2], [[[0, 0], [10, 0], [0, 10]]]) · Split it: check the shape, learn, predict. Each part is one or two lines.",
+              "vi": "forecast_weeks([[1, 1], [1, 2], [2, 1], [3, 5]], [0, 1, -1, 2], [[[0, 0], [10, 0], [0, 10]]]) · Bạn chia thành ba phần: kiểm shape, học, dự báo. Mỗi phần chỉ một hai dòng."
+            },
+            "goi": "forecast_weeks([[1, 1], [1, 2], [2, 1], [3, 5]], [0, 1, -1, 2], [[[0, 0], [10, 0], [0, 10]]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[-2.032097184665578e-16, -9.999999999999993, 10.0]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check the shape of the last axis before you predict.|||Bạn kiểm kích thước trục cuối trước khi dự báo."
+        },
+        {
+          "loi": "Without a column of ones there is no b.|||Thiếu cột toàn số 1 thì không có b."
+        },
+        {
+          "loi": "Add b to every forecast.|||Dự báo nào cũng phải cộng b."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

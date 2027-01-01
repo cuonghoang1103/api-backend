@@ -1,0 +1,397 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-9-3-entropy",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-9-3-entropy"
+  },
+  "exercises": [
+    {
+      "title": "How big is the surprise?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>If a friend says \"the sun rose today\", you learn nothing. If she says \"it snowed in the desert\", you sit up. The rarer the news, the bigger the surprise.</p>\n<p>Information theory measures surprise in bits: <code>-log2(p)</code>. In words: how often do you have to halve 1 until you reach p? For p = 1/4 you halve twice, so the surprise is 2 bits.</p>\n<p>Entropy is the average surprise: each surprise times its own chance, added up.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>surprise(0.5)</code>, <code>surprise(1 / 32)</code>, <code>sum(p * surprise(p) for p in news)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nếu bạn mình nói \"hôm nay mặt trời mọc\" thì bạn chẳng biết thêm gì. Nếu cô ấy nói \"sa mạc vừa có tuyết\" thì bạn ngồi bật dậy. Tin càng hiếm, bất ngờ càng lớn.</p>\n<p>Lý thuyết thông tin đo độ bất ngờ bằng bit: <code>-log2(p)</code>. Nói bằng lời: phải chia đôi số 1 bao nhiêu lần mới tới p? Với p = 1/4, bạn chia đôi hai lần nên độ bất ngờ là 2 bit.</p>\n<p>Entropy là độ bất ngờ trung bình: mỗi độ bất ngờ nhân với khả năng của chính nó rồi cộng lại.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>surprise(0.5)</code>, <code>surprise(1 / 32)</code>, <code>sum(p * surprise(p) for p in news)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count halvings: each one adds a bit.|||Bạn đếm số lần chia đôi: mỗi lần thêm một bit.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import log2\n\ndef surprise(p):\n    return -log2(p)\n\nnews = [0.5, 0.25, 0.25]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import log2\n\ndef surprise(p):\n    return -log2(p)\n\nnews = [0.5, 0.25, 0.25]\n\ndef predict():\n    return (1.0, 5.0, 1.5)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>1.5 bits means that a clever way of asking yes-or-no questions needs 1.5 questions on average: first \"is it the common news?\", and only half of the time a second question.</p>\n<p>Where this lives in a real model: the loss of a classifier is the surprise about the true answer. A model that is sure and right is hardly ever surprised.</p>",
+      "solutionExplanationHtmlVi": "<p>1,5 bit nghĩa là nếu hỏi khéo bằng câu có/không thì trung bình cần 1,5 câu: đầu tiên hỏi \"có phải tin phổ biến không?\", và chỉ một nửa số lần mới cần hỏi câu thứ hai.</p>\n<p>Trong một mô hình thật: mất mát của bộ phân loại chính là độ bất ngờ trước đáp án đúng. Mô hình chắc chắn mà đúng thì hầu như không bao giờ bất ngờ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · surprise(0.5) · Count halvings: each one adds a bit.",
+              "vi": "predict()[0] · surprise(0.5) · Bạn đếm số lần chia đôi: mỗi lần thêm một bit."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · surprise(1 / 32) · Count halvings: each one adds a bit.",
+              "vi": "predict()[1] · surprise(1 / 32) · Bạn đếm số lần chia đôi: mỗi lần thêm một bit."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(p * surprise(p) for p in news) · Count halvings: each one adds a bit.",
+              "vi": "predict()[2] · sum(p * surprise(p) for p in news) · Bạn đếm số lần chia đôi: mỗi lần thêm một bit."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 5.0, 1.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One halving is enough.|||Chia đôi một lần là đủ."
+        },
+        {
+          "loi": "1, 1/2, 1/4, 1/8, 1/16, 1/32: count the halvings.|||1, 1/2, 1/4, 1/8, 1/16, 1/32: bạn đếm số lần chia đôi."
+        },
+        {
+          "loi": "0.5 × 1 + 0.25 × 2 + 0.25 × 2.|||0,5 × 1 + 0,25 × 2 + 0,25 × 2."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The lost property office",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A lost property office counts what people hand in: umbrellas, gloves, phones. If nearly everything is an umbrella, the next item is easy to guess. If all kinds are equally common, guessing is hard. Entropy turns this feeling into a number.</p>\n<p>Make shares out of the counts: p = count / total. Then add up <code>-p × log2(p)</code> over all kinds that occurred. Kinds with the count 0 add nothing; <code>log2(0)</code> does not exist, so leave them out.</p>\n<p>The same number can be given in nats, using the natural logarithm instead of log2.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>entropy_of(counts)</code> in <code>main.py</code>.</li>\n  <li><code>counts</code> is a list of whole numbers of 0 or more. It may be empty or contain only zeros.</li>\n  <li>Return <code>(bits, nats)</code> as floats: the entropy with log2, and the entropy with the natural logarithm. Without any item both are 0.0.</li>\n  <li>By hand: [2, 1, 1] has the shares 1/2, 1/4, 1/4. In bits: 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5. In nats this is 1.5 × 0.6931 ≈ 1.0397.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import entropy_of; print(entropy_of([2, 1, 1]))\"</code>. You should see about <code>(1.5, 1.0397207708)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng đồ thất lạc đếm những thứ người ta mang tới: ô, găng tay, điện thoại. Nếu gần như món nào cũng là ô thì rất dễ đoán món kế tiếp. Nếu các loại đều nhau thì khó đoán. Entropy biến cảm giác ấy thành một con số.</p>\n<p>Bạn đổi số đếm thành tỷ lệ: p = số đếm / tổng. Rồi cộng <code>-p × log2(p)</code> qua mọi loại đã xuất hiện. Loại có số đếm 0 không góp gì; <code>log2(0)</code> không tồn tại nên bạn bỏ qua.</p>\n<p>Cũng con số ấy có thể ghi bằng nat, khi dùng logarit tự nhiên thay cho log2.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>entropy_of(counts)</code> trong <code>main.py</code>.</li>\n  <li><code>counts</code> là danh sách số nguyên từ 0 trở lên. Danh sách có thể rỗng hoặc toàn số 0.</li>\n  <li>Bạn trả <code>(bits, nats)</code>, kiểu số thực: entropy tính bằng log2 và entropy tính bằng logarit tự nhiên. Không có món nào thì cả hai là 0.0.</li>\n  <li>Tính tay: [2, 1, 1] có tỷ lệ 1/2, 1/4, 1/4. Tính bằng bit: 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1,5. Đổi ra nat là 1,5 × 0,6931 ≈ 1,0397.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import entropy_of; print(entropy_of([2, 1, 1]))\"</code>. Màn hình phải hiện xấp xỉ <code>(1.5, 1.0397207708)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "entropy_of([2, 1, 1])",
+          "output": "≈ (1.5, 1.0397207708)",
+          "explanation": null
+        },
+        {
+          "input": "entropy_of([1, 1, 1, 1])",
+          "output": "≈ (2.0, 1.3862943611)",
+          "explanation": null
+        },
+        {
+          "input": "entropy_of([7, 0, 0])",
+          "output": "(0.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Skip the zeros first, then turn counts into shares.|||Bạn bỏ các số 0 trước, rồi đổi số đếm thành tỷ lệ.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def entropy_of(counts):\n    from math import log, log2\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def entropy_of(counts):\n    from math import log, log2\n    total = sum(counts)\n    bits = nats = 0.0\n    for c in counts:\n        if c > 0:\n            p = c / total\n            bits -= p * log2(p)\n            nats -= p * log(p)\n    return bits, nats\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Entropy looks only at the shares. It is 0 when everything is the same, and largest when all kinds are equally common: log2 of the number of kinds. One nat is about 1.44 bits.</p>\n<p>Where this lives in a real model: the entropy of the output of a language model shows how undecided it is about the next word. Libraries use nats almost everywhere, textbooks often use bits.</p>",
+      "solutionExplanationHtmlVi": "<p>Entropy chỉ nhìn tỷ lệ. Nó bằng 0 khi mọi thứ giống nhau, và lớn nhất khi mọi loại đều nhau: bằng log2 của số loại. Một nat xấp xỉ 1,44 bit.</p>\n<p>Trong một mô hình thật: entropy của đầu ra cho thấy mô hình ngôn ngữ còn phân vân tới đâu về từ kế tiếp. Thư viện hầu như luôn dùng nat, sách thì hay dùng bit.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([2, 1, 1]) · Skip the zeros first, then turn counts into shares.",
+              "vi": "entropy_of([2, 1, 1]) · Bạn bỏ các số 0 trước, rồi đổi số đếm thành tỷ lệ."
+            },
+            "goi": "entropy_of([2, 1, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5, 1.0397207708399179)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([1, 1, 1, 1]) · Four equal kinds: two yes-or-no questions.",
+              "vi": "entropy_of([1, 1, 1, 1]) · Bốn loại đều nhau: hai câu hỏi có/không."
+            },
+            "goi": "entropy_of([1, 1, 1, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.3862943611198906)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([7, 0, 0]) · Only one kind ever comes, so nothing is left to guess.",
+              "vi": "entropy_of([7, 0, 0]) · Chỉ có một loại nên chẳng còn gì để đoán."
+            },
+            "goi": "entropy_of([7, 0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([9, 1]) · Skip the zeros first, then turn counts into shares.",
+              "vi": "entropy_of([9, 1]) · Bạn bỏ các số 0 trước, rồi đổi số đếm thành tỷ lệ."
+            },
+            "goi": "entropy_of([9, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.4689955935892812, 0.3250829733914482)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([90, 10, 0]) · Ten times as many items with the same shares, and one kind that never came.",
+              "vi": "entropy_of([90, 10, 0]) · Nhiều món gấp mười lần nhưng tỷ lệ như cũ, thêm một loại chưa từng xuất hiện."
+            },
+            "goi": "entropy_of([90, 10, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.4689955935892812, 0.3250829733914482)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([0, 0]) · Skip the zeros first, then turn counts into shares.",
+              "vi": "entropy_of([0, 0]) · Bạn bỏ các số 0 trước, rồi đổi số đếm thành tỷ lệ."
+            },
+            "goi": "entropy_of([0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entropy_of([]) · Skip the zeros first, then turn counts into shares.",
+              "vi": "entropy_of([]) · Bạn bỏ các số 0 trước, rồi đổi số đếm thành tỷ lệ."
+            },
+            "goi": "entropy_of([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use shares, not counts.|||Bạn dùng tỷ lệ, đừng dùng số đếm."
+        },
+        {
+          "loi": "Every surprise is weighted with its own chance.|||Mỗi độ bất ngờ phải nhân với khả năng của chính nó."
+        },
+        {
+          "loi": "nats use the natural logarithm.|||nat dùng logarit tự nhiên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Guess the animal with one question",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You think of an animal and I may ask one question. Good questions split the animals so that each group is nearly of one kind. How good is a question? Compare the entropy before with the entropy after.</p>\n<p>The entropy after a question is an average over its branches, and big branches count more: weight each branch with its share of the animals. The difference \"before minus after\" is the information gain, in bits.</p>\n<p>Reminder: the entropy of counts is the sum of -p × log2(p) with p = count / total, and counts of 0 are left out.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>best_question(questions)</code> in <code>main.py</code>.</li>\n  <li><code>questions</code> is a non-empty dict from a question to its branches. A branch is a list of counts, one per class of animal, for example [birds, fish]. A branch may be empty, that is, all counts are 0.</li>\n  <li>Every question splits the same animals: adding up its branches position by position gives the counts before the question. There is at least one animal.</li>\n  <li>Gain = entropy before - Σ (animals in the branch / all animals) × entropy of the branch. Σ means \"add up over all branches\".</li>\n  <li>Return <code>(question, gain)</code> for the largest gain; there are no ties. By hand: [[4, 0], [0, 4]] starts at 1 bit and ends at 0, so the gain is 1.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import best_question; print(best_question({'wings?': [[4, 0], [0, 4]], 'brown?': [[2, 2], [2, 2]]}))\"</code>. You should see <code>('wings?', 1.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn nghĩ tới một con vật và mình được hỏi một câu. Câu hỏi hay chia các con vật sao cho mỗi nhóm gần như chỉ có một loại. Câu hỏi hay tới đâu? Hãy so entropy trước khi hỏi với entropy sau khi hỏi.</p>\n<p>Entropy sau khi hỏi là trung bình qua các nhánh, nhánh đông thì nặng hơn: nhân mỗi nhánh với phần con vật nằm trong nhánh đó. Hiệu \"trước trừ sau\" gọi là information gain, tính bằng bit.</p>\n<p>Nhắc lại: entropy của các số đếm là tổng của -p × log2(p) với p = số đếm / tổng, và bỏ qua những số đếm bằng 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>best_question(questions)</code> trong <code>main.py</code>.</li>\n  <li><code>questions</code> là dict không rỗng từ câu hỏi tới các nhánh. Mỗi nhánh là danh sách số đếm, mỗi loài một số, ví dụ [chim, cá]. Có thể có nhánh trống, tức là mọi số đếm bằng 0.</li>\n  <li>Câu hỏi nào cũng chia cùng một đàn: cộng các nhánh theo từng vị trí sẽ ra số đếm trước khi hỏi. Có ít nhất một con vật.</li>\n  <li>Gain = entropy trước khi hỏi - Σ (số con trong nhánh / tổng số con) × entropy của nhánh. Σ nghĩa là \"cộng dồn qua mọi nhánh\".</li>\n  <li>Bạn trả <code>(question, gain)</code> của câu có gain lớn nhất; không có trường hợp bằng nhau. Tính tay: [[4, 0], [0, 4]] trước khi hỏi là 1 bit, sau khi hỏi là 0, vậy gain bằng 1.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import best_question; print(best_question({'wings?': [[4, 0], [0, 4]], 'brown?': [[2, 2], [2, 2]]}))\"</code>. Màn hình phải hiện <code>('wings?', 1.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "best_question({'wings?': [[4, 0], [0, 4]], 'brown?': [[2, 2], [2, 2]]})",
+          "output": "('wings?', 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "best_question({'brown?': [[3, 1], [1, 3]], 'large?': [[1, 0], [3, 4]]})",
+          "output": "≈ ('brown?', 0.1887218755)",
+          "explanation": null
+        },
+        {
+          "input": "best_question({'swims?': [[2, 2], [2, 2]], 'egg?': [[4, 1], [0, 3]]})",
+          "output": "≈ ('egg?', 0.5487949407)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write entropy(counts) first and test it: [4, 4] gives 1, [3, 1] gives about 0.811.|||Bạn viết entropy(counts) trước rồi thử: [4, 4] ra 1, [3, 1] ra khoảng 0,811.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_question(questions):\n    from math import log2\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_question(questions):\n    from math import log2\n    def entropy(counts):\n        total = sum(counts)\n        return -sum(c / total * log2(c / total) for c in counts if c > 0)\n    def gain(branches):\n        before = [sum(column) for column in zip(*branches)]\n        total = sum(before)\n        after = sum(sum(b) / total * entropy(b) for b in branches)\n        return entropy(before) - after\n    best = max(questions, key=lambda q: gain(questions[q]))\n    return best, float(gain(questions[best]))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A pure branch is worth little when hardly any animal lands in it. That is why the gain weighs branches by size: \"large?\" gives 0.138 bits, \"brown?\" gives 0.189, although no branch of \"brown?\" is pure.</p>\n<p>Where this lives in a real model: a decision tree tries thousands of such questions at every node and keeps the one with the largest gain. In scikit-learn this is <code>criterion=\"entropy\"</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Một nhánh thuần chẳng đáng mấy nếu hầu như không con nào rơi vào đó. Vì vậy gain cân các nhánh theo kích thước: \"large?\" cho 0,138 bit, \"brown?\" cho 0,189, dù không nhánh nào của \"brown?\" thuần cả.</p>\n<p>Trong một mô hình thật: cây quyết định thử hàng nghìn câu hỏi như vậy ở mỗi nút rồi giữ câu có gain lớn nhất. Trong scikit-learn đó là <code>criterion=\"entropy\"</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_question({'wings?': [[4, 0], [0, 4]], 'brown?': [[2, 2], [2, 2]]}) · Write entropy(counts) first and test it: [4, 4] gives 1, [3, 1] gives about 0.811.",
+              "vi": "best_question({'wings?': [[4, 0], [0, 4]], 'brown?': [[2, 2], [2, 2]]}) · Bạn viết entropy(counts) trước rồi thử: [4, 4] ra 1, [3, 1] ra khoảng 0,811."
+            },
+            "goi": "best_question({'wings?': [[4, 0], [0, 4]], 'brown?': [[2, 2], [2, 2]]})",
+            "saiSo": 1e-8,
+            "mongDoi": "('wings?', 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_question({'brown?': [[3, 1], [1, 3]], 'large?': [[1, 0], [3, 4]]}) · \"large?\" has one perfectly pure branch, but it holds a single animal.",
+              "vi": "best_question({'brown?': [[3, 1], [1, 3]], 'large?': [[1, 0], [3, 4]]}) · \"large?\" có một nhánh thuần tuyệt đối, nhưng trong đó chỉ có một con."
+            },
+            "goi": "best_question({'brown?': [[3, 1], [1, 3]], 'large?': [[1, 0], [3, 4]]})",
+            "saiSo": 1e-8,
+            "mongDoi": "('brown?', 0.18872187554086717)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_question({'swims?': [[2, 2], [2, 2]], 'egg?': [[4, 1], [0, 3]]}) · Write entropy(counts) first and test it: [4, 4] gives 1, [3, 1] gives about 0.811.",
+              "vi": "best_question({'swims?': [[2, 2], [2, 2]], 'egg?': [[4, 1], [0, 3]]}) · Bạn viết entropy(counts) trước rồi thử: [4, 4] ra 1, [3, 1] ra khoảng 0,811."
+            },
+            "goi": "best_question({'swims?': [[2, 2], [2, 2]], 'egg?': [[4, 1], [0, 3]]})",
+            "saiSo": 1e-8,
+            "mongDoi": "('egg?', 0.5487949406953986)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_question({'legs': [[5, 0], [0, 0], [0, 5]]}) · A branch without animals weighs 0.",
+              "vi": "best_question({'legs': [[5, 0], [0, 0], [0, 5]]}) · Nhánh không có con nào thì nặng 0."
+            },
+            "goi": "best_question({'legs': [[5, 0], [0, 0], [0, 5]]})",
+            "saiSo": 1e-8,
+            "mongDoi": "('legs', 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_question({'fur?': [[2, 0, 0], [1, 3, 2]]}) · Write entropy(counts) first and test it: [4, 4] gives 1, [3, 1] gives about 0.811.",
+              "vi": "best_question({'fur?': [[2, 0, 0], [1, 3, 2]]}) · Bạn viết entropy(counts) trước rồi thử: [4, 4] ra 1, [3, 1] ra khoảng 0,811."
+            },
+            "goi": "best_question({'fur?': [[2, 0, 0], [1, 3, 2]]})",
+            "saiSo": 1e-8,
+            "mongDoi": "('fur?', 0.4669171866886994)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Weight each branch with its number of animals.|||Bạn nhân mỗi nhánh với số con trong nhánh."
+        },
+        {
+          "loi": "Counts of 0 have no logarithm. Skip them.|||Số đếm 0 không có logarit. Bạn bỏ qua."
+        },
+        {
+          "loi": "The gain is before minus after.|||Gain là trước trừ sau."
+        },
+        {
+          "loi": "Entropy uses shares inside the branch.|||Entropy dùng tỷ lệ bên trong nhánh."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

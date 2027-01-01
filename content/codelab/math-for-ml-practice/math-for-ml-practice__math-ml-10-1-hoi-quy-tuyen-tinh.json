@@ -1,0 +1,383 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-10-1-hoi-quy-tuyen-tinh",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-10-1-hoi-quy-tuyen-tinh"
+  },
+  "exercises": [
+    {
+      "title": "Is this line really the best one?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A baker tried 0, 1 and 2 spoons of yeast. The dough rose by 1, 0 and 5 centimetres. Somebody proposes the rule \"2 centimetres per spoon\" and claims that no straight line is better.</p>\n<p>You can check this without trying other lines. Compute the misses, prediction minus measurement. For the best line two sums must be 0: the sum of the misses, and the sum of miss × spoons. If one of them is not 0, a small change of the line would still help.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>miss</code>, <code>sum(m * s for m, s in zip(miss, spoons))</code>, <code>sum(m * m for m in miss)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ bánh thử 0, 1 và 2 thìa men. Bột nở thêm 1, 0 và 5 xăng-ti-mét. Có người đề xuất quy tắc \"mỗi thìa 2 xăng-ti-mét\" và quả quyết không đường thẳng nào tốt hơn.</p>\n<p>Bạn kiểm được mà không cần thử đường khác. Hãy tính các độ lệch, tức dự báo trừ số đo. Với đường tốt nhất, hai tổng phải bằng 0: tổng các độ lệch, và tổng của độ lệch × số thìa. Nếu một trong hai khác 0 thì chỉnh đường một chút vẫn còn khá hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>miss</code>, <code>sum(m * s for m, s in zip(miss, spoons))</code>, <code>sum(m * m for m in miss)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the three predictions 0, 2, 4 below the three measurements.|||Bạn viết ba con số dự báo 0, 2, 4 ngay dưới ba số đo.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "spoons = [0, 1, 2]\nrise = [1, 0, 5]\nmiss = [2 * s - r for s, r in zip(spoons, rise)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "spoons = [0, 1, 2]\nrise = [1, 0, 5]\nmiss = [2 * s - r for s, r in zip(spoons, rise)]\n\ndef predict():\n    return ([-1, 2, -1], 0, 6)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The misses add up to 0 and the weighted sum is 0 too, so the claim is true: no other line has a smaller sum of squares than 6. The best line does not have to hit a single point.</p>\n<p>Where this lives in a real model: these two sums are the slopes of the loss, one per setting. Training stops exactly where they become 0.</p>",
+      "solutionExplanationHtmlVi": "<p>Các độ lệch cộng lại bằng 0 và tổng có trọng số cũng bằng 0, nên lời quả quyết là đúng: không đường nào có tổng bình phương nhỏ hơn 6. Đường tốt nhất không nhất thiết đi qua điểm nào.</p>\n<p>Trong một mô hình thật: hai tổng này chính là độ dốc của mất mát, mỗi tham số một cái. Huấn luyện dừng đúng ở chỗ chúng bằng 0.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · miss · Write the three predictions 0, 2, 4 below the three measurements.",
+              "vi": "predict()[0] · miss · Bạn viết ba con số dự báo 0, 2, 4 ngay dưới ba số đo."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[-1, 2, -1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(m * s for m, s in zip(miss, spoons)) · Write the three predictions 0, 2, 4 below the three measurements.",
+              "vi": "predict()[1] · sum(m * s for m, s in zip(miss, spoons)) · Bạn viết ba con số dự báo 0, 2, 4 ngay dưới ba số đo."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(m * m for m in miss) · Write the three predictions 0, 2, 4 below the three measurements.",
+              "vi": "predict()[2] · sum(m * m for m in miss) · Bạn viết ba con số dự báo 0, 2, 4 ngay dưới ba số đo."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([-1, 2, -1], 0, 6)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Prediction minus measurement: 0 - 1, 2 - 0, 4 - 5.|||Dự báo trừ số đo: 0 - 1, 2 - 0, 4 - 5."
+        },
+        {
+          "loi": "-1 × 0 + 2 × 1 + (-1) × 2."
+        },
+        {
+          "loi": "Squares have no sign: 1 + 4 + 1.|||Bình phương không còn dấu: 1 + 4 + 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How many pegs for the campers?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A campsite wrote down how many tent pegs groups of different sizes borrowed. The rule should be: pegs = b + w × people. b is a fixed stock, w the number of extra pegs per person.</p>\n<p>The best b and w satisfy two equations, the normal equations. They say that the misses add up to 0, once plainly and once weighted with the group size:</p>\n<p><code>n × b + Sx × w = Sy</code></p>\n<p><code>Sx × b + Sxx × w = Sxy</code></p>\n<p>Here n is the number of groups, Sx the sum of all x, Sy the sum of all y, Sxx the sum of x × x, and Sxy the sum of x × y. Two equations with two unknowns: you can solve them with school mathematics.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>peg_rule(people, pegs, new_people)</code> in <code>main.py</code>.</li>\n  <li><code>people</code> (x) and <code>pegs</code> (y) are lists of the same length. At least two group sizes differ, so there is exactly one solution.</li>\n  <li>Multiply the second equation by n and the first by Sx, then subtract: this gives w = (n × Sxy - Sx × Sy) / (n × Sxx - Sx × Sx). Then b = (Sy - w × Sx) / n.</li>\n  <li>Return <code>(b, w, forecast, squares)</code>, 4 floats: <code>forecast</code> is b + w × <code>new_people</code>, and <code>squares</code> is the sum of (prediction - pegs)² over the known groups.</li>\n  <li>By hand: people [0, 1, 2], pegs [1, 0, 5]. n = 3, Sx = 3, Sy = 6, Sxx = 5, Sxy = 10. w = (30 - 18) / (15 - 9) = 2 and b = (6 - 6) / 3 = 0.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import peg_rule; print(peg_rule([0, 1, 2], [1, 0, 5], 3))\"</code>. You should see <code>(0.0, 2.0, 6.0, 6.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một khu cắm trại ghi lại số cọc lều mà các nhóm đông ít khác nhau đã mượn. Quy tắc cần tìm là: số cọc = b + w × số người. b là phần cố định, w là số cọc thêm cho mỗi người.</p>\n<p>b và w tốt nhất thoả hai phương trình, gọi là phương trình chuẩn. Chúng nói rằng các độ lệch cộng lại bằng 0, một lần để nguyên và một lần nhân với số người:</p>\n<p><code>n × b + Sx × w = Sy</code></p>\n<p><code>Sx × b + Sxx × w = Sxy</code></p>\n<p>Trong đó n là số nhóm, Sx là tổng mọi x, Sy là tổng mọi y, Sxx là tổng của x × x, Sxy là tổng của x × y. Hai phương trình hai ẩn: kiến thức phổ thông là đủ giải.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>peg_rule(people, pegs, new_people)</code> trong <code>main.py</code>.</li>\n  <li><code>people</code> (x) và <code>pegs</code> (y) là hai danh sách dài bằng nhau. Có ít nhất hai nhóm khác số người, nên chỉ có đúng một nghiệm.</li>\n  <li>Bạn nhân phương trình thứ hai với n, nhân phương trình thứ nhất với Sx rồi trừ đi: được w = (n × Sxy - Sx × Sy) / (n × Sxx - Sx × Sx). Sau đó b = (Sy - w × Sx) / n.</li>\n  <li>Bạn trả <code>(b, w, forecast, squares)</code>, gồm 4 số thực: <code>forecast</code> là b + w × <code>new_people</code>, còn <code>squares</code> là tổng của (dự báo - số cọc)² trên các nhóm đã biết.</li>\n  <li>Tính tay: people [0, 1, 2], pegs [1, 0, 5]. n = 3, Sx = 3, Sy = 6, Sxx = 5, Sxy = 10. w = (30 - 18) / (15 - 9) = 2 và b = (6 - 6) / 3 = 0.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import peg_rule; print(peg_rule([0, 1, 2], [1, 0, 5], 3))\"</code>. Màn hình phải hiện <code>(0.0, 2.0, 6.0, 6.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "peg_rule([0, 1, 2], [1, 0, 5], 3)",
+          "output": "(0.0, 2.0, 6.0, 6.0)",
+          "explanation": null
+        },
+        {
+          "input": "peg_rule([1, 2, 3], [3, 5, 8], 4)",
+          "output": "≈ (0.3333333333, 2.5, 10.3333333333, 0.1666666667)",
+          "explanation": null
+        },
+        {
+          "input": "peg_rule([2, 4, 6, 8], [5, 9, 13, 17], 0)",
+          "output": "(1.0, 2.0, 1.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the five sums first and compare them with the example.|||Bạn tính năm tổng trước rồi so với ví dụ.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def peg_rule(people, pegs, new_people):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def peg_rule(people, pegs, new_people):\n    n = len(people)\n    Sx, Sy = sum(people), sum(pegs)\n    Sxx = sum(x * x for x in people)\n    Sxy = sum(x * y for x, y in zip(people, pegs))\n    w = (n * Sxy - Sx * Sy) / (n * Sxx - Sx * Sx)\n    b = (Sy - w * Sx) / n\n    squares = sum((b + w * x - y) ** 2 for x, y in zip(people, pegs))\n    return b, w, b + w * new_people, float(squares)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With one clue you can still write the solution by hand. With many clues the same two lines become <code>XᵀX @ θ = Xᵀy</code>, where θ (\"theta\") is the list of all settings, and a solver does the subtracting.</p>\n<p>Where this lives in a real model: linear regression is still the first model to try on a new table. It trains in no time and shows what a larger network has to beat.</p>",
+      "solutionExplanationHtmlVi": "<p>Với một dấu hiệu, bạn còn viết nghiệm bằng tay được. Với nhiều dấu hiệu, chính hai dòng ấy thành <code>XᵀX @ θ = Xᵀy</code>, trong đó θ (đọc là \"tê-ta\") là danh sách mọi tham số, và bộ giải lo việc trừ.</p>\n<p>Trong một mô hình thật: hồi quy tuyến tính vẫn là mô hình nên thử đầu tiên trên một bảng mới. Nó học xong tức thì và cho biết mạng lớn hơn phải vượt qua mức nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "peg_rule([0, 1, 2], [1, 0, 5], 3) · Compute the five sums first and compare them with the example.",
+              "vi": "peg_rule([0, 1, 2], [1, 0, 5], 3) · Bạn tính năm tổng trước rồi so với ví dụ."
+            },
+            "goi": "peg_rule([0, 1, 2], [1, 0, 5], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 2.0, 6.0, 6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "peg_rule([1, 2, 3], [3, 5, 8], 4) · Compute the five sums first and compare them with the example.",
+              "vi": "peg_rule([1, 2, 3], [3, 5, 8], 4) · Bạn tính năm tổng trước rồi so với ví dụ."
+            },
+            "goi": "peg_rule([1, 2, 3], [3, 5, 8], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.3333333333333333, 2.5, 10.333333333333334, 0.16666666666666652)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "peg_rule([2, 4, 6, 8], [5, 9, 13, 17], 0) · All points lie on one line, so nothing is missed.",
+              "vi": "peg_rule([2, 4, 6, 8], [5, 9, 13, 17], 0) · Mọi điểm nằm trên một đường nên không lệch chút nào."
+            },
+            "goi": "peg_rule([2, 4, 6, 8], [5, 9, 13, 17], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 2.0, 1.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "peg_rule([1, 1, 4], [2, 4, 9], 10) · Two groups of the same size borrowed different numbers. The line goes through their middle.",
+              "vi": "peg_rule([1, 1, 4], [2, 4, 9], 10) · Hai nhóm cùng số người mượn số cọc khác nhau. Đường đi qua chính giữa."
+            },
+            "goi": "peg_rule([1, 1, 4], [2, 4, 9], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 2.0, 21.0, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "peg_rule([0, 10], [7, 7], 5) · Compute the five sums first and compare them with the example.",
+              "vi": "peg_rule([0, 10], [7, 7], 5) · Bạn tính năm tổng trước rồi so với ví dụ."
+            },
+            "goi": "peg_rule([0, 10], [7, 7], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(7.0, 0.0, 7.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "b takes up the rest after w is known.|||b nhận phần còn lại sau khi đã biết w."
+        },
+        {
+          "loi": "Sxx is the sum of the squares, not the square of the sum.|||Sxx là tổng các bình phương, không phải bình phương của tổng."
+        },
+        {
+          "loi": "Do not leave out the fixed stock b.|||Bạn đừng bỏ phần cố định b."
+        },
+        {
+          "loi": "Square each miss before adding.|||Bạn bình phương từng độ lệch rồi mới cộng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The same clue written twice",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A weather table has two columns for the same thing: snow in centimetres, and the same snow in millimetres. The normal equations cannot be solved here, because infinitely many pairs of weights fit equally well.</p>\n<p>The SVD offers a way out. It splits the table into directions: <code>U, s, Vt = np.linalg.svd(X, full_matrices=False)</code>. Each number in s says how strongly the table reacts along one direction. A strength of almost 0 means: along this direction the data says nothing. Leave such directions out, and use only the rest.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>careful_weights(X, y)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a nested list (days × clues) with at least one number that is not 0. <code>y</code> has one number per day. There is no extra b here.</li>\n  <li>Keep a direction i when s[i] is larger than 0.000000001 × s[0]. The first number s[0] is the largest.</li>\n  <li>Three steps with the kept directions: a = Uᵀ @ y (how much of y lies along each direction), divide each a[i] by s[i], then w = Vtᵀ @ (these numbers).</li>\n  <li>Return <code>(w, kept)</code>: the weights as a list of floats, and the number of kept directions (int). By hand: X = [[2]], y = [6]: one direction with strength 2, so w = 6 / 2 = 3.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import careful_weights; print(careful_weights([[2]], [6]))\"</code>. You should see about <code>([3.0], 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng thời tiết có hai cột cho cùng một thứ: tuyết tính bằng xăng-ti-mét, và vẫn tuyết đó tính bằng mi-li-mét. Phương trình chuẩn không giải được ở đây, vì có vô số cặp trọng số khớp tốt như nhau.</p>\n<p>SVD cho một lối ra. Nó tách bảng thành các hướng: <code>U, s, Vt = np.linalg.svd(X, full_matrices=False)</code>. Mỗi số trong s cho biết bảng phản ứng mạnh tới đâu theo một hướng. Độ mạnh gần bằng 0 nghĩa là theo hướng đó dữ liệu chẳng nói gì. Bạn bỏ những hướng ấy và chỉ dùng phần còn lại.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>careful_weights(X, y)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách lồng nhau (ngày × dấu hiệu), có ít nhất một số khác 0. <code>y</code> có mỗi ngày một con số. Ở đây không có phần b cộng thêm.</li>\n  <li>Giữ hướng i khi s[i] lớn hơn 0,000000001 × s[0]. Số đầu tiên s[0] là số lớn nhất.</li>\n  <li>Ba bước với các hướng được giữ: a = Uᵀ @ y (y có bao nhiêu phần theo từng hướng), chia mỗi a[i] cho s[i], rồi w = Vtᵀ @ (các số vừa được).</li>\n  <li>Bạn trả <code>(w, kept)</code>: danh sách trọng số dạng số thực và số hướng được giữ (số nguyên). Tính tay: X = [[2]], y = [6]: một hướng với độ mạnh 2, nên w = 6 / 2 = 3.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import careful_weights; print(careful_weights([[2]], [6]))\"</code>. Màn hình phải hiện xấp xỉ <code>([3.0], 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "careful_weights([[2]], [6])",
+          "output": "≈ ([3.0], 1)",
+          "explanation": null
+        },
+        {
+          "input": "careful_weights([[1, 0], [0, 2], [0, 0]], [3, 8, 5])",
+          "output": "≈ ([3.0, 4.0], 2)",
+          "explanation": null
+        },
+        {
+          "input": "careful_weights([[1, 1], [2, 2], [3, 3]], [2, 4, 6])",
+          "output": "≈ ([1.0, 1.0], 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print s for the table with two equal columns. One number is large, the other almost 0.|||Bạn in s của bảng có hai cột giống nhau. Một số lớn, số kia gần bằng 0.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def careful_weights(X, y):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def careful_weights(X, y):\n    import numpy as np\n    U, s, Vt = np.linalg.svd(np.array(X, dtype=float), full_matrices=False)\n    keep = s > 1e-9 * s[0]\n    a = U[:, keep].T @ np.array(y, dtype=float)\n    w = Vt[keep].T @ (a / s[keep])\n    return w.tolist(), int(keep.sum())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Dividing by a strength near 0 would blow a tiny rounding error up to a huge weight. Skipping that direction costs nothing, because the data had no opinion about it. Predictions stay the same, only the weights become calm.</p>\n<p>Where this lives in a real model: <code>np.linalg.lstsq</code> and the linear regression of scikit-learn work in this way, so a doubled column does not crash them. The weights of such columns still mean little one by one.</p>",
+      "solutionExplanationHtmlVi": "<p>Chia cho một độ mạnh gần 0 sẽ thổi sai số bé tí thành trọng số khổng lồ. Bỏ hướng đó không mất gì, vì dữ liệu vốn chẳng có ý kiến về nó. Dự báo vẫn như cũ, chỉ có trọng số là hiền lại.</p>\n<p>Trong một mô hình thật: <code>np.linalg.lstsq</code> và hồi quy tuyến tính của scikit-learn làm theo cách này nên cột bị lặp không làm chúng sập. Dù vậy, trọng số riêng của từng cột như thế chẳng nói lên mấy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "careful_weights([[2]], [6]) · Print s for the table with two equal columns. One number is large, the other almost 0.",
+              "vi": "careful_weights([[2]], [6]) · Bạn in s của bảng có hai cột giống nhau. Một số lớn, số kia gần bằng 0."
+            },
+            "goi": "careful_weights([[2]], [6])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3.0], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "careful_weights([[1, 0], [0, 2], [0, 0]], [3, 8, 5]) · Print s for the table with two equal columns. One number is large, the other almost 0.",
+              "vi": "careful_weights([[1, 0], [0, 2], [0, 0]], [3, 8, 5]) · Bạn in s của bảng có hai cột giống nhau. Một số lớn, số kia gần bằng 0."
+            },
+            "goi": "careful_weights([[1, 0], [0, 2], [0, 0]], [3, 8, 5])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3.0, 4.0], 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "careful_weights([[1, 1], [2, 2], [3, 3]], [2, 4, 6]) · Two equal columns share the work equally.",
+              "vi": "careful_weights([[1, 1], [2, 2], [3, 3]], [2, 4, 6]) · Hai cột giống nhau chia đều công việc."
+            },
+            "goi": "careful_weights([[1, 1], [2, 2], [3, 3]], [2, 4, 6])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0, 1.0], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "careful_weights([[1, 10], [2, 20]], [101, 202]) · The answer with the shortest list of weights is chosen among infinitely many.",
+              "vi": "careful_weights([[1, 10], [2, 20]], [101, 202]) · Trong vô số đáp án, bộ trọng số có độ dài ngắn nhất được chọn."
+            },
+            "goi": "careful_weights([[1, 10], [2, 20]], [101, 202])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.9999999999999997, 9.999999999999996], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "careful_weights([[1, 1], [1, 2], [1, 3]], [3, 6, 7]) · Print s for the table with two equal columns. One number is large, the other almost 0.",
+              "vi": "careful_weights([[1, 1], [1, 2], [1, 3]], [3, 6, 7]) · Bạn in s của bảng có hai cột giống nhau. Một số lớn, số kia gần bằng 0."
+            },
+            "goi": "careful_weights([[1, 1], [1, 2], [1, 3]], [3, 6, 7])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.3333333333333306, 2.0000000000000013], 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leave out directions with a strength of almost 0.|||Bạn bỏ những hướng có độ mạnh gần 0."
+        },
+        {
+          "loi": "Divide by the strength to undo it.|||Bạn chia cho độ mạnh để gỡ nó ra."
+        },
+        {
+          "loi": "svd returns Vt, already flipped. Flip it back for the last step.|||svd trả về Vt, tức là đã lật sẵn. Bước cuối bạn phải lật nó lại."
+        },
+        {
+          "loi": "Drop weak directions, not weak columns.|||Bạn bỏ hướng yếu, đừng bỏ cột."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

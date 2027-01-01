@@ -1,0 +1,377 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-4-1-doc-lap-hang",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-4-1-doc-lap-hang"
+  },
+  "exercises": [
+    {
+      "title": "Three columns, two facts",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A cinema snack bar logs popcorn, drinks and the total. The total is popcorn plus drinks, so it repeats what the first two columns already say. The rank of a table counts the columns that bring something new. Such columns are called independent.</p>\n<p>The same idea makes big models cheaper to adjust. Instead of storing a full 1000 × 500 change, LoRA stores two thin tables, 1000 × 8 and 8 × 500, whose product has rank at most 8.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>rank(log)</code>, <code>rank(log[:, [0, 1]])</code>, <code>thin</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy bắp nước ở rạp ghi số bắp, số nước và tổng cộng. Tổng bằng bắp cộng nước nên nó chỉ nhắc lại điều hai cột đầu đã nói. Hạng của một bảng đếm xem có mấy cột mang tin mới. Các cột như vậy gọi là độc lập.</p>\n<p>Cũng ý đó giúp chỉnh mô hình lớn rẻ hơn. Thay vì lưu cả bảng thay đổi 1000 × 500, LoRA lưu hai bảng hẹp, 1000 × 8 và 8 × 500, tích của chúng có hạng nhiều nhất là 8.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>rank(log)</code>, <code>rank(log[:, [0, 1]])</code>, <code>thin</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Ask of each column: can I compute it from the columns before it?|||Với mỗi cột, bạn hỏi: có tính được nó từ các cột đứng trước không?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\nlog = np.array([[3, 1, 4],\n                [2, 5, 7],\n                [6, 0, 6],\n                [1, 1, 2]])\n\ndef rank(table):\n    return int(np.linalg.matrix_rank(table))\n\nfull = 1000 * 500\nthin = 1000 * 8 + 8 * 500\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\nlog = np.array([[3, 1, 4],\n                [2, 5, 7],\n                [6, 0, 6],\n                [1, 1, 2]])\n\ndef rank(table):\n    return int(np.linalg.matrix_rank(table))\n\nfull = 1000 * 500\nthin = 1000 * 8 + 8 * 500\n\ndef predict():\n    return (2, 2, 12000)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Dropping the total keeps the rank at 2, so no information is lost. The thin tables need 12000 numbers instead of 500000, about 42 times fewer.</p>\n<p>Where this lives in a real model: a total column or a full set of one-hot columns next to a bias lets endless many weight sets give the same prediction. LoRA uses low rank on purpose, so that a big model can be adjusted on one graphics card.</p>",
+      "solutionExplanationHtmlVi": "<p>Bỏ cột tổng đi thì hạng vẫn là 2, tức không mất tin gì. Hai bảng hẹp chỉ cần 12000 con số thay vì 500000, ít hơn khoảng 42 lần.</p>\n<p>Trong một mô hình thật: một cột tổng, hay đủ bộ cột one-hot đứng cạnh bias, khiến vô số bộ trọng số cho cùng một dự báo. LoRA thì cố ý dùng hạng thấp để chỉnh được mô hình lớn trên một card đồ hoạ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · rank(log) · Ask of each column: can I compute it from the columns before it?",
+              "vi": "predict()[0] · rank(log) · Với mỗi cột, bạn hỏi: có tính được nó từ các cột đứng trước không?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · rank(log[:, [0, 1]]) · Ask of each column: can I compute it from the columns before it?",
+              "vi": "predict()[1] · rank(log[:, [0, 1]]) · Với mỗi cột, bạn hỏi: có tính được nó từ các cột đứng trước không?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · thin · Ask of each column: can I compute it from the columns before it?",
+              "vi": "predict()[2] · thin · Với mỗi cột, bạn hỏi: có tính được nó từ các cột đứng trước không?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "12000"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 2, 12000)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The third column is the sum of the other two and brings nothing new.|||Cột thứ ba là tổng của hai cột kia nên không mang tin gì mới."
+        },
+        {
+          "loi": "Popcorn and drinks are not multiples of each other.|||Cột bắp và cột nước không phải là bội của nhau."
+        },
+        {
+          "loi": "Two thin tables hold 8000 and 4000 numbers.|||Hai bảng hẹp chứa 8000 và 4000 con số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An address in the slanted old town",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In the old town the streets run slanted. People there do not say \"3 east, 4 north\". They say \"2 blocks along Silk Street and 1 block along Drum Street\". Both name the same corner. With street directions <code>u</code> and <code>v</code>, the slanted address <code>(p, q)</code> of a corner <code>x</code> satisfies <code>p·u + q·v = x</code>. The two directions are called a basis.</p>\n<p>It works only if the two streets point in different directions. If they are parallel, most corners cannot be reached.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>slanted_address(u, v, x)</code> in <code>main.py</code>.</li>\n  <li><code>u</code>, <code>v</code> and <code>x</code> are lists of 2 ints. Do not use numpy.</li>\n  <li>Return <code>(p, q)</code>, two floats with p·u + q·v = x.</li>\n  <li>When u and v are parallel, or one of them is [0, 0], return <code>None</code>, even if x happens to lie on that line.</li>\n  <li>Help: with d = u[0]·v[1] - u[1]·v[0], the answers are p = (x[0]·v[1] - x[1]·v[0]) / d and q = (u[0]·x[1] - u[1]·x[0]) / d. The streets are parallel exactly when d = 0.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import slanted_address; print(slanted_address([1, 1], [1, -1], [3, 1]))\"</code>. You should see <code>(2.0, 1.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở khu phố cổ, đường phố chạy xiên. Dân ở đó không nói \"3 về đông, 4 về bắc\". Họ nói \"đi 2 dãy nhà dọc phố Lụa rồi 1 dãy dọc phố Trống\". Hai cách chỉ cùng một góc phố. Với hướng phố <code>u</code> và <code>v</code>, địa chỉ xiên <code>(p, q)</code> của góc phố <code>x</code> thoả <code>p·u + q·v = x</code>. Hai hướng đó gọi là một cơ sở.</p>\n<p>Cách này chỉ dùng được khi hai phố chạy theo hai hướng khác nhau. Nếu chúng song song thì hầu hết các góc phố đều không tới được.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>slanted_address(u, v, x)</code> trong <code>main.py</code>.</li>\n  <li><code>u</code>, <code>v</code> và <code>x</code> là ba danh sách, mỗi danh sách 2 số nguyên. Bạn đừng dùng numpy.</li>\n  <li>Bạn trả <code>(p, q)</code>, hai số thực thoả p·u + q·v = x.</li>\n  <li>Khi u và v song song, hoặc một trong hai là [0, 0], bạn trả <code>None</code>, kể cả khi x tình cờ nằm trên đường đó.</li>\n  <li>Gợi sẵn cho bạn: đặt d = u[0]·v[1] - u[1]·v[0] thì p = (x[0]·v[1] - x[1]·v[0]) / d và q = (u[0]·x[1] - u[1]·x[0]) / d. Hai phố song song đúng khi d = 0.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import slanted_address; print(slanted_address([1, 1], [1, -1], [3, 1]))\"</code>. Màn hình phải hiện <code>(2.0, 1.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "slanted_address([1, 1], [1, -1], [3, 1])",
+          "output": "(2.0, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "slanted_address([2, 0], [1, 4], [5, 4])",
+          "output": "(2.0, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "slanted_address([1, 2], [3, 6], [2, 4])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute d first. If it is not 0, put your p and q back into p·u + q·v.|||Bạn tính d trước. Nếu nó khác 0, hãy thay p và q trở lại vào p·u + q·v.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def slanted_address(u, v, x):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def slanted_address(u, v, x):\n    d = u[0] * v[1] - u[1] * v[0]\n    if d == 0:\n        return None\n    p = (x[0] * v[1] - x[1] * v[0]) / d\n    q = (u[0] * x[1] - u[1] * x[0]) / d\n    return p, q\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The corner did not move, only its name changed from [3, 1] to (2, 1). Two independent directions give every corner exactly one address. Two parallel streets give most corners none, and the lucky ones endless many.</p>\n<p>Where this lives in a real model: PCA gives every row a new address along better streets. The data stays the same; only the axes used to describe it change.</p>",
+      "solutionExplanationHtmlVi": "<p>Góc phố vẫn đứng yên, chỉ có tên gọi đổi từ [3, 1] sang (2, 1). Hai hướng độc lập cho mỗi góc phố đúng một địa chỉ. Hai phố song song thì đa số góc không có địa chỉ nào, còn vài góc may mắn lại có vô số.</p>\n<p>Trong một mô hình thật: PCA cho mỗi dòng dữ liệu một địa chỉ mới theo những con phố hợp hơn. Dữ liệu vẫn vậy, chỉ có hệ trục dùng để mô tả nó là đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slanted_address([1, 1], [1, -1], [3, 1]) · Check: 2·[1, 1] + 1·[1, -1] = [3, 1].",
+              "vi": "slanted_address([1, 1], [1, -1], [3, 1]) · Thử lại: 2·[1, 1] + 1·[1, -1] = [3, 1]."
+            },
+            "goi": "slanted_address([1, 1], [1, -1], [3, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slanted_address([2, 0], [1, 4], [5, 4]) · Compute d first. If it is not 0, put your p and q back into p·u + q·v.",
+              "vi": "slanted_address([2, 0], [1, 4], [5, 4]) · Bạn tính d trước. Nếu nó khác 0, hãy thay p và q trở lại vào p·u + q·v."
+            },
+            "goi": "slanted_address([2, 0], [1, 4], [5, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slanted_address([1, 2], [3, 6], [2, 4]) · The second street is the first one, three times longer.",
+              "vi": "slanted_address([1, 2], [3, 6], [2, 4]) · Phố thứ hai cùng hướng với phố thứ nhất, chỉ dài gấp ba."
+            },
+            "goi": "slanted_address([1, 2], [3, 6], [2, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slanted_address([0, 2], [4, 0], [2, 5]) · Compute d first. If it is not 0, put your p and q back into p·u + q·v.",
+              "vi": "slanted_address([0, 2], [4, 0], [2, 5]) · Bạn tính d trước. Nếu nó khác 0, hãy thay p và q trở lại vào p·u + q·v."
+            },
+            "goi": "slanted_address([0, 2], [4, 0], [2, 5])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.5, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slanted_address([0, 0], [1, 3], [1, 3]) · Compute d first. If it is not 0, put your p and q back into p·u + q·v.",
+              "vi": "slanted_address([0, 0], [1, 3], [1, 3]) · Bạn tính d trước. Nếu nó khác 0, hãy thay p và q trở lại vào p·u + q·v."
+            },
+            "goi": "slanted_address([0, 0], [1, 3], [1, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the order: p belongs to u, q belongs to v.|||Bạn giữ đúng thứ tự: p đi với u, q đi với v."
+        },
+        {
+          "loi": "Parallel streets make d equal to 0. Test it before dividing.|||Hai phố song song thì d bằng 0. Bạn kiểm trước khi chia."
+        },
+        {
+          "loi": "q uses u and x, in that order.|||q dùng u rồi tới x, theo đúng thứ tự đó."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Columns that say nothing new",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A bicycle workshop exports a table for a model. Somebody added helpful extra columns: totals, doubled values, a column of ones next to a full set of yes/no columns. The model still runs, but its weights jump wildly from week to week. You write a filter that walks from left to right and keeps a column only when it raises the rank, the number of independent columns.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>useful_columns(X)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a list of rows of small ints, at least 1 row and 1 column.</li>\n  <li>Go through the columns from left to right. Keep a column when the rank of the kept columns together with it is larger than the rank of the kept columns alone. <code>np.linalg.matrix_rank(table)</code> gives the rank. No columns at all have rank 0.</li>\n  <li>Return the list of kept column numbers, counted from 0, in increasing order, as ints.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import useful_columns; print(useful_columns([[3, 1, 4], [2, 5, 7], [6, 0, 6]]))\"</code>. You should see <code>[0, 1]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm xe đạp xuất một bảng cho mô hình. Có người tốt bụng thêm vài cột: cột tổng, cột nhân đôi, cột toàn số 1 nằm cạnh đủ bộ cột có hay không. Mô hình vẫn chạy nhưng trọng số tuần này nhảy một kiểu, tuần sau nhảy kiểu khác. Bạn viết bộ lọc đi từ trái sang phải, chỉ giữ lại cột nào làm tăng hạng, tức tăng số cột độc lập.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>useful_columns(X)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách các hàng gồm số nguyên nhỏ, ít nhất 1 hàng và 1 cột.</li>\n  <li>Bạn đi qua các cột từ trái sang phải. Giữ một cột khi hạng của những cột đã giữ cộng thêm nó lớn hơn hạng của những cột đã giữ. <code>np.linalg.matrix_rank(table)</code> cho ra hạng. Chưa giữ cột nào thì hạng là 0.</li>\n  <li>Bạn trả danh sách số thứ tự các cột được giữ, đếm từ 0, tăng dần, kiểu số nguyên.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import useful_columns; print(useful_columns([[3, 1, 4], [2, 5, 7], [6, 0, 6]]))\"</code>. Màn hình phải hiện <code>[0, 1]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "useful_columns([[3, 1, 4], [2, 5, 7], [6, 0, 6]])",
+          "output": "[0, 1]",
+          "explanation": null
+        },
+        {
+          "input": "useful_columns([[1, 1, 0, 0], [1, 0, 1, 0], [1, 0, 0, 1], [1, 1, 0, 0]])",
+          "output": "[0, 1, 2]",
+          "explanation": null
+        },
+        {
+          "input": "useful_columns([[2, 4, 1], [3, 6, 5]])",
+          "output": "[0, 2]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep a list of accepted column numbers and test one more number at a time.|||Bạn giữ danh sách số thứ tự cột đã nhận rồi thử thêm từng số một.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def useful_columns(X):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def useful_columns(X):\n    import numpy as np\n    X = np.array(X, dtype=float)\n    kept = []\n    for j in range(X.shape[1]):\n        if np.linalg.matrix_rank(X[:, kept + [j]]) > len(kept):\n            kept.append(j)\n    return kept\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The total column fits inside the span of the first two, so the rank stays at 2. The bias plus all yes/no columns is the classic trap: the ones column is their sum, so one of them must go.</p>\n<p>Where this lives in a real model: regression tables are cleaned this way before anyone reads the weights. With real measurements columns are almost dependent, never exactly, and then the condition number of lesson 4.5 is the better alarm.</p>",
+      "solutionExplanationHtmlVi": "<p>Cột tổng nằm gọn trong những gì hai cột đầu pha ra được nên hạng vẫn là 2. Bias đi cùng đủ bộ cột có hay không là cái bẫy kinh điển: cột toàn số 1 bằng tổng của chúng, nên phải bỏ bớt một cột.</p>\n<p>Trong một mô hình thật: người ta dọn bảng hồi quy như vậy trước khi đọc trọng số. Với số đo thật, các cột chỉ gần phụ thuộc chứ ít khi đúng tuyệt đối, khi đó số điều kiện ở bài 4.5 là cái chuông tốt hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "useful_columns([[3, 1, 4], [2, 5, 7], [6, 0, 6]]) · Column 2 is column 0 plus column 1.",
+              "vi": "useful_columns([[3, 1, 4], [2, 5, 7], [6, 0, 6]]) · Cột 2 bằng cột 0 cộng cột 1."
+            },
+            "goi": "useful_columns([[3, 1, 4], [2, 5, 7], [6, 0, 6]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "useful_columns([[1, 1, 0, 0], [1, 0, 1, 0], [1, 0, 0, 1], [1, 1, 0, 0]]) · The three yes/no columns add up to the column of ones.",
+              "vi": "useful_columns([[1, 1, 0, 0], [1, 0, 1, 0], [1, 0, 0, 1], [1, 1, 0, 0]]) · Ba cột có hay không cộng lại thành đúng cột toàn số 1."
+            },
+            "goi": "useful_columns([[1, 1, 0, 0], [1, 0, 1, 0], [1, 0, 0, 1], [1, 1, 0, 0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 1, 2]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "useful_columns([[2, 4, 1], [3, 6, 5]]) · Column 1 is column 0 doubled.",
+              "vi": "useful_columns([[2, 4, 1], [3, 6, 5]]) · Cột 1 là cột 0 nhân đôi."
+            },
+            "goi": "useful_columns([[2, 4, 1], [3, 6, 5]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 2]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "useful_columns([[0, 7], [0, 1]]) · A column of zeros adds nothing.",
+              "vi": "useful_columns([[0, 7], [0, 1]]) · Cột toàn số 0 không thêm được gì."
+            },
+            "goi": "useful_columns([[0, 7], [0, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "useful_columns([[1, 2, 3], [4, 5, 7]]) · With 2 rows there are at most 2 independent columns.",
+              "vi": "useful_columns([[1, 2, 3], [4, 5, 7]]) · Chỉ có 2 hàng thì nhiều nhất cũng chỉ có 2 cột độc lập."
+            },
+            "goi": "useful_columns([[1, 2, 3], [4, 5, 7]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 1]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing single columns misses sums. Check the kept columns together.|||So từng cặp cột thì bỏ sót cột tổng. Bạn phải xét chung với các cột đã giữ."
+        },
+        {
+          "loi": "A first column of zeros must not be kept.|||Cột đầu mà toàn số 0 thì đừng giữ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

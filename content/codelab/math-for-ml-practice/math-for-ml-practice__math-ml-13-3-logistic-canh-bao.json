@@ -1,0 +1,379 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-13-3-logistic-canh-bao",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-13-3-logistic-canh-bao"
+  },
+  "exercises": [
+    {
+      "title": "Large weights cost rent",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A beekeeper trains a small model that warns before a swarm flies off. Only few swarms are in the notes, so the model is tempted to use gigantic weights and to be absolutely sure about everything.</p>\n<p>Against this there is a rent: for the weights w you pay (sum of w × w) / (2 × n), where n is the number of notes. The total bill is J = loss + rent. With many notes the rent per note is small, with few notes it is strict.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>rent([3, 4], 10)</code>, <code>shy &lt; bold</code>, <code>rent([3, 4], 1000) &lt; 0.02</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người nuôi ong huấn luyện một mô hình nhỏ để báo trước khi đàn ong bay đi. Sổ ghi chỉ có vài lần như vậy, nên mô hình rất muốn dùng trọng số khổng lồ và chắc chắn tuyệt đối về mọi thứ.</p>\n<p>Để chống lại, ta đặt tiền thuê: với các trọng số w, phải trả (tổng của w × w) / (2 × n), trong đó n là số dòng ghi chép. Tổng hoá đơn là J = mất mát + tiền thuê. Nhiều ghi chép thì tiền thuê tính ra nhỏ, ít ghi chép thì rất gắt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>rent([3, 4], 10)</code>, <code>shy &lt; bold</code>, <code>rent([3, 4], 1000) &lt; 0.02</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Square the weights first, then add, then divide by 2n.|||Bạn bình phương các trọng số trước, rồi cộng, rồi chia cho 2n.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rent(w, n):\n    return sum(v * v for v in w) / (2 * n)\n\nshy = 0.5 + rent([1, 1], 4)\nbold = 0.25 + rent([3, 1], 4)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rent(w, n):\n    return sum(v * v for v in w) / (2 * n)\n\nshy = 0.5 + rent([1, 1], 4)\nbold = 0.25 + rent([3, 1], 4)\n\ndef predict():\n    return (1.25, True, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The bold model has the smaller loss and still loses the comparison. With 1000 notes the same weights cost almost nothing: if there is much evidence, the model may be bold.</p>\n<p>Where this lives in a real model: this is L2 regularisation. If one straight cut separates all examples perfectly, the weights would grow forever without it.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình táo bạo có mất mát nhỏ hơn mà vẫn thua. Với 1000 dòng ghi chép, cùng những trọng số ấy gần như chẳng tốn gì: có nhiều bằng chứng thì mô hình được phép táo bạo.</p>\n<p>Trong một mô hình thật: đây là điều chuẩn L2. Nếu một đường thẳng tách được mọi ví dụ một cách hoàn hảo thì không có nó, trọng số sẽ lớn lên mãi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · rent([3, 4], 10) · Square the weights first, then add, then divide by 2n.",
+              "vi": "predict()[0] · rent([3, 4], 10) · Bạn bình phương các trọng số trước, rồi cộng, rồi chia cho 2n."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · shy < bold · Square the weights first, then add, then divide by 2n.",
+              "vi": "predict()[1] · shy < bold · Bạn bình phương các trọng số trước, rồi cộng, rồi chia cho 2n."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · rent([3, 4], 1000) < 0.02 · Square the weights first, then add, then divide by 2n.",
+              "vi": "predict()[2] · rent([3, 4], 1000) < 0.02 · Bạn bình phương các trọng số trước, rồi cộng, rồi chia cho 2n."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.25, True, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "(9 + 16) / 20."
+        },
+        {
+          "loi": "0.5 + 2/8 = 0.75 against 0.25 + 10/8 = 1.5.|||0,5 + 2/8 = 0,75 so với 0,25 + 10/8 = 1,5."
+        },
+        {
+          "loi": "25 / 2000 = 0.0125.|||25 / 2000 = 0,0125."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The bill and its slope",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Now the beekeeper needs the whole bill for given weights, and the slope that tells how to change them. Each note is a row that already begins with a 1. So the first weight is the base level, and it pays rent like all others.</p>\n<p>Raw scores: z = X @ w. Loss of a note with label y: <code>log(1 + e^z) - y × z</code>, computed safely by <code>np.logaddexp(0, z) - y * z</code>. The chance is p = 1 / (1 + e^(-z)).</p>\n<p>Total bill: J = average loss + (w · w) / (2n).</p>\n<p>Slope: Xᵀ @ (p - y) / n + w / n. The second part is the slope of the rent.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>bill_and_slope(X, y, w)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a nested list (n notes × weights), its first column is 1 everywhere. <code>y</code> holds 1 or 0 per note, <code>w</code> one number per weight.</li>\n  <li>Return <code>(J, slope)</code>: a float and a list of floats. Scores may be as large as 1000 or as small as -1000; the results must still be ordinary numbers.</li>\n  <li>By hand: X = [[1, 0]], y = [1], w = [0, 0]: z = 0, p = 0.5, J = log(2) ≈ 0.6931, slope = [-0.5, 0].</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import bill_and_slope; print(bill_and_slope([[1, 0]], [1], [0, 0]))\"</code>. You should see about <code>(0.6931471806, [-0.5, 0.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giờ người nuôi ong cần cả hoá đơn cho một bộ trọng số, và độ dốc cho biết nên đổi chúng thế nào. Mỗi dòng ghi chép là một hàng đã bắt đầu sẵn bằng số 1. Vậy trọng số đầu tiên là mức nền, và nó cũng trả tiền thuê như các trọng số khác.</p>\n<p>Điểm thô: z = X @ w. Mất mát của một dòng có nhãn y: <code>log(1 + e^z) - y × z</code>, tính an toàn bằng <code>np.logaddexp(0, z) - y * z</code>. Khả năng là p = 1 / (1 + e^(-z)).</p>\n<p>Tổng hoá đơn: J = mất mát trung bình + (w · w) / (2n).</p>\n<p>Độ dốc: Xᵀ @ (p - y) / n + w / n. Phần thứ hai là độ dốc của tiền thuê.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>bill_and_slope(X, y, w)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách lồng nhau (n dòng × số trọng số), cột đầu toàn số 1. <code>y</code> ghi 1 hoặc 0 cho mỗi dòng, <code>w</code> có mỗi trọng số một số.</li>\n  <li>Bạn trả <code>(J, slope)</code>: một số thực và một danh sách số thực. Điểm có thể lớn tới 1000 hoặc nhỏ tới -1000; kết quả vẫn phải là số bình thường.</li>\n  <li>Tính tay: X = [[1, 0]], y = [1], w = [0, 0]: z = 0, p = 0,5, J = log(2) ≈ 0,6931, slope = [-0,5; 0].</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import bill_and_slope; print(bill_and_slope([[1, 0]], [1], [0, 0]))\"</code>. Màn hình phải hiện xấp xỉ <code>(0.6931471806, [-0.5, 0.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bill_and_slope([[1, 0]], [1], [0, 0])",
+          "output": "≈ (0.6931471806, [-0.5, 0.0])",
+          "explanation": null
+        },
+        {
+          "input": "bill_and_slope([[1, 0], [1, 2]], [0, 1], [0, 1])",
+          "output": "≈ (0.6600375958, [0.190398539, 0.380797078])",
+          "explanation": null
+        },
+        {
+          "input": "bill_and_slope([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], [-0.5, 1.5])",
+          "output": "≈ (0.7605857217, [0.0351737476, 0.5033896561])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute loss and rent separately for the second test: about 0.4100 and 0.25.|||Bạn tính riêng mất mát và tiền thuê cho ca thứ hai: khoảng 0,4100 và 0,25.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bill_and_slope(X, y, w):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bill_and_slope(X, y, w):\n    import numpy as np\n    X, y, w = (np.array(a, dtype=float) for a in (X, y, w))\n    n = len(X)\n    z = X @ w\n    J = np.mean(np.logaddexp(0, z) - y * z) + w @ w / (2 * n)\n    p = np.exp(-np.logaddexp(0, -z))\n    slope = X.T @ (p - y) / n + w / n\n    return float(J), slope.tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>At the best weights the pull of the data and the pull of the rent cancel each other. If your own result differs from a library, compare two things first: what is the rent divided by, and does the base level pay?</p>\n<p>Where this lives in a real model: most libraries leave the base level free of rent, because it only shifts the overall frequency. Here it pays so that the formula stays short.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở bộ trọng số tốt nhất, lực kéo của dữ liệu và lực kéo của tiền thuê triệt tiêu nhau. Nếu kết quả của bạn khác thư viện, bạn so hai điều trước: tiền thuê chia cho cái gì, và mức nền có trả không?</p>\n<p>Trong một mô hình thật: đa số thư viện miễn tiền thuê cho mức nền, vì nó chỉ dịch tần suất chung. Ở đây nó cũng trả để công thức ngắn gọn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill_and_slope([[1, 0]], [1], [0, 0]) · Compute loss and rent separately for the second test: about 0.4100 and 0.25.",
+              "vi": "bill_and_slope([[1, 0]], [1], [0, 0]) · Bạn tính riêng mất mát và tiền thuê cho ca thứ hai: khoảng 0,4100 và 0,25."
+            },
+            "goi": "bill_and_slope([[1, 0]], [1], [0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.6931471805599453, [-0.5, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill_and_slope([[1, 0], [1, 2]], [0, 1], [0, 1]) · Compute loss and rent separately for the second test: about 0.4100 and 0.25.",
+              "vi": "bill_and_slope([[1, 0], [1, 2]], [0, 1], [0, 1]) · Bạn tính riêng mất mát và tiền thuê cho ca thứ hai: khoảng 0,4100 và 0,25."
+            },
+            "goi": "bill_and_slope([[1, 0], [1, 2]], [0, 1], [0, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.660037595801459, [0.1903985389889412, 0.3807970779778824])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill_and_slope([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], [-0.5, 1.5]) · The base level pays rent as well.",
+              "vi": "bill_and_slope([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], [-0.5, 1.5]) · Mức nền cũng phải trả tiền thuê."
+            },
+            "goi": "bill_and_slope([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], [-0.5, 1.5])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.7605857217381219, [0.035173747628890695, 0.5033896561260981])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill_and_slope([[1, 1000], [1, -1000]], [0, 1], [0, 1]) · Both notes are completely wrong, but nothing may overflow.",
+              "vi": "bill_and_slope([[1, 1000], [1, -1000]], [0, 1], [0, 1]) · Cả hai dòng đều sai hoàn toàn, nhưng không gì được tràn."
+            },
+            "goi": "bill_and_slope([[1, 1000], [1, -1000]], [0, 1], [0, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1000.25, [0.0, 1000.5])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The rent is divided by 2n.|||Tiền thuê chia cho 2n."
+        },
+        {
+          "loi": "The rent has a slope too: w / n.|||Tiền thuê cũng có độ dốc: w / n."
+        },
+        {
+          "loi": "The first weight pays rent, too.|||Trọng số đầu tiên cũng trả tiền thuê."
+        },
+        {
+          "loi": "The mistake is p - y.|||Phần sai là p - y."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The bees get their early warning",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Everything is ready for training. The optimiser is Adam: it remembers an average of the slopes (m) and an average of their squares (v), so that every weight gets a step of a sensible size.</p>\n<p>Start with w, m and v full of zeros. For the steps t = 1, 2, 3, …:</p>\n<p>1. Slope of the bill: z = X @ w, p = 1 / (1 + e^(-z)), g = Xᵀ @ (p - y) / n + w / n.</p>\n<p>2. m = 0.9 × m + 0.1 × g, and v = 0.999 × v + 0.001 × g × g.</p>\n<p>3. Both start at 0 and are therefore too small at first. Correct this: a = m / (1 - 0.9^t), b = v / (1 - 0.999^t).</p>\n<p>4. w = w - rate × a / (√b + 0.00000001).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>train_warning(X, y, rate, steps)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> (n notes × weights) begins with a column of ones, <code>y</code> holds 1 or 0 per note. <code>rate</code> is above 0, <code>steps</code> is a whole number of 0 or more. All operations work position by position on the lists.</li>\n  <li><code>J</code> is the bill at the final weights: average of log(1 + e^z) - y × z, plus (w · w) / (2n).</li>\n  <li>Return <code>(w, J)</code>: a list of floats and a float. With steps = 0 the weights are zeros and J = log(2) ≈ 0.6931.</li>\n  <li>By hand, step 1: a = g and b = g × g, so a / √b is just the sign of g. Every weight moves by almost exactly <code>rate</code>, against the sign of its slope.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import train_warning; print(train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 0))\"</code>. You should see about <code>([0.0, 0.0], 0.6931471806)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mọi thứ đã sẵn sàng để huấn luyện. Bộ tối ưu là Adam: nó nhớ trung bình của các độ dốc (m) và trung bình của bình phương chúng (v), nhờ đó mỗi trọng số được bước một bước có độ lớn hợp lý.</p>\n<p>Bắt đầu với w, m và v toàn số 0. Với các bước t = 1, 2, 3, …:</p>\n<p>1. Độ dốc của hoá đơn: z = X @ w, p = 1 / (1 + e^(-z)), g = Xᵀ @ (p - y) / n + w / n.</p>\n<p>2. m = 0,9 × m + 0,1 × g, và v = 0,999 × v + 0,001 × g × g.</p>\n<p>3. Cả hai khởi đầu bằng 0 nên lúc đầu quá nhỏ. Bạn sửa lại: a = m / (1 - 0,9^t), b = v / (1 - 0,999^t).</p>\n<p>4. w = w - rate × a / (√b + 0,00000001).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>train_warning(X, y, rate, steps)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> (n dòng × số trọng số) bắt đầu bằng cột toàn số 1, <code>y</code> ghi 1 hoặc 0 cho mỗi dòng. <code>rate</code> lớn hơn 0, <code>steps</code> là số nguyên từ 0 trở lên. Mọi phép tính làm theo từng vị trí của danh sách.</li>\n  <li><code>J</code> là hoá đơn tại bộ trọng số cuối: trung bình của log(1 + e^z) - y × z, cộng (w · w) / (2n).</li>\n  <li>Bạn trả <code>(w, J)</code>: một danh sách số thực và một số thực. Với steps = 0, các trọng số bằng 0 và J = log(2) ≈ 0,6931.</li>\n  <li>Tính tay, bước 1: a = g và b = g × g, nên a / √b chỉ là dấu của g. Mỗi trọng số dời gần đúng <code>rate</code>, ngược với dấu của độ dốc.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import train_warning; print(train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 0))\"</code>. Màn hình phải hiện xấp xỉ <code>([0.0, 0.0], 0.6931471806)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 0)",
+          "output": "≈ ([0.0, 0.0], 0.6931471806)",
+          "explanation": null
+        },
+        {
+          "input": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 1)",
+          "output": "≈ ([-0.0299999982, 0.0299999993], 0.6761440321)",
+          "explanation": null
+        },
+        {
+          "input": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 2)",
+          "output": "≈ ([-0.0599050517, 0.0599542912], 0.6601647893)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Test with steps = 1 first. If the weights are not ±rate, look at the correction in step 3.|||Bạn thử steps = 1 trước. Nếu trọng số không phải ±rate, hãy xem lại phép sửa ở bước 3.",
+        "The bill should go down: 0.693, 0.676, 0.660, … 0.530.|||Hoá đơn phải giảm dần: 0,693; 0,676; 0,660; … 0,530."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def train_warning(X, y, rate, steps):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def train_warning(X, y, rate, steps):\n    import numpy as np\n    X, y = np.array(X, dtype=float), np.array(y, dtype=float)\n    n, k = X.shape\n    w, m, v = np.zeros(k), np.zeros(k), np.zeros(k)\n    for t in range(1, steps + 1):\n        p = np.exp(-np.logaddexp(0, -(X @ w)))\n        g = X.T @ (p - y) / n + w / n\n        m = 0.9 * m + 0.1 * g\n        v = 0.999 * v + 0.001 * g * g\n        a = m / (1 - 0.9 ** t)\n        b = v / (1 - 0.999 ** t)\n        w = w - rate * a / (np.sqrt(b) + 1e-8)\n    z = X @ w\n    J = np.mean(np.logaddexp(0, z) - y * z) + w @ w / (2 * n)\n    return w.tolist(), float(J)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>About fifteen lines train a real model: score, chance, mistake, slope, step. The chain rule, the logarithm and the averages from earlier chapters each have their fixed place in it.</p>\n<p>Where this lives in a real model: in PyTorch these lines are called <code>loss.backward()</code> and <code>optimizer.step()</code>. Now you know what is behind them and can check them on a tiny example.</p>",
+      "solutionExplanationHtmlVi": "<p>Chừng mười lăm dòng là huấn luyện được một mô hình thật: điểm, khả năng, phần sai, độ dốc, bước. Quy tắc chuỗi, logarit và các trung bình ở những chương trước đều có chỗ cố định trong đó.</p>\n<p>Trong một mô hình thật: trong PyTorch, những dòng này có tên là <code>loss.backward()</code> và <code>optimizer.step()</code>. Giờ bạn biết đằng sau chúng là gì và tự kiểm được trên một ví dụ bé xíu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 0) · Test with steps = 1 first. If the weights are not ±rate, look at the correction in step 3.",
+              "vi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 0) · Bạn thử steps = 1 trước. Nếu trọng số không phải ±rate, hãy xem lại phép sửa ở bước 3."
+            },
+            "goi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0, 0.0], 0.6931471805599453)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 1) · The first step has the size of the rate.",
+              "vi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 1) · Bước đầu có độ lớn bằng rate."
+            },
+            "goi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-0.029999998200000128, 0.02999999928000004], 0.6761440321325927)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 2) · Test with steps = 1 first. If the weights are not ±rate, look at the correction in step 3.",
+              "vi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 2) · Bạn thử steps = 1 trước. Nếu trọng số không phải ±rate, hãy xem lại phép sửa ở bước 3."
+            },
+            "goi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-0.059905051680831545, 0.05995429120522304], 0.6601647893436984)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 50) · Test with steps = 1 first. If the weights are not ±rate, look at the correction in step 3.",
+              "vi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 50) · Bạn thử steps = 1 trước. Nếu trọng số không phải ±rate, hãy xem lại phép sửa ở bước 3."
+            },
+            "goi": "train_warning([[1, -1], [1, 0.5], [1, 2]], [0, 0, 1], 0.03, 50)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-0.43638141139560416, 0.6623438213916657], 0.5295637783108521)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_warning([[1, 1], [1, 3], [1, -2], [1, 0]], [1, 1, 0, 0], 0.1, 20) · Test with steps = 1 first. If the weights are not ±rate, look at the correction in step 3.",
+              "vi": "train_warning([[1, 1], [1, 3], [1, -2], [1, 0]], [1, 1, 0, 0], 0.1, 20) · Bạn thử steps = 1 trước. Nếu trọng số không phải ±rate, hãy xem lại phép sửa ở bước 3."
+            },
+            "goi": "train_warning([[1, 1], [1, 3], [1, -2], [1, 0]], [1, 1, 0, 0], 0.1, 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-0.21341023361652897, 1.1272092552247897], 0.4274913737880709)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Correct m and v for their start at 0.|||Bạn sửa m và v vì chúng khởi đầu bằng 0."
+        },
+        {
+          "loi": "The rent belongs to the slope as well.|||Tiền thuê cũng nằm trong độ dốc."
+        },
+        {
+          "loi": "v remembers the squares of the slopes.|||v nhớ bình phương của độ dốc."
+        },
+        {
+          "loi": "Divide by the root of b.|||Bạn chia cho căn của b."
+        },
+        {
+          "loi": "The bill belongs to the final weights.|||Hoá đơn phải tính tại bộ trọng số cuối."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-1-2-ham-so",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-1-2-ham-so"
+  },
+  "exercises": [
+    {
+      "title": "Discount first or delivery first?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A flower-tea shop has two small functions. <code>half(x)</code> cuts the price in half. <code>ship(x)</code> adds 6 for delivery. Written <code>half(ship(x))</code>, the inner function runs first: add 6, then cut in half. Swapping them changes the bill.</p>\n<p>The shop also uses <code>relu(x) = max(0, x)</code>, which keeps positive numbers and turns negative ones into 0. It tells how much the customer still has to pay after a voucher.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>half(ship(20))</code>, <code>ship(half(20))</code>, <code>relu(20 - 35)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm trà hoa có hai hàm nhỏ. <code>half(x)</code> giảm giá còn một nửa. <code>ship(x)</code> cộng thêm 6 tiền giao. Viết <code>half(ship(x))</code> thì hàm nằm trong chạy trước: cộng 6 rồi mới chia đôi. Đổi chỗ hai hàm là hoá đơn khác ngay.</p>\n<p>Tiệm còn dùng <code>relu(x) = max(0, x)</code>, giữ nguyên số dương và biến số âm thành 0. Nó cho biết khách còn phải trả bao nhiêu sau khi trừ phiếu quà.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>half(ship(20))</code>, <code>ship(half(20))</code>, <code>relu(20 - 35)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Start from the innermost bracket and work outwards.|||Bạn bắt đầu từ cặp ngoặc trong cùng rồi tính dần ra ngoài.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def half(x):\n    return x / 2\n\ndef ship(x):\n    return x + 6\n\ndef relu(x):\n    return max(0, x)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def half(x):\n    return x / 2\n\ndef ship(x):\n    return x + 6\n\ndef relu(x):\n    return max(0, x)\n\ndef predict():\n    return (13.0, 16.0, 0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>half(ship(20)) is (20 + 6) / 2 = 13. ship(half(20)) is 20 / 2 + 6 = 16. The voucher is worth more than the tea, so relu gives 0: nothing left to pay.</p>\n<p>Where this lives in a real model: a network is one function inside another: layer 3 of layer 2 of layer 1. relu sits between the layers, and changing the order changes the answer.</p>",
+      "solutionExplanationHtmlVi": "<p>half(ship(20)) là (20 + 6) / 2 = 13. ship(half(20)) là 20 / 2 + 6 = 16. Phiếu quà lớn hơn tiền trà nên relu cho ra 0: khách không còn phải trả gì.</p>\n<p>Trong một mô hình thật: mạng nơ-ron là hàm lồng trong hàm: tầng 3 của tầng 2 của tầng 1. relu nằm giữa các tầng, đổi thứ tự là đổi kết quả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · half(ship(20)) · Start from the innermost bracket and work outwards.",
+              "vi": "predict()[0] · half(ship(20)) · Bạn bắt đầu từ cặp ngoặc trong cùng rồi tính dần ra ngoài."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "13.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · ship(half(20)) · Start from the innermost bracket and work outwards.",
+              "vi": "predict()[1] · ship(half(20)) · Bạn bắt đầu từ cặp ngoặc trong cùng rồi tính dần ra ngoài."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "16.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · relu(20 - 35) · Start from the innermost bracket and work outwards.",
+              "vi": "predict()[2] · relu(20 - 35) · Bạn bắt đầu từ cặp ngoặc trong cùng rồi tính dần ra ngoài."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(13.0, 16.0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The function inside the brackets runs first.|||Hàm nằm trong ngoặc chạy trước."
+        },
+        {
+          "loi": "relu never returns a negative number.|||relu không bao giờ trả về số âm."
+        },
+        {
+          "loi": "relu cuts at 0; it does not remove the minus sign.|||relu chặn ở 0, nó chẳng bỏ dấu trừ đi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Three machines on one belt",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A workshop presses dried flowers. The thickness of a flower passes through a chain of machines, and the output of one machine is the input of the next. An affine machine multiplies and then adds: <code>w × x + b</code>. A relu machine turns negative numbers into 0. You write the belt that runs them in order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>run_belt(x, machines)</code> in <code>main.py</code>.</li>\n  <li><code>machines</code> is a list. Each item is either <code>('affine', w, b)</code> or <code>('relu',)</code>.</li>\n  <li>Start from <code>x</code>. Run the machines from first to last. An affine machine changes x into w * x + b. A relu machine changes x into max(0, x).</li>\n  <li>Return a list with the value after each machine, in order. No machines gives <code>[]</code>. All numbers are ints.</li>\n  <li>By hand: x = 1 through 2x - 5 gives -3, and relu turns it into 0.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import run_belt; print(run_belt(1, [('affine', 2, -5), ('relu',), ('affine', 3, 4)]))\"</code>. You should see <code>[-3, 0, 4]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một xưởng ép hoa khô. Độ dày của bông hoa đi qua một dãy máy, đầu ra của máy này là đầu vào của máy sau. Máy affine nhân rồi cộng: <code>w × x + b</code>. Máy relu biến số âm thành 0. Bạn viết băng chuyền chạy chúng theo thứ tự.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>run_belt(x, machines)</code> trong <code>main.py</code>.</li>\n  <li><code>machines</code> là danh sách. Mỗi phần tử là <code>('affine', w, b)</code> hoặc <code>('relu',)</code>.</li>\n  <li>Bạn bắt đầu từ <code>x</code> rồi chạy các máy từ đầu tới cuối. Máy affine đổi x thành w * x + b. Máy relu đổi x thành max(0, x).</li>\n  <li>Bạn trả về danh sách giá trị sau từng máy, theo đúng thứ tự. Chưa có máy nào thì trả <code>[]</code>. Mọi con số đều là số nguyên.</li>\n  <li>Tính tay: x = 1 qua máy 2x - 5 ra -3, relu biến nó thành 0.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import run_belt; print(run_belt(1, [('affine', 2, -5), ('relu',), ('affine', 3, 4)]))\"</code>. Màn hình phải hiện <code>[-3, 0, 4]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "run_belt(1, [('affine', 2, -5), ('relu',), ('affine', 3, 4)])",
+          "output": "[-3, 0, 4]",
+          "explanation": null
+        },
+        {
+          "input": "run_belt(1, [('affine', 2, -5), ('affine', 3, 4)])",
+          "output": "[-3, -5]",
+          "explanation": null
+        },
+        {
+          "input": "run_belt(7, [])",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep one variable for the flower and overwrite it after every machine.|||Bạn giữ một biến cho bông hoa rồi ghi đè nó sau mỗi máy.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def run_belt(x, machines):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def run_belt(x, machines):\n    values = []\n    for machine in machines:\n        if machine[0] == 'affine':\n            _, w, b = machine\n            x = w * x + b\n        else:\n            x = max(0, x)\n        values.append(x)\n    return values\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two affine machines in a row act like one: 3(2x - 5) + 4 is 6x - 11. Put relu between them and the belt can bend, so the results 4 and -5 differ. The bend is what makes several machines worth having.</p>\n<p>Where this lives in a real model: this belt is a network with one number per layer. Without relu or another curved function, a hundred layers would still draw one straight line.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai máy affine liền nhau chỉ như một máy: 3(2x - 5) + 4 chính là 6x - 11. Đặt relu vào giữa thì băng chuyền có chỗ gập, nên kết quả 4 khác với -5. Nhờ chỗ gập đó mà có nhiều máy mới đáng.</p>\n<p>Trong một mô hình thật: băng chuyền này là một mạng có mỗi tầng một con số. Thiếu relu hay một hàm cong khác thì một trăm tầng vẫn chỉ vẽ được một đường thẳng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "run_belt(1, [('affine', 2, -5), ('relu',), ('affine', 3, 4)]) · Keep one variable for the flower and overwrite it after every machine.",
+              "vi": "run_belt(1, [('affine', 2, -5), ('relu',), ('affine', 3, 4)]) · Bạn giữ một biến cho bông hoa rồi ghi đè nó sau mỗi máy."
+            },
+            "goi": "run_belt(1, [('affine', 2, -5), ('relu',), ('affine', 3, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[-3, 0, 4]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "run_belt(1, [('affine', 2, -5), ('affine', 3, 4)]) · Without relu the negative number travels on.",
+              "vi": "run_belt(1, [('affine', 2, -5), ('affine', 3, 4)]) · Bỏ relu thì số âm đi tiếp."
+            },
+            "goi": "run_belt(1, [('affine', 2, -5), ('affine', 3, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[-3, -5]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "run_belt(7, []) · An empty belt changes nothing.",
+              "vi": "run_belt(7, []) · Băng chuyền trống thì không có gì để ghi."
+            },
+            "goi": "run_belt(7, [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "run_belt(2, [('relu',), ('affine', -1, 0), ('relu',)]) · Keep one variable for the flower and overwrite it after every machine.",
+              "vi": "run_belt(2, [('relu',), ('affine', -1, 0), ('relu',)]) · Bạn giữ một biến cho bông hoa rồi ghi đè nó sau mỗi máy."
+            },
+            "goi": "run_belt(2, [('relu',), ('affine', -1, 0), ('relu',)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[2, -2, 0]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Feed each machine with the output of the one before.|||Máy sau nhận đầu ra của máy trước."
+        },
+        {
+          "loi": "Multiply first, then add b.|||Bạn nhân trước rồi mới cộng b."
+        },
+        {
+          "loi": "relu keeps positive numbers as they are.|||relu giữ nguyên số dương."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Is this sensor a straight line?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A greenhouse buys moisture sensors. The seller says the voltage follows a straight line, <code>y = w·x + b</code>. Before wiring forty of them, you test one sensor on a few pots. If the steps are equal, the line is real. If they are not, a simple \"multiply and add\" will give wrong readings.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>check_sensor(points)</code> in <code>main.py</code>.</li>\n  <li><code>points</code> is a list of at least 2 pairs <code>(x, y)</code> of ints, with x strictly increasing.</li>\n  <li>The slope between two points is the change of y divided by the change of x. The points form a line when every pair of neighbours has the same slope.</li>\n  <li>Return <code>('bent', None, None)</code> when they do not form a line.</li>\n  <li>Otherwise return <code>(kind, w, b)</code> with w and b as floats, where y = w·x + b passes through all points. <code>kind</code> is <code>'linear'</code> when b is 0 and <code>'affine'</code> when it is not.</li>\n  <li>All slopes in the tests are whole numbers, halves or quarters, so you may compare them with <code>==</code>.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import check_sensor; print(check_sensor([(1, 5), (2, 7), (4, 11)]))\"</code>. You should see <code>('affine', 2.0, 3.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà kính mua cảm biến độ ẩm. Người bán nói điện áp đi theo một đường thẳng, <code>y = w·x + b</code>. Trước khi lắp bốn chục cái, bạn thử một cái với vài chậu cây. Bước tăng đều nhau thì đúng là đường thẳng. Bước tăng lệch nhau thì phép \"nhân rồi cộng\" sẽ đọc sai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>check_sensor(points)</code> trong <code>main.py</code>.</li>\n  <li><code>points</code> là danh sách ít nhất 2 cặp <code>(x, y)</code> kiểu số nguyên, x tăng dần và không có hai x nào bằng nhau.</li>\n  <li>Độ dốc giữa hai điểm là mức đổi của y chia cho mức đổi của x. Các điểm nằm trên một đường thẳng khi hai điểm liền nhau nào cũng cho cùng một độ dốc.</li>\n  <li>Các điểm không thẳng hàng thì bạn trả <code>('bent', None, None)</code>.</li>\n  <li>Nếu thẳng hàng, bạn trả <code>(kind, w, b)</code>, w và b là số thực sao cho y = w·x + b đi qua mọi điểm. <code>kind</code> là <code>'linear'</code> khi b bằng 0, là <code>'affine'</code> khi b khác 0.</li>\n  <li>Mọi độ dốc trong bộ chấm đều là số nguyên, phần hai hoặc phần tư nên bạn so sánh bằng <code>==</code> được.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import check_sensor; print(check_sensor([(1, 5), (2, 7), (4, 11)]))\"</code>. Màn hình phải hiện <code>('affine', 2.0, 3.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "check_sensor([(1, 5), (2, 7), (4, 11)])",
+          "output": "('affine', 2.0, 3.0)",
+          "explanation": null
+        },
+        {
+          "input": "check_sensor([(0, 0), (2, 1), (6, 3)])",
+          "output": "('linear', 0.5, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "check_sensor([(0, 0), (1, 1), (2, 4)])",
+          "output": "('bent', None, None)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the slope between neighbours first. What must be true for a line?|||Bạn tính độ dốc giữa các điểm liền nhau trước. Đường thẳng thì các độ dốc phải thế nào?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def check_sensor(points):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def check_sensor(points):\n    slopes = [(y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, points[1:])]\n    if any(s != slopes[0] for s in slopes):\n        return 'bent', None, None\n    x0, y0 = points[0]\n    w = slopes[0]\n    b = y0 - w * x0\n    return ('linear' if b == 0 else 'affine'), w, b\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A line has one slope everywhere. A linear function also passes through the origin, so twice the input gives twice the output. With b ≠ 0 that promise breaks: 2x + 3 gives 5 at x = 1 and 7 at x = 2, not 10.</p>\n<p>Where this lives in a real model: linear regression assumes this straight line. When a quick check like yours says \"bent\", people add a curved feature or choose a model that can bend.</p>",
+      "solutionExplanationHtmlVi": "<p>Đường thẳng thì ở đâu cũng có cùng một độ dốc. Hàm tuyến tính còn đi qua gốc toạ độ, nên đầu vào gấp đôi thì đầu ra gấp đôi. Khi b khác 0 thì điều đó hỏng: 2x + 3 cho 5 tại x = 1 và 7 tại x = 2, còn gấp đôi của 5 là 10.</p>\n<p>Trong một mô hình thật: hồi quy tuyến tính giả định đúng đường thẳng này. Khi phép kiểm nhanh như của bạn báo \"bent\", người ta thêm một đặc trưng cong hoặc chọn mô hình biết uốn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sensor([(1, 5), (2, 7), (4, 11)]) · x jumps by 2 in the last step, so divide by the change of x.",
+              "vi": "check_sensor([(1, 5), (2, 7), (4, 11)]) · Bước cuối x nhảy 2 đơn vị nên bạn phải chia cho mức đổi của x."
+            },
+            "goi": "check_sensor([(1, 5), (2, 7), (4, 11)])",
+            "saiSo": 1e-8,
+            "mongDoi": "('affine', 2.0, 3.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sensor([(0, 0), (2, 1), (6, 3)]) · Compute the slope between neighbours first. What must be true for a line?",
+              "vi": "check_sensor([(0, 0), (2, 1), (6, 3)]) · Bạn tính độ dốc giữa các điểm liền nhau trước. Đường thẳng thì các độ dốc phải thế nào?"
+            },
+            "goi": "check_sensor([(0, 0), (2, 1), (6, 3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "('linear', 0.5, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sensor([(0, 0), (1, 1), (2, 4)]) · The steps are 1 and then 3.",
+              "vi": "check_sensor([(0, 0), (1, 1), (2, 4)]) · Bước tăng là 1 rồi tới 3."
+            },
+            "goi": "check_sensor([(0, 0), (1, 1), (2, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "('bent', None, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sensor([(2, 9), (6, 8)]) · Compute the slope between neighbours first. What must be true for a line?",
+              "vi": "check_sensor([(2, 9), (6, 8)]) · Bạn tính độ dốc giữa các điểm liền nhau trước. Đường thẳng thì các độ dốc phải thế nào?"
+            },
+            "goi": "check_sensor([(2, 9), (6, 8)])",
+            "saiSo": 1e-8,
+            "mongDoi": "('affine', -0.25, 9.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sensor([(0, 0), (1, 1), (2, 3), (3, 4)]) · The steps are 1, 2, 1: look at the middle one.",
+              "vi": "check_sensor([(0, 0), (1, 1), (2, 3), (3, 4)]) · Bước tăng là 1, 2, 1: bạn xem kỹ bước ở giữa."
+            },
+            "goi": "check_sensor([(0, 0), (1, 1), (2, 3), (3, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "('bent', None, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sensor([(-1, -4), (3, 12), (5, 20)]) · Compute the slope between neighbours first. What must be true for a line?",
+              "vi": "check_sensor([(-1, -4), (3, 12), (5, 20)]) · Bạn tính độ dốc giữa các điểm liền nhau trước. Đường thẳng thì các độ dốc phải thế nào?"
+            },
+            "goi": "check_sensor([(-1, -4), (3, 12), (5, 20)])",
+            "saiSo": 1e-8,
+            "mongDoi": "('linear', 4.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide the change of y by the change of x.|||Bạn lấy mức đổi của y chia cho mức đổi của x."
+        },
+        {
+          "loi": "b is the value of the line at x = 0, not the first y.|||b là giá trị của đường thẳng tại x = 0, đừng lấy luôn y đầu tiên."
+        },
+        {
+          "loi": "Check every step, not only the first and the last.|||Bạn kiểm mọi bước, đừng chỉ so bước đầu với bước cuối."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

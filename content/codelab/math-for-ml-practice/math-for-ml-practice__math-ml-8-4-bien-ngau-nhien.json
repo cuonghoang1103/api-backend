@@ -1,0 +1,377 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-8-4-bien-ngau-nhien",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-8-4-bien-ngau-nhien"
+  },
+  "exercises": [
+    {
+      "title": "The wheel with one golden field",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A wheel has ten equal fields. Nine pay 0 coins, one golden field pays 10. The expected value E is the average payment over very many spins: every payment times its share, added up.</p>\n<p>The variance measures how far the payments lie from E: take the distance to E, square it, and average these squares. There is a shortcut: the average of the squares minus the square of the average.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>mean</code>, <code>mean_of_squares</code>, <code>mean_of_squares - mean ** 2</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Vòng quay có mười ô bằng nhau. Chín ô trả 0 đồng xu, một ô vàng trả 10. Kỳ vọng E là số xu trung bình khi quay rất nhiều lần: mỗi mức trả nhân với tỷ lệ của nó rồi cộng lại.</p>\n<p>Phương sai đo xem các mức trả nằm xa E tới đâu: lấy khoảng cách tới E, bình phương, rồi lấy trung bình các bình phương đó. Có một đường tắt: trung bình của bình phương trừ đi bình phương của trung bình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>mean</code>, <code>mean_of_squares</code>, <code>mean_of_squares - mean ** 2</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Nine fields add nothing. Only the golden one matters in both sums.|||Chín ô không góp gì. Trong cả hai tổng chỉ có ô vàng là đáng kể.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fields = [0] * 9 + [10]\nmean = sum(fields) / len(fields)\nmean_of_squares = sum(f * f for f in fields) / len(fields)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fields = [0] * 9 + [10]\nmean = sum(fields) / len(fields)\nmean_of_squares = sum(f * f for f in fields) / len(fields)\n\ndef predict():\n    return (1.0, 10.0, 9.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>No spin ever pays 1 coin, and still 1 is the fair price of a spin. The variance of 9 (a typical distance of 3) says that single spins jump around a lot.</p>\n<p>Where this lives in a real model: the loss that we minimise in training is an expected value too: the average miss over all rows that could come.</p>",
+      "solutionExplanationHtmlVi": "<p>Chẳng lần quay nào trả đúng 1 xu, vậy mà 1 xu vẫn là giá công bằng cho một lần quay. Phương sai 9 (khoảng cách điển hình là 3) cho biết từng lần quay nhảy rất mạnh.</p>\n<p>Trong một mô hình thật: mất mát mà ta tối thiểu hoá khi huấn luyện cũng là một kỳ vọng: độ lệch trung bình trên mọi hàng có thể gặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · mean · Nine fields add nothing. Only the golden one matters in both sums.",
+              "vi": "predict()[0] · mean · Chín ô không góp gì. Trong cả hai tổng chỉ có ô vàng là đáng kể."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · mean_of_squares · Nine fields add nothing. Only the golden one matters in both sums.",
+              "vi": "predict()[1] · mean_of_squares · Chín ô không góp gì. Trong cả hai tổng chỉ có ô vàng là đáng kể."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · mean_of_squares - mean ** 2 · Nine fields add nothing. Only the golden one matters in both sums.",
+              "vi": "predict()[2] · mean_of_squares - mean ** 2 · Chín ô không góp gì. Trong cả hai tổng chỉ có ô vàng là đáng kể."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "9.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 10.0, 9.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "10 coins shared over ten fields.|||10 xu chia cho mười ô."
+        },
+        {
+          "loi": "Square first, then average: 100 / 10.|||Bình phương trước rồi mới lấy trung bình: 100 / 10."
+        },
+        {
+          "loi": "The average of the squares is 10, the square of the average is 1.|||Trung bình của bình phương là 10, bình phương của trung bình là 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How moody is this vending machine?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A vending machine returns too much or too little change. Somebody counted how often each wrong amount happened. You turn the counts into three numbers: the average mistake, the variance and the standard deviation.</p>\n<p>All values here are known, nothing is a sample, so you divide by the full count n and not by n - 1.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>moody(values, counts)</code> in <code>main.py</code>.</li>\n  <li><code>values</code> is a list of numbers, <code>counts</code> a list of whole numbers of the same length: values[i] happened counts[i] times. The counts are not all 0.</li>\n  <li><code>mean</code>: add value × count, then divide by n, the sum of the counts.</li>\n  <li><code>var</code>: add count × (value - mean)², then divide by n. <code>std</code> is the square root of <code>var</code>.</li>\n  <li>Return <code>(mean, var, std)</code> as floats. By hand: values [-1, 1] with counts [1, 1]: mean 0, both squares are 1, so var = 1 and std = 1.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import moody; print(moody([-1, 1], [1, 1]))\"</code>. You should see <code>(0.0, 1.0, 1.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một máy bán hàng hay thối dư hoặc thối thiếu tiền. Có người đã đếm mỗi mức sai xảy ra bao nhiêu lần. Bạn đổi các số đếm thành ba con số: mức sai trung bình, phương sai và độ lệch chuẩn.</p>\n<p>Ở đây mọi giá trị đều đã biết, không phải lấy mẫu, nên bạn chia cho đủ số lượng n chứ không chia cho n - 1.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>moody(values, counts)</code> trong <code>main.py</code>.</li>\n  <li><code>values</code> là danh sách số, <code>counts</code> là danh sách số nguyên cùng độ dài: values[i] xảy ra counts[i] lần. Các số đếm không phải toàn 0.</li>\n  <li><code>mean</code>: cộng các tích giá trị × số lần, rồi chia cho n, tức tổng các số đếm.</li>\n  <li><code>var</code>: cộng các tích số lần × (giá trị - mean)², rồi chia cho n. <code>std</code> là căn bậc hai của <code>var</code>.</li>\n  <li>Bạn trả <code>(mean, var, std)</code>, kiểu số thực. Tính tay: values [-1, 1] với counts [1, 1]: trung bình 0, hai bình phương đều bằng 1, nên var = 1 và std = 1.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import moody; print(moody([-1, 1], [1, 1]))\"</code>. Màn hình phải hiện <code>(0.0, 1.0, 1.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "moody([-1, 1], [1, 1])",
+          "output": "(0.0, 1.0, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "moody([0, 5], [3, 1])",
+          "output": "≈ (1.25, 4.6875, 2.1650635095)",
+          "explanation": null
+        },
+        {
+          "input": "moody([0, 300], [3, 1])",
+          "output": "≈ (75.0, 16875.0, 129.9038105677)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Find n and the mean first. The variance needs the finished mean.|||Bạn tìm n và trung bình trước. Phương sai cần trung bình đã tính xong.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def moody(values, counts):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def moody(values, counts):\n    n = sum(counts)\n    mean = sum(v * c for v, c in zip(values, counts)) / n\n    var = sum(c * (v - mean) ** 2 for v, c in zip(values, counts)) / n\n    return mean, var, var ** 0.5\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second and third test describe the same machine in minutes and in units 60 times smaller. The variance is measured in squared units, which is why people prefer to report the standard deviation.</p>\n<p>Where this lives in a real model: <code>np.var</code> divides by n, while <code>pandas</code> divides by n - 1 unless told otherwise. The same column then shows two different variances.</p>",
+      "solutionExplanationHtmlVi": "<p>Ca thứ hai và thứ ba nói về cùng một máy, đo bằng phút và bằng đơn vị nhỏ hơn 60 lần. Phương sai có đơn vị bình phương, vì vậy người ta thích báo độ lệch chuẩn hơn.</p>\n<p>Trong một mô hình thật: <code>np.var</code> chia cho n, còn <code>pandas</code> chia cho n - 1 nếu bạn không dặn gì. Cùng một cột mà hiện hai phương sai khác nhau là vì vậy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moody([-1, 1], [1, 1]) · Find n and the mean first. The variance needs the finished mean.",
+              "vi": "moody([-1, 1], [1, 1]) · Bạn tìm n và trung bình trước. Phương sai cần trung bình đã tính xong."
+            },
+            "goi": "moody([-1, 1], [1, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moody([0, 5], [3, 1]) · Find n and the mean first. The variance needs the finished mean.",
+              "vi": "moody([0, 5], [3, 1]) · Bạn tìm n và trung bình trước. Phương sai cần trung bình đã tính xong."
+            },
+            "goi": "moody([0, 5], [3, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.25, 4.6875, 2.165063509461097)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moody([0, 300], [3, 1]) · The same machine in seconds instead of minutes: the mean grows 60 times, the variance 3600 times.",
+              "vi": "moody([0, 300], [3, 1]) · Vẫn máy đó nhưng đổi phút ra giây: trung bình lớn gấp 60, phương sai lớn gấp 3600."
+            },
+            "goi": "moody([0, 300], [3, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(75.0, 16875.0, 129.9038105676658)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moody([4], [9]) · Always the same mistake: a machine can be wrong and not moody at all.",
+              "vi": "moody([4], [9]) · Lần nào cũng sai y như nhau: máy sai nhưng không hề thất thường."
+            },
+            "goi": "moody([4], [9])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moody([1, 2, 3], [1, 0, 1]) · Find n and the mean first. The variance needs the finished mean.",
+              "vi": "moody([1, 2, 3], [1, 0, 1]) · Bạn tìm n và trung bình trước. Phương sai cần trung bình đã tính xong."
+            },
+            "goi": "moody([1, 2, 3], [1, 0, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.0, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Weight every value with its count.|||Mỗi giá trị phải nhân với số lần của nó."
+        },
+        {
+          "loi": "Divide by n, the number of all cases.|||Bạn chia cho n, số lượng mọi trường hợp."
+        },
+        {
+          "loi": "The standard deviation is the root of the variance.|||Độ lệch chuẩn là căn của phương sai."
+        },
+        {
+          "loi": "The squared distances need the counts too.|||Các bình phương khoảng cách cũng phải nhân số lần."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two rowers, one finishing time",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In a relay the first rower hands over to the second. You have the times of both for several races. The average total time is simply the sum of the two averages, always.</p>\n<p>With the variance it is different. Adding the two variances is only right when the times are not tied together. If both are slow on windy days, the totals spread much more. If one rows harder whenever the other was slow, the totals spread less.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>relay_spread(first, second)</code> in <code>main.py</code>.</li>\n  <li><code>first</code> and <code>second</code> are lists of the same length n ≥ 1. Position i belongs to race i.</li>\n  <li>The variance of a list is the average of (value - mean)², dividing by n.</li>\n  <li>Return <code>(mean, guess, real)</code> as floats: the average of the totals first[i] + second[i], the sum of the two single variances, and the variance of the totals.</li>\n  <li>By hand: [10, 12] and [20, 22]. Both variances are 1, so guess = 2. The totals are 30 and 34, their variance is 4.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import relay_spread; print(relay_spread([10, 12], [20, 22]))\"</code>. You should see <code>(32.0, 2.0, 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong cuộc đua tiếp sức, tay chèo thứ nhất trao lượt cho người thứ hai. Bạn có thời gian của cả hai qua vài cuộc đua. Tổng thời gian trung bình luôn bằng tổng hai trung bình.</p>\n<p>Phương sai thì khác. Cộng hai phương sai chỉ đúng khi hai thời gian không dính với nhau. Nếu cả hai cùng chậm vào ngày nhiều gió thì tổng tản mát hơn nhiều. Nếu người này chèo gắng hơn mỗi khi người kia chậm thì tổng lại ít tản mát hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>relay_spread(first, second)</code> trong <code>main.py</code>.</li>\n  <li><code>first</code> và <code>second</code> là hai danh sách dài bằng nhau, n ≥ 1. Vị trí i là cuộc đua thứ i.</li>\n  <li>Phương sai của một danh sách là trung bình của (giá trị - trung bình)², chia cho n.</li>\n  <li>Bạn trả <code>(mean, guess, real)</code>, kiểu số thực: trung bình của các tổng first[i] + second[i], tổng hai phương sai riêng lẻ, và phương sai của các tổng.</li>\n  <li>Tính tay: [10, 12] và [20, 22]. Hai phương sai đều bằng 1 nên guess = 2. Các tổng là 30 và 34, phương sai của chúng là 4.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import relay_spread; print(relay_spread([10, 12], [20, 22]))\"</code>. Màn hình phải hiện <code>(32.0, 2.0, 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "relay_spread([10, 12], [20, 22])",
+          "output": "(32.0, 2.0, 4.0)",
+          "explanation": null
+        },
+        {
+          "input": "relay_spread([10, 12], [22, 20])",
+          "output": "(32.0, 2.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "relay_spread([10, 12, 11, 11], [20, 20, 22, 18])",
+          "output": "(31.0, 2.5, 2.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Two small helpers, mean and var, are enough. Use them three times.|||Hai hàm con nhỏ, mean và var, là đủ. Bạn dùng chúng ba lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def relay_spread(first, second):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def relay_spread(first, second):\n    def mean(values):\n        return sum(values) / len(values)\n    def var(values):\n        m = mean(values)\n        return mean([(v - m) ** 2 for v in values])\n    totals = [a + b for a, b in zip(first, second)]\n    return mean(totals), var(first) + var(second), var(totals)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The gap between real and guess is twice the covariance, the number that tells how much two columns move together. It is positive in the first test, negative in the second and 0 in the third.</p>\n<p>Where this lives in a real model: averaging several models only calms the predictions when their errors are not tied together. Five copies of the same model have the same errors, so nothing is gained.</p>",
+      "solutionExplanationHtmlVi": "<p>Khoảng chênh giữa real và guess bằng hai lần hiệp phương sai, con số cho biết hai cột cùng lên xuống tới đâu. Nó dương ở ca đầu, âm ở ca hai và bằng 0 ở ca ba.</p>\n<p>Trong một mô hình thật: lấy trung bình nhiều mô hình chỉ làm dự báo ổn định hơn khi sai số của chúng không dính nhau. Năm bản sao của cùng một mô hình sai y hệt nhau nên chẳng được lợi gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "relay_spread([10, 12], [20, 22]) · Slow together, fast together: the real spread is larger than the guess.",
+              "vi": "relay_spread([10, 12], [20, 22]) · Cùng chậm, cùng nhanh: độ tản mát thật lớn hơn con số đoán."
+            },
+            "goi": "relay_spread([10, 12], [20, 22])",
+            "saiSo": 1e-8,
+            "mongDoi": "(32.0, 2.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "relay_spread([10, 12], [22, 20]) · The second rower always makes up for the first. The total never changes.",
+              "vi": "relay_spread([10, 12], [22, 20]) · Người thứ hai luôn bù cho người đầu. Tổng không bao giờ đổi."
+            },
+            "goi": "relay_spread([10, 12], [22, 20])",
+            "saiSo": 1e-8,
+            "mongDoi": "(32.0, 2.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "relay_spread([10, 12, 11, 11], [20, 20, 22, 18]) · These times are not tied together, so the guess is right.",
+              "vi": "relay_spread([10, 12, 11, 11], [20, 20, 22, 18]) · Hai thời gian này không dính với nhau nên con số đoán là đúng."
+            },
+            "goi": "relay_spread([10, 12, 11, 11], [20, 20, 22, 18])",
+            "saiSo": 1e-8,
+            "mongDoi": "(31.0, 2.5, 2.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "relay_spread([1, 2, 6], [4, 3, 8]) · Two small helpers, mean and var, are enough. Use them three times.",
+              "vi": "relay_spread([1, 2, 6], [4, 3, 8]) · Hai hàm con nhỏ, mean và var, là đủ. Bạn dùng chúng ba lần."
+            },
+            "goi": "relay_spread([1, 2, 6], [4, 3, 8])",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, 9.333333333333334, 18.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "relay_spread([50], [60]) · Two small helpers, mean and var, are enough. Use them three times.",
+              "vi": "relay_spread([50], [60]) · Hai hàm con nhỏ, mean và var, là đủ. Bạn dùng chúng ba lần."
+            },
+            "goi": "relay_spread([50], [60])",
+            "saiSo": 1e-8,
+            "mongDoi": "(110.0, 0.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The real spread comes from the totals of each race.|||Độ tản mát thật phải tính từ tổng của từng cuộc đua."
+        },
+        {
+          "loi": "The guess is the sum of two variances, not of two standard deviations.|||Con số đoán là tổng hai phương sai, không phải tổng hai độ lệch chuẩn."
+        },
+        {
+          "loi": "Divide by n.|||Bạn chia cho n."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

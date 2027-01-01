@@ -1,0 +1,475 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-1-4-tap-hop-logic",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-1-4-tap-hop-logic"
+  },
+  "exercises": [
+    {
+      "title": "Night tickets at the lantern garden",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The lantern garden keeps two sets of ticket numbers. A set holds each item once and has no order. <code>A ∩ B</code> means \"in both\" and is <code>A &amp; B</code> in Python. <code>A ∪ B</code> means \"in at least one\" and is <code>A | B</code>. <code>⊆</code> means \"every item is also in the other set\" and is <code>&lt;=</code>.</p>\n<p>The gate opens on the half-open interval <code>[18, 22)</code>: 18 is included, 22 is not. In Python that is <code>18 &lt;= t &lt; 22</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>len(month | night)</code>, <code>(month &amp; night) &lt;= night</code>, <code>[gate_open(t) for t in (18, 21, 22)]</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Vườn đèn lồng giữ hai tập mã vé. Tập hợp chứa mỗi thứ một lần và không có thứ tự. <code>A ∩ B</code> là \"có ở cả hai\", trong Python viết <code>A &amp; B</code>. <code>A ∪ B</code> là \"có ở ít nhất một bên\", viết <code>A | B</code>. <code>⊆</code> là \"thứ gì ở đây cũng có bên kia\", viết <code>&lt;=</code>.</p>\n<p>Cổng mở trong khoảng nửa mở <code>[18, 22)</code>: tính cả 18, còn 22 thì đã đóng. Trong Python đó là <code>18 &lt;= t &lt; 22</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>len(month | night)</code>, <code>(month &amp; night) &lt;= night</code>, <code>[gate_open(t) for t in (18, 21, 22)]</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the union on paper and cross out repeats.|||Bạn viết tập hợp gộp ra giấy rồi gạch những số lặp.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "month = {4, 7, 9, 12}\nnight = {7, 12, 15}\n\ndef gate_open(t):\n    return 18 <= t < 22\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "month = {4, 7, 9, 12}\nnight = {7, 12, 15}\n\ndef gate_open(t):\n    return 18 <= t < 22\n\ndef predict():\n    return (5, True, [True, True, False])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The union is {4, 7, 9, 12, 15}, five tickets, because 7 and 12 appear once. The common part {7, 12} is always inside night. At 22 the gate is already closed.</p>\n<p>Where this lives in a real model: a random number for dropout or a data split is drawn from [0, 1), a half-open interval. Array slices work the same way: x[0:5] stops before position 5.</p>",
+      "solutionExplanationHtmlVi": "<p>Tập gộp là {4, 7, 9, 12, 15}, có 5 vé, vì 7 và 12 chỉ đếm một lần. Phần chung {7, 12} lúc nào cũng nằm trong night. Tới 22 giờ thì cổng đã đóng.</p>\n<p>Trong một mô hình thật: số ngẫu nhiên để chia dữ liệu hay làm dropout được rút trong [0, 1), một khoảng nửa mở. Cắt mảng cũng vậy: x[0:5] dừng trước vị trí 5.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(month | night) · Write the union on paper and cross out repeats.",
+              "vi": "predict()[0] · len(month | night) · Bạn viết tập hợp gộp ra giấy rồi gạch những số lặp."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (month & night) <= night · Write the union on paper and cross out repeats.",
+              "vi": "predict()[1] · (month & night) <= night · Bạn viết tập hợp gộp ra giấy rồi gạch những số lặp."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · [gate_open(t) for t in (18, 21, 22)] · Write the union on paper and cross out repeats.",
+              "vi": "predict()[2] · [gate_open(t) for t in (18, 21, 22)] · Bạn viết tập hợp gộp ra giấy rồi gạch những số lặp."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[True, True, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(5, True, [True, True, False])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "7 and 12 are in both sets and count only once.|||7 và 12 có ở cả hai tập nên chỉ đếm một lần."
+        },
+        {
+          "loi": "Anything in both sets is certainly in night.|||Thứ gì có ở cả hai tập thì chắc chắn có trong night."
+        },
+        {
+          "loi": "The right end of [18, 22) is not included.|||Đầu bên phải của [18, 22) thì khoảng này bỏ ra."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The same photo in both drawers",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Diệp trains a model to name mosses. She keeps the photo numbers for training in one list and those for the final test in another. Someone copied files in a hurry, so some photos may sit in both. The model has already seen those, and its test score will look better than it is. The common part of two sets is written <code>A ∩ B</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>leaked_photos(train, test)</code> in <code>main.py</code>.</li>\n  <li><code>train</code> and <code>test</code> are lists of ints. A number may repeat inside one list; count it once.</li>\n  <li>Return <code>(shared, share)</code>. <code>shared</code> is the sorted list of numbers that are in both lists.</li>\n  <li><code>share</code> is a float: the number of shared photos divided by the number of different photos in <code>test</code>. When <code>test</code> is empty, <code>share</code> is 0.0.</li>\n  <li>By hand: train 1, 2, 3 and test 3, 4 share one photo out of two, so 0.5.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import leaked_photos; print(leaked_photos([1, 2, 3], [3, 4]))\"</code>. You should see <code>([3], 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Diệp dạy mô hình gọi tên các loài rêu. Cô giữ mã ảnh để học trong một danh sách, mã ảnh để thi cuối trong danh sách khác. Có người chép tệp vội nên vài tấm có thể nằm ở cả hai bên. Mô hình đã thấy những tấm đó rồi nên điểm thi sẽ đẹp hơn thực lực. Phần chung của hai tập được viết là <code>A ∩ B</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>leaked_photos(train, test)</code> trong <code>main.py</code>.</li>\n  <li><code>train</code> và <code>test</code> là danh sách số nguyên. Một mã có thể lặp lại trong cùng một danh sách, bạn chỉ đếm nó một lần.</li>\n  <li>Bạn trả về <code>(shared, share)</code>. <code>shared</code> là danh sách tăng dần các mã có ở cả hai bên.</li>\n  <li><code>share</code> là số thực: số mã chung chia cho số mã khác nhau trong <code>test</code>. Khi <code>test</code> rỗng thì <code>share</code> bằng 0.0.</li>\n  <li>Tính tay: học 1, 2, 3 và thi 3, 4 thì chung một tấm trong hai tấm thi, tức 0,5.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import leaked_photos; print(leaked_photos([1, 2, 3], [3, 4]))\"</code>. Màn hình phải hiện <code>([3], 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "leaked_photos([1, 2, 3], [3, 4])",
+          "output": "([3], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "leaked_photos([9, 5, 5, 1], [5, 9, 9, 7, 2])",
+          "output": "([5, 9], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "leaked_photos([1, 2], [])",
+          "output": "([], 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Turn both lists into sets before counting anything.|||Bạn đổi hai danh sách thành tập hợp rồi hãy đếm.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def leaked_photos(train, test):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def leaked_photos(train, test):\n    a, b = set(train), set(test)\n    shared = a & b\n    return sorted(shared), len(shared) / len(b) if b else 0.0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Half of the test photos were already used for learning in the second call. Remove them from training or from the test before you trust the score. Sets make the check one line long.</p>\n<p>Where this lives in a real model: this check belongs in the script that builds every dataset. Real projects also compare a fingerprint of the file, because the same photo can hide under two numbers.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở lời gọi thứ hai, một nửa số ảnh thi đã được dùng để học. Bạn phải bỏ chúng khỏi một trong hai bên rồi mới tin điểm số. Nhờ tập hợp mà phép kiểm này chỉ dài một dòng.</p>\n<p>Trong một mô hình thật: phép kiểm này nên nằm trong đoạn mã dựng mọi bộ dữ liệu. Dự án thật còn so dấu vân tay của tệp, vì cùng một tấm ảnh có thể nấp dưới hai mã.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "leaked_photos([1, 2, 3], [3, 4]) · Turn both lists into sets before counting anything.",
+              "vi": "leaked_photos([1, 2, 3], [3, 4]) · Bạn đổi hai danh sách thành tập hợp rồi hãy đếm."
+            },
+            "goi": "leaked_photos([1, 2, 3], [3, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "leaked_photos([9, 5, 5, 1], [5, 9, 9, 7, 2]) · Repeated numbers count once: test holds 5, 9, 7, 2.",
+              "vi": "leaked_photos([9, 5, 5, 1], [5, 9, 9, 7, 2]) · Mã lặp chỉ đếm một lần: bên thi có 5, 9, 7, 2."
+            },
+            "goi": "leaked_photos([9, 5, 5, 1], [5, 9, 9, 7, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "([5, 9], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "leaked_photos([1, 2], []) · An empty test list cannot be divided by its size.",
+              "vi": "leaked_photos([1, 2], []) · Danh sách thi rỗng thì không chia cho số lượng của nó được."
+            },
+            "goi": "leaked_photos([1, 2], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "leaked_photos([8, 1, 3], [3, 1, 8]) · Return the shared numbers in increasing order.",
+              "vi": "leaked_photos([8, 1, 3], [3, 1, 8]) · Bạn trả mã chung theo thứ tự tăng dần."
+            },
+            "goi": "leaked_photos([8, 1, 3], [3, 1, 8])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 3, 8], 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The question is about the test photos, so divide by their number.|||Câu hỏi nằm ở ảnh thi nên bạn chia cho số ảnh thi."
+        },
+        {
+          "loi": "You need the photos in both lists, not in either.|||Bạn cần mã có ở cả hai bên, đừng lấy mã có ở một trong hai."
+        },
+        {
+          "loi": "Count each photo once.|||Mỗi tấm ảnh chỉ đếm một lần."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The pool rule and its mirror",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The pool has a rule: \"if a child is under 10, then an adult is there\". Written with symbols it is <code>P ⇒ Q</code>, \"if P then Q\". It is broken in only one way: P is true and Q is false. One such case is called a counterexample, and one is enough.</p>\n<p>The mirrored sentence <code>Q ⇒ P</code>, \"if an adult is there, then the child is under 10\", is another claim. A sleepy guard mixed them up and sent a 12-year-old home.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>counterexamples(visits)</code> in <code>main.py</code>.</li>\n  <li><code>visits</code> is a list of <code>(age, adult)</code>. <code>age</code> is an int, <code>adult</code> is True or False.</li>\n  <li>P is \"age is less than 10\". Q is \"adult is True\".</li>\n  <li>Return <code>(rule, mirror)</code>: two lists of positions, counted from 0, in increasing order. <code>rule</code> holds the counterexamples of P ⇒ Q. <code>mirror</code> holds the counterexamples of Q ⇒ P.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import counterexamples; print(counterexamples([(8, True), (12, True), (7, False), (15, False)]))\"</code>. You should see <code>([2], [1])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hồ bơi có nội quy: \"nếu trẻ dưới 10 tuổi thì phải có người lớn đi cùng\". Viết bằng ký hiệu là <code>P ⇒ Q</code>, \"nếu P thì Q\". Câu này chỉ sai theo một cách: P đúng mà Q sai. Một trường hợp như vậy gọi là phản ví dụ, và chỉ cần một là đủ.</p>\n<p>Câu nói ngược <code>Q ⇒ P</code>, \"nếu có người lớn đi cùng thì trẻ dưới 10 tuổi\", là một khẳng định khác. Chú bảo vệ buồn ngủ lẫn lộn hai câu và đuổi về một bạn 12 tuổi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>counterexamples(visits)</code> trong <code>main.py</code>.</li>\n  <li><code>visits</code> là danh sách các cặp <code>(age, adult)</code>. <code>age</code> là số nguyên, <code>adult</code> là True hoặc False.</li>\n  <li>P là \"age nhỏ hơn 10\". Q là \"adult bằng True\".</li>\n  <li>Bạn trả về <code>(rule, mirror)</code>: hai danh sách vị trí, đếm từ 0, theo thứ tự tăng dần. <code>rule</code> chứa các phản ví dụ của P ⇒ Q. <code>mirror</code> chứa các phản ví dụ của Q ⇒ P.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import counterexamples; print(counterexamples([(8, True), (12, True), (7, False), (15, False)]))\"</code>. Màn hình phải hiện <code>([2], [1])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "counterexamples([(8, True), (12, True), (7, False), (15, False)])",
+          "output": "([2], [1])",
+          "explanation": null
+        },
+        {
+          "input": "counterexamples([(10, False), (9, False)])",
+          "output": "([1], [])",
+          "explanation": null
+        },
+        {
+          "input": "counterexamples([(11, False), (30, False)])",
+          "output": "([], [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Ask one question per visit: is the \"if\" part true while the \"then\" part is false?|||Mỗi lượt vào, bạn chỉ hỏi: vế \"nếu\" có đúng trong khi vế \"thì\" lại sai không?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def counterexamples(visits):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def counterexamples(visits):\n    rule, mirror = [], []\n    for i, (age, adult) in enumerate(visits):\n        young = age < 10\n        if young and not adult:\n            rule.append(i)\n        if adult and not young:\n            mirror.append(i)\n    return rule, mirror\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Visit 2 breaks the rule: a 7-year-old alone. Visit 1 breaks only the mirrored sentence, and nobody ever promised that one. Two sentences with the same words in another order can have different counterexamples.</p>\n<p>Where this lives in a real model: data checks are rules of this kind: if a row is marked as delivered, then it has a date. Swapping the two halves is a common way to delete good rows.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt số 2 phạm nội quy: trẻ 7 tuổi đi một mình. Lượt số 1 chỉ trái với câu nói ngược, mà câu đó thì chưa ai hứa. Hai câu cùng chữ, khác thứ tự, có thể có phản ví dụ khác nhau.</p>\n<p>Trong một mô hình thật: phép kiểm dữ liệu cũng là câu dạng này: nếu dòng ghi đã giao thì phải có ngày giao. Lật ngược hai vế là một cách rất hay gặp để xoá nhầm dòng tốt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "counterexamples([(8, True), (12, True), (7, False), (15, False)]) · Ask one question per visit: is the \"if\" part true while the \"then\" part is false?",
+              "vi": "counterexamples([(8, True), (12, True), (7, False), (15, False)]) · Mỗi lượt vào, bạn chỉ hỏi: vế \"nếu\" có đúng trong khi vế \"thì\" lại sai không?"
+            },
+            "goi": "counterexamples([(8, True), (12, True), (7, False), (15, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([2], [1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "counterexamples([(10, False), (9, False)]) · Ten is not less than 10.",
+              "vi": "counterexamples([(10, False), (9, False)]) · Mười tuổi thì không nhỏ hơn 10."
+            },
+            "goi": "counterexamples([(10, False), (9, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "counterexamples([(11, False), (30, False)]) · When P is false the rule cannot be broken.",
+              "vi": "counterexamples([(11, False), (30, False)]) · P sai thì nội quy không thể bị phạm."
+            },
+            "goi": "counterexamples([(11, False), (30, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "counterexamples([]) · Ask one question per visit: is the \"if\" part true while the \"then\" part is false?",
+              "vi": "counterexamples([]) · Mỗi lượt vào, bạn chỉ hỏi: vế \"nếu\" có đúng trong khi vế \"thì\" lại sai không?"
+            },
+            "goi": "counterexamples([])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "When P is false the rule says nothing, so it is not broken.|||P sai thì nội quy không nói gì nên cũng chẳng bị phạm."
+        },
+        {
+          "loi": "10 is not under 10.|||10 tuổi thì chưa phải dưới 10."
+        },
+        {
+          "loi": "The mirror breaks when Q is true and P is false.|||Câu ngược sai khi Q đúng mà P sai."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The butterfly house door",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The butterfly house has a door that opens by itself. A tiny model looks at two sensors, x₁ and x₂, and works in three steps you know by now.</p>\n<p>Step 1, a weighted sum: <code>z = w₁x₁ + w₂x₂ + b</code>. Step 2, the sigmoid <code>p = 1 / (1 + exp(-z))</code>, a curve that turns any number into a chance between 0 and 1. Step 3, the loss: for a visitor the row costs <code>-log(p)</code>, for an empty path it costs <code>-log(1 - p)</code>. The loss is small when the model gave a high chance to the truth.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>door_model(rows, w, b)</code> in <code>main.py</code>.</li>\n  <li><code>rows</code> is a non-empty list of <code>(x1, x2, y)</code>. y is 1 for a visitor and 0 for an empty path. <code>w</code> is <code>(w1, w2)</code>, <code>b</code> is a number.</li>\n  <li>Return <code>(chances, loss)</code>. <code>chances</code> is the list of p, one float per row. <code>loss</code> is the average cost over the rows, a float. Use the natural log.</li>\n  <li>z stays between -30 and 30, so p is never exactly 0 or 1.</li>\n  <li>By hand: z = 0 gives p = 0.5, and the row costs log 2 ≈ 0.693 whatever y is.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import door_model; print(door_model([(0, 0, 1), (1, 1, 0)], (2, -2), 0))\"</code>. You should see about <code>([0.5, 0.5], 0.69314718)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà bướm có cánh cửa tự mở. Một mô hình nhỏ nhìn hai cảm biến x₁, x₂ rồi làm ba bước mà giờ bạn đã quen.</p>\n<p>Bước 1, tổng có trọng số: <code>z = w₁x₁ + w₂x₂ + b</code>. Bước 2, hàm sigmoid <code>p = 1 / (1 + exp(-z))</code>, một đường cong biến số nào cũng thành xác suất nằm giữa 0 và 1. Bước 3, độ lệch: dòng có khách thì tốn <code>-log(p)</code>, dòng đường vắng thì tốn <code>-log(1 - p)</code>. Độ lệch nhỏ khi mô hình đã đặt xác suất cao vào đúng sự thật.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>door_model(rows, w, b)</code> trong <code>main.py</code>.</li>\n  <li><code>rows</code> là danh sách không rỗng các bộ <code>(x1, x2, y)</code>. y là 1 khi có khách, là 0 khi đường vắng. <code>w</code> là <code>(w1, w2)</code>, <code>b</code> là một con số.</li>\n  <li>Bạn trả về <code>(chances, loss)</code>. <code>chances</code> là danh sách các p, mỗi dòng một số thực. <code>loss</code> là trung bình phần tốn của các dòng, kiểu số thực. Bạn dùng logarit tự nhiên.</li>\n  <li>z luôn nằm giữa -30 và 30 nên p không bao giờ đúng bằng 0 hay 1.</li>\n  <li>Tính tay: z = 0 cho p = 0,5, và dòng đó tốn log 2 ≈ 0,693 dù y là gì.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import door_model; print(door_model([(0, 0, 1), (1, 1, 0)], (2, -2), 0))\"</code>. Màn hình phải hiện xấp xỉ <code>([0.5, 0.5], 0.69314718)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "door_model([(0, 0, 1), (1, 1, 0)], (2, -2), 0)",
+          "output": "≈ ([0.5, 0.5], 0.69314718)",
+          "explanation": null
+        },
+        {
+          "input": "door_model([(1, 0, 1), (0, 1, 0)], (1, -1), 0)",
+          "output": "≈ ([0.73105858, 0.26894142], 0.31326169)",
+          "explanation": null
+        },
+        {
+          "input": "door_model([(3, 1, 0)], (1, 0), -1)",
+          "output": "≈ ([0.88079708], 2.12692801)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print z, p and the cost of the first row and compare each with paper.|||Bạn in z, p và phần tốn của dòng đầu rồi so từng số với giấy.",
+        "Test a row with z = 0 first: p must be 0.5.|||Bạn thử dòng có z = 0 trước: p phải bằng 0,5."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def door_model(rows, w, b):\n    from math import exp, log\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def door_model(rows, w, b):\n    from math import exp, log\n    chances = []\n    cost = 0.0\n    for x1, x2, y in rows:\n        z = w[0] * x1 + w[1] * x2 + b\n        p = 1 / (1 + exp(-z))\n        chances.append(p)\n        cost += -log(p) if y == 1 else -log(1 - p)\n    return chances, cost / len(rows)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The chapter is all here: Σ in step 1, a function inside a function in step 2, a logarithm in step 3, and \"if y is 1 then\" as plain logic. The third call shows the point of the log: being sure and wrong costs 2.13, about three times more than not knowing.</p>\n<p>Where this lives in a real model: this is logistic regression, and also the last neuron of any yes/no network. The cost is called binary cross-entropy in every library.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả chương nằm gọn ở đây: Σ ở bước 1, hàm lồng hàm ở bước 2, logarit ở bước 3, và câu \"nếu y là 1 thì\" là logic. Lời gọi thứ ba cho thấy vì sao dùng log: quá chắc chắn mà lại sai thì tốn 2,13, gấp khoảng ba lần so với lúc chẳng biết gì.</p>\n<p>Trong một mô hình thật: đây chính là hồi quy logistic, và cũng là nơ-ron cuối của mọi mạng trả lời có hay không. Phần tốn này được các thư viện gọi là binary cross-entropy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door_model([(0, 0, 1), (1, 1, 0)], (2, -2), 0) · Print z, p and the cost of the first row and compare each with paper.",
+              "vi": "door_model([(0, 0, 1), (1, 1, 0)], (2, -2), 0) · Bạn in z, p và phần tốn của dòng đầu rồi so từng số với giấy."
+            },
+            "goi": "door_model([(0, 0, 1), (1, 1, 0)], (2, -2), 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.5, 0.5], 0.6931471805599453)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door_model([(1, 0, 1), (0, 1, 0)], (1, -1), 0) · Both rows are predicted well, so both cost little.",
+              "vi": "door_model([(1, 0, 1), (0, 1, 0)], (1, -1), 0) · Hai dòng đều đoán tốt nên đều tốn ít."
+            },
+            "goi": "door_model([(1, 0, 1), (0, 1, 0)], (1, -1), 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.7310585786300049, 0.2689414213699951], 0.3132616875182228)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door_model([(3, 1, 0)], (1, 0), -1) · The path was empty and the model said 0.88: that costs a lot.",
+              "vi": "door_model([(3, 1, 0)], (1, 0), -1) · Đường vắng mà mô hình nói 0,88 nên tốn nhiều."
+            },
+            "goi": "door_model([(3, 1, 0)], (1, 0), -1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.8807970779778823], 2.1269280110429714)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "door_model([(1, 2, 1), (2, 1, 1), (0, 0, 0)], (0.5, 0.25), -1) · Print z, p and the cost of the first row and compare each with paper.",
+              "vi": "door_model([(1, 2, 1), (2, 1, 1), (0, 0, 0)], (0.5, 0.25), -1) · Bạn in z, p và phần tốn của dòng đầu rồi so từng số với giấy."
+            },
+            "goi": "door_model([(1, 2, 1), (2, 1, 1), (0, 0, 0)], (0.5, 0.25), -1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.5, 0.5621765008857981, 0.2689414213699951], 0.527449429319004)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Add b once, after both products.|||Bạn cộng b một lần, sau hai phép nhân."
+        },
+        {
+          "loi": "An empty path costs -log(1 - p).|||Đường vắng thì tốn -log(1 - p)."
+        },
+        {
+          "loi": "The minus sign belongs inside exp.|||Dấu trừ nằm bên trong exp."
+        },
+        {
+          "loi": "Take the average over the rows.|||Bạn chia đều cho số dòng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-8-5-phan-phoi",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-8-5-phan-phoi"
+  },
+  "exercises": [
+    {
+      "title": "Which lighthouses are lit tonight?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Along a coast every lighthouse is lit with the chance p, each one independently of the others. How likely is it that exactly k of n are lit? This is the binomial distribution.</p>\n<p>The formula has three parts: the number of ways to choose the k lit ones, <code>comb(n, k)</code>, times p for each lit one, times (1 - p) for each dark one.</p>\n<p>Example with 2 lighthouses and p = 0.5: exactly one is lit in 2 ways (left or right), so 2 × 0.5 × 0.5 = 0.5.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>lit(0, 2, 0.5)</code>, <code>lit(2, 3, 0.5)</code>, <code>sum(lit(k, 3, 0.5) for k in range(4))</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dọc bờ biển, mỗi ngọn hải đăng sáng với khả năng p, ngọn nào cũng độc lập với những ngọn khác. Khả năng có đúng k trong n ngọn sáng là bao nhiêu? Đó là phân phối nhị thức.</p>\n<p>Công thức gồm ba phần: số cách chọn k ngọn sáng, <code>comb(n, k)</code>, nhân p cho mỗi ngọn sáng, nhân (1 - p) cho mỗi ngọn tắt.</p>\n<p>Ví dụ với 2 ngọn và p = 0,5: có đúng một ngọn sáng thì có 2 cách (trái hoặc phải), nên được 2 × 0,5 × 0,5 = 0,5.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>lit(0, 2, 0.5)</code>, <code>lit(2, 3, 0.5)</code>, <code>sum(lit(k, 3, 0.5) for k in range(4))</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "comb(3, 2) = 3. Any number to the power 0 is 1.|||comb(3, 2) = 3. Số nào mũ 0 cũng bằng 1.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import comb\n\ndef lit(k, n, p):\n    return comb(n, k) * p ** k * (1 - p) ** (n - k)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import comb\n\ndef lit(k, n, p):\n    return comb(n, k) * p ** k * (1 - p) ** (n - k)\n\ndef predict():\n    return (0.25, 0.375, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>All chances of a distribution add up to 1, because something has to happen. The count can never be larger than n: with 3 lighthouses, 4 lit ones are impossible.</p>\n<p>Where this lives in a real model: dropout switches off each unit with a fixed chance in the same manner. How many units of a layer survive follows a binomial distribution.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi khả năng của một phân phối cộng lại bằng 1, vì chắc chắn phải có một điều xảy ra. Số đếm không bao giờ vượt n: có 3 ngọn thì không thể có 4 ngọn sáng.</p>\n<p>Trong một mô hình thật: dropout tắt từng nút với một khả năng cố định theo đúng kiểu này. Số nút còn sống trong một tầng tuân theo phân phối nhị thức.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · lit(0, 2, 0.5) · comb(3, 2) = 3. Any number to the power 0 is 1.",
+              "vi": "predict()[0] · lit(0, 2, 0.5) · comb(3, 2) = 3. Số nào mũ 0 cũng bằng 1."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · lit(2, 3, 0.5) · comb(3, 2) = 3. Any number to the power 0 is 1.",
+              "vi": "predict()[1] · lit(2, 3, 0.5) · comb(3, 2) = 3. Số nào mũ 0 cũng bằng 1."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.375"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(lit(k, 3, 0.5) for k in range(4)) · comb(3, 2) = 3. Any number to the power 0 is 1.",
+              "vi": "predict()[2] · sum(lit(k, 3, 0.5) for k in range(4)) · comb(3, 2) = 3. Số nào mũ 0 cũng bằng 1."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, 0.375, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both must be dark: 0.5 × 0.5.|||Cả hai ngọn phải tắt: 0,5 × 0,5."
+        },
+        {
+          "loi": "There are 3 ways to choose the dark one, each with the chance 0.125.|||Có 3 cách chọn ngọn tắt, mỗi cách có khả năng 0,125."
+        },
+        {
+          "loi": "One of the four counts 0, 1, 2, 3 must happen.|||Một trong bốn số 0, 1, 2, 3 chắc chắn xảy ra."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The tea machine draws a flavour",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A tea machine picks a flavour at random, but not with equal chances: ginger 0.5, mint 0.3, lemon 0.2. The computer itself can only produce a number u, spread evenly between 0 and 1. How does u become a flavour?</p>\n<p>Lay the chances one after another on a ruler: ginger covers 0 to 0.5, mint 0.5 to 0.8, lemon 0.8 to 1. Now see in which part u falls.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>draw_tea(chances, draws)</code> in <code>main.py</code>.</li>\n  <li><code>chances</code> is a dict flavour → chance. The chances add up to 1. The order of the dict is the order on the ruler.</li>\n  <li><code>draws</code> is a list of numbers u with 0 ≤ u &lt; 1. For each u choose the first flavour whose running total (its own chance plus all before it) is larger than u.</li>\n  <li>If rounding leaves the last total just below 1 and no flavour is found, take the last flavour. No test puts u exactly on a border.</li>\n  <li>Return <code>(picked, counts)</code>: the list of flavours in the order of the draws, and a dict with the number of picks for every flavour, also for those with 0. By hand: u = 0.6 is above 0.5 and below 0.8, so it is mint.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import draw_tea; print(draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.6, 0.1, 0.95]))\"</code>. You should see <code>(['mint', 'ginger', 'lemon'], {'ginger': 1, 'mint': 1, 'lemon': 1})</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy pha trà chọn vị ngẫu nhiên nhưng khả năng không đều nhau: gừng 0,5, bạc hà 0,3, chanh 0,2. Bản thân máy tính chỉ tạo được một số u rải đều giữa 0 và 1. Làm sao u biến thành một vị trà?</p>\n<p>Bạn đặt các khả năng nối tiếp nhau trên một cây thước: gừng chiếm từ 0 tới 0,5, bạc hà từ 0,5 tới 0,8, chanh từ 0,8 tới 1. Rồi xem u rơi vào đoạn nào.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>draw_tea(chances, draws)</code> trong <code>main.py</code>.</li>\n  <li><code>chances</code> là dict từ vị trà tới khả năng. Các khả năng cộng lại bằng 1. Thứ tự trong dict là thứ tự trên thước.</li>\n  <li><code>draws</code> là danh sách các số u với 0 ≤ u &lt; 1. Với mỗi u, bạn chọn vị đầu tiên có tổng dồn (khả năng của nó cộng mọi khả năng đứng trước) lớn hơn u.</li>\n  <li>Nếu làm tròn khiến tổng cuối nhỉnh dưới 1 và không tìm được vị nào thì lấy vị cuối. Không ca nào đặt u đúng ngay ranh giới.</li>\n  <li>Bạn trả <code>(picked, counts)</code>: danh sách vị trà theo thứ tự bốc, và dict ghi số lần của mọi vị, kể cả vị có 0 lần. Tính tay: u = 0,6 lớn hơn 0,5 và nhỏ hơn 0,8 nên là bạc hà.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import draw_tea; print(draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.6, 0.1, 0.95]))\"</code>. Màn hình phải hiện <code>(['mint', 'ginger', 'lemon'], {'ginger': 1, 'mint': 1, 'lemon': 1})</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.6, 0.1, 0.95])",
+          "output": "(['mint', 'ginger', 'lemon'], {'ginger': 1, 'mint': 1, 'lemon': 1})",
+          "explanation": null
+        },
+        {
+          "input": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.0, 0.49, 0.51, 0.79])",
+          "output": "(['ginger', 'ginger', 'mint', 'mint'], {'ginger': 2, 'mint': 2, 'lemon': 0})",
+          "explanation": null
+        },
+        {
+          "input": "draw_tea({'none': 0.0, 'all': 1.0}, [0.0, 0.7])",
+          "output": "(['all', 'all'], {'none': 0, 'all': 2})",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the running totals next to the flavours: 0.5, 0.8, 1.0. Then place u = 0.6 by eye.|||Bạn ghi các tổng dồn cạnh từng vị: 0,5, 0,8, 1,0. Rồi nhìn bằng mắt xem u = 0,6 nằm đâu.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def draw_tea(chances, draws):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def draw_tea(chances, draws):\n    counts = {name: 0 for name in chances}\n    picked = []\n    for u in draws:\n        total = 0.0\n        for name, p in chances.items():\n            total += p\n            if total > u:\n                break\n        picked.append(name)\n        counts[name] += 1\n    return picked, counts\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Exactly one flavour is drawn each time. That is a categorical distribution. If you asked every flavour on its own \"yes or no?\", you could end up with two teas in one cup, or with none.</p>\n<p>Where this lives in a real model: a language model chooses its next word like this: softmax gives the chances, u picks one of them. With the same random seed you get the same sentence again.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi lần chỉ bốc đúng một vị. Đó là phân phối categorical. Nếu bạn hỏi riêng từng vị \"có hay không?\" thì có khi hai loại trà vào chung một ly, hoặc chẳng có loại nào.</p>\n<p>Trong một mô hình thật: mô hình ngôn ngữ chọn từ tiếp theo đúng như vậy: softmax cho các khả năng, u bốc một trong số đó. Dùng cùng một hạt giống ngẫu nhiên thì ra lại đúng câu cũ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.6, 0.1, 0.95]) · Write the running totals next to the flavours: 0.5, 0.8, 1.0. Then place u = 0.6 by eye.",
+              "vi": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.6, 0.1, 0.95]) · Bạn ghi các tổng dồn cạnh từng vị: 0,5, 0,8, 1,0. Rồi nhìn bằng mắt xem u = 0,6 nằm đâu."
+            },
+            "goi": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.6, 0.1, 0.95])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['mint', 'ginger', 'lemon'], {'ginger': 1, 'mint': 1, 'lemon': 1})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.0, 0.49, 0.51, 0.79]) · Write the running totals next to the flavours: 0.5, 0.8, 1.0. Then place u = 0.6 by eye.",
+              "vi": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.0, 0.49, 0.51, 0.79]) · Bạn ghi các tổng dồn cạnh từng vị: 0,5, 0,8, 1,0. Rồi nhìn bằng mắt xem u = 0,6 nằm đâu."
+            },
+            "goi": "draw_tea({'ginger': 0.5, 'mint': 0.3, 'lemon': 0.2}, [0.0, 0.49, 0.51, 0.79])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['ginger', 'ginger', 'mint', 'mint'], {'ginger': 2, 'mint': 2, 'lemon': 0})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "draw_tea({'none': 0.0, 'all': 1.0}, [0.0, 0.7]) · A chance of 0 has no space on the ruler, not even for u = 0.",
+              "vi": "draw_tea({'none': 0.0, 'all': 1.0}, [0.0, 0.7]) · Khả năng 0 không có chỗ nào trên thước, kể cả khi u = 0."
+            },
+            "goi": "draw_tea({'none': 0.0, 'all': 1.0}, [0.0, 0.7])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['all', 'all'], {'none': 0, 'all': 2})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "draw_tea({'a': 0.1, 'b': 0.1, 'c': 0.1, 'd': 0.7}, [0.25, 0.9999999999999999]) · Write the running totals next to the flavours: 0.5, 0.8, 1.0. Then place u = 0.6 by eye.",
+              "vi": "draw_tea({'a': 0.1, 'b': 0.1, 'c': 0.1, 'd': 0.7}, [0.25, 0.9999999999999999]) · Bạn ghi các tổng dồn cạnh từng vị: 0,5, 0,8, 1,0. Rồi nhìn bằng mắt xem u = 0,6 nằm đâu."
+            },
+            "goi": "draw_tea({'a': 0.1, 'b': 0.1, 'c': 0.1, 'd': 0.7}, [0.25, 0.9999999999999999])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['c', 'd'], {'a': 0, 'b': 0, 'c': 1, 'd': 1})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "draw_tea({'x': 1.0}, []) · Write the running totals next to the flavours: 0.5, 0.8, 1.0. Then place u = 0.6 by eye.",
+              "vi": "draw_tea({'x': 1.0}, []) · Bạn ghi các tổng dồn cạnh từng vị: 0,5, 0,8, 1,0. Rồi nhìn bằng mắt xem u = 0,6 nằm đâu."
+            },
+            "goi": "draw_tea({'x': 1.0}, [])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], {'x': 0})"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare u with the running total, not with a single chance.|||Bạn so u với tổng dồn, đừng so với từng khả năng."
+        },
+        {
+          "loi": "Larger than u, not \"larger or equal\", otherwise a chance of 0 can win.|||Phải lớn hơn u, không phải \"lớn hơn hoặc bằng\", nếu không thì khả năng 0 cũng thắng được."
+        },
+        {
+          "loi": "Start at 0 again for every draw.|||Mỗi lần bốc lại bắt đầu từ 0."
+        },
+        {
+          "loi": "List flavours that were never drawn with the count 0.|||Vị chưa bốc lần nào vẫn phải có mặt với số 0."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Beds in the hedgehog hospital",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>On an average night <code>rate</code> hedgehogs are brought in. Some nights nobody comes, some nights there are many. When guests arrive independently at a steady average rate, the Poisson distribution describes their number:</p>\n<p><code>P(k) = e^(-rate) × rate^k / k!</code>, where k! means 1 × 2 × … × k, and 0! is 1.</p>\n<p>Example with rate 2: P(0) = e^(-2) ≈ 0.135, and P(1) = 0.135 × 2 ≈ 0.271. You decide how many beds are needed so that a night with too few beds stays rare.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>beds_needed(rate, risk)</code> in <code>main.py</code>.</li>\n  <li><code>rate</code> is a number above 0, <code>risk</code> a number strictly between 0 and 1.</li>\n  <li>With b beds, a night is too full when more than b hedgehogs come. The chance is 1 - (P(0) + P(1) + … + P(b)).</li>\n  <li>Find the smallest b (starting from 0) for which this chance is not larger than <code>risk</code>. No test lies exactly on the limit.</li>\n  <li>Return <code>(b, chance)</code>: an int, and the chance of a night that is too full with b beds, a float. By hand: rate 2, risk 0.6. With 0 beds the chance is 0.865, too much. With 1 bed it is 1 - 0.135 - 0.271 = 0.594, so b = 1.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import beds_needed; print(beds_needed(2, 0.6))\"</code>. You should see about <code>(1, 0.5939941503)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trung bình mỗi đêm có <code>rate</code> con nhím được đưa tới. Có đêm chẳng có con nào, có đêm rất đông. Khi khách tới độc lập với nhau theo một nhịp trung bình đều đặn, phân phối Poisson mô tả số khách:</p>\n<p><code>P(k) = e^(-rate) × rate^k / k!</code>, trong đó k! là 1 × 2 × … × k, còn 0! bằng 1.</p>\n<p>Ví dụ với rate là 2: P(0) = e^(-2) ≈ 0,135 và P(1) = 0,135 × 2 ≈ 0,271. Bạn tính xem cần mấy giường để đêm thiếu giường chỉ còn là chuyện hiếm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>beds_needed(rate, risk)</code> trong <code>main.py</code>.</li>\n  <li><code>rate</code> là số lớn hơn 0, <code>risk</code> là số nằm giữa 0 và 1.</li>\n  <li>Với b giường, một đêm bị quá tải khi có hơn b con nhím. Khả năng đó là 1 - (P(0) + P(1) + … + P(b)).</li>\n  <li>Bạn tìm b nhỏ nhất (bắt đầu từ 0) để khả năng này không lớn hơn <code>risk</code>. Không ca nào nằm đúng ngay giới hạn.</li>\n  <li>Bạn trả <code>(b, chance)</code>: một số nguyên, và khả năng một đêm quá tải khi có b giường, kiểu số thực. Tính tay: rate 2, risk 0.6. Với 0 giường, khả năng là 0,865, quá lớn. Với 1 giường là 1 - 0,135 - 0,271 = 0,594, vậy b = 1.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import beds_needed; print(beds_needed(2, 0.6))\"</code>. Màn hình phải hiện xấp xỉ <code>(1, 0.5939941503)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "beds_needed(2, 0.6)",
+          "output": "≈ (1, 0.5939941503)",
+          "explanation": null
+        },
+        {
+          "input": "beds_needed(2, 0.2)",
+          "output": "≈ (3, 0.1428765395)",
+          "explanation": null
+        },
+        {
+          "input": "beds_needed(2, 0.1)",
+          "output": "≈ (4, 0.0526530173)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print P(0), P(1), P(2) for rate 2 and compare: 0.135, 0.271, 0.271.|||Bạn in P(0), P(1), P(2) với rate 2 rồi so: 0,135, 0,271, 0,271.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def beds_needed(rate, risk):\n    from math import exp\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def beds_needed(rate, risk):\n    from math import exp\n    beds = 0\n    p = exp(-rate)\n    covered = p\n    while 1 - covered > risk:\n        beds += 1\n        p *= rate / beds\n        covered += p\n    return beds, 1 - covered\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Planning with the average, 4 beds for 4 guests, would leave animals outside in about four nights of ten. A distribution tells you what the average hides: how bad an ordinary bad night can be.</p>\n<p>Where this lives in a real model: the same calculation decides how many servers must run for a given number of requests per second. Models that predict counts often use a Poisson loss.</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu chỉ tính theo trung bình, 4 giường cho 4 con, thì khoảng bốn trên mười đêm sẽ có con phải nằm ngoài. Phân phối cho bạn biết điều mà trung bình che đi: một đêm xấu bình thường thì xấu tới đâu.</p>\n<p>Trong một mô hình thật: phép tính này cũng quyết định cần chạy mấy máy chủ cho một lượng yêu cầu mỗi giây. Mô hình dự báo số đếm thường dùng hàm mất mát Poisson.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "beds_needed(2, 0.6) · Print P(0), P(1), P(2) for rate 2 and compare: 0.135, 0.271, 0.271.",
+              "vi": "beds_needed(2, 0.6) · Bạn in P(0), P(1), P(2) với rate 2 rồi so: 0,135, 0,271, 0,271."
+            },
+            "goi": "beds_needed(2, 0.6)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0.5939941502901619)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "beds_needed(2, 0.2) · Print P(0), P(1), P(2) for rate 2 and compare: 0.135, 0.271, 0.271.",
+              "vi": "beds_needed(2, 0.2) · Bạn in P(0), P(1), P(2) với rate 2 rồi so: 0,135, 0,271, 0,271."
+            },
+            "goi": "beds_needed(2, 0.2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 0.14287653950145285)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "beds_needed(2, 0.1) · Print P(0), P(1), P(2) for rate 2 and compare: 0.135, 0.271, 0.271.",
+              "vi": "beds_needed(2, 0.1) · Bạn in P(0), P(1), P(2) với rate 2 rồi so: 0,135, 0,271, 0,271."
+            },
+            "goi": "beds_needed(2, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 0.052653017343711084)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "beds_needed(0.5, 0.4) · On most nights nobody comes. Here even 0 beds meet the limit.",
+              "vi": "beds_needed(0.5, 0.4) · Phần lớn các đêm không có con nào. Ở đây 0 giường cũng đạt giới hạn."
+            },
+            "goi": "beds_needed(0.5, 0.4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0.3934693402873666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "beds_needed(4, 0.01) · An average of 4 needs 9 beds, if only one night in a hundred may be too full.",
+              "vi": "beds_needed(4, 0.01) · Trung bình 4 con mà cần tới 9 giường, nếu một trăm đêm chỉ được một đêm quá tải."
+            },
+            "goi": "beds_needed(4, 0.01)",
+            "saiSo": 1e-8,
+            "mongDoi": "(9, 0.00813224279693403)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Too full means more guests than beds. b guests still fit into b beds.|||Quá tải là số khách nhiều hơn số giường. b con thì vẫn vừa b giường."
+        },
+        {
+          "loi": "Divide by k! step by step: P(k) = P(k - 1) × rate / k.|||Bạn chia dần cho k!: P(k) = P(k - 1) × rate / k."
+        },
+        {
+          "loi": "Return the chance that the night is too full, not that it is fine.|||Bạn trả khả năng đêm bị quá tải, không phải khả năng đêm ổn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

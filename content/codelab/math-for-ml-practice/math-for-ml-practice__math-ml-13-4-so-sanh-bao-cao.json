@@ -1,0 +1,518 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-13-4-so-sanh-bao-cao",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-13-4-so-sanh-bao-cao"
+  },
+  "exercises": [
+    {
+      "title": "The smoke detector gets an update",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A smoke detector is rewritten in a faster language. For the same three kitchens the old and the new version give almost the same chances of fire. The engineer says: \"The largest difference is only 0.125.\"</p>\n<p>That is only half of the story. The bell rings from 0.5 on. A small difference far away from 0.5 changes nothing. The same difference close to 0.5 turns silence into ringing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>max(gaps)</code>, <code>rings_old</code>, <code>sum(a != b for a, b in zip(rings_old, rings_new))</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy báo khói được viết lại bằng ngôn ngữ nhanh hơn. Với cùng ba căn bếp, bản cũ và bản mới đưa ra khả năng cháy gần như nhau. Kỹ sư nói: \"Chênh lệch lớn nhất chỉ có 0,125.\"</p>\n<p>Đó mới là một nửa câu chuyện. Chuông reo từ 0,5 trở lên. Chênh lệch nhỏ ở xa 0,5 thì không đổi gì. Cũng chênh lệch ấy mà ở sát 0,5 thì biến im lặng thành tiếng chuông.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>max(gaps)</code>, <code>rings_old</code>, <code>sum(a != b for a, b in zip(rings_old, rings_new))</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Two kitchens have the same gap. Which of them lies near 0.5?|||Có hai căn bếp chênh như nhau. Căn nào nằm gần 0,5?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "old = [0.125, 0.375, 0.875]\nnew = [0.25, 0.5, 0.875]\n\ngaps = [abs(a - b) for a, b in zip(old, new)]\nrings_old = [p >= 0.5 for p in old]\nrings_new = [p >= 0.5 for p in new]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "old = [0.125, 0.375, 0.875]\nnew = [0.25, 0.5, 0.875]\n\ngaps = [abs(a - b) for a, b in zip(old, new)]\nrings_old = [p >= 0.5 for p in old]\nrings_new = [p >= 0.5 for p in new]\n\ndef predict():\n    return (0.125, [False, False, True], 1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Kitchens one and two differ by the same 0.125, but only the second gets a new decision. So report both: the largest difference and the number of changed decisions.</p>\n<p>Where this lives in a real model: after every conversion of a model (other library, fewer bits, other chip) this comparison comes first, before anybody talks about speed.</p>",
+      "solutionExplanationHtmlVi": "<p>Bếp một và bếp hai cùng chênh 0,125, nhưng chỉ bếp hai có quyết định mới. Vì vậy bạn báo cáo cả hai: chênh lệch lớn nhất và số quyết định bị đổi.</p>\n<p>Trong một mô hình thật: sau mỗi lần chuyển đổi mô hình (thư viện khác, ít bit hơn, chip khác), phép so sánh này làm trước tiên, rồi mới bàn tới tốc độ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · max(gaps) · Two kitchens have the same gap. Which of them lies near 0.5?",
+              "vi": "predict()[0] · max(gaps) · Có hai căn bếp chênh như nhau. Căn nào nằm gần 0,5?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.125"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · rings_old · Two kitchens have the same gap. Which of them lies near 0.5?",
+              "vi": "predict()[1] · rings_old · Có hai căn bếp chênh như nhau. Căn nào nằm gần 0,5?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[False, False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(a != b for a, b in zip(rings_old, rings_new)) · Two kitchens have the same gap. Which of them lies near 0.5?",
+              "vi": "predict()[2] · sum(a != b for a, b in zip(rings_old, rings_new)) · Có hai căn bếp chênh như nhau. Căn nào nằm gần 0,5?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.125, [False, False, True], 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "0.25 - 0.125, 0.5 - 0.375 and 0.|||0,25 - 0,125; 0,5 - 0,375 và 0."
+        },
+        {
+          "loi": "Only 0.875 reaches 0.5.|||Chỉ 0,875 chạm tới 0,5."
+        },
+        {
+          "loi": "Only the second kitchen changes: 0.375 was silent, 0.5 rings.|||Chỉ căn bếp thứ hai thay đổi: 0,375 thì im, 0,5 thì reo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two umpires, one line",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>At a tennis tournament two electronic umpires judge the same balls. Each gives a chance that the ball was out. From the cutoff on, \"out\" is called. The organisers want to know whether the new umpire may replace the old one: how far apart are the two at most, and on which balls would the call change?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare_umpires(old, new, cutoff)</code> in <code>main.py</code>.</li>\n  <li><code>old</code> and <code>new</code> are non-empty lists of the same length with chances from 0 to 1. <code>cutoff</code> is a number; \"out\" is called when chance ≥ cutoff.</li>\n  <li><code>largest</code> is the largest |old - new|, a float. <code>changed</code> is the list of positions, counted from 0, at which exactly one of the two umpires calls \"out\".</li>\n  <li>Return <code>(largest, changed)</code>. By hand: old [0.6, 0.4], new [0.52, 0.5], cutoff 0.5: the gaps are 0.08 and 0.1, and only ball 1 gets a new call.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare_umpires; print(compare_umpires([0.6, 0.4], [0.52, 0.5], 0.5))\"</code>. You should see about <code>(0.1, [1])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở giải quần vợt, hai trọng tài điện tử chấm cùng những đường bóng. Mỗi máy cho biết khả năng bóng ra ngoài. Từ ngưỡng trở lên thì hô \"out\". Ban tổ chức muốn biết máy mới có thay được máy cũ không: hai máy lệch nhau nhiều nhất bao nhiêu, và ở những đường bóng nào thì tiếng hô thay đổi?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare_umpires(old, new, cutoff)</code> trong <code>main.py</code>.</li>\n  <li><code>old</code> và <code>new</code> là hai danh sách không rỗng, dài bằng nhau, gồm khả năng từ 0 tới 1. <code>cutoff</code> là một số; hô \"out\" khi khả năng ≥ cutoff.</li>\n  <li><code>largest</code> là |old - new| lớn nhất, kiểu số thực. <code>changed</code> là danh sách vị trí, đếm từ 0, mà đúng một trong hai trọng tài hô \"out\".</li>\n  <li>Bạn trả <code>(largest, changed)</code>. Tính tay: old [0.6, 0.4], new [0.52, 0.5], cutoff 0.5: chênh lệch là 0,08 và 0,1, và chỉ bóng 1 có tiếng hô mới.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare_umpires; print(compare_umpires([0.6, 0.4], [0.52, 0.5], 0.5))\"</code>. Màn hình phải hiện xấp xỉ <code>(0.1, [1])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare_umpires([0.6, 0.4], [0.52, 0.5], 0.5)",
+          "output": "≈ (0.1, [1])",
+          "explanation": null
+        },
+        {
+          "input": "compare_umpires([0.6, 0.4, 0.7, 0.05], [0.52, 0.5, 0.69, 0.3], 0.5)",
+          "output": "≈ (0.25, [1])",
+          "explanation": null
+        },
+        {
+          "input": "compare_umpires([0.496, 0.2, 0.51], [0.504, 0.21, 0.499], 0.5)",
+          "output": "≈ (0.011, [0, 2])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Make two lists of True and False first and compare them position by position.|||Bạn lập hai danh sách True và False trước rồi so từng vị trí.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_umpires(old, new, cutoff):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_umpires(old, new, cutoff):\n    largest = max(abs(a - b) for a, b in zip(old, new))\n    changed = [i for i, (a, b) in enumerate(zip(old, new)) if (a >= cutoff) != (b >= cutoff)]\n    return float(largest), changed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A call changes exactly when the cutoff lies between the two chances. So the balls near the cutoff deserve a look by a human being, no matter how good the average is.</p>\n<p>Where this lives in a real model: teams keep such a list of borderline cases and run every new version of the model against it before it goes live.</p>",
+      "solutionExplanationHtmlVi": "<p>Tiếng hô thay đổi đúng khi ngưỡng nằm giữa hai khả năng. Vì vậy những đường bóng sát ngưỡng đáng được con người xem lại, dù trung bình có đẹp tới đâu.</p>\n<p>Trong một mô hình thật: các nhóm giữ một danh sách ca sát ngưỡng như vậy và chạy mọi phiên bản mới của mô hình qua đó trước khi đưa vào dùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_umpires([0.6, 0.4], [0.52, 0.5], 0.5) · Make two lists of True and False first and compare them position by position.",
+              "vi": "compare_umpires([0.6, 0.4], [0.52, 0.5], 0.5) · Bạn lập hai danh sách True và False trước rồi so từng vị trí."
+            },
+            "goi": "compare_umpires([0.6, 0.4], [0.52, 0.5], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.09999999999999998, [1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_umpires([0.6, 0.4, 0.7, 0.05], [0.52, 0.5, 0.69, 0.3], 0.5) · The largest gap belongs to a ball with an unchanged call.",
+              "vi": "compare_umpires([0.6, 0.4, 0.7, 0.05], [0.52, 0.5, 0.69, 0.3], 0.5) · Chênh lệch lớn nhất nằm ở đường bóng có tiếng hô không đổi."
+            },
+            "goi": "compare_umpires([0.6, 0.4, 0.7, 0.05], [0.52, 0.5, 0.69, 0.3], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, [1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_umpires([0.496, 0.2, 0.51], [0.504, 0.21, 0.499], 0.5) · Tiny gaps, two new calls.",
+              "vi": "compare_umpires([0.496, 0.2, 0.51], [0.504, 0.21, 0.499], 0.5) · Chênh lệch bé tí mà có hai tiếng hô mới."
+            },
+            "goi": "compare_umpires([0.496, 0.2, 0.51], [0.504, 0.21, 0.499], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.01100000000000001, [0, 2])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_umpires([0.8, 0.74], [0.75, 0.7], 0.75) · Exactly at the cutoff still counts as \"out\".",
+              "vi": "compare_umpires([0.8, 0.74], [0.75, 0.7], 0.75) · Đúng bằng ngưỡng vẫn là \"out\"."
+            },
+            "goi": "compare_umpires([0.8, 0.74], [0.75, 0.7], 0.75)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.050000000000000044, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_umpires([0.1, 0.9], [0.1, 0.9], 0.5) · Make two lists of True and False first and compare them position by position.",
+              "vi": "compare_umpires([0.1, 0.9], [0.1, 0.9], 0.5) · Bạn lập hai danh sách True và False trước rồi so từng vị trí."
+            },
+            "goi": "compare_umpires([0.1, 0.9], [0.1, 0.9], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the size of the gap, without the sign.|||Bạn dùng độ lớn của chênh lệch, bỏ dấu."
+        },
+        {
+          "loi": "A large gap is not the same as a new call.|||Chênh lệch lớn không đồng nghĩa với tiếng hô mới."
+        },
+        {
+          "loi": "The cutoff itself counts as \"out\".|||Đúng bằng ngưỡng tính là \"out\"."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The water meter that fell asleep",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The water meter of a swimming pool sends one reading per hour. A living meter wobbles a little. If it sends exactly the same number again and again, it has probably fallen asleep, and nobody would notice: the number itself looks perfectly normal.</p>\n<p>The rule: from the n-th identical reading in a row on, warn. The earlier ones stay as they are. In the hour of the first two readings nobody could know that a third one would follow, so do not pretend otherwise afterwards.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>asleep(readings, n)</code> in <code>main.py</code>.</li>\n  <li><code>readings</code> is a list of numbers, perhaps empty. <code>None</code> stands for an hour without a reading. <code>n</code> is a whole number of 2 or more.</li>\n  <li>Warn at position i when readings[i] is at least the n-th identical number in an unbroken row. A <code>None</code> breaks the row, is never part of a row and never causes a warning.</li>\n  <li>Return the list of the positions with a warning, counted from 0.</li>\n  <li>By hand: [5, 7, 7, 7, 7] with n = 3. The third 7 stands at position 3, the fourth at 4, so the answer is [3, 4].</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import asleep; print(asleep([5, 7, 7, 7, 7], 3))\"</code>. You should see <code>[3, 4]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đồng hồ nước của hồ bơi gửi mỗi giờ một số đo. Đồng hồ còn sống thì số nhúc nhích chút ít. Nếu nó cứ gửi đúng một con số lặp đi lặp lại thì chắc là đã ngủ quên, mà chẳng ai để ý: bản thân con số trông hoàn toàn bình thường.</p>\n<p>Quy tắc: từ lần đọc giống nhau liên tiếp thứ n trở đi thì cảnh báo. Những lần trước giữ nguyên. Ở giờ của hai lần đọc đầu, không ai biết được sẽ có lần thứ ba, nên về sau đừng giả vờ là đã biết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>asleep(readings, n)</code> trong <code>main.py</code>.</li>\n  <li><code>readings</code> là danh sách số, có thể rỗng. <code>None</code> là giờ không có số đo. <code>n</code> là số nguyên từ 2 trở lên.</li>\n  <li>Cảnh báo ở vị trí i khi readings[i] ít nhất là con số giống nhau thứ n trong một chuỗi liền mạch. <code>None</code> cắt đứt chuỗi, không bao giờ thuộc về chuỗi và không bao giờ gây cảnh báo.</li>\n  <li>Bạn trả danh sách các vị trí có cảnh báo, đếm từ 0.</li>\n  <li>Tính tay: [5, 7, 7, 7, 7] với n = 3. Số 7 thứ ba nằm ở vị trí 3, thứ tư ở vị trí 4, nên câu trả lời là [3, 4].</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import asleep; print(asleep([5, 7, 7, 7, 7], 3))\"</code>. Màn hình phải hiện <code>[3, 4]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "asleep([5, 7, 7, 7, 7], 3)",
+          "output": "[3, 4]",
+          "explanation": null
+        },
+        {
+          "input": "asleep([2, 2, None, 2, 2, 2], 3)",
+          "output": "[5]",
+          "explanation": null
+        },
+        {
+          "input": "asleep([4, 4, 5, 4, 4], 3)",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Carry one counter through the list: how long is the current row?|||Bạn mang theo một biến đếm dọc danh sách: chuỗi hiện tại dài bao nhiêu?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def asleep(readings, n):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def asleep(readings, n):\n    warnings = []\n    run = 0\n    last = None\n    for i, r in enumerate(readings):\n        if r is None:\n            run = 0\n        elif r == last:\n            run += 1\n        else:\n            run = 1\n        last = r\n        if run >= n:\n            warnings.append(i)\n    return warnings\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A model that looks at each hour alone cannot see this fault, because every single number is fine. Only the history gives it away. And a warning in the past would make the report nicer than reality.</p>\n<p>Where this lives in a real model: simple rules like this often run next to the model. They are cheap, everybody understands them, and they catch what the model was never shown.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình chỉ nhìn từng giờ riêng lẻ không thể thấy lỗi này, vì con số nào cũng ổn. Chỉ có lịch sử mới làm lộ ra. Còn cảnh báo ghi lùi về quá khứ sẽ khiến báo cáo đẹp hơn sự thật.</p>\n<p>Trong một mô hình thật: những quy tắc đơn giản thế này thường chạy bên cạnh mô hình. Chúng rẻ, ai cũng hiểu, và bắt được thứ mô hình chưa từng được cho xem.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asleep([5, 7, 7, 7, 7], 3) · Carry one counter through the list: how long is the current row?",
+              "vi": "asleep([5, 7, 7, 7, 7], 3) · Bạn mang theo một biến đếm dọc danh sách: chuỗi hiện tại dài bao nhiêu?"
+            },
+            "goi": "asleep([5, 7, 7, 7, 7], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[3, 4]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asleep([2, 2, None, 2, 2, 2], 3) · The gap starts the count anew.",
+              "vi": "asleep([2, 2, None, 2, 2, 2], 3) · Chỗ trống làm việc đếm bắt đầu lại."
+            },
+            "goi": "asleep([2, 2, None, 2, 2, 2], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[5]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asleep([4, 4, 5, 4, 4], 3) · Four times 4, but never three in a row.",
+              "vi": "asleep([4, 4, 5, 4, 4], 3) · Bốn lần số 4 nhưng không bao giờ ba lần liền."
+            },
+            "goi": "asleep([4, 4, 5, 4, 4], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asleep([None, None, None, None], 2) · Carry one counter through the list: how long is the current row?",
+              "vi": "asleep([None, None, None, None], 2) · Bạn mang theo một biến đếm dọc danh sách: chuỗi hiện tại dài bao nhiêu?"
+            },
+            "goi": "asleep([None, None, None, None], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asleep([1, 1, 3, 3, 3], 2) · Carry one counter through the list: how long is the current row?",
+              "vi": "asleep([1, 1, 3, 3, 3], 2) · Bạn mang theo một biến đếm dọc danh sách: chuỗi hiện tại dài bao nhiêu?"
+            },
+            "goi": "asleep([1, 1, 3, 3, 3], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[1, 3, 4]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asleep([], 3) · Carry one counter through the list: how long is the current row?",
+              "vi": "asleep([], 3) · Bạn mang theo một biến đếm dọc danh sách: chuỗi hiện tại dài bao nhiêu?"
+            },
+            "goi": "asleep([], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Do not warn for the first readings of the row afterwards.|||Bạn đừng cảnh báo ngược cho các lần đọc đầu của chuỗi."
+        },
+        {
+          "loi": "A gap breaks the row.|||Chỗ trống cắt đứt chuỗi."
+        },
+        {
+          "loi": "Missing readings are not identical numbers.|||Số đo bị thiếu không phải là những con số giống nhau."
+        },
+        {
+          "loi": "Keep warning while the row goes on.|||Bạn cảnh báo tiếp chừng nào chuỗi còn kéo dài."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One night in the greenhouse control room",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The last exercise of the course. A greenhouse for rare orchids sends a row of readings every hour, for example temperature and humidity. A trained model waits for them. All its settings are frozen: nothing is learned any more, not even an average.</p>\n<p>Every hour you go through the steps of the whole course: standardise the row (chapter 13), form the weighted sum (chapter 2), turn it into a chance (chapter 10) and decide. A sensor that sends the same row again and again gets a decision of its own.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>night_shift(rows, mean, spread, w, b, cutoff)</code> in <code>main.py</code>.</li>\n  <li><code>rows</code> is a list of hours, perhaps empty; each hour is a list with one number per sensor. <code>mean</code>, <code>spread</code> (all above 0) and <code>w</code> have one number per sensor. <code>b</code> and <code>cutoff</code> are numbers.</li>\n  <li>chance = 1 / (1 + e^(-s)) with s = b + Σ w × (reading - mean) / spread, added over all sensors. All s lie between -30 and 30.</li>\n  <li>The decision is 'sensor' if this row is at least the third identical row in an unbroken series. Otherwise it is 'alarm' if chance ≥ cutoff, and 'ok' if not. Earlier decisions are never changed.</li>\n  <li>Return a list of pairs <code>(decision, chance)</code>, one per hour. By hand: mean [60, 20], spread [10, 5], w [1, -2], b = -1. The row [80, 15] becomes [2, -1], s = -1 + 2 + 2 = 3, and the chance is about 0.9526.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import night_shift; print(night_shift([[60, 20], [80, 20], [80, 20], [80, 20], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75))\"</code>. You should see about <code>[('ok', 0.2689414214), ('ok', 0.7310585786), ('ok', 0.7310585786), ('sensor', 0.7310585786), ('alarm', 0.9525741268)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đề cuối của khoá học. Nhà kính trồng lan quý mỗi giờ gửi một hàng số đo, ví dụ nhiệt độ và độ ẩm. Một mô hình đã huấn luyện xong đang chờ. Mọi thiết lập của nó đã đóng băng: không học thêm gì nữa, kể cả một con số trung bình.</p>\n<p>Mỗi giờ bạn đi qua các bước của cả khoá: chuẩn hoá hàng số đo (chương 13), tính tổng có trọng số (chương 2), đổi thành khả năng (chương 10) rồi quyết định. Cảm biến nào cứ gửi mãi một hàng y hệt thì có quyết định riêng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>night_shift(rows, mean, spread, w, b, cutoff)</code> trong <code>main.py</code>.</li>\n  <li><code>rows</code> là danh sách các giờ, có thể rỗng; mỗi giờ là danh sách có mỗi cảm biến một số. <code>mean</code>, <code>spread</code> (đều lớn hơn 0) và <code>w</code> có mỗi cảm biến một số. <code>b</code> và <code>cutoff</code> là các con số.</li>\n  <li>chance = 1 / (1 + e^(-s)) với s = b + Σ w × (số đo - mean) / spread, cộng qua mọi cảm biến. Mọi s nằm giữa -30 và 30.</li>\n  <li>Quyết định là 'sensor' nếu hàng này ít nhất là hàng giống hệt thứ ba trong một chuỗi liền mạch. Nếu không thì là 'alarm' khi chance ≥ cutoff, còn lại là 'ok'. Quyết định đã đưa ra không bao giờ sửa lại.</li>\n  <li>Bạn trả danh sách các cặp <code>(decision, chance)</code>, mỗi giờ một cặp. Tính tay: mean [60, 20], spread [10, 5], w [1, -2], b = -1. Hàng [80, 15] thành [2, -1], s = -1 + 2 + 2 = 3, và chance khoảng 0,9526.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import night_shift; print(night_shift([[60, 20], [80, 20], [80, 20], [80, 20], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75))\"</code>. Màn hình phải hiện xấp xỉ <code>[('ok', 0.2689414214), ('ok', 0.7310585786), ('ok', 0.7310585786), ('sensor', 0.7310585786), ('alarm', 0.9525741268)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "night_shift([[60, 20], [80, 20], [80, 20], [80, 20], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75)",
+          "output": "≈ [('ok', 0.2689414214), ('ok', 0.7310585786), ('ok', 0.7310585786), ('sensor', 0.7310585786), ('alarm', 0.9525741268)]",
+          "explanation": null
+        },
+        {
+          "input": "night_shift([[75, 22.5], [60, 15], [60, 15], [40, 20], [60, 15]], [60, 20], [10, 5], [1, -2], -1, 0.5)",
+          "output": "≈ [('ok', 0.3775406688), ('alarm', 0.7310585786), ('alarm', 0.7310585786), ('ok', 0.0474258732), ('alarm', 0.7310585786)]",
+          "explanation": null
+        },
+        {
+          "input": "night_shift([[61, 20], [61, 20], [61, 20], [61, 20]], [60, 20], [10, 5], [1, -2], -1, 0.75)",
+          "output": "≈ [('ok', 0.2890504974), ('ok', 0.2890504974), ('sensor', 0.2890504974), ('sensor', 0.2890504974)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Get the chances right first, without any decision. Then add the rules one by one.|||Bạn làm đúng các chance trước, chưa cần quyết định. Sau đó thêm từng quy tắc.",
+        "Compare your numbers with the hand calculation before you run all tests.|||Bạn so số của mình với phần tính tay trước khi chạy mọi ca."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def night_shift(rows, mean, spread, w, b, cutoff):\n    from math import exp\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def night_shift(rows, mean, spread, w, b, cutoff):\n    from math import exp\n    out = []\n    run = 0\n    for i, row in enumerate(rows):\n        run = run + 1 if i > 0 and row == rows[i - 1] else 1\n        s = b + sum(wj * (x - m) / d for wj, x, m, d in zip(w, row, mean, spread))\n        chance = 1 / (1 + exp(-s))\n        if run >= 3:\n            decision = 'sensor'\n        elif chance >= cutoff:\n            decision = 'alarm'\n        else:\n            decision = 'ok'\n        out.append((decision, chance))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Lists, weighted sums, exponentials, averages, a clear rule: that is a complete model at work. Every formula of this course has turned into a few lines that you can read, test and explain.</p>\n<p>Where this lives in a real model: real systems look like this: a small calculation in the middle, frozen settings beside it, and simple rules around it that catch what the model cannot see.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách, tổng có trọng số, hàm mũ, trung bình, một quy tắc rõ ràng: đó là một mô hình hoàn chỉnh đang làm việc. Mỗi công thức của khoá học đã thành vài dòng mã mà bạn đọc được, thử được và giải thích được.</p>\n<p>Trong một mô hình thật: hệ thống thật trông đúng như vậy: ở giữa là một phép tính nhỏ, bên cạnh là các thiết lập đã đóng băng, xung quanh là những quy tắc đơn giản bắt lấy thứ mô hình không nhìn thấy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "night_shift([[60, 20], [80, 20], [80, 20], [80, 20], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75) · Get the chances right first, without any decision. Then add the rules one by one.",
+              "vi": "night_shift([[60, 20], [80, 20], [80, 20], [80, 20], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75) · Bạn làm đúng các chance trước, chưa cần quyết định. Sau đó thêm từng quy tắc."
+            },
+            "goi": "night_shift([[60, 20], [80, 20], [80, 20], [80, 20], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('ok', 0.2689414213699951), ('ok', 0.7310585786300049), ('ok', 0.7310585786300049), ('sensor', 0.7310585786300049), ('alarm', 0.9525741268224334)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "night_shift([[75, 22.5], [60, 15], [60, 15], [40, 20], [60, 15]], [60, 20], [10, 5], [1, -2], -1, 0.5) · Another row in between starts the count anew.",
+              "vi": "night_shift([[75, 22.5], [60, 15], [60, 15], [40, 20], [60, 15]], [60, 20], [10, 5], [1, -2], -1, 0.5) · Có hàng khác chen giữa thì đếm lại từ đầu."
+            },
+            "goi": "night_shift([[75, 22.5], [60, 15], [60, 15], [40, 20], [60, 15]], [60, 20], [10, 5], [1, -2], -1, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('ok', 0.3775406687981454), ('alarm', 0.7310585786300049), ('alarm', 0.7310585786300049), ('ok', 0.04742587317756678), ('alarm', 0.7310585786300049)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "night_shift([[61, 20], [61, 20], [61, 20], [61, 20]], [60, 20], [10, 5], [1, -2], -1, 0.75) · The frozen means are 60 and 20, whatever the night brings.",
+              "vi": "night_shift([[61, 20], [61, 20], [61, 20], [61, 20]], [60, 20], [10, 5], [1, -2], -1, 0.75) · Trung bình đã đóng băng là 60 và 20, dù đêm đó có ra sao."
+            },
+            "goi": "night_shift([[61, 20], [61, 20], [61, 20], [61, 20]], [60, 20], [10, 5], [1, -2], -1, 0.75)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('ok', 0.289050497374996), ('ok', 0.289050497374996), ('sensor', 0.289050497374996), ('sensor', 0.289050497374996)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "night_shift([], [60, 20], [10, 5], [1, -2], -1, 0.75) · Get the chances right first, without any decision. Then add the rules one by one.",
+              "vi": "night_shift([], [60, 20], [10, 5], [1, -2], -1, 0.75) · Bạn làm đúng các chance trước, chưa cần quyết định. Sau đó thêm từng quy tắc."
+            },
+            "goi": "night_shift([], [60, 20], [10, 5], [1, -2], -1, 0.75)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "night_shift([[80, 15], [80, 15], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75) · The rule for the sensor goes before the alarm.",
+              "vi": "night_shift([[80, 15], [80, 15], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75) · Quy tắc về cảm biến đi trước báo động."
+            },
+            "goi": "night_shift([[80, 15], [80, 15], [80, 15]], [60, 20], [10, 5], [1, -2], -1, 0.75)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('alarm', 0.9525741268224334), ('alarm', 0.9525741268224334), ('sensor', 0.9525741268224334)]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Standardise with the frozen mean and spread.|||Bạn chuẩn hoá bằng mean và spread đã đóng băng."
+        },
+        {
+          "loi": "The sensor rule goes first.|||Quy tắc về cảm biến đi trước."
+        },
+        {
+          "loi": "Only identical rows directly after each other count.|||Chỉ tính các hàng giống hệt đứng liền nhau."
+        },
+        {
+          "loi": "Do not forget the base level b.|||Bạn đừng quên mức nền b."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

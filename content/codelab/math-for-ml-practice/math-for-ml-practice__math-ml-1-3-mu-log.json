@@ -1,0 +1,384 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-1-3-mu-log",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-1-3-mu-log"
+  },
+  "exercises": [
+    {
+      "title": "Duckweed on the pond",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Duckweed doubles every day. On day 0 it covers 1 leaf, on day n it covers <code>2**n</code> leaves. The logarithm asks the question backwards: how many doublings give 1024 leaves? That number is <code>log2(1024)</code>.</p>\n<p>Two facts do most of the work later. The log of a product is the sum of the logs. The log of a number between 0 and 1 is negative.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>days</code>, <code>two_ponds == log2(8) + log2(32)</code>, <code>shrink</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bèo tấm mỗi ngày sinh gấp đôi. Ngày 0 có 1 lá, ngày n có <code>2**n</code> lá. Logarit hỏi ngược lại: phải gấp đôi mấy lần mới được 1024 lá? Con số đó là <code>log2(1024)</code>.</p>\n<p>Về sau hai điều này làm gần hết việc. Log của một tích bằng tổng các log. Log của một số nằm giữa 0 và 1 là số âm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>days</code>, <code>two_ponds == log2(8) + log2(32)</code>, <code>shrink</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write 1024, 8, 32 and 0.25 as powers of 2.|||Bạn viết 1024, 8, 32 và 0,25 thành luỹ thừa của 2.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import log2\n\ndays = log2(1024)\ntwo_ponds = log2(8 * 32)     # one product\nshrink = log2(0.25)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import log2\n\ndays = log2(1024)\ntwo_ponds = log2(8 * 32)     # one product\nshrink = log2(0.25)\n\ndef predict():\n    return (10.0, True, -2.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>1024 is 2 multiplied by itself 10 times. 8 is 2³ and 32 is 2⁵, so 8 × 32 is 2⁸: the logs 3 and 5 add up to 8. 0.25 is 2⁻², so its log is -2.</p>\n<p>Where this lives in a real model: a loss made of -log(p) relies on both facts. A small p gives a large loss, and the losses of many rows can simply be added.</p>",
+      "solutionExplanationHtmlVi": "<p>1024 là 2 nhân với chính nó 10 lần. 8 là 2³, 32 là 2⁵ nên 8 × 32 là 2⁸: hai log 3 và 5 cộng lại thành 8. 0,25 là 2⁻² nên log của nó là -2.</p>\n<p>Trong một mô hình thật: độ lệch kiểu -log(p) dựa vào cả hai điều này. p càng nhỏ thì độ lệch càng lớn, và độ lệch của nhiều dòng chỉ việc cộng lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · days · Write 1024, 8, 32 and 0.25 as powers of 2.",
+              "vi": "predict()[0] · days · Bạn viết 1024, 8, 32 và 0,25 thành luỹ thừa của 2."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · two_ponds == log2(8) + log2(32) · Write 1024, 8, 32 and 0.25 as powers of 2.",
+              "vi": "predict()[1] · two_ponds == log2(8) + log2(32) · Bạn viết 1024, 8, 32 và 0,25 thành luỹ thừa của 2."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · shrink · Write 1024, 8, 32 and 0.25 as powers of 2.",
+              "vi": "predict()[2] · shrink · Bạn viết 1024, 8, 32 và 0,25 thành luỹ thừa của 2."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.0, True, -2.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count how many times you double 1 to reach 1024.|||Bạn đếm xem phải gấp đôi số 1 mấy lần mới tới 1024."
+        },
+        {
+          "loi": "3 doublings and 5 doublings make 8.|||Gấp đôi 3 lần rồi thêm 5 lần nữa là 8 lần."
+        },
+        {
+          "loi": "0.25 is 1 cut in half twice, so the count is negative.|||0,25 là số 1 bị chia đôi hai lần nên kết quả là số âm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two thousand seconds of owl song",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A recorder in the forest gives, for each second, the chance that its model assigned to what was really heard. Multiply all the chances and you get the likelihood of the night. With 2000 seconds the product becomes so small that Python stores 0.0, and every model looks equally bad. Adding logarithms avoids that. The average log-likelihood is <code>(1/n) Σ log pᵢ</code>: take the log of each chance, add them, divide by how many there are.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>mean_log(chances)</code> in <code>main.py</code>.</li>\n  <li><code>chances</code> is a non-empty list of numbers from 0 to 1. Use the natural logarithm, <code>math.log</code>.</li>\n  <li>Return the average of the logs as a float.</li>\n  <li>log(0) does not exist: <code>math.log(0)</code> raises an error. If any chance is 0, return <code>None</code>.</li>\n  <li>By hand: chances 1, 1 give 0 because log(1) = 0. Chances below 1 always give a negative average.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import mean_log; print(mean_log([0.5, 0.25, 0.5]))\"</code>. You should see about <code>-0.924196241</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy ghi âm trong rừng cho biết, ở mỗi giây, mô hình đã đặt bao nhiêu xác suất vào đúng thứ vừa nghe được. Nhân hết các xác suất thì ra likelihood của cả đêm. Với 2000 giây, tích nhỏ tới mức Python ghi thành 0.0, và mô hình nào trông cũng tệ như nhau. Cộng logarit thì tránh được chuyện đó. Trung bình log-likelihood là <code>(1/n) Σ log pᵢ</code>: lấy log từng xác suất, cộng lại, chia cho số lượng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>mean_log(chances)</code> trong <code>main.py</code>.</li>\n  <li><code>chances</code> là danh sách không rỗng gồm các số từ 0 tới 1. Bạn dùng logarit tự nhiên, <code>math.log</code>.</li>\n  <li>Bạn trả về trung bình của các log, kiểu số thực.</li>\n  <li>log(0) không tồn tại: <code>math.log(0)</code> sẽ báo lỗi. Có một xác suất bằng 0 thì bạn trả <code>None</code>.</li>\n  <li>Tính tay: hai xác suất 1, 1 cho ra 0 vì log(1) = 0. Có xác suất nhỏ hơn 1 thì trung bình luôn âm.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import mean_log; print(mean_log([0.5, 0.25, 0.5]))\"</code>. Màn hình phải hiện xấp xỉ <code>-0.924196241</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mean_log([0.5, 0.25, 0.5])",
+          "output": "≈ -0.924196241",
+          "explanation": null
+        },
+        {
+          "input": "mean_log([1, 1])",
+          "output": "0.0",
+          "explanation": null
+        },
+        {
+          "input": "mean_log([0.9] * 2000)",
+          "output": "≈ -0.105360516",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Log first, then add. Which step breaks when the numbers get tiny?|||Lấy log trước rồi mới cộng. Bước nào hỏng khi con số trở nên quá nhỏ?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mean_log(chances):\n    from math import log\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mean_log(chances):\n    from math import log\n    if any(p == 0 for p in chances):\n        return None\n    return sum(log(p) for p in chances) / len(chances)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The product 0.9²⁰⁰⁰ is about 10⁻⁹², still fine, but 0.5¹⁵⁰⁰ × 0.25¹⁵⁰⁰ is far below what a float can hold and turns into 0. The sum of logs is only about -3119. Dividing by n lets you compare a long night with a short one.</p>\n<p>Where this lives in a real model: the training loss of a classifier or a language model is this number with a minus sign. That is why it is reported per token or per row, not as a total.</p>",
+      "solutionExplanationHtmlVi": "<p>Tích 0,9²⁰⁰⁰ vào khoảng 10⁻⁹², máy vẫn giữ được, còn 0,5¹⁵⁰⁰ × 0,25¹⁵⁰⁰ thì nhỏ quá sức của số thực nên thành 0. Tổng các log thì chỉ khoảng -3119. Chia cho n giúp bạn so một đêm dài với một đêm ngắn.</p>\n<p>Trong một mô hình thật: độ lệch lúc huấn luyện bộ phân loại hay mô hình ngôn ngữ chính là con số này đổi dấu. Vì vậy người ta báo nó theo từng token hay từng dòng, đừng báo tổng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mean_log([0.5, 0.25, 0.5]) · Log first, then add. Which step breaks when the numbers get tiny?",
+              "vi": "mean_log([0.5, 0.25, 0.5]) · Lấy log trước rồi mới cộng. Bước nào hỏng khi con số trở nên quá nhỏ?"
+            },
+            "goi": "mean_log([0.5, 0.25, 0.5])",
+            "saiSo": 1e-8,
+            "mongDoi": "-0.9241962407465937"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mean_log([1, 1]) · Log first, then add. Which step breaks when the numbers get tiny?",
+              "vi": "mean_log([1, 1]) · Lấy log trước rồi mới cộng. Bước nào hỏng khi con số trở nên quá nhỏ?"
+            },
+            "goi": "mean_log([1, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mean_log([0.9] * 2000) · The plain product of 2000 chances is too small to store.",
+              "vi": "mean_log([0.9] * 2000) · Nhân thẳng 2000 xác suất thì ra số nhỏ quá, máy ghi thành 0."
+            },
+            "goi": "mean_log([0.9] * 2000)",
+            "saiSo": 1e-8,
+            "mongDoi": "-0.10536051565782628"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mean_log([0.8, 0, 0.9]) · There is no logarithm of 0.",
+              "vi": "mean_log([0.8, 0, 0.9]) · Số 0 không có logarit."
+            },
+            "goi": "mean_log([0.8, 0, 0.9])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mean_log([0.5] * 1500 + [0.25] * 1500) · Log first, then add. Which step breaks when the numbers get tiny?",
+              "vi": "mean_log([0.5] * 1500 + [0.25] * 1500) · Lấy log trước rồi mới cộng. Bước nào hỏng khi con số trở nên quá nhỏ?"
+            },
+            "goi": "mean_log([0.5] * 1500 + [0.25] * 1500)",
+            "saiSo": 1e-8,
+            "mongDoi": "-1.0397207708399179"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Take the log of each chance. The log of the product fails once the product becomes 0.|||Bạn lấy log từng xác suất. Lấy log của cả tích sẽ hỏng khi tích thành 0."
+        },
+        {
+          "loi": "The log of a sum is a different number from the sum of the logs.|||Log của một tổng khác với tổng các log."
+        },
+        {
+          "loi": "Divide by the number of chances.|||Bạn chia cho số lượng xác suất."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Big scores, and the screen says nan",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A rooftop music app turns scores into shares of play time with softmax: <code>shareᵢ = exp(sᵢ) / Σ exp(sⱼ)</code>. <code>exp(s)</code> is the number e ≈ 2.718 raised to the power s, and Σ adds the values of all songs. It worked with scores near 1. After an update the scores are near 1000, exp(1000) is too big for the computer, and the page shows nan, \"not a number\".</p>\n<p>The repair is one line. Take the largest score away from every score first. The shares stay the same because each exp shrinks by the same factor, and no power is above 0 any more.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>play_shares(scores)</code> in <code>main.py</code>.</li>\n  <li><code>scores</code> is a list of numbers, as large as 5000 or as small as -5000.</li>\n  <li>Return the softmax shares as a list of floats in the same order. They add up to 1. An empty list gives <code>[]</code>.</li>\n  <li>By hand: two equal scores give 0.5 and 0.5, whatever the scores are.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import play_shares; print(play_shares([1000, 1000]))\"</code>. You should see <code>[0.5, 0.5]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng nghe nhạc trên sân thượng đổi điểm số thành tỷ lệ thời gian phát bằng softmax: <code>shareᵢ = exp(sᵢ) / Σ exp(sⱼ)</code>. <code>exp(s)</code> là số e ≈ 2,718 mũ s, còn Σ cộng các giá trị của mọi bài hát. Điểm quanh 1 thì chạy tốt. Sau một bản cập nhật, điểm lên tới quanh 1000, exp(1000) lớn quá sức của máy và trang web hiện nan, nghĩa là \"không phải con số\".</p>\n<p>Chỗ sửa chỉ có một dòng. Bạn trừ điểm lớn nhất khỏi mọi điểm trước. Các tỷ lệ vẫn y nguyên vì mọi exp đều nhỏ đi cùng một số lần, và không còn số mũ nào lớn hơn 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>play_shares(scores)</code> trong <code>main.py</code>.</li>\n  <li><code>scores</code> là danh sách các con số, có thể lớn tới 5000 hoặc nhỏ tới -5000.</li>\n  <li>Bạn trả về các tỷ lệ softmax dưới dạng danh sách số thực, giữ nguyên thứ tự. Chúng cộng lại bằng 1. Danh sách rỗng thì trả <code>[]</code>.</li>\n  <li>Tính tay: hai điểm bằng nhau thì cho ra 0,5 và 0,5, dù điểm là bao nhiêu.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import play_shares; print(play_shares([1000, 1000]))\"</code>. Màn hình phải hiện <code>[0.5, 0.5]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "play_shares([1000, 1000])",
+          "output": "[0.5, 0.5]",
+          "explanation": null
+        },
+        {
+          "input": "play_shares([1, 2, 3])",
+          "output": "≈ [0.09003057, 0.24472847, 0.66524096]",
+          "explanation": null
+        },
+        {
+          "input": "play_shares([1001, 1002, 1003])",
+          "output": "≈ [0.09003057, 0.24472847, 0.66524096]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "What is exp(0)? Make the largest score become 0.|||exp(0) bằng mấy? Bạn làm cho điểm lớn nhất trở thành 0.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def play_shares(scores):\n    from math import exp\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def play_shares(scores):\n    from math import exp\n    if not scores:\n        return []\n    top = max(scores)\n    powers = [exp(s - top) for s in scores]\n    total = sum(powers)\n    return [p / total for p in powers]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After the shift the largest power is exp(0) = 1, and the others lie between 0 and 1. Nothing can overflow, and the sum is at least 1, so you never divide by 0 either. The scores 1, 2, 3 and 1001, 1002, 1003 give the same shares.</p>\n<p>Where this lives in a real model: softmax is the last step of most classifiers and it runs inside every attention layer. Libraries hide this shift for you, so a hand-written exp in a loss function is the first place to look when a model prints nan.</p>",
+      "solutionExplanationHtmlVi": "<p>Dời xong, số lớn nhất là exp(0) = 1, các số khác nằm giữa 0 và 1. Chẳng còn gì tràn nữa, tổng lại ít nhất bằng 1 nên cũng không bao giờ phải chia cho 0. Điểm 1, 2, 3 và 1001, 1002, 1003 cho ra cùng một bộ tỷ lệ.</p>\n<p>Trong một mô hình thật: softmax là bước cuối của đa số bộ phân loại và nằm trong mọi tầng attention. Thư viện đã dời điểm giúp bạn, nên khi mô hình in ra nan, chỗ đầu tiên cần nhìn là một hàm exp ai đó tự viết trong hàm độ lệch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "play_shares([1000, 1000]) · exp(1000) is too large to store, so shift the scores first.",
+              "vi": "play_shares([1000, 1000]) · exp(1000) lớn quá, máy giữ hết nổi, nên bạn dời điểm trước."
+            },
+            "goi": "play_shares([1000, 1000])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.5, 0.5]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "play_shares([1, 2, 3]) · What is exp(0)? Make the largest score become 0.",
+              "vi": "play_shares([1, 2, 3]) · exp(0) bằng mấy? Bạn làm cho điểm lớn nhất trở thành 0."
+            },
+            "goi": "play_shares([1, 2, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.09003057317038046, 0.24472847105479764, 0.6652409557748218]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "play_shares([1001, 1002, 1003]) · Adding 1000 to every score changes nothing.",
+              "vi": "play_shares([1001, 1002, 1003]) · Cộng 1000 vào mọi điểm thì tỷ lệ vẫn y nguyên."
+            },
+            "goi": "play_shares([1001, 1002, 1003])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.09003057317038046, 0.24472847105479764, 0.6652409557748218]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "play_shares([-900, -901]) · Very small scores must work as well.",
+              "vi": "play_shares([-900, -901]) · Điểm rất nhỏ cũng phải chạy được."
+            },
+            "goi": "play_shares([-900, -901])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.7310585786300049, 0.2689414213699951]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "play_shares([2000, 0]) · The gap is 2000. The smaller share is too tiny to store, so it shows as 0.0.",
+              "vi": "play_shares([2000, 0]) · Hai điểm cách nhau 2000. Tỷ lệ nhỏ bé quá nên máy ghi thành 0.0."
+            },
+            "goi": "play_shares([2000, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0, 0.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "play_shares([]) · What is exp(0)? Make the largest score become 0.",
+              "vi": "play_shares([]) · exp(0) bằng mấy? Bạn làm cho điểm lớn nhất trở thành 0."
+            },
+            "goi": "play_shares([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Large scores overflow exp unless you shift them.|||Điểm lớn làm exp bị tràn nếu bạn quên dời."
+        },
+        {
+          "loi": "Shift by the largest score. With the smallest one, a big gap still overflows.|||Bạn trừ điểm lớn nhất. Trừ điểm nhỏ nhất thì khoảng cách lớn vẫn làm exp tràn."
+        },
+        {
+          "loi": "The shares must add up to 1.|||Các tỷ lệ phải cộng lại bằng 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

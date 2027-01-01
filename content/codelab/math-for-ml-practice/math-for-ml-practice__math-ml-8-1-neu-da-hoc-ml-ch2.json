@@ -1,0 +1,374 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-8-1-neu-da-hoc-ml-ch2",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-8-1-neu-da-hoc-ml-ch2"
+  },
+  "exercises": [
+    {
+      "title": "Umbrellas at the museum door",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A museum watched the weather forecast for 100 days. Rain was announced on 30 days, and on 24 of these it really rained. In total it rained on 40 days.</p>\n<p>The same 24 days give three different percentages. It depends on what you divide by, so always ask: out of which days?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>both / announced</code>, <code>both / rained</code>, <code>both / days</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một bảo tàng theo dõi dự báo thời tiết trong 100 ngày. Dự báo nói mưa 30 ngày, và trong số đó có 24 ngày mưa thật. Tổng cộng có 40 ngày mưa.</p>\n<p>Cùng 24 ngày ấy lại cho ba tỷ lệ khác nhau, tuỳ bạn chia cho số nào. Vì vậy lúc nào cũng nên hỏi: tính trên những ngày nào?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>both / announced</code>, <code>both / rained</code>, <code>both / days</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Say the question in words before you divide: \"of the days with ..., how many ...?\"|||Bạn đọc câu hỏi thành lời rồi mới chia: \"trong những ngày có…, bao nhiêu ngày…?\"",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "days = 100\nannounced = 30\nrained = 40\nboth = 24\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "days = 100\nannounced = 30\nrained = 40\nboth = 24\n\ndef predict():\n    return (0.8, 0.6, 0.24)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>If the forecast says rain, you should take an umbrella: 80 %. If it rains, the forecast had warned you in only 60 % of the cases. Both sentences are true and they answer different questions.</p>\n<p>Where this lives in a real model: the first number is called precision, the second recall. A report that prints only \"80 %\" without saying which one is worthless.</p>",
+      "solutionExplanationHtmlVi": "<p>Dự báo nói mưa thì bạn nên cầm ô: 80 %. Còn khi trời mưa thật, dự báo chỉ báo trước được 60 % số lần. Cả hai câu đều đúng và trả lời hai câu hỏi khác nhau.</p>\n<p>Trong một mô hình thật: số đầu gọi là precision, số sau gọi là recall. Báo cáo chỉ ghi \"80 %\" mà không nói đó là số nào thì chẳng dùng được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · both / announced · Say the question in words before you divide: \"of the days with ..., how many ...?\"",
+              "vi": "predict()[0] · both / announced · Bạn đọc câu hỏi thành lời rồi mới chia: \"trong những ngày có…, bao nhiêu ngày…?\""
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.8"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · both / rained · Say the question in words before you divide: \"of the days with ..., how many ...?\"",
+              "vi": "predict()[1] · both / rained · Bạn đọc câu hỏi thành lời rồi mới chia: \"trong những ngày có…, bao nhiêu ngày…?\""
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · both / days · Say the question in words before you divide: \"of the days with ..., how many ...?\"",
+              "vi": "predict()[2] · both / days · Bạn đọc câu hỏi thành lời rồi mới chia: \"trong những ngày có…, bao nhiêu ngày…?\""
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.24"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.8, 0.6, 0.24)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only look at the 30 days with an announcement.|||Bạn chỉ xét 30 ngày có dự báo mưa."
+        },
+        {
+          "loi": "Only look at the 40 rainy days.|||Bạn chỉ xét 40 ngày mưa thật."
+        },
+        {
+          "loi": "Here all 100 days count.|||Ở đây tính trên cả 100 ngày."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "When the rescue dog barks",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A rescue dog searches the rubble. For every spot the team noted two things: did the dog bark, and was somebody really there? From this list you compute the three shares that people keep mixing up.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>dog_report(spots)</code> in <code>main.py</code>.</li>\n  <li><code>spots</code> is a list of pairs <code>(barked, person)</code>, both bools. It may be empty.</li>\n  <li><code>trust</code>: of the spots where the dog barked, the share with a person. <code>found</code>: of the spots with a person, the share where the dog barked. <code>both</code>: of all spots, the share with a bark and a person.</li>\n  <li>Return <code>(trust, found, both)</code> as floats. A share out of 0 spots does not exist: use <code>None</code> for it.</li>\n  <li>By hand: 4 spots, 2 with a bark, 1 of these with a person, and nobody anywhere else. trust = 1/2, found = 1/1, both = 1/4.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import dog_report; print(dog_report([(True, True), (True, False), (False, False), (False, False)]))\"</code>. You should see <code>(0.5, 1.0, 0.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chó cứu hộ đánh hơi trong đống đổ nát. Ở mỗi vị trí, đội ghi hai điều: chó có sủa không, và có người ở đó thật không? Từ danh sách này, bạn tính ba tỷ lệ mà mọi người hay lẫn với nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>dog_report(spots)</code> trong <code>main.py</code>.</li>\n  <li><code>spots</code> là danh sách các cặp <code>(barked, person)</code>, cả hai là bool. Danh sách có thể rỗng.</li>\n  <li><code>trust</code>: trong những chỗ chó sủa, tỷ lệ có người. <code>found</code>: trong những chỗ có người, tỷ lệ chó đã sủa. <code>both</code>: trong mọi vị trí, tỷ lệ vừa có tiếng sủa vừa có người.</li>\n  <li>Bạn trả <code>(trust, found, both)</code>, kiểu số thực. Tỷ lệ tính trên 0 vị trí thì không tồn tại: ghi <code>None</code>.</li>\n  <li>Tính tay: 4 vị trí, 2 chỗ chó sủa, 1 trong 2 chỗ đó có người, các chỗ khác không có ai. trust = 1/2, found = 1/1, both = 1/4.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import dog_report; print(dog_report([(True, True), (True, False), (False, False), (False, False)]))\"</code>. Màn hình phải hiện <code>(0.5, 1.0, 0.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dog_report([(True, True), (True, False), (False, False), (False, False)])",
+          "output": "(0.5, 1.0, 0.25)",
+          "explanation": null
+        },
+        {
+          "input": "dog_report([(True, True)] * 3 + [(True, False)] + [(False, True)] * 9 + [(False, False)] * 7)",
+          "output": "(0.75, 0.25, 0.15)",
+          "explanation": null
+        },
+        {
+          "input": "dog_report([(False, True), (False, False)])",
+          "output": "(None, 0.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Count three numbers first: barks, people, both. Only then divide.|||Bạn đếm ba con số trước: số lần sủa, số chỗ có người, số chỗ có cả hai. Sau đó mới chia.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dog_report(spots):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dog_report(spots):\n    barks = sum(1 for b, p in spots if b)\n    people = sum(1 for b, p in spots if p)\n    both = sum(1 for b, p in spots if b and p)\n    def share(part, whole):\n        return part / whole if whole else None\n    return share(both, barks), share(both, people), share(both, len(spots))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the second test trust is 0.75 while found is only 0.25. A dog that barks rarely can look excellent in one number and dangerous in the other.</p>\n<p>Where this lives in a real model: every binary classifier is judged with these shares. The bar \"given\" in P(person | bark) simply tells you which rows you are allowed to count.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ca thứ hai, trust là 0,75 còn found chỉ có 0,25. Con chó ít sủa có thể trông xuất sắc ở con số này và nguy hiểm ở con số kia.</p>\n<p>Trong một mô hình thật: mọi bộ phân loại hai lớp đều được đánh giá bằng các tỷ lệ này. Dấu gạch đứng \"biết rằng\" trong P(có người | sủa) chỉ cho bạn biết được đếm những hàng nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dog_report([(True, True), (True, False), (False, False), (False, False)]) · Count three numbers first: barks, people, both. Only then divide.",
+              "vi": "dog_report([(True, True), (True, False), (False, False), (False, False)]) · Bạn đếm ba con số trước: số lần sủa, số chỗ có người, số chỗ có cả hai. Sau đó mới chia."
+            },
+            "goi": "dog_report([(True, True), (True, False), (False, False), (False, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 1.0, 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dog_report([(True, True)] * 3 + [(True, False)] + [(False, True)] * 9 + [(False, False)] * 7) · The dog is right three times out of four, but it misses most of the people.",
+              "vi": "dog_report([(True, True)] * 3 + [(True, False)] + [(False, True)] * 9 + [(False, False)] * 7) · Chó đúng ba trên bốn lần sủa, nhưng bỏ sót phần lớn số người."
+            },
+            "goi": "dog_report([(True, True)] * 3 + [(True, False)] + [(False, True)] * 9 + [(False, False)] * 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.75, 0.25, 0.15)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dog_report([(False, True), (False, False)]) · The dog never barked, so there is nothing to trust or distrust.",
+              "vi": "dog_report([(False, True), (False, False)]) · Chó chưa sủa lần nào nên chưa có gì để tin hay không tin."
+            },
+            "goi": "dog_report([(False, True), (False, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dog_report([(True, False), (False, False)]) · Count three numbers first: barks, people, both. Only then divide.",
+              "vi": "dog_report([(True, False), (False, False)]) · Bạn đếm ba con số trước: số lần sủa, số chỗ có người, số chỗ có cả hai. Sau đó mới chia."
+            },
+            "goi": "dog_report([(True, False), (False, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, None, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dog_report([]) · Count three numbers first: barks, people, both. Only then divide.",
+              "vi": "dog_report([]) · Bạn đếm ba con số trước: số lần sủa, số chỗ có người, số chỗ có cả hai. Sau đó mới chia."
+            },
+            "goi": "dog_report([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, None, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "trust looks only at barks, found only at people. Do not swap them.|||trust chỉ xét những lần sủa, found chỉ xét những chỗ có người. Bạn đừng đổi chỗ."
+        },
+        {
+          "loi": "0 out of 0 is not 0. It is unknown.|||0 trên 0 không phải là 0. Đó là chưa biết."
+        },
+        {
+          "loi": "Count the spots where both are true.|||Bạn đếm những chỗ cả hai cùng đúng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Cabins on the night ferry",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A ferry line keeps a log. Each line holds a booking number and an action: \"book\", \"change\", \"pay\" or \"cancel\". The manager asks: how likely is it that a booking is cancelled?</p>\n<p>A booking with many changes has many lines. If you divide by lines, busy bookings make the chance look small. The unit of the question is a booking, so every booking must count once.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cancel_chance(log)</code> in <code>main.py</code>.</li>\n  <li><code>log</code> is a list of pairs <code>(booking, action)</code>; both are strings. It may be empty. One booking may contain \"cancel\" more than once.</li>\n  <li><code>chance</code>: the number of different bookings with at least one \"cancel\", divided by the number of different bookings.</li>\n  <li><code>line_share</code>: the number of lines with \"cancel\" divided by the number of lines. This is the number that the old report showed by mistake.</li>\n  <li>Return <code>(chance, line_share)</code> as floats, or <code>(None, None)</code> for an empty log. By hand: A books, changes, pays; B books, cancels. chance = 1/2, line_share = 1/5.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cancel_chance; print(cancel_chance([('A', 'book'), ('A', 'change'), ('A', 'pay'), ('B', 'book'), ('B', 'cancel')]))\"</code>. You should see <code>(0.5, 0.2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một hãng phà ghi nhật ký. Mỗi dòng có mã đặt chỗ và một thao tác: \"book\", \"change\", \"pay\" hoặc \"cancel\". Quản lý hỏi: khả năng một lượt đặt chỗ bị huỷ là bao nhiêu?</p>\n<p>Lượt đặt nào đổi nhiều lần thì có nhiều dòng. Nếu chia cho số dòng, những lượt lắm thao tác làm khả năng trông nhỏ đi. Đơn vị của câu hỏi là một lượt đặt, nên mỗi lượt chỉ được đếm một lần.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cancel_chance(log)</code> trong <code>main.py</code>.</li>\n  <li><code>log</code> là danh sách các cặp <code>(booking, action)</code>; cả hai là chuỗi. Danh sách có thể rỗng. Một lượt đặt có thể có \"cancel\" nhiều hơn một lần.</li>\n  <li><code>chance</code>: số lượt đặt khác nhau có ít nhất một \"cancel\", chia cho số lượt đặt khác nhau.</li>\n  <li><code>line_share</code>: số dòng có \"cancel\" chia cho số dòng. Đây là con số mà báo cáo cũ ghi nhầm.</li>\n  <li>Bạn trả <code>(chance, line_share)</code>, kiểu số thực, hoặc <code>(None, None)</code> khi nhật ký rỗng. Tính tay: A đặt, đổi, trả tiền; B đặt, huỷ. chance = 1/2, line_share = 1/5.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cancel_chance; print(cancel_chance([('A', 'book'), ('A', 'change'), ('A', 'pay'), ('B', 'book'), ('B', 'cancel')]))\"</code>. Màn hình phải hiện <code>(0.5, 0.2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cancel_chance([('A', 'book'), ('A', 'change'), ('A', 'pay'), ('B', 'book'), ('B', 'cancel')])",
+          "output": "(0.5, 0.2)",
+          "explanation": null
+        },
+        {
+          "input": "cancel_chance([('A', 'book'), ('A', 'cancel'), ('A', 'book'), ('A', 'cancel')])",
+          "output": "(1.0, 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "cancel_chance([('A', 'book'), ('B', 'book'), ('C', 'book'), ('D', 'book'), ('B', 'pay')])",
+          "output": "(0.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A set keeps every booking number only once.|||Tập hợp (set) chỉ giữ mỗi mã đặt chỗ một lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cancel_chance(log):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cancel_chance(log):\n    if not log:\n        return None, None\n    bookings = {b for b, _ in log}\n    cancelled = {b for b, action in log if action == 'cancel'}\n    lines = sum(1 for _, action in log if action == 'cancel')\n    return len(cancelled) / len(bookings), lines / len(log)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the fourth test half of the bookings are cancelled, but only one line in eight says so. Both divisions are correct arithmetic; only one of them answers the question of the manager.</p>\n<p>Where this lives in a real model: before you train a model, decide what one row stands for. Mixing up customers, orders and clicks is a very common reason why a good looking score means nothing.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ca thứ tư, một nửa số lượt đặt bị huỷ, nhưng chỉ một trên tám dòng ghi điều đó. Cả hai phép chia đều đúng về số học, nhưng chỉ một phép trả lời câu hỏi của quản lý.</p>\n<p>Trong một mô hình thật: trước khi huấn luyện, bạn phải chốt một hàng đại diện cho cái gì. Lẫn lộn khách hàng, đơn hàng và lượt bấm là lý do rất hay gặp khiến điểm đẹp mà vô nghĩa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cancel_chance([('A', 'book'), ('A', 'change'), ('A', 'pay'), ('B', 'book'), ('B', 'cancel')]) · A set keeps every booking number only once.",
+              "vi": "cancel_chance([('A', 'book'), ('A', 'change'), ('A', 'pay'), ('B', 'book'), ('B', 'cancel')]) · Tập hợp (set) chỉ giữ mỗi mã đặt chỗ một lần."
+            },
+            "goi": "cancel_chance([('A', 'book'), ('A', 'change'), ('A', 'pay'), ('B', 'book'), ('B', 'cancel')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cancel_chance([('A', 'book'), ('A', 'cancel'), ('A', 'book'), ('A', 'cancel')]) · One booking, cancelled twice. It is still one cancelled booking.",
+              "vi": "cancel_chance([('A', 'book'), ('A', 'cancel'), ('A', 'book'), ('A', 'cancel')]) · Một lượt đặt bị huỷ hai lần. Nó vẫn chỉ là một lượt bị huỷ."
+            },
+            "goi": "cancel_chance([('A', 'book'), ('A', 'cancel'), ('A', 'book'), ('A', 'cancel')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cancel_chance([('A', 'book'), ('B', 'book'), ('C', 'book'), ('D', 'book'), ('B', 'pay')]) · A set keeps every booking number only once.",
+              "vi": "cancel_chance([('A', 'book'), ('B', 'book'), ('C', 'book'), ('D', 'book'), ('B', 'pay')]) · Tập hợp (set) chỉ giữ mỗi mã đặt chỗ một lần."
+            },
+            "goi": "cancel_chance([('A', 'book'), ('B', 'book'), ('C', 'book'), ('D', 'book'), ('B', 'pay')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cancel_chance([('A', 'book')] + [('A', 'change')] * 6 + [('B', 'cancel')]) · A set keeps every booking number only once.",
+              "vi": "cancel_chance([('A', 'book')] + [('A', 'change')] * 6 + [('B', 'cancel')]) · Tập hợp (set) chỉ giữ mỗi mã đặt chỗ một lần."
+            },
+            "goi": "cancel_chance([('A', 'book')] + [('A', 'change')] * 6 + [('B', 'cancel')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cancel_chance([]) · A set keeps every booking number only once.",
+              "vi": "cancel_chance([]) · Tập hợp (set) chỉ giữ mỗi mã đặt chỗ một lần."
+            },
+            "goi": "cancel_chance([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count every booking once, however often it was cancelled.|||Mỗi lượt đặt chỉ đếm một lần, dù bị huỷ mấy lần."
+        },
+        {
+          "loi": "Divide by the number of different bookings.|||Bạn chia cho số lượt đặt khác nhau."
+        },
+        {
+          "loi": "line_share is about lines.|||line_share tính theo dòng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

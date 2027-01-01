@@ -1,0 +1,354 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-2-1-vector-la-gi",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-2-1-vector-la-gi"
+  },
+  "exercises": [
+    {
+      "title": "The robot that sweeps the stage",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A sweeping robot moves on a stage. Its place is a vector: a list of numbers whose order has a meaning, here metres to the right and metres to the back, both measured from the front left corner.</p>\n<p>A move is a vector too. It says how far to go, not where you are. The move from <code>start</code> to <code>end</code> is \"end minus start\", position by position.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>move</code>, <code>other</code>, <code>len(end)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con robot quét dọn chạy trên sân khấu. Chỗ đứng của nó là một vector: một danh sách số mà thứ tự có ý nghĩa, ở đây là số mét sang phải rồi tới số mét lùi vào trong, tính từ góc trái phía trước.</p>\n<p>Một lần di chuyển cũng là vector. Nó nói đi bao xa, chưa nói đang đứng đâu. Độ dời từ <code>start</code> tới <code>end</code> là \"cuối trừ đầu\", trừ từng vị trí một.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>move</code>, <code>other</code>, <code>len(end)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Work on the first numbers alone, then on the second numbers.|||Bạn tính riêng các số thứ nhất, rồi mới tới các số thứ hai.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "start = [6, 1]\nend = [2, 4]\n\nmove = [e - s for s, e in zip(start, end)]\nother = [m + s for s, m in zip([10, 0], move)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "start = [6, 1]\nend = [2, 4]\n\nmove = [e - s for s, e in zip(start, end)]\nother = [m + s for s, m in zip([10, 0], move)]\n\ndef predict():\n    return ([-4, 3], [6, 3], 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>From 6 to 2 is -4 (to the left), from 1 to 4 is +3 (to the back). Another robot at [10, 0] making the same move ends at [6, 3]. The vector has 2 numbers, so people call it 2-dimensional.</p>\n<p>Where this lives in a real model: a row of a data table is a place, and a training step is a move: new weights equal old weights plus a move. Both are plain lists of numbers.</p>",
+      "solutionExplanationHtmlVi": "<p>Từ 6 về 2 là -4 (sang trái), từ 1 lên 4 là +3 (lùi vào trong). Một robot khác đứng ở [10, 0] mà đi đúng độ dời đó thì tới [6, 3]. Vector có 2 con số nên người ta gọi nó là vector 2 chiều.</p>\n<p>Trong một mô hình thật: một dòng dữ liệu là một chỗ đứng, còn một bước huấn luyện là một độ dời: trọng số mới bằng trọng số cũ cộng với độ dời. Cả hai đều là danh sách số bình thường.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · move · Work on the first numbers alone, then on the second numbers.",
+              "vi": "predict()[0] · move · Bạn tính riêng các số thứ nhất, rồi mới tới các số thứ hai."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[-4, 3]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · other · Work on the first numbers alone, then on the second numbers.",
+              "vi": "predict()[1] · other · Bạn tính riêng các số thứ nhất, rồi mới tới các số thứ hai."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[6, 3]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · len(end) · Work on the first numbers alone, then on the second numbers.",
+              "vi": "predict()[2] · len(end) · Bạn tính riêng các số thứ nhất, rồi mới tới các số thứ hai."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([-4, 3], [6, 3], 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A move is end minus start.|||Độ dời là cuối trừ đầu."
+        },
+        {
+          "loi": "The same move can start anywhere; here it starts at [10, 0].|||Cùng một độ dời bắt đầu ở đâu cũng được, lần này là từ [10, 0]."
+        },
+        {
+          "loi": "len counts how many numbers the vector has.|||len đếm vector có mấy con số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Following a sea turtle",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A small transmitter on a sea turtle sends its position every hour: kilometres to the east and kilometres to the north of the beach. The biologist wants the moves between two signals, and the one move that joins the first signal to the last. There is a nice fact to notice: add all the small moves and you get the big one.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>track_moves(places)</code> in <code>main.py</code>.</li>\n  <li><code>places</code> is a list of at least 1 position. Each position is a list of ints, and all have the same length.</li>\n  <li>The move from place A to place B is B minus A, position by position.</li>\n  <li>Return <code>(moves, total)</code>. <code>moves</code> is the list of moves between neighbouring places, in order. <code>total</code> is the move from the first place to the last. Both use lists of ints.</li>\n  <li>With a single place, <code>moves</code> is <code>[]</code> and <code>total</code> is all zeros.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import track_moves; print(track_moves([[0, 0], [3, 4], [5, 1]]))\"</code>. You should see <code>([[3, 4], [2, -3]], [5, 1])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy phát nhỏ gắn trên mai rùa biển cứ mỗi giờ gửi vị trí một lần: số ki-lô-mét về phía đông và về phía bắc so với bãi biển. Chị nghiên cứu cần biết độ dời giữa hai lần gửi, và độ dời nối thẳng lần đầu với lần cuối. Có một điều hay để ý: cộng hết các độ dời nhỏ lại thì ra đúng độ dời lớn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>track_moves(places)</code> trong <code>main.py</code>.</li>\n  <li><code>places</code> là danh sách có ít nhất 1 vị trí. Mỗi vị trí là một danh sách số nguyên, dài bằng nhau.</li>\n  <li>Độ dời từ chỗ A tới chỗ B là B trừ A, trừ từng vị trí một.</li>\n  <li>Bạn trả về <code>(moves, total)</code>. <code>moves</code> là danh sách độ dời giữa hai chỗ liền nhau, theo thứ tự. <code>total</code> là độ dời từ chỗ đầu tới chỗ cuối. Cả hai đều dùng danh sách số nguyên.</li>\n  <li>Chỉ có một chỗ thì <code>moves</code> là <code>[]</code> và <code>total</code> gồm toàn số 0.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import track_moves; print(track_moves([[0, 0], [3, 4], [5, 1]]))\"</code>. Màn hình phải hiện <code>([[3, 4], [2, -3]], [5, 1])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "track_moves([[0, 0], [3, 4], [5, 1]])",
+          "output": "([[3, 4], [2, -3]], [5, 1])",
+          "explanation": null
+        },
+        {
+          "input": "track_moves([[2, 7], [2, 7], [0, 9]])",
+          "output": "([[0, 0], [-2, 2]], [-2, 2])",
+          "explanation": null
+        },
+        {
+          "input": "track_moves([[4, 4, 1]])",
+          "output": "([], [0, 0, 0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write a tiny helper that subtracts two lists, then use it twice.|||Bạn viết một hàm con trừ hai danh sách rồi dùng nó hai lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def track_moves(places):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def track_moves(places):\n    def minus(b, a):\n        return [y - x for x, y in zip(a, b)]\n    moves = [minus(b, a) for a, b in zip(places, places[1:])]\n    return moves, minus(places[-1], places[0])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The turtle swam [3, 4], then [2, -3], and the sum is [5, 1], exactly the straight move. The path is longer than the straight move, but the vectors still add up.</p>\n<p>Where this lives in a real model: training moves the weights thousands of times. Subtract the first weights from the last ones and you get the total move, which is all that a fine-tuning patch has to store.</p>",
+      "solutionExplanationHtmlVi": "<p>Rùa bơi [3, 4] rồi [2, -3], cộng lại được [5, 1], đúng bằng độ dời đi thẳng. Quãng đường thật thì dài hơn đường thẳng, còn các vector vẫn cộng khớp.</p>\n<p>Trong một mô hình thật: huấn luyện dời bộ trọng số hàng nghìn lần. Lấy trọng số cuối trừ trọng số đầu là có tổng độ dời, và một bản vá fine-tune chỉ cần lưu đúng phần đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "track_moves([[0, 0], [3, 4], [5, 1]]) · Write a tiny helper that subtracts two lists, then use it twice.",
+              "vi": "track_moves([[0, 0], [3, 4], [5, 1]]) · Bạn viết một hàm con trừ hai danh sách rồi dùng nó hai lần."
+            },
+            "goi": "track_moves([[0, 0], [3, 4], [5, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[3, 4], [2, -3]], [5, 1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "track_moves([[2, 7], [2, 7], [0, 9]]) · The first place is not the origin.",
+              "vi": "track_moves([[2, 7], [2, 7], [0, 9]]) · Chỗ đầu tiên không nằm ở gốc toạ độ."
+            },
+            "goi": "track_moves([[2, 7], [2, 7], [0, 9]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[0, 0], [-2, 2]], [-2, 2])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "track_moves([[4, 4, 1]]) · One place has no neighbour to move to.",
+              "vi": "track_moves([[4, 4, 1]]) · Chỉ có một chỗ thì chưa đi đâu cả."
+            },
+            "goi": "track_moves([[4, 4, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [0, 0, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "track_moves([[1, 0, 5], [0, 0, 8], [-3, 2, 8], [1, 1, 1]]) · Vectors may have 3 numbers.",
+              "vi": "track_moves([[1, 0, 5], [0, 0, 8], [-3, 2, 8], [1, 1, 1]]) · Vector có thể có 3 con số."
+            },
+            "goi": "track_moves([[1, 0, 5], [0, 0, 8], [-3, 2, 8], [1, 1, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[-1, 0, 3], [-3, 2, 0], [4, -1, -7]], [0, 1, -4])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A move is end minus start.|||Độ dời là cuối trừ đầu."
+        },
+        {
+          "loi": "The total is measured from the first place, not from the beach.|||Tổng tính từ chỗ đầu tiên, đừng tính từ bãi biển."
+        },
+        {
+          "loi": "Compare each place with the one just before it.|||Bạn so mỗi chỗ với chỗ ngay trước nó."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two keepers, one giraffe",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A zoo model expects every giraffe as a vector in a fixed order and in fixed units. One keeper writes the height in centimetres, another in metres, and each of them fills the form in a different order. Feed the numbers in as they come and the model sees a giraffe of 480 metres. You write the step that turns a form into the right vector.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>to_vector(form, order)</code> in <code>main.py</code>.</li>\n  <li><code>form</code> is a dict from a name to <code>(value, unit)</code>, for example <code>{'height': (480, 'cm')}</code>.</li>\n  <li><code>order</code> is the list of names the model expects. The vector follows this order. Extra names in the form are ignored.</li>\n  <li>Units: <code>'cm'</code> means divide by 100 to get metres, <code>'g'</code> means divide by 1000 to get kilograms, <code>'m'</code> and <code>'kg'</code> stay as they are. No other unit appears.</li>\n  <li>Return the vector as a list of floats. If a name in <code>order</code> is missing from the form, return <code>None</code>.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import to_vector; print(to_vector({'weight': (900, 'kg'), 'height': (480, 'cm')}, ['height', 'weight']))\"</code>. You should see <code>[4.8, 900.0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình của vườn thú cần mỗi con hươu cao cổ là một vector theo thứ tự cố định và đơn vị cố định. Người chăm này ghi chiều cao bằng xăng-ti-mét, người kia ghi bằng mét, mà mỗi người điền phiếu theo một thứ tự khác. Cứ thế đưa số vào thì mô hình thấy một con hươu cao 480 mét. Bạn viết bước đổi tờ phiếu thành vector đúng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>to_vector(form, order)</code> trong <code>main.py</code>.</li>\n  <li><code>form</code> là dict từ tên tới cặp <code>(value, unit)</code>, ví dụ <code>{'height': (480, 'cm')}</code>.</li>\n  <li><code>order</code> là danh sách các tên mà mô hình cần. Vector đi theo đúng thứ tự này. Tên thừa trong phiếu thì bỏ qua.</li>\n  <li>Đơn vị: <code>'cm'</code> thì chia 100 để ra mét, <code>'g'</code> thì chia 1000 để ra ki-lô-gam, <code>'m'</code> và <code>'kg'</code> thì giữ nguyên. Không có đơn vị nào khác.</li>\n  <li>Bạn trả về vector dưới dạng danh sách số thực. Có tên trong <code>order</code> mà phiếu thiếu thì trả <code>None</code>.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import to_vector; print(to_vector({'weight': (900, 'kg'), 'height': (480, 'cm')}, ['height', 'weight']))\"</code>. Màn hình phải hiện <code>[4.8, 900.0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "to_vector({'weight': (900, 'kg'), 'height': (480, 'cm')}, ['height', 'weight'])",
+          "output": "[4.8, 900.0]",
+          "explanation": null
+        },
+        {
+          "input": "to_vector({'height': (4.5, 'm'), 'food': (2500, 'g'), 'name': (7, 'm')}, ['food', 'height'])",
+          "output": "[2.5, 4.5]",
+          "explanation": null
+        },
+        {
+          "input": "to_vector({'height': (4, 'm')}, ['height', 'weight'])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Loop over the order list and look each name up in the form.|||Bạn lặp theo danh sách order rồi tra từng tên trong phiếu.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def to_vector(form, order):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def to_vector(form, order):\n    divide = {'cm': 100, 'g': 1000, 'm': 1, 'kg': 1}\n    vector = []\n    for name in order:\n        if name not in form:\n            return None\n        value, unit = form[name]\n        vector.append(value / divide[unit])\n    return vector\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A vector carries no labels: [4.8, 900.0] only means something because everybody agreed on the order and the units. The loop over <code>order</code> keeps that agreement for every form, whoever filled it.</p>\n<p>Where this lives in a real model: a saved model remembers only column numbers. Swapping two columns raises no error, it just gives wrong predictions, so this step is saved together with the model.</p>",
+      "solutionExplanationHtmlVi": "<p>Vector không mang theo nhãn nào: [4.8, 900.0] chỉ có nghĩa vì mọi người đã thống nhất thứ tự và đơn vị. Vòng lặp theo <code>order</code> giữ đúng lời thống nhất đó với mọi tờ phiếu, ai điền cũng được.</p>\n<p>Trong một mô hình thật: mô hình đã lưu chỉ nhớ số thứ tự của cột. Đổi chỗ hai cột thì không có lỗi nào hiện ra, chỉ có dự báo sai, nên bước này phải được lưu chung với mô hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "to_vector({'weight': (900, 'kg'), 'height': (480, 'cm')}, ['height', 'weight']) · Follow the order of the model, not the order of the form.",
+              "vi": "to_vector({'weight': (900, 'kg'), 'height': (480, 'cm')}, ['height', 'weight']) · Bạn theo thứ tự của mô hình, đừng theo thứ tự của phiếu."
+            },
+            "goi": "to_vector({'weight': (900, 'kg'), 'height': (480, 'cm')}, ['height', 'weight'])",
+            "saiSo": 1e-8,
+            "mongDoi": "[4.8, 900.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "to_vector({'height': (4.5, 'm'), 'food': (2500, 'g'), 'name': (7, 'm')}, ['food', 'height']) · Names that the model does not ask for are left out.",
+              "vi": "to_vector({'height': (4.5, 'm'), 'food': (2500, 'g'), 'name': (7, 'm')}, ['food', 'height']) · Tên mà mô hình không hỏi tới thì bỏ qua."
+            },
+            "goi": "to_vector({'height': (4.5, 'm'), 'food': (2500, 'g'), 'name': (7, 'm')}, ['food', 'height'])",
+            "saiSo": 1e-8,
+            "mongDoi": "[2.5, 4.5]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "to_vector({'height': (4, 'm')}, ['height', 'weight']) · The weight is missing. A made-up 0 would be worse than no answer.",
+              "vi": "to_vector({'height': (4, 'm')}, ['height', 'weight']) · Phiếu thiếu cân nặng. Bịa ra số 0 còn tệ hơn là không trả lời."
+            },
+            "goi": "to_vector({'height': (4, 'm')}, ['height', 'weight'])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "to_vector({'a': (50, 'cm'), 'b': (250, 'g'), 'c': (3, 'kg')}, ['c', 'b', 'a']) · Loop over the order list and look each name up in the form.",
+              "vi": "to_vector({'a': (50, 'cm'), 'b': (250, 'g'), 'c': (3, 'kg')}, ['c', 'b', 'a']) · Bạn lặp theo danh sách order rồi tra từng tên trong phiếu."
+            },
+            "goi": "to_vector({'a': (50, 'cm'), 'b': (250, 'g'), 'c': (3, 'kg')}, ['c', 'b', 'a'])",
+            "saiSo": 1e-8,
+            "mongDoi": "[3.0, 0.25, 0.5]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The order comes from the model, not from the form.|||Thứ tự là do mô hình quy định, tờ phiếu thì ai điền sao cũng được."
+        },
+        {
+          "loi": "A missing name must stop the work, not become 0.|||Thiếu tên thì phải dừng, đừng thay bằng 0."
+        },
+        {
+          "loi": "Convert the unit before you store the number.|||Bạn đổi đơn vị rồi mới cất con số."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

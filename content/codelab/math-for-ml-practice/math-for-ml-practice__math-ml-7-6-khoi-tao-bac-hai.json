@@ -1,0 +1,528 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-7-6-khoi-tao-bac-hai",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-7-6-khoi-tao-bac-hai"
+  },
+  "exercises": [
+    {
+      "title": "Eight drummers, two microphones",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Eight drummers play into every microphone. If each drummer is recorded at full volume, the sum is far too loud. So the volumes are drawn at random around 0, with a spread that depends on how many drummers feed one microphone.</p>\n<p>A layer of a network has the same problem. fan_in is the number of inputs of a unit, fan_out the number of units that its value goes to. Two well known recipes give the variance of the random start weights: He uses 2 / fan_in, Xavier uses 2 / (fan_in + fan_out). A random generator wants the standard deviation, which is the square root of the variance.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>he ** 0.5</code>, <code>xavier</code>, <code>he * fan_in / 2</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tám tay trống cùng chơi vào mỗi micro. Nếu thu mỗi người ở mức to nhất thì tổng sẽ quá ồn. Vì vậy âm lượng được bốc ngẫu nhiên quanh 0, độ tản mát tuỳ theo có bao nhiêu tay trống dồn vào một micro.</p>\n<p>Một tầng của mạng nơ-ron cũng gặp chuyện đó. fan_in là số đầu vào của một nút, fan_out là số nút nhận giá trị của nó. Hai công thức nổi tiếng cho phương sai của trọng số ban đầu: He dùng 2 / fan_in, Xavier dùng 2 / (fan_in + fan_out). Bộ sinh số ngẫu nhiên thì cần độ lệch chuẩn, tức căn bậc hai của phương sai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>he ** 0.5</code>, <code>xavier</code>, <code>he * fan_in / 2</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write down the two variances first. Then answer the questions.|||Bạn ghi hai phương sai ra trước rồi mới trả lời.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fan_in, fan_out = 8, 2\nhe = 2 / fan_in\nxavier = 2 / (fan_in + fan_out)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fan_in, fan_out = 8, 2\nhe = 2 / fan_in\nxavier = 2 / (fan_in + fan_out)\n\ndef predict():\n    return (0.5, 0.2, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last line shows why He was chosen: 8 inputs, each with variance 0.25, give a sum of 2, ReLU throws away about half of it, and 1 is left. The signal leaves the layer as strong as it came in.</p>\n<p>Where this lives in a real model: <code>torch.nn.init.kaiming_normal_</code> is the He recipe. A classic mistake is <code>torch.randn(...) * variance</code>; it must be multiplied by the standard deviation.</p>",
+      "solutionExplanationHtmlVi": "<p>Dòng cuối cho thấy vì sao người ta chọn He: 8 đầu vào, mỗi cái có phương sai 0,25, cộng lại được 2, ReLU bỏ đi khoảng một nửa, còn đúng 1. Tín hiệu ra khỏi tầng mạnh y như lúc vào.</p>\n<p>Trong một mô hình thật: <code>torch.nn.init.kaiming_normal_</code> chính là công thức He. Lỗi kinh điển là viết <code>torch.randn(...) * variance</code>; phải nhân với độ lệch chuẩn mới đúng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · he ** 0.5 · Write down the two variances first. Then answer the questions.",
+              "vi": "predict()[0] · he ** 0.5 · Bạn ghi hai phương sai ra trước rồi mới trả lời."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · xavier · Write down the two variances first. Then answer the questions.",
+              "vi": "predict()[1] · xavier · Bạn ghi hai phương sai ra trước rồi mới trả lời."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · he * fan_in / 2 · Write down the two variances first. Then answer the questions.",
+              "vi": "predict()[2] · he * fan_in / 2 · Bạn ghi hai phương sai ra trước rồi mới trả lời."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.2, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "0.25 is the variance. The standard deviation is its square root.|||0,25 là phương sai. Độ lệch chuẩn là căn bậc hai của nó."
+        },
+        {
+          "loi": "Xavier divides by the sum of both numbers.|||Xavier chia cho tổng của hai số."
+        },
+        {
+          "loi": "0.25 × 8 / 2.|||0,25 × 8 / 2."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A photocopy of a photocopy",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Copy a photo, then copy the copy, and so on. If the machine makes everything a little paler, nothing is visible after ten rounds. In a deep network the strength of the signal passes through the layers in the same way.</p>\n<p>Take strength 1 at the entrance. A layer with ReLU multiplies the strength by fan_in × variance / 2: all inputs are added up, each weighted with the variance of the weights, and ReLU removes one half.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>signal_left(widths, rule)</code> in <code>main.py</code>.</li>\n  <li><code>widths</code> is a non-empty list of layer sizes. [8, 2, 6] means two layers of weights: from 8 to 2 units, then from 2 to 6. For the first one fan_in = 8 and fan_out = 2.</li>\n  <li>The variance depends on <code>rule</code>: <code>'he'</code> is 2 / fan_in, <code>'xavier'</code> is 2 / (fan_in + fan_out), <code>'torch'</code> is 1 / (3 × fan_in).</li>\n  <li>Return the list of strengths after each layer of weights, as floats. A single width has no layer, so the list is empty.</li>\n  <li>By hand: [8, 2] with 'xavier' has the variance 2 / 10 = 0.2, and the strength becomes 1 × 8 × 0.2 / 2 = 0.8.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import signal_left; print(signal_left([8, 2], 'xavier'))\"</code>. You should see <code>[0.8]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn photo một tấm ảnh, rồi photo lại bản photo, cứ thế mãi. Nếu máy làm mọi thứ nhạt đi một chút thì sau mười lượt chẳng còn thấy gì. Trong mạng sâu, độ mạnh của tín hiệu cũng đi qua các tầng như thế.</p>\n<p>Coi độ mạnh ở đầu vào là 1. Một tầng có ReLU nhân độ mạnh với fan_in × phương sai / 2: mọi đầu vào được cộng lại, mỗi cái nhân với phương sai của trọng số, rồi ReLU bỏ đi một nửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>signal_left(widths, rule)</code> trong <code>main.py</code>.</li>\n  <li><code>widths</code> là danh sách kích thước tầng, không rỗng. [8, 2, 6] nghĩa là có hai tầng trọng số: từ 8 tới 2 nút, rồi từ 2 tới 6 nút. Ở tầng đầu, fan_in = 8 và fan_out = 2.</li>\n  <li>Phương sai tuỳ theo <code>rule</code>: <code>'he'</code> là 2 / fan_in, <code>'xavier'</code> là 2 / (fan_in + fan_out), <code>'torch'</code> là 1 / (3 × fan_in).</li>\n  <li>Bạn trả danh sách độ mạnh sau từng tầng trọng số, kiểu số thực. Chỉ có một kích thước thì không có tầng nào nên danh sách rỗng.</li>\n  <li>Tính tay: [8, 2] với 'xavier' có phương sai 2 / 10 = 0,2, và độ mạnh thành 1 × 8 × 0,2 / 2 = 0,8.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import signal_left; print(signal_left([8, 2], 'xavier'))\"</code>. Màn hình phải hiện <code>[0.8]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "signal_left([8, 2], 'xavier')",
+          "output": "[0.8]",
+          "explanation": null
+        },
+        {
+          "input": "signal_left([8, 2, 6], 'he')",
+          "output": "[1.0, 1.0]",
+          "explanation": null
+        },
+        {
+          "input": "signal_left([8, 2, 6], 'xavier')",
+          "output": "≈ [0.8, 0.2]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Walk over neighbouring widths in pairs: (8, 2), then (2, 6).|||Bạn duyệt từng cặp kích thước cạnh nhau: (8, 2), rồi (2, 6).",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def signal_left(widths, rule):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def signal_left(widths, rule):\n    strength = 1.0\n    result = []\n    for fan_in, fan_out in zip(widths, widths[1:]):\n        if rule == 'he':\n            variance = 2 / fan_in\n        elif rule == 'xavier':\n            variance = 2 / (fan_in + fan_out)\n        else:\n            variance = 1 / (3 * fan_in)\n        strength *= fan_in * variance / 2\n        result.append(strength)\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A factor of 1/2 looks harmless, but after 20 layers less than one millionth is left. A good start keeps the factor close to 1, so that the last layer still hears something.</p>\n<p>Where this lives in a real model: when a deep network does not learn at all, print the mean square of the activations of every layer in the first step. A row of shrinking numbers points to the initialisation.</p>",
+      "solutionExplanationHtmlVi": "<p>Hệ số 1/2 trông vô hại, nhưng sau 20 tầng thì còn chưa tới một phần triệu. Khởi tạo tốt giữ hệ số gần 1 để tầng cuối vẫn còn nghe thấy tín hiệu.</p>\n<p>Trong một mô hình thật: khi mạng sâu không học được gì, bạn in trung bình bình phương đầu ra của từng tầng ngay ở bước đầu. Một dãy số teo dần chỉ thẳng vào khâu khởi tạo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signal_left([8, 2], 'xavier') · Walk over neighbouring widths in pairs: (8, 2), then (2, 6).",
+              "vi": "signal_left([8, 2], 'xavier') · Bạn duyệt từng cặp kích thước cạnh nhau: (8, 2), rồi (2, 6)."
+            },
+            "goi": "signal_left([8, 2], 'xavier')",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.8]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signal_left([8, 2, 6], 'he') · He was made for ReLU: the strength stays the same.",
+              "vi": "signal_left([8, 2, 6], 'he') · He được thiết kế cho ReLU: độ mạnh giữ nguyên."
+            },
+            "goi": "signal_left([8, 2, 6], 'he')",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0, 1.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signal_left([8, 2, 6], 'xavier') · Walk over neighbouring widths in pairs: (8, 2), then (2, 6).",
+              "vi": "signal_left([8, 2, 6], 'xavier') · Bạn duyệt từng cặp kích thước cạnh nhau: (8, 2), rồi (2, 6)."
+            },
+            "goi": "signal_left([8, 2, 6], 'xavier')",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.8, 0.2]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signal_left([8, 2, 6], 'torch') · Walk over neighbouring widths in pairs: (8, 2), then (2, 6).",
+              "vi": "signal_left([8, 2, 6], 'torch') · Bạn duyệt từng cặp kích thước cạnh nhau: (8, 2), rồi (2, 6)."
+            },
+            "goi": "signal_left([8, 2, 6], 'torch')",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.16666666666666666, 0.027777777777777776]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signal_left([5, 5, 5, 5], 'xavier') · With equal widths Xavier loses one half in every layer.",
+              "vi": "signal_left([5, 5, 5, 5], 'xavier') · Khi các tầng rộng bằng nhau, Xavier mất một nửa ở mỗi tầng."
+            },
+            "goi": "signal_left([5, 5, 5, 5], 'xavier')",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.5, 0.25, 0.125]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signal_left([3], 'he') · Walk over neighbouring widths in pairs: (8, 2), then (2, 6).",
+              "vi": "signal_left([3], 'he') · Bạn duyệt từng cặp kích thước cạnh nhau: (8, 2), rồi (2, 6)."
+            },
+            "goi": "signal_left([3], 'he')",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "fan_out is the next width, not the previous one.|||fan_out là kích thước kế tiếp, không phải kích thước trước."
+        },
+        {
+          "loi": "The strength is handed on from layer to layer.|||Độ mạnh được chuyền từ tầng này sang tầng kia."
+        },
+        {
+          "loi": "ReLU removes one half.|||ReLU bỏ đi một nửa."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One jump to the lowest station",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Gradient descent walks downhill in many small steps. Newton is bolder: he also measures how the slope itself changes and jumps to the place where the slope should be 0.</p>\n<p>The list g holds the slopes. The table H (the Hessian) says how much each slope changes when each position changes. The jump d solves the equations <code>H @ d = g</code>, and the new place is <code>w - d</code>.</p>\n<p>There is a catch: a slope of 0 also exists on hilltops and mountain passes. The jump leads to a valley only if H bends upwards in every direction, and this is the case when all eigenvalues of H are above 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>one_jump(H, g, w)</code> in <code>main.py</code>.</li>\n  <li><code>H</code> is a square symmetric table (nested list), <code>g</code> the list of slopes at <code>w</code>, and <code>w</code> the current place. H can always be solved.</li>\n  <li>Tools: <code>np.linalg.solve(H, g)</code> solves H @ d = g. <code>np.linalg.eigvalsh(H)</code> returns the eigenvalues of a symmetric table.</li>\n  <li>Return <code>(new_w, valley)</code>: the new place as a list of floats, and a bool that is True when all eigenvalues of H are above 0.</li>\n  <li>By hand: H = [[2, 0], [0, 8]], g = [4, 8], w = [2, 1]. The jump is d = [4/2, 8/8] = [2, 1], so the new place is [0, 0].</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import one_jump; print(one_jump([[2, 0], [0, 8]], [4, 8], [2, 1]))\"</code>. You should see <code>([0.0, 0.0], True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Gradient descent đi xuống dốc bằng nhiều bước nhỏ. Newton táo bạo hơn: ông còn đo xem chính độ dốc thay đổi ra sao, rồi nhảy tới chỗ mà độ dốc phải bằng 0.</p>\n<p>Danh sách g chứa các độ dốc. Bảng H (ma trận Hessian) cho biết mỗi độ dốc thay đổi bao nhiêu khi từng vị trí thay đổi. Cú nhảy d là nghiệm của hệ <code>H @ d = g</code>, và chỗ mới là <code>w - d</code>.</p>\n<p>Có một điều phải coi chừng: đỉnh đồi và đèo cũng có độ dốc bằng 0. Cú nhảy chỉ dẫn tới thung lũng nếu H cong lên theo mọi hướng, tức là khi mọi trị riêng của H đều lớn hơn 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>one_jump(H, g, w)</code> trong <code>main.py</code>.</li>\n  <li><code>H</code> là bảng vuông đối xứng (danh sách lồng nhau), <code>g</code> là danh sách độ dốc tại <code>w</code>, còn <code>w</code> là vị trí hiện tại. Hệ với H luôn giải được.</li>\n  <li>Công cụ: <code>np.linalg.solve(H, g)</code> giải H @ d = g. <code>np.linalg.eigvalsh(H)</code> trả các trị riêng của một bảng đối xứng.</li>\n  <li>Bạn trả <code>(new_w, valley)</code>: vị trí mới dạng danh sách số thực, và một bool là True khi mọi trị riêng của H lớn hơn 0.</li>\n  <li>Tính tay: H = [[2, 0], [0, 8]], g = [4, 8], w = [2, 1]. Cú nhảy là d = [4/2, 8/8] = [2, 1], nên chỗ mới là [0, 0].</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import one_jump; print(one_jump([[2, 0], [0, 8]], [4, 8], [2, 1]))\"</code>. Màn hình phải hiện <code>([0.0, 0.0], True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "one_jump([[2, 0], [0, 8]], [4, 8], [2, 1])",
+          "output": "([0.0, 0.0], True)",
+          "explanation": null
+        },
+        {
+          "input": "one_jump([[2, 1], [1, 2]], [3, 3], [5, 5])",
+          "output": "≈ ([4.0, 4.0], True)",
+          "explanation": null
+        },
+        {
+          "input": "one_jump([[4, 2], [2, 3]], [8, 2], [0, 0])",
+          "output": "≈ ([-2.5, 1.0], True)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the jump: H @ d must give g again.|||Bạn kiểm cú nhảy: H @ d phải ra lại g.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def one_jump(H, g, w):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def one_jump(H, g, w):\n    import numpy as np\n    H = np.array(H, dtype=float)\n    d = np.linalg.solve(H, np.array(g, dtype=float))\n    new_w = np.array(w, dtype=float) - d\n    return new_w.tolist(), bool((np.linalg.eigvalsh(H) > 0).all())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>On a perfect bowl one jump is enough, because the bend is the same everywhere. Real losses change their bend, so the jump is only a guess, and with a negative eigenvalue it even heads for the wrong kind of flat place.</p>\n<p>Where this lives in a real model: for a million weights H would have a million times a million numbers, so nobody stores it. L-BFGS keeps only a few recent moves and slopes and guesses the bend from them.</p>",
+      "solutionExplanationHtmlVi": "<p>Trên một chiếc bát hoàn hảo, một cú nhảy là đủ vì độ cong ở đâu cũng như nhau. Mất mát thật thì đổi độ cong, nên cú nhảy chỉ là một phỏng đoán, và khi có trị riêng âm thì nó còn nhắm vào nhầm loại chỗ phẳng.</p>\n<p>Trong một mô hình thật: với một triệu trọng số, H sẽ có một triệu nhân một triệu con số nên chẳng ai lưu nổi. L-BFGS chỉ giữ vài bước đi và độ dốc gần đây rồi đoán độ cong từ đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one_jump([[2, 0], [0, 8]], [4, 8], [2, 1]) · This is the oval bowl x² + 4y². Gradient descent needs many steps, Newton needs one.",
+              "vi": "one_jump([[2, 0], [0, 8]], [4, 8], [2, 1]) · Đây là chiếc bát bầu dục x² + 4y². Gradient descent cần nhiều bước, Newton chỉ cần một."
+            },
+            "goi": "one_jump([[2, 0], [0, 8]], [4, 8], [2, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0, 0.0], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one_jump([[2, 1], [1, 2]], [3, 3], [5, 5]) · Check the jump: H @ d must give g again.",
+              "vi": "one_jump([[2, 1], [1, 2]], [3, 3], [5, 5]) · Bạn kiểm cú nhảy: H @ d phải ra lại g."
+            },
+            "goi": "one_jump([[2, 1], [1, 2]], [3, 3], [5, 5])",
+            "saiSo": 1e-8,
+            "mongDoi": "([4.0, 4.0], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one_jump([[4, 2], [2, 3]], [8, 2], [0, 0]) · Check the jump: H @ d must give g again.",
+              "vi": "one_jump([[4, 2], [2, 3]], [8, 2], [0, 0]) · Bạn kiểm cú nhảy: H @ d phải ra lại g."
+            },
+            "goi": "one_jump([[4, 2], [2, 3]], [8, 2], [0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([-2.5, 1.0], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one_jump([[2, 0], [0, -4]], [2, 4], [0, 0]) · One direction bends downwards. The jump lands on a saddle.",
+              "vi": "one_jump([[2, 0], [0, -4]], [2, 4], [0, 0]) · Có một hướng cong xuống. Cú nhảy rơi vào điểm yên ngựa."
+            },
+            "goi": "one_jump([[2, 0], [0, -4]], [2, 4], [0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([-1.0, 1.0], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one_jump([[1, 3], [3, 1]], [4, 4], [1, 1]) · All numbers of H are positive, yet it has the eigenvalue -2.",
+              "vi": "one_jump([[1, 3], [3, 1]], [4, 4], [1, 1]) · Mọi số trong H đều dương, vậy mà nó có trị riêng -2."
+            },
+            "goi": "one_jump([[1, 3], [3, 1]], [4, 4], [1, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0, 0.0], False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Solve the equations. Dividing by the diagonal is not enough.|||Bạn phải giải hệ. Chia cho đường chéo là chưa đủ."
+        },
+        {
+          "loi": "Subtract the jump.|||Bạn trừ cú nhảy đi."
+        },
+        {
+          "loi": "Look at the eigenvalues, not at the numbers in the table.|||Bạn xét trị riêng, đừng xét các số trong bảng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Training desk for the ticket printer",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A ticket printer should learn how far to turn its roller for tickets of different lengths: turn = w × length. You put this chapter together in one small training loop: groups of rows, the average slope of a group, a limit for w, and a learning rate that becomes smaller.</p>\n<p>For one row (x, y) the miss is w × x - y. The loss is the miss squared, and its slope is 2 × miss × x.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>train_printer(rows, w, rate, size, limit, epochs)</code> in <code>main.py</code>.</li>\n  <li>In every epoch go through <code>rows</code> (non-empty list of pairs) in order, in groups of <code>size</code>; the last group may be shorter. For each group: w = w - rate × average slope of the group.</li>\n  <li>Right after each correction bring w back into the range from -limit to limit: below -limit it becomes -limit, above limit it becomes limit.</li>\n  <li>After each epoch, note the average loss of all rows with the current w, then halve the rate.</li>\n  <li>Return <code>(w, losses)</code>: a float and a list with one float per epoch. By hand: rows [(2, 1)], w = 3, rate = 0.25, one epoch, limit 10. Miss 5, slope 20, w = 3 - 5 = -2. The new miss is -5, so the loss is 25.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import train_printer; print(train_printer([(2, 1)], 3, 0.25, 4, 10, 1))\"</code>. You should see <code>(-2.0, [25.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy in vé phải học cách quay trục bao xa cho những tấm vé dài ngắn khác nhau: độ quay = w × độ dài. Bạn ghép cả chương vào một vòng huấn luyện nhỏ: chia nhóm hàng, độ dốc trung bình của nhóm, giới hạn cho w, và tốc độ học giảm dần.</p>\n<p>Với một hàng (x, y), độ lệch là w × x - y. Mất mát là bình phương độ lệch, còn độ dốc của nó là 2 × độ lệch × x.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>train_printer(rows, w, rate, size, limit, epochs)</code> trong <code>main.py</code>.</li>\n  <li>Ở mỗi epoch, bạn đi qua <code>rows</code> (danh sách cặp số không rỗng) theo thứ tự, từng nhóm <code>size</code> hàng; nhóm cuối có thể ngắn hơn. Với mỗi nhóm: w = w - rate × độ dốc trung bình của nhóm.</li>\n  <li>Ngay sau mỗi lần sửa, bạn đưa w về khoảng từ -limit tới limit: nhỏ hơn -limit thì thành -limit, lớn hơn limit thì thành limit.</li>\n  <li>Sau mỗi epoch, bạn ghi mất mát trung bình của mọi hàng với w hiện tại, rồi chia đôi rate.</li>\n  <li>Bạn trả <code>(w, losses)</code>: một số thực và danh sách mỗi epoch một số thực. Tính tay: rows là [(2, 1)], w = 3, rate = 0.25, một epoch, limit 10. Độ lệch 5, độ dốc 20, w = 3 - 5 = -2. Độ lệch mới là -5 nên mất mát là 25.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import train_printer; print(train_printer([(2, 1)], 3, 0.25, 4, 10, 1))\"</code>. Màn hình phải hiện <code>(-2.0, [25.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "train_printer([(2, 1)], 3, 0.25, 4, 10, 1)",
+          "output": "(-2.0, [25.0])",
+          "explanation": null
+        },
+        {
+          "input": "train_printer([(2, 1)], 3, 0.25, 4, 10, 3)",
+          "output": "(0.5, [25.0, 0.0, 0.0])",
+          "explanation": null
+        },
+        {
+          "input": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 2)",
+          "output": "≈ (2.125, [3.3333333333, 3.03125])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Get one epoch with one group right first. Then add the groups, the limit and the halving, one at a time.|||Bạn làm đúng một epoch với một nhóm trước. Sau đó mới thêm chia nhóm, giới hạn và chia đôi tốc độ, từng thứ một.",
+        "Print w after every correction for the third test and compare it with your paper.|||Bạn in w sau mỗi lần sửa ở ca thứ ba rồi so với giấy nháp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def train_printer(rows, w, rate, size, limit, epochs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def train_printer(rows, w, rate, size, limit, epochs):\n    w = float(w)\n    losses = []\n    for _ in range(epochs):\n        for start in range(0, len(rows), size):\n            group = rows[start:start + size]\n            slope = sum(2 * (w * x - y) * x for x, y in group) / len(group)\n            w -= rate * slope\n            w = max(-limit, min(limit, w))\n        losses.append(sum((w * x - y) ** 2 for x, y in rows) / len(rows))\n        rate /= 2\n    return float(w), losses\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ten lines hold the whole chapter. The first rate may be bold because it shrinks later. The limit is a fence: w stays at its edge and the loss stops falling, which is a price you chose to pay.</p>\n<p>Where this lives in a real model: a real training script has exactly these parts: data loader, optimiser step, clipping, scheduler and a loss per epoch. Only the model in the middle is larger.</p>",
+      "solutionExplanationHtmlVi": "<p>Mười dòng mã chứa cả chương. Tốc độ đầu được phép táo bạo vì về sau nó nhỏ dần. Giới hạn là hàng rào: w nằm ở mép và mất mát thôi giảm, đó là cái giá bạn đã chọn trả.</p>\n<p>Trong một mô hình thật: kịch bản huấn luyện thật có đúng những phần này: bộ nạp dữ liệu, bước tối ưu, chặn giới hạn, lịch giảm tốc độ và mất mát mỗi epoch. Chỉ có mô hình ở giữa là lớn hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_printer([(2, 1)], 3, 0.25, 4, 10, 1) · Get one epoch with one group right first. Then add the groups, the limit and the halving, one at a time.",
+              "vi": "train_printer([(2, 1)], 3, 0.25, 4, 10, 1) · Bạn làm đúng một epoch với một nhóm trước. Sau đó mới thêm chia nhóm, giới hạn và chia đôi tốc độ, từng thứ một."
+            },
+            "goi": "train_printer([(2, 1)], 3, 0.25, 4, 10, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-2.0, [25.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_printer([(2, 1)], 3, 0.25, 4, 10, 3) · The first rate jumps over the valley. Half of it lands exactly.",
+              "vi": "train_printer([(2, 1)], 3, 0.25, 4, 10, 3) · Tốc độ đầu nhảy qua thung lũng. Một nửa của nó thì rơi đúng đáy."
+            },
+            "goi": "train_printer([(2, 1)], 3, 0.25, 4, 10, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, [25.0, 0.0, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 2) · Get one epoch with one group right first. Then add the groups, the limit and the halving, one at a time.",
+              "vi": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 2) · Bạn làm đúng một epoch với một nhóm trước. Sau đó mới thêm chia nhóm, giới hạn và chia đôi tốc độ, từng thứ một."
+            },
+            "goi": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.125, [3.3333333333333335, 3.03125])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_printer([(1, 2), (2, 4)], 0, 0.125, 2, 1, 2) · The best w is 2, but the limit stops it at 1.",
+              "vi": "train_printer([(1, 2), (2, 4)], 0, 0.125, 2, 1, 2) · w tốt nhất là 2, nhưng giới hạn chặn nó ở 1."
+            },
+            "goi": "train_printer([(1, 2), (2, 4)], 0, 0.125, 2, 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, [2.5, 2.5])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_printer([(1, 2), (2, 4)], 0, 0.125, 1, 10, 2) · Get one epoch with one group right first. Then add the groups, the limit and the halving, one at a time.",
+              "vi": "train_printer([(1, 2), (2, 4)], 0, 0.125, 1, 10, 2) · Bạn làm đúng một epoch với một nhóm trước. Sau đó mới thêm chia nhóm, giới hạn và chia đôi tốc độ, từng thứ một."
+            },
+            "goi": "train_printer([(1, 2), (2, 4)], 0, 0.125, 1, 10, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, [0.0, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 0) · Get one epoch with one group right first. Then add the groups, the limit and the halving, one at a time.",
+              "vi": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 0) · Bạn làm đúng một epoch với một nhóm trước. Sau đó mới thêm chia nhóm, giới hạn và chia đôi tốc độ, từng thứ một."
+            },
+            "goi": "train_printer([(1, 3), (1, 5), (2, 4)], 0, 0.125, 2, 10, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by the real size of the group.|||Bạn chia cho số hàng thật của nhóm."
+        },
+        {
+          "loi": "The rate is halved after every epoch.|||Sau mỗi epoch, tốc độ giảm một nửa."
+        },
+        {
+          "loi": "Keep w inside the limit.|||Bạn giữ w trong giới hạn."
+        },
+        {
+          "loi": "The chain rule brings in a factor x.|||Quy tắc chuỗi sinh thêm hệ số x."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

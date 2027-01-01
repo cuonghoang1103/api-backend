@@ -1,0 +1,472 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-2-neu-da-hoc-ml",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-2-neu-da-hoc-ml"
+  },
+  "exercises": [
+    {
+      "title": "The night bus that looked perfect",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A night bus team guesses the number of riders on 3 trips. The errors <code>guess - real</code> add up to 0, so somebody says the model is perfect. Put the errors in a row and look at their squares before you agree. MSE, the mean squared error, is the average of the squared errors.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>errors</code>, <code>sum(errors)</code>, <code>mse</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội xe buýt đêm đoán số khách của 3 chuyến. Cộng các sai lệch <code>guess - real</code> lại thì ra 0, thế là có người khen mô hình đoán trúng hết. Bạn xếp các sai lệch thành một hàng, xem bình phương của chúng rồi hãy gật đầu. MSE là trung bình của các sai lệch bình phương.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>errors</code>, <code>sum(errors)</code>, <code>mse</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compute the 3 errors first, keep their signs, then square them.|||Bạn tính 3 sai lệch trước, giữ nguyên dấu, rồi mới bình phương.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "guess = [20, 31, 12]\nreal = [26, 25, 12]\n\nerrors = [g - r for g, r in zip(guess, real)]\nmse = sum(e**2 for e in errors) / len(errors)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "guess = [20, 31, 12]\nreal = [26, 25, 12]\n\nerrors = [g - r for g, r in zip(guess, real)]\nmse = sum(e**2 for e in errors) / len(errors)\n\ndef predict():\n    return ([-6, 6, 0], 0, 24.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The errors are -6, 6 and 0. Their sum is 0 because one trip was too low and another too high. The squares are 36, 36 and 0, so MSE is 24.</p>\n<p>Where this lives in a real model: the row of errors is a vector, and every regression loss starts from it. Training code computes it for a whole batch in one line.</p>",
+      "solutionExplanationHtmlVi": "<p>Các sai lệch là -6, 6 và 0. Tổng bằng 0 vì một chuyến đoán thiếu, một chuyến đoán thừa. Bình phương lên thì được 36, 36 và 0 nên MSE bằng 24.</p>\n<p>Trong một mô hình thật: hàng sai lệch này là một vector, độ lệch của bài toán hồi quy nào cũng bắt đầu từ đó. Mã huấn luyện tính nó cho cả lô chỉ trong một dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · errors · Compute the 3 errors first, keep their signs, then square them.",
+              "vi": "predict()[0] · errors · Bạn tính 3 sai lệch trước, giữ nguyên dấu, rồi mới bình phương."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[-6, 6, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(errors) · Compute the 3 errors first, keep their signs, then square them.",
+              "vi": "predict()[1] · sum(errors) · Bạn tính 3 sai lệch trước, giữ nguyên dấu, rồi mới bình phương."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · mse · Compute the 3 errors first, keep their signs, then square them.",
+              "vi": "predict()[2] · mse · Bạn tính 3 sai lệch trước, giữ nguyên dấu, rồi mới bình phương."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "24.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([-6, 6, 0], 0, 24.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The error is guess minus real, so too few riders gives a negative number.|||Sai lệch là số đoán trừ số thật, đoán thiếu thì ra số âm."
+        },
+        {
+          "loi": "Squares cannot cancel each other.|||Bình phương thì không còn bù trừ cho nhau."
+        },
+        {
+          "loi": "Average over 3 trips.|||Bạn chia đều cho 3 chuyến."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How generous is the claw machine?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Bảo watches a claw machine and writes 1 for a win, 0 for a miss. He has a few guesses for the chance of winning. A good guess is one that makes the results he saw quite likely. That number is called the likelihood: multiply the chance of each result, one after another.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>best_rate(results, rates)</code> in <code>main.py</code>.</li>\n  <li><code>results</code> is a non-empty list of 1 and 0. <code>rates</code> is a non-empty list of winning chances, each between 0 and 1.</li>\n  <li>For a rate p, a win has chance p and a miss has chance 1 - p. The likelihood of p is the product over all results.</li>\n  <li>Return <code>(best, likelihoods)</code>. <code>best</code> is the rate with the largest likelihood; on a tie take the one that comes first in <code>rates</code>. <code>likelihoods</code> is a list of floats in the order of <code>rates</code>.</li>\n  <li>By hand: results 1, 0 with p = 0.25 give 0.25 × 0.75 = 0.1875.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import best_rate; print(best_rate([1, 0], [0.25, 0.5]))\"</code>. You should see <code>(0.5, [0.1875, 0.25])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảo đứng xem máy gắp thú, gắp được thì ghi 1, trượt thì ghi 0. Cậu có vài con số đoán cho xác suất trúng. Số đoán tốt là số khiến những gì cậu vừa thấy trở nên dễ xảy ra. Con số đó gọi là likelihood: nhân lần lượt xác suất của từng kết quả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>best_rate(results, rates)</code> trong <code>main.py</code>.</li>\n  <li><code>results</code> là danh sách không rỗng gồm các số 1 và 0. <code>rates</code> là danh sách không rỗng gồm các xác suất trúng, mỗi số nằm giữa 0 và 1.</li>\n  <li>Với xác suất p, lần trúng có xác suất p, lần trượt có xác suất 1 - p. Likelihood của p là tích trên mọi kết quả.</li>\n  <li>Bạn trả về <code>(best, likelihoods)</code>. <code>best</code> là xác suất có likelihood lớn nhất, bằng nhau thì lấy số đứng trước trong <code>rates</code>. <code>likelihoods</code> là danh sách số thực theo thứ tự của <code>rates</code>.</li>\n  <li>Tính tay: kết quả 1, 0 với p = 0,25 cho ra 0,25 × 0,75 = 0,1875.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import best_rate; print(best_rate([1, 0], [0.25, 0.5]))\"</code>. Màn hình phải hiện <code>(0.5, [0.1875, 0.25])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "best_rate([1, 0], [0.25, 0.5])",
+          "output": "(0.5, [0.1875, 0.25])",
+          "explanation": null
+        },
+        {
+          "input": "best_rate([1, 1, 0, 1, 1], [0.5, 0.75])",
+          "output": "(0.75, [0.03125, 0.0791015625])",
+          "explanation": null
+        },
+        {
+          "input": "best_rate([0, 0], [0.75, 0.25, 0.5])",
+          "output": "(0.25, [0.0625, 0.5625, 0.25])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Take one rate and one result at a time. What is the chance of a miss?|||Bạn xét từng xác suất với từng kết quả. Lần trượt có xác suất bao nhiêu?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_rate(results, rates):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_rate(results, rates):\n    likelihoods = []\n    for p in rates:\n        product = 1.0\n        for r in results:\n            product *= p if r == 1 else 1 - p\n        likelihoods.append(product)\n    return rates[likelihoods.index(max(likelihoods))], likelihoods\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every rate explains the same results more or less well. With 4 wins and 1 miss, 0.75 gives about 0.079 and 0.5 gives about 0.031, so 0.75 fits better. It is still not proof: five tries are very few.</p>\n<p>Where this lives in a real model: logistic regression picks its weights in this way: the weights that make the known labels most likely. It adds logarithms instead of multiplying, which you will do in Chapter 1.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi con số đoán giải thích cùng một dãy kết quả, có số giải thích tốt hơn. Với 4 lần trúng và 1 lần trượt, 0,75 cho khoảng 0,079 còn 0,5 cho khoảng 0,031 nên 0,75 hợp hơn. Đó vẫn chưa phải bằng chứng chắc chắn, vì mới có năm lần gắp.</p>\n<p>Trong một mô hình thật: hồi quy logistic cũng chọn trọng số theo cách này: bộ trọng số khiến các nhãn đã biết dễ xảy ra nhất. Nó cộng logarit thay cho phép nhân, việc đó bạn sẽ làm ở Chương 1.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_rate([1, 0], [0.25, 0.5]) · Take one rate and one result at a time. What is the chance of a miss?",
+              "vi": "best_rate([1, 0], [0.25, 0.5]) · Bạn xét từng xác suất với từng kết quả. Lần trượt có xác suất bao nhiêu?"
+            },
+            "goi": "best_rate([1, 0], [0.25, 0.5])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, [0.1875, 0.25])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_rate([1, 1, 0, 1, 1], [0.5, 0.75]) · Four wins and one miss: the miss also changes the product.",
+              "vi": "best_rate([1, 1, 0, 1, 1], [0.5, 0.75]) · Bốn lần trúng, một lần trượt: lần trượt cũng làm tích đổi."
+            },
+            "goi": "best_rate([1, 1, 0, 1, 1], [0.5, 0.75])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.75, [0.03125, 0.0791015625])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_rate([0, 0], [0.75, 0.25, 0.5]) · Only misses, so a small chance of winning fits better.",
+              "vi": "best_rate([0, 0], [0.75, 0.25, 0.5]) · Toàn trượt nên xác suất trúng nhỏ sẽ hợp hơn."
+            },
+            "goi": "best_rate([0, 0], [0.75, 0.25, 0.5])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, [0.0625, 0.5625, 0.25])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_rate([1, 0], [0.75, 0.25]) · On a tie keep the first rate.",
+              "vi": "best_rate([1, 0], [0.75, 0.25]) · Bằng nhau thì giữ số đứng trước."
+            },
+            "goi": "best_rate([1, 0], [0.75, 0.25])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.75, [0.1875, 0.1875])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A miss has chance 1 - p, not p.|||Lần trượt có xác suất 1 - p."
+        },
+        {
+          "loi": "Multiply the chances. Adding them is a different question.|||Bạn nhân các xác suất, cộng lại là câu hỏi khác."
+        },
+        {
+          "loi": "Start the product at 1.|||Tích bắt đầu từ 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One knob for two water gauges",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Two ferry docks share one tide forecast. At the north dock it is always a bit low, at the south dock a bit high. The team can add one shared correction to every forecast, or give each dock its own. Before choosing, they compare the MSE, the average of the squared errors.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare_knobs(north, south)</code> in <code>main.py</code>.</li>\n  <li><code>north</code> and <code>south</code> are non-empty lists of errors, forecast minus real level, in cm.</li>\n  <li>A correction c turns each error e into e - c. The shared c is the average of all errors from both docks. The separate c of a dock is the average of the errors of that dock.</li>\n  <li>Return <code>(before, shared, separate)</code>: three floats, each the MSE over all errors of both docks, without correction, with the shared one, with the separate ones.</li>\n  <li>By hand: north [-3, -1] and south [2] give <code>before</code> = (9 + 1 + 4) / 3.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare_knobs; print(compare_knobs([-4, -2], [2, 4]))\"</code>. You should see <code>(10.0, 10.0, 1.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai bến phà dùng chung một bản dự báo thuỷ triều. Ở bến bắc bản dự báo hay thấp hơn một chút, ở bến nam lại hay cao hơn. Đội có thể cộng cùng một mức sửa vào mọi dự báo, hoặc cho mỗi bến một mức riêng. Trước khi chọn, họ so MSE, tức trung bình của các sai lệch bình phương.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare_knobs(north, south)</code> trong <code>main.py</code>.</li>\n  <li><code>north</code> và <code>south</code> là hai danh sách không rỗng gồm các sai lệch, tính bằng mực nước dự báo trừ mực nước thật, đơn vị cm.</li>\n  <li>Mức sửa c biến mỗi sai lệch e thành e - c. Mức chung là trung bình mọi sai lệch của cả hai bến. Mức riêng của bến nào là trung bình các sai lệch của bến đó.</li>\n  <li>Bạn trả về <code>(before, shared, separate)</code>: ba số thực, mỗi số là MSE tính trên mọi sai lệch của cả hai bến, lần lượt khi chưa sửa, khi sửa chung và khi sửa riêng.</li>\n  <li>Tính tay: bến bắc [-3, -1] và bến nam [2] thì <code>before</code> bằng (9 + 1 + 4) / 3.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare_knobs; print(compare_knobs([-4, -2], [2, 4]))\"</code>. Màn hình phải hiện <code>(10.0, 10.0, 1.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare_knobs([-4, -2], [2, 4])",
+          "output": "(10.0, 10.0, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "compare_knobs([3, 5], [4])",
+          "output": "(16.666666666666668, 0.6666666666666666, 0.6666666666666666)",
+          "explanation": null
+        },
+        {
+          "input": "compare_knobs([-6], [1, 2, 3])",
+          "output": "(12.5, 12.5, 0.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the correction from the errors, subtract it from each error, then square.|||Bạn tính mức sửa từ các sai lệch, trừ nó khỏi từng sai lệch rồi mới bình phương.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_knobs(north, south):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_knobs(north, south):\n    def mean(xs):\n        return sum(xs) / len(xs)\n    both = north + south\n    c = mean(both)\n    cn, cs = mean(north), mean(south)\n    before = mean([e**2 for e in both])\n    shared = mean([(e - c)**2 for e in both])\n    separate = mean([(e - cn)**2 for e in north] + [(e - cs)**2 for e in south])\n    return before, shared, separate\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the first call the shared correction is 0: the two docks pull in opposite directions and cancel. MSE stays at 10. With one knob per dock it falls to 1. The errors were not random, the model had too few knobs.</p>\n<p>Where this lives in a real model: the shared correction is a bias term, and a separate one per dock is what a one-hot column gives you. When errors differ by group, the model usually needs another weight.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở lời gọi đầu, mức sửa chung bằng 0 vì hai bến kéo về hai phía rồi triệt tiêu nhau. MSE đứng yên ở 10. Mỗi bến một núm thì MSE còn 1. Sai lệch ở đây có quy luật hẳn hoi, chỉ là mô hình thiếu núm để sửa.</p>\n<p>Trong một mô hình thật: mức sửa chung chính là bias, còn mức riêng cho mỗi bến là thứ bạn có được khi thêm cột one-hot. Khi sai lệch khác nhau theo nhóm, thường là mô hình còn thiếu trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_knobs([-4, -2], [2, 4]) · Compute the correction from the errors, subtract it from each error, then square.",
+              "vi": "compare_knobs([-4, -2], [2, 4]) · Bạn tính mức sửa từ các sai lệch, trừ nó khỏi từng sai lệch rồi mới bình phương."
+            },
+            "goi": "compare_knobs([-4, -2], [2, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.0, 10.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_knobs([3, 5], [4]) · Both docks lean the same way, so one knob is enough.",
+              "vi": "compare_knobs([3, 5], [4]) · Hai bến lệch cùng một phía nên một núm là đủ."
+            },
+            "goi": "compare_knobs([3, 5], [4])",
+            "saiSo": 1e-8,
+            "mongDoi": "(16.666666666666668, 0.6666666666666666, 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_knobs([-6], [1, 2, 3]) · The docks have different numbers of readings.",
+              "vi": "compare_knobs([-6], [1, 2, 3]) · Hai bến có số lần đo khác nhau."
+            },
+            "goi": "compare_knobs([-6], [1, 2, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "(12.5, 12.5, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_knobs([2, 4], [8, 10]) · Compute the correction from the errors, subtract it from each error, then square.",
+              "vi": "compare_knobs([2, 4], [8, 10]) · Bạn tính mức sửa từ các sai lệch, trừ nó khỏi từng sai lệch rồi mới bình phương."
+            },
+            "goi": "compare_knobs([2, 4], [8, 10])",
+            "saiSo": 1e-8,
+            "mongDoi": "(46.0, 10.0, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Average all squared errors together, not the average of two averages.|||Bạn lấy trung bình trên mọi sai lệch, đừng lấy trung bình của hai số trung bình."
+        },
+        {
+          "loi": "The shared correction uses every error, however many each dock has.|||Mức sửa chung tính trên mọi sai lệch, dù mỗi bến có bao nhiêu lần đo."
+        },
+        {
+          "loi": "Take the correction away from each error. Adding it doubles the lean.|||Bạn trừ mức sửa khỏi từng sai lệch, cộng vào thì càng lệch thêm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Flat slope, wrong forecast",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A shaved ice stand guesses its bowls with one weight: <code>guess = w × heat</code>. The owner stops tuning as soon as the slope is 0 and calls the model finished. You write a small report so that she sees both numbers, the slope and the error that is left.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>report(rows, w)</code> in <code>main.py</code>.</li>\n  <li><code>rows</code> is a non-empty list of <code>(heat, bowls)</code>, both ints. <code>w</code> is a number. The error of a row is <code>w * heat - bowls</code>.</li>\n  <li><code>mse</code> is the average of the squared errors. <code>slope</code> is the average of <code>2 * error * heat</code>; it says how fast the MSE grows when w grows.</li>\n  <li><code>advice</code> is <code>'raise'</code> when the slope is below -0.001, <code>'lower'</code> when it is above 0.001, and <code>'stop'</code> otherwise.</li>\n  <li>Return <code>(mse, slope, advice)</code>. The first two are floats.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import report; print(report([(1, 5), (3, 9)], 2))\"</code>. You should see <code>(9.0, -12.0, 'raise')</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy đá bào đoán số bát bán ra bằng một trọng số: <code>guess = w × heat</code>, trong đó heat là độ nóng. Chị chủ cứ thấy độ dốc bằng 0 là ngừng chỉnh và bảo mô hình đã xong. Bạn viết một bản báo cáo nhỏ để chị thấy cả hai con số: độ dốc và phần sai còn lại.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>report(rows, w)</code> trong <code>main.py</code>.</li>\n  <li><code>rows</code> là danh sách không rỗng các cặp <code>(heat, bowls)</code> kiểu số nguyên. <code>w</code> là một con số. Sai lệch của mỗi dòng là <code>w * heat - bowls</code>.</li>\n  <li><code>mse</code> là trung bình của các sai lệch bình phương. <code>slope</code> là trung bình của <code>2 * error * heat</code>, cho biết MSE tăng nhanh thế nào khi w tăng.</li>\n  <li><code>advice</code> là <code>'raise'</code> khi độ dốc nhỏ hơn -0,001, là <code>'lower'</code> khi lớn hơn 0,001, còn lại là <code>'stop'</code>.</li>\n  <li>Bạn trả về <code>(mse, slope, advice)</code>, hai số đầu là số thực.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import report; print(report([(1, 5), (3, 9)], 2))\"</code>. Màn hình phải hiện <code>(9.0, -12.0, 'raise')</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "report([(1, 5), (3, 9)], 2)",
+          "output": "(9.0, -12.0, 'raise')",
+          "explanation": null
+        },
+        {
+          "input": "report([(1, 0), (1, 10)], 5)",
+          "output": "(25.0, 0.0, 'stop')",
+          "explanation": null
+        },
+        {
+          "input": "report([(2, 4), (4, 8)], 3)",
+          "output": "(10.0, 20.0, 'lower')",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep the list of signed errors. Both numbers come from it.|||Bạn giữ lại danh sách sai lệch có dấu. Cả hai con số đều tính từ đó.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def report(rows, w):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def report(rows, w):\n    n = len(rows)\n    errors = [w * heat - bowls for heat, bowls in rows]\n    mse = sum(e**2 for e in errors) / n\n    slope = sum(2 * e * heat for e, (heat, _) in zip(errors, rows)) / n\n    advice = 'raise' if slope < -0.001 else 'lower' if slope > 0.001 else 'stop'\n    return mse, slope, advice\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the second call two days had the same heat but 0 and 10 bowls. Five is the best single guess, so the slope is 0, and the MSE is still 25. A flat slope says \"this weight cannot do better\", not \"the answer is right\".</p>\n<p>Where this lives in a real model: a loss curve that goes flat shows the same thing. If the loss is still high, look for a missing clue or a better model instead of training longer.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở lời gọi thứ hai, hai ngày nóng như nhau mà một ngày bán 0 bát, một ngày bán 10 bát. Đoán 5 là tốt nhất có thể nên độ dốc bằng 0, vậy mà MSE vẫn là 25. Độ dốc bằng 0 chỉ nói rằng riêng trọng số này hết cách làm tốt hơn, chưa nói rằng đoán đã đúng.</p>\n<p>Trong một mô hình thật: đường độ lệch nằm ngang cũng kể đúng chuyện này. Nếu nó nằm ngang ở mức còn cao, bạn nên tìm thêm dấu hiệu hoặc đổi mô hình thay vì huấn luyện lâu hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([(1, 5), (3, 9)], 2) · Keep the list of signed errors. Both numbers come from it.",
+              "vi": "report([(1, 5), (3, 9)], 2) · Bạn giữ lại danh sách sai lệch có dấu. Cả hai con số đều tính từ đó."
+            },
+            "goi": "report([(1, 5), (3, 9)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(9.0, -12.0, 'raise')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([(1, 0), (1, 10)], 5) · The slope is flat, yet both guesses miss by 5.",
+              "vi": "report([(1, 0), (1, 10)], 5) · Độ dốc bằng 0 mà hai số đoán đều lệch 5."
+            },
+            "goi": "report([(1, 0), (1, 10)], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(25.0, 0.0, 'stop')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([(2, 4), (4, 8)], 3) · Keep the list of signed errors. Both numbers come from it.",
+              "vi": "report([(2, 4), (4, 8)], 3) · Bạn giữ lại danh sách sai lệch có dấu. Cả hai con số đều tính từ đó."
+            },
+            "goi": "report([(2, 4), (4, 8)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.0, 20.0, 'lower')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([(2, 4), (4, 8)], 2) · Keep the list of signed errors. Both numbers come from it.",
+              "vi": "report([(2, 4), (4, 8)], 2) · Bạn giữ lại danh sách sai lệch có dấu. Cả hai con số đều tính từ đó."
+            },
+            "goi": "report([(2, 4), (4, 8)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, 'stop')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The slope for w also multiplies by the heat of that row.|||Độ dốc theo w còn phải nhân với độ nóng của dòng đó."
+        },
+        {
+          "loi": "A negative slope means the MSE falls when w goes up.|||Độ dốc âm nghĩa là tăng w thì MSE giảm."
+        },
+        {
+          "loi": "Take the average over the rows.|||Bạn chia đều cho số dòng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

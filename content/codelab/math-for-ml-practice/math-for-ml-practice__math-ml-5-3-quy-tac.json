@@ -1,0 +1,367 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-5-3-quy-tac",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-5-3-quy-tac"
+  },
+  "exercises": [
+    {
+      "title": "Sleepy neurons on a flat hill",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Three curves appear in almost every network. The sigmoid squeezes any number into 0 to 1; if its value is <code>s</code>, its slope is simply <code>s·(1 - s)</code>. The tanh squeezes into -1 to 1; with value <code>a</code> its slope is <code>1 - a²</code>. The ReLU <code>max(0, z)</code> has slope 1 for positive z and 0 for negative z.</p>\n<p>On the flat ends the slopes are nearly 0. A neuron sitting there learns almost nothing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>sigmoid_slope(0.5)</code>, <code>tanh_slope(0.5)</code>, <code>[relu_slope(z) for z in (-3, 0.2, 40)]</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Có ba đường cong xuất hiện trong gần như mọi mạng. Sigmoid ép số nào cũng vào khoảng 0 tới 1; nếu giá trị của nó là <code>s</code> thì độ dốc đơn giản là <code>s·(1 - s)</code>. Tanh ép vào khoảng -1 tới 1; giá trị là <code>a</code> thì độ dốc là <code>1 - a²</code>. ReLU <code>max(0, z)</code> có độ dốc 1 khi z dương và 0 khi z âm.</p>\n<p>Ở hai đầu phẳng, độ dốc gần như bằng 0. Nơ-ron nằm ở đó hầu như không học được gì.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>sigmoid_slope(0.5)</code>, <code>tanh_slope(0.5)</code>, <code>[relu_slope(z) for z in (-3, 0.2, 40)]</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "You feed in the value of the curve, not its input.|||Bạn đưa vào giá trị của đường cong, đừng nhầm với đầu vào của nó.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sigmoid_slope(s):\n    return s * (1 - s)\n\ndef tanh_slope(a):\n    return 1 - a**2\n\ndef relu_slope(z):\n    return 1 if z > 0 else 0\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sigmoid_slope(s):\n    return s * (1 - s)\n\ndef tanh_slope(a):\n    return 1 - a**2\n\ndef relu_slope(z):\n    return 1 if z > 0 else 0\n\ndef predict():\n    return (0.25, 0.75, [0, 1, 1])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The sigmoid is never steeper than 0.25, and that is at its middle. At s = 0.99 the slope is only 0.0099. ReLU keeps slope 1 for every positive input, one reason why deep networks prefer it.</p>\n<p>Where this lives in a real model: the backward pass multiplies by these slopes at every layer. Libraries store the output s or a during the forward pass, because the slope can be made from it for free.</p>",
+      "solutionExplanationHtmlVi": "<p>Sigmoid không bao giờ dốc quá 0,25, mà đó là ở chính giữa. Tại s = 0,99 độ dốc chỉ còn 0,0099. ReLU giữ độ dốc 1 với mọi đầu vào dương, đó là một lý do mạng sâu thích nó.</p>\n<p>Trong một mô hình thật: lượt đi ngược nhân với các độ dốc này ở mọi tầng. Thư viện cất lại đầu ra s hay a trong lượt đi xuôi, vì từ nó suy ra độ dốc mà không tốn gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sigmoid_slope(0.5) · You feed in the value of the curve, not its input.",
+              "vi": "predict()[0] · sigmoid_slope(0.5) · Bạn đưa vào giá trị của đường cong, đừng nhầm với đầu vào của nó."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · tanh_slope(0.5) · You feed in the value of the curve, not its input.",
+              "vi": "predict()[1] · tanh_slope(0.5) · Bạn đưa vào giá trị của đường cong, đừng nhầm với đầu vào của nó."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.75"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · [relu_slope(z) for z in (-3, 0.2, 40)] · You feed in the value of the curve, not its input.",
+              "vi": "predict()[2] · [relu_slope(z) for z in (-3, 0.2, 40)] · Bạn đưa vào giá trị của đường cong, đừng nhầm với đầu vào của nó."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 1, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, 0.75, [0, 1, 1])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "0.5 times 0.5.|||0,5 nhân 0,5."
+        },
+        {
+          "loi": "1 minus 0.25.|||1 trừ 0,25."
+        },
+        {
+          "loi": "The slope of ReLU does not grow with z.|||Độ dốc của ReLU không lớn dần theo z."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A dimmer switch with a chain inside",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A theatre dimmer turns a knob position x into brightness in two steps: first <code>z = w·x + b</code>, then <code>s = 1 / (1 + e^(-z))</code>, the sigmoid. How much does the brightness change when w moves a little? The chain rule says: multiply the slopes along the way.</p>\n<p>s reacts to z with slope <code>s·(1 - s)</code>. z reacts to w with slope x, to b with slope 1, and to x with slope w.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>dimmer(w, b, x)</code> in <code>main.py</code>.</li>\n  <li><code>w</code>, <code>b</code>, <code>x</code> are numbers. e is the number math.e, and <code>math.exp(v)</code> gives e^v.</li>\n  <li>Return <code>(s, ds_dw, ds_db, ds_dx)</code>, four floats: the brightness and how fast it changes with w, with b and with x.</li>\n  <li>By hand: w = 2, b = -6, x = 3 gives z = 0, so s = 0.5 and s·(1 - s) = 0.25. The three slopes are 0.75, 0.25 and 0.5.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import dimmer; print(dimmer(2, -6, 3))\"</code>. You should see <code>(0.5, 0.75, 0.25, 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Núm chỉnh đèn sân khấu biến vị trí núm x thành độ sáng qua hai bước: trước tiên <code>z = w·x + b</code>, rồi <code>s = 1 / (1 + e^(-z))</code>, tức sigmoid. Khi w nhích một chút thì độ sáng đổi bao nhiêu? Quy tắc chuỗi nói: nhân các độ dốc dọc đường đi.</p>\n<p>s phản ứng với z theo độ dốc <code>s·(1 - s)</code>. z phản ứng với w theo độ dốc x, với b theo độ dốc 1, và với x theo độ dốc w.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>dimmer(w, b, x)</code> trong <code>main.py</code>.</li>\n  <li><code>w</code>, <code>b</code>, <code>x</code> là các con số. e là số math.e, và <code>math.exp(v)</code> cho ra e^v.</li>\n  <li>Bạn trả <code>(s, ds_dw, ds_db, ds_dx)</code>, bốn số thực: độ sáng, rồi tốc độ thay đổi của nó theo w, theo b và theo x.</li>\n  <li>Tính tay: w = 2, b = -6, x = 3 cho z = 0, vậy s = 0,5 và s·(1 - s) = 0,25. Ba độ dốc là 0,75, 0,25 và 0,5.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import dimmer; print(dimmer(2, -6, 3))\"</code>. Màn hình phải hiện <code>(0.5, 0.75, 0.25, 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dimmer(2, -6, 3)",
+          "output": "(0.5, 0.75, 0.25, 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "dimmer(-4, 8, 2)",
+          "output": "(0.5, 0.5, 0.25, -1.0)",
+          "explanation": null
+        },
+        {
+          "input": "dimmer(1, 0, 2)",
+          "output": "≈ (0.8807970780, 0.2099871708, 0.1049935854, 0.1049935854)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Name the shared factor once. All three slopes use it.|||Bạn đặt tên cho thừa số chung một lần. Cả ba độ dốc đều dùng nó.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dimmer(w, b, x):\n    import math\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dimmer(w, b, x):\n    import math\n    z = w * x + b\n    s = 1 / (1 + math.exp(-z))\n    inner = s * (1 - s)\n    return s, inner * x, inner * 1, inner * w\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every slope starts with the same factor s·(1 - s), the reaction of the outer step. Only the last factor changes. When the dimmer is nearly at full brightness, this shared factor kills all three slopes together.</p>\n<p>Where this lives in a real model: this is one neuron of logistic regression, including its complete backward step. Reusing the shared factor is the whole trick of backpropagation.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ dốc nào cũng bắt đầu bằng cùng thừa số s·(1 - s), tức phản ứng của bước ngoài. Chỉ thừa số cuối là khác nhau. Khi đèn đã gần sáng hết cỡ, thừa số chung này dập tắt cả ba độ dốc cùng lúc.</p>\n<p>Trong một mô hình thật: đây là một nơ-ron của hồi quy logistic, đã kèm trọn bước đi ngược của nó. Dùng lại thừa số chung chính là mẹo cốt lõi của backpropagation.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dimmer(2, -6, 3) · Name the shared factor once. All three slopes use it.",
+              "vi": "dimmer(2, -6, 3) · Bạn đặt tên cho thừa số chung một lần. Cả ba độ dốc đều dùng nó."
+            },
+            "goi": "dimmer(2, -6, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.75, 0.25, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dimmer(-4, 8, 2) · A negative w turns the last slope around.",
+              "vi": "dimmer(-4, 8, 2) · w âm làm độ dốc cuối quay ngược chiều."
+            },
+            "goi": "dimmer(-4, 8, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.5, 0.25, -1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dimmer(1, 0, 2) · Name the shared factor once. All three slopes use it.",
+              "vi": "dimmer(1, 0, 2) · Bạn đặt tên cho thừa số chung một lần. Cả ba độ dốc đều dùng nó."
+            },
+            "goi": "dimmer(1, 0, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.8807970779778823, 0.20998717080701323, 0.10499358540350662, 0.10499358540350662)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dimmer(5, 0, 4) · Far out on the flat part, all slopes are almost 0.",
+              "vi": "dimmer(5, 0, 4) · Ra xa trên đoạn phẳng thì mọi độ dốc gần như bằng 0."
+            },
+            "goi": "dimmer(5, 0, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.9999999979388463, 8.244614751677581e-09, 2.0611536879193953e-09, 1.0305768439596976e-08)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Multiply by the slope of the inner step as well.|||Bạn phải nhân thêm độ dốc của bước bên trong."
+        },
+        {
+          "loi": "The slope of the sigmoid is s·(1 - s), built from s, not from z.|||Độ dốc của sigmoid là s·(1 - s), tính từ s chứ đừng tính từ z."
+        },
+        {
+          "loi": "z changes with w at the rate x, and with x at the rate w.|||z đổi theo w với tốc độ x, và đổi theo x với tốc độ w."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A whisper through twenty rooms",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In a party game a message is whispered from room to room, and in every room it gets a little quieter. In a deep network the slope travels back in the same way: each layer multiplies it by <code>weight × slope of the curve</code>. If these factors are below 1, almost nothing arrives at the first layer. If they are above 1, it explodes.</p>\n<p>You want to know how strong the signal is on arrival, and where it gets lost.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>whisper(layers)</code> in <code>main.py</code>.</li>\n  <li><code>layers</code> is a list of <code>(w, value, kind)</code> in the order in which the slope travels back. <code>kind</code> is <code>'sigmoid'</code>, <code>'tanh'</code> or <code>'relu'</code>, and <code>value</code> is the output of the curve in that layer.</li>\n  <li>Slope of the curve: value·(1 - value) for sigmoid, 1 - value² for tanh, and for relu 1 when value &gt; 0, else 0.</li>\n  <li>The signal starts at 1. Every layer multiplies it by w · slope of the curve.</li>\n  <li>Return <code>(signal, lost)</code>: the final signal as a float, and the position (from 0) of the first layer after which |signal| &lt; 0.01, or <code>None</code> if that never happens. The bars mean size without sign.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import whisper; print(whisper([(1, 0.5, 'sigmoid')] * 5))\"</code>. You should see <code>(0.0009765625, 3)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong trò truyền tin, lời nhắn được thì thầm từ phòng này sang phòng khác, qua mỗi phòng lại nhỏ đi một chút. Trong mạng sâu, độ dốc cũng đi ngược về như vậy: mỗi tầng nhân nó với <code>trọng số × độ dốc của đường cong</code>. Các thừa số này nhỏ hơn 1 thì hầu như chẳng còn gì tới được tầng đầu. Lớn hơn 1 thì nó bùng nổ.</p>\n<p>Bạn muốn biết tín hiệu còn mạnh bao nhiêu khi tới nơi, và nó mất hút ở đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>whisper(layers)</code> trong <code>main.py</code>.</li>\n  <li><code>layers</code> là danh sách <code>(w, value, kind)</code> theo thứ tự độ dốc đi ngược về. <code>kind</code> là <code>'sigmoid'</code>, <code>'tanh'</code> hoặc <code>'relu'</code>, còn <code>value</code> là đầu ra của đường cong ở tầng đó.</li>\n  <li>Độ dốc của đường cong: sigmoid là value·(1 - value), tanh là 1 - value², còn relu là 1 khi value &gt; 0, ngược lại là 0.</li>\n  <li>Tín hiệu bắt đầu bằng 1. Mỗi tầng nhân nó với w · độ dốc của đường cong.</li>\n  <li>Bạn trả <code>(signal, lost)</code>: tín hiệu cuối cùng kiểu số thực, và vị trí (đếm từ 0) của tầng đầu tiên mà sau nó |signal| &lt; 0,01, hoặc <code>None</code> nếu không có tầng nào như vậy. Hai vạch đứng nghĩa là lấy độ lớn, bỏ dấu.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import whisper; print(whisper([(1, 0.5, 'sigmoid')] * 5))\"</code>. Màn hình phải hiện <code>(0.0009765625, 3)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "whisper([(1, 0.5, 'sigmoid')] * 5)",
+          "output": "(0.0009765625, 3)",
+          "explanation": null
+        },
+        {
+          "input": "whisper([(1, 3.0, 'relu')] * 20)",
+          "output": "(1.0, None)",
+          "explanation": null
+        },
+        {
+          "input": "whisper([(2, 0.5, 'tanh'), (-4, 0.5, 'sigmoid'), (3, 7.0, 'relu')])",
+          "output": "(-4.5, None)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the slope first, then multiply, then look whether the signal is already lost.|||Bạn tính độ dốc trước, rồi nhân, rồi xem tín hiệu đã mất chưa.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def whisper(layers):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def whisper(layers):\n    signal, lost = 1.0, None\n    for i, (w, value, kind) in enumerate(layers):\n        if kind == 'sigmoid':\n            slope = value * (1 - value)\n        elif kind == 'tanh':\n            slope = 1 - value**2\n        else:\n            slope = 1 if value > 0 else 0\n        signal *= w * slope\n        if lost is None and abs(signal) < 0.01:\n            lost = i\n    return signal, lost\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Five sigmoid layers leave one thousandth of the signal: 0.25 to the power of 5. This is the vanishing gradient. The cures you will meet, ReLU, careful starting weights, normalisation and skip connections, all keep these factors near 1.</p>\n<p>Where this lives in a real model: print the size of the gradient per layer when a deep model refuses to learn. A steady fall towards the first layers looks exactly like the first call here.</p>",
+      "solutionExplanationHtmlVi": "<p>Năm tầng sigmoid chỉ để lại một phần nghìn tín hiệu: 0,25 mũ 5. Đó là hiện tượng gradient biến mất. Các cách chữa bạn sẽ gặp, gồm ReLU, chọn trọng số ban đầu cẩn thận, chuẩn hoá và nối tắt, đều nhằm giữ các thừa số này quanh số 1.</p>\n<p>Trong một mô hình thật: khi mô hình sâu không chịu học, bạn in độ lớn gradient của từng tầng. Nếu nó tụt đều về phía các tầng đầu thì trông y như lời gọi thứ nhất ở đây.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whisper([(1, 0.5, 'sigmoid')] * 5) · Even at its steepest point the sigmoid keeps only a quarter per layer.",
+              "vi": "whisper([(1, 0.5, 'sigmoid')] * 5) · Ngay ở chỗ dốc nhất, mỗi tầng sigmoid cũng chỉ giữ lại một phần tư."
+            },
+            "goi": "whisper([(1, 0.5, 'sigmoid')] * 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0009765625, 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whisper([(1, 3.0, 'relu')] * 20) · ReLU passes the signal on without loss.",
+              "vi": "whisper([(1, 3.0, 'relu')] * 20) · ReLU chuyển tín hiệu đi mà không làm hao."
+            },
+            "goi": "whisper([(1, 3.0, 'relu')] * 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whisper([(2, 0.5, 'tanh'), (-4, 0.5, 'sigmoid'), (3, 7.0, 'relu')]) · Compute the slope first, then multiply, then look whether the signal is already lost.",
+              "vi": "whisper([(2, 0.5, 'tanh'), (-4, 0.5, 'sigmoid'), (3, 7.0, 'relu')]) · Bạn tính độ dốc trước, rồi nhân, rồi xem tín hiệu đã mất chưa."
+            },
+            "goi": "whisper([(2, 0.5, 'tanh'), (-4, 0.5, 'sigmoid'), (3, 7.0, 'relu')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-4.5, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whisper([(5, 2.0, 'relu'), (3, 0, 'relu'), (100, 1.0, 'relu')]) · One sleeping ReLU stops everything behind it.",
+              "vi": "whisper([(5, 2.0, 'relu'), (3, 0, 'relu'), (100, 1.0, 'relu')]) · Một ReLU đang ngủ là chặn hết phía sau."
+            },
+            "goi": "whisper([(5, 2.0, 'relu'), (3, 0, 'relu'), (100, 1.0, 'relu')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whisper([(0.004, 1.0, 'relu'), (1000, 1.0, 'relu')]) · The signal can recover, yet the first loss still counts.",
+              "vi": "whisper([(0.004, 1.0, 'relu'), (1000, 1.0, 'relu')]) · Tín hiệu có thể mạnh lại, nhưng lần mất đầu tiên vẫn tính."
+            },
+            "goi": "whisper([(0.004, 1.0, 'relu'), (1000, 1.0, 'relu')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The factors multiply. They do not add up.|||Các thừa số nhân với nhau, đừng cộng."
+        },
+        {
+          "loi": "The weight takes part in every layer too.|||Tầng nào cũng phải nhân cả trọng số."
+        },
+        {
+          "loi": "The slope of ReLU is 1 or 0, not the value itself.|||Độ dốc của ReLU là 1 hoặc 0, đừng lấy chính giá trị."
+        },
+        {
+          "loi": "Report the first loss, not the last one.|||Bạn báo lần mất đầu tiên, đừng báo lần cuối."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

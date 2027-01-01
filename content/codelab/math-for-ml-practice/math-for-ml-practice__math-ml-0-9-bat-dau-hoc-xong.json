@@ -1,0 +1,233 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-9-bat-dau-hoc-xong",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-9-bat-dau-hoc-xong"
+  },
+  "exercises": [
+    {
+      "title": "Change one number and guess again",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The quickest way to understand a formula is to change one number, guess the result, then run it. An ice rink tries this on its waiting time: <code>wait = people × minutes / counters</code>. People share the counters equally.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>base</code>, <code>wait(24, 3, 2) / base</code>, <code>wait(12, 3, 4) / base</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Muốn hiểu một công thức, bạn cứ đổi một con số, đoán trước kết quả rồi mới chạy. Sân trượt băng thử cách này với thời gian chờ: <code>wait = people × minutes / counters</code>, tức số người nhân số phút phục vụ mỗi người, chia cho số quầy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>base</code>, <code>wait(24, 3, 2) / base</code>, <code>wait(12, 3, 4) / base</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Only one input changes in each call. Is it above or below the division line?|||Mỗi lời gọi chỉ đổi một số. Số đó nằm ở phần nhân hay phần chia?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def wait(people, minutes, counters):\n    return people * minutes / counters\n\nbase = wait(12, 3, 2)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def wait(people, minutes, counters):\n    return people * minutes / counters\n\nbase = wait(12, 3, 2)\n\ndef predict():\n    return (18.0, 2.0, 0.5)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The base wait is 12 × 3 / 2 = 18 minutes. Doubling the people doubles it. Doubling the counters halves it. You learned how the formula moves without memorising it.</p>\n<p>Where this lives in a real model: the same habit works on a learning rate or a batch size. Change one of them, write your guess, then read the loss curve.</p>",
+      "solutionExplanationHtmlVi": "<p>Mức ban đầu là 12 × 3 / 2 = 18 phút. Số người gấp đôi thì phải chờ gấp đôi. Số quầy gấp đôi thì chỉ còn chờ một nửa. Bạn hiểu công thức chạy ra sao mà chưa cần học thuộc.</p>\n<p>Trong một mô hình thật: thói quen này dùng được với tốc độ học hay cỡ lô. Bạn đổi một thứ, ghi lại điều mình đoán rồi mới xem đường độ lệch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · base · Only one input changes in each call. Is it above or below the division line?",
+              "vi": "predict()[0] · base · Mỗi lời gọi chỉ đổi một số. Số đó nằm ở phần nhân hay phần chia?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "18.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · wait(24, 3, 2) / base · Only one input changes in each call. Is it above or below the division line?",
+              "vi": "predict()[1] · wait(24, 3, 2) / base · Mỗi lời gọi chỉ đổi một số. Số đó nằm ở phần nhân hay phần chia?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · wait(12, 3, 4) / base · Only one input changes in each call. Is it above or below the division line?",
+              "vi": "predict()[2] · wait(12, 3, 4) / base · Mỗi lời gọi chỉ đổi một số. Số đó nằm ở phần nhân hay phần chia?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(18.0, 2.0, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by the number of counters.|||Bạn phải chia cho số quầy."
+        },
+        {
+          "loi": "Twice as many counters means half the wait.|||Số quầy tăng gấp đôi thì thời gian chờ còn một nửa."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which change made the candle better?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A candle maker writes every test in a notebook: the settings and how many hours the candle burned. Some days she changed two things at once, and then nobody can say which one helped. She wants a list of the clean comparisons only.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>clean_changes(runs)</code> in <code>main.py</code>.</li>\n  <li><code>runs</code> is a list of <code>(settings, hours)</code>. <code>settings</code> is a dict and every run has the same keys. <code>hours</code> is an int.</li>\n  <li>Compare each run with the run just before it. Keep the pair only when exactly one setting changed.</li>\n  <li>Return a list of <code>(name, gain)</code> in the order of the runs. <code>name</code> is the setting that changed and <code>gain</code> is the new hours minus the old hours. Return <code>[]</code> when there is no such pair.</li>\n  <li>By hand: from wax 5, wick 2 (8 hours) to wax 6, wick 2 (11 hours), only wax changed, so you keep <code>('wax', 3)</code>.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import clean_changes; print(clean_changes([({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)]))\"</code>. You should see <code>[('wax', 3)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chị thợ làm nến ghi mỗi lần thử vào sổ: các mức pha và số giờ nến cháy. Có hôm chị đổi hai thứ cùng lúc nên chẳng ai biết thứ nào có ích. Chị muốn lọc ra những lần so sánh rõ ràng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>clean_changes(runs)</code> trong <code>main.py</code>.</li>\n  <li><code>runs</code> là danh sách các cặp <code>(settings, hours)</code>. <code>settings</code> là dict, lần thử nào cũng có cùng các khoá. <code>hours</code> là số nguyên.</li>\n  <li>Bạn so mỗi lần thử với lần ngay trước nó. Chỉ giữ lại khi có đúng một mức pha thay đổi.</li>\n  <li>Bạn trả về danh sách <code>(name, gain)</code> theo thứ tự các lần thử. <code>name</code> là tên mức pha đã đổi, <code>gain</code> là số giờ mới trừ số giờ cũ. Không có cặp nào thì trả <code>[]</code>.</li>\n  <li>Tính tay: từ wax 5, wick 2 (cháy 8 giờ) sang wax 6, wick 2 (cháy 11 giờ) thì chỉ có wax đổi, nên bạn giữ <code>('wax', 3)</code>.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import clean_changes; print(clean_changes([({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)]))\"</code>. Màn hình phải hiện <code>[('wax', 3)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "clean_changes([({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)])",
+          "output": "[('wax', 3)]",
+          "explanation": null
+        },
+        {
+          "input": "clean_changes([({'wax':5},8), ({'wax':5},9)])",
+          "output": "[]",
+          "explanation": null
+        },
+        {
+          "input": "clean_changes([({'a':1,'b':1},4), ({'a':1,'b':2},7), ({'a':1,'b':3},5)])",
+          "output": "[('b', 3), ('b', -2)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Collect the names of the settings that differ, then count them.|||Bạn gom tên các mức pha khác nhau rồi đếm xem có mấy tên.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def clean_changes(runs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def clean_changes(runs):\n    found = []\n    for (old, h0), (new, h1) in zip(runs, runs[1:]):\n        changed = [k for k in new if new[k] != old[k]]\n        if len(changed) == 1:\n            found.append((changed[0], h1 - h0))\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first step changed wax alone, so 3 extra hours belong to wax. The next step changed two settings and must be left out. One change at a time is slower, but each result means something.</p>\n<p>Where this lives in a real model: teams keep the same kind of log for training runs. Tools that track experiments compare two runs setting by setting, exactly like this loop.</p>",
+      "solutionExplanationHtmlVi": "<p>Bước đầu chỉ đổi wax nên 3 giờ tăng thêm là nhờ wax. Bước sau đổi hai thứ nên phải bỏ ra. Đổi từng thứ một thì chậm hơn, bù lại kết quả nào cũng nói lên được điều gì đó.</p>\n<p>Trong một mô hình thật: các đội cũng ghi sổ như vậy cho từng lượt huấn luyện. Công cụ theo dõi thí nghiệm so hai lượt theo từng mức chỉnh, đúng như vòng lặp này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "clean_changes([({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)]) · Two settings changed in the last step.",
+              "vi": "clean_changes([({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)]) · Ở bước cuối có hai mức pha đổi cùng lúc."
+            },
+            "goi": "clean_changes([({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[('wax', 3)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "clean_changes([({'wax':5},8), ({'wax':5},9)]) · Nothing changed between these two runs.",
+              "vi": "clean_changes([({'wax':5},8), ({'wax':5},9)]) · Giữa hai lần này không có mức pha nào đổi."
+            },
+            "goi": "clean_changes([({'wax':5},8), ({'wax':5},9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "clean_changes([({'a':1,'b':1},4), ({'a':1,'b':2},7), ({'a':1,'b':3},5)]) · Compare with the run just before, not with the first one.",
+              "vi": "clean_changes([({'a':1,'b':1},4), ({'a':1,'b':2},7), ({'a':1,'b':3},5)]) · So với lần ngay trước, đừng so với lần đầu tiên."
+            },
+            "goi": "clean_changes([({'a':1,'b':1},4), ({'a':1,'b':2},7), ({'a':1,'b':3},5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[('b', 3), ('b', -2)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "clean_changes([]) · An empty notebook has no pairs.",
+              "vi": "clean_changes([]) · Sổ trống thì chưa có cặp nào."
+            },
+            "goi": "clean_changes([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Two changes at once prove nothing about either one.|||Đổi hai thứ cùng lúc thì chưa kết luận được gì."
+        },
+        {
+          "loi": "The gain is new minus old.|||Mức tăng bằng số mới trừ số cũ."
+        },
+        {
+          "loi": "Compare neighbours, not every run with the first.|||Bạn so hai lần liền nhau, đừng so tất cả với lần đầu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-11-4-flops-bo-nho",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-11-4-flops-bo-nho"
+  },
+  "exercises": [
+    {
+      "title": "Two kinds of gigabyte",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A model has 2 billion weights, and each weight takes 4 bytes. How large is the file? It depends on who is counting. A shop says GB: 1 GB is 1,000,000,000 bytes. The computer often counts in GiB: 1 GiB is 2³⁰ = 1,073,741,824 bytes, a little more. The same file therefore looks smaller in GiB.</p>\n<p>Work is counted too. Multiplying a table of m rows and n columns by a list needs n multiplications and about n additions per row, so roughly 2 × m × n steps. Such a step is called a FLOP.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>size / 10**9</code>, <code>size / 2**30 &lt; 8</code>, <code>work</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một mô hình có 2 tỷ trọng số, mỗi trọng số tốn 4 byte. Tệp lớn bao nhiêu? Còn tuỳ ai đếm. Cửa hàng nói GB: 1 GB là 1.000.000.000 byte. Máy tính hay đếm bằng GiB: 1 GiB là 2³⁰ = 1.073.741.824 byte, nhiều hơn một chút. Vì vậy cùng một tệp mà tính bằng GiB thì trông nhỏ hơn.</p>\n<p>Công việc cũng đếm được. Nhân một bảng m hàng, n cột với một danh sách cần n phép nhân và khoảng n phép cộng cho mỗi hàng, tức chừng 2 × m × n bước. Mỗi bước như vậy gọi là một FLOP.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>size / 10**9</code>, <code>size / 2**30 &lt; 8</code>, <code>work</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "No calculator needed: 8 billion bytes, once divided by a billion, once by a bit more than a billion.|||Không cần máy tính: 8 tỷ byte, một lần chia cho một tỷ, một lần chia cho hơn một tỷ một chút.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "weights = 2 * 10**9\nsize = weights * 4\n\nrows, columns = 100, 50\nwork = 2 * rows * columns\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "weights = 2 * 10**9\nsize = weights * 4\n\nrows, columns = 100, 50\nwork = 2 * rows * columns\n\ndef predict():\n    return (8.0, True, 10000)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>8 GB are only about 7.45 GiB. If somebody tells you that a model \"needs 8\", always ask 8 of what. Almost 7 % depends on that.</p>\n<p>Where this lives in a real model: rule of thumb: billions of weights × bytes per weight = GB. Seven billion weights in a 2-byte format need 14 GB for the weights alone.</p>",
+      "solutionExplanationHtmlVi": "<p>8 GB chỉ khoảng 7,45 GiB. Nếu có ai nói mô hình \"cần 8\", bạn hãy hỏi 8 cái gì. Gần 7 % phụ thuộc vào câu trả lời.</p>\n<p>Trong một mô hình thật: quy tắc nhẩm: số tỷ trọng số × số byte mỗi trọng số = số GB. Bảy tỷ trọng số ở định dạng 2 byte cần 14 GB chỉ riêng cho trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · size / 10**9 · No calculator needed: 8 billion bytes, once divided by a billion, once by a bit more than a billion.",
+              "vi": "predict()[0] · size / 10**9 · Không cần máy tính: 8 tỷ byte, một lần chia cho một tỷ, một lần chia cho hơn một tỷ một chút."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · size / 2**30 < 8 · No calculator needed: 8 billion bytes, once divided by a billion, once by a bit more than a billion.",
+              "vi": "predict()[1] · size / 2**30 < 8 · Không cần máy tính: 8 tỷ byte, một lần chia cho một tỷ, một lần chia cho hơn một tỷ một chút."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · work · No calculator needed: 8 billion bytes, once divided by a billion, once by a bit more than a billion.",
+              "vi": "predict()[2] · work · Không cần máy tính: 8 tỷ byte, một lần chia cho một tỷ, một lần chia cho hơn một tỷ một chút."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "10000"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, True, 10000)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "2 billion weights × 4 bytes.|||2 tỷ trọng số × 4 byte."
+        },
+        {
+          "loi": "One GiB is larger than one GB, so fewer of them are needed.|||Một GiB lớn hơn một GB nên cần ít hơn."
+        },
+        {
+          "loi": "One multiplication and one addition per cell.|||Mỗi ô một phép nhân và một phép cộng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Wiring plan for a puppet theatre",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A puppet theatre has several floors. Every handle on one floor is connected with every handle on the next floor by a string, and every handle except those on the first floor also has a small spring. A fully connected network is built in the same way: a weight for each string, a bias for each spring.</p>\n<p>Before building it, you want to know how much there is to store and how much work one show takes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>wiring_plan(sizes, cards)</code> in <code>main.py</code>.</li>\n  <li><code>sizes</code> lists the number of handles per floor, at least two floors. [3, 2] means: 3 inputs, 2 outputs. <code>cards</code> is the number of examples that are processed.</li>\n  <li><code>numbers</code>: all strings plus all springs. Between floors of a and b handles there are a × b strings and b springs.</li>\n  <li><code>work</code>: 2 × cards × (a × b), added over all neighbouring floors. The springs are ignored here. <code>mib</code>: numbers × 4 bytes, divided by 2^20 = 1048576, as a float.</li>\n  <li>Return <code>(numbers, work, mib)</code>; the first two are ints. By hand: [3, 2] with 1 card: 6 strings + 2 springs = 8 numbers, work 2 × 1 × 6 = 12.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import wiring_plan; print(wiring_plan([3, 2], 1))\"</code>. You should see about <code>(8, 12, 0.0000305176)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp múa rối có nhiều tầng. Mỗi tay cầm ở một tầng nối dây với mọi tay cầm ở tầng kế tiếp, và mỗi tay cầm, trừ tầng đầu, còn có một lò xo nhỏ. Mạng kết nối đầy đủ cũng dựng y như vậy: mỗi sợi dây là một trọng số, mỗi lò xo là một bias.</p>\n<p>Trước khi dựng, bạn muốn biết phải cất giữ bao nhiêu thứ và mỗi buổi diễn tốn bao nhiêu công.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>wiring_plan(sizes, cards)</code> trong <code>main.py</code>.</li>\n  <li><code>sizes</code> ghi số tay cầm của mỗi tầng, có ít nhất hai tầng. [3, 2] nghĩa là 3 đầu vào, 2 đầu ra. <code>cards</code> là số ví dụ được xử lý.</li>\n  <li><code>numbers</code>: tổng số dây cộng tổng số lò xo. Giữa hai tầng có a và b tay cầm là a × b sợi dây và b lò xo.</li>\n  <li><code>work</code>: 2 × cards × (a × b), cộng qua mọi cặp tầng kề nhau. Ở đây bỏ qua lò xo. <code>mib</code>: numbers × 4 byte, chia cho 2^20 = 1048576, kiểu số thực.</li>\n  <li>Bạn trả <code>(numbers, work, mib)</code>; hai giá trị đầu là số nguyên. Tính tay: [3, 2] với 1 ví dụ: 6 dây + 2 lò xo = 8 con số, công 2 × 1 × 6 = 12.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import wiring_plan; print(wiring_plan([3, 2], 1))\"</code>. Màn hình phải hiện xấp xỉ <code>(8, 12, 0.0000305176)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "wiring_plan([3, 2], 1)",
+          "output": "≈ (8, 12, 0.0000305176)",
+          "explanation": null
+        },
+        {
+          "input": "wiring_plan([784, 128, 10], 32)",
+          "output": "≈ (101770, 6504448, 0.3882217407)",
+          "explanation": null
+        },
+        {
+          "input": "wiring_plan([1024, 1024], 1)",
+          "output": "(1049600, 2097152, 4.00390625)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Walk through the pairs of neighbouring floors: (784, 128), then (128, 10).|||Bạn đi qua các cặp tầng kề nhau: (784, 128), rồi (128, 10).",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def wiring_plan(sizes, cards):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def wiring_plan(sizes, cards):\n    pairs = list(zip(sizes, sizes[1:]))\n    numbers = sum(a * b + b for a, b in pairs)\n    work = sum(2 * cards * a * b for a, b in pairs)\n    return numbers, work, numbers * 4 / 2 ** 20\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Doubling the width of all floors makes four times as many strings, doubling the number of cards leaves the memory for the weights as it is. Memory and work are two different bills.</p>\n<p>Where this lives in a real model: during training you also store a slope for every weight and usually two more numbers for Adam, so training needs about four times this memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Tăng gấp đôi bề rộng mọi tầng thì số dây tăng gấp bốn, còn tăng gấp đôi số ví dụ thì bộ nhớ cho trọng số vẫn như cũ. Bộ nhớ và công việc là hai hoá đơn khác nhau.</p>\n<p>Trong một mô hình thật: khi huấn luyện, bạn còn lưu mỗi trọng số một độ dốc và thường thêm hai con số cho Adam, nên huấn luyện cần khoảng gấp bốn chỗ này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wiring_plan([3, 2], 1) · Walk through the pairs of neighbouring floors: (784, 128), then (128, 10).",
+              "vi": "wiring_plan([3, 2], 1) · Bạn đi qua các cặp tầng kề nhau: (784, 128), rồi (128, 10)."
+            },
+            "goi": "wiring_plan([3, 2], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(8, 12, 3.0517578125e-05)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wiring_plan([784, 128, 10], 32) · Walk through the pairs of neighbouring floors: (784, 128), then (128, 10).",
+              "vi": "wiring_plan([784, 128, 10], 32) · Bạn đi qua các cặp tầng kề nhau: (784, 128), rồi (128, 10)."
+            },
+            "goi": "wiring_plan([784, 128, 10], 32)",
+            "saiSo": 1e-8,
+            "mongDoi": "(101770, 6504448, 0.38822174072265625)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wiring_plan([1024, 1024], 1) · One layer of 1024 × 1024 already holds more than a million numbers.",
+              "vi": "wiring_plan([1024, 1024], 1) · Một tầng 1024 × 1024 đã chứa hơn một triệu con số."
+            },
+            "goi": "wiring_plan([1024, 1024], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1049600, 2097152, 4.00390625)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wiring_plan([5, 5, 5, 1], 10) · Walk through the pairs of neighbouring floors: (784, 128), then (128, 10).",
+              "vi": "wiring_plan([5, 5, 5, 1], 10) · Bạn đi qua các cặp tầng kề nhau: (784, 128), rồi (128, 10)."
+            },
+            "goi": "wiring_plan([5, 5, 5, 1], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(66, 1100, 0.00025177001953125)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Each handle on the next floor has a spring.|||Mỗi tay cầm ở tầng kế tiếp có một lò xo."
+        },
+        {
+          "loi": "The springs belong to the later floor.|||Lò xo thuộc về tầng phía sau."
+        },
+        {
+          "loi": "More cards mean more work, but not more numbers.|||Nhiều ví dụ hơn thì tốn công hơn, nhưng không thêm con số nào."
+        },
+        {
+          "loi": "Only neighbouring floors are connected.|||Chỉ các tầng kề nhau mới nối với nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Many guests, one long table",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A chat model remembers a conversation by keeping notes on every word piece (token). In every layer, every note-taking head writes two lists per token, a key and a value, with <code>width</code> numbers each. This collection is called the KV cache.</p>\n<p>Several guests chat at once, some briefly, some at length. A simple program gives everybody a table as long as the longest conversation needs. A clever one gives everybody just his own length. How much space does the simple one waste?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>chat_memory(lengths, layers, heads, width, size)</code> in <code>main.py</code>.</li>\n  <li><code>lengths</code> is a non-empty list with the number of tokens per guest, each at least 1. <code>layers</code>, <code>heads</code>, <code>width</code> and <code>size</code> (bytes per number) are whole numbers of 1 or more.</li>\n  <li>One token needs 2 × layers × heads × width × size bytes.</li>\n  <li><code>clever</code>: the bytes for the sum of all lengths. <code>simple</code>: the bytes for (number of guests) × (longest length). Both divided by 2^30 = 1073741824, so in GiB.</li>\n  <li>Return <code>(clever, simple, waste)</code> as floats, with waste = 1 - clever / simple. By hand: the lengths [1, 3] need 4 tokens, but the simple program reserves 2 × 3 = 6. The waste is 1/3.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import chat_memory; print(chat_memory([8192], 32, 8, 128, 2))\"</code>. You should see <code>(1.0, 1.0, 0.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình trò chuyện nhớ cuộc nói chuyện bằng cách ghi chú cho từng mẩu từ (token). Ở mỗi tầng, mỗi head ghi hai danh sách cho một token, một key và một value, mỗi danh sách gồm <code>width</code> con số. Toàn bộ số ghi chú này gọi là KV cache.</p>\n<p>Nhiều khách cùng trò chuyện, người nói ngắn, người nói dài. Chương trình đơn giản cấp cho mọi người chiếc bàn dài bằng cuộc trò chuyện dài nhất. Chương trình khéo thì cấp đúng độ dài của từng người. Bản đơn giản phí bao nhiêu chỗ?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>chat_memory(lengths, layers, heads, width, size)</code> trong <code>main.py</code>.</li>\n  <li><code>lengths</code> là danh sách không rỗng ghi số token của mỗi khách, mỗi số ít nhất là 1. <code>layers</code>, <code>heads</code>, <code>width</code> và <code>size</code> (số byte mỗi con số) là số nguyên từ 1 trở lên.</li>\n  <li>Một token cần 2 × layers × heads × width × size byte.</li>\n  <li><code>clever</code>: số byte cho tổng mọi độ dài. <code>simple</code>: số byte cho (số khách) × (độ dài lớn nhất). Cả hai chia cho 2^30 = 1073741824, tức tính bằng GiB.</li>\n  <li>Bạn trả <code>(clever, simple, waste)</code> dạng số thực, với waste = 1 - clever / simple. Tính tay: lengths [1, 3] cần 4 token, nhưng bản đơn giản giữ chỗ 2 × 3 = 6. Phần phí là 1/3.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import chat_memory; print(chat_memory([8192], 32, 8, 128, 2))\"</code>. Màn hình phải hiện <code>(1.0, 1.0, 0.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "chat_memory([8192], 32, 8, 128, 2)",
+          "output": "(1.0, 1.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "chat_memory([4096, 1024, 3072], 32, 8, 128, 2)",
+          "output": "≈ (1.0, 1.5, 0.3333333333)",
+          "explanation": null
+        },
+        {
+          "input": "chat_memory([100, 100], 12, 12, 64, 2)",
+          "output": "≈ (0.0068664551, 0.0068664551, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the bytes for a single token first. For the first test it is 2 × 32 × 8 × 128 × 2 = 131072.|||Bạn tính số byte cho một token trước. Ở ca đầu là 2 × 32 × 8 × 128 × 2 = 131072.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def chat_memory(lengths, layers, heads, width, size):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def chat_memory(lengths, layers, heads, width, size):\n    per_token = 2 * layers * heads * width * size\n    clever = sum(lengths) * per_token / 2 ** 30\n    simple = len(lengths) * max(lengths) * per_token / 2 ** 30\n    return clever, simple, 1 - clever / simple\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The cache grows with every word and with every guest, while the weights are shared by all. In a busy service the notes can take more space than the model itself.</p>\n<p>Where this lives in a real model: servers such as vLLM store the cache in small pages to avoid this waste. Fewer key-value heads (grouped-query attention) are another way to shrink it.</p>",
+      "solutionExplanationHtmlVi": "<p>Bộ nhớ này tăng theo từng từ và từng vị khách, còn trọng số thì dùng chung. Ở một dịch vụ đông người, phần ghi chú có thể chiếm nhiều chỗ hơn chính mô hình.</p>\n<p>Trong một mô hình thật: máy chủ như vLLM lưu cache theo từng trang nhỏ để tránh lãng phí này. Giảm số head key-value (grouped-query attention) là một cách khác để thu nhỏ nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "chat_memory([8192], 32, 8, 128, 2) · One long chat fills a whole GiB, in addition to the weights.",
+              "vi": "chat_memory([8192], 32, 8, 128, 2) · Một cuộc trò chuyện dài chiếm trọn một GiB, chưa kể trọng số."
+            },
+            "goi": "chat_memory([8192], 32, 8, 128, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 1.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "chat_memory([4096, 1024, 3072], 32, 8, 128, 2) · Compute the bytes for a single token first. For the first test it is 2 × 32 × 8 × 128 × 2 = 131072.",
+              "vi": "chat_memory([4096, 1024, 3072], 32, 8, 128, 2) · Bạn tính số byte cho một token trước. Ở ca đầu là 2 × 32 × 8 × 128 × 2 = 131072."
+            },
+            "goi": "chat_memory([4096, 1024, 3072], 32, 8, 128, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 1.5, 0.33333333333333337)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "chat_memory([100, 100], 12, 12, 64, 2) · Compute the bytes for a single token first. For the first test it is 2 × 32 × 8 × 128 × 2 = 131072.",
+              "vi": "chat_memory([100, 100], 12, 12, 64, 2) · Bạn tính số byte cho một token trước. Ở ca đầu là 2 × 32 × 8 × 128 × 2 = 131072."
+            },
+            "goi": "chat_memory([100, 100], 12, 12, 64, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.006866455078125, 0.006866455078125, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "chat_memory([10, 1000], 24, 16, 64, 1) · One talkative guest makes all tables long.",
+              "vi": "chat_memory([10, 1000], 24, 16, 64, 1) · Một vị khách nói nhiều làm bàn nào cũng dài."
+            },
+            "goi": "chat_memory([10, 1000], 24, 16, 64, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.046234130859375, 0.091552734375, 0.495)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "There are two lists: key and value.|||Có hai danh sách: key và value."
+        },
+        {
+          "loi": "The simple program gives everybody the longest table.|||Bản đơn giản cấp cho mọi người chiếc bàn dài nhất."
+        },
+        {
+          "loi": "Divide by 2^30 for GiB.|||Bạn chia cho 2^30 để ra GiB."
+        },
+        {
+          "loi": "The waste is the unused share of the reserved space.|||Phần phí là tỷ lệ chỗ không dùng trong số chỗ đã giữ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A translator for the mountain rescue",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A mountain rescue team wants a translation model on an old laptop without internet. The weights can be stored with 16, 8 or 4 bits. More bits mean finer weights, but more memory. Choose the finest version that fits, and tell the team what to expect. This exercise puts the chapter together: bytes, GiB, FLOPs and quantisation.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>choose_version(weights, cache, memory, versions, speed, low, high)</code> in <code>main.py</code>.</li>\n  <li><code>weights</code> is the number of weights, <code>cache</code> the bytes for the notes of the chat, <code>memory</code> the memory of the laptop in GiB (1 GiB = 2^30 bytes). <code>versions</code> is a list of pairs <code>(name, bits)</code> in any order, all bits different.</li>\n  <li>A version needs weights × bits / 8 + cache bytes. It fits when this is at most the memory. Among those that fit, take the one with the most bits. If none fits, return <code>None</code>.</li>\n  <li><code>speed</code> is the number of FLOPs per second. One new word costs 2 × weights FLOPs. All weights lie between <code>low</code> and <code>high</code>; with b bits the step between two storable values is (high - low) / (2^b - 1).</li>\n  <li>Return <code>(name, gib, words_per_second, step)</code>: the name and three floats, <code>gib</code> with the cache included. By hand: 2^30 weights with 8 bits and no cache need exactly 1 GiB, so they still fit into memory = 1.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import choose_version; print(choose_version(7000000000, 1073741824, 8, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1))\"</code>. You should see about <code>('int8', 7.5192580223, 100.0, 0.0078431373)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội cứu hộ núi muốn có mô hình dịch trên chiếc máy tính xách tay cũ không nối mạng. Trọng số có thể lưu bằng 16, 8 hoặc 4 bit. Nhiều bit hơn thì trọng số mịn hơn, nhưng tốn bộ nhớ hơn. Bạn chọn bản mịn nhất còn vừa máy và cho đội biết nên mong đợi gì. Đề này ghép cả chương lại: byte, GiB, FLOP và lượng tử hoá.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>choose_version(weights, cache, memory, versions, speed, low, high)</code> trong <code>main.py</code>.</li>\n  <li><code>weights</code> là số trọng số, <code>cache</code> là số byte cho phần ghi chú, <code>memory</code> là bộ nhớ của máy tính bằng GiB (1 GiB = 2^30 byte). <code>versions</code> là danh sách cặp <code>(name, bits)</code> theo thứ tự bất kỳ, số bit khác nhau hết.</li>\n  <li>Một bản cần weights × bits / 8 + cache byte. Nó vừa khi số này không vượt quá bộ nhớ. Trong các bản vừa, bạn lấy bản nhiều bit nhất. Nếu không bản nào vừa thì trả <code>None</code>.</li>\n  <li><code>speed</code> là số FLOP mỗi giây. Mỗi từ mới tốn 2 × weights FLOP. Mọi trọng số nằm giữa <code>low</code> và <code>high</code>; với b bit, bước giữa hai giá trị lưu được là (high - low) / (2^b - 1).</li>\n  <li>Bạn trả <code>(name, gib, words_per_second, step)</code>: tên và ba số thực, <code>gib</code> tính cả cache. Tính tay: 2^30 trọng số với 8 bit và không có cache cần đúng 1 GiB, nên vẫn vừa khi memory = 1.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import choose_version; print(choose_version(7000000000, 1073741824, 8, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1))\"</code>. Màn hình phải hiện xấp xỉ <code>('int8', 7.5192580223, 100.0, 0.0078431373)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "choose_version(7000000000, 1073741824, 8, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1)",
+          "output": "≈ ('int8', 7.5192580223, 100.0, 0.0078431373)",
+          "explanation": null
+        },
+        {
+          "input": "choose_version(7000000000, 1073741824, 4, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1)",
+          "output": "None",
+          "explanation": null
+        },
+        {
+          "input": "choose_version(3000000000, 0, 3, [('int4', 4), ('int8', 8), ('float16', 16)], 60000000000, -0.5, 1)",
+          "output": "≈ ('int8', 2.7939677238, 10.0, 0.0058823529)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write one line that computes the bytes of a version, and use it for the check and for gib.|||Bạn viết một dòng tính số byte của một bản, rồi dùng nó cho cả phép kiểm lẫn gib.",
+        "The number of bits changes the memory and the step, but not the count of FLOPs.|||Số bit làm đổi bộ nhớ và bước, nhưng không làm đổi số FLOP."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def choose_version(weights, cache, memory, versions, speed, low, high):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def choose_version(weights, cache, memory, versions, speed, low, high):\n    fitting = [(bits, name) for name, bits in versions if weights * bits / 8 + cache <= memory * 2 ** 30]\n    if not fitting:\n        return None\n    bits, name = max(fitting)\n    gib = (weights * bits / 8 + cache) / 2 ** 30\n    return name, gib, speed / (2 * weights), (high - low) / (2 ** bits - 1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>You now know three facts before downloading a single file: does it fit, how fast can it be at best, how coarse are the weights. The real speed is usually lower, because the memory cannot deliver the weights quickly enough.</p>\n<p>Where this lives in a real model: this is the calculation behind every table \"which model runs on which graphics card\". Do it yourself, and the advertising loses much of its magic.</p>",
+      "solutionExplanationHtmlVi": "<p>Giờ bạn biết ba điều trước khi tải bất cứ tệp nào: có vừa máy không, nhanh nhất được cỡ nào, trọng số thô tới đâu. Tốc độ thật thường thấp hơn, vì bộ nhớ không đưa trọng số ra kịp.</p>\n<p>Trong một mô hình thật: đây là phép tính đằng sau mọi bảng \"mô hình nào chạy được trên card nào\". Tự tính một lần, lời quảng cáo sẽ bớt huyền bí hẳn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose_version(7000000000, 1073741824, 8, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1) · Write one line that computes the bytes of a version, and use it for the check and for gib.",
+              "vi": "choose_version(7000000000, 1073741824, 8, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1) · Bạn viết một dòng tính số byte của một bản, rồi dùng nó cho cả phép kiểm lẫn gib."
+            },
+            "goi": "choose_version(7000000000, 1073741824, 8, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('int8', 7.51925802230835, 100.0, 0.00784313725490196)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose_version(7000000000, 1073741824, 4, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1) · Even with 4 bits the model needs 3.26 GiB plus 1 GiB for the notes.",
+              "vi": "choose_version(7000000000, 1073741824, 4, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1) · Ngay cả với 4 bit, mô hình cần 3,26 GiB cộng 1 GiB cho phần ghi chú."
+            },
+            "goi": "choose_version(7000000000, 1073741824, 4, [('float16', 16), ('int8', 8), ('int4', 4)], 1400000000000, -1, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose_version(3000000000, 0, 3, [('int4', 4), ('int8', 8), ('float16', 16)], 60000000000, -0.5, 1) · The versions may come in any order.",
+              "vi": "choose_version(3000000000, 0, 3, [('int4', 4), ('int8', 8), ('float16', 16)], 60000000000, -0.5, 1) · Các bản có thể đến theo thứ tự bất kỳ."
+            },
+            "goi": "choose_version(3000000000, 0, 3, [('int4', 4), ('int8', 8), ('float16', 16)], 60000000000, -0.5, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('int8', 2.7939677238464355, 10.0, 0.0058823529411764705)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose_version(1073741824, 0, 1, [('float16', 16), ('int8', 8), ('int4', 4)], 21474836480, 0, 2.55) · Exactly full still fits.",
+              "vi": "choose_version(1073741824, 0, 1, [('float16', 16), ('int8', 8), ('int4', 4)], 21474836480, 0, 2.55) · Đầy khít vẫn là vừa."
+            },
+            "goi": "choose_version(1073741824, 0, 1, [('float16', 16), ('int8', 8), ('int4', 4)], 21474836480, 0, 2.55)",
+            "saiSo": 1e-8,
+            "mongDoi": "('int8', 1.0, 10.0, 0.009999999999999998)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose_version(7000000000, 2147483648, 8, [('int8', 8), ('int4', 4)], 1400000000000, 0, 1.5) · The notes push the 8-bit version out.",
+              "vi": "choose_version(7000000000, 2147483648, 8, [('int8', 8), ('int4', 4)], 1400000000000, 0, 1.5) · Phần ghi chú đẩy bản 8 bit ra ngoài."
+            },
+            "goi": "choose_version(7000000000, 2147483648, 8, [('int8', 8), ('int4', 4)], 1400000000000, 0, 1.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "('int4', 5.259629011154175, 100.0, 0.1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Do not forget the cache when you check the space.|||Bạn đừng quên cache khi xét chỗ trống."
+        },
+        {
+          "loi": "Take the most bits that fit, not the fewest.|||Bạn lấy bản nhiều bit nhất còn vừa, đừng lấy ít nhất."
+        },
+        {
+          "loi": "The memory is given in GiB, so multiply by 2^30.|||Bộ nhớ tính bằng GiB nên phải nhân với 2^30."
+        },
+        {
+          "loi": "b bits give 2^b values, not b values.|||b bit cho 2^b giá trị, không phải b giá trị."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

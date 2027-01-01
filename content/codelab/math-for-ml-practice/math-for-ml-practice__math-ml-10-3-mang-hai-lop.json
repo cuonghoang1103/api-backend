@@ -1,0 +1,366 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-10-3-mang-hai-lop",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-10-3-mang-hai-lop"
+  },
+  "exercises": [
+    {
+      "title": "Three stagehands and one curtain",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Three stagehands decide together how far the curtain opens. Each one works out a number. If it is negative, he stays silent and reports 0. This is ReLU. The director adds up the reports, each multiplied by her trust in that person.</p>\n<p>The curtain opened too far by 2 (<code>error = 2</code>). Whose number should be corrected, and how much? The blame of a stagehand is error × trust, but somebody who stayed silent gets 0: changing his number a little would still give the report 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>reports</code>, <code>sum(r * t for r, t in zip(reports, trust))</code>, <code>blame</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ba người kéo màn cùng quyết định màn mở rộng bao nhiêu. Mỗi người tính ra một con số. Nếu số đó âm, người ấy im lặng và báo 0. Đó là ReLU. Đạo diễn cộng các báo cáo lại, mỗi báo cáo nhân với mức tin tưởng dành cho người đó.</p>\n<p>Màn mở quá tay 2 đơn vị (<code>error = 2</code>). Phải sửa con số của ai, sửa bao nhiêu? Phần trách nhiệm của một người là error × mức tin tưởng, nhưng ai đã im lặng thì nhận 0: con số của người đó có đổi chút ít thì báo cáo vẫn là 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>reports</code>, <code>sum(r * t for r, t in zip(reports, trust))</code>, <code>blame</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Finish the forward way (numbers, reports, sum) before you think about the blame.|||Bạn đi hết chiều xuôi (con số, báo cáo, tổng) rồi mới nghĩ tới trách nhiệm.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "numbers = [3, -1, 2]\ntrust = [1, 5, -2]\nerror = 2\n\nreports = [max(n, 0) for n in numbers]\nblame = [error * t if n > 0 else 0 for n, t in zip(numbers, trust)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "numbers = [3, -1, 2]\ntrust = [1, 5, -2]\nerror = 2\n\nreports = [max(n, 0) for n in numbers]\nblame = [error * t if n > 0 else 0 for n, t in zip(numbers, trust)]\n\ndef predict():\n    return ([3, 0, 2], -1, [2, 0, -4])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The third stagehand gets a negative blame: the director trusts him with -2, so a larger number from him closes the curtain. To open less, his number should even grow. The signs do all the work.</p>\n<p>Where this lives in a real model: the test <code>n &gt; 0</code> is the gate of ReLU in the backward pass. Forgetting it is a classic mistake, because the training still runs, only worse.</p>",
+      "solutionExplanationHtmlVi": "<p>Người thứ ba nhận trách nhiệm âm: đạo diễn đặt cho anh mức tin -2, nên anh nói số lớn hơn thì màn khép lại. Muốn mở ít đi thì số của anh còn phải tăng. Dấu cộng trừ lo hết mọi việc.</p>\n<p>Trong một mô hình thật: phép thử <code>n &gt; 0</code> là chiếc cổng của ReLU ở lượt ngược. Quên nó là lỗi kinh điển, vì huấn luyện vẫn chạy, chỉ là kém đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · reports · Finish the forward way (numbers, reports, sum) before you think about the blame.",
+              "vi": "predict()[0] · reports · Bạn đi hết chiều xuôi (con số, báo cáo, tổng) rồi mới nghĩ tới trách nhiệm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[3, 0, 2]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(r * t for r, t in zip(reports, trust)) · Finish the forward way (numbers, reports, sum) before you think about the blame.",
+              "vi": "predict()[1] · sum(r * t for r, t in zip(reports, trust)) · Bạn đi hết chiều xuôi (con số, báo cáo, tổng) rồi mới nghĩ tới trách nhiệm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · blame · Finish the forward way (numbers, reports, sum) before you think about the blame.",
+              "vi": "predict()[2] · blame · Bạn đi hết chiều xuôi (con số, báo cáo, tổng) rồi mới nghĩ tới trách nhiệm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[2, 0, -4]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([3, 0, 2], -1, [2, 0, -4])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only the negative number becomes 0.|||Chỉ số âm mới thành 0."
+        },
+        {
+          "loi": "3 × 1 + 0 × 5 + 2 × (-2)."
+        },
+        {
+          "loi": "The second one was silent, so his trust of 5 does not matter.|||Người thứ hai im lặng nên mức tin tưởng 5 không có tác dụng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Reading damaged postcodes, the way forward",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A sorting machine decides whether a smudged sign is the letter A (label 1) or not (label 0). It is a network with one hidden layer.</p>\n<p>X holds one row per card. The hidden workers first compute <code>Z = X @ W + b</code>: one column of W per worker, plus his own offset in b. Then every negative report is replaced by 0: <code>H = max(Z, 0)</code>, called ReLU. At last the reports are added up with the weights v: <code>s = H @ v + c</code>.</p>\n<p>The raw score s is turned into a loss with the safe formula <code>log(1 + e^s) - y × s</code>. numpy computes the first part without overflow: <code>np.logaddexp(0, s)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>read_forward(X, y, W, b, v, c)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> (cards × inputs) and <code>W</code> (inputs × workers) are nested lists. <code>y</code> has one label per card, <code>b</code> and <code>v</code> one number per worker, <code>c</code> is a number.</li>\n  <li>Return <code>(scores, loss)</code>: the list of raw scores s, one float per card, and the average loss over all cards, a float.</li>\n  <li>By hand: X = [[1, 2]], W = [[1, -1], [1, 0]], b = [0, 0], v = [1, 2], c = -3. Z = [1 + 2, -1 + 0] = [3, -1], H = [3, 0], s = 3 × 1 + 0 × 2 - 3 = 0. For y = 1 the loss is log(2) - 0 ≈ 0.6931.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import read_forward; print(read_forward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3))\"</code>. You should see about <code>([0.0], 0.6931471806)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy phân thư phải quyết định một ký tự bị nhoè có phải chữ A không (nhãn 1) hay không phải (nhãn 0). Đó là một mạng có một tầng ẩn.</p>\n<p>X chứa mỗi tấm thẻ một hàng. Các nút ẩn trước hết tính <code>Z = X @ W + b</code>: mỗi nút ứng với một cột của W, cộng thêm phần riêng của nó trong b. Sau đó mọi báo cáo âm bị thay bằng 0: <code>H = max(Z, 0)</code>, gọi là ReLU. Cuối cùng cộng các báo cáo lại theo trọng số v: <code>s = H @ v + c</code>.</p>\n<p>Điểm thô s được đổi thành mất mát bằng công thức an toàn <code>log(1 + e^s) - y × s</code>. numpy tính phần đầu mà không bị tràn số: <code>np.logaddexp(0, s)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>read_forward(X, y, W, b, v, c)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> (thẻ × đầu vào) và <code>W</code> (đầu vào × nút ẩn) là danh sách lồng nhau. <code>y</code> có mỗi thẻ một nhãn, <code>b</code> và <code>v</code> có mỗi nút ẩn một số, <code>c</code> là một số.</li>\n  <li>Bạn trả <code>(scores, loss)</code>: danh sách điểm thô s, mỗi thẻ một số thực, và mất mát trung bình trên mọi thẻ, kiểu số thực.</li>\n  <li>Tính tay: X = [[1, 2]], W = [[1, -1], [1, 0]], b = [0, 0], v = [1, 2], c = -3. Z = [1 + 2, -1 + 0] = [3, -1], H = [3, 0], s = 3 × 1 + 0 × 2 - 3 = 0. Với y = 1, mất mát là log(2) - 0 ≈ 0,6931.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import read_forward; print(read_forward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3))\"</code>. Màn hình phải hiện xấp xỉ <code>([0.0], 0.6931471806)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_forward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3)",
+          "output": "≈ ([0.0], 0.6931471806)",
+          "explanation": null
+        },
+        {
+          "input": "read_forward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0)",
+          "output": "≈ ([1.0, 0.5], 0.6436693358)",
+          "explanation": null
+        },
+        {
+          "input": "read_forward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5)",
+          "output": "≈ ([1.0, -1.5, -0.5], 0.4962506499)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print Z and H for the example. Z must be [[3, -1]] and H must be [[3, 0]].|||Bạn in Z và H của ví dụ. Z phải là [[3, -1]] còn H phải là [[3, 0]].",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_forward(X, y, W, b, v, c):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_forward(X, y, W, b, v, c):\n    import numpy as np\n    X, W = np.array(X, dtype=float), np.array(W, dtype=float)\n    y, b, v = (np.array(a, dtype=float) for a in (y, b, v))\n    H = np.maximum(X @ W + b, 0)\n    s = H @ v + c\n    loss = np.mean(np.logaddexp(0, s) - y * s)\n    return s.tolist(), float(loss)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Without ReLU the two layers would melt into a single one, because a weighted sum of weighted sums is again a weighted sum. The bend allows a worker to matter for some cards and to stay silent for others.</p>\n<p>Where this lives in a real model: when the model is used, only the scores are computed. The loss needs the true label, which nobody has at that moment.</p>",
+      "solutionExplanationHtmlVi": "<p>Không có ReLU thì hai tầng chập lại thành một, vì tổng có trọng số của các tổng có trọng số vẫn chỉ là tổng có trọng số. Chỗ gãy cho phép một nút có tiếng nói ở thẻ này và im lặng ở thẻ khác.</p>\n<p>Trong một mô hình thật: lúc mô hình được đem dùng, người ta chỉ tính điểm. Mất mát cần nhãn đúng, mà lúc đó chưa ai có.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_forward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3) · Print Z and H for the example. Z must be [[3, -1]] and H must be [[3, 0]].",
+              "vi": "read_forward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3) · Bạn in Z và H của ví dụ. Z phải là [[3, -1]] còn H phải là [[3, 0]]."
+            },
+            "goi": "read_forward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0], 0.6931471805599453)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_forward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0) · Print Z and H for the example. Z must be [[3, -1]] and H must be [[3, 0]].",
+              "vi": "read_forward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0) · Bạn in Z và H của ví dụ. Z phải là [[3, -1]] còn H phải là [[3, 0]]."
+            },
+            "goi": "read_forward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0, 0.5], 0.6436693358491647)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_forward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5) · Print Z and H for the example. Z must be [[3, -1]] and H must be [[3, 0]].",
+              "vi": "read_forward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5) · Bạn in Z và H của ví dụ. Z phải là [[3, -1]] còn H phải là [[3, 0]]."
+            },
+            "goi": "read_forward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0, -1.5, -0.5], 0.496250649893694)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_forward([[1000, 0], [0, 1000]], [0, 1], [[1], [-1]], [0], [1], 0) · A score of 1000 must not end in infinity.",
+              "vi": "read_forward([[1000, 0], [0, 1000]], [0, 1], [[1], [-1]], [0], [1], 0) · Điểm 1000 không được dẫn tới vô cực."
+            },
+            "goi": "read_forward([[1000, 0], [0, 1000]], [0, 1], [[1], [-1]], [0], [1], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1000.0, 0.0], 500.34657359027995)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_forward([[1]], [1], [[1]], [-1000], [1], -800) · The worker stays silent, only c is left.",
+              "vi": "read_forward([[1]], [1], [[1]], [-1000], [1], -800) · Nút ẩn im lặng nên chỉ còn lại c."
+            },
+            "goi": "read_forward([[1]], [1], [[1]], [-1000], [1], -800)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-800.0], 800.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Replace negative reports by 0.|||Bạn thay báo cáo âm bằng 0."
+        },
+        {
+          "loi": "ReLU works on Z, after b was added.|||ReLU áp lên Z, sau khi đã cộng b."
+        },
+        {
+          "loi": "The label takes part in the loss.|||Nhãn phải góp mặt trong mất mát."
+        },
+        {
+          "loi": "Average over the cards.|||Bạn lấy trung bình qua các thẻ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Reading damaged postcodes, the way back",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Now the sorting machine should learn. You need the slope of the average loss for every number in W, b, v and c.</p>\n<p>X holds one row per card. The hidden workers first compute <code>Z = X @ W + b</code>: one column of W per worker, plus his own offset in b. Then every negative report is replaced by 0: <code>H = max(Z, 0)</code>, called ReLU. At last the reports are added up with the weights v: <code>s = H @ v + c</code>.</p>\n<p>Walk back in small steps, n is the number of cards:</p>\n<p>1. p = 1 / (1 + e^(-s)) is the chance per card, and <code>d = (p - y) / n</code> is its mistake, already divided for the average.</p>\n<p>2. Slope of v: <code>H.T @ d</code>. Slope of c: the sum of d.</p>\n<p>3. Blame of every worker on every card: <code>D[i][k] = d[i] × v[k]</code>, but 0 where Z[i][k] is not above 0.</p>\n<p>4. Slope of W: <code>X.T @ D</code>. Slope of b: the sum of each column of D.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>read_backward(X, y, W, b, v, c)</code> in <code>main.py</code>.</li>\n  <li>The arguments are the same as in the exercise before: <code>X</code> (cards × inputs), <code>y</code>, <code>W</code> (inputs × workers), <code>b</code>, <code>v</code>, <code>c</code>. All scores stay between -30 and 30.</li>\n  <li>Return <code>(slope_W, slope_b, slope_v, slope_c)</code>: a nested list with the shape of W, two lists and one number, everything as floats.</li>\n  <li>By hand with the card of the last exercise: Z = [3, -1], H = [3, 0], s = 0, p = 0.5, y = 1, so d = -0.5. Slope of v: [-1.5, 0]. D = [-0.5 × 1, 0]. Slope of W: [[-0.5, 0], [-1, 0]].</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import read_backward; print(read_backward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3))\"</code>. You should see <code>([[-0.5, 0.0], [-1.0, 0.0]], [-0.5, 0.0], [-1.5, 0.0], -0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giờ máy phân thư phải học. Bạn cần độ dốc của mất mát trung bình theo từng con số trong W, b, v và c.</p>\n<p>X chứa mỗi tấm thẻ một hàng. Các nút ẩn trước hết tính <code>Z = X @ W + b</code>: mỗi nút ứng với một cột của W, cộng thêm phần riêng của nó trong b. Sau đó mọi báo cáo âm bị thay bằng 0: <code>H = max(Z, 0)</code>, gọi là ReLU. Cuối cùng cộng các báo cáo lại theo trọng số v: <code>s = H @ v + c</code>.</p>\n<p>Bạn đi ngược từng bước nhỏ, n là số thẻ:</p>\n<p>1. p = 1 / (1 + e^(-s)) là khả năng của mỗi thẻ, và <code>d = (p - y) / n</code> là phần sai của nó, đã chia sẵn để lấy trung bình.</p>\n<p>2. Độ dốc của v: <code>H.T @ d</code>. Độ dốc của c: tổng của d.</p>\n<p>3. Trách nhiệm của từng nút ở từng thẻ: <code>D[i][k] = d[i] × v[k]</code>, nhưng bằng 0 ở chỗ Z[i][k] không lớn hơn 0.</p>\n<p>4. Độ dốc của W: <code>X.T @ D</code>. Độ dốc của b: tổng mỗi cột của D.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>read_backward(X, y, W, b, v, c)</code> trong <code>main.py</code>.</li>\n  <li>Các tham số giống đề trước: <code>X</code> (thẻ × đầu vào), <code>y</code>, <code>W</code> (đầu vào × nút ẩn), <code>b</code>, <code>v</code>, <code>c</code>. Mọi điểm nằm trong khoảng -30 tới 30.</li>\n  <li>Bạn trả <code>(slope_W, slope_b, slope_v, slope_c)</code>: một danh sách lồng nhau cùng shape với W, hai danh sách và một con số, tất cả là số thực.</li>\n  <li>Tính tay với tấm thẻ của đề trước: Z = [3, -1], H = [3, 0], s = 0, p = 0,5, y = 1, nên d = -0,5. Độ dốc của v: [-1,5; 0]. D = [-0,5 × 1; 0]. Độ dốc của W: [[-0,5; 0], [-1; 0]].</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import read_backward; print(read_backward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3))\"</code>. Màn hình phải hiện <code>([[-0.5, 0.0], [-1.0, 0.0]], [-0.5, 0.0], [-1.5, 0.0], -0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_backward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3)",
+          "output": "([[-0.5, 0.0], [-1.0, 0.0]], [-0.5, 0.0], [-1.5, 0.0], -0.5)",
+          "explanation": null
+        },
+        {
+          "input": "read_backward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0)",
+          "output": "≈ ([[-0.1344707107, 0.0], [0.3112296656, -0.3112296656]], [0.1767589549, -0.3112296656], [0.4879886205, 0.4668444984], 0.1767589549)",
+          "explanation": null
+        },
+        {
+          "input": "read_backward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5)",
+          "output": "≈ ([[-0.3585885618, -0.0608085079], [-0.1792942809, 0.0250609199]], [-0.1792942809, 0.1466779358], [-0.0224117851, -0.0858694279], -0.2363250763)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the shapes after every step: D has one row per card and one column per worker, like Z.|||Bạn kiểm shape sau mỗi bước: D có mỗi thẻ một hàng và mỗi nút ẩn một cột, giống Z.",
+        "Nudge a single number of W by 0.0001 up and down with your forward function. The change of the loss divided by 0.0002 must match the slope.|||Bạn nhích một số trong W lên và xuống 0,0001 bằng hàm chiều xuôi đã viết. Mức thay đổi của mất mát chia cho 0,0002 phải khớp độ dốc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_backward(X, y, W, b, v, c):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_backward(X, y, W, b, v, c):\n    import numpy as np\n    X, W = np.array(X, dtype=float), np.array(W, dtype=float)\n    y, b, v = (np.array(a, dtype=float) for a in (y, b, v))\n    Z = X @ W + b\n    H = np.maximum(Z, 0)\n    s = H @ v + c\n    d = (1 / (1 + np.exp(-s)) - y) / len(y)\n    D = np.outer(d, v) * (Z > 0)\n    return (X.T @ D).tolist(), D.sum(axis=0).tolist(), (H.T @ d).tolist(), float(d.sum())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every slope is a product of two things: what came in, and how much blame flowed back. That is true for each layer of each network, and this is why the backward pass costs about as much as the forward pass.</p>\n<p>Where this lives in a real model: <code>loss.backward()</code> fills the field <code>.grad</code> of every weight with exactly these numbers. Then the optimiser takes a step.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ dốc nào cũng là tích của hai thứ: cái gì đã đi vào, và bao nhiêu trách nhiệm chảy ngược về. Điều này đúng cho từng tầng của mọi mạng, vì vậy lượt ngược chỉ tốn cỡ bằng lượt xuôi.</p>\n<p>Trong một mô hình thật: <code>loss.backward()</code> ghi đúng những con số này vào trường <code>.grad</code> của từng trọng số. Sau đó bộ tối ưu mới bước một bước.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_backward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3) · Check the shapes after every step: D has one row per card and one column per worker, like Z.",
+              "vi": "read_backward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3) · Bạn kiểm shape sau mỗi bước: D có mỗi thẻ một hàng và mỗi nút ẩn một cột, giống Z."
+            },
+            "goi": "read_backward([[1, 2]], [1], [[1, -1], [1, 0]], [0, 0], [1, 2], -3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[-0.5, 0.0], [-1.0, 0.0]], [-0.5, 0.0], [-1.5, 0.0], -0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_backward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0) · Check the shapes after every step: D has one row per card and one column per worker, like Z.",
+              "vi": "read_backward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0) · Bạn kiểm shape sau mỗi bước: D có mỗi thẻ một hàng và mỗi nút ẩn một cột, giống Z."
+            },
+            "goi": "read_backward([[1, 0], [0, 1]], [1, 0], [[1, -1], [2, 1]], [0, 0.5], [1, -1], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[-0.13447071068499755, 0.0], [0.3112296656009273, -0.3112296656009273]], [0.17675895491592974, -0.3112296656009273], [0.48798862051685704, 0.466844498401391], 0.17675895491592974)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_backward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5) · Each worker is silent on some of the three cards.",
+              "vi": "read_backward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5) · Mỗi nút ẩn im lặng ở vài thẻ trong ba thẻ."
+            },
+            "goi": "read_backward([[2, 1], [1, 3], [0, 1]], [1, 0, 1], [[0.5, -1], [-1, 1]], [0.25, 0], [2, -1], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[-0.35858856182666016, -0.060808507935452116], [-0.17929428091333008, 0.025060919927595182]], [-0.17929428091333008, 0.14667793579849941], [-0.02241178511416626, -0.0858694278630473], -0.23632507625516447)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A silent worker gets no blame.|||Nút im lặng không nhận trách nhiệm."
+        },
+        {
+          "loi": "The average is already in d: divide by n once.|||Trung bình đã nằm sẵn trong d: chỉ chia cho n một lần."
+        },
+        {
+          "loi": "The slope of v uses the reports H, not Z.|||Độ dốc của v dùng báo cáo H, không dùng Z."
+        },
+        {
+          "loi": "The mistake is p - y. Forgetting the sigmoid gives s - y.|||Phần sai là p - y. Quên sigmoid thì thành s - y."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-6-4-backprop-tay",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-6-4-backprop-tay"
+  },
+  "exercises": [
+    {
+      "title": "Two helpers decide about a drawbridge",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Two helpers watch a drawbridge. Each one mixes the two measurements <code>x</code> in his own way and calls out a number, but never a negative one: that is a ReLU, <code>max(0, z)</code>. The bridge keeper weighs both calls with <code>v</code> and gets the answer <code>out</code>.</p>\n<p>The answer should have been <code>y</code>. How much blame, written δ (\"delta\"), goes back to each helper? It is error × his weight in v × slope of his ReLU. The slope is 1 if he called out something and 0 if he stayed silent.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>(z, h)</code>, <code>(out, error)</code>, <code>delta</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai người giúp việc trông một cây cầu kéo. Mỗi người trộn hai số đo <code>x</code> theo cách riêng rồi hô một con số, nhưng không bao giờ hô số âm: đó là ReLU, <code>max(0, z)</code>. Người giữ cầu cân hai tiếng hô bằng <code>v</code> rồi ra đáp số <code>out</code>.</p>\n<p>Đáp số đáng lẽ phải là <code>y</code>. Mỗi người giúp việc nhận về bao nhiêu phần lỗi, viết là δ (đọc là \"đen-ta\")? Nó bằng sai lệch × trọng số của người đó trong v × độ dốc ReLU của người đó. Độ dốc là 1 nếu người ấy có hô, là 0 nếu im lặng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>(z, h)</code>, <code>(out, error)</code>, <code>delta</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Go down line by line and write the numbers beside the code.|||Bạn đi từng dòng xuống và ghi các con số cạnh dòng mã.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "x = [1, 2]\nW = [[1, 1],\n     [-1, 0]]\nv = [2, 5]\ny = 4\n\nz = [row[0]*x[0] + row[1]*x[1] for row in W]\nh = [max(0, k) for k in z]\nout = v[0]*h[0] + v[1]*h[1]\nerror = out - y\ndelta = [error * v[i] * (1 if z[i] > 0 else 0) for i in range(2)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "x = [1, 2]\nW = [[1, 1],\n     [-1, 0]]\nv = [2, 5]\ny = 4\n\nz = [row[0]*x[0] + row[1]*x[1] for row in W]\nh = [max(0, k) for k in z]\nout = v[0]*h[0] + v[1]*h[1]\nerror = out - y\ndelta = [error * v[i] * (1 if z[i] > 0 else 0) for i in range(2)]\n\ndef predict():\n    return (([3, -1], [3, 0]), (6, 2), [4, 0])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Helper 1 called out 3 and shares the blame: 2 × 2 × 1 = 4. Helper 2 was silent, so changing him a little changes nothing, and his δ is 0.</p>\n<p>Where this lives in a real model: these ten lines are a complete network with one hidden layer. Bigger networks have more helpers and more rows of them, the rule for δ stays the same.</p>",
+      "solutionExplanationHtmlVi": "<p>Người thứ nhất hô số 3 nên có phần lỗi: 2 × 2 × 1 = 4. Người thứ hai im lặng, nên chỉnh anh ta một chút cũng chẳng đổi gì, và δ của anh ta bằng 0.</p>\n<p>Trong một mô hình thật: mười dòng này là một mạng hoàn chỉnh có một tầng ẩn. Mạng lớn hơn có nhiều người giúp việc hơn và nhiều hàng người hơn, còn luật tính δ thì vẫn vậy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (z, h) · Go down line by line and write the numbers beside the code.",
+              "vi": "predict()[0] · (z, h) · Bạn đi từng dòng xuống và ghi các con số cạnh dòng mã."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "([3, -1], [3, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (out, error) · Go down line by line and write the numbers beside the code.",
+              "vi": "predict()[1] · (out, error) · Bạn đi từng dòng xuống và ghi các con số cạnh dòng mã."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · delta · Go down line by line and write the numbers beside the code.",
+              "vi": "predict()[2] · delta · Bạn đi từng dòng xuống và ghi các con số cạnh dòng mã."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[4, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(([3, -1], [3, 0]), (6, 2), [4, 0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "ReLU turns -1 into 0 and leaves 3 alone.|||ReLU biến -1 thành 0 và giữ nguyên số 3."
+        },
+        {
+          "loi": "2 × 3 + 5 × 0 = 6, and 6 - 4 = 2.|||2 × 3 + 5 × 0 = 6, và 6 - 4 = 2."
+        },
+        {
+          "loi": "The silent helper gets no blame, although his weight 5 is large.|||Người im lặng không nhận lỗi nào, dù trọng số 5 của anh ta lớn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Pulling the strings of a puppet",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A puppet has some strings (the inputs <code>x</code>), a few joints inside, and one hand whose height you control. Forward: every joint i computes <code>z[i] = W[i]·x + b[i]</code> and passes on <code>h[i] = max(0, z[i])</code>; the hand stands at <code>out = v·h</code>. The dot between two lists means: multiply matching numbers and add. The hand should be at height y.</p>\n<p>Backward: error <code>e = out - y</code>; the blame of joint i is <code>δ[i] = e·v[i]</code> when z[i] &gt; 0, else 0. Then every slope is \"blame × what came in\".</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>puppet_slopes(x, W, b, v, y)</code> in <code>main.py</code>.</li>\n  <li><code>x</code> is a list of d numbers. <code>W</code> has m rows with d numbers, <code>b</code> and <code>v</code> have m numbers, <code>y</code> is a number. The data in the tests are ints.</li>\n  <li>loss = e² / 2 (a float).</li>\n  <li>dW[i][j] = δ[i]·x[j], db[i] = δ[i], dv[i] = e·h[i].</li>\n  <li>Return <code>(loss, dW, db, dv)</code>; dW as a list of m rows, db and dv as lists.</li>\n  <li>By hand: x = [1, 2], W = [[1, 1]], b = [0], v = [2], y = 4: h = 3, out = 6, e = 2, loss 2.0, δ = 4, dW = [[4, 8]], db = [4], dv = [6].</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import puppet_slopes; print(puppet_slopes([1, 2], [[1, 1]], [0], [2], 4))\"</code>. You should see <code>(2.0, [[4, 8]], [4], [6])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con rối có vài sợi dây (đầu vào <code>x</code>), vài khớp bên trong, và một bàn tay mà bạn điều khiển độ cao. Đi xuôi: khớp i tính <code>z[i] = W[i]·x + b[i]</code> rồi chuyển đi <code>h[i] = max(0, z[i])</code>; bàn tay nằm ở <code>out = v·h</code>. Dấu chấm giữa hai danh sách nghĩa là: nhân các số cùng vị trí rồi cộng. Bàn tay đáng lẽ phải ở độ cao y.</p>\n<p>Đi ngược: sai lệch <code>e = out - y</code>; phần lỗi của khớp i là <code>δ[i] = e·v[i]</code> khi z[i] &gt; 0, ngược lại là 0. Sau đó độ dốc nào cũng là \"phần lỗi × thứ đã đi vào\".</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>puppet_slopes(x, W, b, v, y)</code> trong <code>main.py</code>.</li>\n  <li><code>x</code> là danh sách d con số. <code>W</code> có m hàng, mỗi hàng d số, <code>b</code> và <code>v</code> có m số, <code>y</code> là một số. Dữ liệu trong bộ chấm là số nguyên.</li>\n  <li>loss = e² / 2 (số thực).</li>\n  <li>dW[i][j] = δ[i]·x[j], db[i] = δ[i], dv[i] = e·h[i].</li>\n  <li>Bạn trả <code>(loss, dW, db, dv)</code>; dW là danh sách m hàng, db và dv là danh sách.</li>\n  <li>Tính tay: x = [1, 2], W = [[1, 1]], b = [0], v = [2], y = 4: h = 3, out = 6, e = 2, loss bằng 2.0, δ = 4, dW = [[4, 8]], db = [4], dv = [6].</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import puppet_slopes; print(puppet_slopes([1, 2], [[1, 1]], [0], [2], 4))\"</code>. Màn hình phải hiện <code>(2.0, [[4, 8]], [4], [6])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "puppet_slopes([1, 2], [[1, 1]], [0], [2], 4)",
+          "output": "(2.0, [[4, 8]], [4], [6])",
+          "explanation": null
+        },
+        {
+          "input": "puppet_slopes([1, 2], [[1, 1], [-1, 0]], [0, 0], [2, 5], 4)",
+          "output": "(2.0, [[4, 8], [0, 0]], [4, 0], [6, 0])",
+          "explanation": null
+        },
+        {
+          "input": "puppet_slopes([3, 0, 1], [[1, 5, -1], [0, 1, 2]], [1, 1], [2, -1], 7)",
+          "output": "(8.0, [[-24, 0, -8], [12, 0, 4]], [-8, 4], [-12, -12])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print z, h, out, e and δ and compare with the worked example before you build dW.|||Bạn in z, h, out, e và δ rồi so với ví dụ tính tay, sau đó mới dựng dW.",
+        "dW must have exactly the shape of W. Check that first.|||dW phải có đúng shape của W. Bạn kiểm điều đó trước tiên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def puppet_slopes(x, W, b, v, y):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def puppet_slopes(x, W, b, v, y):\n    def dot(p, q):\n        return sum(s * t for s, t in zip(p, q))\n    z = [dot(row, x) + shift for row, shift in zip(W, b)]\n    h = [max(0, k) for k in z]\n    e = dot(v, h) - y\n    delta = [e * v[i] if z[i] > 0 else 0 for i in range(len(z))]\n    dW = [[d * s for s in x] for d in delta]\n    dv = [e * k for k in h]\n    return e * e / 2, dW, delta, dv\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The table dW is made of two lists only: blame per joint times input per string. This is the outer product δ·xᵀ. If a slope looks doubtful, measure it with the central difference from lesson 5.2.</p>\n<p>Where this lives in a real model: nn.Linear in PyTorch does precisely this in its backward pass, with a whole batch of examples at once. x and z are kept from the forward pass, that is why training needs more memory than using the model.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng dW chỉ được làm từ hai danh sách: lỗi của từng khớp nhân với đầu vào của từng sợi dây. Đó là tích ngoài δ·xᵀ. Thấy độ dốc nào đáng ngờ thì bạn đo lại bằng sai phân trung tâm ở bài 5.2.</p>\n<p>Trong một mô hình thật: nn.Linear trong PyTorch làm đúng như vậy ở lượt đi ngược, với cả một lô ví dụ cùng lúc. x và z được giữ lại từ lượt đi xuôi, vì thế huấn luyện tốn bộ nhớ hơn lúc dùng mô hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puppet_slopes([1, 2], [[1, 1]], [0], [2], 4) · Print z, h, out, e and δ and compare with the worked example before you build dW.",
+              "vi": "puppet_slopes([1, 2], [[1, 1]], [0], [2], 4) · Bạn in z, h, out, e và δ rồi so với ví dụ tính tay, sau đó mới dựng dW."
+            },
+            "goi": "puppet_slopes([1, 2], [[1, 1]], [0], [2], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, [[4, 8]], [4], [6])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puppet_slopes([1, 2], [[1, 1], [-1, 0]], [0, 0], [2, 5], 4) · Joint 1 is silent, so all its slopes are 0.",
+              "vi": "puppet_slopes([1, 2], [[1, 1], [-1, 0]], [0, 0], [2, 5], 4) · Khớp 1 im lặng nên mọi độ dốc của nó bằng 0."
+            },
+            "goi": "puppet_slopes([1, 2], [[1, 1], [-1, 0]], [0, 0], [2, 5], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, [[4, 8], [0, 0]], [4, 0], [6, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puppet_slopes([3, 0, 1], [[1, 5, -1], [0, 1, 2]], [1, 1], [2, -1], 7) · A string that is 0 leaves its column at 0.",
+              "vi": "puppet_slopes([3, 0, 1], [[1, 5, -1], [0, 1, 2]], [1, 1], [2, -1], 7) · Sợi dây bằng 0 thì cả cột của nó bằng 0."
+            },
+            "goi": "puppet_slopes([3, 0, 1], [[1, 5, -1], [0, 1, 2]], [1, 1], [2, -1], 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, [[-24, 0, -8], [12, 0, 4]], [-8, 4], [-12, -12])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puppet_slopes([2], [[3]], [-1], [4], 20) · A perfect hand needs no correction.",
+              "vi": "puppet_slopes([2], [[3]], [-1], [4], 20) · Tay đã đúng chỗ thì không cần chỉnh gì."
+            },
+            "goi": "puppet_slopes([2], [[3]], [-1], [4], 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, [[0]], [0], [0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A silent joint gets no blame.|||Khớp im lặng không nhận lỗi."
+        },
+        {
+          "loi": "The slope of W uses the input x, not the output h.|||Độ dốc của W dùng đầu vào x, đừng dùng đầu ra h."
+        },
+        {
+          "loi": "The error is out - y. Turning it around flips every slope.|||Sai lệch là out - y. Lấy ngược lại thì mọi độ dốc đổi dấu."
+        },
+        {
+          "loi": "The blame must pass through v.|||Phần lỗi phải đi qua v."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Museum guards who never wake up",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Each hidden neuron is like a museum guard: for every visitor it computes <code>z</code> and reacts only if z &gt; 0. A guard who reacts to nobody in the whole batch is called dead: his slopes are 0 for every visitor, so training never changes him.</p>\n<p>A step that was too large often pushes the shift b far below 0, and whole rows of guards fall asleep. You write the inspection, with one matrix multiplication for all visitors and all guards.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>sleeping_guards(X, W, b)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> has one row per visitor and d columns. <code>W</code> has one row per guard and d columns. <code>b</code> has one number per guard. All are nested lists or lists of numbers.</li>\n  <li>z for visitor n and guard i is Σ over j of X[n][j]·W[i][j], plus b[i]. The guard reacts when z &gt; 0.</li>\n  <li>Return <code>(dead, share)</code>. <code>dead</code> is the list of guard numbers (from 0, ints) that react to no visitor. <code>share</code> is a list with the fraction of visitors each guard reacts to, as floats.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import sleeping_guards; print(sleeping_guards([[1, 2], [3, -1], [0, 1], [-2, 0]], [[1, 0], [0, 1], [1, 1]], [0, 0, -9]))\"</code>. You should see <code>([2], [0.5, 0.5, 0.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi nơ-ron ẩn giống một người gác bảo tàng: với từng khách, nó tính <code>z</code> và chỉ phản ứng khi z &gt; 0. Người gác không phản ứng với ai trong cả lô thì gọi là nơ-ron chết: độ dốc của nó bằng 0 với mọi khách nên huấn luyện không bao giờ chỉnh được nó.</p>\n<p>Một bước quá lớn thường đẩy phần cộng thêm b xuống rất thấp, và cả dãy người gác cùng ngủ. Bạn viết phần kiểm tra, chỉ dùng một phép nhân ma trận cho mọi khách và mọi người gác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>sleeping_guards(X, W, b)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> có mỗi khách một hàng và d cột. <code>W</code> có mỗi người gác một hàng và d cột. <code>b</code> có mỗi người gác một con số. Tất cả là danh sách số hoặc danh sách lồng nhau.</li>\n  <li>z của khách n với người gác i là Σ theo j của X[n][j]·W[i][j], cộng b[i]. Người gác phản ứng khi z &gt; 0.</li>\n  <li>Bạn trả <code>(dead, share)</code>. <code>dead</code> là danh sách số thứ tự người gác (đếm từ 0, số nguyên) không phản ứng với khách nào. <code>share</code> là danh sách phần khách mà từng người gác phản ứng, kiểu số thực.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import sleeping_guards; print(sleeping_guards([[1, 2], [3, -1], [0, 1], [-2, 0]], [[1, 0], [0, 1], [1, 1]], [0, 0, -9]))\"</code>. Màn hình phải hiện <code>([2], [0.5, 0.5, 0.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "sleeping_guards([[1, 2], [3, -1], [0, 1], [-2, 0]], [[1, 0], [0, 1], [1, 1]], [0, 0, -9])",
+          "output": "([2], [0.5, 0.5, 0.0])",
+          "explanation": null
+        },
+        {
+          "input": "sleeping_guards([[1, 1], [2, 2]], [[1, 0], [0, -1]], [0, 0])",
+          "output": "([1], [1.0, 0.0])",
+          "explanation": null
+        },
+        {
+          "input": "sleeping_guards([[0, 0], [1, 0]], [[1, 0], [-1, 0]], [0, 0])",
+          "output": "([1], [0.5, 0.0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the shapes: X is visitors × d, W is guards × d. Which one must be flipped?|||Bạn viết shape ra: X là khách × d, W là người gác × d. Phải lật cái nào?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sleeping_guards(X, W, b):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sleeping_guards(X, W, b):\n    import numpy as np\n    X, W, b = np.array(X, dtype=float), np.array(W, dtype=float), np.array(b, dtype=float)\n    awake = X @ W.T + b > 0\n    share = awake.mean(axis=0)\n    return np.flatnonzero(share == 0).tolist(), share.tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>X @ W.T has one row per visitor and one column per guard, the shift is added to every row. A dead neuron is not a wrong neuron. It just gets no message any more, because every blame is multiplied by the slope 0.</p>\n<p>Where this lives in a real model: dashboards for training often show this share per layer. A lower learning rate, better starting weights or a leaky ReLU keep the number of dead neurons small.</p>",
+      "solutionExplanationHtmlVi": "<p>X @ W.T có mỗi khách một hàng, mỗi người gác một cột, phần cộng thêm được cộng vào từng hàng. Nơ-ron chết không hẳn là nơ-ron sai. Nó chỉ không nhận được tin gì nữa, vì phần lỗi nào cũng bị nhân với độ dốc 0.</p>\n<p>Trong một mô hình thật: bảng theo dõi huấn luyện thường hiện tỷ lệ này cho từng tầng. Tốc độ học thấp hơn, trọng số ban đầu tốt hơn hoặc leaky ReLU giúp số nơ-ron chết ít đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sleeping_guards([[1, 2], [3, -1], [0, 1], [-2, 0]], [[1, 0], [0, 1], [1, 1]], [0, 0, -9]) · Guard 2 has a shift of -9 and sleeps through everything.",
+              "vi": "sleeping_guards([[1, 2], [3, -1], [0, 1], [-2, 0]], [[1, 0], [0, 1], [1, 1]], [0, 0, -9]) · Người gác 2 có phần cộng thêm -9 nên ngủ suốt."
+            },
+            "goi": "sleeping_guards([[1, 2], [3, -1], [0, 1], [-2, 0]], [[1, 0], [0, 1], [1, 1]], [0, 0, -9])",
+            "saiSo": 1e-8,
+            "mongDoi": "([2], [0.5, 0.5, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sleeping_guards([[1, 1], [2, 2]], [[1, 0], [0, -1]], [0, 0]) · Write the shapes: X is visitors × d, W is guards × d. Which one must be flipped?",
+              "vi": "sleeping_guards([[1, 1], [2, 2]], [[1, 0], [0, -1]], [0, 0]) · Bạn viết shape ra: X là khách × d, W là người gác × d. Phải lật cái nào?"
+            },
+            "goi": "sleeping_guards([[1, 1], [2, 2]], [[1, 0], [0, -1]], [0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1], [1.0, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sleeping_guards([[0, 0], [1, 0]], [[1, 0], [-1, 0]], [0, 0]) · z = 0 is not a reaction.",
+              "vi": "sleeping_guards([[0, 0], [1, 0]], [[1, 0], [-1, 0]], [0, 0]) · z = 0 thì chưa phải là phản ứng."
+            },
+            "goi": "sleeping_guards([[0, 0], [1, 0]], [[1, 0], [-1, 0]], [0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1], [0.5, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sleeping_guards([[1, 3]], [[1, -2], [2, 0], [0, 1]], [0, -1, 2]) · Write the shapes: X is visitors × d, W is guards × d. Which one must be flipped?",
+              "vi": "sleeping_guards([[1, 3]], [[1, -2], [2, 0], [0, 1]], [0, -1, 2]) · Bạn viết shape ra: X là khách × d, W là người gác × d. Phải lật cái nào?"
+            },
+            "goi": "sleeping_guards([[1, 3]], [[1, -2], [2, 0], [0, 1]], [0, -1, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0], [0.0, 1.0, 1.0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Add the shift b before you look at the sign.|||Bạn cộng b rồi mới xét dấu."
+        },
+        {
+          "loi": "z = 0 does not count as a reaction.|||z = 0 thì chưa tính là phản ứng."
+        },
+        {
+          "loi": "A guard is dead if he sleeps for all visitors, not just for one.|||Người gác là chết khi ngủ với mọi khách, đừng tính khi chỉ ngủ với một khách."
+        },
+        {
+          "loi": "Average over the visitors, one number per guard.|||Bạn lấy trung bình theo khách, mỗi người gác một con số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The robot archer corrects its aim",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A robot archer has one inner unit with a ReLU. From distance x it computes <code>z = w·x + b</code>, <code>h = max(0, z)</code> and the bow angle <code>out = v·h</code>. The right angle would be y. You build one full training step: forward, backward, correct, and check whether it helped.</p>\n<p>There is one classic trap. All corrections must use the old numbers. If you change v first and then compute the blame for w with the new v, you walk in a direction nobody calculated.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>archer_step(p, x, y, rate)</code> in <code>main.py</code>.</li>\n  <li><code>p</code> is a dict with the numbers <code>'w'</code>, <code>'b'</code>, <code>'v'</code>. <code>x</code>, <code>y</code> and <code>rate</code> (the learning rate) are numbers. Leave <code>p</code> unchanged.</li>\n  <li>The loss of a set of numbers is (out - y)² / 2.</li>\n  <li>With e = out - y and δ = e·v when z &gt; 0, else 0: the slopes are dw = δ·x, db = δ, dv = e·h. New number = old number - rate · slope, for w, b and v together, all from the old numbers.</li>\n  <li>Return <code>(new, before, after)</code>: a dict with the new <code>'w'</code>, <code>'b'</code>, <code>'v'</code>, and the loss with the old and with the new numbers. All values are floats.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import archer_step; print(archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.125)[0])\"</code>. You should see <code>{'w': 2.0, 'b': 0.5, 'v': 2.5}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Robot bắn cung có một nơ-ron bên trong dùng ReLU. Từ khoảng cách x, nó tính <code>z = w·x + b</code>, <code>h = max(0, z)</code> và góc cung <code>out = v·h</code>. Góc đúng phải là y. Bạn dựng trọn một bước huấn luyện: đi xuôi, đi ngược, chỉnh, rồi kiểm xem có khá hơn không.</p>\n<p>Có một cái bẫy kinh điển. Mọi chỗ chỉnh phải dùng các con số cũ. Nếu bạn sửa v trước rồi mới tính phần lỗi của w bằng v mới, thì bạn đang đi theo một hướng mà không ai tính ra cả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>archer_step(p, x, y, rate)</code> trong <code>main.py</code>.</li>\n  <li><code>p</code> là dict chứa các số <code>'w'</code>, <code>'b'</code>, <code>'v'</code>. <code>x</code>, <code>y</code> và <code>rate</code> (tốc độ học) là các con số. Bạn đừng sửa <code>p</code>.</li>\n  <li>Mất mát của một bộ số là (out - y)² / 2.</li>\n  <li>Với e = out - y và δ = e·v khi z &gt; 0, ngược lại là 0: các độ dốc là dw = δ·x, db = δ, dv = e·h. Số mới = số cũ - rate · độ dốc, chỉnh w, b và v cùng lúc, tất cả tính từ số cũ.</li>\n  <li>Bạn trả <code>(new, before, after)</code>: dict chứa <code>'w'</code>, <code>'b'</code>, <code>'v'</code> mới, rồi mất mát ứng với bộ số cũ và với bộ số mới. Mọi giá trị là số thực.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import archer_step; print(archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.125)[0])\"</code>. Màn hình phải hiện <code>{'w': 2.0, 'b': 0.5, 'v': 2.5}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.125)",
+          "output": "({'w': 2.0, 'b': 0.5, 'v': 2.5}, 2.0, 13.78125)",
+          "explanation": null
+        },
+        {
+          "input": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.03125)",
+          "output": "({'w': 1.25, 'b': 0.125, 'v': 2.125}, 2.0, 0.0889892578125)",
+          "explanation": null
+        },
+        {
+          "input": "archer_step({'w': -1, 'b': 0, 'v': 2}, 3, 6, 0.5)",
+          "output": "({'w': -1.0, 'b': 0.0, 'v': 2.0}, 18.0, 18.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write a small forward function. You need it twice, for the old and for the new numbers.|||Bạn viết một hàm đi xuôi nhỏ. Bạn cần nó hai lần, cho bộ số cũ và bộ số mới.",
+        "Do the first call on paper: out = 4, e = -2, δ = -4.|||Bạn làm lời gọi đầu trên giấy: out = 4, e = -2, δ = -4."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def archer_step(p, x, y, rate):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def archer_step(p, x, y, rate):\n    def forward(q):\n        z = q['w'] * x + q['b']\n        h = max(0, z)\n        return z, h, q['v'] * h\n    def loss(q):\n        return float((forward(q)[2] - y)**2 / 2)\n    z, h, out = forward(p)\n    e = out - y\n    delta = e * p['v'] if z > 0 else 0\n    slopes = {'w': delta * x, 'b': delta, 'v': e * h}\n    new = {name: float(p[name] - rate * slopes[name]) for name in ('w', 'b', 'v')}\n    return new, loss(p), loss(new)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The slopes promise less loss only for small steps. With rate 0.125 the archer shoots far over the target, with 0.03125 the loss falls from 2 to about 0.1. Repeating this step over many examples is training, nothing else is hidden behind the word.</p>\n<p>Where this lives in a real model: optimizer.step() corrects all weights at once after backward() has finished, exactly for the reason of this trap. Watching the loss before and after is the first thing to do when training behaves strangely.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ dốc chỉ hứa giảm mất mát với bước nhỏ. Với tốc độ 0,125 robot bắn vọt quá đích, với 0,03125 thì mất mát giảm từ 2 còn khoảng 0,1. Lặp bước này trên nhiều ví dụ chính là huấn luyện, sau chữ đó không giấu thêm gì nữa.</p>\n<p>Trong một mô hình thật: optimizer.step() chỉnh mọi trọng số cùng lúc sau khi backward() đã xong, chính vì cái bẫy này. Nhìn mất mát trước và sau là việc đầu tiên nên làm khi huấn luyện có gì lạ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.125) · All new numbers are right, yet the loss rises: this rate is too large.",
+              "vi": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.125) · Các số mới đều đúng, vậy mà mất mát tăng: tốc độ học này quá lớn."
+            },
+            "goi": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.125)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'w': 2.0, 'b': 0.5, 'v': 2.5}, 2.0, 13.78125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.03125) · The same start with a smaller rate gets close to the target.",
+              "vi": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.03125) · Cùng xuất phát đó, tốc độ nhỏ hơn thì tới gần đích."
+            },
+            "goi": "archer_step({'w': 1, 'b': 0, 'v': 2}, 2, 6, 0.03125)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'w': 1.25, 'b': 0.125, 'v': 2.125}, 2.0, 0.0889892578125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "archer_step({'w': -1, 'b': 0, 'v': 2}, 3, 6, 0.5) · z is negative, so nothing can be learned from this example.",
+              "vi": "archer_step({'w': -1, 'b': 0, 'v': 2}, 3, 6, 0.5) · z âm nên ví dụ này không dạy được gì."
+            },
+            "goi": "archer_step({'w': -1, 'b': 0, 'v': 2}, 3, 6, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'w': -1.0, 'b': 0.0, 'v': 2.0}, 18.0, 18.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "archer_step({'w': 1, 'b': 1, 'v': 1}, 1, 2, 0.25) · Write a small forward function. You need it twice, for the old and for the new numbers.",
+              "vi": "archer_step({'w': 1, 'b': 1, 'v': 1}, 1, 2, 0.25) · Bạn viết một hàm đi xuôi nhỏ. Bạn cần nó hai lần, cho bộ số cũ và bộ số mới."
+            },
+            "goi": "archer_step({'w': 1, 'b': 1, 'v': 1}, 1, 2, 0.25)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'w': 1.0, 'b': 1.0, 'v': 1.0}, 0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "(lambda p: (archer_step(p, 2, 6, 0.125)[0], p))({'w': 1, 'b': 0, 'v': 2}) · The second part is your dict p after the call. It must stay the same.",
+              "vi": "(lambda p: (archer_step(p, 2, 6, 0.125)[0], p))({'w': 1, 'b': 0, 'v': 2}) · Phần thứ hai là dict p của bạn sau lời gọi. Nó phải còn nguyên."
+            },
+            "goi": "(lambda p: (archer_step(p, 2, 6, 0.125)[0], p))({'w': 1, 'b': 0, 'v': 2})",
+            "saiSo": 1e-8,
+            "mongDoi": "({'w': 2.0, 'b': 0.5, 'v': 2.5}, {'w': 1, 'b': 0, 'v': 2})"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compute every slope from the old numbers first, then correct.|||Bạn tính mọi độ dốc từ số cũ trước rồi mới chỉnh."
+        },
+        {
+          "loi": "Go against the slope: subtract.|||Bạn đi ngược độ dốc, tức là trừ."
+        },
+        {
+          "loi": "Do not write into p. The caller still needs it.|||Bạn đừng ghi vào p. Người gọi vẫn còn cần nó."
+        },
+        {
+          "loi": "A silent unit gets no blame.|||Nơ-ron im lặng không nhận lỗi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

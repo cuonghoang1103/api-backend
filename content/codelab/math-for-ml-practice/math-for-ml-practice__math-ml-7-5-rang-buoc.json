@@ -1,0 +1,387 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-7-5-rang-buoc",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-7-5-rang-buoc"
+  },
+  "exercises": [
+    {
+      "title": "A goat on a rope",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A goat is tied to a post at (0, 0) with a rope of 2 metres. The best cabbage grows at (3, 4), which is √(9 + 16) = 5 metres away. The goat walks straight towards it until the rope is tight. So it stands at the cabbage position times 2/5.</p>\n<p>In mathematics this is called a projection onto a disc: shrink the point by the factor <code>limit / distance</code>, but only when it is outside. The factor is never larger than 1.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>factor(6, 8, 5)</code>, <code>tied(6, 8, 5)</code>, <code>tied(1.5, 2, 5)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con dê bị buộc vào cọc ở (0, 0) bằng sợi dây 2 mét. Cây bắp cải ngon nhất mọc ở (3, 4), cách cọc √(9 + 16) = 5 mét. Dê đi thẳng về phía đó cho tới khi dây căng. Vậy nó đứng ở vị trí bắp cải nhân với 2/5.</p>\n<p>Trong toán, việc này gọi là phép chiếu lên hình tròn: co điểm lại theo hệ số <code>limit / distance</code>, nhưng chỉ khi điểm nằm ngoài. Hệ số không bao giờ lớn hơn 1.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>factor(6, 8, 5)</code>, <code>tied(6, 8, 5)</code>, <code>tied(1.5, 2, 5)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "First the distance: square both numbers, add, take the root.|||Trước hết là khoảng cách: bình phương hai số, cộng lại, lấy căn.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def factor(x, y, limit):\n    distance = (x * x + y * y) ** 0.5\n    return min(1.0, limit / distance)\n\ndef tied(x, y, limit):\n    f = factor(x, y, limit)\n    return (x * f, y * f)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def factor(x, y, limit):\n    distance = (x * x + y * y) ** 0.5\n    return min(1.0, limit / distance)\n\ndef tied(x, y, limit):\n    f = factor(x, y, limit)\n    return (x * f, y * f)\n\ndef predict():\n    return (0.5, (3.0, 4.0), (1.5, 2.0))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Inside the circle nothing happens. Outside, the goat stops at the edge in the direction of the cabbage: that is the point of the disc that lies closest to it.</p>\n<p>Where this lives in a real model: <code>clip_grad_norm_</code> does this with the whole gradient of a network: when its length passes a limit, everything is shrunk by one factor.</p>",
+      "solutionExplanationHtmlVi": "<p>Bên trong vòng tròn thì không có gì xảy ra. Nếu ở ngoài, dê dừng ở mép vòng theo hướng bắp cải: đó là điểm của hình tròn nằm gần cây bắp cải nhất.</p>\n<p>Trong một mô hình thật: <code>clip_grad_norm_</code> làm y như vậy với toàn bộ gradient của mạng: khi độ dài vượt giới hạn, mọi thứ bị co theo một hệ số chung.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · factor(6, 8, 5) · First the distance: square both numbers, add, take the root.",
+              "vi": "predict()[0] · factor(6, 8, 5) · Trước hết là khoảng cách: bình phương hai số, cộng lại, lấy căn."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · tied(6, 8, 5) · First the distance: square both numbers, add, take the root.",
+              "vi": "predict()[1] · tied(6, 8, 5) · Trước hết là khoảng cách: bình phương hai số, cộng lại, lấy căn."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · tied(1.5, 2, 5) · First the distance: square both numbers, add, take the root.",
+              "vi": "predict()[2] · tied(1.5, 2, 5) · Trước hết là khoảng cách: bình phương hai số, cộng lại, lấy căn."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, (3.0, 4.0), (1.5, 2.0))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The distance is 10 and the rope is 5. Limit divided by distance.|||Khoảng cách là 10, dây dài 5. Lấy giới hạn chia cho khoảng cách."
+        },
+        {
+          "loi": "Both coordinates shrink by the same factor, so the direction stays.|||Cả hai toạ độ co theo cùng một hệ số nên hướng giữ nguyên."
+        },
+        {
+          "loi": "This cabbage is only 2.5 metres away. The rope stays loose.|||Cây này chỉ cách 2,5 mét. Dây vẫn chùng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The goat takes small steps",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Now the goat does not know where the cabbage is. In every step it only feels in which direction things get better, moves a little, and is pulled back by the rope if it went too far.</p>\n<p>This is projected gradient descent: one normal step, then back inside the limit, and again. The loss is the squared distance to the cabbage (a, b), so its slopes are 2 × (x - a) and 2 × (y - b).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>goat_walk(cabbage, rope, start, rate, steps)</code> in <code>main.py</code>.</li>\n  <li><code>cabbage</code> and <code>start</code> are pairs of numbers, <code>rope</code> is a number above 0. The post is at (0, 0) and the start is not farther than the rope.</li>\n  <li>One step: x becomes x - rate × 2 × (x - a), y becomes y - rate × 2 × (y - b). Then measure the distance to the post. If it is larger than <code>rope</code>, multiply x and y by rope / distance.</li>\n  <li>Make <code>steps</code> steps and return the final position <code>(x, y)</code> as two floats.</li>\n  <li>By hand: cabbage (6, 8), rope 5, start (0, 0), rate 0.5. The slopes are -12 and -16, so the step leads to (6, 8). That is 10 away, twice the rope, so the goat ends at (3, 4).</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import goat_walk; print(goat_walk((6, 8), 5, (0, 0), 0.5, 1))\"</code>. You should see <code>(3.0, 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lần này dê không biết bắp cải ở đâu. Ở mỗi bước, nó chỉ cảm được hướng nào tốt hơn, nhích đi một chút, và bị dây kéo lại nếu đi quá xa.</p>\n<p>Đây là gradient descent có chiếu: một bước bình thường, rồi trở vào trong giới hạn, rồi lại tiếp. Mất mát là bình phương khoảng cách tới bắp cải (a, b), nên hai độ dốc là 2 × (x - a) và 2 × (y - b).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>goat_walk(cabbage, rope, start, rate, steps)</code> trong <code>main.py</code>.</li>\n  <li><code>cabbage</code> và <code>start</code> là hai cặp số, <code>rope</code> là số lớn hơn 0. Cọc ở (0, 0) và điểm xuất phát không xa hơn độ dài dây.</li>\n  <li>Một bước: x thành x - rate × 2 × (x - a), y thành y - rate × 2 × (y - b). Sau đó đo khoảng cách tới cọc. Nếu nó lớn hơn <code>rope</code> thì nhân x và y với rope / khoảng cách.</li>\n  <li>Bạn đi <code>steps</code> bước rồi trả vị trí cuối <code>(x, y)</code> gồm hai số thực.</li>\n  <li>Tính tay: bắp cải ở (6, 8), dây dài 5, xuất phát (0, 0), rate 0.5. Hai độ dốc là -12 và -16 nên bước này dẫn tới (6, 8). Chỗ đó cách cọc 10, gấp đôi dây, nên dê dừng ở (3, 4).</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import goat_walk; print(goat_walk((6, 8), 5, (0, 0), 0.5, 1))\"</code>. Màn hình phải hiện <code>(3.0, 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "goat_walk((6, 8), 5, (0, 0), 0.5, 1)",
+          "output": "(3.0, 4.0)",
+          "explanation": null
+        },
+        {
+          "input": "goat_walk((3, 4), 2, (0, 2), 0.1, 1)",
+          "output": "≈ (0.4850712501, 1.9402850003)",
+          "explanation": null
+        },
+        {
+          "input": "goat_walk((3, 4), 2, (0, 2), 0.1, 5)",
+          "output": "≈ (1.1062879736, 1.6661713356)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print the distance to the post after every step. It must never be larger than the rope.|||Bạn in khoảng cách tới cọc sau từng bước. Nó không bao giờ được lớn hơn độ dài dây.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def goat_walk(cabbage, rope, start, rate, steps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def goat_walk(cabbage, rope, start, rate, steps):\n    x, y = float(start[0]), float(start[1])\n    for _ in range(steps):\n        x -= rate * 2 * (x - cabbage[0])\n        y -= rate * 2 * (y - cabbage[1])\n        distance = (x * x + y * y) ** 0.5\n        if distance > rope:\n            x *= rope / distance\n            y *= rope / distance\n    return x, y\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each step wants to leave the circle and the rope brings it back to the edge. Along the edge the goat slides slowly, until the pull towards the cabbage points straight outwards. Then the two cancel and it stands still.</p>\n<p>Where this lives in a real model: max-norm limits on weights work like this: after each update, weights that became too long are scaled back.</p>",
+      "solutionExplanationHtmlVi": "<p>Bước nào cũng muốn ra khỏi vòng và dây lại kéo về mép. Dê trượt chậm dọc theo mép cho tới khi lực kéo về phía bắp cải chỉ thẳng ra ngoài. Lúc đó hai bên triệt tiêu nhau và nó đứng yên.</p>\n<p>Trong một mô hình thật: giới hạn max-norm cho trọng số hoạt động như vậy: sau mỗi lần cập nhật, vector trọng số nào dài quá thì được co lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "goat_walk((6, 8), 5, (0, 0), 0.5, 1) · Print the distance to the post after every step. It must never be larger than the rope.",
+              "vi": "goat_walk((6, 8), 5, (0, 0), 0.5, 1) · Bạn in khoảng cách tới cọc sau từng bước. Nó không bao giờ được lớn hơn độ dài dây."
+            },
+            "goi": "goat_walk((6, 8), 5, (0, 0), 0.5, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "goat_walk((3, 4), 2, (0, 2), 0.1, 1) · Print the distance to the post after every step. It must never be larger than the rope.",
+              "vi": "goat_walk((3, 4), 2, (0, 2), 0.1, 1) · Bạn in khoảng cách tới cọc sau từng bước. Nó không bao giờ được lớn hơn độ dài dây."
+            },
+            "goi": "goat_walk((3, 4), 2, (0, 2), 0.1, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.485071250072666, 1.9402850002906635)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "goat_walk((3, 4), 2, (0, 2), 0.1, 5) · Print the distance to the post after every step. It must never be larger than the rope.",
+              "vi": "goat_walk((3, 4), 2, (0, 2), 0.1, 5) · Bạn in khoảng cách tới cọc sau từng bước. Nó không bao giờ được lớn hơn độ dài dây."
+            },
+            "goi": "goat_walk((3, 4), 2, (0, 2), 0.1, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.1062879736016848, 1.6661713355667473)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "goat_walk((3, 4), 2, (0, 2), 0.1, 200) · After many steps the goat stands where the straight walk would have ended.",
+              "vi": "goat_walk((3, 4), 2, (0, 2), 0.1, 200) · Đi nhiều bước thì dê đứng đúng chỗ mà đường thẳng sẽ dẫn tới."
+            },
+            "goi": "goat_walk((3, 4), 2, (0, 2), 0.1, 200)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.1999999999999997, 1.5999999999999999)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "goat_walk((1, 0), 5, (3, 0), 0.25, 2) · The cabbage is within reach, so the rope never pulls.",
+              "vi": "goat_walk((1, 0), 5, (3, 0), 0.25, 2) · Bắp cải nằm trong tầm với nên dây không bao giờ kéo."
+            },
+            "goi": "goat_walk((1, 0), 5, (3, 0), 0.25, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "goat_walk((3, 4), 2, (0, 2), 0.1, 0) · Print the distance to the post after every step. It must never be larger than the rope.",
+              "vi": "goat_walk((3, 4), 2, (0, 2), 0.1, 0) · Bạn in khoảng cách tới cọc sau từng bước. Nó không bao giờ được lớn hơn độ dài dây."
+            },
+            "goi": "goat_walk((3, 4), 2, (0, 2), 0.1, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 2.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Pull back only when the goat is too far away.|||Chỉ kéo lại khi dê đi quá xa."
+        },
+        {
+          "loi": "Pull back after every step, not only at the end.|||Bạn kéo lại sau từng bước, đừng chỉ kéo ở cuối."
+        },
+        {
+          "loi": "A rope is round. Do not limit x and y one by one.|||Dây tạo ra vòng tròn. Bạn đừng giới hạn riêng từng số x và y."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Fence or fine at the night market",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A stall at the night market wants to set its loudspeakers to certain volumes. The market can stop the noise in two ways. With a fence: the total strength may not pass a limit. Or with a fine: every bit of volume costs money, and the stall decides by itself.</p>\n<p>The total strength of a list of volumes is its length: the root of the sum of the squares. With a fence, a list that is too long is shrunk by the factor limit / length. With a fine of size c, the best choice of the stall works out to be <code>wish / (1 + c)</code> for every speaker.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fence_or_fine(wish, limit, c)</code> in <code>main.py</code>.</li>\n  <li><code>wish</code> is a non-empty list of volumes, not all 0. <code>limit</code> is above 0, <code>c</code> is 0 or more.</li>\n  <li><code>fenced</code>: the list after the fence. Leave it unchanged when its length is not above the limit. <code>fined</code>: every wish divided by (1 + c). Both are lists of floats.</li>\n  <li><code>price</code>: the fine that would give the same result as the fence. When the wish is too long this is length / limit - 1, otherwise 0.0. Mathematicians call it λ (\"lambda\").</li>\n  <li>Return <code>(fenced, fined, price)</code>. By hand: wish [3, 4] has length 5. With limit 2 the fence gives [1.2, 1.6]. The price is 5 / 2 - 1 = 1.5. A fine c = 1 gives [1.5, 2].</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fence_or_fine; print(fence_or_fine([3, 4], 2, 1))\"</code>. You should see <code>([1.2, 1.6], [1.5, 2.0], 1.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một quầy ở chợ đêm muốn đặt loa ở những mức âm lượng nhất định. Ban quản lý chợ có hai cách giảm ồn. Cách thứ nhất là hàng rào: tổng độ mạnh không được vượt một giới hạn. Cách thứ hai là tiền phạt: mỗi chút âm lượng đều tốn tiền, và quầy tự quyết.</p>\n<p>Tổng độ mạnh của một danh sách âm lượng là độ dài của nó: căn của tổng các bình phương. Với hàng rào, danh sách dài quá thì bị co theo hệ số giới hạn / độ dài. Với mức phạt c, lựa chọn tốt nhất của quầy tính ra là <code>wish / (1 + c)</code> cho từng loa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fence_or_fine(wish, limit, c)</code> trong <code>main.py</code>.</li>\n  <li><code>wish</code> là danh sách âm lượng không rỗng, không phải toàn số 0. <code>limit</code> lớn hơn 0, <code>c</code> từ 0 trở lên.</li>\n  <li><code>fenced</code>: danh sách sau khi qua hàng rào. Nếu độ dài không vượt giới hạn thì giữ nguyên. <code>fined</code>: mỗi giá trị mong muốn chia cho (1 + c). Cả hai là danh sách số thực.</li>\n  <li><code>price</code>: mức phạt cho ra đúng kết quả của hàng rào. Khi danh sách dài quá, nó bằng độ dài / giới hạn - 1, còn lại là 0.0. Trong toán người ta gọi nó là λ (đọc là \"lam-đa\").</li>\n  <li>Bạn trả <code>(fenced, fined, price)</code>. Tính tay: wish là [3, 4], dài 5. Với giới hạn 2, hàng rào cho ra [1,2; 1,6]. Mức phạt tương đương là 5 / 2 - 1 = 1,5. Mức phạt c = 1 cho ra [1,5; 2].</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fence_or_fine; print(fence_or_fine([3, 4], 2, 1))\"</code>. Màn hình phải hiện <code>([1.2, 1.6], [1.5, 2.0], 1.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fence_or_fine([3, 4], 2, 1)",
+          "output": "([1.2, 1.6], [1.5, 2.0], 1.5)",
+          "explanation": null
+        },
+        {
+          "input": "fence_or_fine([3, 4], 2, 1.5)",
+          "output": "([1.2, 1.6], [1.2, 1.6], 1.5)",
+          "explanation": null
+        },
+        {
+          "input": "fence_or_fine([3, 4], 8, 1)",
+          "output": "([3.0, 4.0], [1.5, 2.0], 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the length once. It decides between the two cases.|||Bạn tính độ dài một lần. Nó quyết định rơi vào trường hợp nào.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fence_or_fine(wish, limit, c):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fence_or_fine(wish, limit, c):\n    length = sum(v * v for v in wish) ** 0.5\n    if length > limit:\n        fenced = [v * limit / length for v in wish]\n        price = length / limit - 1\n    else:\n        fenced = [float(v) for v in wish]\n        price = 0.0\n    fined = [v / (1 + c) for v in wish]\n    return fenced, fined, price\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For every fence that is reached there is a fine with the same effect, and λ is its size. For a fence that is not reached the matching fine is 0. This pair of rules, \"either there is room left or there is a price\", is the heart of the KKT conditions.</p>\n<p>Where this lives in a real model: weight decay is the fine, a max-norm rule is the fence. This is why a stronger weight decay acts like a tighter limit on the weights.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi hàng rào bị chạm tới đều có một mức phạt cho kết quả y hệt, và λ là độ lớn của mức phạt đó. Hàng rào chưa chạm tới thì mức phạt tương ứng là 0. Cặp quy tắc \"hoặc còn chỗ trống, hoặc phải trả giá\" là phần cốt lõi của điều kiện KKT.</p>\n<p>Trong một mô hình thật: weight decay là tiền phạt, quy tắc max-norm là hàng rào. Vì vậy tăng weight decay có tác dụng như siết chặt giới hạn cho trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fence_or_fine([3, 4], 2, 1) · Compute the length once. It decides between the two cases.",
+              "vi": "fence_or_fine([3, 4], 2, 1) · Bạn tính độ dài một lần. Nó quyết định rơi vào trường hợp nào."
+            },
+            "goi": "fence_or_fine([3, 4], 2, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.2, 1.6], [1.5, 2.0], 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fence_or_fine([3, 4], 2, 1.5) · With c equal to the price the fine and the fence agree.",
+              "vi": "fence_or_fine([3, 4], 2, 1.5) · Khi c đúng bằng mức phạt tương đương thì hai cách cho cùng kết quả."
+            },
+            "goi": "fence_or_fine([3, 4], 2, 1.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.2, 1.6], [1.2, 1.6], 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fence_or_fine([3, 4], 8, 1) · The fence is far away and does nothing. The fine always bites.",
+              "vi": "fence_or_fine([3, 4], 8, 1) · Hàng rào ở xa nên không tác động gì. Tiền phạt thì lúc nào cũng có tác dụng."
+            },
+            "goi": "fence_or_fine([3, 4], 8, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([3.0, 4.0], [1.5, 2.0], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fence_or_fine([2, 3, 6], 3.5, 0) · Compute the length once. It decides between the two cases.",
+              "vi": "fence_or_fine([2, 3, 6], 3.5, 0) · Bạn tính độ dài một lần. Nó quyết định rơi vào trường hợp nào."
+            },
+            "goi": "fence_or_fine([2, 3, 6], 3.5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0, 1.5, 3.0], [2.0, 3.0, 6.0], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fence_or_fine([-6, 8], 5, 3) · Compute the length once. It decides between the two cases.",
+              "vi": "fence_or_fine([-6, 8], 5, 3) · Bạn tính độ dài một lần. Nó quyết định rơi vào trường hợp nào."
+            },
+            "goi": "fence_or_fine([-6, 8], 5, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-3.0, 4.0], [-1.5, 2.0], 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fence that is not reached changes nothing and costs nothing.|||Hàng rào chưa chạm tới thì không đổi gì và không tốn gì."
+        },
+        {
+          "loi": "The length is a root of a sum of squares, not a sum.|||Độ dài là căn của tổng bình phương, không phải tổng thường."
+        },
+        {
+          "loi": "The fine divides by 1 + c.|||Tiền phạt chia cho 1 + c."
+        },
+        {
+          "loi": "The price is 0 when the wish has exactly the limit, so subtract 1.|||Khi mong muốn vừa đúng giới hạn thì mức phạt bằng 0, vậy phải trừ 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

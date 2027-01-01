@@ -12,6 +12,7 @@
  */
 import { khung } from './_chung/khung.mjs';
 import { daSoan } from './java-core-chuyen-sau/_da-soan.mjs';
+import { GIANG } from './java-core-chuyen-sau/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'languages', name: 'Ngôn ngữ lập trình', icon: 'Code2', sortOrder: 0 },
@@ -115,5 +116,5 @@ export default {
       ['ctcache-lam-mau', 'Building CTCache step by step: architecture, reference implementation, benchmark and profiling', 'Dựng CTCache từng bước: kiến trúc, bản làm mẫu, đo tải và chẩn đoán', 'Kiến trúc tầng mạng, tầng lệnh, tầng lưu · ConcurrentHashMap + LRU + TTL · Virtual thread hay Selector · Client đo tải · Ghi JFR và đọc kết quả'],
       ['ctcache-bao-ve', 'Defending CTCache: report, benchmark evidence, trade-offs and turning it into an interview story', 'Bảo vệ CTCache: báo cáo, bằng chứng số đo, đánh đổi và biến nó thành câu chuyện phỏng vấn', 'Báo cáo kỹ thuật một trang · Bảng số đo và cách đọc · Ba đánh đổi phải nói được · Viết vào CV · Câu hỏi hội đồng hay hỏi'],
     ]],
-  ])),
+  ])).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

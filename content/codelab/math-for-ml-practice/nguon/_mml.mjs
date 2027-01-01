@@ -52,11 +52,15 @@ function dung({ ten, mo, yeu, dau, giai, ca, sai, khac, goiY, gt, mau, kho, phut
 export function doc({ ten, mo, setup, hoi, dap, sai, goiY, tip, gt, mau, goi }) {
   const code = ds => setup.trim() + '\n\ndef predict():\n    return (' + ds.join(', ') + ')\n';
   const show = hoi.map(x => '`' + x + '`').join(', ');
+  // Kết quả là danh sách/tuple: nói rõ để người học không nộp tổng của nó thay cho cả danh sách.
+  const nhieu = hoi.filter((_, i) => /^[[(]/.test(dap[i])).map(x => '`' + x + '`');
   const de = dung({
     ten, mo, gt, mau, goi, kho: 'EASY', phut: 6,
     yeu: [
       [`Read the data and code in \`main.py\`. Work out ${show} by hand, in that order, and return the 3 results as a tuple from \`predict()\`.`,
         `Bạn đọc dữ liệu và mã trong \`main.py\`, tính tay ${show} theo đúng thứ tự này rồi cho \`predict()\` trả về tuple gồm 3 kết quả.`],
+      ...(nhieu.length ? [[`${nhieu.join(' and ')} ${nhieu.length > 1 ? 'hold' : 'holds'} several values. Put all of them, brackets included, in ${nhieu.length > 1 ? 'their own place' : 'that one place'} of the tuple.`,
+        `${nhieu.join(' và ')} gồm nhiều giá trị. Bạn đặt tất cả, kèm dấu ngoặc, vào đúng ${nhieu.length > 1 ? 'chỗ của từng cái' : 'một chỗ đó'} trong tuple.`]] : []),
       ['Keep the type of each result: `2` is an int, `2.0` is a float. A float passes when it is within 0.00000001 of the real result.',
         'Bạn giữ đúng kiểu của từng kết quả: `2` là số nguyên, `2.0` là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.'],
       ['On your machine, save `main.py` and run `python3 -c "from main import predict; print(predict())"`. You should see your tuple of 3 values.',

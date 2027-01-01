@@ -82,7 +82,7 @@ class Contract {
     maTran(['Two consumers can need different fields from the same response.', 'Hai bên dùng có thể cần trường khác nhau từ cùng phản hồi.'],
       ['room','start'],
       [['Phone','Điện thoại'],['Timetable','Lịch học']],
-      [[['Required','Bắt buộc'],['Ignored','Bỏ qua']],[['Required','Bắt buộc'],['Required','Bắt buộc']]]),
+      [[['Required','Bắt buộc'],['Ignored','Bỏ qua']],[['Required','Bắt buộc'],['Required','Bắt buộc']]], [[0,0],[1,0],[1,1]]),
     h('Where does Pact fit?', 'Pact tham gia ở đâu?'),
     p('With Pact, the consumer writes expectations and generates a contract file. The provider verifies each interaction. The test setup must make the named booking available when the interaction asks for it. Keep the example data separate from live student records.',
       'Với Pact, bên dùng viết kỳ vọng rồi sinh tệp hợp đồng. Bên cung cấp kiểm tra lại từng tương tác. Dữ liệu thử phải có đúng đơn được nêu khi tương tác yêu cầu. Hãy tách dữ liệu ví dụ khỏi hồ sơ sinh viên thật.'),

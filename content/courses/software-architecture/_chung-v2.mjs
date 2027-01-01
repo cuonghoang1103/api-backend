@@ -187,7 +187,7 @@ export function banDo(caption, ...layers) {
   });
 }
 
-export function maTran(caption, columns, rows, cells) {
+export function maTran(caption, columns, rows, cells, marks = []) {
   return hinh('ma-tran', caption, 58 + rows.length * 65, i => {
     let body = '', alt = [];
     columns.forEach((c, k) => {
@@ -198,8 +198,9 @@ export function maTran(caption, columns, rows, cells) {
       body += nen(0, y, 119, 64, '#d9edf1') + chu(60, y + 38, nhan(r, i), true);
       cells[j].forEach((c, k) => {
         const s = nhan(c, i);
-        body += nen(120 + k*120, y, 119, 64, (j+k)%2 ? '#eef3f8' : '#dff5ec')
-          + chu(180 + k*120, y + 38, s, true, (j+k)%2 ? muc : xanh);
+        const marked = marks.some(([row, col]) => row === j && col === k);
+        body += nen(120 + k*120, y, 119, 64, marked ? '#dff5ec' : '#f4f7fb')
+          + chu(180 + k*120, y + 38, s, marked, marked ? xanh : muc);
         alt.push([nhan(r, i), nhan(columns[k], i), s].join(' · '));
       });
     });
@@ -238,24 +239,35 @@ export function thang(caption, ...rows) {
   });
 }
 
-// Mẫu sao chép được trên trang học và điền trực tiếp ở bản HTML.
+// Mẫu để chép vào biên bản của nhóm.
 export function mauDien(fields) {
   return hai(i => '<div class="mau-dien">' + fields.map(field =>
-    `<p><strong>${esc(field[i])}</strong><br><span contenteditable="true" style="display:block;min-height:2em;border-bottom:1px solid #69839b">…</span></p>`).join('') + '</div>');
+    `<p><strong>${esc(field[i])}</strong><br><span>…</span></p>`).join('') + '</div>');
 }
 
-export function bai({ lead, noiDung, phut, viec, goiY, tuKiem, phongVan, tu, tomTat, lien }) {
+export function doiThoai(...lines) {
+  return hai(i => '<blockquote>' + lines.map(([name, en, vi]) =>
+    `<p><strong>${esc(name)}</strong> “${esc(i ? vi : en)}”</p>`).join('') + '</blockquote>');
+}
+
+export function bai({ lead, noiDung, phut, viec, goiY, tuKiem, phongVan, tu, tomTat, lien, nop, cham }) {
   return (lesson, next) => {
-    const tiep = link('software-architecture', next.slug, ...next.title.split('|||'));
+    const tiep = next && link('software-architecture', next.slug, ...next.title.split('|||'));
     const content = hai(i => {
       const khoi = ds => ds.map(d => d[i]).join('\n');
       const hoi = ds => ds.map(([q, a]) =>
         `<details><summary>${q[i]}</summary><p>${a[i]}</p></details>`).join('\n');
       const lietKe = ds => ds.map(d => `<li>${d[i]}</li>`).join('\n');
+      const duAn = nop ? `<h3>${i ? 'Việc cần nộp' : 'What to submit'}</h3>
+<ul>${lietKe(nop)}</ul>
+<h3>${i ? 'Cách tự chấm' : 'Self-assessment'}</h3>
+<p>${i ? 'Đánh dấu Đạt, Cần sửa hoặc Chưa có bằng chứng cho từng tiêu chí. Ghi vị trí minh chứng và việc cần làm tiếp bên cạnh từng dòng.' : 'Mark each criterion as met, needs work or missing evidence. Note where to find the evidence and what to do next.'}</p>
+<ul>${lietKe(cham)}</ul>` : '';
       return `<div class="ml-${i ? 'vi' : 'en'}">
 <h2>${lesson.title.split('|||')[i]}</h2>
 <p class="lead">${lead[i]}</p>
 ${khoi(noiDung)}
+${duAn}
 <h3>${i ? 'Tự làm' : 'Try it'} · ${phut} ${i ? 'phút' : 'minutes'}</h3>
 <ol>${lietKe(viec)}</ol>
 <details><summary>${i ? 'Gợi ý' : 'Hint'}</summary><p>${goiY[i]}</p></details>
@@ -264,11 +276,11 @@ ${hoi(tuKiem)}
 <h3>${i ? 'Phỏng vấn' : 'Interview practice'}</h3>
 ${hoi(phongVan)}
 <h3>${i ? 'Thuật ngữ' : 'Key terms'}</h3>
-${bang([['Term', 'Thuật ngữ'], ['In LabFlow', 'Trong LabFlow']], ...tu)[i]}
+${bang([['Term', 'Thuật ngữ'], nop ? ['In the library example', 'Trong ví dụ thư viện'] : ['In LabFlow', 'Trong LabFlow']], ...tu)[i]}
 <h3>${i ? 'Tóm tắt' : 'Recap'}</h3>
 <ul>${lietKe(tomTat)}</ul>
 <p><strong>${i ? 'Đọc thêm' : 'Further reading'}</strong> ${lien.map(l => l[i]).join(' · ')}</p>
-<p><strong>${i ? 'Bài kế tiếp' : 'Up next'}</strong> ${tiep[i]}</p>
+<p><strong>${i ? 'Bài kế tiếp' : 'Up next'}</strong> ${tiep ? tiep[i] : (i ? 'Hết khoá' : 'Course complete')}</p>
 </div>`;
     });
     return { ...lesson, content: content.join('\n') };

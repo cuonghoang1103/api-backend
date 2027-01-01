@@ -1,4 +1,4 @@
-// Java Core 5–7. Dùng lại các trang chuẩn của JVC, vẽ phần mô phỏng trong cùng khung cam.
+// Java Core 5–9. Dùng lại các trang chuẩn của JVC, vẽ phần mô phỏng trong cùng khung cam.
 import { lesson as standard } from './jvc.mjs';
 import { M, T, ten, hop, nen, trang, lamBo } from './khuon.mjs';
 
@@ -47,11 +47,11 @@ function merge([source,a,b,out,upper,lower]) {
 }
 
 // Giữ cả khoảng trắng có trong kết quả javap.
-function consoleView(rows) {
+function consoleView(rows, lines=1) {
   const h=528/rows.length;
   return hop(105,211,1710,586,{n:dark})+each(rows,(row,i)=>{
     const [s,gloss]=row.split(':::'), y=240+(i+.5)*h;
-    return T(150,y,s,{a:'start',mono:true,dam:false,giua:true,d:1,c:44,w:gloss?1120:1610,m:i&&!s.startsWith('java ')?'white':'#ffd784'})+
+    return T(150,y,s,{a:'start',mono:true,dam:false,giua:true,d:lines,c:44,w:gloss?1120:1610,m:i&&!s.startsWith('java ')?'white':'#ffd784'})+
       (gloss?tag(1310,y-43,459,86,gloss,green,40):'');
   });
 }
@@ -283,12 +283,179 @@ function matrix() {
   });
 }
 
+// Đọc từ trên xuống. Giữ nguyên hai trục, chỉ tô hàng vừa thực hiện.
+// Mỗi hàng mô tả thao tác bên trái, trạng thái ở giữa và quan sát bên phải.
+function lanes([step, header, ...rows]) {
+  const colors=[blue,ink,green], xs=[414,960,1506];
+  const rails = [135,1785].map((x,i)=>edge(x,253,x,794,colors[i*2])).join('');
+  return rails + each(header.split('/'), (s,i)=>tag(xs[i]-250,213,500,94,s,colors[i]))+
+    each(rows,(row,i)=>{
+      const y=369+120*i, active=+step===i+1, m=active?hot:M.vien;
+      return (active?panel(163,y-54,1594,108,hot):path(`M165 ${y+58} H1755`,M.nenXam))+
+        dot(135,y,active?hot:blue)+dot(1785,y,active?hot:green)+
+        each(row.split('/'),(s,j)=>j===1&&active?tag(712,y-44,496,88,s,m,44):
+          text(xs[j],y,s,482,active?hot:colors[j],j===1?40:44));
+    });
+}
+
+// Nút đang chờ, ô chứa và hai đầu thao tác trên cùng hàng đợi.
+function queue([left,right,front,back,...slots]) {
+  const w=1100/slots.length;
+  return text(421,298,left,636,blue,48)+text(1499,298,right,636,green,48)+
+    edge(420,350,420,408)+edge(1500,408,1500,350,green)+
+    path('M330 422 H1590 M330 605 H1590',ink)+
+    each(slots,(s,i)=>{
+      const x=410+i*w;
+      return s==='-'?panel(x+6,439,w-12,149,M.vien):tag(x+6,439,w-12,149,s.replace(/^!/,''),
+        s.startsWith('!')?hot:blue,46);
+    })+text(420,714,front,682,blue,44)+text(1500,714,back,682,green,44);
+}
+
+// Hai lịch chạy dùng cùng tỉ lệ mili giây, lấy mốc kết thúc và bắt đầu từ bản đo.
+function cadence([mode]) {
+  const rate=mode==='rate', x=t=>400+2.52*t;
+  const starts=rate?[1,269,296]:[0,380,513], ends=rate?[262,296,318]:[269,406,542];
+  return each(['Due','Running'],(s,i)=>text(225,344+292*i,s,250,ink,48)+edge(390,344+292*i,1810,344+292*i,ink))+
+    each(starts,(t,i)=>{
+      const due=rate?i*100:[0,369,506][i], a=x(due), b=x(t), m=[blue,hot,green][i];
+      return text(a,258,due+' ms',240,m,44)+dot(a,344,m)+edge(a,368,b,564,m)+
+        hop(b,576,x(ends[i])-b,120,{n:m,r:10});
+    })+text(730,636,'260 ms of work',610,'white',46)+
+    text(1370,750,rate?'Starts at 269 and 296 ms':'Starts at 380 and 513 ms',780,blue,44)+
+    text(575,750,rate?'Overdue runs catch up':'Next delay starts at finish',758,ink,44);
+}
+
+// Kịch bản chặn mọi worker của bài 9.1. Tô đúng nơi nhận lần gửi mới.
+function admission([n]) {
+  const k=+n;
+  return text(960,256,'Core 2     ·     Queue 3     ·     Maximum 4',1600,ink,48)+
+    text(310,401,'Workers',395,blue,48)+text(310,597,'Waiting',395,green,48)+
+    each([1,2,6,7],(v,i)=>{
+      const x=575+300*i;
+      return v<=k ? tag(x,334,270,134,'Task '+v,v===k?hot:blue):
+        panel(x,334,270,134,M.vien)+text(x+135,401,'Unused',250,ink,38);
+    })+each([3,4,5],(v,i)=>{
+      const x=575+300*i;
+      return v<=k ? tag(x,530,270,134,'Task '+v,v===k?hot:green):
+        panel(x,530,270,134,M.vien);
+    })+ (k===8?tag(1475,530,270,134,'Reject 8',red):
+      edge(1475,597,1725,597,green))+
+    text(960,756,'Workers await release.',1490,ink,44);
+}
+
+// Khóa của Entry là tham chiếu yếu, còn giá trị được giữ mạnh cho đến khi dọn ô.
+function localMap([step]) {
+  const stale=step==='stale', empty=step==='clean';
+  const arrow=edge(518,496,690,496);
+  const entry=empty?'':edge(1180,537,1350,675,green)+
+    tag(1370,603,450,150,'2 MB value',green)+
+    text(1550,542,'Strong reference',570,green,40)+
+    (stale?'':`<path d="M1180 457 L1350 322" fill="none" stroke="${blue}" stroke-dasharray="12 12" stroke-width="8"/>`)+
+    tag(1370,243,450,150,stale?'Key cleared':'ThreadLocal',stale?red:blue)+
+    text(1550,446,'Weak reference',570,stale?red:blue,40);
+  return tag(100,410,395,172,'Live worker',blue)+arrow+
+    text(938,266,'ThreadLocalMap',590,ink,48)+
+    each(['Previous slot','Slot 10','Next slot'],(name,i)=>i===1?
+      tag(710,438,460,119,empty?'Empty slot':name,empty?green:hot):
+      panel(710,310+i*128,460,119,M.vien)+text(940,370+i*128,name,415,ink,38))+
+    entry+(empty?text(1520,496,'No retained value',524,green,44):'');
+}
+
+// So giờ CPU thực với thời gian đã trôi trong cùng bản chụp 8.1.
+function cpuSample() {
+  return each([['ct-runnable-cpu','Calculation',244.88],['ct-runnable-io','Net.accept',0.54]],([name,call,ms],i)=>{
+    const y=295+i*289, m=i?green:blue;
+    return text(379,y+64,name,545,m,48)+text(379,y+149,call,545,ink,42)+
+      text(681,y,'CPU time',480,ink,40,'start')+text(1480,y,ms+' ms',500,m,46)+
+      hop(681,y+59,1050,94,{n:M.nenXam,r:7})+hop(681,y+59,1050*ms/250,94,{n:m,r:0})+
+      path(`M1731 ${y+47} v119`,ink)+text(1530,y+207,'250 ms elapsed',490,ink,38);
+  });
+}
+
+// Một khả năng của phần cứng, không phải quy định về bộ nhớ vật lý của JMM.
+function pending() {
+  return each(['A','B'],(v,i)=>{
+    const x=505+i*910,m=i?green:blue;
+    return tag(x-338,223,676,96,'Core '+v,m)+
+      panel(x-338,357,676,139,m)+text(x,426,'Pending '+v+' = 1',611,m,46)+
+      edge(x,500,x,555,m)+path(`M${x-79} 570 h158`,red)+
+      tag(x-338,645,676,126,'Visible '+v+' = 0',m);
+  })+path('M1168 319 H970 V709 H905',green)+edge(970,709,854,709,green)+
+    path('M751 319 H917 V610 H1030 V708')+edge(1030,708,1070,708,blue);
+}
+
+// Hai bit cuối trong bản đo HotSpot 21, trường địa chỉ được rút gọn.
+function markWord() {
+  return each([['New object','Header','01','No owner'],['Inside block','Stack pointer','00','Lock record'],
+    ['After hash','Monitor pointer','10','Displaced header']],([stage,value,bits,target],i)=>{
+      const y=303+i*196,m=[ink,blue,hot][i];
+      return text(325,y,stage,460,m,46)+panel(600,y-68,661,136,m)+text(836,y,value,449,m,44)+
+        tag(1081,y-68,180,136,bits,m,52)+edge(1270,y,1390,y,m)+text(1611,y,target,407,ink,42);
+    });
+}
+
+// Giữ màu của một nút khi chuỗi đổi thứ tự, tô đỏ nút đã bị tách.
+function links([first,second,third]) {
+  return each([first,second,third],(row,i)=>{
+    const [label,...nodes]=row.split('/'),y=303+i*194;
+    return text(312,y,label,438,ink,44)+edge(551,y,672,y)+each(nodes,(node,j)=>{
+      const colors={A:blue, B:hot, C:green, First:blue, Second:hot, Third:green};
+      const x=698+395*j,m=node[0]==='!'?red:colors[node];
+      return tag(x,y-67,293,134,node.replace(/^!/,''),m,46)+(j+1<nodes.length?edge(x+301,y,x+381,y,m):'');
+    });
+  });
+}
+
+// Một lần xin nhiều vé phải thành công trọn vẹn hoặc giữ nguyên rổ.
+function weighted() {
+  return text(960,228,'Blue permits are held and green permits are free.',1500,ink,44)+each([['Initially',0],['Acquire three',3],['Request two',3],['Release three',0]],([s,n],i)=>{
+    const y=327+i*137;
+    return text(351,y,s,495,ink,46)+each([0,1,2,3],j=>{
+      const x=724+j*196,m=j<n?blue:green;
+      return dot(x,y,m,60)+(j<n?path(`M${x-26} ${y} h52`,'white'):dot(x,y,'white',23));
+    })+text(1605,y,i===2?'Denied':(4-n)+' free',359,i===2?red:green,46);
+  });
+}
+
+function slots() {
+  const entries=[3,10,1,8], pos=i=>198+101*i;
+  return text(960,256,'Hash increment   0x61c88647',1310,ink,50)+
+    each(Array.from({length:16},(_,i)=>i),i=>{
+      const j=entries.indexOf(i),x=pos(i),m=[blue,green,hot,ink][j];
+      return (j<0?panel(x-45,449,90,123,M.vien):
+        tag(x-45,449,90,123,'K'+(j+1),m,40))+
+        text(x,648,String(i),96,m||ink,42);
+    })+text(960,751,'Initial slots',1050,ink,44)+
+    each(entries.slice(1),(n,i)=>{
+      const x=pos(entries[i]),u=pos(n),y=319+36*i,m=[green,hot,ink][i];
+      return path(`M${x+16} 430 V${y} H${u-16}`,m)+edge(u-16,y,u-16,437,m);
+    });
+}
+
+function scope() {
+  return panel(136,237,1648,517,blue)+text(960,308,'Request scope',1112,blue,48)+
+    panel(632,383,656,282,hot)+text(960,439,'Inner audit call',580,hot,46)+
+    tag(191,508,336,109,'USER',blue)+edge(543,562,655,562,hot)+
+    tag(678,508,561,109,'SYSTEM_AUDIT',hot)+edge(1259,562,1375,562,blue)+
+    tag(1395,508,336,109,'USER',blue);
+}
+
+// Ngắt dòng ở ranh giới đường dẫn để lệnh dài và log vẫn đọc được.
+function wrapped([cmd, ...log]) {
+  const cut=cmd.lastIndexOf('/')+1;
+  return consoleView([cmd.slice(0,cut)+'\n'+cmd.slice(cut),
+    ...log.map(s=>s.replace('] AuditWorker:',']\nAuditWorker:'))],2);
+}
+
 const drawings = {
+  wrapped,
+  cpuSample, pending, markWord, links, weighted, slots, scope,
+  localMap, lanes, queue, cadence, admission,
   inside, sequence, merge, term:consoleView, returns, flush, bytes, snapshot,
   buffer, reactor, output, lambda, sinks, stream, splits, windows, reverse,
   modules, disk, archive, matrix,
 };
-const chapters = {5:'I/O',6:'Streams',7:'Versions'};
+const chapters = {5:'I/O',6:'Streams',7:'Versions',8:'Threads',9:'Concurrency'};
 
 export function lesson(key,title,pages) {
   // Mảng thưa giữ đúng số trang và tiến độ khi ghép hai nhóm hình.

@@ -1,0 +1,23 @@
+export const title = "ThreadPoolExecutor";
+export const pages = [
+  ["cover", "Why did invoice six jump ahead?", "Earlier invoices are still queued when a new worker starts invoice six. Follow the admission decisions inside a busy ThreadPoolExecutor."],
+  ["inside", "One integer describes the pool.", "Packing state and worker count lets one atomic update check both pieces together.", "ThreadPoolExecutor/Accepts submitted work", "ctl/High 3 bits for lifecycle", "Low 29 bits/Worker count"],
+  ["parts", "Seven settings shape one admission decision.", "A queue limit and a rejection policy belong in the same capacity discussion.", "Size/Core and max/Worker limits", "Idle life/Time and unit/Retire extras", "Storage/Work queue/Hold tasks", "Policies/Factory and handler/Create or reject"],
+  ["sequence", "The worker lock marks active work.", "An idle worker can be interrupted during shutdown without disturbing an active task.", "Pool/Worker/Task", "0/1/Fetch work", "1/2/Lock and run", "2/1/Return", "1/0/Unlock and repeat"],
+  ["admission", "The first two tasks create workers.", "Below the core size, the pool can start a worker with its first task.", "2"],
+  ["admission", "Invoices three through five fill the queue.", "Once the core is full, a successful queue offer postpones further worker creation.", "5"],
+  ["admission", "Invoice six bypasses the queue.", "A failed offer lets the pool add a worker carrying invoice six directly.", "6"],
+  ["admission", "Seven fills the last worker slot.", "Invoice seven starts directly while earlier invoices still wait for service.", "7"],
+  ["admission", "Invoice eight is rejected.", "The queue is full and every worker slot is occupied.", "8"],
+  ["term", "Check who actually ran task six.", "Worker three ran task six and all seven accepted tasks eventually finished.", "java chay/jvc-9-1-threadpoolexecutor/01-duong-di-execute.java", "[done] task-6 on invoice-worker-3", "[done] task-7 on invoice-worker-4", "Final state: terminated=true"],
+  ["lanes", "Shutdown can race with an offer.", "The submitting thread rechecks pool state and rejects a queued task it can still remove.", "3", "Sender/Pool/Closer", "Checks/RUNNING/Idle", "Offers/Queued/Idle", "Rechecks/SHUTDOWN/Stops intake", "Removes/Rejected/Drains"],
+  ["table", "What does a saturated pool tell callers?", "Choose a visible failure when every submitted invoice requires a definite outcome.", "AbortPolicy/Throw an exception", "CallerRunsPolicy/Caller runs while open", "DiscardPolicy/Drop this task silently", "DiscardOldestPolicy/Evict queue head and retry while open"],
+  ["guess", "Where did the receipt go?", "A saturated pool silently discards a submitted task. What happens to an untimed Future.get?", "Returns null", "Throws on rejection", "May wait forever"],
+  ["lanes", "C leaves the caller waiting.", "B requires a throwing handler and silent discard never completes the future.", "4", "Caller/Future/Pool", "Submits/Pending/Full", "Gets handle/Pending/Discards", "Calls get/Pending/No task", "WAITING/Pending/Idle later"],
+  ["fork", "Two convenience factories move the limit.", "Bound both pending work and thread growth to contain a burst of requests.", "Incoming burst/Workers stay busy", "Fixed pool/Queue retains more tasks", "Cached pool/Direct handoff can grow threads"],
+  ["bars", "CPU work stops scaling in this run.", "4 threads", "143 ms", "10 threads", "64 ms", "32 threads", "72 ms", "For these 80 CPU tasks, adding threads beyond ten did not improve elapsed time."],
+  ["merge", "Follow an exception to its observer.", "Inspect submitted futures because their wrappers capture exceptions before the worker sees them.", "Task throws", "execute", "submit", "Observe error", "Uncaught handler", "Future.get"],
+  ["time", "Close intake before stopping workers.", "Count rejections and queue delays before shutdown, then account for unfinished tasks.", "shutdown/Stop intake", "awaitTermination/Wait within budget", "shutdownNow/Interrupt and drain", "Recheck/Handle leftovers"],
+  ["interview", "Why does maximum size seem ignored?", "The queue keeps accepting work after core size.", "I would bound it and measure wait time.", "The pool always grows to maximum first."],
+  ["practice", "Change just the queue.", "Replay the eight submissions with a larger queue.", "Predict which invoices bypass it.", "Compare with a Node event loop under caller pressure."],
+];

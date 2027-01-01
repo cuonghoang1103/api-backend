@@ -1,0 +1,22 @@
+export const title = "Java memory model";
+export const pages = [
+  ["cover", "Who spent the last voucher twice?", "The counter reaches zero, yet customers receive more vouchers than the initial supply. Trace the two decisions behind one missing deduction."],
+  ["lanes", "Both writes can wait.", "Pending writes can remain invisible to another core.", "3", "Thread A/Shared view/Thread B", "Writes A/Both zero/Idle", "Keeps A/Both pending/Writes B", "Reads B=0/Old values/Reads A=0", "Publishes A/Both visible/Publishes B"],
+  ["pending", "A pending store need not block a load.", "Both cores can read the old value of the other variable in this example."],
+  ["term", "Which field carries the ordering rule?", "The class file marks the field itself so the JVM can enforce volatile access.", "javap -v -p build/SapXepLaiLenh.class", "static volatile int volA;:::Field", "flags: (0x0048) ACC_STATIC, ACC_VOLATILE:::Access flags"],
+  ["sequence", "A ready flag can publish ordinary fields.", "Reading the published flag makes the earlier configuration writes visible to this reader.", "Writer/Ready flag/Reader", "0/1/Set after config", "1/2/Observe true", "0/2/Configuration visible"],
+  ["merge", "Two routes establish visibility.", "Start publishes earlier work to a child and successful join brings results back.", "Program order", "start", "join", "Visible writes", "Parent to child", "Child to parent"],
+  ["lanes", "Alice reads the last available unit.", "A volatile read gives Alice a value without reserving the voucher.", "1", "Alice/Quota/Bob", "Reads one/1/Idle", "Keeps one/1/Reads one", "Grants voucher/0/Keeps one", "Done/0/Grants voucher"],
+  ["lanes", "Bob sees exactly the same balance.", "Both checks pass because neither worker has written the deduction yet.", "2", "Alice/Quota/Bob", "Reads one/1/Idle", "Keeps one/1/Reads one", "Grants voucher/0/Keeps one", "Done/0/Grants voucher"],
+  ["lanes", "Alice writes back zero.", "Changing the shared balance cannot invalidate Bob’s earlier decision automatically.", "3", "Alice/Quota/Bob", "Reads one/1/Idle", "Keeps one/1/Reads one", "Grants voucher/0/Keeps one", "Done/0/Grants voucher"],
+  ["lanes", "Bob writes zero a second time.", "Two customers receive vouchers while the shared balance falls only once.", "4", "Alice/Quota/Bob", "Reads one/1/Idle", "Keeps one/1/Reads one", "Grants voucher/0/Keeps one", "Done/0/Grants voucher"],
+  ["guess", "Which change protects the quota?", "Which action makes the check and deduction indivisible to competing workers?", "Read the volatile twice", "Lock only the final write", "Guard the whole decision"],
+  ["fork", "C protects the whole decision.", "B serializes writes but still admits two customers on the same balance.", "Guarded check/Read inside lock", "Positive/Deduct before leaving", "Empty/Decline the request"],
+  ["inside", "Even a final field can escape too early.", "Finish construction before publishing a reference to the new object.", "Constructor/Still running", "Leaked reference/Observer reaches object", "Final fields/host null and port zero"],
+  ["time", "A fixed reference can point to mutable data.", "Copy the input before publishing a stable collection of immutable tags.", "Caller list/Still writable", "List.copyOf/Independent view", "Final field/Tags stay stable"],
+  ["lanes", "A broken singleton skips the lock.", "Without safe publication the fast reader lacks a visibility guarantee for ordinary fields.", "3", "Builder/Reference/Reader", "Takes lock/null/Idle", "Builds object/Plain field/Outside lock", "Stores object/Non-null/Skips lock", "Releases lock/Published/May miss writes"],
+  ["parts", "Let the JVM publish a singleton.", "Initialization of the holder class safely publishes the instance on first active use.", "Holder/Nested class/Delay creation", "Enum/Constant/Identity survives serialization", "DCL/volatile/Keep both checks"],
+  ["table", "Trace the actual sharing boundary.", "Review every shared write together with the operation that makes it visible.", "Node event loop/Callbacks take turns", "Worker threads/Use Atomics on shared data", "Java service/Publish immutable snapshots"],
+  ["interview", "Does volatile make an increment safe?", "Each access has ordering guarantees.", "Two readers can still reuse one value.", "The counter is safe because it is visible."],
+  ["practice", "Test the invariant under contention.", "Count successful grants alongside the balance.", "Compare volatile with an atomic deduction.", "Explain why the measured totals can vary."],
+];

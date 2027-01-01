@@ -1,0 +1,22 @@
+export const title = "Atomics and CAS";
+export const pages = [
+  ["cover", "A vanished and came back.", "A worker checks the top of a stack and finds the exact node it remembers. How can a successful update still lose data?"],
+  ["inside", "One conditional update reaches the processor.", "CAS changes the shared value only when it still matches the expected value.", "AtomicInteger/Java counter", "compareAndSet/Expected and proposed values", "CPU primitive/Compare and update together"],
+  ["lanes", "A failed exchange returns a clue.", "The witness from compareAndExchange tells the loser which value prevented its update.", "3", "Thread A/Quota/Thread B", "Reads one/1/Reads one", "Claims last/0/Holds one", "Finishes/0/Exchange fails", "Leaves/0/Sees zero"],
+  ["time", "Retrying a calculation can repeat its effects.", "Send a receipt only after a successful claim because the update function can run repeatedly.", "Read/Current count", "Compute/May repeat", "Commit/One successful change", "Notify/After success"],
+  ["lanes", "Two atomic fields can disagree.", "Publish one immutable pair when readers need a consistent count and total.", "2", "Writer/Statistics/Reader", "Writes count/New count/Idle", "Pauses/Mixed pair/Reads count", "Paused/Old total/Reads total", "Writes total/Consistent/Too late"],
+  ["lanes", "The first pop remembers a link.", "The reader plans to replace A with B.", "1", "T1/Stack/T2", "Saves A, B/A → B → C/Idle", "Paused/C/Pops A, B", "Paused/A → C/Reuses A", "CAS succeeds/B detached/Idle"],
+  ["lanes", "Another thread removes both nodes.", "The saved B is detached and no longer leads to C.", "2", "T1/Stack/T2", "Saves A, B/A → B → C/Idle", "Paused/C/Pops A, B", "Paused/A → C/Reuses A", "CAS succeeds/B detached/Idle"],
+  ["lanes", "The old head returns with a new link.", "A alone cannot reveal the earlier removals.", "3", "T1/Stack/T2", "Saves A, B/A → B → C/Idle", "Paused/C/Pops A, B", "Paused/A → C/Reuses A", "CAS succeeds/B detached/Idle"],
+  ["lanes", "The comparison succeeds and C disappears.", "Installing the obsolete B disconnects the live stack.", "4", "T1/Stack/T2", "Saves A, B/A → B → C/Idle", "Paused/C/Pops A, B", "Paused/A → C/Reuses A", "CAS succeeds/B detached/Idle"],
+  ["links", "Trace the broken chain from its head.", "The detached B has no outgoing link, so installing it loses access to C.", "Before pause/A/B/C", "After reuse/A/C", "Stale update/!B"],
+  ["term", "Replay the stack with a stamp.", "A changed version lets the retry follow the current link and preserve C.", "java chay/jvc-8-5-atomic-cas/02-aba-va-stamped-reference.java", "[T1] resumed: CAS(A -> B) returned true", "Final stack INTACT: [C] (stamp=4)"],
+  ["parts", "One reference carries two pieces of evidence.", "AtomicStampedReference compares both the reference and its stamp before replacing the pair.", "Expected/A and 0/Saved earlier", "Actual/A and 3/Reject old link", "Retry/C and 4/New head"],
+  ["merge", "Spread hot updates across cells.", "LongAdder combines a base and several cells to reduce contention on one memory location.", "Updates", "Base", "Cells", "sum()", "Low contention", "Spread writers"],
+  ["guess", "Can sum guard the last seat?", "Two requests arrive together. Which mechanism can enforce a strict capacity?", "LongAdder followed by sum", "Check sum twice", "Conditional CAS on one balance"],
+  ["fork", "C gives the claim a single decision point.", "A can observe a moving sum and leaves a gap before the update.", "Conditional CAS/Compare remaining seats", "Match/Commit the deduction", "Mismatch/Read again or decline"],
+  ["sequence", "VarHandle offers several ordering strengths.", "A matching acquire can observe the data written before a release.", "Writer/Flag/Reader", "0/1/Release store", "1/2/Acquire sees it", "0/2/Earlier data visible"],
+  ["table", "Progress for whom and at what cost?", "Track retries under real contention before replacing a straightforward lock.", "Treiber stack/Some operation progresses", "Repeated failure/One caller may starve", "Node workers/Atomics on shared memory"],
+  ["interview", "Why did CAS miss the ABA change?", "It compared only the current head identity.", "I would version the head or avoid reusing nodes.", "CAS verifies every intermediate state."],
+  ["practice", "Account for every surviving node.", "Draw the stack after each removal.", "Mark the first failed stamped comparison.", "Repeat the pop using the current successor."],
+];

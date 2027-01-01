@@ -38,10 +38,12 @@ for (const id of keys) {
   test(key + ' · ảnh, lời giảng, trích dẫn và kích thước', async () => {
     const lesson = lessons.find(item => item.slug.startsWith('lnx-' + id + '-'));
     assert.ok(lesson, key);
-    const samples = examples(lesson.content);
+    const { default: html } = await import('../content/courses/linux-bash/giang/' + key + '.mjs');
+    // Bài đã nối có phần slide đứng trước: bỏ ra để chỉ đối chiếu với bài đọc.
+    assert.ok(lesson.content.startsWith(html), key + ' chưa nối vào bài');
+    const samples = examples(lesson.content.slice(html.length));
     const { pages, title } = await import('./slides-src/_aic-cam/bai/' + key + '.mjs');
     const { deck, slides } = await import('./slides-src/' + key + '.mjs');
-    const { default: html } = await import('../content/courses/linux-bash/giang/' + key + '.mjs');
     const rows = html.split('class="anh-slide"').slice(1);
     assert.equal(deck.key, key);
     assert.equal(title, lesson.title.split('|||')[0].split(' — ')[1]);

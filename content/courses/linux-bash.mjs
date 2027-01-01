@@ -32,6 +32,7 @@ import s20 from './linux-bash/s20-lam-chu-windows.mjs';
 import s21 from './linux-bash/s21-kham-va-chua-may.mjs';
 import s22 from './linux-bash/s22-cong-cu-co-san.mjs';
 import { themLab } from './linux-bash/_lab-bo-sung.mjs';
+import { GIANG } from './linux-bash/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Rocket', sortOrder: 4 },
@@ -79,5 +80,5 @@ export default {
     s20,
     s21,
     s22,
-  ]),
+  ]).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

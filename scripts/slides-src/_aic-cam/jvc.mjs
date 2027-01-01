@@ -153,7 +153,7 @@ function terminal([tip,...rows]){
   return hop(100,y-36,1720,h*rows.length+72,{n:M.toi})+
     join(rows,(s,i)=>{
       const [code,tag]=s.split(':::'),cy=y+h*(i+.5);
-      return T(152,cy,code,{mono:true,dam:false,a:'start',giua:true,m:s.startsWith('java ')?'#ffd784':'#fff',w:tag?1160:1615,c:code.length>65?35:44,d:1})+
+      return T(152,cy,code,{mono:true,dam:false,a:'start',giua:true,m:s.startsWith('java ')?'#ffd784':'#fff',w:tag?1160:1615,c:code.length>65?35:tag&&code.length>=50?36.5:44,d:1})+
         (tag?mark(1360,cy-38,415,76,tag,luc):'');
     })+note(tip);
 }
@@ -242,7 +242,7 @@ function guess([q,...choices]){
     join(choices,(s,i)=>box(665,452+i*165,1080,140,'ABC'[i]+'.  '+s,lam));
 }
 
-const draw = {
+const draw = { sampleStack,cacheLine,retention,owners,readings,layers,carrier,waitLoop,
   treeify,diBeans,txRows,casValue,moveBin,keysTree,recency,splitBin,binChain,binTree,arrayEdit,slots,movedKey,path,cards,tree,cycle,arrays,pairs,memory,bars,stack,code,shared,bucket,store,table,time,graph,parts,terminal,trace,frame,pool,heap,tiers,interview,guess,
   fork: data=>graph(data,true),
   shapes: data=>path(data,shapes),
@@ -253,14 +253,14 @@ const draw = {
   recap: items=>list(items,true),
 };
 export function lesson(key, title, pages) {
-  const bai = key.slice(5).replace('-', '.');
+  const bai = key.slice(4).replace(/^0/, '').replace('-', '.');
   const deck = { key, code: 'JVC ' + bai, title, sub: 'Java Core' };
   const items = pages.map(([kind,t,...data], i) => {
     if (kind === 'cover') return bia(t,data[0],nv('cuongmini/chi',1490,905,630,{lat:true}));
     const body = draw[kind](data);
     return trang(t,`<g data-hinh="1">${body}</g>`,{ buoc: Math.min(5,Math.ceil(i*5/(pages.length-1))) });
   });
-  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:['Sources','JVM','Data types','Collections','Generics'][Number(bai[0])],
+  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:{0:'Sources',1:'JVM',2:'Data types',3:'Collections',4:'Generics',10:'Concurrency',11:'Patterns',12:'Performance'}[bai.split('.')[0]],
     bai, chang:['book-open','list','clock','users','flag'].map(icon => [icon]) };
   const hide = '<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   // Nới chữ ở phần khung cho riêng JVC và dời tên chương để chừa chỗ cho URL.
@@ -472,4 +472,106 @@ function treeify([tip]){
     return line(103,y,s,168,m,44)+table+ten(934,y,1053,y,{m,day:8})+(i===3?tree:chain)+
       label(1780,y,i===3?'Tree':'List',188,m,44)+label(323,y,n+' slots',148,m,35);
   })+note(tip);
+}
+
+// Tên rút gọn theo hướng di chuyển. Hậu tố lấy từ hai địa chỉ trong cùng một dump.
+function waitLoop([tip,step]){
+  const n=+step
+  return join(['HN to HCM','HCM to HN'],(s,i)=>{
+    const x=156+i*1000
+    return box(x,251,606,138,s,lam)+ten(x+303,399,x+303,625,{m:luc})+
+      label(x+122,513,'Holds',231,luc,44)+mark(x,643,606,129,i?'Lock …0d28':'Lock …0ca0',luc)
+  })+join(['Waits for …0d28','Waits for …0ca0'].slice(0,n),(s,i)=>{
+    const m=i===n-1?nau:red
+    return ten(i?1140:778,414,i?778:1140,620,{m,day:11,cong:i?-130:130})+
+      label(960,i?720:309,s,380,m,40)
+  })+note(tip)
+}
+
+function carrier([tip,step]){
+  const k=+step
+  return label(960,262,'Virtual thread 32',1050,lam,53)+
+    join(['Carrier worker-1','Heap · StackChunk','Carrier worker-5'],(s,i)=>{
+      const x=124+i*600
+      return label(x+230,388,s,560,i===k?nau:lam,45)+
+        hop(x,450,460,321,{n:i===k?M.nenCam:M.nenXam,v:i===k?nau:M.nhat})+
+        (k===i?join(['Java frames',i===1?'Saved':'Running'],(v,j)=>mark(x+34,485+j*135,392,110,v,j?nau:lam)):
+          label(x+230,610,i===1?'No parked stack':'Available',397,xam,42))+
+        (i&&k===i?ten(x-125,610,x-15,610,{m:nau}):'')
+    })+note(tip)
+}
+
+function layers([tip,step,...names]){
+  return join(names,(s,i)=>{
+    const m=i===+step?nau:lam,x=178+i*106,y=226+i*122,w=1920-2*x
+    return hop(x,y,w,569-i*146,{n:nen(m),v:m,r:24})+
+      (i===+step?mark(x+35,y+18,w-70,92,s,m):label(960,y+64,s,w-88,m,47))
+  })+note(tip)
+}
+
+// Mỗi cột là một lượt đo. Thang độ dài độc lập theo hàng vì đơn vị có thể khác nhau.
+function readings([tip,step,columns,...rows]){
+  const k=Number(step)-1,cols=columns.split('/'),w=1280/cols.length,h=450/rows.length
+  return join(cols,(s,j)=>label(513+w*(j+.5),275,s,w-34,j===k?nau:lam,46))+
+    join(rows,(row,i)=>{
+      const [name,...values]=row.split('/'), y=335+i*h,max=Math.max(...values.map(parseFloat))
+      return line(112,y+h*.39,name,378,xam,44)+join(values,(v,j)=>{
+        const x=514+w*j, m=j===k?nau:lam
+        return strip(x,y,w-21,h-10,nen(m))+label(x+(w-21)/2,y+h*.36,v,w-46,m,46)+
+          hop(x+18,y+h*.70,Math.max(1,(w-57)*parseFloat(v)/max),13,{n:m,r:6})
+      })
+    })+note(tip)
+}
+
+function owners([tip,step]){
+  const k=+step
+  return label(960,272,'Monitor 0x000000701fd338d8',1500,lam,49)+
+    join(['req-6','req-2','req-4'],(s,i)=>{
+      const x=145+560*i, m=i===k?nau:lam
+      return label(x+250,393,'Dump '+(i+1),430,m,46)+
+        (i===k?mark:box)(x,465,500,124,'Owner · '+s,m)+
+        join([0,1,2,3,4],(_,j)=>dot(x+58+j*96,679,m))+
+        label(x+250,770,'Five waiting',466,m,42)
+    })+note(tip)
+}
+
+// Đồ thị của 06-retained.java. Nhánh report vẫn giữ config sau khi bỏ cache.
+function retention([tip,step]){
+  const k=Number(step),S=sodo()
+  const nodes=[
+    [260,490,'GC root'],[692,360,'cache · 48'],[692,700,'report · 24'],
+    [1156,271,'entryA · 32'],[1156,481,'entryB · 32'],[1156,700,'config · 5000'],
+    [1621,271,'bytesA · 10000'],[1621,481,'bytesB · 20000']
+  ]
+  const lost=[1,3,4,6,7]
+  return join(nodes,([x,y,t],i)=>{
+    const m=k===2&&lost.includes(i)?M.nhat:k===1&&i===1?nau:k===2||i===5?luc:lam
+    return S.nut(String(i),x,y,t,{w:365,h:114,c:45,m})
+  })+join([[0,1],[0,2],[1,3],[1,4],[2,5],[3,6],[4,7],[4,5]],([a,b])=>
+    k===2&&(lost.includes(a)||lost.includes(b))?'':S.day(String(a),String(b)))+
+    label(526,224,'Sizes in bytes',541,xam,39)+label(1621,699,['Both paths live','Remove cache','30112 freed'][k],403,nau,44)+note(tip)
+}
+
+// Hai lõi có bản sao của cùng dòng. Khi A được ghi, cả bản sao bên phải mất hiệu lực.
+function cacheLine([tip]){
+  const S=sodo()
+  return S.nut('left',478,290,'Core A writes A',{w:614,h:111,c:48,m:lam})+
+    S.nut('right',1442,290,'Core B needs B',{w:614,h:111,c:48,m:red})+
+    join([lam,red],(m,i)=>{
+      const x=156+i*964
+      return hop(x,415,644,192,{n:nen(m),v:m})+
+        join(['A','B'],(s,j)=> (j===i?mark:box)(x+26+j*306,443,286,136,'Field '+s,m))+
+        label(x+322,713,i?'Whole copy invalid':'Updated line',688,m,48)
+    })+ten(827,517,1093,517,{m:red,day:10})+
+    label(960,438,'Invalidates',295,red,40)+note(tip)
+}
+
+// Một mẫu có đủ các khung gọi, không suy ra tần suất của khung cha từ một mẫu.
+function sampleStack([tip,...frames]){
+  return join(frames,(frame,i)=>{
+    const [method,n]=frame.split('/'),y=223+i*94,m=i===0?nau:i===frames.length-1?luc:lam
+    return strip(466,y,1272,84,nen(m))+line(512,y+42,method,888,m,44)+
+      label(1540,y+42,'Line '+n,267,m,44)
+  })+label(277,270,'Leaf',280,nau,46)+ten(277,341,277,625,{m:lam,day:10})+
+    label(277,731,'Caller',280,luc,46)+note(tip)
 }

@@ -3319,7 +3319,7 @@ thêm khoá thứ 13 -&gt; bảng 32 ngăn, thứ tự duyệt: [python, nginx, 
         return newTab;
     }</code></pre>
 <p>For each bucket: a <strong>single node</strong> (<code>e.next == null</code>) goes straight to <code>e.hash &amp; (newCap − 1)</code>; a tree calls <code>split</code>; anything else is split into two lists, <strong>lo</strong> (<code>(e.hash &amp; oldCap) == 0</code>, stays in place) and <strong>hi</strong> (moves to <code>j + oldCap</code>), appended at the <strong>tail</strong> of each list (<code>loTail.next = e</code>) so the <strong>relative order is preserved</strong> (the comment <code>// preserve order</code>). The split needs one pass per bucket and no re-hashing, so a resize costs O(number of nodes).</p>
-<h4>6.2 Run it (4): five keys in bucket 5</h4>
+<h4>6.2 Run it (4): five initial keys and a filler key in bucket 5</h4>
 <pre><code class="language-bash">java --add-opens java.base/java.util=ALL-UNNAMED 04-resize-lo-hi.java</code></pre>
 <pre><code class="language-java">        HashMap&lt;Integer, String&gt; m = new HashMap&lt;&gt;();
         // 5 khoá đều đồng dư 5 (mod 16) -&gt; cùng ngăn 5 trong bảng 16 ngăn
@@ -4172,7 +4172,7 @@ thêm khoá thứ 13 -&gt; bảng 32 ngăn, thứ tự duyệt: [python, nginx, 
         return newTab;
     }</code></pre>
 <p>Với mỗi ngăn: <strong>chỉ một nút</strong> (<code>e.next == null</code>) thì đặt thẳng vào <code>e.hash &amp; (newCap − 1)</code>; là cây thì <code>split</code>; còn lại tách thành hai danh sách <strong>lo</strong> (<code>(e.hash &amp; oldCap) == 0</code>, ở lại chỗ cũ) và <strong>hi</strong> (sang <code>j + oldCap</code>), nối vào <strong>đuôi</strong> mỗi danh sách (<code>loTail.next = e</code>) nên <strong>giữ nguyên thứ tự tương đối</strong> (chú thích <code>// preserve order</code>). Phép tách cần một lần duyệt mỗi ngăn, không băm lại, nên một lần resize tốn O(số nút).</p>
-<h4>6.2 Chạy thử (4): năm khoá cùng ngăn 5</h4>
+<h4>6.2 Chạy thử (4): năm khoá ban đầu và một khoá đệm cùng vào ngăn 5</h4>
 <pre><code class="language-bash">java --add-opens java.base/java.util=ALL-UNNAMED 04-resize-lo-hi.java</code></pre>
 <pre><code class="language-java">        HashMap&lt;Integer, String&gt; m = new HashMap&lt;&gt;();
         // 5 khoá đều đồng dư 5 (mod 16) -&gt; cùng ngăn 5 trong bảng 16 ngăn
@@ -6277,7 +6277,7 @@ java.util.concurrent.ConcurrentHashMap$Segment extends java.util.concurrent.lock
 <p>The <code>Segment</code> class is still in JDK 21 and still extends <code>ReentrantLock</code>, but the source comments (lines 1377–1379 and 483–485) say plainly that it is "<em>declared for the sake of serialization compatibility</em>" — only to read/write old serialized files — and "<em>instantiated in minimal form only when serializing</em>". The constructor's third argument, <code>concurrencyLevel</code>, is only a <strong>table-sizing hint</strong> (lines 893–897: <code>if (initialCapacity &lt; concurrencyLevel) initialCapacity = concurrencyLevel;</code>): a table built with <code>(4, 0.75f, 64)</code> gets 128 bins and there are no "64 locks" at all.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "raise <code>concurrencyLevel</code> to go faster".</strong> Since Java 8 this argument no longer splits locks. A large value only makes the table big from the start (more memory); it does not let more threads write in parallel. The real limit on parallel writers is <em>how many different bins your keys land in</em>, that is, the quality of <code>hashCode</code> and the size of the table.</p></div>
 
-<h3>2. Inside: the node, four special node kinds and four control fields</h3>
+<h3>2. Inside: one ordinary node type, three special node types and four control fields</h3>
 <p>Every key-value pair lives in a <code>Node</code>. It differs from <code>HashMap.Node</code> in lesson 3.2 in one decisive way: <strong><code>val</code> and <code>next</code> are <code>volatile</code></strong>. Quick memory aid: <code>volatile</code> is the "shared notice board" — when one thread writes on it, another thread sees it immediately instead of reading its own private note (details in lesson <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-2-jmm-happens-before">8.2</a>). Because of this, a reader walking the node chain <strong>needs no lock</strong>.</p>
 <pre><code class="language-java">    static class Node&lt;K,V&gt; implements Map.Entry&lt;K,V&gt; {
         final int hash;
@@ -7453,7 +7453,7 @@ java.util.concurrent.ConcurrentHashMap$Segment extends java.util.concurrent.lock
 <p>Lớp <code>Segment</code> vẫn nằm trong JDK 21, kế thừa <code>ReentrantLock</code>, nhưng chú thích mã nguồn (dòng 1377–1379 và 483–485) nói rõ nó là lớp "<em>declared for the sake of serialization compatibility</em>" — chỉ để đọc/ghi tệp tuần tự hoá cũ — và "<em>instantiated in minimal form only when serializing</em>" (chỉ được tạo ở dạng tối thiểu khi tuần tự hoá). Tham số thứ ba của constructor, <code>concurrencyLevel</code>, chỉ còn là <strong>gợi ý cỡ bảng</strong> (dòng 893–897: <code>if (initialCapacity &lt; concurrencyLevel) initialCapacity = concurrencyLevel;</code>): bảng khởi tạo <code>(4, 0.75f, 64)</code> ra 128 ngăn, không hề có "64 khoá".</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "tăng <code>concurrencyLevel</code> để chạy nhanh hơn".</strong> Từ Java 8 tham số này không còn chia khoá nữa. Đặt số lớn chỉ làm bảng to ngay từ đầu (tốn bộ nhớ), không làm thêm luồng ghi được song song. Số luồng ghi song song thật sự bị giới hạn bởi <em>số ngăn khác nhau mà các khoá của bạn rơi vào</em>, tức bởi chất lượng <code>hashCode</code> và độ lớn của bảng.</p></div>
 
-<h3>2. Bên trong: nút, bốn loại nút đặc biệt và bốn trường điều khiển</h3>
+<h3>2. Bên trong: một loại nút thường, ba loại nút đặc biệt và bốn trường điều khiển</h3>
 <p>Mỗi cặp khoá-giá trị nằm trong một <code>Node</code>. Khác <code>HashMap.Node</code> ở bài 3.2 một điểm quyết định: <strong><code>val</code> và <code>next</code> là <code>volatile</code></strong>. Ghi nhớ nhanh: <code>volatile</code> là "bảng thông báo chung" — luồng này ghi lên là luồng kia thấy ngay, không cần chép từ ghi chú riêng (chi tiết ở bài <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-2-jmm-happens-before">8.2</a>). Nhờ vậy luồng đọc đi theo chuỗi nút <strong>không cần xin khoá</strong>.</p>
 <pre><code class="language-java">    static class Node&lt;K,V&gt; implements Map.Entry&lt;K,V&gt; {
         final int hash;

@@ -1,0 +1,23 @@
+export const title = "Memory leaks and OutOfMemoryError: heap histograms, heap dumps, dominator trees and the classic leaks";
+export const pages = [
+  ["cover", "Why does the heap stay fuller after every cleanup?", "Follow a forgotten reference from a small cache to the large arrays that cannot leave memory."],
+  ["graph", "Unused data can still be reachable.", "The collector follows strong references from roots even when the application has finished using the data.", "GC root/Live thread", "Container/Growing list", "Old session/Still reachable"],
+  ["table", "The error message points to the exhausted resource.", "Increasing Java heap size cannot fix every kind of OutOfMemoryError.", "Java heap space/Inspect live objects", "Metaspace/Inspect loaded classes", "Direct buffer/Check native buffer use", "Array size limit/Check requested length"],
+  ["parts", "A direct buffer request can fail outside the heap.", "The direct memory limit blocks this request without producing the usual automatic heap dump in the demo.", "Allocated/15736832/Bytes", "Requested/1048576/More bytes", "Limit/16777216/Direct bytes"],
+  ["readings", "The live set rises only in the unbounded run.", "Compare memory after collection at similar points in the workload to spot a rising baseline.", "3", "Round 1/Round 3/Round 6", "Open cache/14 MiB/34 MiB/64 MiB", "Bounded/8 MiB/7 MiB/7 MiB"],
+  ["terminal", "A class histogram shows which populations grew.", "Session counts rose from 5000 to 20000 while their own storage grew from 120000 to 480000 bytes.", "10:          5000         120000  LeakyCtCache$Session:::Earlier", "4:         20000         480000  LeakyCtCache$Session:::Later"],
+  ["bars", "Small listeners can hide a much larger footprint.", "Early count", "5000 listeners", "Later count", "20000 listeners", "Each lambda uses only 16 bytes here but can keep a whole session reachable."],
+  ["terminal", "A heap dump preserves links between objects.", "This HPROF file lets an analyzer trace references that the class histogram cannot show.", "java.lang.OutOfMemoryError: Java heap space", "Dumping heap to dumps/java_pid73971.hprof ...", "Heap dump file created [39437822 bytes in 0.015 secs]"],
+  ["guess", "How many bytes can removing the cache free?", "Model in bytes: cache 48, two entries of 32 each, arrays of 10000 and 20000. A report shares the configuration.", "48 bytes", "30112 bytes", "Everything including the configuration"],
+  ["retention", "B is right because the cache owns two private branches.", "The 48 bytes in A exclude both entries and arrays.", "0"],
+  ["retention", "Every route to either byte array crosses the cache.", "An object dominates another when every path from a root must pass through it.", "1"],
+  ["retention", "The report keeps the shared configuration alive.", "The retained size includes both entries and their arrays but excludes the separately reachable configuration.", "2"],
+  ["path", "An old object sample can reveal a retaining path.", "byte array in body", "AuditRecord in list", "Static AUDIT_LOG", "The sample points from a 2000 byte array back to a list with 20000 entries."],
+  ["fork", "Two growing collections need different cleanup rules.", "An entry limit controls the cache while listener cleanup must follow the subscriber lifetime.", "Long lived owner/Retained data", "Static cache/Limit size and age", "Listener list/Unregister on close"],
+  ["slots", "A reused thread can retain an old request.", "A weak ThreadLocal key does not weaken the value stored in the worker’s table.", "Pool worker/ThreadLocalMap", "Entry/Weak key/*Strong value", "After remove/-/Released"],
+  ["graph", "One surviving thread can retain an old deployment.", "A reference to the old class loader can keep its classes alive after the application is replaced.", "Worker thread/Still active", "Class loader/Old application", "Classes/Still loaded"],
+  ["mistake", "An existing dump can block the next capture.", "Reuse one file name", "Next write may fail", "Prepare a directory", "Monitor free space", "A useful capture plan also protects private data inside each dump."],
+  ["interview", "How would you tell a leak from a small heap?", "Compare live memory after collections under similar load.", "Trace growing objects back to their owners.", "A high peak alone proves a leak."],
+  ["practice", "Check whether limiting the cache releases sessions.", "Run 01-histogram-leak.java.", "Compare Session counts in both captures.", "Limit the cache and inspect listeners too."],
+  ["recap", "Find the reference that outlives its purpose.", "Read the exact memory error.", "Compare live sets after collection.", "Rank growing classes.", "Trace the owner before fixing cleanup."],
+];

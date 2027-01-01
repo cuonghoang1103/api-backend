@@ -17,7 +17,7 @@ export default {
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.1 · Primitives and wrappers</span>
-<h2>Java's number types have an easy-going surface and a strict inside: overflow raises no error, the Integer cache only covers −128 to 127, 0.1 + 0.2 is not 0.3, and BigDecimal 2.0 does not equal 2.00</h2>
+<h2>Java's number types have an easy-going surface and a strict inside: overflow raises no error, the default Integer cache covers −128 to 127, 0.1 + 0.2 is not 0.3, and BigDecimal 2.0 does not equal 2.00</h2>
 <p class="lead">In PRO192 you learned that <code>int</code> is a whole number and <code>Integer</code> is its "wrapper class". This lesson goes one level down: <strong>what the machine does when a number leaves its range</strong> (no error!), <strong>why <code>==</code> on two <code>Integer</code>s is sometimes true and sometimes false</strong> (read the real <code>IntegerCache</code> source in the JDK), <strong>where a NullPointerException comes from when your code has no dot at all</strong>, <strong>what a <code>double</code> really is inside</strong>, and <strong>how to use BigDecimal for money correctly</strong>. Every number and output line below comes from a program that really ran — you can retype all of it.</p>
 
 <h3>What you will be able to do</h3>
@@ -887,7 +887,7 @@ D  NPE: Cannot invoke "java.lang.Integer.intValue()" because the return value of
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.1 · Kiểu nguyên thuỷ và lớp bao</span>
-<h2>Kiểu số trong Java có "mặt ngoài" dễ tính và "mặt trong" khắt khe: tràn số không báo lỗi, Integer chỉ được cache từ −128 đến 127, 0.1 + 0.2 khác 0.3, và BigDecimal 2.0 không equals 2.00</h2>
+<h2>Kiểu số trong Java có "mặt ngoài" dễ tính và "mặt trong" khắt khe: tràn số không báo lỗi, Integer mặc định được cache từ −128 đến 127, 0.1 + 0.2 khác 0.3, và BigDecimal 2.0 không equals 2.00</h2>
 <p class="lead">Ở PRO192 bạn đã biết <code>int</code> là số nguyên và <code>Integer</code> là "lớp bao" của nó. Bài này đi xuống tầng dưới: <strong>máy làm gì khi số vượt khỏi phạm vi</strong> (không báo lỗi!), <strong>vì sao <code>==</code> trên hai <code>Integer</code> lúc đúng lúc sai</strong> (đọc thẳng mã nguồn <code>IntegerCache</code> của JDK), <strong>NullPointerException đến từ đâu khi code không hề có dấu chấm</strong>, <strong>bên trong một số <code>double</code> thật sự là gì</strong>, và <strong>dùng BigDecimal cho tiền thế nào cho đúng</strong>. Mọi con số và dòng output dưới đây ra từ chương trình đã chạy thật — bạn gõ lại được hết.</p>
 
 <h3>Học xong bài này bạn làm được gì</h3>
@@ -1780,7 +1780,7 @@ D  NPE: Cannot invoke "java.lang.Integer.intValue()" because the return value of
 </ul>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-pro5-1">PRO192 — 1.E Numbers and Strings</a> and mentioned in passing in <a href="/courses/spring-boot/learn?lessonSlug=sb-1-2-pattern-matching">Spring Boot — 1.2</a>: using the String methods (<code>equals</code>, <code>substring</code>, <code>indexOf</code>…), String is immutable so every "edit" produces a new string, and text blocks <code>"""…"""</code> for multi-line strings. This lesson <strong>does not repeat how to use them</strong> — it goes one level down: memory layout, the pool, how bytes are stored, the bytecode of the <code>+</code> operator, and Unicode length.</p></div>
 
-<h3>1. The big picture: a String is two objects, not one</h3>
+<h3>1. The big picture: a String points to a byte array that other strings can share</h3>
 <p>Analogy: <strong>a student ID card</strong>. The plastic card (the <code>String</code> object) holds only a few small facts and <em>points</em> to the full file (the <code>byte[]</code> array holding the characters). From outside you see "one card", but memory holds two things. These are the real fields of <code>java.lang.String</code> in JDK 21 (excerpt from <code>String.java</code>):</p>
 <pre><code class="language-java">    @Stable
     private final byte[] value;
@@ -2584,7 +2584,7 @@ A neat number: <code>7,587,960 ÷ 316,165 = 24</code> bytes per String object �
 </ul>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-pro5-1">PRO192 — 1.E Numbers and Strings</a> và nhắc qua ở <a href="/courses/spring-boot/learn?lessonSlug=sb-1-2-pattern-matching">Spring Boot — 1.2</a>: dùng các phương thức của String (<code>equals</code>, <code>substring</code>, <code>indexOf</code>…), String bất biến nên mỗi lần "sửa" là ra chuỗi mới, và text block <code>"""…"""</code> để viết chuỗi nhiều dòng. Bài này <strong>không lặp lại cách dùng</strong> — nó đi xuống tầng dưới: bố cục bộ nhớ, pool, cách lưu byte, bytecode của dấu <code>+</code> và độ dài Unicode.</p></div>
 
-<h3>1. Bức tranh: một String là hai đối tượng chứ không phải một</h3>
+<h3>1. Bức tranh: String trỏ tới một mảng byte có thể dùng chung với các chuỗi khác</h3>
 <p>Liên tưởng: <strong>một tấm thẻ sinh viên</strong>. Thẻ nhựa (đối tượng <code>String</code>) chỉ ghi vài thông tin nhỏ và <em>trỏ</em> tới hồ sơ chi tiết (mảng <code>byte[]</code> chứa các ký tự). Nhìn từ ngoài bạn chỉ thấy "một thẻ", nhưng trong bộ nhớ có hai vật. Đây là các trường thật của lớp <code>java.lang.String</code> trong JDK 21 (trích <code>String.java</code>):</p>
 <pre><code class="language-java">    @Stable
     private final byte[] value;

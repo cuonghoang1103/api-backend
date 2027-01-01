@@ -1,0 +1,21 @@
+export const title = "Testing concurrent code: reproducing races, start gates, stress loops, false sharing and jcstress";
+export const pages = [
+  ["cover", "How can a green test miss eight winners?", "A gate with one permit passes every sequential test until several callers reach it together."],
+  ["code", "Checking a permit does not reserve it.", "if (remaining > 0) {\n    remaining--;\n    return true;\n}\nreturn false;", "Another caller can pass the check before the first update finishes."],
+  ["trace", "The first caller sees one seat.", "Seeing a free seat leaves the shared count unchanged until somebody writes it.", "1", "A checks/One left/A can enter", "B checks/One left/B can enter", "Both return/Two wins/Limit broken"],
+  ["trace", "A second caller passes the same check.", "Both callers now have permission to continue even though only one seat exists.", "2", "A checks/One left/A can enter", "B checks/One left/B can enter", "Both return/Two wins/Limit broken"],
+  ["trace", "Both callers can report success.", "Counting successful calls exposes a broken limit even if the final counter looks harmless.", "3", "A checks/One left/A can enter", "B checks/One left/B can enter", "Both return/Two wins/Limit broken"],
+  ["time", "Three gates separate setup from the run.", "The driver waits for every worker before release and checks the result after all workers finish.", "Ready/Workers arrive", "Start/Open once", "Done/Collect results"],
+  ["terminal", "The test needs three different counts.", "Only one signal starts the run, while every worker must report arrival and completion.", "CountDownLatch ready = new CountDownLatch(threads);:::Arrivals", "CountDownLatch start = new CountDownLatch(1);:::One signal", "CountDownLatch done  = new CountDownLatch(threads);:::Finishes"],
+  ["guess", "Does a perfect start gate guarantee a failure?", "The faulty single check runs 200 times behind a latch. How many failed rounds did this run report?", "Zero", "170", "All 200"],
+  ["table", "A is correct because waking takes time.", "The 170 failures belong to the spin gate, where workers were already running when released.", "Start method/Failures/Most admitted", "No gate/0 of 200/1", "Latch/0 of 200/1", "Spin gate/170 of 200/8"],
+  ["bars", "Visibility alone cannot protect a quota.", "Plain", "16 failures", "Volatile", "25 failures", "CAS", "0 failures", "In these 200 stress rounds only the conditional update stayed within the limit every time."],
+  ["cacheLine", "Separate counters can share a cache line.", "Padding separates the counters so updating one need not invalidate the other."],
+  ["bars", "Padding changed the best observed time.", "Adjacent fields", "258 ms", "@Contended", "26 ms", "Manual padding", "26 ms", "This comparison uses four writers with -XX:-RestrictContended enabled for application fields."],
+  ["slots", "Two writers can each read the old value.", "With plain fields the Java memory model allows both reads to return zero in this test.", "Actor A/*Write x = 1/Read y", "Actor B/*Write y = 1/Read x", "Possible result/0/0"],
+  ["pairs", "The same result changes meaning with volatile.", "Plain x and y", "Two zeros allowed", "Volatile x and y", "Two zeros forbidden", "One forbidden observation is enough to fail a memory model test."],
+  ["table", "The cache must reserve capacity before insertion.", "Counting entries and inserting later can admit several writers into the same remaining space.", "Cache limit/Failures/Peak size", "Check then put/77 of 300/45", "Reserve first/0 of 300/40"],
+  ["interview", "What does a passing stress test prove?", "These runs met the chosen invariant.", "I still review the shared state and update order.", "The code is now race free."],
+  ["practice", "Compare the same stop flag under two modes.", "Open 03-visibility-jit-hoisting.java.", "Run with -Xint and with defaults.", "Record which workers stop in each run."],
+  ["recap", "Test the rule that callers depend on.", "Count successful operations.", "Control when workers start.", "Separate visibility from atomicity.", "Review permitted outcomes after testing."],
+];

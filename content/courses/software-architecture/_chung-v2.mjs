@@ -77,6 +77,7 @@ export function lan(caption, ben, ...buoc) {
       const color = error ? doLoi : xanh;
       const cx = (x(a) + x(b)) / 2;
       if (a === b) body += nen(cx - w / 2 + 2, y - 24, w - 4, 43, '#f8fbff');
+      if (Math.abs(a - b) === 2) body += nen(cx - w / 2, y - 24, w, 43, '#f8fbff');
       body += chu(cx, y - 8, time, true, color) + chu(cx, y + 13, s, false, color);
       if (a === b) {
         body += nen(x(a) - 5, y + 20, 10, 10, color);
@@ -108,7 +109,8 @@ export function duLieu(caption, table, columns, ...frames) {
         let x = 0;
         row.forEach((value, c) => {
           const width = full ? 360 : widths[c];
-          const changed = n > 0 && r > 0 && frames[n - 1][1][r - 1]?.[c] !== value;
+          const previous = n > 0 ? frames[n - 1][1][r - 1]?.[c] : undefined;
+          const changed = n > 0 && r > 0 && nhan(previous, i) !== nhan(value, i);
           const bg = !r ? '#d9edf1' : changed ? '#c4f1dc' : '#eef3f8';
           body += nen(x, y, width - 1, 33, bg);
           body += chu(x + width / 2, y + 22, nhan(value, i), changed || !r, changed ? xanh : muc);
@@ -162,6 +164,84 @@ export function saga(caption) {
     body += chu(180, 300, labels[7], true) + chu(180, 326, labels[8]);
     return { body, alt: labels.slice(0, 3).join(' → ') + '. ' + labels.slice(3, 5).join(' → ') + '. ' + labels.slice(5).join(' → ') };
   });
+}
+
+// Ranh giới bao lấy các thành phần cùng chủ sở hữu. Mỗi tầng có tối đa 3 nút.
+export function banDo(caption, ...layers) {
+  const height = 100 * layers.length - 18;
+  return hinh('ban-do', caption, height, i => {
+    let body = '', alt = [];
+    layers.forEach(([owner, nodes], n) => {
+      const y = n * 100, w = 348 / nodes.length;
+      const label = nhan(owner, i);
+      const names = nodes.map(s => nhan(s, i));
+      const color = n % 2 ? '#d8eef1' : '#e1ebfa';
+      body += nen(5, y + 2, 350, 78, color) + chu(180, y + 25, label, true);
+      names.forEach((name, k) => {
+        body += nen(9 + w*k, y + 36, w - 6, 38, '#ffffff') + chu(6 + w*(k + 0.5), y + 60, name);
+      });
+      if (n < layers.length - 1) body += mui(180, y + 80, 180, y + 99);
+      alt.push(label + ' (' + names.join(', ') + ')');
+    });
+    return { body, alt: alt.join(' → ') };
+  });
+}
+
+export function maTran(caption, columns, rows, cells) {
+  return hinh('ma-tran', caption, 58 + rows.length * 65, i => {
+    let body = '', alt = [];
+    columns.forEach((c, k) => {
+      body += nen(120 + k*120, 0, 119, 50, '#d9edf1') + chu(180 + k*120, 31, nhan(c, i), true);
+    });
+    rows.forEach((r, j) => {
+      const y = 51 + j*65;
+      body += nen(0, y, 119, 64, '#d9edf1') + chu(60, y + 38, nhan(r, i), true);
+      cells[j].forEach((c, k) => {
+        const s = nhan(c, i);
+        body += nen(120 + k*120, y, 119, 64, (j+k)%2 ? '#eef3f8' : '#dff5ec')
+          + chu(180 + k*120, y + 38, s, true, (j+k)%2 ? muc : xanh);
+        alt.push([nhan(r, i), nhan(columns[k], i), s].join(' · '));
+      });
+    });
+    return { body, alt: alt.join('. ') };
+  });
+}
+
+export function cay(caption, ...branches) {
+  return hinh('cay', caption, 56 + 90 * branches.length, i => {
+    const root = i ? 'Tiện ích' : 'Utility';
+    let body = nen(5, 4, 120, 38, '#d9edf1') + chu(65, 29, root, true);
+    body += net(22, 42, 22, 92 + 90*(branches.length - 1), xanh);
+    const alt = [root];
+    branches.forEach(([name, goal, rank], j) => {
+      const y = 56 + j*90;
+      body += net(22, y + 36, 46, y + 36, xanh) + nen(46, y, 306, 73, '#e6f4ef');
+      body += chu(199, y + 24, nhan(name,i), true, xanh) + chu(199, y + 51, nhan(goal,i));
+      body += nen(285, y + 4, 64, 27, '#ffffff') + chu(317, y + 23, rank, true);
+      alt.push([nhan(name,i), nhan(goal,i), rank].join(' · '));
+    });
+    return { body, alt: alt.join('. ') };
+  });
+}
+
+export function thang(caption, ...rows) {
+  return hinh('thang', caption, rows.length * 66 + 6, i => {
+    const alt = [];
+    const body = rows.map(([label, value, width], j) => {
+      const y = j*66;
+      const s = nhan(label,i), v = nhan(value,i);
+      alt.push(s + ' ' + v);
+      return chu(90, y + 24, s, true) + chu(278, y + 24, v, true, xanh)
+        + nen(10, y + 34, 340, 17, '#e5ebf1') + nen(10, y + 34, width, 17, xanh);
+    }).join('');
+    return { body, alt: alt.join('. ') };
+  });
+}
+
+// Mẫu sao chép được trên trang học và điền trực tiếp ở bản HTML.
+export function mauDien(fields) {
+  return hai(i => '<div class="mau-dien">' + fields.map(field =>
+    `<p><strong>${esc(field[i])}</strong><br><span contenteditable="true" style="display:block;min-height:2em;border-bottom:1px solid #69839b">…</span></p>`).join('') + '</div>');
 }
 
 export function bai({ lead, noiDung, phut, viec, goiY, tuKiem, phongVan, tu, tomTat, lien }) {

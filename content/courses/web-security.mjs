@@ -5,6 +5,7 @@
  */
 import { khung } from './_chung/khung.mjs';
 import { daSoan } from './web-security/_da-soan.mjs';
+import { GIANG } from './web-security/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -96,5 +97,5 @@ export default {
       ['test', 'Regression tests so they never return', 'Test hồi quy để lỗ không quay lại', 'Test bảo mật trong CI'],
       ['bao-cao', 'Writing the security report', 'Viết báo cáo bảo mật', 'Mức độ · Bằng chứng · Khuyến nghị · Checklist cả khoá'],
     ]],
-  ])),
+  ])).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

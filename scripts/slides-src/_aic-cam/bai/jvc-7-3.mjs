@@ -1,0 +1,25 @@
+export const title = "Upgrading Java services";
+export const pages = [
+  ["cover", "Why did the new JVM exit before main?", "Yesterday the same archive worked. Check launch options, libraries and runtime behavior before editing the source."],
+  ["term", "An obsolete collector option stops this JVM.", "The Java 21 launcher rejects the old collector selection before any application class can run.", "java -XX:+UseConcMarkSweepGC -version", "Unrecognized VM option 'UseConcMarkSweepGC'", "Error: Could not create the Java Virtual Machine."],
+  ["time", "A warning and a launch failure need different responses.", "An ignored option can leave the process running with a configuration you never intended.", "Active/Applied", "Deprecated/Warning", "Obsolete/Ignored", "Expired/Rejected"],
+  ["table", "Separate missing libraries from renamed packages.", "A Java upgrade alone does not rename every package beginning with javax.", "JDK 11/JAXB leaves the JDK", "Jakarta EE 9/Enterprise packages move", "Java SE/Keep javax.sql.DataSource", "JDK 17/Check access to internal packages"],
+  ["inside", "A running container needs memory beyond the heap.", "Measure resident memory as well as heap usage under the same container limits.", "Container/Memory limit", "Java process/Native and managed memory", "Heap/Objects and arrays"],
+  ["fork", "Two audit tools inspect different risks.", "Run both scans on compiled code and test paths that load dependencies dynamically.", "Compiled classes/LegacyCacheNode", "jdeprscan/Deprecated platform calls", "jdeps/JDK internal dependencies"],
+  ["term", "A removal scan narrows the repair list.", "The narrower scan still finds calls and overrides that compiler warning suppression can hide.", "jdeprscan --release 21 --for-removal build/demo2", "java/lang/Thread::stop()V (forRemoval=true)", "java/lang/Object::finalize()V (forRemoval=true)"],
+  ["term", "A dependency scan finds a different problem.", "The class still refers to an internal memory API even though the application can start.", "jdeps --jdk-internals build/demo2", "demo2 -> jdk.unsupported", "sun.misc.Unsafe:::Internal API"],
+  ["time", "The Security Manager reaches the end of its lifecycle.", "An opt-in available on Java 21 cannot restore the mechanism on Java 24.", "Java 17/Marked for removal", "Java 21/Installation restricted", "Java 24/Permanently disabled"],
+  ["sequence", "Closing a resource gives cleanup a definite time.", "A Cleaner can provide a fallback if its action avoids retaining the resource.", "Caller/Resource/Cleanup", "0/1/Acquire", "0/1/Use resource", "0/1/Call close", "1/2/Release state"],
+  ["pairs", "An agent can enter the JVM at different times.", "Startup agent", "premain", "Dynamic attachment", "agentmain", "Java 21 warns when an agent loads dynamically in the recorded experiment."],
+  ["table", "Library internals can become upgrade blockers.", "Test library behavior before raising the compiler target.", "Java 21/Dynamic agent warnings", "Java 24/Unsafe memory access warnings", "Java 25/Retest the supported library versions", "Java 26/Reflective final field warnings", "Java 27/Recheck runtime defaults"],
+  ["guess", "Which encoder does Java 21 load?", "A multi-release JAR has base, 17 and 21 entries. Which runs on Java 21?", "The base entry", "The Java 17 entry", "The Java 21 entry"],
+  ["archive", "Java 21 selects its matching encoder.", "C is correct. B is compatible, but the higher eligible entry takes precedence.", "2"],
+  ["archive", "Java 17 skips the newer entry.", "The loader chooses major version 61 because the directory for Java 21 is ineligible.", "1"],
+  ["archive", "Java 8 reads the base class.", "The original implementation uses a loop and needs no knowledge of the versioned directories.", "0"],
+  ["term", "The packaged run confirms the selected implementation.", "The program names its selected directory and prints the encoded value on Java 21.", "java -jar build/demo5/ct-codec-mr.jar", "Runtime JDK  = 21.0.9", "Loaded impl  = META-INF/versions/21 (HexFormat on JDK 21)", "Hex output   = 435443616368652d7632"],
+  ["time", "Change the runtime while the old bytecode still works.", "Keeping the old target initially makes a runtime rollback possible during the trial.", "Audit/Scan flags", "Baseline/Record behavior", "Build/Update tools", "Runtime/Test old code", "Target/Raise release"],
+  ["matrix", "What changes between test runs?", "Compare both Java 21 runs for hidden dependencies."],
+  ["merge", "Compare a small trial against the existing service.", "Compare slow requests, memory use and collection pauses under similar traffic before expanding the rollout.", "Similar traffic", "Current JVM", "New JVM", "Compare", "Baseline", "Canary"],
+  ["interview", "Why can a successful build still fail at startup?", "The launcher may reject a removed VM option.", "I test the packaged command on the target JVM.", "Compilation checks every runtime flag."],
+  ["practice", "Prepare a reversible upgrade for CTCache.", "Save the baseline and audit reports", "Test the old artifact on the new JVM", "Verify the selected encoder before rollout"]
+];

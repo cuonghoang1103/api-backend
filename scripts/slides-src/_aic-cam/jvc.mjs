@@ -260,7 +260,7 @@ export function lesson(key, title, pages) {
     const body = draw[kind](data);
     return trang(t,`<g data-hinh="1">${body}</g>`,{ buoc: Math.min(5,Math.ceil(i*5/(pages.length-1))) });
   });
-  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:{0:'Sources',1:'JVM',2:'Data types',3:'Collections',4:'Generics',10:'Concurrency',11:'Patterns',12:'Performance',13:'Interviews',14:'CTCache'}[bai.split('.')[0]],
+  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:{0:'Sources',1:'JVM',2:'Data types',3:'Collections',4:'Generics',5:'I/O',6:'Streams',7:'Versions',8:'Threads',9:'Concurrency',10:'Concurrency',11:'Patterns',12:'Performance',13:'Interviews',14:'CTCache'}[bai.split('.')[0]],
     bai, chang:['book-open','list','clock','users','flag'].map(icon => [icon]) };
   const hide = '<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   // Nới chữ ở phần khung cho riêng JVC và dời tên chương để chừa chỗ cho URL.

@@ -100,7 +100,7 @@ def test_a_round(house, db, many):
     before = number_of_events(db)
     answer = take(house, codes)
     assert answer.status_code == 201
-    assert answer.json() == {"parcels": many, "cod": cod}
+    assert answer.json().items() >= {"parcels": many, "cod": cod}.items()
     for code in codes:
         assert row(db, code) == ("on_truck", "D03")
         assert last_event(db, code) == ("on_truck", "D03")

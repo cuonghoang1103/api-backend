@@ -50,6 +50,17 @@ import G8_4 from './fa-08-4.mjs';
 import G8_5 from './fa-08-5.mjs';
 import G8_6 from './fa-08-6.mjs';
 import G8_7 from './fa-08-7.mjs';
+import G9_1 from './fa-09-1.mjs';
+import G9_2 from './fa-09-2.mjs';
+import G9_3 from './fa-09-3.mjs';
+import G9_4 from './fa-09-4.mjs';
+import G9_5 from './fa-09-5.mjs';
+import G10_1 from './fa-10-1.mjs';
+import G10_2 from './fa-10-2.mjs';
+import G10_3 from './fa-10-3.mjs';
+import G10_4 from './fa-10-4.mjs';
+import G10_5 from './fa-10-5.mjs';
+import G10_6 from './fa-10-6.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -103,4 +114,15 @@ export const GIANG = {
   'fa-8-5-upload-tep': G8_5,
   'fa-8-6-cache-redis': G8_6,
   'fa-8-7-lab': G8_7,
+  'fa-9-1-testclient': G9_1,
+  'fa-9-2-async-client': G9_2,
+  'fa-9-3-override-dep': G9_3,
+  'fa-9-4-test-stream': G9_4,
+  'fa-9-5-lab': G9_5,
+  'fa-10-1-uvicorn-gunicorn': G10_1,
+  'fa-10-2-dockerfile-fastapi': G10_2,
+  'fa-10-3-bien-moi-truong-prod': G10_3,
+  'fa-10-4-checkpoint-deploy': G10_4,
+  'fa-10-5-opentelemetry': G10_5,
+  'fa-10-6-doi-ban-khong-roi': G10_6,
 };

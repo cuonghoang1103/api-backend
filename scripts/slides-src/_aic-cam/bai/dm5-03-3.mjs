@@ -1,0 +1,25 @@
+export const title = "Enterprise Status Reporting: RAG, % Complete, Burndown, Velocity & CFD";
+export const pages = [
+  ["cover", "Does a green dashboard mean the project is safe?", "Read the warning signs behind a colour before deciding what to tell the lecturer."],
+  ["chart", "The remaining work has stopped falling", "A flat line is a reason to inspect the cards.", "down"],
+  ["sheet", "Four signals make up the status report", "A serious warning in one area can change the whole report.", "Signal/Check", "Schedule/Critical path and reserve", "Scope/Unapproved changes", "Quality/Tests and open defects", "Effort/Actual focused hours"],
+  ["rag", "The critical path is on time", "The example starts with enough reserve and no other warnings.", "0"],
+  ["rag", "Two days of delay turn the report amber", "Recovery still looks possible within this iteration.", "2"],
+  ["rag", "Three days cross the red threshold", "More than two days of critical delay triggers a warning.", "3"],
+  ["guess", "Which colour should the lead report?", "Only schedule is red. All three other signals are green.", "Green by majority", "Amber as an average", "Red with the cause"],
+  ["edit", "C keeps the schedule warning visible", "Averaging colours can hide the decision that cannot wait.", "Most areas are green.", "Red because the critical path is three days late.", "Ask which optional work can move."],
+  ["timeline", "Writing code earns only partial progress", "The internal scale follows evidence at each stage.", "Requirement progress", "Planned/0%", "Analyzed/20%", "Coded/50%", "Integrated/75%"],
+  ["checklist", "Full completion requires a verified result", "A closed requirement has evidence beyond a working screen.", "Tested · 100% internal progress", "System test passed", "Evidence linked", "Related documents updated", "Card closed"],
+  ["sheet", "Two tasks can carry different weights", "The longer task contributes more to the work estimate.", "Task/Plan/Stage/Earned", "Tested/6 h/100%/6 h", "Coded/2 h/50%/1 h", "Total/8 h/Weighted/*7 h"],
+  ["ledger", "The weighted result is 87.5 percent", "A simple average would treat both tasks as equally large.", "0", "Progress calculation", "Planned effort:6 + 2 = 8 hours", "Earned effort:6 + 2 × 50% = 7 hours", "Weighted share:7 ÷ 8 × 100 = 87.5%", "Equal weights:(100% + 50%) ÷ 2 = 75%"],
+  ["chart", "A rising scope line can explain slow progress", "Compare completed work with the changing total.", "up"],
+  ["chart", "A widening band can reveal a queue", "Work is entering the process faster than it leaves.", "flow"],
+  ["ticket", "The review column can hide unfinished work", "A card waiting for review still counts as unfinished.", "Week 5 example", "In review", "Three cards await checks", "Board/3_Done", "Chart/In Review", "Next/Help clear the queue"],
+  ["split", "Internal and escaped defects tell different stories", "Few internal findings do not guarantee a healthy release.", "Internal defects", "Escaped defects", "Team finds them/Reviewer finds them", "Fix before handoff/Record after handoff", "Check test coverage/Review missed cases"],
+  ["form", "A status card ends with a decision request", "The remaining reserve explains the amber warning.", "0", "Week 5 · separate example", "Overall/Amber and stable", "Reserve/9% remaining", "Risk/Exam week reduces capacity", "Request/Move optional filters"],
+  ["interview", "Why is the project amber despite passing tests?", "The tests cover quality.", "Only nine percent of the time reserve remains.", "All successful builds mean green."],
+  ["chat", "More cards do not mean more working features", "A metric can lose meaning when people chase the number.", "Lead/Why did the card count rise?", "Developer/We split the same work.", "Tester/Which new result can I check?", "Lead/Keep the original evidence."],
+  ["practice", "Build a status card from your own board", "Rate each dimension from evidence.", "Recalculate progress with planned hours.", "Ask for one concrete decision."],
+  ["wire", "A shop team can inspect its own queue", "The same chart can expose a checkout review delay.", "Shop dashboard", "Work stage", "Checkout review", "Open cards", "Waiting for checks"],
+  ["recap", "A useful dashboard leads to action", "Report the worst signal.", "Weight progress by effort.", "Inspect growing queues.", "Explain the next decision."]
+];

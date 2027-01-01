@@ -1,0 +1,23 @@
+export const title = "Estimation & Scheduling: 3 Iterations, Gates, Critical Path & Buffers";
+export const pages = [
+  ["cover", "Will the booking demo be ready on time?", "Measure available hours, estimate uncertain work and find the tasks that can move the deadline."],
+  ["timeline", "The last ferry leaves at six", "The trip plan leaves no room for a stop.", "Travel plan", "12 noon/Leave home", "600 km/Distance", "100 km per hour/Assumed speed", "6 pm/Last ferry"],
+  ["guess", "Would you trust the noon departure?", "The last ferry cannot wait for your car.", "Leave earlier for delays.", "Keep the exact driving time.", "Count the ferry as extra time."],
+  ["edit", "A leaves time for the unexpected", "Correct arithmetic cannot rescue an optimistic assumption.", "Leave at noon with no stops.", "Leave earlier and plan the stops.", "Check what slowed the last trip."],
+  ["ledger", "A free hour is not always a focused hour", "Start with time that really exists on the calendar.", "1", "Weekly capacity · example", "Available time:24 hours", "Focused time:24 × 0.75 = 18 hours", "Reserve:18 × 20% = 3.6 hours", "Work budget:18 − 3.6 = 14.4 hours"],
+  ["ledger", "Setup and interruptions reduce focus time", "Only eighteen hours remain for concentrated work.", "2", "Weekly capacity · example", "Available time:24 hours", "Focused time:24 × 0.75 = 18 hours", "Reserve:18 × 20% = 3.6 hours", "Work budget:18 − 3.6 = 14.4 hours"],
+  ["ledger", "Set aside time for problems before assigning work", "The reserve comes from the focused hours.", "3", "Weekly capacity · example", "Available time:24 hours", "Focused time:24 × 0.75 = 18 hours", "Reserve:18 × 20% = 3.6 hours", "Work budget:18 − 3.6 = 14.4 hours"],
+  ["ledger", "The team can now budget the planned tasks", "Subtract the reserve once to get the work budget.", "4", "Weekly capacity · example", "Available time:24 hours", "Focused time:24 × 0.75 = 18 hours", "Reserve:18 × 20% = 3.6 hours", "Work budget:18 − 3.6 = 14.4 hours"],
+  ["sheet", "An unfamiliar task deserves three estimates", "These practice values describe possible durations for one task.", "Scenario/Symbol/Example days", "Fast/O/0.5", "Most likely/M/1", "Slow/P/2"],
+  ["ledger", "The likely case carries four times the weight", "The weighted estimate is slightly over one working day.", "0", "PERT · practice calculation", "Weights:1 + 4 + 1 = 6", "Weighted sum:0.5 + 4 × 1 + 2 = 6.5", "Expected effort:6.5 ÷ 6 ≈ 1.08 days"],
+  ["gantt", "Booking depends on the earlier design work", "Each bar covers the weeks assigned to that part.", "Project week", "Scope/1/1", "Stories and review/2/3", "Access and catalog/4/4", "Booking and checks/5/7", "Exceptions/8/8"],
+  ["gantt", "A delay on the longest chain can move delivery", "This example leaves no spare week on the main path.", "Project week", "Access and catalog/4/4", "Booking and checks/5/7", "Exceptions/8/8", "Dashboard/9/9", "Final tests/10/10"],
+  ["timeline", "Four checkpoints account for the full grade", "The lecturer sets these milestones for the course.", "SWP391 assessment", "Week 3/15%", "Week 8/20%", "Week 10/25%", "Final/40%"],
+  ["checklist", "Week three needs evidence behind the design", "The minimum counts are only the start of the review.", "Week 3 · minimums", "15 specification pages", "12 user stories", "8 entities in the data model", "6 AI log entries"],
+  ["interview", "What if your estimate is far off?", "I compare recorded hours with finished work.", "I check the critical path before moving optional work.", "I remove testing from the plan."],
+  ["split", "A shop has a different critical path", "A payment test needs a working checkout first.", "Needed first", "Waiting work", "Product stock/Checkout", "Checkout/Payment callback", "Payment result/Order update"],
+  ["ticket", "An internal checkpoint can expose trouble early", "Test the hardest assumption before it can stop other work.", "G0", "Week 2", "Can two requests claim one slot?", "Method/Small technical trial", "Evidence/Save the observed outcome"],
+  ["chat", "A late feature can put the demo at risk", "Keep access checks in place during the final tests.", "Developer/Can we add a PDF export?", "Tester/Access checks are unfinished.", "Lead/Move the export.", "Tester/Repeat the permission test."],
+  ["recap", "A deadline needs a plan that can survive delays", "Measure real capacity.", "Estimate uncertain work.", "Trace the critical path.", "Protect the final checks."],
+  ["practice", "Build a short schedule for your own week", "Remove unavailable hours.", "Reserve time for surprises.", "Mark the task that blocks the next one."]
+];

@@ -31,13 +31,13 @@ stretches = np.linalg.svd(gears)[1]`,
 Here is the trouble. Both thermometers say the same thing, so the weights 900 and -899 guess as well as 1 and 0. One tiny wobble and the weights jump somewhere else.
 The cure is called ridge: charge a fee for large weights. You do not have to prove anything, just follow 3 steps.
 Step 1. Flip the table X, so that its rows become columns. The flipped table is written Xᵀ. Multiply: Xᵀ @ X and Xᵀ @ y.
-Step 2. Add the fee \`lam\` to every number on the diagonal of Xᵀ @ X, from the top left to the bottom right. Leave the other numbers alone. Call the result M.
+Step 2. The fee is a number called \`lam\`. That is short for lambda, the Greek letter λ that books use here; the full word \`lambda\` already has another meaning in Python. Add \`lam\` to every number on the diagonal of Xᵀ @ X, from the top left to the bottom right. Leave the other numbers alone. Call the result M.
 Step 3. Find the list w for which M @ w = Xᵀ @ y.¦
 Chủ lò bánh cắm hai nhiệt kế vào cùng một lò, và hai cây luôn hiện con số gần như bằng nhau. Từ đó ông đoán bánh sẽ vàng tới đâu: \`guess = w[0] × nhiệt kế 1 + w[1] × nhiệt kế 2\`. Các số trong w gọi là trọng số, và việc tìm ra chúng từ những ngày đã qua gọi là hồi quy.
 Rắc rối nằm ở đây. Hai nhiệt kế nói cùng một điều nên bộ trọng số 900 và -899 đoán cũng tốt như 1 và 0. Chỉ cần rung nhẹ là trọng số nhảy đi nơi khác.
 Cách chữa có tên là ridge: thu một khoản phí với trọng số lớn. Bạn không phải chứng minh gì, chỉ làm theo 3 bước.
 Bước 1. Lật bảng X để hàng thành cột. Bảng đã lật viết là Xᵀ. Bạn nhân ra Xᵀ @ X và Xᵀ @ y.
-Bước 2. Cộng khoản phí \`lam\` vào từng số trên đường chéo của Xᵀ @ X, từ góc trên trái xuống góc dưới phải. Các số khác giữ nguyên. Gọi kết quả là M.
+Bước 2. Khoản phí là một con số tên \`lam\`. Đó là viết tắt của lambda, chữ Hy Lạp λ mà sách hay dùng ở chỗ này; nguyên chữ \`lambda\` thì Python đã dùng vào việc khác. Cộng \`lam\` vào từng số trên đường chéo của Xᵀ @ X, từ góc trên trái xuống góc dưới phải. Các số khác giữ nguyên. Gọi kết quả là M.
 Bước 3. Tìm danh sách w sao cho M @ w = Xᵀ @ y.`,
     spec: ['`X` is a list of rows of numbers, one row per day. `y` is a list with one number per day. `lam` is a number greater than 0. Use the numbers as they are: no extra column, no averages taken away.¦`X` là danh sách các hàng số, mỗi ngày một hàng. `y` là danh sách mỗi ngày một con số. `lam` là số lớn hơn 0. Bạn dùng nguyên các con số: không thêm cột, không trừ trung bình.',
       'Tools: `np.eye(d)` is a d × d table with 1 on the diagonal and 0 elsewhere. `np.linalg.solve(M, r)` finds the w with M @ w = r.¦Công cụ: `np.eye(d)` là bảng d × d có số 1 trên đường chéo và số 0 ở chỗ khác. `np.linalg.solve(M, r)` tìm w thoả M @ w = r.',

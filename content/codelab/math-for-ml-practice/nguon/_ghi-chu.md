@@ -13,7 +13,7 @@ Không sửa bài giảng. Tính nhẩm lại các ví dụ số của Mục 0 �
 
 - Số và chữ bị đổi lẫn nhau: "2 copies of w" (10.1), "larger 1" (10.1: "a poor choice on a larger 1", "the biggest 1"), "1, two and 4" (11.4), "take either one or minus 1" (10.4).
 - Bài 8.4 và 9.5: câu sau "Common mistake" thiếu động từ hoặc bị ghép dở ("Add the variances because the means add would give…", "Replace every NaN…").
-- Bài 10.2 và 13.4 nói tới scikit-learn 1.10 với `LogisticRegression(alpha=…)` thay cho `C`. Chưa kiểm được ở đây vì máy chấm không có bản đó. Các đề không dùng scikit-learn.
+- Bài 10.2 và 13.4 nói tới scikit-learn 1.10 với `LogisticRegression(alpha=…)` thay cho `C`. Đã thử trên scikit-learn 1.10.0: bài viết đúng, `C` mới là tên đang bị bỏ dần. Các đề không dùng scikit-learn.
 
 ## Phiên bản numpy
 

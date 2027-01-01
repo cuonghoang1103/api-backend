@@ -86,8 +86,8 @@ return rule, mirror`,
   }),
   viet({
     ten: 'The butterfly house door¦Cánh cửa nhà bướm',
-    mo: `The butterfly house has a door that opens by itself. A tiny model looks at two sensors, x₁ and x₂, and works in three steps you know by now.
-Step 1, a weighted sum: \`z = w₁x₁ + w₂x₂ + b\`. Step 2, the sigmoid \`p = 1 / (1 + exp(-z))\`, a curve that turns any number into a chance between 0 and 1. Step 3, the loss: for a visitor the row costs \`-log(p)\`, for an empty path it costs \`-log(1 - p)\`. The loss is small when the model gave a high chance to the truth.¦Nhà bướm có cánh cửa tự mở. Một mô hình nhỏ nhìn hai cảm biến x₁, x₂ rồi làm ba bước mà giờ bạn đã quen.
+    mo: `The butterfly house has a door that opens by itself. A tiny model looks at two sensors, x₁ and x₂, and works in three steps.
+Step 1, a weighted sum: \`z = w₁x₁ + w₂x₂ + b\`. Step 2, the sigmoid \`p = 1 / (1 + exp(-z))\`, a curve that turns any number into a chance between 0 and 1. Step 3, the loss: for a visitor the row costs \`-log(p)\`, for an empty path it costs \`-log(1 - p)\`. The loss is small when the model gave a high chance to the truth.¦Nhà bướm có cánh cửa tự mở. Một mô hình nhỏ nhìn hai cảm biến x₁, x₂ rồi làm ba bước.
 Bước 1, tổng có trọng số: \`z = w₁x₁ + w₂x₂ + b\`. Bước 2, hàm sigmoid \`p = 1 / (1 + exp(-z))\`, một đường cong biến số nào cũng thành xác suất nằm giữa 0 và 1. Bước 3, độ lệch: dòng có khách thì tốn \`-log(p)\`, dòng đường vắng thì tốn \`-log(1 - p)\`. Độ lệch nhỏ khi mô hình đã đặt xác suất cao vào đúng sự thật.`,
     spec: ['`rows` is a non-empty list of `(x1, x2, y)`. y is 1 for a visitor and 0 for an empty path. `w` is `(w1, w2)`, `b` is a number.¦`rows` là danh sách không rỗng các bộ `(x1, x2, y)`. y là 1 khi có khách, là 0 khi đường vắng. `w` là `(w1, w2)`, `b` là một con số.',
       'Return `(chances, loss)`. `chances` is the list of p, one float per row. `loss` is the average cost over the rows, a float. Use the natural log.¦Bạn trả về `(chances, loss)`. `chances` là danh sách các p, mỗi dòng một số thực. `loss` là trung bình phần tốn của các dòng, kiểu số thực. Bạn dùng logarit tự nhiên.',

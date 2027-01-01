@@ -1,0 +1,19 @@
+export const title = "Running a project: npm, mvn, environment variables, busy ports, background servers";
+export const pages = [
+  ["cover","Who is using port 21510?","A second copy of the cart server refuses to start."],
+  ["terminal","Find the project commands","Ask npm for the list before you start anything.","npm · first entries","npm run\nLifecycle scripts included in gio-hang@1.2.0:\n  start\n    node src/server.js\n  test\n    node --test","start","The start script runs the server file."],
+  ["terminal","Check the code first","Ask npm to run the check task.","npm · syntax check","npm run check\n> node --check src/server.js && node --check src/cart.js\necho \"exit=$?\"\nexit=0","exit=0","Zero means this task succeeded."],
+  ["terminal","Read the settings for one run","The two values live only for this command.","Config · selected fields","PORT=21511 SHIPPING_FLAT_VND=0 npm run -s config\n{\"port\":21511,\"currency\":\"VND\",\"shippingFlatVnd\":0,…}","PORT=21511","The port and fee both changed."],
+  ["terminal","Which port does the server use?","Read the server file for its own default.","Source · server settings","const PORT = Number(process.env.PORT || 21510);\nconst DELAY = Number(process.env.STARTUP_DELAY_MS || 0);","21510","The server has its own fallback port."],
+  ["question","What will the second server print?","The first copy is listening on the same address.","Your turn","PORT=21510 node src/server.js","21510","Say your answer before you turn the page."],
+  ["result","The address is already in use","Check the owner before you stop anything.","Answer","Error: listen EADDRINUSE: address already in use 127.0.0.1:21510\n  code: 'EADDRINUSE',","EADDRINUSE","Look at the marked line."],
+  ["terminal","Find the listener","Ask for open connections on this port.","macOS · sample","lsof -nP -iTCP:21510 -sTCP:LISTEN\nCOMMAND   PID  USER … NAME\nnode    53990 admin … TCP 127.0.0.1:21510 (LISTEN)","53990","Use your own process number."],
+  ["terminal","Check who started it","Read the user and the full command.","macOS · sample","OWNER_PID=\"$(lsof -tiTCP:21510 -sTCP:LISTEN)\"\nps -o pid,ppid,user,comm,args -p \"$OWNER_PID\"\n  PID  PPID USER  COMM ARGS\n53990 53976 admin node node src/server.js","node src/server.js","The number alone tells us too little."],
+  ["gate","What if it belongs to someone else?","Leave the other service running.","Port 21510","Your own old server?","Check before stopping","Pick a free port"],
+  ["terminal","Leave the terminal free","Use a fresh log name. The command replaces the old log.","Bash · practice server","PORT=21512 STARTUP_DELAY_MS=400 node src/server.js > may-chu.log 2>&1 &\nSERVER_PID=$!","SERVER_PID","Keep this shell open for the next steps."],
+  ["terminal","Ask if the server is ready","A running process may still be starting.","Bash · after startup","curl -s http://127.0.0.1:21512/health; echo \"\"\n{\"ok\":true,\"service\":\"gio-hang\",\"port\":21512}","/health","The reply names the service and the port."],
+  ["terminal","Read the cart too","Use the same port with a different path.","Bash · cart reply","curl -s http://127.0.0.1:21512/api/cart; echo \"\"\n{\"items\":[],\"total\":0}","items","The new cart is empty."],
+  ["terminal","Stop only your own test server","Check the saved number and the command before stopping.","Same Bash window","kill \"$SERVER_PID\"\nwait \"$SERVER_PID\"\ncat may-chu.log","wait","Wait for the child process before reading the log."],
+  ["terminal","Did the server close cleanly?","Read the last request and the stop message.","Server log · selected lines","[READY] gio-hang listening on http://127.0.0.1:21512\n[REQ] GET /health\n[REQ] GET /api/cart\n[STOP] … SIGTERM","SIGTERM","SIGTERM asks the program to finish."],
+  ["timeline","Hand the port back","The next person can now use the practice port.","Linh","Cart server","Ask for the cart","Send the reply and close"],
+];

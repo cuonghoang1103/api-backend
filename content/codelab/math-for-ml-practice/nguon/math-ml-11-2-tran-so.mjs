@@ -36,15 +36,15 @@ return lost, overflow, float(next_S)`,
       ['A slope that was 0 before is not lost.¦Độ dốc vốn đã bằng 0 thì không tính là bị mất.', 'if g != 0 and p <= 2 ** -25', 'if p <= 2 ** -25'],
       ['An overflow comes first.¦Tràn phải được xét trước.', 'if overflow:\n    next_S = S / 2\nelif lost:\n    next_S = S * 2', 'if lost:\n    next_S = S * 2\nelif overflow:\n    next_S = S / 2'],
       ['The limits apply to the product, not to the slope.¦Hai giới hạn áp cho tích, không áp cho độ dốc.', 'overflow = any(p >= 65520 for p in products)', 'overflow = any(abs(g) >= 65520 for g in slopes)']],
-    goi: ['numpy'],
     khac: `
-import numpy as np
-exact = np.array(slopes, dtype=np.float64)
-with np.errstate(over='ignore'):
-    short = (exact * S).astype(np.float16)  # let the real format decide
-gone = int(np.count_nonzero((short == 0) & (exact != 0)))
-full = bool(np.isinf(short).any())
-return gone, full, S / 2.0 if full else (S * 2.0 if gone else S * 1.0)`,
+smallest, largest = 0.5 ** 25, 65520
+gone, full = 0, False
+for g in slopes:
+    size = abs(g) * S
+    full = full or size >= largest
+    gone += 0 < abs(g) and size <= smallest
+factor = 0.5 if full else (2.0 if gone else 1.0)
+return int(gone), full, S * factor`,
     goiY: 'Make the list of products first. Then the two questions are simple loops.¦Bạn lập danh sách tích trước. Sau đó hai câu hỏi chỉ là hai vòng lặp đơn giản.',
     gt: 'Multiplying the loss by S multiplies every slope by S, by the chain rule. After storing, all slopes are divided by S again, so the training itself does not change. Only the rounding trouble disappears.¦Nhân mất mát với S thì mọi độ dốc cũng được nhân S, theo quy tắc chuỗi. Lưu xong, mọi độ dốc được chia lại cho S, nên việc huấn luyện không thay đổi. Chỉ rắc rối do làm tròn là biến mất.',
     mau: 'this is `GradScaler` in PyTorch. When it meets an overflow it skips the step and halves the factor, so a few skipped steps at the start are normal.¦đây là `GradScaler` trong PyTorch. Gặp tràn số, nó bỏ qua bước đó và giảm một nửa hệ số, nên vài bước bị bỏ lúc đầu là chuyện bình thường.',

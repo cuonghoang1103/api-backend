@@ -368,6 +368,30 @@
       "name": "12.3 Where to go next: real courses and books (there is no \"math for ML\" certificate)",
       "level": "INTERMEDIATE",
       "description": "Giảng lại quy tắc cho em trai · Mỗi ngày tung bóng đóng vai người lạ một lần"
+    },
+    {
+      "slug": "math-ml-13-1-bai-toan",
+      "name": "13.1 The problem: lab sensor readings (temperature, humidity, power) and what \"abnormal\" means",
+      "level": "INTERMEDIATE",
+      "description": "Bác gác đêm lúc nào cũng nói \"yên ổn\" · Nhật ký hầm rượu · Máy canh em bé gọi trễ bao lâu?"
+    },
+    {
+      "slug": "math-ml-13-2-pca-gaussian",
+      "name": "13.2 PCA plus a multivariate Gaussian: an anomaly score from first principles",
+      "level": "INTERMEDIATE",
+      "description": "Trung bình của ai? · Chuồng ngựa học thế nào là bình thường · Từ đâu thì gọi là \"lạ\"?"
+    },
+    {
+      "slug": "math-ml-13-3-logistic-canh-bao",
+      "name": "13.3 A logistic-regression alert model trained with your own Adam",
+      "level": "INTERMEDIATE",
+      "description": "Trọng số lớn phải trả tiền thuê · Hoá đơn và độ dốc của nó · Đàn ong có cảnh báo sớm"
+    },
+    {
+      "slug": "math-ml-13-4-so-sanh-bao-cao",
+      "name": "13.4 Compare with scikit-learn, write it up, and tell the story in an interview",
+      "level": "INTERMEDIATE",
+      "description": "Máy báo khói được cập nhật · Hai trọng tài, một vạch · Đồng hồ nước ngủ quên · Một đêm trong phòng điều khiển nhà kính"
     }
   ]
 }

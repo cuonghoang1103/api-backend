@@ -54,6 +54,13 @@ function hinh(kieu, caption, height, ve) {
   });
 }
 
+// Dùng câu chú thích của bộ vẽ làm câu dẫn ngay trước hình.
+export function dan(ve, en, vi, ...args) {
+  const captions = [en, vi];
+  return ve(captions, ...args).map((html, i) =>
+    `<div class="hinh-bo-sung"><p>${captions[i]}</p>${html.replace(`<br>${captions[i]}</p>`, '</p>')}</div>`);
+}
+
 // Mỗi dòng là [giờ, cột gửi, cột nhận, nhãn, trạng thái]. Cột trùng nhau là ghi tại chỗ.
 export function lan(caption, ben, ...buoc) {
   const height = 46 + 62 * buoc.length;

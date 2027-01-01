@@ -25,3 +25,22 @@
 - 13.3–13.4 dùng dữ liệu ví dụ cho phỏng vấn. Kiểm lại vai trò và kết quả thật trước khi kể về một dự án.
 - 14.1–14.5 là đề bài. Mã Java chỉ minh hoạ ở miền thư viện. Kiểm các phiên bản, lệnh chạy, quy tắc ArchUnit, CI và cách dựng sơ đồ trong kho của nhóm thực hiện. Đồng bộ Spring Modulith 2.x với Spring Boot 4 nếu nhóm chọn dùng.
 - Cần đối chiếu liên kết Academy trên bản dữ liệu có đủ khoá SWD392 và STM301. Bản repo này thiếu nội dung đích. Các liên kết ngoài chưa được kiểm qua mạng.
+
+# Chương 0 và 3–8 · Ghi nhận khi thêm hình
+
+## Số tiền trong ví dụ
+
+- Bài 7.1, `s07-tactical-domain-driven-design.mjs`, mục 3 ghi “33.333,33 × 3 = 99.999,99 — bốc hơi mất 1 đồng!” và bản Anh ghi “33,333.33 × 3 = 99,999.99 — 1 đồng vanishes into thin air!” Chênh lệch ở phép tính này là 0,01 đồng. Khi lấy phần nguyên 33.333 đồng cho mỗi người thì tổng là 99.999 đồng, còn dư đúng 1 đồng để chia như ví dụ `Money.allocate(3)`.
+
+## Lệnh thực hành trong bản làm việc hiện tại
+
+- Bài Bắt đầu tại đây (1/2), `s00-why-software-architecture-is-its-own-dis.mjs`, ghi “Mở terminal tại thư mục làm việc và chạy `node chay/swarch-0-8-bat-dau-tai-day/01-compare-change-cost.ts`.” Lệnh này trả `MODULE_NOT_FOUND` trên Node 26.8.1. Cả 34 bài lý thuyết vừa rà đều có lệnh chạy từ `chay/swarch-…` nhưng bản làm việc thiếu thư mục `chay/`. Cần kiểm tra gói mã đi kèm khi phát cho người học. Chưa xác định lỗi trong mã demo.
+
+## Mốc giới thiệu bài học
+
+Các trích đoạn dưới đây dùng “đang biên soạn” hoặc “sắp ra mắt” cho bài đã có nội dung trong `content/courses/`. Cần đối chiếu lịch mở trên web trước khi sửa.
+
+- 0.2, `s00-why-software-architecture-is-its-own-dis.mjs` — “Ở khoá Apache Kafka (đang biên soạn)” và “Mở System Design (đang biên soạn)”.
+- 3.2 và 3.4, `s03-monolithic-architecture-styles.mjs` — “bài sắp ra mắt System Design 12.3”, “bài sắp ra mắt Data Engineering 3.1 — ETL và ELT”, “bài sắp ra mắt Kafka 8.1 — Kafka Streams”.
+- 4.1, 4.3, 4.4 và 4.5, `s04-distributed-architecture-styles-and-choo.mjs` — “bài sắp ra mắt API Gateway 0.1”, “bài sắp ra mắt System Design 12.3”, “các bài sắp ra mắt Kafka 4.4 và Background Jobs 6.3”, “bài sắp ra mắt Kafka 0.1”, “Chương 4 sắp ra mắt của khoá Cloud Architecture”, “các bài sắp ra mắt Cloud Architecture 4.1, Cloud Architecture 4.5”.
+- 8.1, 8.2, 8.3 và 8.5, `s08-event-driven-architecture-in-depth.mjs` — “khoá sắp ra mắt Kafka · Bài 8.4”, “Cloud Architecture · Bài 4.3 (sắp ra mắt)”, “Background Jobs · Bài 6.4 (sắp ra mắt)”, “Kafka 5.3 — JSON, Avro, Protobuf và Schema Registry — sắp ra mắt”, “khoá sắp ra mắt Data Engineering · Bài 8.3”, “Kafka 4.1 và Kafka 4.3 sắp ra mắt”.

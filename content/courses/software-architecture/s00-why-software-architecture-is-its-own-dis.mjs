@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-01T20:57. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-0.mjs';
+
 export default {
   title: "Section 0 — Why software architecture is its own discipline|||Mục 0 — Vì sao kiến trúc phần mềm là một nghề riêng",
   description: "Kiến trúc là gì, lịch sử, những thất bại do kiến trúc, và nối tiếp từ SWD392.",
@@ -39,6 +41,7 @@ export default {
 <p>Now flip the "what if": what if the same four students jump straight to six microservices with separate Docker containers, Kafka topics, and distributed sagas on Week 1? They spend six weeks wiring network retries, debugging missing logs across containers, and fixing local RAM crashes before a single room can be booked. Good architecture is not "maximum sophistication" — it is matching the shape of the system to the real constraints of the team and workload.</p>
 
 
+${hinh[0][0][0]}
 <h3>See it and run it yourself: measuring the "cost of change" in Node.js</h3>
 <p>Talking about "hard to change" stays fuzzy until you measure it on real code. Let us compare two tiny implementations of the exact same LabFlow rule — <em>a student may hold at most two active lab bookings, and two students cannot book the same room slot</em> — using Node's built-in <code>node:sqlite</code> database.</p>
 <p><em>Environment note:</em> Node runs <code>.ts</code> files natively with erasable TypeScript syntax (no <code>enum</code>, no <code>namespace</code>, no parameter properties like <code>private x</code>) by default from Node 23.6 and Node 22.18 (older Node 22 releases need <code>--experimental-strip-types</code>). Built-in <code>node:sqlite</code> works without a flag from Node 22.13 / 23.4. Every output below was measured live on the authoring machine (macOS arm64, Node 26.8.1) — timings on your laptop will differ, while the structural results will match.</p>
@@ -215,6 +218,7 @@ ArchRule domainMustNotDependOnJpa = noClasses()
   - Give up: Extra interface/adapter files and discipline to avoid cross-module table joins.
   - Revisit when: One module (e.g. IoT telemetry ingestion) needs independent scaling or a separate team.</code></pre>
 
+${hinh[0][1][0]}
 <h3>Almost sixty years of history: where these ideas came from</h3>
 <p>Software architecture did not appear out of nowhere with cloud computing or microservices. Almost every pattern you will use in this course is an answer to a painful lesson learned over nearly six decades. Knowing the timeline stops you from mistaking a 50-year-old principle for a passing hype word:</p>
 
@@ -484,6 +488,7 @@ Even if traffic leaked to srv-08: srv-08 (v1-legacy-power-peg) -&gt; unknown fla
 <p>Giờ lật ngược câu hỏi: <em>nếu</em> cũng đúng 4 sinh viên đó nhưng tuần 1 lại vội tách ngay thành 6 microservices, 6 container Docker, Kafka và saga phân tán? Cả nhóm sẽ đốt hết 6 tuần đầu chỉ để nối mạng, sửa lỗi retry, dò log rải rác trên nhiều container và cứu laptop hết RAM — trong khi tính năng đặt phòng đầu tiên vẫn chưa chạy xong. Kiến trúc tốt không phải là kiến trúc "nghe xịn nhất", mà là kiến trúc khớp nhất với cỡ đội, ngân sách và bài toán thật.</p>
 
 
+${hinh[0][0][1]}
 <h3>Chạy thử tận mắt: đo "chi phí thay đổi" giữa code dính chặt và code có ranh giới</h3>
 <p>Nói "khó đổi" bằng chữ vẫn hơi mơ hồ cho tới khi bạn tự đo trên code chạy thật. Ta cùng so sánh hai bản cài đặt nhỏ của đúng một luật nghiệp vụ LabFlow — <em>mỗi sinh viên giữ tối đa 2 lịch đặt phòng đang hoạt động, và hai sinh viên không được đặt trùng cùng một phòng trong cùng khung giờ</em> — dùng cơ sở dữ liệu tích hợp sẵn <code>node:sqlite</code> của Node.js.</p>
 <p><em>Lưu ý phiên bản máy bạn:</em> Node.js chạy thẳng tệp <code>.ts</code> mặc định từ Node 23.6 và Node 22.18 (với cú pháp kiểu xoá được: không dùng <code>enum</code>, <code>namespace</code> hay <code>private x</code> trong tham số constructor; bản Node 22 cũ hơn cần thêm cờ <code>--experimental-strip-types</code>). Mô-đun <code>node:sqlite</code> dùng không cần cờ từ Node 22.13 / 23.4. Mọi output bên dưới đều đo trực tiếp trên máy soạn (macOS arm64, Node 26.8.1) — thời gian mili-giây trên máy bạn sẽ khác đôi chút, còn kết quả cấu trúc sẽ giống hệt.</p>
@@ -660,6 +665,7 @@ ArchRule domainMustNotDependOnJpa = noClasses()
   - Mất: thêm file interface/adapter và phải giữ kỷ luật không JOIN chéo bảng giữa các module.
   - Xem xét lại khi: một module (ví dụ thu dữ liệu cảm biến IoT) cần mở rộng độc lập hoặc có đội riêng.</code></pre>
 
+${hinh[0][1][1]}
 <h3>Lịch sử kiến trúc phần mềm: gần 60 năm từ phòng máy 1968 tới hệ phân tán hiện đại</h3>
 <p>Kiến trúc phần mềm không phải thứ mới xuất hiện cùng thời cloud hay microservices. Gần như mọi kỹ thuật trong khoá học này đều là câu trả lời cho những bài học đắt giá tích luỹ suốt gần sáu thập kỷ. Nắm dòng thời gian giúp bạn phân biệt đâu là nguyên lý bền vững 50 năm, đâu chỉ là xu hướng nhất thời:</p>
 
@@ -997,6 +1003,7 @@ Even if traffic leaked to srv-08: srv-08 (v1-legacy-power-peg) -&gt; unknown fla
 </tbody>
 </table>
 
+${hinh[1][0][0]}
 <h3>An architect does not just draw boxes: coding, writing, negotiating, and verifying</h3>
 <p>If someone tells you "architects draw diagrams and developers write code", treat that as a warning sign. In healthy engineering teams, an architect's week stands on <strong>four legs</strong>. Remove any one leg and the table collapses:</p>
 
@@ -1204,6 +1211,7 @@ class LabFlowModularityTest {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Write-once" architecture diagrams that rot in a folder.</strong> Drawing a pretty C4 diagram in Week 1, exporting a PNG into Google Docs, and never checking it against the codebase guarantees that by Week 8 nobody believes the diagram. Store C4 definitions and ADRs in Git alongside code, review them in the same Pull Request that changes a boundary, and let an automated test (like Demo 3 or Spring Modulith) alert you the moment code drifts away from the diagram.</p></div>
 
+${hinh[1][1][0]}
 <h3>Where this course sits in the full learning path</h3>
 <p>Software Architecture does not live on an island — it is the synthesis layer connecting university fundamentals, API contracts, large-scale system design, distributed-systems theory, event streaming, and cloud architecture. Here is the complete seven-step path across this platform:</p>
 
@@ -1450,6 +1458,7 @@ class LabFlowModularityTest {
 </tbody>
 </table>
 
+${hinh[1][0][1]}
 <h3>Kiến trúc sư không chỉ vẽ: còn code, viết, thương lượng và kiểm chứng</h3>
 <p>Nếu ai đó nói với bạn "kiến trúc sư chỉ vẽ sơ đồ, lập trình viên mới viết code", hãy coi đó là một dấu hiệu báo động. Ở các đội kỹ thuật lành mạnh, một tuần làm việc của kiến trúc sư đứng trên <strong>bốn chân</strong>. Bỏ mất một chân là chiếc bàn nghiêng ngay:</p>
 
@@ -1657,6 +1666,7 @@ class LabFlowModularityTest {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Sơ đồ kiến trúc "vẽ một lần rồi bỏ quên trong thư mục".</strong> Vẽ một tấm sơ đồ C4 thật đẹp ở Tuần 1, xuất ảnh PNG dán vào Google Docs rồi không bao giờ đối chiếu lại với code thì chắc chắn tới Tuần 8 không còn ai tin tấm hình đó nữa. Hãy lưu định nghĩa C4 và ADR ngay trong Git cạnh mã nguồn, cập nhật chúng trong cùng Pull Request thay đổi ranh giới, và để test tự động (như Demo 3 hoặc Spring Modulith) báo đỏ ngay khoảnh khắc code trôi lệch khỏi sơ đồ.</p></div>
 
+${hinh[1][1][1]}
 <h3>Vị trí khoá này trong lộ trình học trên web</h3>
 <p>Kiến trúc phần mềm không đứng một mình trên hoang đảo — nó là tầng tổng hợp nối kiến thức nền đại học, thiết kế API, thiết kế hệ thống theo quy mô, lý thuyết hệ phân tán, luồng sự kiện và kiến trúc cloud. Đây là lộ trình 7 chặng trọn vẹn trên web:</p>
 
@@ -1935,6 +1945,7 @@ function acceptSubmissionAsync(input: GradeInput) {
 <p>Look closely at that line: <code>Gateway network calls made: 3</code> (not 4). On <code>SUB-101</code>, the worker called <code>gateway-quality-1</code> (call 1 → 401, tripped the breaker) and failed over to <code>gateway-quality-2</code> (call 2 → 200). On <code>SUB-102</code>, the breaker returned <code>503</code> locally without touching the dead gateway and went straight to <code>gateway-quality-2</code> (call 3 → 200). Notice that GoF Strategy was <em>not</em> wrong — it simply operates one level below architecture.</p>
 
 
+${hinh[2][0][0]}
 <h3>Experiment 2 — From a CRUD Class Diagram to an invariant-guarding DDD Aggregate (attacker angle &amp; Java 21)</h3>
 <p>In SWD392, a class diagram often turns directly into an <strong>anemic domain model</strong> — plain data objects with public fields or getters/setters for every column, while business checks scatter across Express controllers or Spring services. Think of an anemic class as an <strong>unlocked lab closet with a whiteboard on the door</strong>: anyone walking past can erase the stock count and write any number. A <strong>DDD Aggregate</strong> (taught in depth in <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-2-aggregate">Lesson 7.2</a>) is a <strong>sealed cabinet with one counter window</strong>: every checkout must pass the clerk, who enforces the rules and logs an official receipt (Domain Event).</p>
 
@@ -1994,6 +2005,7 @@ Blocked invariant violation -&gt; Out of stock: ESP32-KIT-01</div>
 
 <p>In a full Spring Boot project, your application service loads the aggregate inside <code>@Transactional</code>, calls <code>pool.reserve(...)</code>, saves it, and hands <code>pool.drainEvents()</code> to Spring’s <code>ApplicationEventPublisher</code> (with listeners annotated <code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code> — covered in <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-4-domain-event">Lesson 7.4</a>). <strong>Important concurrency boundary:</strong> the Aggregate closes <em>code-path bypasses</em> (no other controller or job can mutate stock around the rule), whereas blocking two <em>concurrent</em> requests racing on the last kit in a real database (where default <code>READ COMMITTED</code> lets both transactions read <code>available_qty = 1</code>) still requires optimistic locking (<code>@Version</code>) or an atomic conditional update (<code>WHERE available_qty &gt; 0</code>) — covered in depth in <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-5-anemic-jpa">Lesson 7.5</a>. <em>(This Spring wiring is illustrative only and not executed here — it requires Spring Boot; the exact domain invariant and event behavior ran above in Demo 4.)</em></p>
 
+${hinh[2][1][0]}
 <h3>Experiment 3 — Boundaries on paper (SWD392) vs automated Fitness Functions in CI</h3>
 <p>In SWD392, you draw clean boxes for layers and subsystems in your SDD report. By week 6 of a real project, a teammate rushing a deadline imports an internal table from another module because "it is faster than calling the public API". Static diagrams on Google Docs never fail a build when code violates them.</p>
 
@@ -2285,6 +2297,7 @@ function acceptSubmissionAsync(input: GradeInput) {
 <p>Để ý đúng dòng <code>Gateway network calls made: 3</code> (chứ không phải 4): ở <code>SUB-101</code>, worker gọi <code>gateway-quality-1</code> (lượt 1 → 401, lập tức bật cầu dao) rồi chuyển sang <code>gateway-quality-2</code> (lượt 2 → 200). Tới <code>SUB-102</code>, cầu dao trả <code>503</code> ngay tại chỗ không tốn thêm cuộc gọi mạng nào tới cổng chết, mà đi thẳng sang <code>gateway-quality-2</code> (lượt 3 → 200). Mẫu GoF Strategy không hề sai — nó chỉ đứng thấp hơn một tầng so với quyết định kiến trúc.</p>
 
 
+${hinh[2][0][1]}
 <h3>Thí nghiệm 2 — Từ Class Diagram CRUD sang DDD Aggregate giữ bất biến (góc kẻ xấu &amp; Java 21)</h3>
 <p>Ở SWD392, nhiều sinh viên chuyển thẳng Class Diagram thành <strong>mô hình miền thiếu máu (Anemic Domain Model)</strong> — những lớp chỉ chứa dữ liệu và getter/setter cho từng cột, còn luật kiểm tra rải rác khắp các controller Express hoặc service Spring. Hãy liên tưởng mô hình thiếu máu như một <strong>tủ thiết bị phòng lab mở toang kèm tấm bảng trắng</strong>: ai đi ngang cũng tự xoá số tồn kho viết lại số mới. Còn <strong>DDD Aggregate</strong> (sẽ học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-2-aggregate">Bài 7.2</a>) giống <strong>tủ niêm phong chỉ mở qua một ô cửa có thủ kho</strong>: mọi lượt mượn đều đi qua đúng một hàm, thủ kho kiểm đủ luật rồi mới trừ kho và xuất biên lai (Domain Event — sự kiện miền).</p>
 
@@ -2344,6 +2357,7 @@ Blocked invariant violation -&gt; Out of stock: ESP32-KIT-01</div>
 
 <p>Trong dự án Spring Boot đầy đủ, tầng Application Service tải aggregate trong <code>@Transactional</code>, gọi <code>pool.reserve(...)</code>, lưu xuống CSDL rồi đẩy <code>pool.drainEvents()</code> qua <code>ApplicationEventPublisher</code> của Spring (bên nghe gắn <code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code> — học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-4-domain-event">Bài 7.4</a>). <strong>Phân biệt rõ ranh giới đồng thời:</strong> bản thân Aggregate khoá kẽ hở <em>lách luật qua nhánh code khác</em> (không controller hay job nào tự ý sửa tồn kho được), còn để chặn hai request <em>đua song song</em> cùng đọc thấy tồn kho bằng 1 dưới mức cô lập <code>READ COMMITTED</code> mặc định ở CSDL thật, bạn bắt buộc phải đi kèm khoá lạc quan (<code>@Version</code>) hoặc câu lệnh cập nhật có điều kiện <code>WHERE available_qty &gt; 0</code> — sẽ học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-7-5-anemic-jpa">Bài 7.5</a>. <em>(Đoạn nối Spring này không chạy trong bài — cần Spring Boot; hành vi bảo vệ bất biến và phát sự kiện tương đương đã chạy thật ở Demo 4 phía trên.)</em></p>
 
+${hinh[2][1][1]}
 <h3>Thí nghiệm 3 — Ranh giới trên giấy (SWD392) vs Fitness Function tự động trong CI</h3>
 <p>Ở SWD392, bạn vẽ hộp tầng và hộp hệ con trong báo cáo SDD rất ngay ngắn. Tới tuần 6 làm đồ án thật, một bạn trong nhóm chạy gấp deadline viết một dòng <code>import</code> chọc thẳng vào bảng nội bộ của module khác vì "lười đi qua API công khai". Sơ đồ nằm trên Google Docs chẳng bao giờ tự kêu lên khi code phá ranh giới.</p>
 
@@ -2581,6 +2595,7 @@ mục 'internal' và giữ xanh bộ kiểm bất biến của Aggregate.</code>
 
 <p><strong>What if…?</strong> Suppose your SWP391/SEP490 team writes a thorough 12-page Design Doc estimating traffic for 50 universities and chooses a Modular Monolith, but skips writing ADRs for data ownership. Six months later during maintenance (or when a new intern joins at FPT Software), someone joins Booking’s table directly with Equipment’s internal inventory table because "it saves one query". Nothing in the old Design Doc explains <em>why</em> cross-module SQL joins were rejected — and without an ADR plus a CI fitness test, the boundary dissolves silently.</p>
 
+${hinh[3][0][0]}
 <h3>Lens 2 — Distributed Systems Ch.8 (2PC, Dual-Write, Saga, Outbox theory) → Runnable Domain Saga + Inbox</h3>
 <p>In <a href="/courses/distributed-systems">Distributed Systems</a> (Chapter 8: <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-1-dual-write">8.1 Dual-write</a>, <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-2-2pc">8.2 2PC</a>, <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-3-saga">8.3 Saga</a>, <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-4-outbox-cdc">8.4 Outbox/CDC</a>), you will study <em>why</em> cross-node atomic commits fail under network partitions. Here is the self-contained foundation in plain words before we turn it into domain design:</p>
 <ul>
@@ -2685,6 +2700,7 @@ public void onReply(ConsumerRecord&lt;String, String&gt; record) {
     <span class="tok-comment">// Map env.payload() -&gt; SagaReply and delegate to pure domain nextState(...)</span>
 }</code></pre>
 
+${hinh[3][1][0]}
 <h3>Lens 3 — Apache Kafka (Ch.4–5, Ch.7–9: Contracts, CDC, Event Sourcing &amp; Ops) → Domain Contracts, Event Sourcing &amp; CQRS</h3>
 <p>In <a href="/courses/kafka">Apache Kafka</a>, the spotlight is on <strong>pipeline mechanics and broker operations</strong>: partition keys (<a href="/courses/kafka/learn?lessonSlug=kafka-2-2-key-partition">2.2</a>), idempotent consumers and dead-letter topics (<a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">4.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-4-4-thu-tu-dlq">4.4</a>), event schemas, partition counts, Schema Registry, and retention/compaction (<a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">5.1</a>–<a href="/courses/kafka/learn?lessonSlug=kafka-5-4-retention-compaction">5.4</a>, tying into our <a href="/courses/software-architecture/learn?lessonSlug=swarch-8-3-hop-dong-su-kien">Lesson 8.3</a>), streaming PostgreSQL’s Write-Ahead Log (WAL) via Debezium CDC (<a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">7.3</a>), Event Sourcing/CQRS on Kafka (<a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">8.4</a>), and monitoring consumer lag (<a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">9.1</a>). Notice that <strong>you do not even need Kafka to understand or implement Event Sourcing and CQRS</strong> — they are <em>domain modeling patterns</em> owned by Software Architecture (Chapter 8–9):</p>
 <ul>
@@ -2935,6 +2951,7 @@ require schemaVersion on every public event, and scan public event contracts for
 
 <p><strong>Nếu… thì sao?</strong> Giả sử nhóm đồ án SWP391/SEP490 của bạn viết một bản Design Doc dài 12 trang ước lượng tải cho 50 trường rất bài bản và chọn Modular Monolith, nhưng quên viết ADR về quyền sở hữu dữ liệu. Sáu tháng sau lúc bảo trì (hoặc khi một bạn thực tập sinh mới vào đội ở FPT Software), ai đó viết câu SQL <code>JOIN</code> thẳng từ module Đặt phòng vào bảng tồn kho nội bộ của module Thiết bị vì “đỡ tốn một lệnh gọi”. Bản Design Doc cũ không giải thích <em>vì sao</em> cấm join chéo bảng — và thiếu ADR kèm fitness function trong CI, ranh giới kiến trúc âm thầm tan rã.</p>
 
+${hinh[3][0][1]}
 <h3>Cặp kính 2 — Distributed Systems Ch.8 (2PC, Dual-Write, Saga, Outbox lý thuyết) → Thiết kế Domain Saga + Inbox chạy thật</h3>
 <p>Ở khoá <a href="/courses/distributed-systems">Distributed Systems</a> (Chương 8: <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-1-dual-write">8.1 Ghi kép</a>, <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-2-2pc">8.2 2PC</a>, <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-3-saga">8.3 Saga</a>, <a href="/courses/distributed-systems/learn?lessonSlug=dist-8-4-outbox-cdc">8.4 Outbox/CDC</a> — sẽ học chi tiết ở mức lý thuyết), bạn sẽ thấy <em>vì sao</em> giao dịch nguyên tử qua nhiều máy hỏng khi mạng đứt đoạn. Dưới đây là phần nền tự đủ bằng lời đời thường trước khi ta chuyển sang thiết kế mô hình miền:</p>
 <ul>
@@ -3039,6 +3056,7 @@ public void onReply(ConsumerRecord&lt;String, String&gt; record) {
     <span class="tok-comment">// Ánh xạ env.payload() -&gt; SagaReply rồi gọi hàm miền thuần nextState(...)</span>
 }</code></pre>
 
+${hinh[3][1][1]}
 <h3>Cặp kính 3 — Apache Kafka (Ch.4–5, Ch.7–9: Hợp đồng, CDC, Event Sourcing &amp; Vận hành) → Hợp đồng Sự kiện, Event Sourcing &amp; CQRS ở tầng miền</h3>
 <p>Ở khoá <a href="/courses/kafka">Apache Kafka</a> (đang biên soạn), trọng tâm là <strong>cơ chế đường ống và vận hành broker</strong>: khoá chia partition (<a href="/courses/kafka/learn?lessonSlug=kafka-2-2-key-partition">2.2</a>), consumer idempotent và dead-letter topic (<a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">4.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-4-4-thu-tu-dlq">4.4</a>), thiết kế sự kiện, số partition, Schema Registry và lưu trữ/compaction (<a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">5.1</a>–<a href="/courses/kafka/learn?lessonSlug=kafka-5-4-retention-compaction">5.4</a>, nối thẳng với <a href="/courses/software-architecture/learn?lessonSlug=swarch-8-3-hop-dong-su-kien">Bài 8.3</a> của khoá này), đọc nhật ký WAL (Write-Ahead Log) của PostgreSQL bằng Debezium CDC (<a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">7.3</a>), Event Sourcing/CQRS trên Kafka (<a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">8.4</a>) và giám sát consumer lag (<a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">9.1</a>). Điểm cực quan trọng bạn cần nhớ: <strong>không cần cài Kafka mới hiểu hay làm được Event Sourcing và CQRS</strong> — chúng là <em>mẫu thiết kế mô hình miền</em> do Software Architecture sở hữu (Chương 8–9):</p>
 <ul>
@@ -3466,6 +3484,7 @@ Rel(api, redis, "Caches &amp; Enqueues", "RESP")
   log4brains (date-prefixed): docs/adr/20261202-eventstorming-board-convention.md
   Template sections: Context | Options Considered | Decision | Consequences</div>
 
+${hinh[4][0][0]}
 <h3>4. ADR tooling in Git: adr-tools, log4brains, and never losing the "why"</h3>
 <p>Think of an ADR folder like a <strong>numbered construction site logbook whose pages are stitched in</strong>. When a structural assumption changes six months later, you never rip out page 0000 and pretend it never happened — you write page 0005 and stamp page 0000 with <code>Superseded by ADR-0005</code>. That way, when a new teammate joins during OJT or maintenance, they immediately see <em>what was tried, why it failed, and what replaced it</em>.</p>
 
@@ -3656,6 +3675,7 @@ class ArchitectureFitnessTest {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Writing dozens of hyper-strict ArchUnit / fitness rules on Day 1 before the team agrees on folder conventions.</strong> Every harmless helper class triggers a cryptic build failure, developers get frustrated, and within a week someone slaps <code>@Disabled</code> on the entire test class. Start with <strong>two high-signal rules</strong>: (1) pure domain cannot import DB/HTTP frameworks, and (2) cross-module imports may only target another module’s public API (<code>public-api.ts</code> in Node / root module package in Spring Modulith). Add more rules only after the team feels a real pain point.</p></div>
 
+${hinh[4][1][0]}
 <h3>6. Setting up a virtual EventStorming board (Excalidraw / Miro) and archiving it in Git</h3>
 <p>Ever watched a 4-person student group argue for two hours because everyone read the same 30-page Word specification and imagined a different workflow? <strong>EventStorming</strong> (created by Alberto Brandolini around 2013 — studied in depth in <a href="/courses/software-architecture/learn?lessonSlug=swarch-6-5-eventstorming">Lesson 6.5</a>) replaces endless text specs with a <strong>detective’s timeline wall</strong>. Everyone places color-coded sticky notes from left (earlier) to right (later) describing what actually happens in the business.</p>
 
@@ -4030,6 +4050,7 @@ Rel(api, redis, "Caches &amp; Enqueues", "RESP")
   log4brains (date-prefixed): docs/adr/20261202-eventstorming-board-convention.md
   Template sections: Context | Options Considered | Decision | Consequences</div>
 
+${hinh[4][0][1]}
 <h3>4. Công cụ ADR trong Git: adr-tools, log4brains và cách không bao giờ mất chữ "vì sao"</h3>
 <p>Hãy hình dung thư mục ADR giống như <strong>cuốn nhật ký công trình đã đánh số trang và đóng gáy chỉ</strong>. Khi một giả định kiến trúc thay đổi sáu tháng sau, bạn tuyệt đối không xé trang 0000 đi giả vờ như chưa từng tồn tại — bạn viết trang 0005 rồi đóng dấu lên trang 0000 dòng <code>Superseded by ADR-0005</code> (đã bị thay thế bởi ADR-0005). Nhờ vậy, khi một đồng đội mới vào dự án lúc đi OJT hay bảo trì, họ nhìn phát hiểu ngay <em>nhóm từng thử cách nào, vì sao bỏ và thứ gì thay vào</em>.</p>
 
@@ -4220,6 +4241,7 @@ class ArchitectureFitnessTest {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Viết hàng chục luật ArchUnit / fitness cực gắt ngay Ngày 1 khi đội còn chưa thống nhất cấu trúc thư mục.</strong> Cứ thêm một lớp tiện ích vô hại là build lại báo đỏ với thông báo khó hiểu, cả đội bực bội và chỉ sau một tuần ai đó dán <code>@Disabled</code> tắt luôn cả lớp test. Hãy khởi đầu bằng <strong>đúng hai luật giá trị cao nhất</strong>: (1) domain thuần không được import framework CSDL/HTTP, và (2) import xuyên module chỉ được đi qua cửa công khai của module kia (<code>public-api.ts</code> bên Node / package gốc module bên Spring Modulith). Chỉ thêm luật mới khi đội thật sự vấp nỗi đau đó.</p></div>
 
+${hinh[4][1][1]}
 <h3>6. Dựng bảng EventStorming ảo (Excalidraw / Miro) và lưu vết vào Git</h3>
 <p>Bạn đã từng thấy một nhóm đồ án 4 sinh viên tranh cãi suốt hai tiếng chỉ vì ai cũng đọc cùng một bản đặc tả Word 30 trang nhưng lại tưởng tượng ra một quy trình khác nhau chưa? <strong>EventStorming</strong> (do Alberto Brandolini sáng tạo khoảng năm 2013 — học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-6-5-eventstorming">Bài 6.5</a>) thay tập đặc tả dài dòng bằng <strong>bức tường dòng thời gian kiểu thám tử</strong>. Mọi người cùng dán giấy nhớ phân màu từ trái (xảy ra trước) sang phải (xảy ra sau) để mô tả điều thật sự diễn ra trong nghiệp vụ.</p>
 

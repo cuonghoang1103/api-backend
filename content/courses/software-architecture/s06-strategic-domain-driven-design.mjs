@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T14:53. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-6.mjs';
+
 export default {
   title: "Chapter 6 — Strategic domain-driven design|||Chương 6 — Domain-Driven Design chiến lược",
   description: "Chia hệ thống theo miền nghiệp vụ, không theo bảng dữ liệu.",
@@ -73,6 +75,7 @@ export default {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Building one "God Model" <code>Equipment</code> class/table for all four departments.</strong> It feels dry and tidy on Day 1 ("why create four classes for one physical machine?"). By Month 3, your single <code>equipment</code> table has 40 columns where half are <code>NULL</code> for every row, status values collide across teams (does <code>status = 3</code> mean <code>QUARANTINED</code>, <code>OFFLINE</code>, or <code>DISPOSED</code>?), and a tiny accounting change triggers regressions in IoT telemetry. <strong>Fix:</strong> Give each business context its own focused model and vocabulary, connected only by an immutable physical identifier such as <code>physicalTag</code>.</p></div>
 
+${hinh[0][0][0]}
 <h3>2. The Living Glossary: turn vocabulary into a Git asset instead of a dusty Word file</h3>
 <p>Most teams try to fix terminology chaos once: a business analyst writes a 6-page <em>Project_Glossary_Final_v2.docx</em> or Confluence page during Week 1, shares the link in Slack, and nobody opens it again. Within a few sprints, code evolves, new concepts appear, and the wiki silently drifts out of sync. In DDD, a glossary that lives outside the codebase and is never checked automatically is a dead glossary.</p>
 
@@ -261,6 +264,7 @@ export default {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Mixing Vietnamese-English "Vietlish" or three accidental synonyms for one concept.</strong> Many Vietnamese student and outsourcing teams speak Vietnamese in standups ("tạo phiếu mượn thiết bị") while writing English code. Without a glossary, Developer A writes <code>DeviceService</code>, Developer B writes <code>EquipmentController</code>, Developer C writes <code>ToolRepo</code>, and Developer D writes <code>phieuMuonStatus</code> — all referring to the exact same concept! <strong>Fix:</strong> Write code identifiers in clean, consistent English, map each canonical English term 1-to-1 to its Vietnamese business phrase inside <code>glossary/*.json</code>, and block the stray synonyms in CI.</p></div>
 
+${hinh[0][1][0]}
 <h3>4. "What if…?", real lessons, and the Attacker’s Perspective</h3>
 <p>Test your mental model against three realistic "what if" scenarios you will encounter in capstone projects and OJT:</p>
 <ul>
@@ -678,6 +682,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Gom cả bốn phòng ban vào một "Siêu mô hình" (God Model) <code>Equipment</code> duy nhất.</strong> Ngày đầu tiên trông nó rất gọn ("cùng một cái máy, việc gì phải tạo tận 4 lớp?"). Tới tháng thứ ba, bảng <code>equipment</code> phình thành 40 cột mà dòng nào cũng để trống <code>NULL</code> hơn nửa số cột, trạng thái đè nhau chan chát (<code>status = 3</code> là đang cách ly hư hỏng, đang mất kết nối IoT, hay đã thanh lý kế toán?), và một sửa đổi nhỏ bên tài vụ làm vỡ luôn luồng thu dữ liệu IoT. <strong>Cách tránh:</strong> Cho mỗi ngữ cảnh nghiệp vụ một mô hình và bộ từ vựng gọn gàng của riêng nó, chỉ liên kết qua một mã tham chiếu ổn định như <code>physicalTag</code>.</p></div>
 
+${hinh[0][0][1]}
 <h3>2. Bảng thuật ngữ sống (Living Glossary): biến từ vựng thành tài sản trong Git thay vì file Word bám bụi</h3>
 <p>Phần lớn các đội làm phần mềm đều từng thử lập bảng thuật ngữ một lần: tuần đầu tiên, BA viết một tệp <em>Bang_Thuat_Ngu_Final_v2.docx</em> hoặc một trang Confluence dài 6 trang, thả link vào nhóm chat, rồi chẳng ai mở ra nữa. Chỉ sau vài sprint, code tiến hoá, khái niệm mới mọc ra, còn trang wiki thì âm thầm lỗi thời. Trong DDD, một bảng thuật ngữ nằm tách khỏi mã nguồn và không có máy kiểm tự động là một bảng thuật ngữ đã chết.</p>
 
@@ -866,6 +871,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Viết code kiểu "Việt-Anh nửa mùa" (Vietlish) hoặc mỗi người tự chọn một từ đồng nghĩa cho cùng một khái niệm.</strong> Các đội sinh viên và công ty phần mềm ở Việt Nam thường họp bằng tiếng Việt ("tạo phiếu mượn thiết bị") nhưng viết code bằng tiếng Anh. Khi thiếu bảng thuật ngữ, bạn A đặt tên <code>DeviceService</code>, bạn B viết <code>EquipmentController</code>, bạn C viết <code>ToolRepo</code>, còn bạn D viết hẳn <code>phieuMuonStatus</code> — bốn cái tên chỉ đúng một thứ! <strong>Cách tránh:</strong> Viết mọi định danh trong code bằng tiếng Anh sạch, nhất quán; ghép cặp 1-đổi-1 từng thuật ngữ Anh với cụm tiếng Việt nghiệp vụ trong <code>glossary/*.json</code> và dùng CI chặn các từ đồng nghĩa lạc loài.</p></div>
 
+${hinh[0][1][1]}
 <h3>4. "Nếu… thì sao?", bài học thật và Góc kẻ xấu</h3>
 <p>Hãy thử sức mô hình tư duy của bạn qua ba tình huống "nếu… thì sao?" cực hay gặp khi làm đồ án SWP391 và đi thực tập OJT:</p>
 <ul>
@@ -1366,6 +1372,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Letting a Generic vendor’s SDK leak straight into Core Subdomain code without a Port or Sandbox.</strong> It looks fast on Day 1 ("just call <code>r2.putObject</code> inside <code>overduePolicy.ts</code>!"). Three months later: (1) unit tests either require live cloud credentials or accidentally write junk files into production; (2) changing from Cloudflare R2 to AWS S3 or self-hosted Garage/SeaweedFS forces edits across dozens of domain files; (3) vendor error codes leak straight into business logic. <strong>Fix:</strong> Define a tiny Core-owned Port interface, isolate the vendor SDK inside one adapter file under <code>generic/</code>, and enforce a non-production Sandbox guard that blocks live external calls whenever <code>env !== 'prod'</code>.</p></div>
 
+${hinh[1][0][0]}
 <h3>3. Classifying LabFlow AI’s Subdomain Portfolio — and how subdomains evolve over time</h3>
 <p>Let us apply this directly to our course-wide capstone project, <strong>LabFlow AI</strong> (which you will carry all the way to <a href="/courses/software-architecture/learn?lessonSlug=swarch-14-1-kham-pha-mien">Lesson 14.1</a> and can adapt for SWP391 / SEP490). Imagine a 5-student team building LabFlow AI over a 10-week capstone semester. Here is the complete portfolio of 8 subdomains stored in <code>chay/swarch-6-2-subdomain/portfolio/labflow-subdomains.json</code>:</p>
 
@@ -1472,6 +1479,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Treating Subdomain classification as a one-time Week 1 slide deck that never changes.</strong> Companies cling to custom-built billing or auth systems for a decade long after superior SaaS options exist ("sunk cost fallacy"), OR they keep hacking critical new revenue rules inside a messy Supporting CRUD script until it collapses. <strong>Fix:</strong> Store the subdomain portfolio as a versioned JSON/ADR artifact in Git and trigger a quick 30-minute re-classification whenever business strategy shifts (Demo 4 Test #6 shows this promotion in code).</p></div>
 
+${hinh[1][1][0]}
 <h3>4. "What if…?", industry lessons, LabFlow examples, and the Attacker’s Perspective</h3>
 <p>Pressure-test your strategic instincts on three realistic scenarios:</p>
 <ul>
@@ -1983,6 +1991,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Import thẳng SDK của nhà cung cấp Miền con chung vào code Cốt lõi mà không có Cổng hay Hộp cát.</strong> Ngày đầu trông cực nhanh ("gọi thẳng <code>r2.putObject</code> trong <code>overduePolicy.ts</code> cho lẹ!"). Ba tháng sau: (1) chạy unit test phải cần khoá cloud thật hoặc vô tình đổ rác lên production; (2) muốn đổi từ Cloudflare R2 sang AWS S3 hay Garage/SeaweedFS tự host phải sửa rải rác hàng chục tệp nghiệp vụ; (3) mã lỗi đặc thù của hãng lọt thẳng vào luật nghiệp vụ. <strong>Cách tránh:</strong> Định nghĩa Cổng hẹp do Core làm chủ, cô lập SDK của hãng trong đúng một tệp adapter dưới <code>generic/</code>, và gắn chốt Hộp cát tự động chặn gọi ra ngoài khi <code>env !== 'prod'</code>.</p></div>
 
+${hinh[1][0][1]}
 <h3>3. Phân loại danh mục miền con của LabFlow AI — và nhớ rằng miền con luôn biến đổi</h3>
 <p>Giờ hãy áp dụng thẳng vào dự án xuyên suốt khoá <strong>LabFlow AI</strong> (bạn sẽ mang theo tới <a href="/courses/software-architecture/learn?lessonSlug=swarch-14-1-kham-pha-mien">Bài 14.1</a> và dùng làm mẫu cho đồ án SWP391 / SEP490). Hình dung một nhóm 5 sinh viên có đúng 10 tuần để dựng LabFlow AI. Dưới đây là danh mục 8 miền con đầy đủ được lưu thành tệp cấu hình sống tại <code>chay/swarch-6-2-subdomain/portfolio/labflow-subdomains.json</code>:</p>
 
@@ -2089,6 +2098,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Xem bảng phân loại Miền con là slide trình chiếu Tuần 1 rồi bỏ xó mãi mãi.</strong> Nhiều công ty ôm khư khư hệ thống thanh toán hay đăng nhập tự viết suốt cả thập kỷ dù ngoài thị trường đã có dịch vụ tốt hơn nhiều ("ngụy biện chi phí chìm" — sunk cost fallacy); hoặc cứ nhồi thêm luật kiếm tiền phức tạp vào một đoạn CRUD Supporting cho tới khi nó mục ruỗng. <strong>Cách tránh:</strong> Lưu danh mục miền con dạng JSON + ADR trong Git và dành 30 phút rà soát lại mỗi kỳ phát hành lớn (Demo 4 Test #6 minh hoạ việc nâng hạng này ngay trong code).</p></div>
 
+${hinh[1][1][1]}
 <h3>4. "Nếu… thì sao?", bài học ngoài ngành, thực tế và Góc kẻ xấu</h3>
 <p>Thử kiểm tra trực giác chiến lược của bạn qua ba tình huống "nếu… thì sao?":</p>
 <ul>
@@ -2556,6 +2566,7 @@ Consequences:
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Treating "DRY" (Don’t Repeat Yourself) as a reason to build a Canonical Data Model (<code>packages/shared/GodUser.ts</code>).</strong> Developers hate seeing <code>studentRefId</code> appear in three models, so they extract one shared <code>User</code> class into a shared library and import it everywhere. That confuses <em>code duplication</em> with <em>domain-knowledge duplication</em>. <code>Borrower</code>, <code>OnSiteOccupant</code>, and <code>AiConsumer</code> are <strong>not</strong> duplicates — they represent three distinct business concepts that merely share a correlation ID. Putting them in one shared entity couples every team’s release cycle together and turns every schema migration into a multi-team bottleneck.</p></div>
 
+${hinh[2][0][0]}
 <h3>2. Linguistic boundary, data boundary, and team boundary</h3>
 <p>In Eric Evans’s original DDD definition (2003), a <strong>Bounded Context</strong> is a <strong>semantic boundary</strong> — the explicit border where a specific domain model and its Ubiquitous Language are valid. That makes it fundamentally different from a code <code>module</code>, <code>package</code>, or folder, which is only a unit of code organization: several code modules can live inside one Bounded Context, whereas creating two folders like <code>contexts/lending/</code> and <code>contexts/ai-assistant/</code> while both still share the same Prisma <code>users</code> table and vocabulary is <strong>not</strong> a Bounded Context — it is just decorative folders over a Big Ball of Mud.</p>
 
@@ -2646,6 +2657,7 @@ Consequences:
 
 <p><strong>Beware the opposite extreme too — the "God Bounded Context" and evolving boundaries:</strong> Keeping an entire complex system inside one oversized Bounded Context ("God BC") is just as harmful as over-splitting: multiple teams collide on the same internal model and words take on conflicting meanings. Worse, initial boundaries drawn while your domain understanding is still shallow are rarely right on Day 1 — treat Bounded Contexts as <em>evolving</em> boundaries that you refine (merge when too chatty, split when models and teams collide) as insight grows.</p>
 
+${hinh[2][1][0]}
 <h3>4. "What if…?", production lessons, and the Failure &amp; Abuse Angle</h3>
 <p>Before writing code, test your mental model against three realistic "What if…?" questions that show up in almost every team review:</p>
 <ul>
@@ -3109,6 +3121,7 @@ contexts/ai-assistant/** @org/squad-ai-platform</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Hiểu máy móc nguyên tắc DRY (Don’t Repeat Yourself — đừng lặp lại) rồi dựng Mô hình Dữ liệu Chuẩn hoá Chung (Canonical Data Model: <code>packages/shared/GodUser.ts</code>).</strong> Nhiều bạn thấy trường <code>studentRefId</code> xuất hiện ở cả ba mô hình thì khó chịu, bèn gom hết vào một class <code>User</code> chung đặt trong thư mục <code>shared/</code> để mọi nơi import. Đó là nhầm lẫn giữa <em>lặp mã máy móc</em> và <em>lặp tri thức nghiệp vụ</em>. <code>Borrower</code>, <code>OnSiteOccupant</code> và <code>AiConsumer</code> <strong>KHÔNG phải bản sao trùng nhau</strong> — chúng là ba khái niệm nghiệp vụ khác hẳn nhau, chỉ chung một mã tham chiếu. Nhồi cả ba vào một entity chung sẽ trói chặt lịch phát hành của các đội với nhau và biến mỗi lần đổi schema thành nút cổ chai toàn công ty.</p></div>
 
+${hinh[2][0][1]}
 <h3>2. Ranh giới ngôn ngữ, ranh giới dữ liệu và ranh giới đội</h3>
 <p>Theo định nghĩa gốc của Eric Evans (2003), <strong>Bounded Context</strong> là <strong>ranh giới ngữ nghĩa</strong> — ranh giới hiệu lực của một mô hình miền và bộ Ngôn ngữ chung của nó. Điều này làm Bounded Context khác hẳn với <code>module</code>, <code>package</code> hay thư mục vốn chỉ là đơn vị tổ chức mã nguồn: nhiều module mã có thể nằm chung trong một Bounded Context, ngược lại việc tạo hai thư mục <code>contexts/lending/</code> và <code>contexts/ai-assistant/</code> nhưng cả hai vẫn ghi chung một bảng Prisma <code>users</code> và dùng lẫn từ vựng thì <strong>không hề là Bounded Context</strong> — bạn chỉ đang dán nhãn đẹp lên một khối rối (Big Ball of Mud).</p>
 
@@ -3199,6 +3212,7 @@ contexts/ai-assistant/** @org/squad-ai-platform</code></pre>
 
 <p><strong>Cẩn thận cả thái cực ngược lại — "God Bounded Context" và việc tiến hoá ranh giới:</strong> Giữ cả một miền khổng lồ trong duy nhất một Bounded Context phình to (God BC) cũng hại không kém việc tách vụn: nhiều đội liên tục giẫm chân nhau trên cùng một mô hình và từ ngữ bị chồng chéo nghĩa. Quan trọng hơn, những ranh giới vẽ ra khi mới hiểu miền còn nông rất dễ đặt sai chỗ — hãy coi Bounded Context là ranh giới <em>tiến hoá</em>, sẵn sàng gom lại nếu quá vụn hoặc tách dần nếu phình quá lớn (xem chi tiết ở mục "Nếu… thì sao?" ngay bên dưới).</p>
 
+${hinh[2][1][1]}
 <h3>4. "Nếu… thì sao?", thực tế và Góc sự cố &amp; lợi dụng lỗi</h3>
 <p>Trước khi gõ mã, hãy thử sức trực giác kiến trúc của bạn với ba tình huống "Nếu… thì sao?" cực kỳ hay gặp trong buổi review thiết kế:</p>
 <ul>
@@ -3811,6 +3825,7 @@ contexts/ai-assistant/** @org/squad-ai-platform</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Drawing the Context Map once on a whiteboard in Week 1 and never checking the code.</strong> A whiteboard Context Map decays into fiction within a month: one stressed developer imports <code>LegacySisRecord</code> straight into <code>domain/borrow-policy.ts</code> to finish a ticket before demo day, silently bypassing the ACL. Treat your Context Map like a Living Glossary (<a href="/courses/software-architecture/learn?lessonSlug=swarch-6-1-ngon-ngu-chung">Lesson 6.1</a>): store it in Git and run Demo 3’s static import scanner in CI so any bypass breaks the build immediately.</p></div>
 
+${hinh[3][0][0]}
 <h3>3. Building an Anti-Corruption Layer (ACL) when connecting to the university’s legacy system</h3>
 <p>Every software engineer eventually meets a legacy system they cannot rewrite: a 12-year-old university Student Information System (SIS), a hospital billing mainframe, or a client’s ERP during OJT. The temptation is always the same: <em>"Just fetch their JSON/XML and write <code>if (res.TT_HOC_VU === '01' &amp;&amp; res.CO_PHONG_LAB.includes('HV'))</code> right inside our Lending service — it’s faster!"</em></p>
 
@@ -3829,6 +3844,7 @@ contexts/ai-assistant/** @org/squad-ai-platform</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — The "Pass-Through ACL" (ceremony without protection).</strong> Many beginners create a folder named <code>acl/</code>, write a mapper that merely renames <code>MA_SV → maSv</code> and <code>TT_HOC_VU → ttHocVu</code>, and still pass raw strings <code>"01"</code>, <code>"02"</code>, and <code>"LAB_OK;HV"</code> straight into the Lending domain service. That is a <em>Pass-Through ACL</em>: you paid the boilerplate cost of extra files while gaining <strong>zero semantic isolation</strong>. A real ACL translates <em>concepts and invariants</em> (<code>"01" → AcademicStanding.ACTIVE</code>, parsed integer VND, typed <code>SafetyClearance</code>), never just camelCase field names.</p></div>
 
+${hinh[3][1][0]}
 <h3>4. "What if…?", production lessons, and the Failure &amp; Abuse Angle</h3>
 <p>Before writing code, test your intuition on three realistic <strong>"What if…?"</strong> situations:</p>
 <ul>
@@ -4414,6 +4430,7 @@ ArchRule legacyTypesStayInAcl = noClasses()
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Vẽ Context Map một lần trên bảng trắng ở Tuần 1 rồi không bao giờ đối chiếu lại với code.</strong> Bản đồ vẽ tay sẽ biến thành truyện cổ tích chỉ sau một tháng: một bạn đang vội kịp deadline demo nhập thẳng <code>LegacySisRecord</code> vào <code>domain/borrow-policy.ts</code>, đi đường tắt qua mặt ACL. Hãy đối xử với Context Map hệt như Bảng thuật ngữ sống (<a href="/courses/software-architecture/learn?lessonSlug=swarch-6-1-ngon-ngu-chung">Bài 6.1</a>): lưu nó trong Git và chạy bộ quét import tĩnh của Demo 3 trong CI để mọi đường tắt làm build đỏ ngay lập tức.</p></div>
 
+${hinh[3][0][1]}
 <h3>3. Lớp chống hỏng (Anti-Corruption Layer — ACL) khi nối hệ cũ của trường</h3>
 <p>Kỹ sư phần mềm nào sớm muộn cũng gặp một hệ cũ không thể đập đi viết lại: cổng thông tin sinh viên (SIS) 12 năm tuổi của trường đại học, hệ thanh toán viện phí cũ, hay hệ ERP của khách hàng khi đi thực tập OJT. Cám dỗ luôn giống hệt nhau: <em>"Gọi JSON/XML của họ về rồi viết luôn <code>if (res.TT_HOC_VU === '01' &amp;&amp; res.CO_PHONG_LAB.includes('HV'))</code> ngay trong service Mượn thiết bị cho nhanh!"</em></p>
 
@@ -4432,6 +4449,7 @@ ArchRule legacyTypesStayInAcl = noClasses()
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Pass-Through ACL" (Lớp chống hỏng hình thức, làm màu mà không chống được gì).</strong> Nhiều bạn tạo thư mục tên <code>acl/</code>, viết hàm ánh xạ chỉ đổi tên <code>MA_SV → maSv</code> và <code>TT_HOC_VU → ttHocVu</code>, rồi vẫn truyền nguyên chuỗi thô <code>"01"</code>, <code>"02"</code> và <code>"LAB_OK;HV"</code> vào thẳng service Mượn thiết bị. Đó là <em>Pass-Through ACL</em>: bạn phải gánh chi phí viết thêm nhiều tệp nhưng nhận về <strong>0% cách ly ngữ nghĩa</strong>. Một ACL thật phải dịch <em>khái niệm và bất biến</em> (<code>"01" → AcademicStanding.ACTIVE</code>, tiền nguyên VND, kiểu <code>SafetyClearance</code> rõ ràng), không bao giờ chỉ đổi tên sang camelCase.</p></div>
 
+${hinh[3][1][1]}
 <h3>4. "Nếu… thì sao?", thực tế và Góc sự cố &amp; lợi dụng lỗi</h3>
 <p>Trước khi gõ code, hãy thử phản xạ của bạn với ba tình huống <strong>"Nếu… thì sao?"</strong> rất hay gặp khi đi làm:</p>
 <ul>
@@ -4978,6 +4996,7 @@ ArchRule legacyTypesStayInAcl = noClasses()
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Writing orange events in imperative tense and skipping purple Policies.</strong> When a board has an orange sticky named <code>CheckOutEquipmentNow</code> instead of <code>EquipmentCheckedOut</code>, the team loses the distinction between an <em>unverified request</em> (which can fail) and an <em>accepted business fact</em> (which downstream contexts can trust). Worse, drawing a direct arrow from <code>IoTOvercurrentDetected</code> to <code>EquipmentQuarantined</code> without a purple Policy sticky hides <em>who</em> reacts, whether the reaction is automatic or manual, and whether it runs synchronously or asynchronously (<a href="/courses/software-architecture/learn?lessonSlug=swarch-8-2-choreography-orchestration">Lesson 8.2</a>).</p></div>
 
+${hinh[4][0][0]}
 <h3>3. Domain Storytelling: visual narrative before sticky chaos — and how both methods pair up</h3>
 <p>EventStorming is phenomenal when a room of 6–12 people feels comfortable standing up and plastering 80 sticky notes on a wall. But what if you sit down with a 55-year-old lab custodian or an enterprise client manager who finds a chaotic sea of colored stickies overwhelming? That is where <strong>Domain Storytelling</strong> (developed by <strong>Stefan Hofer</strong> and <strong>Henning Schwentner</strong>) shines.</p>
 
@@ -5156,6 +5175,7 @@ ArchRule legacyTypesStayInAcl = noClasses()
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — The "Whiteboard Graveyard" anti-pattern.</strong> Teams spend three energized hours covering Miro with 120 stickies, take one proud screenshot, drop it in Slack, and never look at it again. Two weeks later, three red Hotspots remain unowned, engineers guess opposite answers, and the code diverges from the workshop. Fix it immediately: export the raw board (<code>.excalidraw</code>) into Git, distill the Core slice into a linted JSON manifest (Demo 3), convert every <code>HIGH</code>/<code>CRITICAL</code> red Hotspot into a tracked issue or ADR (<code>ADR-0040</code>), and verify it in CI.</p></div>
 
+${hinh[4][1][0]}
 <h3>5. "What if…?", real lessons, and the Failure &amp; Adversary Corner</h3>
 <p><strong>Three realistic "What if…?" situations you will face in workshops:</strong></p>
 <ul>
@@ -5702,6 +5722,7 @@ class AutoQuarantineOnOvercurrentPolicy {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Đặt tên thẻ cam ở thì mệnh lệnh và bỏ quên thẻ tím Policy.</strong> Khi trên bảng xuất hiện thẻ cam ghi <code>CheckOutEquipmentNow</code> thay vì <code>EquipmentCheckedOut</code>, cả đội đánh mất ranh giới giữa <em>yêu cầu chưa kiểm chứng</em> (có thể bị từ chối) với <em>sự thật nghiệp vụ đã chốt</em> (mà các ngữ cảnh hạ nguồn được phép tin). Tệ hơn, nối mũi tên thẳng từ <code>IoTOvercurrentDetected</code> sang <code>EquipmentQuarantined</code> mà không có thẻ tím Policy sẽ giấu mất <em>ai</em> là người phản ứng, phản ứng đó tự động hay thủ công, và chạy đồng bộ hay bất đồng bộ (<a href="/courses/software-architecture/learn?lessonSlug=swarch-8-2-choreography-orchestration">Bài 8.2</a>).</p></div>
 
+${hinh[4][0][1]}
 <h3>3. Domain Storytelling: kể chuyện bằng hình trước khi dán giấy nhớ — và cách kết hợp cả hai</h3>
 <p>EventStorming phát huy sức mạnh khủng khiếp khi phòng có 6–12 người sẵn sàng đứng dậy dán 80 tờ giấy nhớ lên tường. Nhưng nếu bạn ngồi phỏng vấn một bác thủ kho 55 tuổi hay một trưởng phòng khách hàng doanh nghiệp thấy cả bức tường giấy nhớ đủ màu bị rối mắt thì sao? Lúc đó <strong>Domain Storytelling (Kể chuyện miền bằng hình)</strong> — do <strong>Stefan Hofer</strong> và <strong>Henning Schwentner</strong> phát triển — chính là vũ khí cứu cánh.</p>
 
@@ -5880,6 +5901,7 @@ class AutoQuarantineOnOvercurrentPolicy {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Nghĩa địa bảng trắng" (Whiteboard Graveyard).</strong> Cả nhóm hào hứng dán 120 thẻ lên Miro suốt ba tiếng, chụp một tấm ảnh đầy tự hào thả vào nhóm chat rồi không bao giờ mở lại. Hai tuần sau, ba Điểm nóng đỏ không có chủ, hai lập trình viên tự đoán hai kiểu ngược nhau, còn mã nguồn thì trôi xa khỏi buổi workshop. Cách tránh dứt điểm: xuất tệp bảng gốc (<code>.excalidraw</code>) vào Git, rút gọn lát cắt Core thành manifest JSON kiểm được trong CI (Demo 3), biến mọi Hotspot đỏ mức <code>HIGH</code>/<code>CRITICAL</code> thành ticket hoặc ADR (<code>ADR-0040</code>) có người phụ trách.</p></div>
 
+${hinh[4][1][1]}
 <h3>5. "Nếu… thì sao?", thực tế và Góc sự cố &amp; lợi dụng lỗi</h3>
 <p><strong>Ba tình huống "Nếu… thì sao?" bạn chắc chắn sẽ gặp khi dẫn workshop:</strong></p>
 <ul>

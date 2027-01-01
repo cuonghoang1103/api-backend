@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-software-architecture/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T07:18. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { hinh } from './_hinh-3.mjs';
+
 export default {
   title: "Chapter 3 — Monolithic architecture styles|||Chương 3 — Các phong cách kiến trúc nguyên khối",
   description: "Một đơn vị triển khai, nhiều cách tổ chức bên trong.",
@@ -50,6 +52,7 @@ export default {
 
 <p><strong>Why layer of isolation actually works — and classic layered architecture’s core weakness:</strong> In Demo 1 below, swapping <code>SqliteLabPersistence</code> for <code>InMemoryLabPersistence</code> without editing a single line of <code>LabBusinessService</code> works because the Business layer depends on an abstract contract (the <code>LabPersistence</code> interface) rather than a concrete SQLite class — ideally an interface owned by the Business layer itself. Still, notice the <strong>fundamental weakness of standard layered architecture</strong>: dependencies still point strictly downward toward storage (Presentation &rarr; Business &rarr; Persistence &rarr; Database), which pushes systems to become <em>database-centric</em> where domain logic bends around table schemas and ORM quirks. In <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">Lesson 5.1 (Hexagonal / Ports &amp; Adapters)</a>, we apply the Dependency Inversion Principle (DIP) to <em>flip that arrow</em> so Persistence depends inward on the business core instead.</p>
 
+${hinh[0][0][0]}
 <h3>2. The Architecture Sinkhole Anti-Pattern — when layers add ceremony with zero value</h3>
 <p>If closed layers are so protective, why do experienced architects criticize strict layered systems? Imagine a university administrative office where submitting a simple room-list request requires getting a signature at four consecutive desks: Desk 1 takes your form and hands it to Desk 2; Desk 2 stamps "Received" without reading it and hands it to Desk 3; Desk 3 stamps "Forwarded" without reading it and hands it to Desk 4, who finally prints the list. Desks 2 and 3 added <strong>delay, paperwork, and zero decisions</strong>.</p>
 
@@ -66,6 +69,7 @@ export default {
 
 <p><strong>What if… your project genuinely has 80% thin CRUD reads and only 20% complex writes?</strong> Do <em>not</em> blindly tear down the closed Business layer for writes! Instead, keep <strong>all state-changing commands</strong> (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) strictly closed through the Business layer so invariants and authorization can never be skipped, while consciously deciding whether simple read-only list/detail queries go through a dedicated <strong>Read Query Service</strong> (or thin projection helper) that never mutates state. That deliberate split between write rules and thin read paths is the exact seed of <strong>CQRS</strong>, which you will build in <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-4-cqrs">Lesson 9.4</a>.</p>
 
+${hinh[0][1][0]}
 <h3>3. How a layered monolith rots over time — four failure modes and the attacker’s angle</h3>
 <p>Nobody wakes up on Monday morning and decides to build a tangled legacy codebase. Layered monoliths rot <em>gradually</em> across dozens of rushed pull requests when no automated check guards the boundaries:</p>
 
@@ -625,6 +629,7 @@ on &#96;samples/by-feature&#96;).</code></pre>
 
 <p><strong>Vì sao tầng cô lập hoạt động được — và điểm yếu cốt lõi của phân tầng truyền thống:</strong> Trong Demo 1 ở mục 5, ta tráo gọn <code>SqliteLabPersistence</code> sang <code>InMemoryLabPersistence</code> mà không sửa một dòng nào trong <code>LabBusinessService</code> được là vì tầng Business chỉ phụ thuộc vào hợp đồng trừu tượng (interface <code>LabPersistence</code>) thay vì dính chặt vào lớp cài đặt SQLite cụ thể — lý tưởng nhất là hợp đồng đó do chính tầng Business sở hữu. Tuy nhiên, cần nhìn thẳng vào <strong>điểm yếu gốc rễ của kiến trúc phân tầng chuẩn</strong>: chiều phụ thuộc vẫn đi một chiều từ trên xuống dưới (Presentation &rarr; Business &rarr; Persistence &rarr; Database), khiến hệ thống dễ trở thành <em>xoay quanh cơ sở dữ liệu</em> (mô hình nghiệp vụ bị ép theo cấu trúc bảng và ORM). Ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-5-1-hexagonal">Bài 5.1 (Hexagonal / Ports &amp; Adapters)</a>, ta dùng nguyên lý đảo ngược phụ thuộc (DIP) để <em>đảo chiều mũi tên đó</em>: tầng Persistence mới là bên phụ thuộc ngược vào lõi nghiệp vụ.</p>
 
+${hinh[0][0][1]}
 <h3>2. Phản mẫu Hố sụt Kiến trúc (Architecture Sinkhole) — khi các tầng chỉ thêm thủ tục mà không tạo giá trị</h3>
 <p>Nếu tầng đóng bảo vệ tốt như vậy, tại sao nhiều kiến trúc sư kỳ cựu lại hay phàn nàn về hệ phân tầng cứng nhắc? Hãy liên tưởng một phòng hành chính ở trường: bạn chỉ muốn xin in danh sách phòng học mà phải đi qua bốn bàn ký liên tiếp — Bàn 1 nhận tờ đơn rồi chuyển Bàn 2; Bàn 2 chẳng đọc chữ nào, đóng dấu "Đã tiếp nhận" rồi đưa Bàn 3; Bàn 3 cũng đóng dấu "Chuyển tiếp" rồi đưa Bàn 4 in danh sách. Bàn 2 và Bàn 3 chỉ tạo thêm <strong>chờ đợi, giấy tờ và không ra bất kỳ quyết định nào</strong>.</p>
 
@@ -641,6 +646,7 @@ on &#96;samples/by-feature&#96;).</code></pre>
 
 <p><strong>Nếu… dự án của bạn thật sự có 80% là màn hình đọc danh sách CRUD mỏng và chỉ 20% lệnh ghi phức tạp thì sao?</strong> Đừng bao giờ đập bỏ tầng Business đóng cho luồng ghi! Thay vào đó, hãy khoá chặt <strong>mọi thao tác làm đổi trạng thái</strong> (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) đi qua tầng Business đóng để luật bất biến và phân quyền không bao giờ bị bỏ sót; còn với các truy vấn đọc danh sách chỉ-xem, bạn có thể chủ động thiết kế một <strong>Read Query Service</strong> (dịch vụ truy vấn chỉ đọc) gọn nhẹ không bao giờ sửa dữ liệu. Sự tách biệt có chủ đích giữa luồng ghi chặt và luồng đọc mỏng đó chính là hạt giống của <strong>CQRS</strong> mà bạn sẽ dựng sâu ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-9-4-cqrs">Bài 9.4</a>.</p>
 
+${hinh[0][1][1]}
 <h3>3. Kiến trúc phân tầng mục ruỗng ra sao theo thời gian — bốn kiểu hỏng và góc nhìn kẻ xấu</h3>
 <p>Không ai sáng thứ Hai thức dậy rồi cố tình viết ra một mớ code rối. Hệ nguyên khối phân tầng mục ruỗng <em>từ từ</em> sau hàng chục PR làm vội khi không có công cụ tự động gác cổng:</p>
 
@@ -1255,6 +1261,7 @@ on &#96;samples/by-feature&#96;).</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Building a "Fake Modular Monolith" (clean folders, shared database spaghetti).</strong> Putting code into <code>modules/inventory/</code> and <code>modules/lending/</code> while letting every Prisma repository query every table in one giant <code>schema.prisma</code> gives you the <em>illusion</em> of modularity without the benefits. You get all the extra folders and boilerplate of a modular monolith, yet changing one table column still causes ripple failures across four modules. Always pair folder boundaries with strict table ownership and automated SQL/import checks (Demo 2 &amp; Demo 3).</p></div>
 
+${hinh[1][0][0]}
 <h3>2. Enforcing boundaries automatically: Spring Modulith vs Node.js/TypeScript</h3>
 <p>Architectural rules written only in a Notion wiki rot within two sprints. The breakthrough that popularized Modular Monoliths in the Java ecosystem is <strong>Spring Modulith</strong> (an official Spring project built on top of ArchUnit). Spring Modulith treats top-level packages directly under your main <code>@SpringBootApplication</code> package (e.g., <code>com.labflow.inventory</code>, <code>com.labflow.lending</code>, <code>com.labflow.penalties</code>, <code>com.labflow.notifications</code>) as <strong>Application Modules</strong>:</p>
 <ul>
@@ -1422,6 +1429,7 @@ public class OverduePenaltyHandler {
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Using bare in-memory <code>EventEmitter.emit()</code> for critical cross-module state changes.</strong> If <code>lending</code> commits a device return and emits <code>LoanReturnedOverdue</code> via Node’s plain <code>EventEmitter</code>, and either the listener throws or the container restarts 20 milliseconds later, that overdue event vanishes permanently from RAM. The device is marked returned, no fine is ever recorded, and your database is silently inconsistent. Always persist critical module events in the same local transaction via an Event Publication table (and make listeners idempotent) — the exact foundation that later turns cleanly into a Transactional Outbox if you extract a module!</p></div>
 
+${hinh[1][1][0]}
 <h3>4. Modular monolith as the stepping stone to microservices</h3>
 <p>Martin Fowler’s well-known <em>MonolithFirst</em> essay (2015) — and Sam Newman’s guidance — exists for a practical reason: <strong>you rarely know the true domain boundaries on Day 1</strong>. Moving a function or reshaping a boundary inside a Modular Monolith takes one afternoon of IDE refactoring and one PR. Moving a boundary across two deployed microservices requires API versioning, dual writes, data backfill migrations, and coordinated rollouts across repositories.</p>
 
@@ -1859,6 +1867,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-2-modular-monolith/03-mo
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Làm "Modular Monolith giả cầy" (thư mục nhìn gọn, dưới CSDL vẫn mì rối).</strong> Chia code vào <code>modules/inventory/</code> và <code>modules/lending/</code> nhưng vẫn để mọi repository Prisma truy vấn chéo mọi bảng trong cùng một tệp <code>schema.prisma</code> khổng lồ chỉ tạo ra <em>ảo giác</em> mô-đun hoá. Bạn chịu đủ mọi công sức chia thư mục mà sửa một cột dữ liệu vẫn kéo vỡ bốn module khác. Luôn đi kèm ranh giới thư mục với luật sở hữu bảng và bài test quét import + SQL tự động (Demo 2 &amp; Demo 3).</p></div>
 
+${hinh[1][0][1]}
 <h3>2. Tự động kiểm ranh giới: Spring Modulith và bản tương đương trên Node.js/TypeScript</h3>
 <p>Luật kiến trúc chỉ ghi trên trang Notion sẽ bị phá vỡ sau đúng hai sprint. Cú hích giúp Modular Monolith bùng nổ trong hệ sinh thái Java chính là <strong>Spring Modulith</strong> (dự án chính thức của Spring xây trên nền ArchUnit). Spring Modulith coi mọi package cấp một nằm ngay dưới package chứa lớp <code>@SpringBootApplication</code> (ví dụ <code>com.labflow.inventory</code>, <code>com.labflow.lending</code>, <code>com.labflow.penalties</code>, <code>com.labflow.notifications</code>) là các <strong>Application Module</strong> (module ứng dụng):</p>
 <ul>
@@ -2026,6 +2035,7 @@ public class OverduePenaltyHandler {
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Dùng <code>EventEmitter.emit()</code> thuần trong RAM cho các thay đổi trạng thái quan trọng xuyên module.</strong> Nếu <code>lending</code> đã commit lượt trả thiết bị rồi bắn <code>LoanReturnedOverdue</code> qua <code>EventEmitter</code> trần của Node, chỉ cần listener gặp lỗi hoặc container khởi động lại sau 20 mili-giây là sự kiện quá hạn đó bốc hơi vĩnh viễn khỏi RAM. Thiết bị đã báo trả xong, tiền phạt chẳng bao giờ được ghi, và CSDL lệch ngầm mà không ai hay. Luôn ghi các sự kiện module quan trọng vào bảng Event Publication ngay trong cùng giao dịch cục bộ (và viết listener <em>idempotent</em> — chạy lại nhiều lần không sinh trùng) — đó cũng chính là viên gạch nền để sau này nâng thẳng lên Transactional Outbox khi tách dịch vụ!</p></div>
 
+${hinh[1][1][1]}
 <h3>4. Bước đệm trước microservices: bằng chứng thực tế</h3>
 <p>Bài viết nổi tiếng <em>MonolithFirst</em> (2015 — "nguyên khối trước") của Martin Fowler tồn tại vì một lý do rất thực tế: <strong>ngày đầu dự án, hiếm đội nào vẽ đúng ngay ranh giới miền nghiệp vụ</strong>. Dịch chuyển một hàm hay chỉnh ranh giới giữa hai module trong Modular Monolith tốn một buổi chiều refactor trên IDE và một PR. Dịch chuyển ranh giới giữa hai microservice đã triển khai tốn đổi phiên bản API, ghi kép, di chuyển dữ liệu và phối hợp deploy qua nhiều repo.</p>
 
@@ -2462,6 +2472,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-2-modular-monolith/03-mo
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Core Bloat and Plug-in Spaghetti.</strong> Microkernel architectures quietly rot in two ways. First, <em>Core Bloat</em>: under deadline pressure, someone adds <code>if (plugin.id === 'esp32-temp') { ... }</code> inside <code>core.ts</code>, violating the Open-Closed Principle and tying the core to a specific vendor forever. Second, <em>Plug-in Spaghetti</em>: <code>plugin-B</code> imports helper functions straight out of <code>plugin-A</code>’s folder. Now disabling or upgrading <code>plugin-A</code> crashes <code>plugin-B</code>! Keep Core 100% vendor-agnostic and forbid plug-in-to-plug-in imports via automated CI rules (Demo 2 &amp; Demo 3).</p></div>
 
+${hinh[2][0][0]}
 <h3>2. Three classic real-world examples: VS Code, Eclipse, and web browsers</h3>
 <p>You already use Microkernel architectures for 8+ hours every single day. Comparing <strong>VS Code</strong>, <strong>Eclipse IDE</strong>, and <strong>modern web browsers (Chrome / Firefox)</strong> reveals why two systems using the same style can feel completely different in speed, stability, and security — everything comes down to <em>how they design the contract and isolation boundary</em>:</p>
 
@@ -2574,6 +2585,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-2-modular-monolith/03-mo
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Confusing in-process fault isolation (<code>try/catch</code>) with a security sandbox!</strong> Wrapping an in-process Node.js or Java plug-in in <code>try/catch</code> and <code>Object.freeze()</code> stops <em>accidental bugs</em> and naive mutation, but it does <strong>NOT</strong> stop a deliberately malicious plug-in running in the same process from reading <code>process.env</code>, blocking the Node.js single-threaded event loop with <code>while (true) {}</code>, or consuming all heap RAM until the OS OOM-kills the whole container! Be crystal-clear on your trust boundary: <strong>in-process plug-ins = trusted, code-reviewed internal/partner modules</strong>; <strong>untrusted third-party user code = separate OS process / container / WebAssembly (Wasm) sandbox with CPU &amp; memory limits</strong>.</p></div>
 
+${hinh[2][1][0]}
 <h3>4. On the Spring Boot &amp; Java side: from JDK 21 ServiceLoader to Spring Plugin and PF4J</h3>
 <p>Since you also learn Spring Boot alongside your main Node.js/TypeScript track, notice that the exact same Microkernel concepts map 1-to-1 across both ecosystems:</p>
 
@@ -3048,6 +3060,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-3-microkernel/03-microke
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Phình lõi (Core Bloat) và Mì ống plug-in (Plug-in Spaghetti).</strong> Kiến trúc Microkernel thường mục ruỗng âm thầm theo hai cách. Thứ nhất là <em>Phình lõi</em>: sát hạn nộp bài, có người lén viết <code>if (plugin.id === 'esp32-temp') { ... }</code> ngay trong <code>core.ts</code>, phá vỡ nguyên lý Mở-Đóng (Open-Closed Principle) và trói chặt lõi vào một hãng thiết bị. Thứ hai là <em>Mì ống plug-in</em>: <code>plugin-B</code> import thẳng hàm phụ trợ từ thư mục của <code>plugin-A</code>. Tới lúc tắt hoặc nâng cấp <code>plugin-A</code> là <code>plugin-B</code> sập theo! Hãy giữ Lõi mù hoàn toàn trước tên hãng và cấm tuyệt đối plug-in gọi chéo nhau bằng bộ kiểm tự động trong CI (Demo 2 &amp; Demo 3).</p></div>
 
+${hinh[2][0][1]}
 <h3>2. Ba ví dụ kinh điển ngoài đời: VS Code, Eclipse và trình duyệt web</h3>
 <p>Chính bạn đang dùng kiến trúc Microkernel hơn 8 tiếng mỗi ngày. Đặt <strong>VS Code</strong>, <strong>Eclipse IDE</strong> và <strong>trình duyệt web hiện đại (Chrome / Firefox)</strong> lên cùng một bàn so sánh sẽ giúp bạn thấy rõ vì sao cùng là phong cách Microkernel nhưng trải nghiệm tốc độ, độ ổn định và bảo mật lại khác xa nhau — tất cả nằm ở <em>cách thiết kế hợp đồng và ranh giới cô lập</em>:</p>
 
@@ -3160,6 +3173,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-3-microkernel/03-microke
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Nhầm giữa cô lập lỗi trong cùng tiến trình (<code>try/catch</code>) với hộp cát bảo mật (Security Sandbox)!</strong> Bọc plug-in chạy cùng tiến trình Node.js/JVM bằng <code>try/catch</code> và <code>Object.freeze()</code> chỉ chặn được <em>lỗi lập trình vô tình</em> và sửa trộm nông, chứ <strong>KHÔNG</strong> ngăn nổi một plug-in ác ý trong cùng tiến trình đọc <code>process.env</code>, làm treo đơn luồng event loop của Node.js bằng <code>while (true) {}</code>, hay ngốn cạn RAM để hệ điều hành bắn OOM-kill chết cả container! Hãy vạch ranh giới tin cậy thật rõ: <strong>plug-in chạy trong tiến trình = mã nội bộ / đối tác đã được review</strong>; <strong>mã bên thứ ba không đáng tin = tiến trình hệ điều hành tách riêng / container / hộp cát WebAssembly (Wasm) có giới hạn CPU &amp; RAM</strong>.</p></div>
 
+${hinh[2][1][1]}
 <h3>4. Bên Spring Boot và Java: từ ServiceLoader (JDK 21) tới Spring Plugin và PF4J</h3>
 <p>Vì bạn học song song Spring Boot bên cạnh nhánh chính Node.js/TypeScript, hãy đối chiếu 1-đổi-1 mọi cơ chế Microkernel giữa hai hệ sinh thái:</p>
 
@@ -3654,6 +3668,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-3-microkernel/03-microke
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Filter-to-filter coupling and in-place payload mutation.</strong> The moment Filter B directly imports Filter A’s internals, or Filter A mutates <code>packet.rawValue = ...</code> in place on a shared object reference, your pipeline loses its superpower. Reordering stages silently produces wrong answers, running two sibling consumers (e.g., an archive tap and an alert tester) corrupts each other’s data, and unit-testing a single stage becomes impossible. Keep every filter depending <em>only</em> on immutable pipe DTOs (<code>Object.freeze(...)</code> in TypeScript or <code>record</code> in Java 21) and guard this rule automatically in CI (Demo 2 &amp; Demo 3).</p></div>
 
+${hinh[3][0][0]}
 <h3>2. Three real-world domains: ETL, image/media processing, and LabFlow AI sensor telemetry</h3>
 <p>Before assuming Pipeline is an academic curiosity, look at where production engineering teams rely on Pipes and Filters every single day — three domains that map directly onto your coursework and projects:</p>
 
@@ -3749,6 +3764,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-3-microkernel/03-microke
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Assuming an in-memory stateful window survives restarts.</strong> Even a bounded <code>WatermarkedTumblingWindow</code> in Node.js RAM loses open buckets if the Docker container restarts mid-minute during a deploy. That is why Demo 1 places an <strong>Archive Tap</strong> (writing raw calibrated readings to SQLite/PostgreSQL) <em>before</em> downstream stateful aggregations: if a crash wipes RAM, you can replay the archived window cleanly instead of losing lab safety history.</p></div>
 
+${hinh[3][1][0]}
 <h3>4. On the Spring Boot &amp; Java side: from JDK 21 Streams to Spring Batch and Spring Integration</h3>
 <p>Across the Java / Spring Boot ecosystem, the Pipes-and-Filters style appears at three distinct scales — from lightweight in-memory streams to enterprise checkpointed ETL pipelines:</p>
 
@@ -4283,6 +4299,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-4-pipeline/03-pipeline-f
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Bộ lọc móc nối lẫn nhau và sửa trực tiếp dữ liệu đầu vào (in-place mutation).</strong> Ngay khoảnh khắc Bộ lọc B import thẳng ruột Bộ lọc A, hoặc Bộ lọc A gán đè <code>packet.rawValue = ...</code> lên chính đối tượng dùng chung, kiến trúc đường ống mất sạch siêu năng lực. Đổi thứ tự trạm sẽ âm thầm ra kết quả sai, hai nhánh rẽ song song (vd: nhánh lưu kho và nhánh cảnh báo) làm hỏng dữ liệu của nhau, và không thể unit-test riêng từng trạm. Hãy ép mọi bộ lọc <em>chỉ</em> phụ thuộc vào DTO bất biến của ống (<code>Object.freeze(...)</code> bên TypeScript hay <code>record</code> bên Java 21) và khoá luật này tự động trong CI (Demo 2 &amp; Demo 3).</p></div>
 
+${hinh[3][0][1]}
 <h3>2. Ba bài toán kinh điển ngoài đời: ETL, xử lý ảnh/media và dữ liệu cảm biến LabFlow AI</h3>
 <p>Đừng nghĩ Đường ống chỉ là mô hình lý thuyết trên giấy — ba mảng thực chiến dưới đây gắn sát trực tiếp với các môn học, đồ án và hệ thống thật quanh bạn:</p>
 
@@ -4378,6 +4395,7 @@ Verified on every PR via &#96;node --test chay/swarch-3-4-pipeline/03-pipeline-f
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tưởng cửa sổ có trạng thái trong RAM tự sống sót qua lần restart!</strong> Ngay cả <code>WatermarkedTumblingWindow</code> có trần bộ nhớ chạy trong RAM Node.js cũng sẽ mất sạch các thùng đang mở dở nếu container Docker khởi động lại giữa phút lúc deploy. Chính vì vậy Demo 1 đặt <strong>Nhánh lưu kho (Archive Tap)</strong> ghi mọi bản ghi sạch vào SQLite/PostgreSQL <em>trước khi</em> chạy các bộ gom trạng thái phía sau: nếu sự cố quét sạch RAM, bạn chỉ cần phát lại từ kho lưu thô chứ không bao giờ mất lịch sử an toàn phòng lab.</p></div>
 
+${hinh[3][1][1]}
 <h3>4. Bên Spring Boot và Java: từ JDK 21 Stream tới Spring Batch và Spring Integration</h3>
 <p>Ở hệ sinh thái Java / Spring Boot, phong cách Ống dẫn và Bộ lọc xuất hiện ở ba tầng quy mô — từ luồng lười trong bộ nhớ tới đường ống ETL doanh nghiệp có mốc khôi phục:</p>
 

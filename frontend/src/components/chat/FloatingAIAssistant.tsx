@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { KHACH_GHE_BAT } from '@/components/cuongmini/ban/lichKhach';
 import SanPhanUng from '@/components/cuongmini/phanUng/SanPhanUng';
+import { boNgon } from '@/components/cuongmini/loiNhan/trangCam';
 import CanhLoiNhan from '@/components/cuongmini/loiNhan/CanhLoiNhan';
 import NutLoa from '@/components/cuongmini/tieng/NutLoa';
 import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
@@ -89,8 +90,9 @@ export default function FloatingAIAssistant() {
  // `!== false` chứ không `!!`: người dùng cũ chưa có khoá này, coi "thiếu" là
  // tắt thì bản cập nhật làm trợ lý biến mất với tất cả họ.
  const nguoiDungBat = usePreferencesStore((st) => st.hienTroLy) !== false;
+ const laDashboard = /^\/dashboard\/?$/.test(boNgon(pathname ?? ''));
  const anTheoTrang = Boolean(
-   pathname === '/dashboard' || pathname?.startsWith('/creator') || pathname?.startsWith('/admin')
+   laDashboard || pathname?.startsWith('/creator') || pathname?.startsWith('/admin')
    || pathname?.startsWith('/nhung-video')
    // Studio has its own project CTA; the floating tutor obscures the exhibit.
    || pathname === '/about/studio' || pathname?.startsWith('/about/studio/case/')
@@ -197,7 +199,7 @@ export default function FloatingAIAssistant() {
   // Route-based hide happens HERE — after every hook has run — so the hook
   // order stays identical whether or not the bubble is shown (see `hidden`).
   const san = <SanPhanUng duong={pathname || '/'} ban={isOpen || isStreaming} bat={nguoiDungBat} nn={locale === 'en' ? 'en' : 'vi'} dangNhay={setDangNhay} />;
-  if (pathname === '/dashboard') return null;
+  if (laDashboard) return null;
   if (hidden) return !anTheoTrang && !nguoiDungBat ? <button type="button" className="cm-vet" onClick={hienCuongMini} aria-label={chu.moLai} title={chu.moLai} /> : san;
 
   /*

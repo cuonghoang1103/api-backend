@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, Focus, Lightbulb, Mail, Maximize, Play, Plus, Sparkles, Wallet } from 'lucide-react'
+import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, Focus, Lightbulb, Mail, Maximize, Play, Plus, Settings, Sparkles, Wallet } from 'lucide-react'
 import { api, s, TienDo, useDoc, useGhi, useT, useTrang } from './chung'
 import { gioPhong, Phong, type Canh } from './Phong'
-import { conLai, gop, loiNhan, lyDo, ngaySau } from './tinh'
+import { conLai, gop, hienNgay, loiNhan, lyDo, ngaySau } from './tinh'
 import { DongViec, SuaViec, ViecCu } from './Viec'
 import type { Viec } from './types'
 
@@ -30,7 +30,7 @@ function DongHo({v}:{v:Viec}){
   const action=(hanhDong:string)=>api('POST /viec/:id/tap-trung',{id:v.id,body:{hanhDong}})
   return <>
     {left?<strong className={s.clock} role="timer">{Math.floor(left/60)}:{String(left%60).padStart(2,'0')}</strong>:
-      <p role="status">{t('Đủ 5 phút rồi. Mình làm tiếp hay xong?','Five minutes up. Keep going or finish?')}</p>}
+      <p role="status">{t('Đủ 5 phút rồi. Mình làm tiếp hay xong?','Five minutes up. Am I done or shall I keep going?')}</p>}
     <div className={s.row}>
       {!left && <button className={s.primary} disabled={pending} onClick={()=>run(async()=>{
         await action('dung');await action('bat-dau')
@@ -51,11 +51,12 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
   const {run,pending,loi}=useGhi()
   const v=h.viecTiep?.viec
   const tap=v?.focusStartedAt
-  const speech=canh?t(`Xong “${canh.title}” rồi!`,`Finished “${canh.title}”!`):tap?t('Mình ở đây cùng bạn.','I’m right here with you.'):loiNhan(h.loiNhan.ma,t)
+  const ma=canh?(canh.moi>canh.cu?'LEN_MUC':'XONG'):tap?'TAP_TRUNG':h.loiNhan.ma
+  const speech=loiNhan(ma,t,h.ngay,h.vong.xong,canh?.title)
   return <section className={s.hero}>
     <div className={s.intro}>
       <div className={s.eyebrow}><Focus/>{tap?t('Đang tập trung','Focusing'):t('Việc bây giờ','Right now')}</div>
-      <h2 title={v?.title}>{v?.title || (h.vong.tong?t('Mình đã xong việc hôm nay!','All done for today!'):t('Bắt đầu bằng một việc nhỏ','Start with one small task'))}</h2>
+      <h2 title={v?.title}>{v?.title || (h.vong.tong?t('Mình đã xong việc hôm nay!','I’m done for today!'):t('Bắt đầu bằng một việc nhỏ','I’ll start with one small task'))}</h2>
       {v && h.viecTiep && !tap && <p>{lyDo(h.viecTiep.lyDo,t)}</p>}
       {v && tap && <DongHo v={v} key={tap}/>}
       {!tap && <div className={s.row}>
@@ -69,7 +70,7 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
       </div>}{loi}
     </div>
     <div className={s.room}>
-      <Phong n={h.nhanVat} g={q.data} gio={gioPhong(h.hoSo.timezone)} canh={canh}/>
+      <Phong soViec={h.vong.xong} n={h.nhanVat} g={q.data} gio={gioPhong(h.hoSo.timezone)} canh={canh}/>
       <div className={s.speech} role="status" title={speech}>
         {canh && <b>{canh.moi>canh.cu?t(`Lên mức ${canh.moi}! `,`Level ${canh.moi}! `):''}+{canh.xp} XP </b>}
         {speech}
@@ -103,7 +104,7 @@ function CanDeY(){
     <h2>{t('Cần để ý','Coming up')}</h2>
     {h.sapHan.length===0 && !h.tien && !h.nhanVat.thuToiHan && <p>{t('Chưa có hạn nào trong 3 ngày tới.','Nothing due in the next 3 days.')}</p>}
     {h.sapHan.map(({loai,id,href,title,con,ngay},i)=>{
-      const text=<><i><CalendarDays/></i><span>{title} · {con===1?t('ngày mai','tomorrow'):con===0?t('hôm nay','today'):con<0?t('đã qua hạn','overdue'):ngay.slice(5).split('-').reverse().join('/')}</span></>
+      const text=<><i><CalendarDays/></i><span>{title} · {con===1?t('ngày mai','tomorrow'):con===0?t('hôm nay','today'):con<0?t('đã qua hạn','overdue'):hienNgay(ngay,t)}</span></>
       const link=loai==='COT_MOC'?'/dashboard?muc=muc-tieu':href
       return link && /^(\/[^/\\]|https:\/\/)/.test(link)?<a key={i} className={s.notice} href={link}>{text}</a>:<div className={s.notice} key={loai+id+i}>{text}</div>
     })}
@@ -113,7 +114,7 @@ function CanDeY(){
     </section><GhiLai/><GhiLai end/>
   </aside>
 }
-export function HomNay({canh}:{canh?:Canh}){
+export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
   const {h}=useTrang()
   const t=useT()
   const [more,setMore]=useState(false)
@@ -130,6 +131,10 @@ export function HomNay({canh}:{canh?:Canh}){
     <div className={s.heading}>
       <div className={s.day}>
         <h1>{date.charAt(0).toUpperCase()+date.slice(1)}</h1>
+        <div className={s.dayTools}>
+          <Link className={s.square} href="/dashboard/lich" aria-label={t('Lịch trong ngày','Day planner')}><CalendarDays/></Link>
+          <button className={s.square} onClick={caiDat} aria-label={t('Cài đặt','Settings')}><Settings/></button>
+        </div>
         <Link href="/dashboard?muc=phien-ban" className={s.level}>
           {t('Phiên bản','Version')} {h.phienBan}, {t('mức','level')} {muc.level} · {muc.xp} XP
           <TienDo value={muc.trongMuc} max={muc.canMuc}/>
@@ -156,7 +161,7 @@ export function HomNay({canh}:{canh?:Canh}){
         </div>
         {add && <div className={s.line}><SuaViec close={()=>setAdd(false)}/></div>}
         {visible.map(v=><DongViec key={v.id} v={v}/>)}
-        {!tasks.length && <p>{t('Chưa có việc nào. Mình muốn thử gì trong 5 phút?','No tasks yet. What could you try for five minutes?')}</p>}
+        {!tasks.length && <p>{t('Chưa có việc nào. Mình muốn thử gì trong 5 phút?','No tasks yet. What could I try for five minutes?')}</p>}
         {(more || visible.length<tasks.length) && <button onClick={()=>setMore(!more)}>
           {more?t('Thu gọn','Show less'):t(`Xem thêm ${tasks.length-visible.length} việc`,`Show ${tasks.length-visible.length} more`)}</button>}
         </div>

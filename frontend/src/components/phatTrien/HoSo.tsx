@@ -18,7 +18,7 @@ export function NhapVai({close}:{close:()=>void}){
     'dau-bep':t('Đầu bếp','Chef'),'di-ngu':t('Đồ ngủ','Pyjamas'),'kham-pha':t('Khám phá','Explorer'),
     'the-thao':t('Thể thao','Sports'),'sieu-anh-hung':t('Siêu anh hùng','Superhero'),'trung-thu':t('Trung thu','Mid-Autumn'),'sinh-nhat':t('Sinh nhật','Birthday')}
   return <>
-    <div className={s.heading}><h1>{t('Nhập vai','Meet your character')}</h1>
+    <div className={s.heading}><h1>{t('Nhập vai','My character')}</h1>
       <button onClick={close}>{h.lanDau?t('Bỏ qua','Skip'):t('Quay lại','Back')}</button></div>
     <div className={s.role}>
       <div className={s.preview}><Phong g={q.data} gio={gioPhong(p.timezone)} nhap
@@ -30,7 +30,7 @@ export function NhapVai({close}:{close:()=>void}){
           outfit:mac||null,dreamOutfit:f.get('future')||null}
         run(async()=>{await api('PUT /ho-so',{body});close()})
       }}>
-        <h2>{t('Chọn hình hài của mình','Choose your character')}</h2>
+        <h2>{t('Chọn hình hài của mình','How do I look?')}</h2>
         <div className={s.choices}>{(Object.keys(tenThan) as Than[]).map(k=>
           <button key={k} type="button" aria-pressed={k===than} onClick={()=>setThan(k)}>
             <img src={anh({than:k,trangThai:'THUONG'})} alt=""/>{tenThan[k]}
@@ -43,7 +43,7 @@ export function NhapVai({close}:{close:()=>void}){
           <label>{t('Bộ đồ ước mơ','Dream outfit')}<select name="future" defaultValue={p.dreamOutfit||''}><LuaChon ds={outfits}/></select></label>
         </div>
         {loi}<button className={s.primary} disabled={pending}><Check/>{t('Lưu hình hài','Save character')}</button>
-        <small>{t('Mình có thể đổi lại bất cứ lúc nào.','You can change this at any time.')}</small>
+        <small>{t('Mình có thể đổi lại bất cứ lúc nào.','I can change this at any time.')}</small>
       </form>
     </div>
   </>

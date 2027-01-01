@@ -3,7 +3,7 @@ import {HO_SO} from '../nhan-vat/ho-so.mjs'
 import {em,kep} from '../nhan-vat/emote.mjs'
 import {phong} from './phong.mjs'
 import {taoBan} from './nhan-vat.mjs'
-import {tha} from './khoi.mjs'
+import {tha,xuong} from './khoi.mjs'
 import {viec} from './dao-cu.mjs'
 
 function denPhong(san,gio,nhe){
@@ -67,13 +67,16 @@ export async function taoGoc(khung,banDau={}){
   const macDinh={than:'cuongmini',mac:null,cao:1,chang:1,gio:'sang',goc:{muc:1},trangThai:'THUONG'}
   let p=duLieu(macDinh,banDau),ban,ph,mo,so,chet=false,banRon=0,hien=true,raf=0
   let t=0,truoc=0,hen=0,canh,tu=0,ngoiCu=ngoi(p),camTu=-1,ngoiTu=-1
+  let lia
   let hang=Promise.resolve(),n=0,thoiGian=0,soKhung=0,fps=0
   khung.append(canvas)
-  function datCo(w,h,chup=false){
+  function datCo(w,h,chup=false,le=0){
     const {renderer,camera:c}=ban.san
     if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false)
-    const rong=chup?1.96:Math.max(4.14,2.73*w/h),cao=rong*h/w
-    Object.assign(c,{left:-rong/2,right:rong/2,top:cao/2,bottom:-cao/2,far:30})
+    const rong=chup?1.96:Math.max(4.14,2.73*w/(h-le)),cao=rong*h/w
+    // Chừa chỗ cho lời nhắn bằng khung chiếu, giữ canvas phủ kín cả khi lia.
+    const dy=le*cao/(2*h)
+    Object.assign(c,{left:-rong/2,right:rong/2,top:cao/2+dy,bottom:-cao/2+dy,far:30})
     const y=chup?.737:.81,z=chup?.385:0
     c.position.set(0,y+(chup?.43:1.39),z+8)
     c.lookAt(0,y,z)
@@ -81,7 +84,9 @@ export async function taoGoc(khung,banDau={}){
   }
   function kichThuoc(){
     const d=p.muc3D==='nhe'?1:Math.min(2,devicePixelRatio)
-    datCo(Math.max(1,Math.round(khung.clientWidth*d)),Math.max(1,Math.round(khung.clientHeight*d)))
+    const le=parseFloat(getComputedStyle(khung).getPropertyValue('--goc-loi-nhan'))||0
+    datCo(Math.max(1,Math.round(khung.clientWidth*d)),Math.max(1,Math.round(khung.clientHeight*d)),
+      false,Math.min(le,khung.clientHeight/2)*d)
   }
   function dung(){
     cancelAnimationFrame(raf)
@@ -89,7 +94,44 @@ export async function taoGoc(khung,banDau={}){
     soKhung=thoiGian=0
   }
   function an(){return chet||document.hidden||!hien||banRon||!ban}
+  function veChoCu(){
+    if(!lia)return
+    tha(lia.sang)
+    lia=null
+    const c=ban.san.camera
+    c.position.set(0,2.2,8)
+    c.zoom=1
+    c.updateProjectionMatrix()
+  }
+  function nhinMonMoi(diem){
+    if(!diem || giam.matches)return
+    const dich=ph.nha.localToWorld(new T.Vector3(...diem))
+    const k=xuong()
+    k.sao(0,.15,0,.065,0xffde74)
+    k.sao(.09,.11,0,.032,0xfffaf0)
+    const sang=k.gop(ban.san.scene,'Món mới',true)
+    sang.position.copy(dich)
+    sang.position.z+=.1
+    sang.material.depthTest=false
+    sang.renderOrder=10
+    lia={dich,sang,batDau:t+.85}
+  }
+  function liaMay(c){
+    if(!lia)return
+    const {dich,sang,batDau}=lia
+    const dt=t-batDau
+    if(dt>=2.35 || giam.matches){veChoCu();return}
+    // Trục nhìn cố định để giữ mặt trước của lưới đã gộp. Dịch song song
+    // và tăng zoom trong 1,5 giây, sau đó trả máy về vị trí ban đầu.
+    const k=em(dt/1.5)*(1-em((dt-1.5)/.85))
+    c.position.set(0,2.2,8).addScaledVector(dich,.65*k)
+    c.position.y-=.81*.65*k
+    c.zoom=1+.9*k
+    c.updateProjectionMatrix()
+    sang.scale.setScalar(k*(1+.14*Math.sin(10*dt)))
+  }
   function roiCanh(){
+    veChoCu()
     tha(mo,so)
     mo=so=null
     if(ban)ban.g.visible=true
@@ -114,6 +156,7 @@ export async function taoGoc(khung,banDau={}){
         if(u>=1){tha(mo);mo=null}
       }
       if(u===1)canh=null
+      liaMay(camera)
       if(!tam)renderer.render(scene,camera)
     }else if(!tam){
       const c=so.userData.camera
@@ -196,7 +239,7 @@ export async function taoGoc(khung,banDau={}){
     }
     canvas.setAttribute('aria-label',(data.ten||HO_SO[data.than].ten)+' · '+(viec[data.dangLam]||'Góc của mình'))
   }
-  function doi(data,loai,dai){
+  function doi(data,loai,dai,truoc=p.goc){
     return xep(async()=>{
       roiCanh()
       const moi=duLieu(p,data)
@@ -204,6 +247,11 @@ export async function taoGoc(khung,banDau={}){
       if(chet)return
       if(ngoi(moi)!==ngoi(p)){ngoiCu=ngoi(p);ngoiTu=t}
       if(moi.dangLam!==p.dangLam||moi.trangThai==='TAP_TRUNG')camTu=t
+      if(loai==='len'||loai==='xong'){
+        const moKhoa=moi.goc.muc>truoc.muc && ph.vatMoi
+        const themSo=moi.goc.soViec>truoc.soViec && ph.soMoi
+        nhinMonMoi(moKhoa || themSo)
+      }
       const caoCu=p.cao
       p=moi
       if(loai)bat(loai,dai)
@@ -342,8 +390,8 @@ export async function taoGoc(khung,banDau={}){
     capNhat()
   }catch(e){huy();throw e}
   return {cacAnh,datNhanVat:doi,datTrangThai:trangThai=>doi({trangThai}),
-    dangLam:dangLam=>doi({dangLam}),xongViec:()=>doi({dangLam:null,trangThai:'THUONG'},'xong',2),
-    lenMuc:({cu,moi,...data})=>doi({...data,goc:{...data.goc,muc:moi}},moi>cu?'len':null,2.3),
+    dangLam:dangLam=>doi({dangLam}),xongViec:(data={},truoc)=>doi({...data,dangLam:null,trangThai:'THUONG'},'xong',2,truoc),
+    lenMuc:({cu,moi,...data},truoc)=>doi({...data,goc:{...data.goc,muc:Math.max(moi,data.goc?.muc||0)}},moi>cu?'len':null,2.3,truoc),
     tapTrung:bat=>doi({trangThai:bat?'TAP_TRUNG':'THUONG'}),ngu:()=>doi({trangThai:'NGU'}),
     thucDay:()=>doi({trangThai:'VUA_VE'}),soSanh,mo:uoc,nhapVao:()=>doi({trangThai:'THUONG',dangLam:null},'nhap',3),
     capThu:()=>doi({trangThai:'THUONG',dangLam:'thu'}),chupThe,huy,

@@ -10,6 +10,7 @@ import { HomNay } from '@/components/phatTrien/HomNay'
 import { useQueryClient } from '@tanstack/react-query'
 import { useBatNhac } from '@/components/phatTrien/NhacWeb'
 import { CaiDat, NhapVai } from '@/components/phatTrien/HoSo'
+import type { Goc } from '@/components/phatTrien/types'
 import type { Canh } from '@/components/phatTrien/Phong'
 
 const MucTieu=lazy(()=>import('@/components/phatTrien/MucTieu').then(m=>({default:m.MucTieu})))
@@ -74,13 +75,21 @@ function Bang(){
         ...old,muc:k.muc,vong:k.vong,viec:old.viec.map(v=>v.id===k.viec.id?k.viec:v),
         viecTiep:k.viec.done && old.viecTiep?.viec.id===k.viec.id ? old.goiY.find(y=>y.viec.id!==k.viec.id)??null : old.viecTiep,
       }))
-      if(k.viec.done)setCanh({title:k.viec.title,xp:k.suKien?.xp ?? 0,cu:h.muc.level,moi:k.lenMuc?k.muc.level:h.muc.level})
-      else setCanh(undefined)
+      if(k.viec.done){
+        // React Query có thể vẽ lại phòng trước khi React chạy cảnh mừng.
+        // So với số liệu trước lần ghi, kể cả khi phòng đã dựng xong đồ mới.
+        const goc=client.getQueryData<Goc>(['phat-trien',id,'GET /goc',{}])
+        setCanh({
+          title:k.viec.title,xp:k.suKien?.xp ?? 0,cu:h.muc.level,moi:k.lenMuc?k.muc.level:h.muc.level,
+          truoc:{muc:Math.max(h.muc.level,goc?.doVat.length??0),soViec:h.vong.xong},
+          soViec:k.vong.xong,
+        })
+      }else setCanh(undefined)
     }}}>
       <Suspense fallback={<p role="status">{t('Đang tải…','Loading…')}</p>}>
       {role ? <NhapVai close={()=>setSua(false)}/> :
         tab==='muc-tieu'?<MucTieu/>:tab==='phien-ban'?<PhienBan/>:tab==='ngoai-ngu'?<NgoaiNgu/>:tab==='tien'?<Tien/>:
-        <HomNay key={h.ngay} canh={canh}/>}
+        <HomNay caiDat={()=>setSettings(true)} key={h.ngay} canh={canh}/>}
       </Suspense>
       {settings && <CaiDat close={()=>setSettings(false)}/>}
     </Trang.Provider>}

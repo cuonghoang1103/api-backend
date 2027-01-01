@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Bell } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useAuthStore } from '@/store/authStore'
-import { api, s, useGhi, useT } from './chung'
 import type { Viec } from './types'
+
+const TheNhac=lazy(()=>import('./TheNhac'))
 
 // GET /nhac khởi tạo hồ sơ với múi giờ mặc định nếu chưa có. Để /hom-nay?tz=
 // khởi tạo trước, rồi tiếp tục nhắc trên các trang web khác của cùng tài khoản.
@@ -36,22 +36,24 @@ function Nhac({userId}:{userId:number|string}){
     window.addEventListener('storage',sync)
     return ()=>{window.removeEventListener(doi,sync);window.removeEventListener('storage',sync)}
   },[userId])
-  const t=useT()
   const [v,setV]=useState<Viec>()
-  const {run,loi,pending}=useGhi()
   useEffect(()=>{
     if(!enabled){setV(undefined);return}
     if(v)return
-    let live=true, busy=false
+    const controller=new AbortController()
+    const {signal}=controller
+    let busy=false
     async function poll(){
       if(document.hidden || busy)return
       busy=true
       try{
-        const ds=await api('GET /nhac')
+        const {phatTrienApi:api}=await import('@/lib/api')
+        if(signal.aborted || document.hidden)return
+        const ds=await api('GET /nhac',{signal})
         for(const task of ds){
-          if(!live || document.hidden)return
-          if((await api('POST /nhac/nhan',{body:{id:task.id}})).nhan){
-            if(live)setV(task)
+          if(signal.aborted || document.hidden)return
+          if((await api('POST /nhac/nhan',{signal,body:{id:task.id}})).nhan){
+            if(!signal.aborted)setV(task)
             break
           }
         }
@@ -61,23 +63,13 @@ function Nhac({userId}:{userId:number|string}){
     const id=setInterval(poll,60000)
     document.addEventListener('visibilitychange',poll)
     void poll()
-    return ()=>{live=false;clearInterval(id);document.removeEventListener('visibilitychange',poll)}
+    return ()=>{controller.abort();clearInterval(id);document.removeEventListener('visibilitychange',poll)}
   },[enabled,v])
   if(!v || !enabled)return null
-  return <div className={s.page} style={{minHeight:0,padding:0}}><aside className={s.reminder} role="status"><b className={s.row}><Bell/>{v.title}</b>
-    <div className={s.row}>{t('Hoãn','Snooze')}
-      {[10,30,60].map(phut=><button key={phut} disabled={pending} onClick={()=>run(async()=>{
-        const {snoozedUntil}=await api('POST /nhac/hoan',{body:{phut}})
-        // Đã nhận thì remindedAt khác null. Đặt lại giờ để chính việc này được nhắc lại.
-        await api('PATCH /viec/:id',{id:v.id,body:{remindAt:snoozedUntil}})
-        setV(undefined)
-      })}>{phut} {t('phút','min')}</button>)}
-      <button onClick={()=>setV(undefined)}>{t('Đóng','Dismiss')}</button>
-    </div>{loi}
-    <button disabled={pending} onClick={()=>run(async()=>{
-      await api('PUT /ho-so',{body:{remindersOn:false}})
+  return <Suspense fallback={null}>
+    <TheNhac v={v} close={()=>setV(undefined)} tat={()=>{
       setEnabled(false)
       try{localStorage.setItem(key(userId),'0')}catch{}
-    })}>{t('Tắt nhắc việc','Turn off reminders')}</button>
-  </aside></div>
+    }}/>
+  </Suspense>
 }

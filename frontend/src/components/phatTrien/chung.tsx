@@ -36,8 +36,8 @@ export function Loi({retry, error}: {retry: () => void; error?: unknown}) {
   const t = useT()
   const response = (error as {response?: {data?: {message?: string}}})?.response
   return <div className={s.error} role="alert">
-    {response ? t(response.data?.message || 'Chưa lưu được. Kiểm tra lại thông tin nhé.', 'Could not complete this request. Check your details.')
-      : t('Không kết nối được. Kiểm tra mạng rồi thử lại nhé.', 'Connection failed. Check your network and try again.')}
+    {response ? t(response.data?.message || 'Chưa lưu được. Kiểm tra lại thông tin nhé.', 'Could not complete this request. Check the details.')
+      : t('Không kết nối được. Kiểm tra mạng rồi thử lại nhé.', 'Connection failed. Check the connection and try again.')}
     <button type="button" onClick={retry}><RefreshCw/>{t('Thử lại','Retry')}</button>
   </div>
 }

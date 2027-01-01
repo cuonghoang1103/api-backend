@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Archive, CalendarDays, Check, GitBranch, Pencil, ChevronDown } from 'lucide-react'
 import { api, s, Hop, LuaChon, Tai, useDoc, useGhi, useT, useTrang } from './chung'
-import { loai } from './tinh'
+import { hienNgay, loai } from './tinh'
 import type { LienKet, Viec, KetQuaCat } from './types'
 
 type Sua={v?:Viec; goalId?:number; milestoneId?:number; close:()=>void}
@@ -50,7 +50,7 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
   }}>
     <div className={s.inline}>
       <input name="title" autoFocus aria-label={t('Tên việc','Task name')} maxLength={500} required pattern=".*\S.*"
-        defaultValue={v?.title} placeholder={t('Việc mình muốn làm…','What would you like to do?')}/>
+        defaultValue={v?.title} placeholder={t('Việc mình muốn làm…','What do I want to do?')}/>
       <button className={s.primary} disabled={pending}>{v?t('Lưu','Save'):t('Thêm','Add')}</button>
     </div>
     {v && v.title.length>70 && <p>{v.title}</p>}
@@ -106,7 +106,7 @@ export function DongViec({v,ngay=false}:{v:Viec;ngay?:boolean}){
     <div className={s.taskRow}>
       {check(v)}
       <button className={s.name} title={v.title} onClick={()=>modeSet('edit')}><span className={s.clamp}>{v.done?<s>{v.title}</s>:v.title}</span></button>
-      <small>{ngay?v.date:v.estimateMinutes?`${v.estimateMinutes} ${t('phút','min')}`:null}</small>
+      <small>{ngay?hienNgay(v.date,t,true):v.estimateMinutes?`${v.estimateMinutes} ${t('phút','min')}`:null}</small>
       {!v.done && <div className={s.icons}>
         <button title={edit} aria-label={edit+' '+v.title} onClick={()=>modeSet('edit')}><Pencil/></button>
         <button title={move} aria-label={move+' '+v.title} onClick={()=>modeSet('date')}><CalendarDays/></button>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Check, Pencil, Plus, Target } from 'lucide-react'
 import { api, s, Hop, LuaChon, Tai, TienDo, useDoc, useGhi, useT, useTrang } from './chung'
 import { Phong, gioPhong } from './Phong'
-import { ngonNgu, kyNang, loai } from './tinh'
+import { hienNgay, ngonNgu, kyNang, loai } from './tinh'
 import { DongViec, SuaViec } from './Viec'
 import type { MucTieuDayDu, GhiChuDayDu, CotMoc, Loai } from './types'
 
@@ -44,7 +44,7 @@ function Goal({g}:{g:MucTieuDayDu}){
   const {run,pending,loi}=useGhi()
   const progress=g.tienDo
   return <details className={s.goal}>
-    <summary><small>{g.categoryName||loai(t)[g.category]} {g.targetDate && ' · '+g.targetDate}</small>
+    <summary><small>{g.categoryName||loai(t)[g.category]} {g.targetDate && ' · '+hienNgay(g.targetDate,t,true)}</small>
       <h3>{g.title}</h3>
       <small>{progress.xong}/{progress.tong} {progress.theo==='COT_MOC'?t('cột mốc','milestones'):t('việc','tasks')} · {progress.phanTram}%</small>
       <TienDo value={progress.phanTram}/>
@@ -73,7 +73,7 @@ function Goal({g}:{g:MucTieuDayDu}){
       {m && <div className={s.row}>
         <button className={s.tick} role="checkbox" aria-checked={!!m.doneAt} aria-label={m.title} disabled={pending}
           onClick={()=>run(()=>api('PATCH /cot-moc/:id',{id:m.id,body:{done:!m.doneAt}}))}><span>{m.doneAt && <Check/>}</span></button>
-        <button onClick={()=>setStep(m)}><Target/>{m.title} {m.dueDate}<Pencil/></button>
+        <button onClick={()=>setStep(m)}><Target/>{m.title} {hienNgay(m.dueDate,t,true)}<Pencil/></button>
       </div>}
       {g.viec.filter(v=>v.milestoneId===(m?.id??null)).map(v=><DongViec v={v} key={v.id} ngay/>)}
       <button className={s.text} onClick={()=>setTask(m?.id||0)}><Plus/>{m?t('Việc cho cột mốc','Milestone task'):t('Việc cho mục tiêu','Goal task')}</button>

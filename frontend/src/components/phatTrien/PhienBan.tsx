@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ChevronLeft, ChevronRight, Download, House, Mail } from 'lucide-react'
 import { api, s, Hop, Tai, TienDo, useDoc, useGhi, useKey, useT, useTrang } from './chung'
-import { anh, chang, loai, ngaySau, thangSau, trongKy } from './tinh'
+import { anh, chang, hienNgay, loai, ngaySau, thangSau, trongKy } from './tinh'
 import { AnhBan, gioPhong, useAnhBan, useThe3D } from './Phong'
-import type { NhanVat, PhienBan as Ban, SoSanh, SuKien, ThuDaMo } from './types'
+import type { DuLieu, NhanVat, PhienBan as Ban, SoSanh, SuKien, ThuDaMo } from './types'
 
 function Thu({close}:{close:()=>void}){
   const t=useT()
@@ -34,8 +34,8 @@ function Thu({close}:{close:()=>void}){
       </form>
       {loi}<Tai q={q}/>
       {q.data?.map(item=><div className={s.item} key={item.id}>
-        <span>{t('Thư ngày','Written on')} {item.createdAt.slice(0,10)}
-          <small>{item.openOn?t('Ngày mở ','Open on ')+item.openOn:t('Khi lên mức ','At level ')+item.openLevel}</small>
+        <span>{t('Thư ngày','Written on')} {hienNgay(item.createdAt,t,true,h.hoSo.timezone)}
+          <small>{item.openOn?t('Ngày mở ','Open on ')+hienNgay(item.openOn,t,true):t('Khi lên mức ','At level ')+item.openLevel}</small>
         </span>
         {(item.toiHan||item.openedAt) && <button className={s.text} disabled={pending}
           onClick={()=>run(async()=>setOpened(await api('POST /thu/:id/mo',{id:item.id})))}>
@@ -123,31 +123,42 @@ function ChiTiet({data,ma}:{data:SoSanh;ma:Metric}){
   const t=useT()
   const client=useQueryClient()
   const q=useQuery({
-    queryKey:[...key,'events',data.nay.den],retry:false,staleTime:60000,
+    queryKey:[...key,'events',data.truoc.tu,data.nay.den],retry:false,staleTime:60000,
+    refetchOnWindowFocus:false,refetchOnReconnect:false,networkMode:'always',
     queryFn:async({signal})=>{
-      // Chỉ lấy ngày có sự kiện, dùng chung kết quả cho sáu chỉ số.
       const result:SuKien[]=[]
+      const days=new Set<string>()
+      // Chỉ đọc lại dữ liệu cũ. Tín hiệu huỷ thuộc về hộp so sánh, không
+      // gắn vào yêu cầu đang dùng chung với lịch hoặc nhật ký.
+      function cache<T>(route:string,opt:object){
+        const state=client.getQueryState<T>([...key,route,opt])
+        return state && !state.isInvalidated && Date.now()-state.dataUpdatedAt<60000 ? state.data : undefined
+      }
       for(let thang=data.truoc.tu.slice(0,7);thang<=data.nay.den.slice(0,7);thang=thangSau(thang,1)){
+        signal.throwIfAborted()
         const params={thang}
-        const list=await client.fetchQuery({queryKey:[...key,'GET /phien-ban',{params}],staleTime:60000,
-          queryFn:()=>api('GET /phien-ban',{params})})
-        const days=list.filter(x=>x.ngay>=data.truoc.tu && x.ngay<=data.nay.den && x.soLuong)
-        for(let i=0;i<days.length;i+=4){
-          signal.throwIfAborted()
-          const batch=await Promise.all(days.slice(i,i+4).map(({ngay})=>client.fetchQuery({
-            queryKey:[...key,'GET /phien-ban/:ngay',{ngay}],staleTime:60000,
-            queryFn:()=>api('GET /phien-ban/:ngay',{ngay,signal}),
-          })))
-          batch.forEach(b=>result.push(...b.moi,...b.totHon))
+        const list=cache<DuLieu['GET /phien-ban']>('GET /phien-ban',{params})
+          ?? await api('GET /phien-ban',{params,signal})
+        for(const {ngay,soLuong} of list){
+          if(soLuong && ngay>=data.truoc.tu && ngay<=data.nay.den && days.size<60)days.add(ngay)
         }
+      }
+      const dates=[...days]
+      for(let i=0;i<dates.length;i+=4){
+        signal.throwIfAborted()
+        const batch=await Promise.all(dates.slice(i,i+4).map(ngay=>
+          cache<Ban>('GET /phien-ban/:ngay',{ngay}) ?? api('GET /phien-ban/:ngay',{ngay,signal})
+        ))
+        batch.forEach(b=>result.push(...b.moi,...b.totHon))
       }
       return result
     }
   })
+  if(q.isFetching)return <p role="status">{t('Đang tải các việc trong hai kỳ…','Loading activities for both periods…')}</p>
   return <><Tai q={q}/>{q.data && <div className={s.pair}>{[data.nay,data.truoc].map(ky=>{
     const list=q.data.filter(e=>trongKy(e,ky,ma))
-    return <div key={ky.tu}><b>{ky.tu} – {ky.den}</b>
-      {list.map(e=><p key={e.id}>{e.ngay.slice(5)} · {e.title}</p>)}
+    return <div key={ky.tu}><b>{hienNgay(ky.tu,t,true)} – {hienNgay(ky.den,t,true)}</b>
+      {list.map(e=><p key={e.id}>{hienNgay(e.ngay,t)} · {e.title}</p>)}
       {!list.length && <p>{t('Chưa có việc.','No entries.')}</p>}</div>
   })}</div>}</>
 }
@@ -209,12 +220,12 @@ function Lich({data}:{data:SoSanh}){
       <button key={b.ngay} aria-pressed={b.ngay===day} onClick={()=>select(b.ngay)}>
         <AnhBan n={b.nhanVat} frame={frames[i]}/>
         <b>{b.ngay===h.ngay?t('Hôm nay','Today'):i===0?t('Ngày đầu','First day'):t('30 ngày trước','30 days ago')}</b>
-        <small>{b.ngay.slice(5).split('-').reverse().join('/')} · {t('mức','level')} {b.goc.muc.level}</small>
+        <small>{hienNgay(b.ngay,t)} · {t('mức','level')} {b.goc.muc.level}</small>
       </button>)}</div>
     {history.isError && <Tai q={history}/>}
     <div className={s.scrub}>
       <button aria-label={t('Ngày trước','Previous day')} disabled={!index} onClick={()=>select(days[index-1])}><ChevronLeft/></button>
-      <input type="range" aria-label={t('Kéo để xem phiên bản theo ngày','Browse versions by day')} aria-valuetext={day}
+      <input type="range" aria-label={t('Kéo để xem phiên bản theo ngày','Browse versions by day')} aria-valuetext={hienNgay(day,t,true)}
         min="0" max={days.length-1} value={index} disabled={days.length<=1} onChange={e=>select(days[+e.target.value])}/>
       <button aria-label={t('Ngày sau','Next day')} disabled={index===days.length-1} onClick={()=>select(days[index+1])}><ChevronRight/></button>
     </div>
@@ -235,7 +246,7 @@ function Lich({data}:{data:SoSanh}){
           {Array.from({length},(_,i)=>{
             const d=ngaySau(start,i)
             return <button key={d} style={!i?{gridColumnStart:offset+1}:undefined} disabled={d<first || d>h.ngay}
-              aria-label={d+(available.includes(d)?t(' có dữ liệu',' with entries'):'')} aria-pressed={day===d} onClick={()=>select(d)}>
+              aria-label={hienNgay(d,t,true)+(available.includes(d)?t(' có dữ liệu',' with entries'):'')} aria-pressed={day===d} onClick={()=>select(d)}>
               {i+1}{available.includes(d) && <i/>}
             </button>
           })}

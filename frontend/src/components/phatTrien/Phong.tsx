@@ -5,9 +5,9 @@ import type { Goc, NhanVat, SoSanh } from './types'
 
 type San = Awaited<ReturnType<typeof import('./goc3d/goc-cua-minh/index.mjs').taoGoc>>
 const doCam: Record<string,string> = {SCHOOL:'sach',WORK:'code',LANGUAGE:'tieng-anh',MONEY:'tien',HEALTH:'the-duc'}
-function duLieu(n: NhanVat, g: Goc, gio: string) {
+function duLieu(n: NhanVat, g: Goc, gio: string, soViec=0) {
   return {...n, gio, dangLam:doCam[n.dangLam || ''] || null,
-    goc:{muc:Math.max(g.muc.level,g.doVat.length),soNgay:g.soNgay,soBai:g.soBai,soCo:g.soCotMoc}}
+    goc:{soViec,muc:Math.max(g.muc.level,g.doVat.length),soNgay:g.soNgay,soBai:g.soBai,soCo:g.soCotMoc}}
 }
 export function gioPhong(timeZone:string) {
   const h = Number(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',timeZone}).format(new Date()))
@@ -33,16 +33,16 @@ function useHieuUng(){
   return bat
 }
 
-export type Canh = {cu:number; moi:number; title:string; xp:number}
-type Props = {n:NhanVat; g?:Goc; gio:string; canh?:Canh; mo?:boolean; nhap?:boolean}
-export function Phong({n,g,gio,canh,mo,nhap}: Props) {
+export type Canh = {cu:number; moi:number; title:string; xp:number; truoc:{muc:number;soViec:number}; soViec:number}
+type Props = {n:NhanVat; g?:Goc; gio:string; soViec?:number; canh?:Canh; mo?:boolean; nhap?:boolean}
+export function Phong({n,g,gio,soViec,canh,mo,nhap}: Props) {
   const t=useT()
   const ref=useRef<HTMLDivElement>(null)
   const san=useRef<San>()
   const [hien,setHien]=useState('')
   const [loi,setLoi]=useState(false)
   const choPhep=useHieuUng() && !loi && !!g
-  const data=g && duLieu(n,g,gio)
+  const data=g && duLieu(n,g,gio,canh?.soViec??soViec)
   const khoa=JSON.stringify(data)
   const event=useRef<Canh>()
   const last=useRef('')
@@ -73,8 +73,8 @@ export function Phong({n,g,gio,canh,mo,nhap}: Props) {
         if(!live)return
         if(canh && event.current!==canh){
           event.current=canh
-          if(canh.moi>canh.cu) await stage.lenMuc({...data,cu:canh.cu,moi:canh.moi,trangThai:'THUONG',dangLam:null})
-          else await stage.xongViec()
+          if(canh.moi>canh.cu) await stage.lenMuc({...data,cu:canh.cu,moi:canh.moi,trangThai:'THUONG',dangLam:null},canh.truoc)
+          else await stage.xongViec(data,canh.truoc)
         } else if(!fresh && !canh && last.current!==khoa) await stage.datNhanVat(data)
         if(!live)return
         if(mo) await stage.mo(n.mo)

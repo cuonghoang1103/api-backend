@@ -8,7 +8,7 @@ export const doVat=['Đèn bàn','Chậu lá','Kệ sách','Thảm dệt','Cốc
   'Sổ tay','Máy nghe nhạc','Gối hoa','Lịch','Ống heo','Loa','Huy chương','Bình nước','Quả bóng',
   'Hộp thư','Chòm sao','Máy ảnh','Dây đèn']
 
-export function phong({muc=1,soNgay=0,soBai=0,soCo=0},gio){
+export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
   const nha=new T.Group(),dem=gio==='toi',chieu=gio==='chieu'
   nha.rotation.y=-.39
   const {hop,cau,que,day,tru,vong,sao,gop}=xuong(),s=xuong()
@@ -81,16 +81,32 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0},gio){
     }
     bong(nha,x,z,.7,.65,.37)
   }
+  // Sổ có dấu trang cho việc hôm nay. Sách bài học luôn giữ vị trí riêng.
+  const tongSach=soBai+soViec
+  let soMoi
   if(muc>=3){
     hop(1.056,.51,-.946,.79,.99,.08,goDam)
     for(const x of [.69,1.42])hop(x,.508,-.724,.077,1.016,.456,go)
     for(const y of [.061,.387,.709,1.03])hop(1.055,y,-.715,.827,.067,.487,0xf7bd80)
-    for(let i=0;i<Math.min(30,soBai);i++){
+    for(let i=0;i<Math.min(30,tongSach);i++){
       const x=.771+(i%10)*.063,y=.096+Math.floor(i/10)*.324,h=.161+(i*37%78)*.001
       hop(x,y+h/2,-.649,.059,h,.235,mau[(i*5+2)%6],.009)
       hop(x,y+h-.045,-.529,.049,.015,.008,kem)
+      if(i>=soBai){
+        hop(x,y+h-.015,-.52,.028,.062,.014,vang)
+        soMoi=[x,y+h/2,-.52]
+      }
     }
     bong(nha,1.05,-.66,1.06,.88,.31)
+  }
+  // Khi chưa có kệ hoặc kệ đã đầy, dùng sổ nhỏ trên bàn.
+  const trenBan=muc<3?soViec:Math.max(0,soViec-Math.max(0,30-soBai))
+  for(let i=0;i<Math.min(4,trenBan);i++){
+    const y=.478+i*.044
+    hop(-1.157,y,-.166,.204,.043,.146,mau[(trenBan+i)%6],.009)
+    hop(-1.157,y,-.091,.18,.02,.008,kem)
+    hop(-1.11,y,-.084,.026,.038,.008,vang)
+    soMoi=[-1.157,y,-.084]
   }
   if(muc>=4){
     for(const [r,y,c] of [[.82,.0001,0x46887e],[.795,.0005,0x85d9bf],[.734,.0009,kem],[.72,.0013,0x86daca]])
@@ -197,5 +213,12 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0},gio){
   matTruoc(tinh)
   matTruoc(s.gop(nha,'Ánh cửa sổ',true))
   table.applyMatrix4(new T.Matrix4().makeRotationY(nha.rotation.y))
-  return {nha,table}
+  // Điểm ngắm trong hệ toạ độ của phòng, cùng thứ tự với doVat.
+  const vatMoi=[
+    [-1.1,.78,-.39],[-1.19,.39,.69],[1.05,.52,-.55],[.48,.01,.65],[-.81,.6,-.51],
+    [1.245,1.44,-.93],[.68,1.39,-.94],[-.88,.51,-.12],[.88,1.15,-.58],[1,.14,.48],
+    [-1.41,1.22,.7],[1.24,1.18,-.56],[1.31,.21,-.09],[-.315,1.29,-.94],[-1.37,.22,.03],
+    [1.45,.14,.9],[-1.33,.67,.05],[-1.47,1.4,-.4],[-1.3,.54,-.09],[-1.46,1.62,.04],
+  ][muc-1]
+  return {nha,table,vatMoi,soMoi}
 }

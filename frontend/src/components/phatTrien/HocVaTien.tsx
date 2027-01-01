@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Eye, EyeOff, Plus, Headphones, Mic, PenLine, BookOpen, Languages } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Plus, Headphones, Mic, PenLine, BookOpen, Languages } from 'lucide-react'
 import { api, s, Hop, Tai, useDoc, useGhi, useT, useTrang } from './chung'
-import { ngonNgu, kyNang } from './tinh'
+import { hienNgay, hienThang, thangSau, ngonNgu, kyNang } from './tinh'
 import type { KyNang, Tieng } from './types'
 
 const phong={VOCAB:'vocab',LISTEN:'listening',SPEAK:'conversation',READ:'reading',WRITE:'writing'}
@@ -55,7 +55,7 @@ export function NgoaiNgu(){
         {!!data?.mucTieu.length && <h3>{t('Mục tiêu','Goals')}</h3>}
         {data?.mucTieu.map(g=><Link key={g.id} href="/dashboard?muc=muc-tieu" className={s.item}>{g.title}<ArrowUpRight/></Link>)}
         {!!data?.ganDay.length && <h3>{t('Buổi học gần đây','Recent sessions')}</h3>}
-        {data?.ganDay.slice(0,3).map(e=><p key={e.id}>{e.title} · {e.ngay}</p>)}
+        {data?.ganDay.slice(0,3).map(e=><p key={e.id}>{e.title} · {hienNgay(e.ngay,t)}</p>)}
       </section>
     })}</div>}
     {buoi && <Buoi {...buoi} close={()=>setBuoi(undefined)}/>}
@@ -76,7 +76,11 @@ export function Tien(){
     </div>
     <div className={s.money}>
       <div className={s.between}>
-        <input type="month" aria-label={t('Tháng','Month')} value={month} onChange={e=>{if(e.target.value)setMonth(e.target.value)}}/>
+        <div className={s.month}>
+          <button className={s.square} aria-label={t('Tháng trước','Previous month')} onClick={()=>setMonth(thangSau(month,-1))}><ChevronLeft/></button>
+          <b aria-live="polite">{hienThang(month,t)}</b>
+          <button className={s.square} aria-label={t('Tháng sau','Next month')} onClick={()=>setMonth(thangSau(month,1))}><ChevronRight/></button>
+        </div>
         <button onClick={()=>setShow(!show)}>{show?<EyeOff/>:<Eye/>}{show?t('Ẩn số tiền','Hide amounts'):t('Hiện số tiền','Show amounts')}</button>
       </div>
       <p>{t('Tổng số dư','Total balance')}</p><h2>{amount(data?.totalBalance)}</h2>
@@ -89,9 +93,9 @@ export function Tien(){
           <div className={s.item} key={key}>{label}<b>{amount(data?.[key as 'incomeThisMonth'|'expenseThisMonth'|'debtPaidThisMonth'|'savingsThisMonth'|'totalRemainingDebt'|'netWorth'])}</b></div>)}
       </section>
       <aside><h2>{t('Khoản sắp đến hạn','Upcoming payments')}</h2>
-        {!show && <p>{h.tien?t(`${h.tien.soKhoan} khoản · Gần nhất ${h.tien.ganNhat}`,`${h.tien.soKhoan} due · Next ${h.tien.ganNhat}`):t('Chưa có khoản đến hạn trong 3 ngày tới.','No payments due in the next 3 days.')}</p>}
+        {!show && <p>{h.tien?t(`${h.tien.soKhoan} khoản · Gần nhất ${hienNgay(h.tien.ganNhat,t)}`,`${h.tien.soKhoan} due · Next ${hienNgay(h.tien.ganNhat,t)}`):t('Chưa có khoản đến hạn trong 3 ngày tới.','No payments due in the next 3 days.')}</p>}
         {data?.upcomingPayments.map(p=><Link className={s.item} href={'/finance/debts/'+p.debtId} key={p.id}>
-          <span>{p.lenderName}<small>{p.dueDate.slice(0,10)} {p.isOverdue?t('· Quá hạn','· Overdue'):''}</small></span><b>{amount(p.amountDue,p.currency)}</b>
+          <span>{p.lenderName}<small>{hienNgay(p.dueDate,t,true)} {p.isOverdue?t('· Quá hạn','· Overdue'):''}</small></span><b>{amount(p.amountDue,p.currency)}</b>
         </Link>)}
         {data?.upcomingPayments.length===0 && <p>{t('Không có khoản nào sắp đến hạn.','No upcoming payments.')}</p>}
         <Link href="/finance/debts" prefetch={false} className={s.text}>{t('Xem các khoản nợ','View debts')}<ArrowUpRight/></Link>

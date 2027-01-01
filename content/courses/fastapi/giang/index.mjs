@@ -61,6 +61,10 @@ import G10_3 from './fa-10-3.mjs';
 import G10_4 from './fa-10-4.mjs';
 import G10_5 from './fa-10-5.mjs';
 import G10_6 from './fa-10-6.mjs';
+import G11_1 from './fa-11-1.mjs';
+import G11_2 from './fa-11-2.mjs';
+import G11_3 from './fa-11-3.mjs';
+import G11_4 from './fa-11-4.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -125,4 +129,8 @@ export const GIANG = {
   'fa-10-4-checkpoint-deploy': G10_4,
   'fa-10-5-opentelemetry': G10_5,
   'fa-10-6-doi-ban-khong-roi': G10_6,
+  'fa-11-1-thiet-ke-api': G11_1,
+  'fa-11-2-stream-va-luu': G11_2,
+  'fa-11-3-test-toan-dien': G11_3,
+  'fa-11-4-deploy-tong-ket': G11_4,
 };

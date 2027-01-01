@@ -1,4 +1,5 @@
 import { bai, h, p, loi, chay, link, hinh, bang } from './_chung.mjs';
+import { toiGoc } from './_goc.mjs';
 
 export const lesson1 = bai({
   may: true, phut: 30,
@@ -33,7 +34,7 @@ print(((np.array([3, 5]) - actual)**2).mean())`, `3 5.0
     bang([['ML review','Bài ôn ML'],['Try next','Nên thử tiếp']],['1.1',['2–4 · directions and SVD','2–4 · hướng và SVD']],['1.2',['5–6 · slopes','5–6 · độ dốc']],['1.3',['7 · step sizes','7 · độ lớn bước đi']],['2.1–2.2',['8–9 · probability and MLE','8–9 · xác suất và MLE']]),
     p("Use the last column as a quick test. Try the exercise there first and return to the explanation if you cannot predict the result.", "Cột cuối gợi ý nơi thử sức. Cứ mở bài tập ở đó trước rồi quay lại phần giải thích nếu thấy mình chưa đoán được kết quả."),
     p("Try using the table for the shift we just handled. If the cancellation of opposite errors still bothers you, start with the two entry slips in Chapter 2. If you found the bottom independently but wonder whether another valley could be hiding farther away, take that question to the optimization lessons in Chapter 7.","Thử dùng bảng này cho chính ca vừa nhận. Nếu còn băn khoăn vì sao 2 độ lệch trái dấu lại biến mất khi cộng, bắt đầu từ phiếu hai ô ở Chương 2. Nếu đã tự tìm được điểm thấp nhất nhưng chưa biết liệu còn 1 đáy khác ở xa không, câu hỏi ấy dẫn tới phần tối ưu ở Chương 7."),
-    p("If the double star in the code was your first sticking point, you can leave derivatives for later. The next four lessons connect the marks on paper with operations you already know from Python.","Còn nếu thấy khó ngay từ dấu sao kép trong mã, chưa cần nhảy tới đạo hàm. 4 bài tiếp theo sẽ giúp ghép cách viết trên giấy với các phép tính mình đã quen trong Python."),
+    p("If the double star in the code was your first sticking point, you can leave derivatives for later. If fractions, negative numbers or square roots feel rusty, the six short basics lessons right after this one bring them back from the beginning. Chapter 1 then connects the marks on paper with operations you already know from Python.","Còn nếu thấy khó ngay từ dấu sao kép trong mã, chưa cần nhảy tới đạo hàm. Nếu phân số, số âm hay dấu căn đã lâu không đụng tới, sáu bài gốc toán ngắn ngay sau bài này sẽ dạy lại từ đầu. Sau đó Chương 1 giúp ghép cách viết trên giấy với các phép tính mình đã quen trong Python."),
     loi("A flat loss history might tempt you to increase the learning rate. At the bottom of this curve, however, multiplying a slope of 0 by any finite step size still gives 0. To see what’s holding the model back, try giving each shift its own dial as we did in the last line.","Thấy điểm phạt đứng yên, ta dễ nghĩ cứ tăng bước học là máy sẽ thoát ra. Nhưng ngay đáy đường cong, nhân độ dốc 0 với số lớn đến đâu vẫn được 0. Muốn biết vì sao máy mắc kẹt, thử cho mỗi ca một núm riêng như trong dòng cuối."),
   ],
   viec: [
@@ -65,7 +66,7 @@ for k in [*range(1, 8), [2, 6], [6, 2]]:
     [["When would you change the model?","Khi nào em đổi mô hình?"],["“I’d check whether the outputs are forced to agree. If separating shifts helps, I’d test on days held back from tuning.”","“Em thử xem đầu ra có bị buộc giống nhau không. Nếu tách ca giúp giảm lỗi, em sẽ kiểm lại trên các ngày chưa dùng để chỉnh.”"]],
     [["How do you distinguish entropy from MLE?","Em phân biệt entropy và MLE thế nào?"],["“I use MLE to choose parameters from observations. Given a distribution, entropy tells me how much surprise to expect when drawing from it.”","“Em dùng MLE để chọn tham số từ dữ liệu đã thấy. Với 1 phân phối đã cho, entropy cho em mức bất ngờ trung bình khi lấy kết quả theo phân phối đó.”"]],
   ],
-  tiep: link("math-for-ml","math-ml-1-1-ky-hieu","1.1 — Reading the notation: Σ, Π, ∈, ∀, argmax, ‖x‖ and indices","1.1 — Đọc ký hiệu: Σ, Π, ∈, ∀, argmax, ‖x‖ và chỉ số"),
+  tiep: toiGoc(1),
   lien: [link("machine-learning","ml-1-1-vector-matrix","1.1 — Quick review: vectors and matrices (in depth → Math for ML)","1.1 — Ôn nhanh: vector và ma trận (học sâu → khoá Math for ML)"),
     link("machine-learning","ml-1-2-dao-ham-truc-giac","1.2 — Quick review: derivatives as \"which way is downhill\"","1.2 — Ôn nhanh: đạo hàm như \"hướng nào là xuống dốc\""),
     link("machine-learning","ml-1-3-gradient-descent-truc-giac","1.3 — Quick review: gradient descent, intuitively","1.3 — Ôn nhanh: gradient descent, hiểu một cách trực giác"),

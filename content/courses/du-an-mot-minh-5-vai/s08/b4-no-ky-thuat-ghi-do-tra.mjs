@@ -103,11 +103,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Technical Debt (Nợ kỹ thuật)', t('The implied future cost of rework caused by choosing a quick or limited solution now instead of a cleaner design (Ward Cunningham, 1992).', 'Chi phí làm lại tiềm ẩn trong tương lai do chọn giải pháp nhanh/hạn chế ở hiện tại thay vì thiết kế sạch hơn (Ward Cunningham, 1992).')],
-  ['Principal vs Interest (Tiền gốc vs Tiền lãi)', t('Principal is the one-time effort to refactor a shortcut; Interest is the recurring drag/rework paid every sprint you leave it unfixed.', 'Tiền gốc là công sức một lần để dọn đường tắt; Tiền lãi là thời gian chậm trễ/làm lại phải trả lặp đi lặp lại mỗi sprint khi chưa dọn.')],
-  ['Fowler\'s Debt Quadrant (Góc phần tư Fowler)', t('2×2 matrix classifying shortcuts along Reckless/Prudent and Deliberate/Inadvertent axes to distinguish smart trade-offs from sloppiness.', 'Ma trận 2×2 phân loại đường tắt theo hai trục Liều lĩnh/Thận trọng và Cố tình/Vô tình để tách đánh đổi thông minh khỏi sự cẩu thả.')],
-  ['Security Debt (Nợ bảo mật)', t('Unpatched vulnerabilities, weak auth/CORS configs, or missing access controls — toxic P0 debt that must NEVER be deferred.', 'Lỗ hổng chưa vá, cấu hình auth/CORS yếu hoặc thiếu kiểm soát truy cập — nợ độc hại mức P0 TUYỆT ĐỐI không được khất.')],
-  ['Boy Scout Rule (Luật Hướng Đạo Sinh)', t('Leaving every file or module slightly cleaner than you found it while working in the area, backed by green tests.', 'Luôn để lại mỗi file hoặc module sạch hơn lúc mới mở một chút khi đang sửa ở khu vực đó, luôn có test xanh bảo vệ.')]
+  [t('Technical Debt', 'Technical Debt (Nợ kỹ thuật)'), t('The implied future cost of rework caused by choosing a quick or limited solution now instead of a cleaner design (Ward Cunningham, 1992).', 'Chi phí làm lại tiềm ẩn trong tương lai do chọn giải pháp nhanh/hạn chế ở hiện tại thay vì thiết kế sạch hơn (Ward Cunningham, 1992).')],
+  [t('Principal vs Interest', 'Principal vs Interest (Tiền gốc vs Tiền lãi)'), t('Principal is the one-time effort to refactor a shortcut; Interest is the recurring drag/rework paid every sprint you leave it unfixed.', 'Tiền gốc là công sức một lần để dọn đường tắt; Tiền lãi là thời gian chậm trễ/làm lại phải trả lặp đi lặp lại mỗi sprint khi chưa dọn.')],
+  [t('Fowler\'s Debt Quadrant', 'Fowler\'s Debt Quadrant (Góc phần tư Fowler)'), t('2×2 matrix classifying shortcuts along Reckless/Prudent and Deliberate/Inadvertent axes to distinguish smart trade-offs from sloppiness.', 'Ma trận 2×2 phân loại đường tắt theo hai trục Liều lĩnh/Thận trọng và Cố tình/Vô tình để tách đánh đổi thông minh khỏi sự cẩu thả.')],
+  [t('Security Debt', 'Security Debt (Nợ bảo mật)'), t('Unpatched vulnerabilities, weak auth/CORS configs, or missing access controls — toxic P0 debt that must NEVER be deferred.', 'Lỗ hổng chưa vá, cấu hình auth/CORS yếu hoặc thiếu kiểm soát truy cập — nợ độc hại mức P0 TUYỆT ĐỐI không được khất.')],
+  [t('Boy Scout Rule', 'Boy Scout Rule (Luật Hướng Đạo Sinh)'), t('Leaving every file or module slightly cleaner than you found it while working in the area, backed by green tests.', 'Luôn để lại mỗi file hoặc module sạch hơn lúc mới mở một chút khi đang sửa ở khu vực đó, luôn có test xanh bảo vệ.')]
 ], en)}
 
 ${tomTat([

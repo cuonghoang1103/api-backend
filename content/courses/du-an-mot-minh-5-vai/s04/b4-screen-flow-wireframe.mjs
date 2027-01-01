@@ -70,6 +70,7 @@ ${cl('danger', `<p><strong>${t('Real-world failure — Citibank\'s $900 Million 
 </ol>
 
 <h3>${t('3. Worked Example on LabFlow AI: ASCII Low-Fi Blueprint + Reusable UI Field Spec Table (S22 Create Reservation)', '3. Ví dụ trên LabFlow AI: Phác thảo Low-Fi ASCII + Bảng đặc tả trường UI dùng lại được (S22 Tạo đặt lịch)')}</h3>
+<p>${t('Example dates only. Enter your class dates when adapting this example.', 'Các ngày dưới đây là ngày ví dụ. Khi dùng mẫu, bạn điền ngày của lớp bạn.')}</p>
 <p>${t('Before opening Figma, hat C2 can validate screen structure in 3 minutes with a plain-text wireframe like this (linking to LabFlow\'s full Screen Flow &amp; Authorization in ', 'Trước khi mở Figma, mũ C2 có thể chốt bố cục màn hình chỉ trong 3 phút bằng phác thảo khung chữ như sau (xem đầy đủ Screen Flow &amp; Phân quyền màn hình của LabFlow tại ')}${lf(t('Screen Flow &amp; Screen Authorization', 'Screen flow và Bảng phân quyền màn hình'))}${t('):', '):')}</p>
 
 ${out(t(`+------------------------------------------------------------------------+
@@ -77,7 +78,7 @@ ${out(t(`+----------------------------------------------------------------------
 +------------------------------------------------------------------------+
 |  (1) Resource & Time  --->  (2) Details  --->  (3) Review & Submit     |
 +------------------------------------------------------------------------+
-|  Lab *          : [ cbo_Lab: IoT Lab A102 (Capacity: 30)          v ]  |
+|  Lab *          : [ cbo_Lab: IoT Lab A102 (Capacity: 24)          v ]  |
 |  Date *         : [ dtp_Date: 2026-10-20                          # ]  |
 |                     (err: SM-20 required / SM-21 today..+14d BR-05)    |
 |  Start / End *  : [ cbo_StartTime: 09:00 v ] - [ cbo_EndTime: 11:00 v] |
@@ -96,7 +97,7 @@ ${out(t(`+----------------------------------------------------------------------
 +------------------------------------------------------------------------+
 |  (1) Phòng & Giờ      --->  (2) Chi tiết --->  (3) Xem lại & Gửi       |
 +------------------------------------------------------------------------+
-|  Phòng lab *    : [ cbo_Lab: IoT Lab A102 (Sức chứa: 30)          v ]  |
+|  Phòng lab *    : [ cbo_Lab: IoT Lab A102 (Sức chứa: 24)          v ]  |
 |  Ngày đặt *     : [ dtp_Date: 2026-10-20                          # ]  |
 |                     (lỗi: SM-20 trống / SM-21 hôm nay..+14 ngày BR-05) |
 |  Giờ BĐ / KT *  : [ cbo_StartTime: 09:00 v ] - [ cbo_EndTime: 11:00 v] |
@@ -117,14 +118,14 @@ ${out(t(`+----------------------------------------------------------------------
 <div class="callout info">
 <p><strong>${t('Part (1) — Figure caption:', 'Phần (1) — Chú thích hình mockup:')}</strong> <em>Figure 21: Create Reservation screen (step 1 Resource &amp; Time)</em></p>
 <p><strong>${t('Part (2) — Main actions (write in English in SRS):', 'Phần (2) — Thao tác chính (nộp SRS viết tiếng Anh, kèm nghĩa):')}</strong><br>
-<code>This screen allows the Student or Lecturer to:</code></p>
+<code>${t('This screen allows the Student or Lecturer to:', 'Sinh viên hoặc giảng viên có thể thực hiện các thao tác sau')}</code></p>
 <ul>
 <li>${t('<strong>Choose resource and time:</strong> select a lab, a date, and a time range, and optionally add bookable equipment items.', '<strong>Choose resource and time</strong> <em>(Chọn tài nguyên và khung giờ)</em>: select a lab, a date, and a time range, and optionally add bookable equipment items.')}</li>
 <li>${t('<strong>Check availability:</strong> see immediately whether the selected slot is free or conflicting.', '<strong>Check availability</strong> <em>(Kiểm tra lịch trống)</em>: see immediately whether the selected slot is free or conflicting.')}</li>
 <li>${t('<strong>Submit the reservation:</strong> enter purpose and participants, review the summary, and submit the request.', '<strong>Submit the reservation</strong> <em>(Gửi yêu cầu đặt lịch)</em>: enter purpose and participants, review the summary, and submit the request.')}</li>
 </ul>
 <p><strong>${t('Part (3) — Secondary actions:', 'Phần (3) — Thao tác phụ:')}</strong><br>
-<code>On the screen, s/he can also:</code></p>
+<code>${t('On the screen, s/he can also:', 'Các thao tác bổ sung trên màn hình')}</code></p>
 <ul>
 <li>${t('Join the waitlist when the selected slot is fully booked.', 'Join the waitlist when the selected slot is fully booked <em>(Vào hàng đợi khi ca đã kín)</em>.')}</li>
 <li>${t('Go back to the previous wizard step or cancel and return to Lab Detail.', 'Go back to the previous wizard step or cancel and return to Lab Detail <em>(Quay lại bước trước hoặc huỷ để về chi tiết phòng lab)</em>.')}</li>
@@ -181,11 +182,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Screen Flow (Luồng màn hình)', t('A navigation diagram showing how each user role moves from screen to screen and what triggers each transition.', 'Sơ đồ điều hướng cho thấy mỗi vai người dùng đi từ màn hình nào sang màn nào và thao tác gì kích hoạt chuyển màn.')],
-  ['Screen Authorization Matrix (Ma trận phân quyền màn hình)', t('A Screen × Role grid defining allowed access (X) vs. forbidden access (backend 403) across the entire system.', 'Bảng Màn hình × Vai trò quy định ai được truy cập (X) và ai bị chặn ở Backend (403) trên toàn hệ thống.')],
+  [t('Screen Flow', 'Screen Flow (Luồng màn hình)'), t('A navigation diagram showing how each user role moves from screen to screen and what triggers each transition.', 'Sơ đồ điều hướng cho thấy mỗi vai người dùng đi từ màn hình nào sang màn nào và thao tác gì kích hoạt chuyển màn.')],
+  [t('Screen Authorization Matrix', 'Screen Authorization Matrix (Ma trận phân quyền màn hình)'), t('A Screen × Role grid defining allowed access (X) vs. forbidden access (backend 403) across the entire system.', 'Bảng Màn hình × Vai trò quy định ai được truy cập (X) và ai bị chặn ở Backend (403) trên toàn hệ thống.')],
   ['Low-Fidelity Wireframe vs. Mockup', t('Fast structural skeleton focusing on layout, fields, and states vs. refined visual layout (e.g., Figma) ready for formal sign-off.', 'Khung dây nhanh tập trung bố cục, trường dữ liệu và trạng thái so với bản thiết kế trực quan sạch (vd Figma) để xin duyệt chính thức.')],
-  ['The 5 UI States (5 trạng thái giao diện)', t('Ideal (populated), Empty, Loading (with submit lock), Inline Validation Error, and Conflict/Server Error — all 5 must be designed.', 'Lý tưởng (có dữ liệu), Rỗng, Đang tải (kèm khoá nút gửi), Lỗi nhập liệu tại chỗ và Lỗi xung đột/server — cả 5 đều phải được thiết kế.')],
-  ['Field Prefix Convention (Quy ước tiền tố trường)', t('Standard naming prefixes in SRS §3 (txt_, txa_, num_, cbo_, dtp_, chk_, rdo_, upl_, tbl_, lbl_, btn_, lnk_) keeping BA, FE, and QA aligned.', 'Quy ước đặt tên nhất quán trong SRS §3 (txt_, txa_, num_, cbo_, dtp_, chk_, rdo_, upl_, tbl_, lbl_, btn_, lnk_) giúp BA, FE và QA nhìn cùng một tên.')]
+  [t('The 5 UI States', 'The 5 UI States (5 trạng thái giao diện)'), t('Ideal (populated), Empty, Loading (with submit lock), Inline Validation Error, and Conflict/Server Error — all 5 must be designed.', 'Lý tưởng (có dữ liệu), Rỗng, Đang tải (kèm khoá nút gửi), Lỗi nhập liệu tại chỗ và Lỗi xung đột/server — cả 5 đều phải được thiết kế.')],
+  [t('Field Prefix Convention', 'Field Prefix Convention (Quy ước tiền tố trường)'), t('Standard naming prefixes in SRS §3 (txt_, txa_, num_, cbo_, dtp_, chk_, rdo_, upl_, tbl_, lbl_, btn_, lnk_) keeping BA, FE, and QA aligned.', 'Quy ước đặt tên nhất quán trong SRS §3 (txt_, txa_, num_, cbo_, dtp_, chk_, rdo_, upl_, tbl_, lbl_, btn_, lnk_) giúp BA, FE và QA nhìn cùng một tên.')]
 ], en)}
 
 ${tomTat([

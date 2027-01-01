@@ -107,7 +107,7 @@ UPDATE skus
    SET stock_qty = stock_qty - :requestedQty
  WHERE id = :skuId
    AND stock_qty >= :requestedQty;
--- If affectedRows == 0 -> rollback transaction and return HTTP 409 Conflict (Out of Stock)!`)}
+-- ${t("If affectedRows == 0 -> rollback transaction and return HTTP 409 Conflict (Out of Stock)!", "Nếu affectedRows = 0, hoàn tác giao dịch và trả 409 do hết hàng.")}`)}
 
 <h4>${t('4. Five Core Screens &amp; 3-Iteration Roadmap (10 Weeks, Days 4–5)', '4. Năm màn hình lõi &amp; Lộ trình 3 Iteration 10 tuần (Ngày 4–5)')} ${mu('C1', en)} ${mu('C4', en)}</h4>
 <p>${t(

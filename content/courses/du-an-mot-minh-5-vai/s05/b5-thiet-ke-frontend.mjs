@@ -81,7 +81,7 @@ ${bang(
              |-- CartSummaryPanel       (useQuery(['cart']) -&gt; Skeleton / Empty / Error)
              |-- ShippingAddressForm    (React Hook Form + Zod: receiver, phone, addressId, voucher)
              |    +-- FieldErrorText    (maps BE field errors + SM-xx directly under each input!)
-             |-- OutOfStockBanner       (shown ONLY on HTTP 409 SM-12 -&gt; lists outOfStockSkus[])
+             |-- OutOfStockBanner       (shown ONLY on HTTP 409 OUT_OF_STOCK -&gt; lists outOfStockSkus[])
              +-- PlaceOrderFooter       (disabled while mutation.isPending; sends Idempotency-Key!)`, `  StorefrontShellLayout (Header + CartBadge + ToastHost + GlobalErrorBoundary)
    +-- ProtectedRoute (allowedRoles=['BUYER'] -&gt; sai vai về /login hoặc /403)
         +-- CheckoutPage  (features/order/pages/CheckoutPage.tsx)
@@ -89,7 +89,7 @@ ${bang(
              |-- CartSummaryPanel       (useQuery(['cart']) -&gt; Skeleton / Rỗng / Lỗi)
              |-- ShippingAddressForm    (React Hook Form + Zod: người nhận, SĐT, địa chỉ, voucher)
              |    +-- FieldErrorText    (gắn lỗi từng ô + mã SM-xx từ BE ngay dưới mỗi ô nhập!)
-             |-- OutOfStockBanner       (chỉ hiện khi HTTP 409 SM-12 -&gt; liệt kê outOfStockSkus[])
+             |-- OutOfStockBanner       (chỉ hiện khi HTTP 409 OUT_OF_STOCK -&gt; liệt kê outOfStockSkus[])
              +-- PlaceOrderFooter       (khoá nút khi mutation.isPending; gửi kèm Idempotency-Key!)`)}</code></pre>
 
 <p>${t('<strong>Blank Skeleton + 1 Sample Line for LabFlow AI (<code>S22</code> — complete yourself in Lab 5.8):</strong>', '<strong>Khung trống + 1 dòng ví dụ cho LabFlow AI (<code>S22</code> — bạn tự hoàn thiện ở Lab 5.8):</strong>')}</p>
@@ -144,11 +144,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Feature-Based Frontend Architecture (Kiến trúc FE theo tính năng)', t('Grouping pages, hooks, forms, and API calls by business domain under <code>src/features/&lt;domain&gt;/</code> with shared UI primitives in <code>src/components/</code>.', 'Gom trang, hook, form và hàm gọi API theo từng miền nghiệp vụ trong <code>src/features/&lt;miền&gt;/</code>, tách riêng component dùng chung ở <code>src/components/</code>.')],
-  ['Server State vs. Client State (State máy chủ vs. State phía client)', t('Distinguishing asynchronous remote API data (owned by TanStack Query) from local UI/URL/form state so screens stay synchronized and bug-free.', 'Phân biệt dữ liệu bất đồng bộ từ API (do TanStack Query quản lý) với state UI/URL/form cục bộ để giao diện luôn đồng bộ và ít lỗi.')],
+  [t('Feature-Based Frontend Architecture', 'Feature-Based Frontend Architecture (Kiến trúc FE theo tính năng)'), t('Grouping pages, hooks, forms, and API calls by business domain under <code>src/features/&lt;domain&gt;/</code> with shared UI primitives in <code>src/components/</code>.', 'Gom trang, hook, form và hàm gọi API theo từng miền nghiệp vụ trong <code>src/features/&lt;miền&gt;/</code>, tách riêng component dùng chung ở <code>src/components/</code>.')],
+  [t('Server State vs. Client State', 'Server State vs. Client State (State máy chủ vs. State phía client)'), t('Distinguishing asynchronous remote API data (owned by TanStack Query) from local UI/URL/form state so screens stay synchronized and bug-free.', 'Phân biệt dữ liệu bất đồng bộ từ API (do TanStack Query quản lý) với state UI/URL/form cục bộ để giao diện luôn đồng bộ và ít lỗi.')],
   ['Route Guard (<code>ProtectedRoute</code>)', t('Frontend wrapper redirecting unauthenticated or unauthorized users cleanly for UX — never a substitute for Backend RBAC enforcement.', 'Lớp bọc route phía frontend giúp chuyển hướng người chưa đăng nhập/sai vai cho mượt UX — không bao giờ thay thế phân quyền Backend.')],
-  ['Error Boundary (Ranh giới lỗi React)', t('A React component catching unexpected rendering errors in its child tree and rendering a recovery fallback instead of a blank white screen.', 'Component React bắt lỗi render bất ngờ trong cây con và hiển thị giao diện khôi phục thay vì làm trắng xoá cả trang.')],
-  ['XSS — Cross-Site Scripting (Chèn mã độc phía trình duyệt)', t('Attack injecting unauthorized JavaScript into a web page to steal tokens, hijack sessions, or skim user input.', 'Tấn công chèn JavaScript trái phép vào trang web để đánh cắp token, chiếm phiên đăng nhập hoặc hút trộm dữ liệu người dùng nhập.')]
+  [t('Error Boundary', 'Error Boundary (Ranh giới lỗi React)'), t('A React component catching unexpected rendering errors in its child tree and rendering a recovery fallback instead of a blank white screen.', 'Component React bắt lỗi render bất ngờ trong cây con và hiển thị giao diện khôi phục thay vì làm trắng xoá cả trang.')],
+  [t('XSS — Cross-Site Scripting', 'XSS — Cross-Site Scripting (Chèn mã độc phía trình duyệt)'), t('Attack injecting unauthorized JavaScript into a web page to steal tokens, hijack sessions, or skim user input.', 'Tấn công chèn JavaScript trái phép vào trang web để đánh cắp token, chiếm phiên đăng nhập hoặc hút trộm dữ liệu người dùng nhập.')]
 ], en)}
 
 ${tomTat([

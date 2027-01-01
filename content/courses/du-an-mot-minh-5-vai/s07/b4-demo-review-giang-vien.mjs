@@ -16,7 +16,7 @@ const L74 = (en) => {
 
 <h3>${t('Everyday picture: a chef presenting a tasting menu vs inviting the critic into a messy kitchen', 'Liên tưởng đời thường: đầu bếp dọn thực đơn thử món có kịch bản so với mời giám khảo vào căn bếp bừa bộn')}</h3>
 <p>${t(
-    'When a food critic arrives for a tasting review, the chef does not spend ten minutes hunting for a clean spoon, apologizing that the stove is warming up, or arguing "it tasted great yesterday!" The tasting order is rehearsed, every plate is clean, and every critique goes straight into the kitchen notebook to refine next week\'s recipe. Your sprint viết mã đầu tiên Demo is a <strong>10-minute structured tasting</strong> of working software — smooth, honest about unfinished items, and hungry for actionable feedback.',
+    'When a food critic arrives for a tasting review, the chef does not spend ten minutes hunting for a clean spoon, apologizing that the stove is warming up, or arguing "it tasted great yesterday!" The tasting order is rehearsed, every plate is clean, and every critique goes straight into the kitchen notebook to refine next week\'s recipe. Your first coding sprint Demo is a <strong>10-minute structured tasting</strong> of working software — smooth, honest about unfinished items, and hungry for actionable feedback.',
     'Khi giám khảo ẩm thực đến thử món, đầu bếp không mất mười phút tìm thìa sạch hay cãi "hôm qua em nếm ngon lắm mà!". Thứ tự lên món đã tập trước, đĩa luôn sạch, và mọi lời góp ý đều đi thẳng vào sổ bếp. Buổi Demo sprint viết mã đầu tiên của bạn cũng là một <strong>buổi thử món 10 phút có kịch bản</strong>: chạy mượt, nói thật chỗ chưa xong và ghi đủ góp ý để làm tốt hơn ở vòng sau.')}</p>
 
 <h3>${t('1. Why rehearsal &amp; Plan B are mandatory — a famous live-demo lesson', '1. Vì sao diễn tập &amp; phương án B là bắt buộc — bài học từ cú sập demo nổi tiếng')}</h3>
@@ -41,7 +41,7 @@ const L74 = (en) => {
 ${bang(
   [t('Minute', 'Phút'), t('Demo Beat (General Structure)', 'Nhịp Demo (Khung tổng quát)'), t('LabFlow first coding sprint Script (practice)', 'Kịch bản sprint viết mã đầu tiên của LabFlow (luyện tập)'), t('What Grader / Client Sees', 'Điều GV / Khách nhìn thấy')],
   [
-    ['0:00 – 1:00', t('<strong>1. Sprint Goal &amp; Scope Recap</strong> (CT Work board + Done vs Deferred)', '<strong>1. Nhắc lại Sprint Goal &amp; Phạm vi</strong> (bảng CT Work + Done vs Dời)'), t('State coding sprint Goal (WF0 Auth + Building/Lab <code>S13/S14</code> + SRS + thiết kế + tag <code>sprint1</code>); note solo 5-hat process and P2 Equipment (<code>S16/S17</code>) scheduled for Week 4.', 'Nêu Sprint Goal sprint viết mã (WF0 Auth + Lab/Building <code>S13/S14</code> + SRS + thiết kế + tag <code>sprint1</code>); nói rõ quy trình 1 người 5 vai và mục P2 Thiết bị (<code>S16/S17</code>) xếp sang Tuần 4.'), t('Transparency &amp; planning control — zero Watermelon Reporting.', 'Sự minh bạch và khả năng kiểm soát kế hoạch — không tô hồng.')],
+    ['0:00 – 1:00', t('<strong>1. Sprint Goal &amp; Scope Recap</strong> (CT Work board + Done vs Deferred)', '<strong>1. Nhắc lại Sprint Goal &amp; Phạm vi</strong> (bảng CT Work + Done vs Dời)'), t('State coding sprint Goal (WF0 Auth + Building/Lab <code>S13/S14</code> + SRS + design + tag <code>sprint1</code>); note solo 5-hat process and P2 Equipment (<code>S16/S17</code>) scheduled for Week 4.', 'Nêu Sprint Goal sprint viết mã (WF0 Auth + Lab/Building <code>S13/S14</code> + SRS + thiết kế + tag <code>sprint1</code>); nói rõ quy trình 1 người 5 vai và mục P2 Thiết bị (<code>S16/S17</code>) xếp sang Tuần 4.'), t('Transparency &amp; planning control — zero Watermelon Reporting.', 'Sự minh bạch và khả năng kiểm soát kế hoạch — không tô hồng.')],
     ['1:00 – 3:30', t('<strong>2. Happy Path Flow #1</strong> (Core User Journey end-to-end)', '<strong>2. Luồng Happy Path #1</strong> (Hành trình người dùng lõi đầu-cuối)'), t('Guest registers on <code>S01</code> with an allowed campus-domain synthetic email → open MailTrap tab → click verify link → Login on <code>S03</code> → land on role-aware <code>S07</code> layout.', 'Guest đăng ký ở <code>S01</code> bằng email giả đúng miền trường → mở tab MailTrap → bấm link xác minh → Login ở <code>S03</code> → vào layout <code>S07</code> đúng menu vai.'), t('Real integration (FE + BE + PostgreSQL + MailTrap), not mock UI.', 'Tích hợp thật (FE + BE + PostgreSQL + MailTrap), không phải giao diện giả.')],
     ['3:30 – 5:30', t('<strong>3. Unhappy Paths &amp; Security Proof</strong>', '<strong>3. Các Unhappy Path &amp; Bằng chứng Bảo mật</strong>'), t('(a) Enter blank spaces or non-campus domain (e.g., <code>@gmail.com</code>) on <code>S01</code> → 400 validation (<code>BR-01</code>); (b) Enter 5 wrong passwords on <code>S03</code> → lockout enforced per <code>BR-02</code> without leaking account existence (Lesson 7.2); (c) Student pastes <code>/admin/users</code> URL &amp; curls API → <code>403 Forbidden</code>.', '(a) Nhập toàn dấu cách hoặc sai tên miền (vd <code>@gmail.com</code>) ở <code>S01</code> → lỗi 400 (<code>BR-01</code>); (b) Nhập sai mật khẩu 5 lần ở <code>S03</code> → kích hoạt khoá theo <code>BR-02</code> không làm lộ tài khoản (Bài 7.2); (c) Student dán URL <code>/admin/users</code> &amp; gọi thử API → <code>403 Forbidden</code>.'), t('Shows how the backend enforces permissions.', 'Cho thấy cách backend kiểm quyền.')],
     ['5:30 – 7:00', t('<strong>4. Master Data CRUD + Paging/Search</strong>', '<strong>4. Danh mục CRUD + Phân trang/Tìm kiếm</strong>'), t('Lab Manager opens <code>S13/S14</code>: search, filter by building, sort, create a new Lab, try duplicate Lab code → clean conflict error.', 'Lab Manager mở <code>S13/S14</code>: tìm kiếm, lọc theo toà, sắp xếp, tạo phòng Lab mới, thử trùng mã Lab → báo lỗi xung đột sạch sẽ.'), t('Server-side paging, shared Create/Edit form, clean DB constraints.', 'Phân trang server, form Create/Edit dùng chung, ràng buộc DB chuẩn.')],
@@ -52,7 +52,7 @@ ${bang(
 <h3>${t('4. Phase 3 (Within 24 Hours) — Turning Every Lecturer Comment into Tracked Work', '4. Pha 3 (Trong vòng 24 giờ) — Biến MỌI góp ý của GV thành thẻ có truy vết')} ${mu('C1', en)} ${mu('C2', en)}</h3>
 <p>${t('Never rely on memory after a review! Record raw notes live inside CT Work <code>meetings</code> (under a meeting page like <code>coding sprint Review — Week 4</code>), then within 24 hours classify EVERY single remark into one of <strong>four buckets</strong> and route it across CT Work + Project Tracking + Weekly Report:', 'Tuyệt đối không dựa vào trí nhớ sau buổi review! Ghi thô trực tiếp trong trang <code>meetings</code> của CT Work (vd cuộc họp <code>Review sprint viết mã — Week 4</code>), rồi trong vòng 24 giờ phân loại MỌI câu góp ý vào đúng một trong <strong>bốn giỏ</strong> và rải đồng bộ sang CT Work + Project Tracking + Weekly Report:')}</p>
 
-<pre><code>  [Raw Comment in CT Work "meetings"]
+<pre><code>${t(`  [Raw Comment in CT Work "meetings"]
                |
                +--- 1. Product Bug / Missed AC ------&gt; CT Work [Leakage/Defect] + Tracking [Defects: LF-n]
                |                                       (Priority #1 in Iteration 2!)
@@ -61,7 +61,15 @@ ${bang(
                |
                +--- 3. New / Changed Requirement ----&gt; CT Work [changes (CR)] -&gt; Impact Analysis -&gt; Backlog Iter 2
                |
-               +--- 4. Document / Process Feedback --&gt; CT Work [Task] + Tracking [Issues] + Weekly Report [Sec II]</code></pre>
+               +--- 4. Document / Process Feedback --&gt; CT Work [Task] + Tracking [Issues] + Weekly Report [Sec II]`, `  Đọc phản hồi trong meetings
+    ↓
+  Lỗi sản phẩm -&gt; Defects, ghi nguồn phát hiện
+    ↓
+  Chỗ chưa rõ -&gt; Q&A
+    ↓
+  Thay đổi phạm vi -&gt; CR
+    ↓
+  Việc cần làm -&gt; thẻ CT Work, Issues và báo cáo tuần`)}</code></pre>
 
 <h4>${t('Worked LabFlow Triage Table (4 realistic lecturer comments → exact actions)', 'Bảng phân loại ví dụ trên LabFlow (4 góp ý thực tế của GV → hành động chính xác)')}</h4>
 ${bang(
@@ -81,7 +89,7 @@ ${bang(
 
 <h3>${t('5. Three behavioral traps during a lecturer review', '5. Ba cái bẫy ứng xử khi ngồi review với giảng viên')}</h3>
 <ul>
-<li>${t('<strong>Getting defensive ("It worked on my machine yesterday!"):</strong> Never argue with a broken demo. Say calmly: <em>"Good catch — let me log that as a Leakage bug and reproduce it right after class; meanwhile let me show the đã kiểm chứng flow / backup video."</em>', '<strong>Phản ứng phòng thủ ("Hôm qua trên máy em chạy ngon mà thầy!"):</strong> Không bao giờ cãi lại một màn demo lỗi. Nói bình tĩnh: <em>"Dạ em ghi nhận ngay lỗi Leakage này để tái hiện và sửa ngay sau buổi học; tạm thời em xin tiếp tục luồng đã kiểm / video dự phòng ạ."</em>')}</li>
+<li>${t('<strong>Getting defensive ("It worked on my machine yesterday!"):</strong> Never argue with a broken demo. Say calmly: <em>"Good catch — let me log that as a Leakage bug and reproduce it right after class; meanwhile let me show the verified flow / backup video."</em>', '<strong>Phản ứng phòng thủ ("Hôm qua trên máy em chạy ngon mà thầy!"):</strong> Không bao giờ cãi lại một màn demo lỗi. Nói bình tĩnh: <em>"Dạ em ghi nhận ngay lỗi Leakage này để tái hiện và sửa ngay sau buổi học; tạm thời em xin tiếp tục luồng đã kiểm / video dự phòng ạ."</em>')}</li>
 <li>${t('<strong>Promising every new feature on the spot ("Yes, I\'ll add 5 more screens this week!"):</strong> That destroys Iteration 2 capacity. Always reply: <em>"I\'ve logged that as a Change Request — let me check impact against our Iteration 2 capacity and confirm with you on CT Work."</em>', '<strong>Hứa bừa mọi tính năng mới ngay tại chỗ ("Dạ tuần này em làm thêm luôn 5 màn nữa!"):</strong> Sẽ phá nát sức chứa Iteration 2. Luôn trả lời: <em>"Em đã ghi nhận thành Change Request — em xin kiểm tra lại ảnh hưởng lên quỹ giờ Iteration 2 rồi xác nhận với thầy trên CT Work ạ."</em>')}</li>
 <li>${t('<strong>Leaving feedback trapped in messy notebook scribbles:</strong> If a lecturer comment does not become a CT Work card + Tracking row within 24 hours, you WILL forget it before Iteration 2 Review.', '<strong>Để góp ý nằm chết trong sổ tay gạch xoá:</strong> Nếu một góp ý của giảng viên không biến thành thẻ CT Work + dòng Tracking trong vòng 24 giờ, bạn CHẮC CHẮN sẽ quên sạch trước buổi Review Iteration 2.')}</li>
 </ul>
@@ -101,11 +109,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Sprint Review (Buổi nghiệm thu Sprint)', t('An interactive inspection of the working software increment with stakeholders/lecturer to gather feedback and adapt the backlog.', 'Buổi nghiệm thu tương tác trên phần mềm chạy thật cùng khách hàng/giảng viên để gom phản hồi và điều chỉnh backlog.')],
-  ['Plan B Backup Video (Video dự phòng)', t('An offline screen recording captured from the exact frozen release tag, ready to play within 30 seconds if live demo infrastructure fails.', 'Video quay màn hình ngoại tuyến lấy từ đúng bản tag đã khoá, sẵn sàng phát trong 30 giây nếu hạ tầng demo trực tiếp gặp sự cố.')],
-  ['Feedback Triage (Phân loại góp ý)', t('Sorting raw review remarks within 24 hours into four clear tracks: Leakage/Defect, Q&amp;A/BR, Change Request, or Document/Process Issue.', 'Phân loại các câu góp ý thô trong vòng 24 giờ vào bốn đường rõ ràng: Leakage/Defect, Q&amp;A/BR, Change Request hoặc Issue tài liệu/quy trình.')],
-  ['Minutes of Meeting (MoM — Biên bản họp)', t('Written record of decisions, feedback, owners, and due dates created in CT Work <code>meetings</code> to eliminate "he said / she said" memory gaps.', 'Bản ghi bằng văn bản về các quyết định, góp ý, người chịu trách nhiệm và hạn xử lý lưu tại <code>meetings</code> của CT Work để xoá bỏ quên/lệch trí nhớ.')],
-  ['Demo Freeze (Khoá bản Demo)', t('Stopping code changes 12–24 hours before review so the demonstrated build is stable, clean-seeded, and rehearsed.', 'Dừng sửa code 12–24 giờ trước buổi review để bản đem chiếu luôn ổn định, dữ liệu sạch và đã chạy nháp.')]
+  [t('Sprint Review', 'Sprint Review (Buổi nghiệm thu Sprint)'), t('An interactive inspection of the working software increment with stakeholders/lecturer to gather feedback and adapt the backlog.', 'Buổi nghiệm thu tương tác trên phần mềm chạy thật cùng khách hàng/giảng viên để gom phản hồi và điều chỉnh backlog.')],
+  [t('Plan B Backup Video', 'Plan B Backup Video (Video dự phòng)'), t('An offline screen recording captured from the exact frozen release tag, ready to play within 30 seconds if live demo infrastructure fails.', 'Video quay màn hình ngoại tuyến lấy từ đúng bản tag đã khoá, sẵn sàng phát trong 30 giây nếu hạ tầng demo trực tiếp gặp sự cố.')],
+  [t('Feedback Triage', 'Feedback Triage (Phân loại góp ý)'), t('Sorting raw review remarks within 24 hours into four clear tracks: Leakage/Defect, Q&amp;A/BR, Change Request, or Document/Process Issue.', 'Phân loại các câu góp ý thô trong vòng 24 giờ vào bốn đường rõ ràng: Leakage/Defect, Q&amp;A/BR, Change Request hoặc Issue tài liệu/quy trình.')],
+  [t('Minutes of Meeting', 'Minutes of Meeting (MoM — Biên bản họp)'), t('Written record of decisions, feedback, owners, and due dates created in CT Work <code>meetings</code> to eliminate "he said / she said" memory gaps.', 'Bản ghi bằng văn bản về các quyết định, góp ý, người chịu trách nhiệm và hạn xử lý lưu tại <code>meetings</code> của CT Work để xoá bỏ quên/lệch trí nhớ.')],
+  [t('Demo Freeze', 'Demo Freeze (Khoá bản Demo)'), t('Stopping code changes 12–24 hours before review so the demonstrated build is stable, clean-seeded, and rehearsed.', 'Dừng sửa code 12–24 giờ trước buổi review để bản đem chiếu luôn ổn định, dữ liệu sạch và đã chạy nháp.')]
 ], en)}
 
 ${tomTat([

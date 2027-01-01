@@ -29,7 +29,7 @@ const L116 = (en) => {
 </ul>
 
 <h3>${t('Defense Dress Rehearsal Map (4 Interlocking Tasks)', 'Sơ đồ Tổng duyệt Bảo vệ (4 Nhiệm vụ móc xích)')}</h3>
-<pre><code>  SESSION A — Freeze Dossier, Slides &amp; Plan-B Assets (80-95 min)
+<pre><code>${t(`  SESSION A — Freeze Dossier, Slides &amp; Plan-B Assets (80-95 min)
   +----------------------------------------------------------------------------+
   | [Task 1 · 30-35m · C2+C5-&gt;C1] Lock 14-col RTM + BR_Map + Tests sheets      |
   |          |                    (4 formulas = 0 gaps) &amp; Audit Report 7 PDF   |
@@ -51,7 +51,11 @@ const L116 = (en) => {
   |                               -&gt; Run R3 on Personal Hotspot + 30s Plan-B   |
   |                               -&gt; Log Defects in CT Work &amp; Score 10-Pt Rubric|
   +------------------------------------v---------------------------------------+
-            ===&gt; GREEN LIGHT: DEFENSE-READY FOR 8-9+ POINTS!</code></pre>
+            ===&gt; GREEN LIGHT: DEFENSE-READY FOR 8-9+ POINTS!`, `  Phiên A · So hồ sơ, slide và video dự phòng
+    ↓
+  Phiên B · Diễn tập có bấm giờ, rà câu hỏi và ghi lỗi
+    ↓
+  Tự chấm, xử lý điểm yếu và kiểm lại trước buổi bảo vệ`)}</code></pre>
 
 <h3>${t('Step-by-step lab tasks on CT Work (LF #2) &amp; LabFlow repo', 'Hướng dẫn thực hành từng bước trên CT Work (LF #2) &amp; repo LabFlow')}</h3>
 
@@ -84,24 +88,26 @@ const L116 = (en) => {
 
 <h3>${t('Progressive hints (open only if stuck)', 'Gợi ý từng bậc (chỉ mở khi vướng)')}</h3>
 ${giai(t('Hint 1 — My R2 recording ran 18 minutes instead of ≤ 14:30!', 'Gợi ý 1 — Bản ghi R2 của mình bị lố 18 phút thay vì ≤ 14:30!'), `<p>${t('The most common cause of time overruns (based on practice experience, not formal statistics) happens in Slides 2–4 (over-explaining problem background or reading every table in ERD). Cut spoken commentary on Slides 1–6 to 3 crisp sentences per slide, let the visual evidence speak, and enforce a hard alarm at <strong>05:15</strong> that forces you straight into Live Demo.', 'Nguyên nhân lố giờ thường gặp nhất (kinh nghiệm tổng duyệt, không phải số liệu thống kê) xảy ra ở Slide 2–4 (kể quá dài bối cảnh hoặc đọc từng bảng trong ERD). Cắt lời nói Slide 1–6 xuống còn đúng 3 câu sắc cho mỗi trang, để sơ đồ/số liệu tự nói, và đặt chuông cứng ở mốc <strong>05:15</strong> ép nhảy thẳng vào Demo.')}</p>`)}
-${giai(t('Hint 2 — Quick sample R2/R3 log entry for CT Work 11-Defense-Readiness-Pack', 'Gợi ý 2 — Mẫu nhật ký R2/R3 gọn dán vào trang 11-Defense-Readiness-Pack trên CT Work'), `${out(`DEFENSE DRESS REHEARSAL LOG (Example Format — replace with YOUR measured numbers)
+${giai(t('Hint 2 — Quick sample R2/R3 log entry for CT Work 11-Defense-Readiness-Pack', 'Gợi ý 2 — Mẫu nhật ký R2/R3 gọn dán vào trang 11-Defense-Readiness-Pack trên CT Work'), `${out(t(`DEFENSE DRESS REHEARSAL LOG (Example Format — replace with YOUR measured numbers)
 - R1 Parity:   RTM Coded/Tested-without-SDS = 0 | Tested-without-ST = 0 | Uncovered BR = 0 | Orphan = 0 | Report 7 PDF bookmarks OK
 - R2 Timing:   Demo started at 05:05 | Total 14:10 | Q&A 10/10 <= 40s (2 weak answers logged as LF-648, LF-649)
 - Live Edit:   maxLength 250->100 across DTO + React + Unit Test completed in 2m 28s, restored cleanly
 - R3 Reality:  Personal 4G hotspot + HTTPS QR + AI fallback OK | Plan-B video switch: 19 seconds from USB
-- Red Flags:   0 / 8 triggered | D-1 Checklist: 100% GREEN`)}`)}
+- Red Flags:   0 / 8 triggered | D-1 Checklist: 100% GREEN`, `[Ví dụ nhật ký tổng duyệt. Thay bằng số đo thật]
+Vòng 2 · Thời lượng ___ | Bắt đầu demo ___ | Số câu quá 40 giây ___ | Lỗi cần sửa ___
+Vòng 3 · Thiết bị ___ | Thời gian mở video từ USB ___ | Cờ đỏ ___ / 8 | Bảng kiểm D−1 ___`))}`)}
 
 <h3>${t('Unified Self-Grading Rubric (10 points — Author-Defined Practice Scale, NOT Official School Scale)', 'Thang Rubric tự chấm thống nhất (10 điểm — Thang tự đặt để luyện tập, KHÔNG phải thang trường)')}</h3>
-<p>${t('Matches Lesson 11.4 pillar-for-pillar and maps transparently to SWP391\'s <code>Team 20% / Product 40% / Requirement 20% / Design 20%</code>:', 'Dùng đúng 5 trụ cột và điểm tối đa của Bài 11.4, quy đổi rõ sang bốn nhóm <code>Team 20% / Product 40% / Requirement 20% / Design 20%</code> của SWP391:')}</p>
+<p>${t('Matches Lesson 11.4 pillar-for-pillar and maps transparently to SWP391\'s <code>Requirements 20% / Design 20% / Implementation 40% / AI &amp; professionalism 20%</code>:', 'Dùng đúng 5 trụ cột và điểm tối đa của Bài 11.4, quy đổi rõ sang bốn nhóm <code>Phân tích yêu cầu 20% / Thiết kế 20% / Triển khai 40% / AI và tác phong chuyên nghiệp 20%</code> của SWP391:')}</p>
 ${bang(
   [t('Pillar (Same as Lesson 11.4)', 'Trụ cột (Khớp Bài 11.4)'), t('SWP391 Mapping', 'Quy đổi SWP391'), t('Max', 'Tối đa'), t('Full marks in this Lab when…', 'Đạt điểm tối đa ở bài Lab khi…'), t('Your score', 'Tự chấm')],
   [
     [t('<strong>1. Requirement, Report 7 &amp; RTM</strong>', '<strong>1. Yêu cầu, Report 7 &amp; RTM</strong>'), t('Requirement (20%)', 'Requirement (20%)'), '2', t('14-col RTM + <code>BR_Map</code> + <code>Tests</code> sheets show 0 Coded/Tested without SDS, 0 Tested without ST, 0 uncovered BRs, 0 orphan tests; Report 7 PDF has working bookmarks, numeric parity with Excel, IEEE citations, Solo/AI disclosure, and 0 sample leftovers.', 'RTM 14 cột + sheet <code>BR_Map</code> + <code>Tests</code> cho 0 UC Coded/Tested thiếu SDS, 0 UC Tested thiếu ST, 0 BR thiếu test, 0 test mồ côi; PDF Report 7 đủ bookmark, khớp số Excel, có References IEEE, công bố 1 người 5 vai &amp; AI và sạch dấu vết bài mẫu.'), '___ / 2'],
     [t('<strong>2. Architecture &amp; Design Proof</strong>', '<strong>2. Bằng chứng Kiến trúc &amp; Thiết kế</strong>'), t('Design (20%)', 'Design (20%)'), '2', t('≥ 5 key technical slides use Assertion–Evidence claim headlines + source footers (≥ 18 pt); architecture/ERD slides match Flyway migrations; ADR trade-offs &amp; DB concurrency constraints are defended cleanly in 5-hat Q&amp;A.', '≥ 5 slide kỹ thuật lõi dùng tiêu đề Khẳng định–Bằng chứng + chân slide ghi nguồn (≥ 18 pt); sơ đồ kiến trúc/ERD khớp Flyway migration; bảo vệ rõ đánh đổi ADR và ràng buộc chống trùng DB khi Q&amp;A.'), '___ / 2'],
-    [t('<strong>3. Live Product, Demo, Plan B &amp; 3-Min Edit</strong>', '<strong>3. Sản phẩm sống, Demo, Plan B &amp; Sửa code 3 phút</strong>'), t('Product (25% of 40%)', 'Product (25% trong 40%)'), '2.5', t('Demo script runs from clean tag + 1-command DB reset with ≥ 2 live failure paths; offline timestamped Plan-B video đã kiểm chứng on BOTH SSD &amp; USB (≤ 30s switch in R3 with explicit pre-recorded announcement); 3-min live edit passes cleanly on <code>demo-live-edit</code> and restores.', 'Kịch bản demo chạy từ tag sạch + 1 lệnh reset DB với ≥ 2 đường lỗi sống; video Plan B offline chia mốc kiểm trên CẢ SSD &amp; USB (chuyển ≤ 30 giây ở R3 kèm nói rõ bản quay sẵn); sửa code sống 3 phút trên <code>demo-live-edit</code> đạt gọn và hoàn tác sạch.'), '___ / 2.5'],
+    [t('<strong>3. Live Product, Demo, Plan B &amp; 3-Min Edit</strong>', '<strong>3. Sản phẩm sống, Demo, Plan B &amp; Sửa code 3 phút</strong>'), t('Product (25% of 40%)', 'Product (25% trong 40%)'), '2.5', t('Demo script runs from clean tag + 1-command DB reset with ≥ 2 live failure paths; offline timestamped Plan-B video verified on BOTH SSD &amp; USB (≤ 30s switch in R3 with explicit pre-recorded announcement); 3-min live edit passes cleanly on <code>demo-live-edit</code> and restores.', 'Kịch bản demo chạy từ tag sạch + 1 lệnh reset DB với ≥ 2 đường lỗi sống; video Plan B offline chia mốc kiểm trên CẢ SSD &amp; USB (chuyển ≤ 30 giây ở R3 kèm nói rõ bản quay sẵn); sửa code sống 3 phút trên <code>demo-live-edit</code> đạt gọn và hoàn tác sạch.'), '___ / 2.5'],
     [t('<strong>4. Verification, Metrics &amp; Research Rigor</strong>', '<strong>4. Kiểm thử, Số đo &amp; Độ chặt nghiên cứu</strong>'), t('Product (15% of 40%)', 'Product (15% trong 40%)'), '1.5', t('4 test levels + JaCoCo / concurrency / eval reports openable in ≤ 10s; every metric on slides cites sample size/dataset/tag; baseline comparisons and honest Limitations are stated clearly.', 'Đủ 4 cấp test + báo cáo JaCoCo / concurrency / eval mở được trong ≤ 10 giây; mọi con số trên slide đều ghi rõ cỡ mẫu/dataset/tag; nêu rõ so sánh baseline và Limitations trung thực.'), '___ / 1.5'],
-    [t('<strong>5. Process, R2/R3 Delivery, Q&amp;A &amp; Integrity</strong>', '<strong>5. Quy trình, Tổng duyệt R2/R3, Q&amp;A &amp; Trung thực</strong>'), t('Team Working (20%)', 'Team Working (20%)'), '2', t('R2 recording hits Demo ≤ 5:15 and total ≤ 14:30; R3 passes on personal hotspot; 6-tab cockpit opens any proof in ≤ 10s + 10/10 randomized 5-hat PREP Q&amp;A (including ≥ 2 integrity/AI Qs) ≤ 40s; 0/8 red flags; D−1 Checklist &amp; self-score logged in CT Work.', 'Bản ghi R2 vào Demo ≤ 5:15, tổng ≤ 14:30; R3 qua trên hotspot riêng; Buồng lái 6 tab mở mọi bằng chứng ≤ 10 giây + 10/10 câu PREP 5 mũ (gồm ≥ 2 câu liêm chính/AI) ≤ 40 giây; 0/8 cờ đỏ; lưu đủ bảng kiểm D−1 &amp; điểm tự chấm trên CT Work.'), '___ / 2'],
-    [t('<strong>TOTAL</strong>', '<strong>TỔNG CỘNG</strong>'), t('<strong>100% (20/20/40/20)</strong>', '<strong>100% (20/20/40/20)</strong>'), '<strong>10</strong>', t('<strong>Pass:</strong> ≥ 8/10 AND 0/8 red flags triggered AND live edit đã kiểm chứng cleanly.', '<strong>Đạt:</strong> ≥ 8/10 VÀ 0/8 cờ đỏ VÀ vượt qua bài sửa code sống gọn gàng.'), '<strong>___ / 10</strong>']
+    [t('<strong>5. Process, R2/R3 Delivery, Q&amp;A &amp; Integrity</strong>', '<strong>5. Quy trình, Tổng duyệt R2/R3, Q&amp;A &amp; Trung thực</strong>'), t('AI use and professionalism (20%)', 'Sử dụng AI và tác phong chuyên nghiệp (20%)'), '2', t('R2 recording hits Demo ≤ 5:15 and total ≤ 14:30; R3 passes on personal hotspot; 6-tab cockpit opens any proof in ≤ 10s + 10/10 randomized 5-hat PREP Q&amp;A (including ≥ 2 integrity/AI Qs) ≤ 40s; 0/8 red flags; D−1 Checklist &amp; self-score logged in CT Work.', 'Bản ghi R2 vào Demo ≤ 5:15, tổng ≤ 14:30; R3 qua trên hotspot riêng; Buồng lái 6 tab mở mọi bằng chứng ≤ 10 giây + 10/10 câu PREP 5 mũ (gồm ≥ 2 câu liêm chính/AI) ≤ 40 giây; 0/8 cờ đỏ; lưu đủ bảng kiểm D−1 &amp; điểm tự chấm trên CT Work.'), '___ / 2'],
+    [t('<strong>TOTAL</strong>', '<strong>TỔNG CỘNG</strong>'), t('<strong>100% (20/20/40/20)</strong>', '<strong>100% (20/20/40/20)</strong>'), '<strong>10</strong>', t('<strong>Pass:</strong> ≥ 8/10 AND 0/8 red flags triggered AND live edit verified cleanly.', '<strong>Đạt:</strong> ≥ 8/10 VÀ 0/8 cờ đỏ VÀ vượt qua bài sửa code sống gọn gàng.'), '<strong>___ / 10</strong>']
   ]
 )}
 
@@ -114,7 +120,7 @@ ${apDung([
 ], en)}
 
 ${viecLabflow([
-  [t('Complete all 4 Lab Tasks across two separated sessions (respecting the cooling-off gap between freezing assets in Session A and stress-testing R2/R3 in Session B) on CT Work <strong>LF #2</strong>.', 'Hoàn thành trọn 4 Nhiệm vụ Lab tách hai phiên (giữ khoảng nghỉ làm nguội giữa khâu khoá hồ sơ/slide ở Phiên A và khâu thử lửa R2/R3 ở Phiên B) trên CT Work <strong>LF #2</strong>.'), t('<code>11-Defense-Readiness-Pack</code> contains 0-gap RTM metrics, đã kiểm chứng Report 7 PDF audit, R2 timed recording summary (Demo ≤ 5:15, Total ≤ 14:30), R3 hotspot + ≤ 30s Plan-B proof, 3-min live-edit pass, 0/8 red flags, and self-score ≥ 8/10.', 'Trang <code>11-Defense-Readiness-Pack</code> có đủ số đo RTM 0 lỗ hổng, kết quả soát Report 7 PDF, biên bản ghi hình R2 (Demo ≤ 5:15, Tổng ≤ 14:30), bằng chứng R3 hotspot + chuyển Plan B ≤ 30 giây, kết quả sửa code sống 3 phút, 0/8 cờ đỏ và điểm tự chấm ≥ 8/10.')]
+  [t('Complete all 4 Lab Tasks across two separated sessions (respecting the cooling-off gap between freezing assets in Session A and stress-testing R2/R3 in Session B) on CT Work <strong>LF #2</strong>.', 'Hoàn thành trọn 4 Nhiệm vụ Lab tách hai phiên (giữ khoảng nghỉ làm nguội giữa khâu khoá hồ sơ/slide ở Phiên A và khâu thử lửa R2/R3 ở Phiên B) trên CT Work <strong>LF #2</strong>.'), t('<code>11-Defense-Readiness-Pack</code> contains 0-gap RTM metrics, verified Report 7 PDF audit, R2 timed recording summary (Demo ≤ 5:15, Total ≤ 14:30), R3 hotspot + ≤ 30s Plan-B proof, 3-min live-edit pass, 0/8 red flags, and self-score ≥ 8/10.', 'Trang <code>11-Defense-Readiness-Pack</code> có đủ số đo RTM 0 lỗ hổng, kết quả soát Report 7 PDF, biên bản ghi hình R2 (Demo ≤ 5:15, Tổng ≤ 14:30), bằng chứng R3 hotspot + chuyển Plan B ≤ 30 giây, kết quả sửa code sống 3 phút, 0/8 cờ đỏ và điểm tự chấm ≥ 8/10.')]
 ], en)}
 
 ${thuatNgu([

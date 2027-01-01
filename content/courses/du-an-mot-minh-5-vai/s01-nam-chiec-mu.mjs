@@ -43,7 +43,7 @@ const QUIZ1 = [
       'Everyone can cancel any reservation whenever they want unless there is a bug|||Ai cũng huỷ được bất kỳ lượt đặt nào khi muốn trừ khi có lỗi',
     ],
     2,
-    'The rule specifies the allowed actors, booking state and exact cutoff. To complete the API contract, add 403 for an unauthorized student and 422 with SM-12 for late cancellation. Lesson 1.2.|||Quy tắc nêu rõ ai được huỷ, trạng thái lịch và mốc thời gian. Để hoàn thiện hợp đồng API, bạn thêm 403 cho sinh viên thiếu quyền và 422 kèm SM-12 khi huỷ quá muộn. Bài 1.2.'),
+    'The rule specifies the allowed actors, booking state and exact cutoff. To complete the API contract, add 403 for an unauthorized student and 422 with SM-13 for late cancellation. Lesson 1.2.|||Quy tắc nêu rõ ai được huỷ, trạng thái lịch và mốc thời gian. Để hoàn thiện hợp đồng API, bạn thêm 403 cho sinh viên thiếu quyền và 422 kèm SM-13 khi huỷ quá muộn. Bài 1.2.'),
 
   Q('dm5-1-q4',
     'How does forgetting to specify negative ownership rules ("ONLY the booking owner can view/cancel this ID") under hat C2 create a top OWASP vulnerability?|||Việc quên ghi luật sở hữu phủ định ("CHỈ chủ lượt đặt mới được xem/huỷ ID này") dưới mũ C2 dẫn thẳng tới lỗ hổng OWASP hàng đầu nào?',
@@ -87,7 +87,7 @@ const QUIZ1 = [
       'Defect affects a single user, Leakage affects many users, focus on high traffic|||Defect ảnh hưởng một người, Leakage ảnh hưởng nhiều người, tập trung tải cao',
     ],
     0,
-    'Ariane 5 overflowed a 64-bit float to 16-bit int in reused Ariane 4 software chưa kiểm thử for Ariane 5\'s higher velocity. Honest Defect detection under C5 stops costly Leakage. Lesson 1.4.|||Ariane 5 bị tràn số khi ép float 64-bit sang int 16-bit ở mã tái dùng từ Ariane 4 chưa test lại theo vận tốc của Ariane 5. Bắt Defect trung thực dưới C5 chặn sạch Leakage đắt giá. Bài 1.4.'),
+    'Ariane 5 overflowed a 64-bit float to 16-bit int in reused Ariane 4 software untested for Ariane 5\'s higher velocity. Honest Defect detection under C5 stops costly Leakage. Lesson 1.4.|||Ariane 5 bị tràn số khi ép float 64-bit sang int 16-bit ở mã tái dùng từ Ariane 4 chưa test lại theo vận tốc của Ariane 5. Bắt Defect trung thực dưới C5 chặn sạch Leakage đắt giá. Bài 1.4.'),
 
   Q('dm5-1-q8',
     'In the C5 Minimum Test Matrix for LabFlow S22 (half-open interval [start, end)), why is TC-06 (booking 11:00–13:00 right next to 09:00–11:00) essential?|||Trong Ma trận Test tối thiểu của C5 cho LabFlow S22 (khoảng nửa mở [start, end)), vì sao TC-06 (đặt ca 11:00–13:00 sát ngay ca 09:00–11:00) là bắt buộc?',

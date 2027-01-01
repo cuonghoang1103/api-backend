@@ -17,7 +17,7 @@ const L71 = (en) => {
 
 <h3>${t('Everyday picture: packing a carry-on suitcase for a 3-day trip instead of stuffing your whole wardrobe in', 'Liên tưởng đời thường: xếp vali xách tay 7 kg đi công tác 3 ngày thay vì nhét cả tủ đồ')}</h3>
 <p>${t(
-    'Before a flight with a strict 7 kg carry-on limit, you do not throw twenty outfits into the bag and hope the airline skips the scale. You first check the <strong>weight limit</strong> (capacity), ask <strong>what the trip must achieve</strong> (the Sprint Goal: e.g., deliver one client pitch cleanly), pack the <strong>essentials that fit together</strong> (suit + shoes + charger = vertical slice), and leave extra jackets at home. In the first coding sprint, your calendar hours are your 7 kg scale. Over-packing a sprint does not make you finish more — it leaves you with eight half-baked screens with chưa kiểm thử errors and zero demoable flows.',
+    'Before a flight with a strict 7 kg carry-on limit, you do not throw twenty outfits into the bag and hope the airline skips the scale. You first check the <strong>weight limit</strong> (capacity), ask <strong>what the trip must achieve</strong> (the Sprint Goal: e.g., deliver one client pitch cleanly), pack the <strong>essentials that fit together</strong> (suit + shoes + charger = vertical slice), and leave extra jackets at home. In the first coding sprint, your calendar hours are your 7 kg scale. Over-packing a sprint does not make you finish more — it leaves you with eight half-baked screens with untested errors and zero demoable flows.',
     'Trước chuyến bay giới hạn 7 kg hành lý xách tay, bạn không nhét hai mươi bộ đồ rồi mong hãng bay bỏ qua cân. Bạn kiểm <strong>mức cân cho phép</strong> trước (sức chứa — capacity) và chốt <strong>mục tiêu chuyến đi</strong> (Sprint Goal). Sau đó bạn chọn đúng <strong>các món ghép thành một bộ hoàn chỉnh</strong> (làm trọn từng màn — vertical slice) và để đồ thừa ở nhà. Ở sprint viết mã đầu tiên, số giờ thật mỗi tuần là chiếc cân 7 kg đó. Nhồi quá tải sprint chỉ khiến bạn ôm nhiều màn dở dang chưa kiểm nhánh lỗi mà không có luồng nào demo trọn vẹn.')}</p>
 
 <h3>${t('1. Why Sprint Planning exists — and what happens when you skip it (real-world evidence)', '1. Vì sao phải có Sprint Planning — và chuyện gì xảy ra khi bỏ qua (bằng chứng thật)')}</h3>
@@ -29,7 +29,7 @@ const L71 = (en) => {
 <p>${t('You already learned general Scrum ceremony definitions in ', 'Bạn đã học định nghĩa tổng quát các sự kiện Scrum ở ')}${cs('agile-teamwork', 'agl-1-2-scrum', 'Agile Teamwork 1.2')} ${t('and how to estimate/slice tickets in ', 'và cách ước lượng/chia thẻ ở ')}${cs('agile-teamwork', 'agl-2-2-chia-nho', 'Agile Teamwork 2.2')} / ${cs('agile-teamwork', 'agl-2-3-uoc-luong', '2.3')}${t(', plus the SWP391 iteration overview in ', ', cùng tổng quan iteration SWP391 ở ')}${ac('software-development-project', 'swp391-4-1-repository-service-sqli', 'SWP391 4.1')}${t('. Here we zoom into the <strong>exact 5-step solo-5-role Sprint Planning protocol</strong> you run before the first coding sprint begins.', '. Tại đây ta đi thẳng vào <strong>quy trình Sprint Planning 5 bước cho công ty một người 5 vai</strong> mà bạn chạy trước khi sprint viết mã đầu tiên mở màn.')}</p>
 
 <h3>${t('2. The 5-Step General Sprint Planning Protocol (works for any software project)', '2. Quy trình Sprint Planning 5 bước tổng quát (áp cho mọi dự án phần mềm)')}</h3>
-<pre><code>  STEP 1 [C1 PM]   Measure REAL Capacity
+<pre><code>${t(`  STEP 1 [C1 PM]   Measure REAL Capacity
                    (Available days x Focus hours/day x 0.75 buffer) -&gt; NEVER 100%!
          |
          v
@@ -47,7 +47,16 @@ const L71 = (en) => {
          v
   STEP 5 [C1..C5]  Decompose Each Selected Req into 5 Hat Sub-Tasks on CT Work
                    (BA spec -&gt; BE API/DB -&gt; FE UI -&gt; QA test/review -&gt; PM merge/DoD)
-                   -&gt; Lock Sprint Backlog &amp; Press "Start Sprint"!</code></pre>
+                   -&gt; Lock Sprint Backlog &amp; Press "Start Sprint"!`, `  [1 · C1] Tính số giờ có thể cam kết = số ngày × giờ tập trung mỗi ngày × 0,75
+       ↓
+  [2 · C2] Kiểm DoR của yêu cầu ưu tiên. Đã rõ UC, AC, bản phác và phụ thuộc?
+       ↓
+  [3 · C1+C2] Viết mục tiêu kiểm được trên CSDL sạch trong 1–2 câu.
+       ↓
+  [4 · C1–C5] Chọn P0/P1 trước, tính đủ giờ làm trọn màn và kiểm nhánh lỗi.
+       ↓
+  [5 · C1–C5] Chia việc theo vai trên CT Work.
+      Đặc tả -&gt; API/CSDL -&gt; giao diện -&gt; kiểm thử -&gt; duyệt và gộp.`)}</code></pre>
 
 <h4>${t('Step 1 — Calculate honest capacity before touching the backlog', 'Bước 1 — Tính sức chứa trung thực trước khi đụng vào backlog')} ${mu('C1', en)}</h4>
 <p>${t(
@@ -88,7 +97,7 @@ ${note(t("The table illustrates a 3-week coding sprint within Iteration 2. Adjus
 <li>${t('<strong>Open <code>backlog</code> (under C1 Purple):</strong> Filter by Iteration 2 / milestone <code>SWP-M2</code>. Check the order of cards so dependency foundations (<code>S07</code> Common Layout, <code>S03</code> Login) sit strictly at the top.', '<strong>Mở trang <code>backlog</code> (mũ Tím C1):</strong> Lọc theo Iteration 2 / mốc <code>SWP-M2</code>. Sắp thứ tự thẻ sao cho các thẻ nền phụ thuộc (<code>S07</code> Layout chung, <code>S03</code> Đăng nhập) nằm chặt ở trên cùng.')}</li>
 <li>${t('<strong>Verify DoR &amp; estimates (<code>poker</code> or card fields):</strong> Confirm every pulled Req links to its SRS requirement (<code>requirements</code>) and approved wireframe URL, and carries an honest Complexity (S/M/C) + hour estimate.', '<strong>Kiểm DoR &amp; ước lượng (<code>poker</code> hoặc trường trên thẻ):</strong> Xác nhận mỗi Req kéo vào đều gắn liên kết sang yêu cầu SRS (<code>requirements</code>) và link wireframe đã duyệt, đồng thời có Độ phức tạp (S/M/C) + giờ ước lượng trung thực.')}</li>
 <li>${t('<strong>Create Sprint &amp; paste Sprint Goal:</strong> Name it clearly (e.g., <code>Iter 2 · W04 — WF0 Auth &amp; Core Catalog</code>), set exact Start/End dates, write the 1-sentence Sprint Goal, and check total estimated hours against your 75% capacity ceiling — the sprint dialog shows estimate vs. focused capacity, the "N issues not Ready" count and a warning if Must-have items exceed the MoSCoW cap (default 60%). Fix every warning before you click Start.', '<strong>Tạo Sprint &amp; dán Sprint Goal:</strong> Đặt tên rõ (vd <code>Iter 2 · W04 — WF0 Auth &amp; Danh mục lõi</code>), chọn đúng ngày bắt đầu/kết thúc, điền câu Sprint Goal 1 câu, và so tổng giờ ước lượng với trần sức chứa 75% — hộp thoại sprint hiện ước lượng so với sức chứa đã nhân hệ số, số "N issues not Ready" và cảnh báo nếu nhóm Must vượt trần MoSCoW (mặc định 60%). Xử lý hết cảnh báo rồi mới bấm Start.')}</li>
-<li>${t('<strong>Check 5 sub-tasks &amp; WIP rule:</strong> Ensure each pulled Req has its 5 role sub-tasks (BA, BE, FE, QA, PM) visible on <code>board</code>, and enforce <strong>WIP ≤ 2 cards In Progress</strong> at any moment so you finish one screen kèm kiểm thử nhánh lỗi before opening the next.', '<strong>Kiểm 5 việc con &amp; tránh ôm nhiều việc cùng lúc:</strong> Bảo đảm mỗi Req kéo vào đều có đủ 5 việc con theo vai (BA, BE, FE, QA, PM) trên <code>board</code>, và giữ cứng giới hạn <strong>WIP ≤ 2 thẻ đang làm</strong> để làm trọn từng màn qua kiểm thử rồi mới mở màn tiếp.')}</li>
+<li>${t('<strong>Check 5 sub-tasks &amp; WIP rule:</strong> Ensure each pulled Req has its 5 role sub-tasks (BA, BE, FE, QA, PM) visible on <code>board</code>, and enforce <strong>WIP ≤ 2 cards In Progress</strong> at any moment so you finish one screen with tested exceptions before opening the next.', '<strong>Kiểm 5 việc con &amp; tránh ôm nhiều việc cùng lúc:</strong> Bảo đảm mỗi Req kéo vào đều có đủ 5 việc con theo vai (BA, BE, FE, QA, PM) trên <code>board</code>, và giữ cứng giới hạn <strong>WIP ≤ 2 thẻ đang làm</strong> để làm trọn từng màn qua kiểm thử rồi mới mở màn tiếp.')}</li>
 </ol>
 
 <h3>🕵️ ${t('The security &amp; hacker angle: why deferring Auth/RBAC out of the first coding sprint is risky', 'Góc bảo mật &amp; hacker: vì sao đẩy Auth/RBAC ra khỏi sprint viết mã đầu tiên dễ gây lỗi')}</h3>
@@ -119,11 +128,11 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Sprint Goal (Mục tiêu Sprint)', t('A single concise, testable objective explaining WHY the iteration matters and guiding scope trade-offs if work slips.', 'Một mục tiêu ngắn gọn, kiểm chứng được giải thích VÌ SAO iteration này có giá trị và làm la bàn cắt giảm khi tiến độ bị căng.')],
-  ['Capacity (Sức chứa thực tế)', t('Net focus hours available for project work after subtracting classes, rest days, and a 20–25% buffer for unknowns.', 'Số giờ tập trung ròng dành cho dự án sau khi trừ lịch học, ngày nghỉ và 20–25% dự phòng rủi ro.')],
+  [t('Sprint Goal', 'Sprint Goal (Mục tiêu Sprint)'), t('A single concise, testable objective explaining WHY the iteration matters and guiding scope trade-offs if work slips.', 'Một mục tiêu ngắn gọn, kiểm chứng được giải thích VÌ SAO iteration này có giá trị và làm la bàn cắt giảm khi tiến độ bị căng.')],
+  [t('Capacity', 'Capacity (Sức chứa thực tế)'), t('Net focus hours available for project work after subtracting classes, rest days, and a 20–25% buffer for unknowns.', 'Số giờ tập trung ròng dành cho dự án sau khi trừ lịch học, ngày nghỉ và 20–25% dự phòng rủi ro.')],
   ['Definition of Ready (DoR)', t('Entry checklist a Requirement must satisfy (clear spec, testable AC, approved wireframe, dependencies ready) before entering a Sprint.', 'Danh sách điều kiện đầu vào mà một Yêu cầu phải đạt (đặc tả rõ, AC kiểm được, wireframe đã duyệt, hết phụ thuộc chặn) trước khi kéo vào Sprint.')],
-  ['Vertical Slice (Làm trọn từng màn)', t('Delivering one complete user capability through DB → BE → FE → QA test rather than building isolated technical layers.', 'Hoàn thiện trọn vẹn một màn hình xuyên từ DB → BE → FE → QA test thay vì làm rời rạc từng tầng kỹ thuật.')],
-  ['WIP Limit (Tránh ôm nhiều việc cùng lúc)', t('Maximum number of cards allowed in "In Progress" simultaneously (≤ 2 for solo) to stop multitasking and guarantee kiểm thử nhánh lỗi.', 'Số thẻ tối đa được phép nằm ở cột "Đang làm" cùng lúc (≤ 2 khi làm một mình) để tránh ôm nhiều việc cùng lúc và giữ chất lượng đã kiểm thử.')]
+  [t('Vertical Slice', 'Vertical Slice (Làm trọn từng màn)'), t('Delivering one complete user capability through DB → BE → FE → QA test rather than building isolated technical layers.', 'Hoàn thiện trọn vẹn một màn hình xuyên từ DB → BE → FE → QA test thay vì làm rời rạc từng tầng kỹ thuật.')],
+  [t('WIP Limit', 'WIP Limit (Tránh ôm nhiều việc cùng lúc)'), t('Maximum number of cards allowed in "In Progress" simultaneously (≤ 2 for solo) to stop multitasking and guarantee exception tests.', 'Số thẻ tối đa được phép nằm ở cột "Đang làm" cùng lúc (≤ 2 khi làm một mình) để tránh ôm nhiều việc cùng lúc và giữ chất lượng đã kiểm thử.')]
 ], en)}
 
 ${tomTat([

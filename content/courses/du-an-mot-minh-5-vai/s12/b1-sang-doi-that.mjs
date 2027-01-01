@@ -30,11 +30,11 @@ ${cl('info', `<p>${t(
     'In his classic book <em>The Mythical Man-Month</em> (1975), Fred Brooks noted that communication paths in a team of <em>n</em> people grow quadratically as <strong>n(n − 1) / 2</strong>. In your solo 5-hat company, <em>n = 1</em> means <strong>0 external communication paths</strong> — C3 Backend never misunderstands C2 BA because both live inside your skull. With 5 real teammates, paths jump from 0 to <strong>10</strong>; with 10 people in an OJT squad, paths jump to <strong>45</strong>. Every unwritten assumption ("I thought we used UTC+7", "I thought you wrote the migration") turns into merge conflicts, duplicated code, and missed deadlines.',
     'Trong cuốn sách kinh điển <em>The Mythical Man-Month</em> (1975), Fred Brooks chỉ ra rằng số đường giao tiếp trong một đội <em>n</em> người tăng theo bình phương: <strong>n(n − 1) / 2</strong>. Trong công ty một người 5 mũ của bạn, <em>n = 1</em> nghĩa là <strong>0 đường giao tiếp ra ngoài</strong> — C3 Backend không bao giờ hiểu nhầm C2 BA vì cả hai cùng nằm trong đầu bạn. Sang nhóm 5 người thật, số đường nhảy từ 0 lên <strong>10</strong>; sang đội OJT 10 người, con số vọt lên <strong>45</strong>. Mọi giả định không viết ra giấy ("mình tưởng lưu UTC+7", "tưởng cậu viết migration rồi") lập tức biến thành xung đột merge, code trùng và trễ hạn.')}</p>
 <p>${t(
-    'Even more dangerous is the <strong>Hero / Bottleneck Leader Trap</strong>. Because you already know how to do BA, BE, FE, and QA faster than a teammate seeing the codebase for the first time, it feels "more efficient" to quietly rewrite their PR at 1 a.m. Two weeks later, they stop trying, your WIP explodes, and on SWP391/SEP490 defense day they cannot explain "their" screen — dragging the entire team\'s Team and Product score down.',
-    'Nguy hiểm hơn nữa là <strong>Bẫy trưởng nhóm anh hùng / cổ chai</strong>. Vì bạn đã từng tự tay làm BA, BE, FE và QA nhanh hơn đồng đội mới đọc codebase lần đầu, bạn rất dễ nghĩ "thôi 1 giờ sáng mình tự sửa lại PR cho cậu ấy cho nhanh". Hai tuần sau, đồng đội buông xuôi, WIP của bạn nổ tung, và tới ngày bảo vệ SWP391/SEP490 bạn kia không giải thích nổi màn hình "của mình" — kéo tụt điểm Team và Product của cả nhóm.')}</p>
+    'Even more dangerous is the <strong>Hero / Bottleneck Leader Trap</strong>. Because you already know how to do BA, BE, FE, and QA faster than a teammate seeing the codebase for the first time, it feels "more efficient" to quietly rewrite their PR at 1 a.m. Two weeks later, they stop trying, your WIP explodes, and on SWP391/SEP490 defense day they cannot explain "their" screen — leaving the team without a clear explanation of its design.',
+    'Nguy hiểm hơn nữa là <strong>Bẫy trưởng nhóm anh hùng / cổ chai</strong>. Vì bạn đã từng tự tay làm BA, BE, FE và QA nhanh hơn đồng đội mới đọc codebase lần đầu, bạn rất dễ nghĩ "thôi 1 giờ sáng mình tự sửa lại PR cho cậu ấy cho nhanh". Hai tuần sau, đồng đội buông xuôi, WIP của bạn nổ tung, và tới ngày bảo vệ SWP391/SEP490 bạn kia không giải thích nổi màn hình "của mình" — cả nhóm khó giải thích được lựa chọn thiết kế.')}</p>
 
 <h3>${t('Architecture of the transition: What to KEEP vs What to CHANGE', 'Cấu trúc cuộc chuyển giao: Thứ gì GIỮ NGUYÊN, thứ gì PHẢI ĐỔI')}</h3>
-<pre><code>  SOLO 5-HAT COMPANY (n = 1, 0 external channels)        REAL 5-PERSON TEAM (n = 5, 10 channels)
+<pre><code>${t(`  SOLO 5-HAT COMPANY (n = 1, 0 external channels)        REAL 5-PERSON TEAM (n = 5, 10 channels)
   +--------------------------------------------+         +--------------------------------------------+
   | KEEP 100% (The Process Skeleton)           |         | MUST CHANGE ON DAY 1 (Human Mechanics)     |
   |  * Vertical slices per owner (not BE/FE)   |  ====&gt;  |  * 1 Git ID -&gt; 5 real GitHub/CT Work IDs   |
@@ -42,7 +42,10 @@ ${cl('info', `<p>${t(
   |  * Definition of Done &amp; tested exceptions      |         |  * Solo daily log -&gt; 10-min team standup   |
   |  * Weekly Report, RAID, CR, RTM discipline |         |  * Implicit rules -&gt; Signed Team Contract  |
   |  * 100% honest attribution &amp; AI log        |         |  * Solo code ownership -&gt; Fresh repo split |
-  +--------------------------------------------+         +--------------------------------------------+</code></pre>
+  +--------------------------------------------+         +--------------------------------------------+`, `  Từ 1 người tự luyện sang nhóm 5 người
+  Giữ cách chia theo chức năng, hợp đồng OpenAPI, Flyway và CI.
+  Đổi sang 5 tài khoản thật, giao người khác rà mã.
+  Nhóm 5 người có 10 cặp trao đổi cần điều phối.`)}</code></pre>
 
 ${bang(
   [t('Dimension', 'Khía cạnh'), t('In Solo 5-Hat Mode', 'Lúc làm 1 mình 5 mũ'), t('In a Real 5-Person Team (SEP490)', 'Khi vào đội thật 5 người (SEP490)'), t('In an OJT / Company Squad', 'Khi đi OJT / Công ty')],
@@ -67,7 +70,7 @@ ${bang(
 <h3>${t('Worked example on LabFlow AI: Handing off from Solo v1 to a Real 5-Person SEP490 Team', 'Ví dụ trên LabFlow AI: Bàn giao từ bản Solo v1 sang nhóm SEP490 5 người thật')}</h3>
 <p>${t(
     'Recall from ',
-    'Nhớ lại từ ')}${lf('46 màn hình và ai làm màn nào &amp; Rủi ro — LabFlow AI')}${t(
+    'Nhớ lại từ ')}${lf(t('46 screens, owners and risks — LabFlow AI', '46 màn hình và ai làm màn nào &amp; Rủi ro — LabFlow AI'))}${t(
     ' that LabFlow\'s 20-week plan keeps the v1 vertical-slice ownership intact across C1–C5 and marks "rebuilding with a real team" as a managed risk: the solo v1 prototype stays a reference specification, while the real 5-person SEP490 team creates a fresh repository. Optional v2 research pillars (IoT Metering, RAG Lab Assistant, Vision Component ID, Safety Competency Gating, Eval &amp; Observability) are layered on top as extensions without reshuffling v1 role boundaries:',
     ' rằng kế hoạch 20 tuần của LabFlow giữ nguyên phân công miền dọc v1 theo bảng C1–C5 và ghi mục "viết lại khi có nhóm thật" là rủi ro có kiểm soát: bản prototype solo v1 đóng vai trò tài liệu tham chiếu, còn nhóm SEP490 5 người thật dựng repo mới. Các trụ nghiên cứu v2 (Đo IoT, Trợ lý RAG, Nhận diện linh kiện Vision, Cổng huấn luyện An toàn, Đánh giá &amp; Quan sát) được gắn như phần mở rộng thêm, không đảo lại vai v1:')}</p>
 

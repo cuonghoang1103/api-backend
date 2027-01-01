@@ -18,7 +18,7 @@ const L126 = (en) => {
 
 <h3>${t('Everyday picture: the fire-drill evacuation + travel-bag check before departure', 'Liên tưởng đời thường: buổi diễn tập chuyển hướng khẩn cấp + soát ba-lô trước ngày lên đường')}</h3>
 <p>${t(
-    'Before an expedition team departs, they run two final drills: (1) a timed drill pitching camp on unfamiliar terrain to prove their gear works anywhere, and (2) a final pack inspection ensuring every essential tool is present and nothing hazardous is left inside. Tasks 1–2 are your unfamiliar-terrain drill (pivoting to ShopFlow on CT Work); Tasks 3–4 are your departure inspection (handing off LabFlow cleanly to a real team and packing đã kiểm chứng career evidence).',
+    'Before an expedition team departs, they run two final drills: (1) a timed drill pitching camp on unfamiliar terrain to prove their gear works anywhere, and (2) a final pack inspection ensuring every essential tool is present and nothing hazardous is left inside. Tasks 1–2 are your unfamiliar-terrain drill (pivoting to ShopFlow on CT Work); Tasks 3–4 are your departure inspection (handing off LabFlow cleanly to a real team and packing verified career evidence).',
     'Trước ngày một đoàn thám hiểm lên đường, họ chạy hai bài tập cuối: (1) diễn tập bấm giờ dựng trại trên một địa hình hoàn toàn mới để chứng minh bộ đồ nghề chạy tốt ở mọi nơi, và (2) soát lại ba-lô để bảo đảm đủ dụng cụ thiết yếu và không mang nhầm vật nguy hiểm. Nhiệm vụ 1–2 là bài tập địa hình mới (xoay sang ShopFlow trên CT Work); Nhiệm vụ 3–4 là bước soát ba-lô lên đường (bàn giao LabFlow sạch sang đội thật và đóng gói bằng chứng năng lực kiểm chứng được).')}</p>
 
 <h3>${t('Pre-flight setup &amp; time budget (120–150 minutes)', 'Chuẩn bị trước khi làm &amp; quỹ thời gian (120–150 phút)')}</h3>
@@ -28,7 +28,7 @@ const L126 = (en) => {
 </ul>
 
 <h3>${t('Lab Execution Map (4 Interlocking Tasks · ~140 min)', 'Sơ đồ Thực hành Lab (4 Nhiệm vụ nối tiếp · ~140 phút)')}</h3>
-<pre><code>  [Task 1 · C1 + C2 · 45 min]  Condensed Day 1-6 ShopFlow Starter Pack on CT Work (Charter + MoSCoW +
+<pre><code>${t(`  [Task 1 · C1 + C2 · 45 min]  Condensed Day 1-6 ShopFlow Starter Pack on CT Work (Charter + MoSCoW +
               |                3-Iter Roadmap, 3 Core Screen Req cards with Given/When/Then AC, 4 RAID, 2 Q&amp;A)
               v
   [Task 2 · C3 + C5 · 35 min]  Sketch ShopFlow Core ERD (incl. carts &amp; checkouts -&gt; orders/payments)
@@ -38,14 +38,20 @@ const L126 = (en) => {
               |                (Dual-Ownership Table + 30-min Day-1 Onboarding + Repo-Split Declaration)
               v
   [Task 4 · Career · 30 min]   Build 4-Layer Career Evidence Pack (3 XYZ CV bullets + 5-Hat STAR Bank)
-              |                + Run 3-Command Git History Secret Scan (+ Rotation Step) -&gt; Self-Score 10-Pt Rubric</code></pre>
+              |                + Run 3-Command Git History Secret Scan (+ Rotation Step) -&gt; Self-Score 10-Pt Rubric`, `  [1 · C1+C2 · 45 phút] Lập quy ước và kế hoạch ShopFlow 3 vòng, 3 thẻ AC, 4 mục RAID và 2 câu hỏi.
+   ↓
+  [2 · C3+C5 · 35 phút] Phác ERD, 3 ràng buộc và 4 ca thử rủi ro.
+   ↓
+  [3 · C1 · 30 phút] Lập kế hoạch bàn giao dự án cho nhóm thật.
+   ↓
+  [4 · 30 phút] Chuẩn bị CV, ví dụ STAR và quét lịch sử Git trước khi tự chấm.`)}</code></pre>
 
 <h3>${t('Step-by-step lab tasks on CT Work &amp; Git', 'Hướng dẫn thực hành từng bước trên CT Work &amp; Git')}</h3>
 
 <h4>${t('Task 1 — Condensed Topic Pivot Starter Pack for ShopFlow on CT Work (45 min)', 'Nhiệm vụ 1 — Bản rút gọn Gói Khởi động Đổi đề tài ShopFlow trên CT Work (45 phút)')} ${mu('C1', en)} ${mu('C2', en)}</h4>
 <ol>
 <li>${t('In your CT Work workspace, create a sandbox project <code>SF</code> ("ShopFlow — Multi-Vendor Marketplace") — or, if you prefer staying inside <strong>LF #2</strong>, create a dedicated Epic <code>ShopFlow Pivot Drill</code> and doc folder. Do not rebuild the setup by hand: use <strong>Create project › Template library › "SWP391 · one person, 5 roles"</strong> (preview the groups before creating), or <strong>"Copy configuration from a project"</strong> and pick <strong>LF #2</strong> — it copies workflow, rules, issue types, labels, fields, settings, issue templates and the Docs tree titles, never issues, work logs or members. Then check the 4-column board (<code>1_To Do</code>, <code>2_Doing</code>, <code>3_Done</code>, <code>Closed</code>) and labels (<code>Req</code>, <code>Q&amp;A</code>, <code>Defect</code>, <code>Risk</code>) are there; lecturer questions go to School › Q&amp;A.', 'Trong không gian CT Work, tạo một dự án thử <code>SF</code> ("ShopFlow — Sàn TMĐT nhiều người bán") — hoặc nếu muốn giữ gọn trong <strong>LF #2</strong>, tạo một Epic riêng <code>ShopFlow Pivot Drill</code> và thư mục docs. Đừng dựng tay lại từ đầu: dùng <strong>Tạo dự án › Thư viện mẫu (Template library) › "SWP391 · một người, 5 vai"</strong> (xem trước các nhóm rồi mới tạo), hoặc <strong>"Copy configuration from a project"</strong> rồi chọn <strong>LF #2</strong> — nó chép workflow, luật, loại issue, nhãn, trường, cài đặt, mẫu issue và tên cây Docs, không bao giờ chép issue, giờ log hay thành viên. Sau đó kiểm bảng 4 cột (<code>1_To Do</code>, <code>2_Doing</code>, <code>3_Done</code>, <code>Closed</code>) và nhãn (<code>Req</code>, <code>Q&amp;A</code>, <code>Defect</code>, <code>Risk</code>) đã có; câu hỏi cho GV ghi ở School › Q&amp;A.')}</li>
-<li>${t('Open <code>docs</code> → create page <code>01-ShopFlow-Charter-Scope</code> containing: Product Goal (2 sentences), MoSCoW table (MUST / SHOULD / WON\'T with at least 4 explicit v1 exclusions), and a 3-Iteration 10-week milestone table (Weeks, Screens, luồng và minh chứng, Gates M1/M2/M3 — modeled on Lesson 12.3).', 'Mở <code>docs</code> → tạo trang <code>01-ShopFlow-Charter-Scope</code> gồm: Product Goal (2 câu), bảng MoSCoW (MUST / SHOULD / WON\'T có ít nhất 4 hạng mục cắt rõ khỏi v1) và bảng lộ trình 3 Iteration 10 tuần (Tuần, Màn hình, luồng và minh chứng, Gate M1/M2/M3 — theo mẫu Bài 12.3).')}</li>
+<li>${t('Open <code>docs</code> → create page <code>01-ShopFlow-Charter-Scope</code> containing: Product Goal (2 sentences), MoSCoW table (MUST / SHOULD / WON\'T with at least 4 explicit v1 exclusions), and a 3-Iteration 10-week milestone table (Weeks, Screens, workflows and evidence, Gates M1/M2/M3 — modeled on Lesson 12.3).', 'Mở <code>docs</code> → tạo trang <code>01-ShopFlow-Charter-Scope</code> gồm: Product Goal (2 câu), bảng MoSCoW (MUST / SHOULD / WON\'T có ít nhất 4 hạng mục cắt rõ khỏi v1) và bảng lộ trình 3 Iteration 10 tuần (Tuần, Màn hình, luồng và minh chứng, Gate M1/M2/M3 — theo mẫu Bài 12.3).')}</li>
 <li>${t('Open <code>backlog</code> / <code>requirements</code> → create <strong>3 Core Screen <code>Req</code> cards</strong> covering ShopFlow\'s highest-risk flows: <strong>S02</strong> Cart &amp; Atomic Checkout, <strong>S03</strong> Payment Webhook &amp; Order Tracker, and <strong>S04</strong> Seller Inventory &amp; Fulfillment. Each card MUST contain: Owner Hat, Complexity (S/M/C), and at least <strong>3 Given/When/Then Acceptance Criteria</strong> (course default: ≥ 1 happy + ≥ 2 unhappy paths).', 'Mở <code>backlog</code> / <code>requirements</code> → tạo <strong>3 thẻ <code>Req</code> Màn hình lõi</strong> phủ đúng các luồng rủi ro cao nhất của ShopFlow: <strong>S02</strong> Giỏ &amp; Checkout nguyên tử, <strong>S03</strong> Webhook Thanh toán &amp; Theo dõi đơn, và <strong>S04</strong> Kho &amp; Xử lý đơn Seller. Mỗi thẻ PHẢI có: Mũ phụ trách, Độ phức tạp (S/M/C) và ít nhất <strong>3 Tiêu chí chấp nhận Given/When/Then</strong> (mặc định của khoá: ≥ 1 đường đúng + ≥ 2 nhánh lỗi).')}</li>
 <li>${t('Open <code>raid</code> → log at least <strong>4 E-Commerce-specific Risks</strong> (flash-sale overselling, payment webhook spoofing/replay, unpaid-order inventory lockup, fake seller/review fraud), each with Likelihood, Impact, and Concrete Mitigation. Also log <strong>2 closed <code>Q&amp;A</code> items</strong> for your lecturer (with proposed defaults!).', 'Mở <code>raid</code> → ghi ít nhất <strong>4 Rủi ro đặc thù TMĐT</strong> (bán âm kho lúc flash sale, giả mạo/phát lại webhook thanh toán, treo kho do đơn chưa trả tiền, gian lận shop/đánh giá ảo), mỗi rủi ro đủ Xác suất, Tác động và Cách ứng phó cụ thể. Đồng thời tạo <strong>2 mục <code>Q&amp;A</code> câu hỏi đóng</strong> gửi giảng viên (có kèm đề xuất mặc định!).')}</li>
 </ol>
@@ -65,27 +71,37 @@ const L126 = (en) => {
 <h4>${t('Task 4 — Verifiable Career Evidence Pack &amp; Security Sanitization Audit (30 min)', 'Nhiệm vụ 4 — Hồ sơ Bằng chứng Nghề nghiệp &amp; Kiểm toán Bảo mật Git (30 phút)')} ${mu('C1', en)} ${mu('C5', en)}</h4>
 <ol>
 <li>${t('In CT Work <strong>LF #2</strong> → <code>docs</code> → create <code>12-Career-Evidence-Pack</code> containing: (a) <strong>3 XYZ-formula CV bullets</strong> tailored to your #1 target internship role (Backend / Frontend / QA / BA) with honest solo-5-role framing and verifiable numbers, and (b) your <strong>5-Hat STAR Story Bank</strong> (1 concise 4-line S–T–A–R outline for each hat C1–C5 using your OWN real outcomes).', 'Trong CT Work <strong>LF #2</strong> → <code>docs</code> → tạo trang <code>12-Career-Evidence-Pack</code> gồm: (a) <strong>3 dòng CV chuẩn XYZ</strong> xoay đúng vị trí thực tập mục tiêu số 1 của bạn (Backend / Frontend / QA / BA) ghi trung thực mô phỏng 1 mình 5 vai kèm số đo thật, và (b) <strong>Ngân hàng 5 chuyện STAR theo 5 mũ</strong> (mỗi mũ C1–C5 một khung 4 dòng S–T–A–R gọn với kết quả thật của chính bạn).')}</li>
-<li>${t('Open your terminal inside your LabFlow repo and run the <strong>3-Command Full-History Secret Scan + 1 Key-Rotation Step</strong> from Lesson 12.2 (including <code>gitleaks detect</code> or <code>git grep … $(git rev-list --all)</code>, without excluding <code>*test*</code>). Paste the clean scan summary (never paste a real leaked key!) and check off the 4-item Sanitization Audit (no secrets in full Git history, fake demo emails only, NDA-clean, đã kiểm chứng <code>README.md</code> 1-command run).', 'Mở terminal tại thư mục repo LabFlow và chạy <strong>3 lệnh Quét lịch sử bí mật Git + 1 bước đổi khoá</strong> từ Bài 12.2 (gồm <code>gitleaks detect</code> hoặc <code>git grep … $(git rev-list --all)</code>, không loại trừ <code>*test*</code>). Dán tóm tắt kết quả quét sạch (tuyệt đối không dán bí mật thật nếu lỡ phát hiện!) và tích đủ 4 mục Kiểm toán Làm sạch (không có bí mật trong toàn bộ lịch sử Git, chỉ dùng email demo giả, sạch NDA, <code>README.md</code> chạy được bằng 1 lệnh).')}</li>
+<li>${t('Open your terminal inside your LabFlow repo and run the <strong>3-Command Full-History Secret Scan + 1 Key-Rotation Step</strong> from Lesson 12.2 (including <code>gitleaks detect</code> or <code>git grep … $(git rev-list --all)</code>, without excluding <code>*test*</code>). Paste the clean scan summary (never paste a real leaked key!) and check off the 4-item Sanitization Audit (no secrets in full Git history, fake demo emails only, NDA-clean, verified <code>README.md</code> 1-command run).', 'Mở terminal tại thư mục repo LabFlow và chạy <strong>3 lệnh Quét lịch sử bí mật Git + 1 bước đổi khoá</strong> từ Bài 12.2 (gồm <code>gitleaks detect</code> hoặc <code>git grep … $(git rev-list --all)</code>, không loại trừ <code>*test*</code>). Dán tóm tắt kết quả quét sạch (tuyệt đối không dán bí mật thật nếu lỡ phát hiện!) và tích đủ 4 mục Kiểm toán Làm sạch (không có bí mật trong toàn bộ lịch sử Git, chỉ dùng email demo giả, sạch NDA, <code>README.md</code> chạy được bằng 1 lệnh).')}</li>
 <li>${t('Score yourself honestly using the <strong>10-Point Lab Rubric</strong> (with sub-point breakdown) below and save your total score at the bottom of <code>12-Career-Evidence-Pack</code>.', 'Tự chấm trung thực bằng <strong>Thang chấm Rubric 10 điểm</strong> (có chia điểm lẻ) bên dưới và lưu tổng điểm ở cuối trang <code>12-Career-Evidence-Pack</code>.')}</li>
 </ol>
 
 <h3>${t('Progressive hints (open only if stuck)', 'Gợi ý từng bậc (chỉ mở khi vướng)')}</h3>
-${giai(t('Hint 1 — Sample Given/When/Then AC for ShopFlow S02 (Atomic Checkout)', 'Gợi ý 1 — Mẫu tiêu chí chấp nhận Given/When/Then cho màn S02 (Checkout nguyên tử)'), `${out(`Req SF-02: Cart & Atomic Checkout (C)
+${giai(t('Hint 1 — Sample Given/When/Then AC for ShopFlow S02 (Atomic Checkout)', 'Gợi ý 1 — Mẫu tiêu chí chấp nhận Given/When/Then cho màn S02 (Checkout nguyên tử)'), `${out(t(`Req SF-02: Cart & Atomic Checkout (C)
 - AC-1 (Happy): Given SKU #10 has stock_qty = 5 and price = 250,000 VND, When Buyer checks out qty = 2,
   Then a parent checkout + shop sub-order are created in PENDING_PAYMENT with total = 500,000 VND (from DB, ignoring client price) and stock_qty becomes 3.
 - AC-2 (Concurrency/Unhappy): Given SKU #10 has stock_qty = 1, When 20 buyers submit checkout simultaneously for qty = 1,
   Then exactly 1 request returns HTTP 201 and 19 return HTTP 409 (OUT_OF_STOCK); final stock_qty == 0 (never negative).
 - AC-3 (Tampering/Unhappy): Given Buyer modifies JSON payload to unitPrice = 1000 or qty = -2,
-  Then server rejects qty <= 0 with HTTP 400 and ignores client unitPrice completely.`)}`)}
-${giai(t('Hint 2 — Sample ShopFlow Lecturer Q&A Card (Closed Question with Default)', 'Gợi ý 2 — Mẫu thẻ Q&A gửi giảng viên cho ShopFlow (Câu hỏi đóng có đề xuất)'), `${out(`Q&A-01 (BR-05 Payment Timeout & Sandbox Gateway):
+  Then server rejects qty <= 0 with HTTP 400 and ignores client unitPrice completely.`, `SF-02 · Giỏ hàng và thanh toán
+- AC-1. Kho có 5 món giá 250.000 đồng. Mua 2 món thì tạo đơn chờ thanh toán
+  với tổng 500.000 đồng theo giá trong CSDL, còn 3 món.
+- AC-2. Còn 1 món, 20 người cùng đặt. Mong đợi 1 phản hồi 201 và 19 phản hồi 409.
+- AC-3. Với số lượng ≤ 0, máy chủ trả 400 và bỏ qua đơn giá do máy khách gửi.`))}`)}
+${giai(t('Hint 2 — Sample ShopFlow Lecturer Q&A Card (Closed Question with Default)', 'Gợi ý 2 — Mẫu thẻ Q&A gửi giảng viên cho ShopFlow (Câu hỏi đóng có đề xuất)'), `${out(t(`Q&A-01 (BR-05 Payment Timeout & Sandbox Gateway):
 Question: For SWP391 Iteration 2-3, may we integrate a simulated HMAC-signed Sandbox Payment Webhook
 (mirroring VNPay/Stripe callback flow) with a 15-minute unpaid order auto-expiry job instead of a live bank merchant account?
-Proposed Default: Yes - Sandbox HMAC webhook + 15-minute timeout restock job (zero real money risk, 100% testable in CI).`)}`)}
-${giai(t('Hint 3 — Sample STAR Outline Format for Task 4 (C3 Hat — fill YOUR real numbers!)', 'Gợi ý 3 — Mẫu khung STAR cho Nhiệm vụ 4 (Mũ C3 — tự điền số đo THẬT của bạn!)'), `${out(`Hat: C3 (Dev BE) — Hardest Technical / Concurrency Problem (Illustrative Structure Only)
+Proposed Default: Yes - Sandbox HMAC webhook + 15-minute timeout restock job (zero real money risk, 100% testable in CI).`, `  Hỏi đáp 01 · BR-05 và thời hạn thanh toán
+    ↓
+  Đề xuất dùng cổng thử trong vòng 2–3. Nếu không được duyệt, dùng bộ mô phỏng để kiểm hết hạn và chống giao dịch lặp.`))}`)}
+${giai(t('Hint 3 — Sample STAR Outline Format for Task 4 (C3 Hat — fill YOUR real numbers!)', 'Gợi ý 3 — Mẫu khung STAR cho Nhiệm vụ 4 (Mũ C3 — tự điền số đo THẬT của bạn!)'), `${out(t(`Hat: C3 (Dev BE) — Hardest Technical / Concurrency Problem (Illustrative Structure Only)
 - S (Situation): In LabFlow Iteration 2, my initial reservation service checked slot availability with SELECT before INSERT.
 - T (Task): Guarantee zero double-booking on the same lab/time slot even under simultaneous requests.
 - A (Action): Enabled btree_gist in Flyway V1, added a PostgreSQL EXCLUDE USING gist constraint on (lab_id, slot), mapped SQLState 23P01 to HTTP 409, and wrote a multi-threaded Testcontainers integration test.
-- R (Result): ___ [Replace with YOUR real measured CI output, e.g., N parallel requests -> 1x201, (N-1)x409, 0 overlap rows in DB + link to CI log].`)}`)}
+- R (Result): ___ [Replace with YOUR real measured CI output, e.g., N parallel requests -> 1x201, (N-1)x409, 0 overlap rows in DB + link to CI log].`, `Ví dụ khung STAR ở vai C3
+- Bối cảnh. Ở vòng 2, dịch vụ kiểm ca trống bằng SELECT trước INSERT.
+- Nhiệm vụ. Ngăn trùng phòng và giờ khi nhiều yêu cầu đến cùng lúc.
+- Hành động. Ghi ràng buộc đã dùng, mã lỗi và cách kiểm đồng thời.
+- Kết quả. Điền số yêu cầu, số lượt thành công, số phản hồi 409 và link CI thật.`))}`)}
 
 <h3>${t('Grading Rubric (10 points — with Sub-Point Breakdown) &amp; Self-Assessment Table', 'Thang chấm Rubric (10 điểm — chia điểm con) &amp; Bảng tự chấm')}</h3>
 <p>${t('<strong>Consistent self-grading rule:</strong> Score each sub-item independently and deduct the exact sub-score (or proportional share) for anything missing or incomplete (e.g., missing 1 of 3 Req cards = −0.4; missing 1 of 5 STAR stories = −0.2).', '<strong>Quy tắc tự chấm nhất quán:</strong> Chấm riêng từng ý nhỏ, thiếu hoặc làm dở mục nào trừ đúng phần điểm của mục đó theo tỷ lệ (vd thiếu 1/3 thẻ Req trừ 0,4 điểm; thiếu 1/5 chuyện STAR trừ 0,2 điểm).')}</p>

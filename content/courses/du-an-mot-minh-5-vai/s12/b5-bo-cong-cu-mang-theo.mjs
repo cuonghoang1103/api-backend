@@ -71,7 +71,7 @@ ${bang(
 )}
 
 <h3>${t('4. Copy-Paste Governance Cards: Universal DoR, DoD &amp; 4-Line Crisis Card', '4. Các thẻ quản trị chép-dán ngay: DoR, DoD &amp; Thẻ Báo khủng hoảng 4 dòng')}</h3>
-${out(`=== UNIVERSAL DEFINITION OF READY (DoR — Before Coding a Card) ===
+${out(t(`=== UNIVERSAL DEFINITION OF READY (DoR — Before Coding a Card) ===
 [ ] Linked to approved UC / BR / Screen ID (and approved wireframe if UI)
 [ ] Clear Given / When / Then Acceptance Criteria (course default: >= 1 happy + >= 2 unhappy; confirm with lecturer)
 [ ] API contract & DB migration impact agreed; dependencies unblocked; size <= 3 days
@@ -87,7 +87,21 @@ ${out(`=== UNIVERSAL DEFINITION OF READY (DoR — Before Coding a Card) ===
 2. IMPACT:  If unchanged, [Gate Y] will miss [specific feature/test].
 3. OPTIONS: Option A (Recommended): cut P2 item [Z] to protect [Core Goal] on time.
             Option B: keep [Z] and shift [Gate Y] by [N days].
-4. ASK:     Please confirm Option A or B by [exact date/time].`)}
+4. ASK:     Please confirm Option A or B by [exact date/time].`, `TRƯỚC KHI LÀM · DoR
+[ ] Đã duyệt UC, BR, màn hình và bản phác.
+[ ] AC rõ theo Given / When / Then. Thử 1 luồng chính, 3 ca lỗi và 1 ca lạm dụng.
+[ ] Đã chốt API, ảnh hưởng CSDL, phụ thuộc và kích thước tối đa 3 ngày.
+
+TRƯỚC KHI ĐÓNG · DoD
+[ ] AC đạt trên máy sạch. Đã thử quyền, dữ liệu, ràng buộc và nhánh lỗi.
+[ ] Đã rà PR, CI đạt, gộp main. Cập nhật SRS, SDS, RTM và minh chứng.
+[ ] Hết lỗi P0/P1 còn mở.
+
+BÁO TRỄ TRONG 4 DÒNG
+1. Thẻ ___ trễ ___ giờ vì ___.
+2. Mốc ___ có nguy cơ thiếu ___.
+3. A dời P2 ___ để giữ lõi. B giữ phạm vi và dời hạn ___.
+4. Xin chốt A hoặc B trước ___ .`))}
 
 <h3>${t('5. Toolkit Security Warning: The "Dirty Template" Blunder', '5. Cảnh báo Bảo mật Bộ công cụ: Cú sẩy chân mang tên "Mẫu bẩn"')}</h3>
 ${cl('warn', `<p>${t(

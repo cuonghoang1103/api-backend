@@ -24,7 +24,7 @@ const L03 = (en) => {
 <p>${t(
     'Before starting the 20-minute timer, lock this map in your head so you never hunt in the wrong place:',
     'Trước khi bấm đồng hồ 20 phút, hãy khắc sơ đồ này vào đầu để không bao giờ đi tìm thông tin sai chỗ:')}</p>
-<pre><code>  +-----------------------------+       references Req ID / Gate / BR
+<pre><code>${t(`  +-----------------------------+       references Req ID / Gate / BR
   |  1. /projects/labflow-ai    | ------------------------------------+
   |  (Static Blueprint)         |                                     |
   |  Problem, Arch, ERD, 46 Sxx |                                     v
@@ -42,7 +42,13 @@ const L03 = (en) => {
                             |  4. Formal Reports (Docs)   |
                             |  Report 1-7, Weekly, RTM    |
                             |  (Submitted to Lecturer)    |
-                            +-----------------------------+</code></pre>
+                            +-----------------------------+`, `  [1. /projects/labflow-ai] Bản thiết kế, kiến trúc, ERD và 46 màn hình
+    ↓ Mã yêu cầu, mốc và luật nghiệp vụ
+  [2. CT Work LF #2] Thẻ công việc, hỏi đáp, lỗi và nhật ký AI
+    ↕ Nhánh và commit LF-xx
+  [3. GitHub] Mã Spring Boot, React, Flyway
+    ↓ Đối chiếu với thẻ
+  [4. Hồ sơ nộp] Report 1–7, báo cáo tuần và ma trận truy vết`)}</code></pre>
 
 <h3>${t('2. The 20-minute guided reading route (four 5-minute legs)', '2. Đường đọc có hướng dẫn trong 20 phút (bốn chặng, mỗi chặng 5 phút)')}</h3>
 <p>${t(
@@ -74,7 +80,7 @@ ${bang(
     ],
     [
       `<strong>15–20\'</strong><br>${mu('C1', en)}`,
-      t('CT Work project <strong>LF #2</strong>: open <code>backlog</code>, <code>board</code>, <code>stages</code> (9 gates), and epic <em>"Chuẩn bị bảo vệ hội đồng"</em> + SEP490 doc epic (LF-609).', 'Dự án <strong>LF #2</strong> trên CT Work: mở <code>backlog</code>, <code>board</code>, <code>stages</code> (9 cổng gate), epic <em>"Chuẩn bị bảo vệ hội đồng"</em> + epic hồ sơ SEP490 (LF-609).'),
+      t('CT Work project <strong>LF #2</strong>: open <code>backlog</code>, <code>board</code>, <code>stages</code> (9 gates), and epic <em>"Defense preparation"</em> + SEP490 doc epic (LF-609).', 'Dự án <strong>LF #2</strong> trên CT Work: mở <code>backlog</code>, <code>board</code>, <code>stages</code> (9 cổng gate), epic <em>"Chuẩn bị bảo vệ hội đồng"</em> + epic hồ sơ SEP490 (LF-609).'),
       t('See how the blueprint becomes real cards: <strong>608 SWP cards</strong> (covering the 46 Req cards and their 5 role sub-tasks each, daily study cards, epics, gates, and 36 defense Q&amp;A cards) + <strong>44 SEP490 report cards</strong> (<code>LF-610…LF-653</code> under epic <code>LF-609</code>, W11–W20). Open 1 daily card to see its 5-part mentor prompt structure.', 'Thấy bản vẽ biến thành thẻ thật ra sao: <strong>608 thẻ SWP</strong> (gồm 46 thẻ Req cùng 5 việc theo vai mỗi Req, thẻ học theo ngày, epic, cổng gate và 36 thẻ câu hỏi bảo vệ) + <strong>44 thẻ hồ sơ SEP490</strong> (<code>LF-610…LF-653</code> trong epic <code>LF-609</code>, W11–W20). Mở 1 thẻ ngày xem cấu trúc 5 mục hướng dẫn học.'),
       t('Can I locate Sprint 1, Gate G0, one Req card, and the Quick Lookup table at the bottom of the project page?', 'Mình có tìm ra ngay Sprint 1, cổng G0, một thẻ Req và bảng Tra cứu nhanh ở cuối trang dự án không?')
     ]
@@ -120,7 +126,7 @@ ${bang(
 <p>${t(
     'Two sections at the bottom of ',
     'Hai mục gần cuối trang ')}${lf('/projects/labflow-ai')}${t(
-    ' — <em>Security (Bảo mật)</em> and <em>Recorded traps (Những cái bẫy đã được ghi lại)</em> — are the ones tired students skip first, and the exact ones examiners and attackers exploit first. Suppose you skip them (hypothetical student example):',
+    ' — <em>Security</em> and <em>Recorded traps</em> — are the ones tired students skip first, and the exact ones examiners and attackers exploit first. Suppose you skip them (hypothetical student example):',
     ' — <em>Bảo mật</em> và <em>Những cái bẫy đã được ghi lại</em> — là hai mục sinh viên mệt hay lướt qua nhất, và lại là đúng chỗ hội đồng cùng kẻ tấn công đánh trúng đầu tiên. Giả sử bạn bỏ qua chúng (ví dụ giả định):')}</p>
 <ul>
 <li>${t('<strong>Trap 1 (UI-only security):</strong> You hide the "Approve" button from Students in React, feeling safe. During defense, the examiner opens DevTools or sends <code>POST /api/v1/reservations/12/approve</code> with a Student JWT — and your Spring Boot controller approves it! Because you skipped the Security table, you forgot <code>@PreAuthorize</code> on the backend.', '<strong>Bẫy 1 (Bảo mật chỉ ẩn nút):</strong> Bạn ẩn nút "Duyệt" khỏi màn hình Student trong React và yên tâm. Khi bảo vệ, giám khảo mở DevTools hoặc gửi thẳng <code>POST /api/v1/reservations/12/approve</code> kèm JWT của Student — và controller Spring Boot duyệt thật! Vì bỏ qua bảng Bảo mật, bạn đã quên <code>@PreAuthorize</code> ở backend.')}</li>
@@ -152,8 +158,8 @@ ${giai(t('Open answer key after completing all 8 lookups', 'Mở đáp án sau k
 <li>${t('Role <strong>C1</strong> (Leader), complexity <strong>C</strong>, scheduled in <strong>iter2</strong>.', 'Vai <strong>C1</strong> (Leader), độ phức tạp <strong>C</strong>, xếp ở <strong>iter2</strong>.')}</li>
 <li>${t("For the main transaction, show a successful booking and at least 2 distinct exception paths. Check the saved data after each attempt.", "Với giao dịch chính, hãy trình bày một lần đặt lịch thành công và ít nhất 2 nhánh lỗi khác nhau. Sau mỗi lần thử, bạn kiểm tra dữ liệu đã lưu.")}</li>
 <li>${t('CT Work Done rules (Settings › Details, required field <em>Evidence</em>) automatically block moving the card to <code>Done</code> until Evidence (PR link / test report / video) is attached.', 'Done rules của CT Work (Cài đặt › Chi tiết, trường bắt buộc <em>Evidence</em>) tự chặn kéo sang <code>Done</code> cho tới khi có Evidence (link PR / báo cáo test / video).')}</li>
-<li>${t('<strong>36 questions</strong> with model answers in the epic "Chuẩn bị bảo vệ hội đồng", plus <strong>AI panel › Practice defence</strong> (40-second timer, PREP answers with "Evidence to show" links).', '<strong>36 câu hỏi</strong> kèm đáp án mẫu trong epic "Chuẩn bị bảo vệ hội đồng", cộng <strong>khung AI › Practice defence</strong> (đồng hồ 40 giây, đáp án PREP kèm link "Evidence to show").')}</li>
-<li>${t('<strong>Tra cứu nhanh (Quick lookup)</strong> → points to <em>Repository structure → the one-way rule (Cấu trúc repo → luật một chiều)</em>: <code>reservation</code> may call <code>catalog</code>, never the reverse.', '<strong>Tra cứu nhanh</strong> → trỏ thẳng tới <em>Cấu trúc repo → luật một chiều</em>: <code>reservation</code> được gọi <code>catalog</code>, tuyệt đối không ngược lại.')}</li>
+<li>${t('<strong>36 questions</strong> with model answers in the epic "Defense preparation", plus <strong>AI panel › Practice defence</strong> (40-second timer, PREP answers with "Evidence to show" links).', '<strong>36 câu hỏi</strong> kèm đáp án mẫu trong epic "Chuẩn bị bảo vệ hội đồng", cộng <strong>khung AI › Practice defence</strong> (đồng hồ 40 giây, đáp án PREP kèm link "Evidence to show").')}</li>
+<li>${t('<strong>Quick lookup</strong> → points to <em>Repository structure → the one-way rule</em>: <code>reservation</code> may call <code>catalog</code>, never the reverse.', '<strong>Tra cứu nhanh</strong> → trỏ thẳng tới <em>Cấu trúc repo → luật một chiều</em>: <code>reservation</code> được gọi <code>catalog</code>, tuyệt đối không ngược lại.')}</li>
 </ol>
 `)}
 
@@ -163,7 +169,7 @@ ${viecLabflow([
     t('All 8 answers match the answer key and you have listed 1–3 personal questions to look up in Week 1.', 'Đủ 8 câu khớp đáp án và bạn ghi ra được 1–3 câu hỏi riêng cần tìm hiểu ở Tuần 1.')
   ],
   [
-    t('Open <strong>Sprint 1</strong> in CT Work <code>LF #2</code> and open Day 1\'s card. Bookmark the <strong>Quick lookup (Tra cứu nhanh)</strong> section of <code>/projects/labflow-ai</code> in your browser toolbar.', 'Mở <strong>Sprint 1</strong> trong <code>LF #2</code> trên CT Work và đọc thẻ Ngày 1. Ghim mục <strong>Tra cứu nhanh</strong> của <code>/projects/labflow-ai</code> lên thanh bookmark trình duyệt.'),
+    t('Open <strong>Sprint 1</strong> in CT Work <code>LF #2</code> and open Day 1\'s card. Bookmark the <strong>Quick lookup</strong> section of <code>/projects/labflow-ai</code> in your browser toolbar.', 'Mở <strong>Sprint 1</strong> trong <code>LF #2</code> trên CT Work và đọc thẻ Ngày 1. Ghim mục <strong>Tra cứu nhanh</strong> của <code>/projects/labflow-ai</code> lên thanh bookmark trình duyệt.'),
     t('You can explain in 30 seconds what Sprint 1 finishes by Sunday and where Gate <code>G0 Foundation</code> sits.', 'Bạn nói lại được trong 30 giây cuối Sprint 1 phải xong gì và cổng <code>G0 Foundation</code> nằm ở ngày nào.')
   ]
 ], en)}
@@ -175,7 +181,7 @@ ${apDung([
 ], en)}
 
 ${thuatNgu([
-  [t('single source of truth (nguồn sự thật duy nhất)', 'single source of truth (nguồn sự thật duy nhất)'), t('Designating one authoritative home for each kind of info (blueprint vs live cards vs code vs submitted reports) so copies never contradict.', 'Quy định đúng một nơi chính thức cho từng loại thông tin (bản vẽ vs thẻ việc vs code vs báo cáo nộp) để tránh các bản sao mâu thuẫn nhau.')],
+  [t('single source of truth', 'single source of truth (nguồn sự thật duy nhất)'), t('Designating one authoritative home for each kind of info (blueprint vs live cards vs code vs submitted reports) so copies never contradict.', 'Quy định đúng một nơi chính thức cho từng loại thông tin (bản vẽ vs thẻ việc vs code vs báo cáo nộp) để tránh các bản sao mâu thuẫn nhau.')],
   ['Gate (G0, SWP-M1..M3, SEP-M4..M6)', t('A mandatory quality checkpoint where specific technical or academic proof must pass before advancing.', 'Cổng kiểm chất lượng bắt buộc phải vượt qua với bằng chứng cụ thể trước khi sang giai đoạn kế.')],
   ['Defect vs. Leakage', t('Defect = bug found by your own team/QA before submission; Leakage = bug found by the lecturer/client AFTER submission (triage by impact).', 'Defect = lỗi do chính nhóm/QA tìm trước khi nộp; Leakage = lỗi do giảng viên/khách phát hiện SAU khi nộp (ưu tiên xử lý theo mức ảnh hưởng).')],
   ['Exclusion constraint (PostgreSQL)', t('A database-level constraint (<code>EXCLUDE USING gist</code>) guaranteeing no two active rows can hold overlapping time ranges for the same resource.', 'Ràng buộc mức CSDL (<code>EXCLUDE USING gist</code>) bảo đảm không bao giờ có hai dòng active chồng khoảng thời gian trên cùng một tài nguyên.')],
@@ -185,7 +191,7 @@ ${thuatNgu([
 ${tomTat([
   t('Never read a 29-section blueprint from top to bottom passively; use the 4 × 5-minute hat-based reading route (BA → Dev → QA → PM).', 'Đừng đọc thụ động một bản vẽ 29 mục từ trên xuống dưới; dùng đường đọc 4 × 5 phút theo từng chiếc mũ (BA → Dev → QA → PM).'),
   t('Keep the four sources of truth distinct: /projects/labflow-ai (blueprint), CT Work LF #2 (live execution), GitHub (code), and Report 1–7 (formal submissions).', 'Tách bạch bốn nguồn sự thật: /projects/labflow-ai (bản vẽ), CT Work LF #2 (thực thi sống), GitHub (mã nguồn) và Report 1–7 (hồ sơ nộp).'),
-  t('Separate locked decisions (modular monolith, hand-coding, honesty) from Week-1 lecturer Q&A items (PostgreSQL approval, mẫu nhật ký AI, BR-01..14 numbers).', 'Tách rõ quyết định đã chốt (modular monolith, tự code tay, trung thực) khỏi các mục cần hỏi giảng viên Tuần 1 (duyệt PostgreSQL, mẫu nhật ký AI, số BR-01..14).'),
+  t('Separate locked decisions (modular monolith, hand-coding, honesty) from Week-1 lecturer Q&A items (PostgreSQL approval, AI log format, BR-01..14 numbers).', 'Tách rõ quyết định đã chốt (modular monolith, tự code tay, trung thực) khỏi các mục cần hỏi giảng viên Tuần 1 (duyệt PostgreSQL, mẫu nhật ký AI, số BR-01..14).'),
   t('Never skip the Security and Recorded Traps tables — they prevent the top bugs examiners test during defense.', 'Tuyệt đối không bỏ qua bảng Bảo mật và Những cái bẫy — chúng chặn đúng những lỗi hội đồng hay kiểm nhất khi bảo vệ.')
 ], en)}
 <p>${t('Next: ', 'Bài tiếp: ')}${dm('dm5-0-4-dung-cong-ty-mot-nguoi', t('0.4 — Setting up your "one-person company": CT Work (one account, 5 roles), GitHub & rituals', '0.4 — Dựng "công ty một người": CT Work (một tài khoản, 5 vai), GitHub, chat & lịch họp'))}.</p>

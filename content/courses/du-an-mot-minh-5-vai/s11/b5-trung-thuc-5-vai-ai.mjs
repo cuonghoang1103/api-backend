@@ -31,9 +31,9 @@ const L115 = (en) => {
 <h3>${t('1. The 3-Pillar Honesty Protocol — Turning Transparency Into Credibility', '1. Giao thức Trung thực 3 trụ cột — Biến sự minh bạch thành uy tín tuyệt đối')}</h3>
 <p>${t('Never let an examiner "discover" you worked solo or used an AI mentor by accident. State all three pillars proactively, calmly, and with hard artifacts:', 'Đừng bao giờ để hội đồng "tình cờ phát hiện" bạn làm một mình hay có dùng AI làm mentor. Hãy chủ động trình bày cả ba trụ cột ngay từ đầu một cách bình tĩnh, kèm dấu vết xác thực:')}</p>
 
-<pre><code>  THE 3-PILLAR INTEGRITY ARCHITECTURE (Solo 5-Hat + AI Mentor + v1/v2 Boundary)
+<pre><code>${t(`  THE 3-PILLAR INTEGRITY ARCHITECTURE (Solo 5-Hat + AI Mentor + v1/v2 Boundary)
   =====================================================================================
-  PILLAR 1: SOLO 5-ROLE TRANSPARENCY          PILLAR 2: 100% HAND-CODED + AI MENTOR
+  PILLAR 1: SOLO 5-ROLE TRANSPARENCY          PILLAR 2: AI SUPPORT AND VERIFICATION
   ----------------------------------          --------------------------------------
   - Cover &amp; R2/R7: Real name &amp; ID ONLY        - Code: 100% hand-written by YOU
   - Never invent 4 fake teammates             - AI Role: Mentor, Socratic critic,
@@ -46,12 +46,17 @@ const L115 = (en) => {
                          ------------------------------------------
                          - Tag v1.0-swp391-reference = Core v1 baseline
                          - Tag v2.0-sep490-reference = New SEP490 IoT + AI
-                         - Prove exact delta in 5 seconds via git diff --stat!</code></pre>
+                         - Prove exact delta in 5 seconds via git diff --stat!`, `  [1] Ghi tên và mã sinh viên thật trên bìa và báo cáo.
+      CT Work dùng 1 tài khoản chọn vai C1–C5. Git ghi đúng tác giả.
+  [2] Ghi mục đích dùng AI, câu hỏi, cách kiểm và lý do chấp nhận hoặc bỏ.
+      Tập mở mã và giải thích phần sửa trong 3 phút.
+  [3] Đối chiếu bản gốc v1.0-swp391-reference và bản mới v2.0-sep490-reference
+      bằng git diff --stat để chỉ ra phần làm thêm.`)}</code></pre>
 
 <h3>${t('2. Ready-to-Use Wording for Report 7 ("Use of AI Tools" &amp; Solo Role Note)', '2. Khuôn câu chữ dùng ngay cho Report 7 (Đoạn "Use of AI Tools" &amp; Ghi chú 1 người 5 vai)')}</h3>
-<p>${t('Confirm with your supervisor where to place your AI disclosure (inside <em>Acknowledgement</em>, inside <em>II.2 Management Approach</em>, or as <em>Appendix D — AI Usage Summary</em>). Below is a clean, non-cliché bilingual disclosure template you can adapt for ANY project:', 'Hãy hỏi thầy nên đặt đoạn công bố AI ở vị trí nào (trong <em>Acknowledgement</em>, trong <em>II.2 Management Approach</em> hay ở <em>Appendix D — AI Usage Summary</em>). Dưới đây là khuôn câu chữ trong sáng, chuyên nghiệp dùng lại được cho MỌI đề tài:')}</p>
+<p>${t('Confirm with your supervisor where to place your AI disclosure (inside <em>Acknowledgement</em>, inside <em>II.2 Management Approach</em>, or as <em>Appendix D — AI Usage Summary</em>). Below is a clean, specific bilingual disclosure template you can adapt for ANY project:', 'Hãy hỏi thầy nên đặt đoạn công bố AI ở vị trí nào (trong <em>Acknowledgement</em>, trong <em>II.2 Management Approach</em> hay ở <em>Appendix D — AI Usage Summary</em>). Dưới đây là khuôn câu chữ trong sáng, chuyên nghiệp dùng lại được cho MỌI đề tài:')}</p>
 
-${out(`[REUSABLE DISCLOSURE TEMPLATE — Report 7 (Confirm exact placement with supervisor)]
+${out(t(`[REUSABLE DISCLOSURE TEMPLATE — Report 7 (Confirm exact placement with supervisor)]
 
 1) Solo 5-Role Operating Note (Report 7 — Section II.4 Responsibility Assignments, plus Acknowledgement or Appendix D):
    "This project was executed individually by <Full Name> (<Student ID>). To simulate
@@ -66,7 +71,7 @@ ${out(`[REUSABLE DISCLOSURE TEMPLATE — Report 7 (Confirm exact placement with 
    "AI assistants (e.g., Claude / Gemini) were used strictly as a technical mentor,
    specification/code reviewer, English proofreading aid, and mock defense panel —
    NEVER to auto-generate unverified production code. All production source code,
-   migrations, and test executions were authored, đã kiểm chứng, and owned by the student.
+   migrations, and test executions were authored, verified, and owned by the student.
    Every significant AI consultation — including outputs modified or rejected — is
    recorded in the AI Usage Log (Appendix D / Template5)."
 
@@ -76,7 +81,20 @@ ${out(`[REUSABLE DISCLOSURE TEMPLATE — Report 7 (Confirm exact placement with 
    SEP490 contributions — IoT usage metering, pgvector RAG Lab Assistant, component
    vision with deterministic calculators, safety gating, and the reproducible
    evaluation harness — were designed, built, and evaluated between tags
-   v1.0-swp391-reference and v2.0-sep490-reference."`)}
+   v1.0-swp391-reference and v2.0-sep490-reference."`, `[Mẫu khai báo · Hỏi giảng viên vị trí và chỉ ghi việc thực sự đã làm]
+
+1. Trách nhiệm
+   Tôi [họ tên, mã sinh viên] tự thực hiện dự án. Tôi dùng 5 vai trên CT Work
+   để luyện bàn giao và rà soát. Các commit và hồ sơ do 1 người thực hiện.
+
+2. Dùng AI
+   Tôi dùng [công cụ] để [việc thực tế]. Trong nhật ký, tôi ghi câu hỏi,
+   kết quả kiểm tra và quyết định giữ, sửa hay bỏ từng gợi ý.
+
+3. Phạm vi kế thừa
+   Phần đặt lịch WF0–WF3 kế thừa từ v1.0-swp391-reference.
+   Từ tag đó đến v2.0-sep490-reference, tôi bổ sung và kiểm thử [phần mới].
+   Minh chứng [đường dẫn và kết quả kiểm].`))}
 
 <h3>${t('3. Answering the 4 Most Sensitive Panel Questions (Weak vs. Strong PREP Responses)', '3. Đối đáp 4 câu hỏi nhạy cảm nhất của hội đồng (Trả lời Yếu vs. Mạnh theo PREP)')}</h3>
 ${bang(
@@ -114,10 +132,10 @@ ${viecLabflow([
 ], en)}
 
 ${thuatNgu([
-  ['Academic Integrity (Liêm chính học thuật)', t('Honest attribution of authorship, citations, data sources, and tool assistance — a mandatory pass/fail gate ("No cheating found") independent of grades.', 'Sự trung thực về quyền tác giả, trích dẫn, nguồn số liệu và công cụ hỗ trợ — cổng chặn bắt buộc ("Không gian lận") độc lập với điểm số.')],
-  ['AI Usage Log (Template5)', t('Structured weekly record documenting what AI tool was consulted, what output it gave, and — most critically — what you đã kiểm chứng, modified, or rejected.', 'Sổ ghi hằng tuần ghi rõ đã hỏi công cụ AI nào, nó trả gì và — quan trọng nhất — bạn đã kiểm chứng, sửa lại hoặc từ chối điều gì.')],
-  ['Baseline vs. Delta (Kế thừa vs. Đóng góp mới)', t('Explicit separation via Git tags and diff between previously built core software (v1) and newly engineered capstone contributions (v2).', 'Sự phân tách minh bạch qua Git tag và diff giữa phần lõi đã xây trước đó (v1) và phần đóng góp xây mới của đồ án hiện tại (v2).')],
-  ['IP Compliance (Tuân thủ sở hữu trí tuệ)', t('Enterprise rules governing licensed tools, NDAs, and prohibiting pasting proprietary client source code or personal data into public AI services.', 'Quy định doanh nghiệp về bản quyền phần mềm, NDA và cấm dán mã nguồn hoặc dữ liệu khách hàng lên dịch vụ AI công cộng.')]
+  [t('Academic Integrity', 'Academic Integrity (Liêm chính học thuật)'), t('Honest attribution of authorship, citations, data sources, and tool assistance — a mandatory pass/fail gate ("No cheating found") independent of grades.', 'Sự trung thực về quyền tác giả, trích dẫn, nguồn số liệu và công cụ hỗ trợ — cổng chặn bắt buộc ("Không gian lận") độc lập với điểm số.')],
+  ['AI Usage Log (Template5)', t('Structured weekly record documenting what AI tool was consulted, what output it gave, and — most critically — what you verified, modified, or rejected.', 'Sổ ghi hằng tuần ghi rõ đã hỏi công cụ AI nào, nó trả gì và — quan trọng nhất — bạn đã kiểm chứng, sửa lại hoặc từ chối điều gì.')],
+  [t('Baseline vs. Delta', 'Baseline vs. Delta (Kế thừa vs. Đóng góp mới)'), t('Explicit separation via Git tags and diff between previously built core software (v1) and newly engineered capstone contributions (v2).', 'Sự phân tách minh bạch qua Git tag và diff giữa phần lõi đã xây trước đó (v1) và phần đóng góp xây mới của đồ án hiện tại (v2).')],
+  [t('IP Compliance', 'IP Compliance (Tuân thủ sở hữu trí tuệ)'), t('Enterprise rules governing licensed tools, NDAs, and prohibiting pasting proprietary client source code or personal data into public AI services.', 'Quy định doanh nghiệp về bản quyền phần mềm, NDA và cấm dán mã nguồn hoặc dữ liệu khách hàng lên dịch vụ AI công cộng.')]
 ], en)}
 
 ${tomTat([

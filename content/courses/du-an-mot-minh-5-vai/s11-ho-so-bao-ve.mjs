@@ -31,7 +31,7 @@ const QUIZ11 = [
       'A missing test result and a requirement without a design diagram|||Thiếu kết quả test và yêu cầu chưa có sơ đồ thiết kế',
     ],
     1,
-    'Forward traceability (UC → SDS → Code → Test) catches missing diagrams/tests on both Coded and Tested rows before submission; backward traceability (Test → UC/BR) catches orphan tests or SRS gaps (ISO/IEC/IEEE 29148). Lesson 11.1.|||Truy vết xuôi (UC → SDS → Code → Test) bắt sơ đồ/test thiếu ở cả dòng Coded lẫn Tested trước khi nộp; truy vết ngược (Test → UC/BR) bắt test mồ côi hoặc lỗ hổng SRS (ISO/IEC/IEEE 29148). Bài 11.1.'),
+    'Forward traceability (UC → SDS → Code → Test) catches missing SDS at Coded or Tested and missing System Tests at Tested before submission; backward traceability (Test → UC/BR) catches orphan tests or SRS gaps (ISO/IEC/IEEE 29148). Lesson 11.1.|||Truy vết xuôi (UC → SDS → Code → Test) bắt thiếu SDS ở Coded hoặc Tested và thiếu kiểm thử hệ thống ở Tested trước khi nộp; truy vết ngược (Test → UC/BR) bắt test mồ côi hoặc lỗ hổng SRS (ISO/IEC/IEEE 29148). Bài 11.1.'),
 
   Q('dm5-11-q3',
     'Which slide design follows Michael Alley\'s Assertion–Evidence method best for a 15-minute defense?|||Cách thiết kế slide nào tuân thủ đúng phương pháp Khẳng định – Bằng chứng (Assertion–Evidence, Michael Alley) cho buổi bảo vệ 15 phút?',
@@ -78,7 +78,7 @@ const QUIZ11 = [
     'Isolating on a scratch branch protects your clean tag while narrating & editing Backend + Frontend + Boundary Test proves genuine full-stack code ownership. Lesson 11.3.|||Tách nhánh nháp bảo vệ bản tag sạch, còn nói và sửa đủ Backend + Frontend + Test biên chứng minh bạn thật sự làm chủ code full-stack. Bài 11.3.'),
 
   Q('dm5-11-q7',
-    'How should you treat SWP391\'s 20/40/20/20 Final Presentation weights when preparing for a SEP490 Capstone defense?|||Bạn nên đối xử thế nào với bộ trọng số 20/40/20/20 của Final Presentation SWP391 khi chuẩn bị bảo vệ đồ án tốt nghiệp SEP490?',
+    'How should you treat SWP391\'s 20/20/40/20 Final Presentation weights when preparing for a SEP490 Capstone defense?|||Bạn nên đối xử thế nào với bộ trọng số 20/20/40/20 của Final Presentation SWP391 khi chuẩn bị bảo vệ đồ án tốt nghiệp SEP490?',
     [
       'Reuse the SWP391 weights because both courses assess the final presentation|||Dùng lại trọng số SWP391 vì cả hai môn đều chấm thuyết trình cuối',
       'Confirm the SEP490 rubric with the supervisor|||Xác nhận rubric SEP490 với người hướng dẫn',

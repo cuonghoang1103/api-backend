@@ -61,12 +61,12 @@ const QUIZ9 = [
     'Your Report 5.1 `Statistics` sheet shows Test Coverage = 100%, while JaCoCo reports Branch Coverage = 62% on `ReservationService`. What does this gap tell you?|||Sheet `Statistics` của Report 5.1 báo Test Coverage = 100%, trong khi JaCoCo báo Branch Coverage = 62% trên `ReservationService`. Độ lệch này cho bạn biết điều gì?',
     [
       'JaCoCo is wrong because executing every planned case covers every branch|||JaCoCo sai vì chạy hết ca dự kiến sẽ phủ mọi nhánh',
-      'All planned tests ran but some branches remain chưa kiểm thử|||Đã chạy hết test dự kiến nhưng còn nhánh chưa kiểm tra',
+      'All planned tests ran but some branches remain untested|||Đã chạy hết test dự kiến nhưng còn nhánh chưa kiểm tra',
       'Delete uncovered branches to align the reports|||Xoá nhánh chưa phủ để hai báo cáo khớp nhau',
       'Use the Excel percentage as branch coverage|||Dùng tỷ lệ Excel làm độ phủ nhánh',
     ],
     1,
-    'Test Coverage (execution of planned cases) ≠ Code/Branch Coverage (JaCoCo); reconciling both exposes chưa kiểm thử error paths like Apple\'s "goto fail" CVE-2014-1266. Lesson 9.3.|||Test Coverage (tỷ lệ chạy ca kế hoạch) ≠ Code/Branch Coverage (JaCoCo); đối soát cả hai sẽ lôi ra nhánh lỗi bị bỏ quên như vụ "goto fail" CVE-2014-1266 của Apple. Bài 9.3.'),
+    'Test Coverage (execution of planned cases) ≠ Code/Branch Coverage (JaCoCo); reconciling both exposes untested error paths like Apple\'s "goto fail" CVE-2014-1266. Lesson 9.3.|||Test Coverage (tỷ lệ chạy ca kế hoạch) ≠ Code/Branch Coverage (JaCoCo); đối soát cả hai sẽ lôi ra nhánh lỗi bị bỏ quên như vụ "goto fail" CVE-2014-1266 của Apple. Bài 9.3.'),
 
   Q('dm5-9-q6',
     'In Report 5.1, what does a single column `UTCID06` mocking `DataIntegrityViolationException` prove — and what does it NOT prove?|||Trong Report 5.1, một cột `UTCID06` dùng Mockito giả lập `DataIntegrityViolationException` chứng minh được điều gì — và KHÔNG chứng minh được điều gì?',

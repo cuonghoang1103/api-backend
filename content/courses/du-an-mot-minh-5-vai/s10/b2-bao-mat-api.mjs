@@ -20,7 +20,7 @@ const L102 = (en) => {
     'Imagine a bank that removes the sign pointing to the vault from the lobby directory, assuming customers will never find Room 204 — while leaving the vault door itself unlocked without checking ID cards. Anyone who knows the hallway number simply walks in. In web applications, hiding a React button or redirecting a frontend route is merely <strong>removing the lobby sign</strong> (helpful UX). Real security happens ONLY at the <strong>vault door — your backend API &amp; database</strong>, which checks who you are (Authentication), what role you hold (RBAC), and whether this specific object belongs to you (Object-Level Ownership).',
     'Hãy tưởng tượng một ngân hàng xoá dòng chỉ đường tới kho tiền trên bảng hướng dẫn ở sảnh, tin rằng khách sẽ không biết Phòng 204 ở đâu — nhưng lại để cửa kho tiền mở toang chẳng kiểm thẻ nhân viên. Bất kỳ ai biết số phòng đều cứ thế bước vào. Trong ứng dụng web, ẩn nút trên React hay chuyển hướng route ở frontend chỉ là <strong>gỡ tấm biển ở sảnh</strong> (UX cho gọn mắt). Bảo mật thật CHỈ diễn ra ở <strong>cánh cửa kho — backend API &amp; cơ sở dữ liệu</strong>, nơi kiểm chứng bạn là ai (Authentication), bạn giữ vai nào (RBAC) và đối tượng cụ thể này có thuộc về bạn không (Object-Level Ownership).')}</p>
 
-<h3>${t('1. Why API authorization is #1 on OWASP — đã kiểm chứng real-world incident', '1. Vì sao phân quyền API đứng số 1 OWASP — sự cố thật có nguồn')}</h3>
+<h3>${t('1. Why API authorization is #1 on OWASP — verified real-world incident', '1. Vì sao phân quyền API đứng số 1 OWASP — sự cố thật có nguồn')}</h3>
 <ul>
 <li>${t(
     '<strong>OWASP Top 10 (2021) &amp; OWASP API Security Top 10 (2023):</strong> <em>Broken Access Control (A01:2021)</em> and <em>Broken Object Level Authorization — BOLA/IDOR (API1:2023)</em> sit at the very top of global vulnerability rankings: an already logged-in user swaps an object <code>{id}</code> (e.g., another student\'s booking ID) and the server forgets to verify ownership. Automated scanners rarely guess your business ownership rules — only deliberate design + negative testing catches them.',
@@ -35,7 +35,7 @@ ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng —
 <h3>${t('2. General Process: The 4-Step Pre-Demo Security Audit (for any web/API project)', '2. Quy trình tổng quát: Kiểm toán bảo mật 4 bước trước ngày demo (cho mọi dự án web/API)')}</h3>
 <p>${t('Every backend request must survive a <strong>5-layer security gauntlet</strong> before touching your database:', 'Mọi request đi vào backend phải vượt qua <strong>5 lớp chốt chặn an ninh</strong> trước khi chạm vào cơ sở dữ liệu:')}</p>
 
-<pre><code>  [Client / Browser / Attacker curl]
+<pre><code>${t(`  [Client / Browser / Attacker curl]
                  |
                  v
   Layer 1: HTTPS + Strict CORS Allow-List + Rate Limit (no wildcard * with credentials)
@@ -51,7 +51,15 @@ ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng —
            no Mass Assignment; reject extra/admin fields -&gt; 400/422)
                  |
                  v
-  Layer 5: Parameterized SQL / JPA + DB Constraints + Append-Only Audit Log</code></pre>
+  Layer 5: Parameterized SQL / JPA + DB Constraints + Append-Only Audit Log`, `  Trình duyệt hoặc curl
+    ↓
+  HTTPS, giới hạn nguồn CORS và tốc độ
+    ↓
+  Xác thực và phân quyền
+    ↓
+  Kiểm chủ sở hữu và dữ liệu đầu vào
+    ↓
+  Truy vấn có tham số, ràng buộc CSDL và nhật ký`)}</code></pre>
 
 <ol>
 <li>${mu('C2', en)} ${mu('C3', en)} ${t('<strong>Step 1 — Build the API Authorization Matrix (Before auditing):</strong> List EVERY mutating or sensitive endpoint in one table: Route, Allowed Roles, Ownership Rule, and Expected Reject Code (401 vs. 403 vs. 404). If a route is NOT on this table, assume it is misconfigured.', '<strong>Bước 1 — Lập Ma trận phân quyền API (Trước khi soi):</strong> Liệt kê MỌI endpoint có ghi dữ liệu hoặc đọc dữ liệu nhạy cảm vào một bảng: Route, Vai được phép, Luật sở hữu đối tượng và Mã từ chối mong đợi (401 hay 403 hay 404). Route nào KHÔNG có trong bảng này, mặc định coi là đang cấu hình sai.')}</li>
@@ -61,7 +69,7 @@ ${cl('info', `<p><strong>${t('No-duplication pointer', 'Không viết trùng —
 </ol>
 
 <h3>${t('3. Reusable Blank API Authorization Matrix (with LabFlow rows)', '3. Mẫu Ma trận phân quyền API trống dùng lại được (kèm dòng ví dụ LabFlow)')}</h3>
-<p>${t('Copy this empty column structure for any project (your LabFlow endpoints are filled in below as examples, cross-checked against ', 'Chép khung cột trống này cho mọi đề tài (các dòng dưới điền ví dụ từ LabFlow, đối chiếu khớp với ')}${lf('Bảo mật')}${t('):', '):')}</p>
+<p>${t('Copy this empty column structure for any project (your LabFlow endpoints are filled in below as examples, cross-checked against ', 'Chép khung cột trống này cho mọi đề tài (các dòng dưới điền ví dụ từ LabFlow, đối chiếu khớp với ')}${lf(t('Security', 'Bảo mật'))}${t('):', '):')}</p>
 
 ${bang(
   [t('Endpoint (Method + Path)', 'Endpoint (Method + Đường dẫn)'), t('Allowed Role(s)', 'Vai được phép'), t('Ownership / Scope Rule (BOLA Check)', 'Luật sở hữu / Phạm vi (Chặn BOLA)'), t('Negative Test Cases (C5 Must Run)', 'Ca thử phá (C5 bắt buộc chạy)'), t('Expected HTTP', 'HTTP mong đợi')],
@@ -127,7 +135,7 @@ ${cl('ok', `<p><strong>${t('What healthy output looks like', 'Output khoẻ mạ
 </ul>
 
 ${phongVan([
-  [t('"A lecturer or pentester says your Student account can cancel another student\'s booking by changing the ID in the URL. What vulnerability is that, and how do you fix and prevent regressions?"', '"Giảng viên hoặc pentester báo tài khoản Student huỷ được lịch đặt của bạn khác bằng cách đổi ID trên URL. Đó là lỗ hổng gì, bạn vá và chống tái phát ra sao?"'), t('That is OWASP API1:2023 Broken Object Level Authorization (BOLA / IDOR). To fix it: (1) derive the acting user strictly from the đã kiểm chứng server-side JWT principal — never trust a <code>userId</code> sent in the request body; (2) check in the service/query layer that <code>reservation.userId == currentUser.id</code> (or caller has Lab Manager/Admin role), returning 403/404 otherwise; (3) write an automated negative integration test (Student A attempting to cancel Student B\'s booking -> 403) in CI so the bug can never silently return.', 'Đó là lỗ hổng OWASP API1:2023 Broken Object Level Authorization (BOLA / IDOR). Cách vá: (1) luôn lấy người thực hiện từ JWT principal đã xác thực ở server — tuyệt đối không tin trường <code>userId</code> gửi từ body; (2) kiểm trong tầng service/truy vấn rằng <code>reservation.userId == currentUser.id</code> (hoặc người gọi là Lab Manager/Admin), sai thì trả 403/404; (3) viết test tích hợp phủ định tự động trong CI (Student A gọi huỷ lịch của Student B -> 403) để lỗi không bao giờ tái phát.')]
+  [t('"A lecturer or pentester says your Student account can cancel another student\'s booking by changing the ID in the URL. What vulnerability is that, and how do you fix and prevent regressions?"', '"Giảng viên hoặc pentester báo tài khoản Student huỷ được lịch đặt của bạn khác bằng cách đổi ID trên URL. Đó là lỗ hổng gì, bạn vá và chống tái phát ra sao?"'), t('That is OWASP API1:2023 Broken Object Level Authorization (BOLA / IDOR). To fix it: (1) derive the acting user strictly from the verified server-side JWT principal — never trust a <code>userId</code> sent in the request body; (2) check in the service/query layer that <code>reservation.userId == currentUser.id</code> (or caller has Lab Manager/Admin role), returning 403/404 otherwise; (3) write an automated negative integration test (Student A attempting to cancel Student B\'s booking -> 403) in CI so the bug can never silently return.', 'Đó là lỗ hổng OWASP API1:2023 Broken Object Level Authorization (BOLA / IDOR). Cách vá: (1) luôn lấy người thực hiện từ JWT principal đã xác thực ở server — tuyệt đối không tin trường <code>userId</code> gửi từ body; (2) kiểm trong tầng service/truy vấn rằng <code>reservation.userId == currentUser.id</code> (hoặc người gọi là Lab Manager/Admin), sai thì trả 403/404; (3) viết test tích hợp phủ định tự động trong CI (Student A gọi huỷ lịch của Student B -> 403) để lỗi không bao giờ tái phát.')]
 ], en)}
 
 ${apDung([
@@ -143,9 +151,9 @@ ${viecLabflow([
 
 ${thuatNgu([
   ['BOLA / IDOR (Broken Object Level Authorization)', t('OWASP API1:2023 top vulnerability where an authenticated user accesses or modifies another user\'s object simply by changing its ID in the request.', 'Lỗ hổng đứng #1 OWASP API1:2023 khi người dùng đã đăng nhập vẫn xem hoặc sửa được bản ghi của người khác chỉ bằng cách đổi ID trong request.')],
-  ['RBAC (Role-Based Access Control)', t('Restricting API actions based on đã kiểm chứng user roles (e.g., Student vs. Lab Manager vs. Admin) enforced on the server.', 'Kiểm soát quyền gọi API theo vai trò người dùng (vd Student vs. Lab Manager vs. Admin) được cưỡng chế ở server.')],
-  ['Mass Assignment (Gán hàng loạt)', t('Vulnerability occurring when incoming JSON fields (like <code>role</code> or <code>isAdmin</code>) are bound directly to internal database entities without an allow-list DTO.', 'Lỗ hổng xảy ra khi trường JSON gửi lên (như <code>role</code>, <code>isAdmin</code>) được gắn thẳng vào entity CSDL mà không đi qua DTO giới hạn trường.')],
-  ['User Enumeration (Dò tài khoản)', t('Information leak where login or forgot-password responses reveal whether a specific email exists in the database.', 'Lộ thông tin khi phản hồi đăng nhập hoặc quên mật khẩu vô tình tiết lộ một email có tồn tại trong hệ thống hay không.')],
+  ['RBAC (Role-Based Access Control)', t('Restricting API actions based on verified user roles (e.g., Student vs. Lab Manager vs. Admin) enforced on the server.', 'Kiểm soát quyền gọi API theo vai trò người dùng (vd Student vs. Lab Manager vs. Admin) được cưỡng chế ở server.')],
+  [t('Mass Assignment', 'Mass Assignment (Gán hàng loạt)'), t('Vulnerability occurring when incoming JSON fields (like <code>role</code> or <code>isAdmin</code>) are bound directly to internal database entities without an allow-list DTO.', 'Lỗ hổng xảy ra khi trường JSON gửi lên (như <code>role</code>, <code>isAdmin</code>) được gắn thẳng vào entity CSDL mà không đi qua DTO giới hạn trường.')],
+  [t('User Enumeration', 'User Enumeration (Dò tài khoản)'), t('Information leak where login or forgot-password responses reveal whether a specific email exists in the database.', 'Lộ thông tin khi phản hồi đăng nhập hoặc quên mật khẩu vô tình tiết lộ một email có tồn tại trong hệ thống hay không.')],
   ['SAST / DAST / SCA', t('Automated security scanning categories: Static code analysis (SAST), Dynamic running-app testing (DAST), and Software Composition Analysis for third-party libraries (SCA).', 'Ba nhóm quét bảo mật tự động: phân tích mã nguồn tĩnh (SAST), kiểm thử động lên app đang chạy (DAST) và quét lỗ hổng thư viện bên thứ ba (SCA).')]
 ], en)}
 

@@ -109,7 +109,7 @@ const QUIZ8 = [
       'Work at night to preserve every feature|||Làm ban đêm để giữ mọi tính năng',
     ],
     1,
-    'Trimming low-priority P2/Wave 3 or secondary Iter 2 scope transparently protects core Sprint Goal, Quality L2 (75%+ LOC), security invariants, and sustainable engineering stamina. Lesson 8.5.|||Cắt minh bạch phần P2/Đợt 3 hoặc mục phụ Iter 2 ưu tiên thấp giúp bảo vệ Sprint Goal lõi, Quality L2 (75%+ LOC), bất biến bảo mật và sức bền kỹ thuật. Bài 8.5.'),
+    'Trimming low-priority P2/Wave 3 or secondary Iter 2 scope transparently protects core Sprint Goal, exception tests, security invariants, and sustainable engineering stamina. Lesson 8.5.|||Cắt minh bạch phần P2/Đợt 3 hoặc mục phụ Iter 2 ưu tiên thấp giúp bảo vệ Sprint Goal lõi, kiểm thử nhánh lỗi, bất biến bảo mật và sức bền kỹ thuật. Bài 8.5.'),
 
   Q('dm5-8-q10',
     'Before passing the Chapter 8 Lab Rubric, your audit script outputs: `backend/ReservationService.java:42: // TODO: check quota later` and `CorsConfig.java:18: allowedOriginPatterns("*")`. Can you pass the lab right now?|||Trước khi tự chấm Rubric Lab Chương 8, lệnh quét của bạn in ra: `backend/ReservationService.java:42: // TODO: check quota later` và `CorsConfig.java:18: allowedOriginPatterns("*")`. Bạn có được tính Đạt bài lab ngay lúc này không?',

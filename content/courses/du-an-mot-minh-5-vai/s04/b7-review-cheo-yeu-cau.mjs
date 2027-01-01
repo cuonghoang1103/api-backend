@@ -46,7 +46,7 @@ const L47 = (en) => {
   [C5 · QA]     Testability &amp; Consistency Pass: "Can I write Pass/Fail tests NOW?"
        |        Checks: Ambiguity words, Boundaries (EP/BVA), Exact SM-xx, 0 contradictions
        v
-  [C1 · PM]     Definition of Ready Gate: Scope / LOC / MaxLOC / Effort fits Sprint?
+  [C1 · PM]     Definition of Ready Gate: Scope / workflows / evidence / effort fits Sprint?
        |
        +--&gt; [Issues found] -&gt; Log comments in CT Work reviews/ -&gt; C2 fixes -&gt; Re-verify
        +--&gt; [0 Blockers]   -&gt; Baseline Approved -&gt; READY FOR CHAPTER 5 (DESIGN)!`, `  [C2 · BA]     Viết xong lát cắt SRS / thẻ Req (UC + BR + SM + Mockup + AC)
@@ -60,7 +60,7 @@ const L47 = (en) => {
   [C5 · QA]     Lượt soi Kiểm thử được &amp; Nhất quán: "Có viết ngay test Đạt/Trượt được không?"
        |        Soi: Từ mơ hồ, Giá trị biên (EP/BVA), Mã SM-xx chính xác, 0 mâu thuẫn
        v
-  [C1 · PM]     Cổng Definition of Ready: Phạm vi / LOC / MaxLOC / Công sức có vừa Sprint?
+  [C1 · PM]     Cổng Definition of Ready: Phạm vi / luồng / minh chứng / công sức có vừa Sprint?
        |
        +--&gt; [Có lỗi]     -&gt; Ghi bình luận trên CT Work reviews/ -&gt; C2 sửa -&gt; Soát lại
        +--&gt; [0 lỗi chặn] -&gt; Chốt đường cơ sở -&gt; SẴN SÀNG SANG CHƯƠNG 5 (THIẾT KẾ)!`)}</code></pre>
@@ -78,7 +78,7 @@ ${bang(
     [mu('C5', en) + ' (QA)', t('<strong>5. Ambiguity Hunt ("Weasel Words"):</strong> Are there any fuzzy adjectives or open-ended words?', '<strong>5. Săn từ mơ hồ ("từ lươn lẹo"):</strong> Có tính từ cảm tính hay từ bỏ lửng nào không?'), t('Zero occurrences of <em>fast, easy, user-friendly, reasonable, valid, appropriate, several, etc., and/or</em>.', '0 lần xuất hiện các từ <em>nhanh, dễ dùng, thân thiện, hợp lý, hợp lệ, phù hợp, một vài, v.v.</em> không kèm số đo.'), t('Caught "Student cancels early enough" → forced C2 to pin exact <code>BR-07: now &lt;= start - 2h</code>!', 'Bắt câu "Sinh viên huỷ đủ sớm" → ép C2 khoá cứng <code>BR-07: now &lt;= start - 2h</code>!')],
     [mu('C5', en) + ' (QA)', t('<strong>6. Boundary &amp; Decision Coverage (EP/BVA):</strong> Can I calculate exact test values right now?', '<strong>6. Giá trị biên &amp; Phân vùng (EP/BVA):</strong> Có tính ngay được bộ giá trị test biên lúc này không?'), t('Inclusive vs. exclusive clearly stated (<code>&lt;</code> vs <code>&lt;=</code>, <code>[start, end)</code>, exact min/max lengths).', 'Rõ đóng hay mở (<code>&lt;</code> hay <code>&lt;=</code>, <code>[start, end)</code>, độ dài min/max chính xác).'), t('Caught "max 14 days ahead": is day 14 at 23:59 allowed or day 14 exact timestamp? → Clarified cleanly in <code>BR-05</code>!', 'Bắt câu "tối đa 14 ngày tới": tính tới 23:59 ngày thứ 14 hay đúng mốc giờ +14 ngày? → Chốt rõ trong <code>BR-05</code>!')],
     [mu('C5', en) + ' (QA)', t('<strong>7. Cross-Document Consistency:</strong> Do UC names, BRs, SMs, Postconditions, and AC match 100%?', '<strong>7. Nhất quán chéo tài liệu:</strong> Tên UC, mã BR, SM, Postcondition và AC có khớp 100% không?'), t('Zero orphan/ghost BR/SM codes; Postcondition never contradicts Alternative Flow; AC maps 1-to-1 to UC.', '0 mã BR/SM mồ côi/ma; Postcondition không đá Alternative Flow; AC khớp 1-1 với UC.'), t('Caught <code>S22</code> citing <code>BR-06 (40 seats)</code> in SRS while LabFlow map said <code>30 seats</code> → opened Q&amp;A to unify!', 'Bắt <code>S22</code> trong SRS ghi <code>BR-06 (40 chỗ)</code> còn bản đồ LabFlow ghi <code>30 chỗ</code> → mở Q&amp;A chốt về một số duy nhất!')],
-    [mu('C1', en) + ' (PM)', t('<strong>8. Scope &amp; Definition of Ready:</strong> Is this Must-have in scope, approved by lecturer, and sized ≤ 3 days?', '<strong>8. Phạm vi &amp; DoR:</strong> Có thuộc phạm vi Must-have, đã duyệt mockup và vừa cỡ ≤ 3 ngày không?'), t('Fits Iteration MoSCoW + MaxLOC plan; Q&amp;A closed or explicitly flagged; mockup approved.', 'Khớp MoSCoW + MaxLOC của Iteration; Q&amp;A đã đóng hoặc gắn cờ rõ; mockup đã duyệt.'), t('Caught scope creep: "Auto-sync Google Calendar" snuck into <code>S22</code> AC → deferred to Backlog P2!', 'Bắt scope phình: "Tự đồng bộ Google Calendar" lọt vào AC của <code>S22</code> → đẩy về Backlog P2!')]
+    [mu('C1', en) + ' (PM)', t('<strong>8. Scope &amp; Definition of Ready:</strong> Is this Must-have in scope, approved by lecturer, and sized ≤ 3 days?', '<strong>8. Phạm vi &amp; DoR:</strong> Có thuộc phạm vi Must-have, đã duyệt mockup và vừa cỡ ≤ 3 ngày không?'), t('Fits Iteration MoSCoW + capacity plan; Q&amp;A closed or explicitly flagged; mockup approved.', 'Khớp MoSCoW + quỹ giờ của vòng; Q&amp;A đã đóng hoặc gắn cờ rõ; mockup đã duyệt.'), t('Caught scope creep: "Auto-sync Google Calendar" snuck into <code>S22</code> AC → deferred to Backlog P2!', 'Bắt scope phình: "Tự đồng bộ Google Calendar" lọt vào AC của <code>S22</code> → đẩy về Backlog P2!')]
   ]
 )}
 

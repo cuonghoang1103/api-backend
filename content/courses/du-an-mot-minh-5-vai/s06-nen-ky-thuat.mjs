@@ -29,7 +29,7 @@ const QUIZ6 = [
       'It lets all features use the same repositories without defining public interfaces|||Nó cho mọi tính năng dùng chung repository mà không cần interface công khai',
       'It groups each feature and hides internal classes|||Nó gom từng tính năng và ẩn class nội bộ',
       'It removes the need for module tests|||Nó bỏ nhu cầu kiểm thử module',
-      'It increases the LOC value of each screen|||Nó tăng giá trị LOC của từng màn',
+      'It automatically verifies every screen|||Nó tự kiểm chứng từng màn',
     ],
     1,
     'Package-by-Feature aligns code layout directly with modular monolith boundaries and vertical-slice ownership. Lesson 6.1.|||Package-by-Feature đồng bộ thẳng bố cục thư mục với ranh giới modular monolith và quyền sở hữu theo miền dọc. Bài 6.1.'),

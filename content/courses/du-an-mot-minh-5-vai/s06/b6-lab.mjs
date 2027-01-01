@@ -150,7 +150,7 @@ ${thuatNgu([
 ], en)}
 
 ${tomTat([
-  t('Never scale to 46 screens on an untested foundation — pressure-test your repo, Docker Compose, seed script, CI, and branch protection on ONE walking-skeleton PR first.', 'Đừng mở rộng lên 46 màn hình trên một nền móng chưa thử áp — hãy kiểm chứng repo, Docker Compose, tệp seed, CI và khoá nhánh trên ĐÚNG MỘT PR khung sườn trước.'),
+  t('Never scale to 46 screens on an chưa kiểm thử foundation — pressure-test your repo, Docker Compose, seed script, CI, and branch protection on ONE walking-skeleton PR first.', 'Đừng mở rộng lên 46 màn hình trên một nền móng chưa thử áp — hãy kiểm chứng repo, Docker Compose, tệp seed, CI và khoá nhánh trên ĐÚNG MỘT PR khung sườn trước.'),
   t('Prove every guardrail with real failures: direct push to <code>main</code> rejected, deliberate failing test turns CI RED and locks Merge, and double seed creates zero duplicates.', 'Chứng minh từng hàng rào bằng phép thử thật: push thẳng lên <code>main</code> bị chặn, test gài lỗi làm CI báo ĐỎ khoá nút Merge, và chạy seed hai lần tạo 0 dòng trùng.'),
   t('Keep Session A and Session B separated by a genuine cooling-off gap, run your 4-pass manual review before AI critic, and reach ≥ 8/10 on the Rubric before starting Chapter 7 (Iteration 1).', 'Giữ Phiên A và Phiên B cách nhau bằng khoảng nghỉ làm nguội thật, soi tay 4 lượt trước khi bấm AI phản biện và đạt ≥ 8/10 trên Rubric trước khi bước sang Chương 7 (Iteration 1).')
 ], en)}

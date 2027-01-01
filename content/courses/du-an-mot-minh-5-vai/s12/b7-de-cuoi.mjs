@@ -7,7 +7,7 @@
  */
 import { bang, cl, note, thuatNgu, tomTat, giai, out, ac, cs, vo, dm, lf, mu, viecLabflow, apDung } from '../_chung.mjs';
 
-const L127 = (en) => {
+const untested27 = (en) => {
   const t = (a, b) => (en ? a : b);
   return vo(en, 'Chapter 12 · Final Practical Exam (PE)', 'Chương 12 · Đề thực hành cuối khoá (PE)', `
 <h2>${t('12.7 — Final Practical Exam (PE Format, 120 Min): Run a Brand-New Project Across All 5 Hats', '12.7 — Đề thực hành cuối khoá kiểu PE (120 phút): vận hành dự án mới trọn 5 vai')}</h2>
@@ -95,7 +95,7 @@ ${giai(t('Model Answer — Q1 (C1 PM: MoSCoW, Vertical Slices, RAID & Week-6 Cri
 <p><strong>3. Top 3 RAID Risks:</strong> (R1) Concurrent doctor double-booking → PostgreSQL exclusion constraint + 50-thread Testcontainers test in CI; (R2) Medical record privacy breach (IDOR) → Server-side owner/branch scope enforcement + automated 403 security test suite; (R3) Scope creep from clinic admin/insurance rules → MoSCoW freeze + formal CR impact log.</p>
 <p><strong>4. Week-6 4-Line Crisis / CR Response:</strong></p>
 ${out(`1. FACT:    Iteration 2 is currently 20% behind planned velocity (velocity gap logged in Weekly W6), and the new Insurance XML/PDF export CR is estimated at ~5 person-days including external regulatory schema validation.
-2. IMPACT:  Pulling Insurance XML/PDF into Iteration 2 will break our Iter 2 Gate (core booking, check-in, and immutable prescription workflows) and drop test quality below L2.
+2. IMPACT:  Pulling Insurance XML/PDF into Iteration 2 will break our Iter 2 Gate (core booking, check-in, and immutable prescription workflows) and drop test quality below tested.
 3. OPTIONS: Option A (Recommended): Log Insurance XML/PDF as CR-04 in the Product Backlog for v2/Iteration 3 after confirming official schema, keeping Iteration 2 locked on core clinical safety.
             Option B: Pull Insurance XML/PDF into Iteration 2 ONLY by moving Walk-in Queue & Admin Reports out to Iteration 3 AND extending the Iter 2 gate by 5 days.
 4. ASK:     Please confirm Option A or Option B in writing by Wednesday 17:00 so we update SRS/Tracking before Thursday.`)}`)}
@@ -170,5 +170,5 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Đề thi thực hành cuối khoá kiểu PE (120 phút, 100 điểm) trên đề tài hoàn toàn mới (MediSlot — Đặt lịch khám & Điều phối phòng khám đa khoa): 5 câu xuyên suốt 5 chiếc mũ C1–C5, cú ngoặt CR giữa sprint, thang chấm Rubric 100 điểm, 3 cờ đỏ và đáp án mẫu trọn vẹn.',
-  content: L127(true) + L127(false),
+  content: untested27(true) + untested27(false),
 };

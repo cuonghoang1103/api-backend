@@ -165,7 +165,7 @@ const QUIZ12 = [
       'CORS, limit requests to the frontend origin|||CORS, giới hạn request từ origin frontend',
     ],
     1,
-    'UI hiding is never security; object-level authorization MUST run server-side against the verified JWT identity and be proved by automated tests. Lessons 10.2, 12.7.|||Ẩn giao diện không bao giờ là bảo mật; phân quyền cấp đối tượng PHẢI chạy ở server dựa trên danh tính JWT đã xác thực và chứng minh bằng test tự động. Bài 10.2, 12.7.'),
+    'UI hiding is never security; object-level authorization MUST run server-side against the đã kiểm chứng JWT identity and be proved by automated tests. Lessons 10.2, 12.7.|||Ẩn giao diện không bao giờ là bảo mật; phân quyền cấp đối tượng PHẢI chạy ở server dựa trên danh tính JWT đã xác thực và chứng minh bằng test tự động. Bài 10.2, 12.7.'),
 
   Q('dm5-12-q15',
     'Course Synthesis (Ch 10–11): Which combination best locks in an 8–9+ defense score on SWP391/SEP490?|||Tổng hợp khoá (Ch 10–11): Tổ hợp chuẩn bị nào khoá chặt nhất mức điểm bảo vệ 8–9+ ở SWP391/SEP490?',

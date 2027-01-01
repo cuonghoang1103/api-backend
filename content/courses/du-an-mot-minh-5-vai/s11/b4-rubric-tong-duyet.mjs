@@ -87,9 +87,9 @@ ${bang(
 ${out(`[D-1 EVENING — FREEZE & PACK]
 [ ] Final Git tag checked out cleanly (git status = clean); ZERO merges after tag!
 [ ] 1-command DB restore tested on EMPTY database; all 6 demo role accounts log in cleanly
-[ ] Plan-B offline backup video (timestamped) verified on BOTH laptop SSD and physical USB
+[ ] Plan-B offline backup video (timestamped) đã kiểm chứng on BOTH laptop SSD and physical USB
 [ ] Presentation.pptx + Presentation.pdf opened & checked on a second machine
-[ ] (SEP490 v2) ESP32 + sensors + cables + power bank packed; simulator verified locally
+[ ] (SEP490 v2) ESP32 + sensors + cables + power bank packed; simulator đã kiểm chứng locally
 [ ] Personal 4G/5G hotspot tested with MQTT + demo smartphone HTTPS QR scan
 [ ] AI gateway reachable AND exact fallback toggle tested cleanly
 [ ] 6-Tab Evidence Cockpit bookmarked (Report 7 PDF, Tracking+RTM, CT Work, IDE, Test/Eval, GitHub)

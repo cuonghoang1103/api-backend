@@ -24,33 +24,33 @@ const QUIZ2 = [
     'Unfrozen scope and hundreds of uncontrolled mid-build requirement changes doomed FBI VCF (2001–2005). Locking a 1-page Charter + ≤ 60% Must-have hour cap + explicit Exclusions prevents scope collapse. Lesson 2.1.|||Phạm vi không khoá và hàng trăm lần đổi yêu cầu tự phát giữa chừng đã đánh chìm FBI VCF (2001–2005). Khoá Charter 1 trang + trần ≤ 60% giờ Must-have + mục Loại trừ rõ ràng giúp chặn vỡ phạm vi. Bài 2.1.'),
 
   Q('dm5-2-q2',
-    'A Medium screen is worth 120 LOC. Compare four screens at L1 (50%) with three at L2 (75%). Which plan earns more, and how much?|||Một màn Medium có giá trị 120 LOC. So sánh bốn màn L1 (50%) với ba màn L2 (75%). Kế hoạch nào đạt nhiều LOC hơn và được bao nhiêu?',
+    'Your Week 3 draft has 15 pages, 11 user stories and an ERD with 8 entities. Which count needs attention?|||Bản nháp tuần 3 có 15 trang, 11 user story và ERD gồm 8 thực thể. Bạn cần bổ sung phần nào?',
     [
-      'Four L1 screens earn 480 LOC|||Bốn màn L1 đạt 480 LOC',
-      'Three L2 screens earn 270 LOC|||Ba màn L2 đạt 270 LOC',
-      'Three L2 screens earn 180 LOC|||Ba màn L2 đạt 180 LOC',
-      'Four L1 screens earn 360 LOC|||Bốn màn L1 đạt 360 LOC',
+      'Add a page of screenshots|||Thêm một trang ảnh chụp',
+      'Identify and validate at least one more user story|||Tìm và kiểm chứng thêm ít nhất một user story',
+      'Add a ninth entity|||Thêm thực thể thứ 9',
+      'Add a second dashboard|||Thêm bảng điều khiển thứ 2',
     ],
     1,
-    'Smaller, deeper scope at Quality L2 (75%: 1 happy + ≥ 3 unhappy cases) yields MORE LOC points and far fewer Leakages (bugs found by the lecturer after submission that deduct points and must be fixed first) than bloated L1 screens. Lesson 2.1.|||Phạm vi gọn hơn nhưng đạt sâu Quality L2 (75%: 1 happy + ≥ 3 unhappy case) mang lại NHIỀU điểm LOC hơn và ít Leakage hơn hẳn (lỗi GV tìm ra sau khi nộp, bị trừ điểm và phải sửa trước) so với ôm nhiều màn L1 làm dở. Bài 2.1.'),
+    'The SRS needs at least 15 pages and 12 user stories. Check the new story with an expert and AI, then trace it to the design. Lessons 0.2 and 2.1.|||SRS cần ít nhất 15 trang và 12 user story. Hãy kiểm chứng câu chuyện mới với chuyên gia và AI rồi đối chiếu với thiết kế. Bài 0.2 và 2.1.'),
 
   Q('dm5-2-q3',
-    'Which WBS structure obeys BOTH the PMI 100% Rule AND SWP391 Vertical-Slice grading?|||Cấu trúc WBS nào tuân thủ ĐỒNG THỜI cả Quy tắc 100% của PMI lẫn luật chấm Miền dọc của SWP391?',
+    'Which WBS structure obeys BOTH the PMI 100% Rule AND vertical slicing?|||Cấu trúc WBS nào tuân thủ ĐỒNG THỜI cả Quy tắc 100% của PMI lẫn cách chia việc theo miền dọc?',
     [
       'Group tasks by backend and frontend layers|||Nhóm việc theo tầng backend và frontend',
       'Group by workflow, then requirement, then role tasks|||Nhóm theo luồng, rồi yêu cầu, rồi việc của từng vai',
-      'Group each screen by layer and assign separate LOC owners to its frontend and backend|||Chia mỗi màn theo tầng và giao LOC riêng cho frontend và backend',
+      'Group each screen by layer and assign separate owners to its frontend and backend|||Chia mỗi màn theo tầng và giao trách nhiệm riêng cho frontend và backend',
       'Group only the UI screens by workflow|||Chỉ nhóm các màn UI theo luồng',
     ],
     1,
-    'A deliverable-oriented WBS covers 100% of in-scope work (screens, Non-UI jobs N1–N6, docs, CI, tests) and assigns each Req vertically to one LOC owner under the Single-Name Rule, with independent cross-hat review. Lesson 2.2.|||WBS hướng sản phẩm bàn giao phủ đủ 100% việc trong phạm vi (màn hình, job Non-UI N1–N6, hồ sơ, CI, test) và giao dọc từng Req cho một chủ LOC theo Luật Một Tên Duy Nhất, kèm review chéo độc lập. Bài 2.2.'),
+    'A deliverable-oriented WBS covers 100% of in-scope work (screens, Non-UI jobs N1–N6, docs, CI, tests) and assigns each Req vertically to one owner under the Single-Name Rule, with independent cross-hat review. Lesson 2.2.|||WBS hướng sản phẩm bàn giao phủ đủ 100% việc trong phạm vi (màn hình, job Non-UI N1–N6, hồ sơ, CI, test) và giao dọc từng Req cho một người phụ trách theo Luật Một Tên Duy Nhất, kèm review chéo độc lập. Bài 2.2.'),
 
   Q('dm5-2-q4',
     'Why is attaching a real CT Work ticket ID (e.g., LF-22) to every Git branch and commit a strong change-management & audit habit aligned with ISO/IEC 27001?|||Vì sao gắn mã thẻ CT Work thật (vd LF-22) vào mọi nhánh và commit Git lại là thói quen kiểm soát thay đổi & kiểm toán tốt phù hợp ISO/IEC 27001?',
     [
       'It lets Git verify that each commit belongs to the correct project automatically|||Nó giúp Git tự kiểm tra mỗi commit thuộc đúng dự án',
       'It links changes to approved work and review|||Nó nối thay đổi với công việc được duyệt và review',
-      'It increases the LOC score for every ticket|||Nó tăng điểm LOC cho mỗi ticket',
+      'It automatically approves every ticket|||Nó tự duyệt mọi thẻ',
       'It protects the repository against leaks|||Nó bảo vệ repository khỏi rò rỉ',
     ],
     1,
@@ -125,7 +125,7 @@ const QUIZ2 = [
 
 export default {
   title: 'Chapter 2 — Project Kickoff & Planning (PM Hat)|||Chương 2 — Khởi động & lập kế hoạch (mũ PM)',
-  description: 'Trọn bộ kỹ năng khởi động & lập kế hoạch dự án dưới mũ PM (C1): Project Charter & khoá phạm vi (MoSCoW trần 60% giờ, MaxLOC/Quality L2, Limitations vs Exclusions, OWASP API9 Shadow API), dựng WBS theo Quy tắc 100% & ánh xạ 46 Req × 5 việc lên CT Work, ước lượng & lập lịch 3 iteration (PERT, Phép thử tải, Đường găng, Gate G0/M1–M3, Bộ đệm & Feature Freeze), quản lý rủi ro RAID sống từ Ngày 1, kế hoạch truyền thông & quản trị (GV = Khách hàng/Nhà tài trợ), viết chuẩn Report 1 & Report 2 (PMP + Tracking 6 sheet kèm sửa 3 bẫy mẫu & 10 lỗi bút đỏ), Lab khởi động trên CT Work LF #2 và Kiểm tra 10 câu.',
+  description: 'Trọn bộ kỹ năng khởi động & lập kế hoạch dự án dưới mũ PM (C1): Project Charter & khoá phạm vi (MoSCoW trần 60% giờ, luồng và minh chứng, Limitations vs Exclusions, OWASP API9 Shadow API), dựng WBS theo Quy tắc 100% & ánh xạ 46 Req × 5 việc lên CT Work, ước lượng & lập lịch 3 iteration (PERT, Phép thử tải, Đường găng, Gate G0/M1–M3, Bộ đệm & Feature Freeze), quản lý rủi ro RAID sống từ Ngày 1, kế hoạch truyền thông & quản trị (GV = Khách hàng/Nhà tài trợ), viết chuẩn Report 1 & Report 2 (PMP + Tracking 6 sheet kèm sửa 3 bẫy mẫu & 10 lỗi bút đỏ), Lab khởi động trên CT Work LF #2 và Kiểm tra 10 câu.',
   lessons: [
     B1,
     B2,
@@ -139,7 +139,7 @@ export default {
       slug: 'dm5-2-quiz',
       type: 'QUIZ',
       isFreePreview: true,
-      description: 'Mười câu hỏi tình huống bao trọn Chương 2: bài học FBI Virtual Case File 2005, phép toán MaxLOC & Quality L2 + Leakage, WBS Quy tắc 100% & ISO 27001 A.8.32 truy vết thay đổi, Phép thử tải & Đường găng + Gate G0, phân loại RAID (TSB Bank 2018), Thang leo thang truyền thông, thứ tự dựng Tracking → PMP + sửa bẫy Excel và soát Bút đỏ C5.',
+      description: 'Mười câu hỏi tình huống bao trọn Chương 2: bài học FBI Virtual Case File 2005, kiểm phạm vi mốc 1, WBS Quy tắc 100% & ISO 27001 A.8.32 truy vết thay đổi, Phép thử tải & Đường găng + Gate G0, phân loại RAID (TSB Bank 2018), Thang leo thang truyền thông, thứ tự dựng Tracking → PMP + sửa bẫy Excel và soát Bút đỏ C5.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Quiz</span>

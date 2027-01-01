@@ -40,7 +40,7 @@ const L81 = (en) => {
          v
   WAVE 2 (Weeks 5-7)                  [P1: HIGH VALUE + MED RISK]  --&gt; CONNECTED CORE WORKFLOWS
   [C2+C3+C4+C5]  Wire companion flows (Cancel, Approval, Waitlist, Check-in,
-                 Loan/Return, Maintenance) onto the proven engine; hit Quality L2
+                 Loan/Return, Maintenance) onto the proven engine; test the exception paths
          |
          v
   WAVE 3 (Weeks 7-8, SWP-M2: 29/11)   [P2: MED VALUE + LOW RISK]   --&gt; SUPPORTING SCREENS &amp; BUFFER
@@ -52,7 +52,7 @@ const L81 = (en) => {
          v
   ĐỢT 2 (Tuần 5–7)                    [P1: GIÁ TRỊ CAO + RỦI RO TB]  --&gt; LUỒNG LÕI LIÊN KẾT
   [C2+C3+C4+C5]  Ghép các luồng đi kèm (Huỷ, Duyệt, Waitlist, Check-in,
-                 Mượn/Trả, Bảo trì) lên lõi đã chứng minh; đạt chuẩn Quality L2
+                 Mượn/Trả, Bảo trì) lên lõi đã chứng minh; qua kiểm thử nhánh lỗi
          |
          v
   ĐỢT 3 (Tuần 7–8, SWP-M2: 29/11)     [P2: GIÁ TRỊ TB + RỦI RO THẤP] --&gt; MÀN HỖ TRỢ &amp; VÙNG ĐỆM
@@ -114,7 +114,7 @@ ${note(t('<strong>Priority mapping &amp; LabFlow map:</strong> <code>P0</code> =
 <li>${t('<strong>"Let\'s finish all the easy screens first to boost our Done count":</strong> Your Burndown looks great in Week 4, then hits a brick wall in Week 7 when concurrency and state transitions collide. <em>Fix:</em> Put Wave 1 (highest risk) strictly in Weeks 4–5 (ending at Gate G1 on 07/11).', '<strong>"Làm hết mấy màn dễ trước cho số thẻ Done tăng nhanh":</strong> Biểu đồ Burndown Tuần 4 nhìn rất đẹp, rồi đâm sầm vào tường ở Tuần 7 khi đồng thời và máy trạng thái đụng nhau. <em>Cách tránh:</em> Đặt chặt Đợt 1 (rủi ro cao nhất) vào Tuần 4–5 (chốt Gate G1 ngày 07/11).')}</li>
 <li>${t('<strong>Testing anti-double-booking by clicking fast in two browser tabs:</strong> Manual clicks across two tabs are staggered by human reaction time, whereas real concurrency race conditions happen when two requests hit the server almost simultaneously. <em>Fix:</em> Write a JUnit + <code>CountDownLatch</code> + Testcontainers test firing 50 simultaneous threads.', '<strong>Test chống đặt trùng bằng cách tự tay bấm nhanh hai tab trình duyệt:</strong> Cú bấm tay giữa hai tab cách nhau rất xa theo nhịp phản xạ người, trong khi tranh chấp thật xảy ra khi hai request chạm máy chủ gần như cùng một thời điểm. <em>Cách tránh:</em> Viết test JUnit + <code>CountDownLatch</code> + Testcontainers bắn 50 luồng cùng thời điểm.')}</li>
 <li>${t('<strong>Putting Redis distributed lock instead of a DB constraint as the source of truth:</strong> If Redis restarts or a lock expires mid-GC pause, duplicate bookings still land in PostgreSQL. <em>Fix:</em> Keep PostgreSQL as the single source of truth; explain this trade-off confidently at defense.', '<strong>Dùng khoá Redis thay cho ràng buộc CSDL làm nguồn sự thật:</strong> Nếu Redis khởi động lại hoặc khoá hết hạn giữa lúc GC tạm dừng, lịch trùng vẫn lọt vào PostgreSQL. <em>Cách tránh:</em> Giữ PostgreSQL là nguồn sự thật duy nhất; tự tin giải thích đánh đổi này trước hội đồng.')}</li>
-<li>${t('<strong>Ignoring Leakage bugs from Iteration 1 while chasing new WF2 screens:</strong> Unfixed Leakage bugs bleed points at SWP-M2. <em>Fix:</em> Clear every Iteration 1 <code>Leakage</code> ticket at the start of Week 4 BEFORE starting Wave 1.', '<strong>Bỏ mặc lỗi Leakage của Iteration 1 để lao vào code màn WF2 mới:</strong> Lỗi Leakage chưa vá sẽ bị trừ điểm nặng ở SWP-M2. <em>Cách tránh:</em> Quét sạch mọi thẻ <code>Leakage</code> từ Iteration 1 ngay đầu Tuần 4 TRƯỚC KHI chạy Đợt 1.')}</li>
+<li>${t('<strong>Ignoring Leakage bugs from Iteration 1 while chasing new WF2 screens:</strong> Unfixed bugs may block the Week 8 demonstration. <em>Fix:</em> Clear every Iteration 1 <code>Leakage</code> ticket at the start of Week 4 BEFORE starting Wave 1.', '<strong>Bỏ mặc lỗi Leakage của Iteration 1 để lao vào code màn WF2 mới:</strong> Lỗi Leakage chưa vá sẽ cần kiểm tra lại nặng ở SWP-M2. <em>Cách tránh:</em> Quét sạch mọi thẻ <code>Leakage</code> từ Iteration 1 ngay đầu Tuần 4 TRƯỚC KHI chạy Đợt 1.')}</li>
 </ul>
 
 ${phongVan([

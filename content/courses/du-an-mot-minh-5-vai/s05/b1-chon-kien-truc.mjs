@@ -48,7 +48,7 @@ ${bang(
 
 <h3>${t('2. Three Famous Real-World Industry Decisions (cite these at defense &amp; interviews!)', '2. Ba quyết định &amp; sự cố kiến trúc nổi tiếng ngoài đời thật (đem ra bảo vệ &amp; phỏng vấn!)')}</h3>
 <p>${t(
-    'When a classmate or interviewer asks "Isn\'t a monolith outdated?", you do not argue with opinions — you cite Martin Fowler\'s <strong>MonolithFirst</strong> (martinfowler.com, June 2015: almost all successful microservice systems started as a monolith that grew too big) AND three verified engineering case studies from billion-dollar companies:',
+    'When a classmate or interviewer asks "Isn\'t a monolith outdated?", you do not argue with opinions — you cite Martin Fowler\'s <strong>MonolithFirst</strong> (martinfowler.com, June 2015: almost all successful microservice systems started as a monolith that grew too big) AND three đã kiểm chứng engineering case studies from billion-dollar companies:',
     'Khi bạn cùng lớp hay nhà tuyển dụng hỏi "Monolith chẳng phải lỗi thời rồi sao?", bạn không cãi bằng cảm tính — bạn trích nguyên tắc <strong>MonolithFirst</strong> của Martin Fowler (martinfowler.com, 6/2015: hầu hết hệ thống microservices thành công đều đi lên từ một monolith lớn dần) CÙNG ba ca kỹ thuật có thật từ các công ty tỷ đô:')}</p>
 
 ${cl('info', `<ul>

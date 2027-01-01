@@ -39,10 +39,10 @@ const QUIZ10 = [
       'Keep the menu link and show a work-in-progress message until the screen is ready|||Giữ link trên menu rồi báo đang làm đến khi màn hình xong',
       'Remove entry points and update the backlog and scope documents|||Bỏ lối vào rồi cập nhật backlog và tài liệu phạm vi',
       'Keep the screen in scope until the final report|||Giữ màn trong phạm vi đến báo cáo cuối',
-      'Ship the incomplete screen at L1|||Phát hành màn chưa hoàn tất ở L1',
+      'Ship the incomplete screen with chưa kiểm thử errors|||Phát hành màn chưa hoàn tất khi chưa kiểm thử',
     ],
     1,
-    'Clean scope cuts keep SRS, Tracking, RTM, and live UI 100% consistent, and protect Quality L2/L3 on core screens. Lesson 10.1.|||Cắt phạm vi sạch giữ SRS, Tracking, RTM và giao diện thật khớp 100%, đồng thời bảo vệ chuẩn Quality L2/L3 ở các màn lõi. Bài 10.1.'),
+    'Clean scope cuts keep SRS, Tracking, RTM, and live UI 100% consistent, and preserve exception tests on core screens. Lesson 10.1.|||Cắt phạm vi sạch giữ SRS, Tracking, RTM và giao diện thật khớp 100%, đồng thời giữ đủ ca kiểm thử nhánh lỗi ở các màn lõi. Bài 10.1.'),
 
   Q('dm5-10-q4',
     'During your C5 red-team check, Student A copies their valid JWT and sends GET /api/v1/reservations/{studentB_id} via curl, receiving 200 OK with Student B\'s details. What vulnerability is this?|||Trong phiên tự tấn công của C5, Student A dùng JWT hợp lệ của mình gọi GET /api/v1/reservations/{studentB_id} qua curl và nhận 200 OK kèm dữ liệu của Student B. Đây là lỗ hổng gì?',

@@ -7,7 +7,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, giai, ac, cs, ng, vo, dm, lf, mu, viecLabflow, apDung } from '../_chung.mjs';
 
-const L14 = (en) => {
+const untested4 = (en) => {
   const t = (a, b) => (en ? a : b);
   return vo(en, 'Chapter 1 · Lesson 1.4', 'Chương 1 · Bài 1.4', `
 <h2>${t('1.4 — What a real QA/Tester does: proving risk before users or graders do', '1.4 — QA/Tester thật làm gì: bắt rủi ro trước khi người dùng và giảng viên thấy')}</h2>
@@ -32,7 +32,7 @@ ${bang(
   [
     [t('<strong>QA (Quality Assurance)</strong>', '<strong>QA (Đảm bảo chất lượng)</strong>'), t('<strong>Process-oriented &amp; Preventive:</strong> build rules/checklists so bugs are never created in the first place.', '<strong>Hướng quy trình &amp; Phòng ngừa:</strong> dựng luật/checklist để lỗi không sinh ra ngay từ đầu.'), t('From Day 1 (Shift-Left): reviews SRS/AC before coding even starts.', 'Từ Ngày 1 (Shift-Left): soi SRS/AC ngay trước khi gõ dòng code nào.'), t('Enforcing CT Work Done rules, reviewing C2\'s <code>S22</code> spec for missing unhappy cases, setting CI to run Testcontainers on every PR.', 'Bật Done rules trên CT Work, soi spec <code>S22</code> của C2 tìm unhappy case thiếu, đặt CI chạy Testcontainers trên mọi PR.')],
     [t('<strong>QC / Testing (Quality Control)</strong>', '<strong>QC / Testing (Kiểm soát &amp; Kiểm thử)</strong>'), t('<strong>Product-oriented &amp; Detective:</strong> execute tests on built software to find Defects before release.', '<strong>Hướng sản phẩm &amp; Phát hiện:</strong> chạy test trên phần mềm đã làm để bắt Defect trước khi nộp.'), t('During and after coding each vertical slice (UT → IT → ST → UAT).', 'Trong và sau khi code từng lát dọc (UT → IT → ST → UAT).'), t('Running 50 concurrent booking requests, testing expired QR tokens, executing 3 rounds of System Test (Report 5.3).', 'Bắn 50 request đặt phòng đồng thời, test mã QR hết hạn, chạy đủ 3 vòng System Test (Report 5.3).')],
-    [t('<strong>Defect vs. Leakage</strong>', '<strong>Defect so với Leakage</strong>'), t('<strong>Defect</strong> = caught internally by C5 before submission (good!). <strong>Leakage</strong> = caught by lecturer/user AFTER submission (penalised!).', '<strong>Defect</strong> = C5 tự bắt trước khi nộp (tốt!). <strong>Leakage</strong> = GV/người dùng phát hiện SAU khi nộp (bị trừ điểm!).'), t('Measured at every iteration gate (SWP-M1/M2/M3).', 'Đo tại mọi cổng iteration (SWP-M1/M2/M3).'), t('C5 finds a 500 error on empty reason before tag <code>iter1</code> → <strong>Defect</strong> (fixed cleanly). Lecturer finds it at demo → <strong>Leakage</strong>.', 'C5 bắt lỗi 500 khi để trống lý do trước tag <code>iter1</code> → <strong>Defect</strong> (sửa gọn). Thầy phát hiện lúc demo → <strong>Leakage</strong>.')]
+    [t('<strong>Defect vs. Leakage</strong>', '<strong>Defect so với Leakage</strong>'), t('<strong>Defect</strong> = caught internally by C5 before submission (good!). <strong>Leakage</strong> = caught by lecturer/user AFTER submission (check the impact).', '<strong>Defect</strong> = C5 tự bắt trước khi nộp (tốt!). <strong>Leakage</strong> = GV/người dùng phát hiện SAU khi nộp (cần đánh giá ảnh hưởng).'), t('Measured at every iteration gate (SWP-M1/M2/M3).', 'Đo tại mọi cổng iteration (SWP-M1/M2/M3).'), t('C5 finds a 500 error on empty reason before tag <code>iter1</code> → <strong>Defect</strong> (fixed cleanly). Lecturer finds it at demo → <strong>Leakage</strong>.', 'C5 bắt lỗi 500 khi để trống lý do trước tag <code>iter1</code> → <strong>Defect</strong> (sửa gọn). Thầy phát hiện lúc demo → <strong>Leakage</strong>.')]
   ]
 )}
 
@@ -80,7 +80,7 @@ ${bang(
 </ol>
 
 <h3>${t('4. Reusable C5 Minimum Test Matrix per Screen (blank template + LabFlow example)', '4. Bảng Test tối thiểu mỗi màn hình của mũ C5 (mẫu trống dùng lại + ví dụ LabFlow)')}</h3>
-<p>${t('Remember the SWP391 Quality L2 rule: every single screen needs 1 happy case + ≥ 3 unhappy cases. Use this reusable 6-row template in CT Work <code>tests</code> (or Report 5.3 System Test):', 'Nhớ luật vàng Quality L2 của SWP391: mọi màn hình cần tối thiểu 1 happy case + ≥ 3 unhappy case. Dùng ngay khung 6 dòng này trong trang <code>tests</code> trên CT Work (hoặc Report 5.3 System Test):')}</p>
+<p>${t('For practice, start each screen with 1 happy case + ≥ 3 unhappy cases. Use this reusable 6-row template in CT Work <code>tests</code> (or Report 5.3 System Test):', 'Khi luyện tập, bạn thử mỗi màn với 1 happy case + ≥ 3 unhappy case. Dùng ngay khung 6 dòng này trong trang <code>tests</code> trên CT Work (hoặc Report 5.3 System Test):')}</p>
 
 ${bang(
   [t('Test Category', 'Nhóm ca kiểm thử'), t('What to attack (any project)', 'Thứ cần đánh vào (mọi đề tài)'), t('LabFlow AI example — S22 Create Reservation', 'Ví dụ LabFlow AI — S22 Tạo lượt đặt phòng lab'), t('Expected result', 'Kết quả mong đợi')],
@@ -144,7 +144,7 @@ ${thuatNgu([
 ${tomTat([
   t('A real QA/Tester does not just click happy paths — C5 shifts left to critique specs, designs systematic black-box &amp; security tests, and blocks Defects from becoming Leakage.', 'QA/Tester thật không chỉ bấm luồng đẹp — mũ C5 dịch trái để soi spec, thiết kế bộ test hộp đen &amp; bảo mật bài bản, và chặn Defect không lọt thành Leakage.'),
   t('Ariane 5 (1996) and Therac-25 (1985–1987) prove why boundary testing, target-environment testing, and concurrency testing are non-negotiable.', 'Ariane 5 (1996) và Therac-25 (1985–1987) chứng minh vì sao test biên, test đúng môi trường thật và test đồng thời là không thể bỏ qua.'),
-  t('Every screen must pass the 6-category minimum test matrix (Happy, Empty/Spaces, Boundary, Conflict, Security Bypass, Adjacent Edge) to earn Quality ≥ L2.', 'Mọi màn hình phải qua ma trận tối thiểu 6 nhóm (Luồng chính, Rỗng/Dấu cách, Biên, Xung đột, Vượt quyền, Biên sát hợp lệ) để chắc chắn đạt Quality ≥ L2.'),
+  t('Every screen must pass the 6-category minimum test matrix (Happy, Empty/Spaces, Boundary, Conflict, Security Bypass, Adjacent Edge) to check the main path and edge cases.', 'Mọi màn hình phải qua ma trận tối thiểu 6 nhóm (Luồng chính, Rỗng/Dấu cách, Biên, Xung đột, Vượt quyền, Biên sát hợp lệ) để kiểm tra luồng chính và ca biên.'),
   t('An honest Defect log with 0 Leakage builds far more credibility with lecturers and employers than a fake "0 bugs" report.', 'Sổ ghi Defect trung thực với 0 Leakage tạo độ tin cậy cao gấp nhiều lần so với báo cáo giả tạo "0 lỗi".')
 ], en)}
 <p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-testing', 'swt301-psychology-ethics', 'SWT301 1.5 — Psychology of testing &amp; independence')} · ${ac('software-development-project', 'swp391-5-1-testing-bug-tracking', 'SWP391 5.1 — Testing &amp; Defect vs Leakage')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-1-5-doi-mu', t('1.5 — Hat-Switching Rules &amp; Separation of Duties', '1.5 — Luật đổi mũ &amp; tách quyền'))}.</p>
@@ -157,5 +157,5 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Vai trò thật của mũ C5 QA/Tester: phân biệt QA vs QC vs Testing, Defect vs Leakage, hai thảm hoạ kiểm thử lịch sử (Ariane 5 1996 & Therac-25), phễu chất lượng 5 chặng Shift-Left, ma trận test tối thiểu 6 dòng dùng lại được + ví dụ LabFlow, góc hacker 4 phát kiểm bảo mật và áp dụng đa bối cảnh.',
-  content: L14(true) + L14(false),
+  content: untested4(true) + untested4(false),
 };

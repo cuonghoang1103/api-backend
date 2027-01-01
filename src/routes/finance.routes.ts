@@ -230,6 +230,9 @@ router.post('/debts/:id(\\d+)/tat-toan', async (req, res: Response<ApiResponse>,
 router.post('/debts/:id(\\d+)/schedule/:itemId(\\d+)/pay', async (req, res: Response<ApiResponse>, next) => {
   try { ok(res, await debtService.payScheduleItem(uid(req), Number(req.params.id), Number(req.params.itemId), req.body)); } catch (e) { next(e); }
 });
+router.patch('/debts/:id(\\d+)/schedule/:itemId(\\d+)/pay', async (req, res: Response<ApiResponse>, next) => {
+  try { ok(res, await debtService.suaKhoanTra(uid(req), Number(req.params.id), Number(req.params.itemId), req.body)); } catch (e) { next(e); }
+});
 router.post('/debts/:id(\\d+)/schedule/:itemId(\\d+)/unpay', async (req, res: Response<ApiResponse>, next) => {
   try { ok(res, await debtService.unpayScheduleItem(uid(req), Number(req.params.id), Number(req.params.itemId))); } catch (e) { next(e); }
 });

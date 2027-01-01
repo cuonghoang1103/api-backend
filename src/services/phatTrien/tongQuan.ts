@@ -1,0 +1,118 @@
+import type { GrowthDay, GrowthProfile } from '@prisma/client';
+import { prisma } from '../../config/database.js';
+import { todayIso } from '../../utils/dashboard.js';
+import { homNayGop } from '../hocTap/viecCaNhan.js';
+import { apnsSanSang } from '../push/apns.js';
+import { cauHoi } from './cauHoi.js';
+import { goiY } from './goiY.js';
+import { dongBo } from './hoc.js';
+import { CAC_CHANG } from './luat.js';
+import { cacBan, chup } from './nhanVat.js';
+import { viecTon } from './viecCu.js';
+import { cachNgay, dauNgay, doiNgay, haiKy, ngayDiaPhuong } from './ngay.js';
+import { khoaHoSo, suKien, type Tx } from './soDiem.js';
+import { kemViec, locHomNay, sinhViecLap, viec } from './viec.js';
+
+export async function hoSo(tx: Tx, p: GrowthProfile) {
+  const { userId, companion, avatarName, dreamText, dreamOutfit, outfit, timezone, remindersOn, remindFrom, remindTo, snoozedUntil, pushOn, financeVisible } = p;
+  const pushCoThe = !!await tx.deviceToken.findFirst({ where: { userId, platform: 'ios' }, select: { id: true } }) && apnsSanSang();
+  return { companion, avatarName, dreamText, dreamOutfit, outfit, timezone, remindersOn, remindFrom, remindTo, snoozedUntil, pushOn, financeVisible, pushCoThe };
+}
+
+export function ngayNay(ngay: string, d: GrowthDay | null) {
+  return { energy: d?.energy ?? null, cauHoi: cauHoi(ngay, d?.questionId), answer: d?.answer ?? null,
+    learned: d?.learned ?? null, closedAt: d?.closedAt ?? null };
+}
+
+export async function sapToi(userId: number, ngay: string, tz: string, soNgay: number, now: Date) {
+  const den = doiNgay(ngay, soNgay), truoc = dauNgay(doiNgay(den, 1), tz);
+  const [tasks, moc, thi, hoc, gop] = await Promise.all([
+    prisma.dashboardTask.findMany({ where: { userId, archivedAt: null, done: false, dueAt: { lt: truoc } },
+      select: { id: true, title: true, dueAt: true, linkUrl: true } }),
+    prisma.growthMilestone.findMany({ where: { userId, dueDate: { lte: den }, doneAt: null, goal: { userId, status: 'ACTIVE' } } }),
+    prisma.lichThi.findMany({ where: { userId, ngay: { gte: new Date(ngay), lte: new Date(den) } } }),
+    prisma.nhiemVuHoc.findMany({ where: { userId, trangThai: { in: ['CHUA_LAM', 'DANG_LAM', 'CHUA_DAT'] }, hanChot: { lt: truoc } },
+      select: { id: true, tieuDe: true, hanChot: true } }),
+    homNayGop(userId, now),
+  ]);
+  function han(loai: 'VIEC' | 'COT_MOC' | 'THI' | 'HOC_TAP', id: number, title: string, d: string, href: string | null) {
+    return { loai, id, title, ngay: d, con: cachNgay(ngay, d), href };
+  }
+  return [
+    ...tasks.map(t => han('VIEC', t.id, t.title, ngayDiaPhuong(t.dueAt!, tz), t.linkUrl)),
+    ...moc.map(m => han('COT_MOC', m.id, m.title, m.dueDate!, '/dashboard')),
+    ...thi.map(t => han('THI', t.id, t.monHoc + ' · ' + t.loai, todayIso(t.ngay), '/hoc-tap')),
+    ...hoc.map(h => han('HOC_TAP', h.id, h.tieuDe, ngayDiaPhuong(h.hanChot, tz), '/hoc-tap')),
+    ...gop.caNhan.filter(v => !v.xong).map(v => han('HOC_TAP', v.id, v.tieuDe,
+      v.gioBatDau ? ngayDiaPhuong(v.gioBatDau, tz) : v.ngay, '/work/hoc-tap')),
+  ].filter(h => h.con <= soNgay).sort((a, b) => a.con - b.con || a.id - b.id);
+}
+
+export async function homNay(userId: number, tz?: string, now = new Date()) {
+  const data = await prisma.$transaction(async tx => {
+    // tz chỉ dùng lúc tạo. Đổi hồ sơ đã có phải qua PUT /ho-so.
+    const p = await khoaHoSo(tx, userId, tz);
+    const ngay = ngayDiaPhuong(now, p.timezone);
+    await sinhViecLap(userId, ngay, tx);
+    await dongBo(tx, p, now);
+    const ds = await tx.dashboardTask.findMany({ where: locHomNay(userId, ngay, p.timezone), include: kemViec(userId),
+      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
+    const { ngay: d, nhanVat, goc, vangMat, lanDau } = await chup(tx, p, now, ds.length);
+    const { viecCu, ganHan } = await viecTon(tx, userId, ngay, p.timezone, now);
+    const userId_localDate = { userId, localDate: ngay };
+    const sk = await tx.growthEvent.findMany({ where: { ...userId_localDate, revokedAt: null }, orderBy: { id: 'desc' } });
+    const deXuat = goiY([...ds, ...ganHan], d.energy, now, p.timezone).map(x => ({ viec: viec(x.viec), lyDo: x.lyDo }));
+    return { ngay, phienBan: ngay.replaceAll('-', '.'), hoSo: await hoSo(tx, p), muc: goc.muc, nhanVat, cacChang: CAC_CHANG, viecCu,
+      vong: { xong: ds.filter(t => t.done).length, tong: ds.length }, viecTiep: deXuat[0] ?? null, goiY: deXuat,
+      viec: ds.map(viec), daLam: sk.map(suKien), ngayNay: ngayNay(ngay, d), lanDau, vangMat,
+      loiNhan: { ma: nhanVat.trangThai === 'VUA_VE' ? 'CHAO_LAI' : deXuat.length ? 'BAT_DAU' : 'NGHI_NGOI', bien: { vangMat } } };
+  }, { timeout: 15000 });
+  const [sapHan, no] = await Promise.all([
+    sapToi(userId, data.ngay, data.hoSo.timezone, 3, now),
+    prisma.debtScheduleItem.aggregate({ where: { userId, isPaid: false, debt: { userId, status: { not: 'PAID_OFF' } },
+      dueDate: { lte: new Date(doiNgay(data.ngay, 3)) } }, _min: { dueDate: true }, _count: true }),
+  ]);
+  const tien = no._min.dueDate ? { soKhoan: no._count, ganNhat: todayIso(no._min.dueDate) } : null;
+  return { ...data, sapHan, tien };
+}
+
+export async function lich(userId: number, thang: string) {
+  const where = { userId, localDate: { startsWith: thang + '-' } };
+  const [ds, sk] = await Promise.all([
+    prisma.growthDay.findMany({ where }),
+    prisma.growthEvent.groupBy({ by: ['localDate'], where: { ...where, revokedAt: null }, _count: true, _sum: { xp: true } }),
+  ]);
+  const dem = new Map(sk.map(x => [x.localDate, { soLuong: x._count, xp: x._sum.xp ?? 0 }]));
+  for (const d of ds) {
+    const n = Number(!!d.answer) + Number(!!d.learned);
+    if (!n && !d.closedAt && !d.energy) continue;
+    const tong = dem.get(d.localDate) ?? { soLuong: 0, xp: 0 };
+    dem.set(d.localDate, { ...tong, soLuong: tong.soLuong + n });
+  }
+  return [...dem].sort(([a], [b]) => a.localeCompare(b)).map(([ngay, x]) => ({ ngay, ...x }));
+}
+
+export async function phienBan(userId: number, ngay: string) {
+  const userId_localDate = { userId, localDate: ngay };
+  const [d, ds] = await Promise.all([
+    prisma.growthDay.findUnique({ where: { userId_localDate } }),
+    prisma.growthEvent.findMany({ where: { ...userId_localDate, revokedAt: null }, orderBy: { id: 'asc' } }),
+  ]);
+  const nhom = (...loai: string[]) => ds.filter(x => loai.includes(x.sourceType)).map(suKien);
+  return { ngay, phienBan: ngay.replaceAll('-', '.'), moi: nhom('TASK', 'MILESTONE'), totHon: nhom('LANGUAGE', 'LESSON', 'STUDY'),
+    daSua: nhom('NOTE'), ghiLai: { ...ngayNay(ngay, d), tapTrung: nhom('FOCUS') } };
+}
+
+export async function soSanh(tx: Tx, p: GrowthProfile, ngay: string, now: Date) {
+  const { userId } = p;
+  const ky = haiKy(ngay);
+  const ds = await tx.growthEvent.findMany({ where: { userId, revokedAt: null,
+    localDate: { gte: ky.truoc.tu, lte: ngay }, sourceType: { in: ['TASK', 'LESSON', 'LANGUAGE', 'STUDY'] } },
+    select: { localDate: true, category: true } });
+  const chiSo = ['DISCIPLINE', 'SCHOOL', 'LANGUAGE', 'WORK', 'HEALTH', 'MONEY'].map(ma => {
+    const dem = ds.filter(x => ma === 'DISCIPLINE' || ma === x.category);
+    const nay = dem.filter(x => x.localDate >= ky.nay.tu).length;
+    return { ma, nay, truoc: dem.length - nay };
+  });
+  return { ...ky, chiSo, cacBan: await cacBan(tx, p, ngay, now), cachTinh: 'Đếm việc, bài học và buổi luyện đã hoàn thành trong từng kỳ 30 ngày. Kỷ luật tính tất cả, các mục khác tính theo loại.' };
+}

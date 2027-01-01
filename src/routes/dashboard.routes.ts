@@ -1,3 +1,5 @@
+import { hoanTatViec, sinhViecLap } from '../services/phatTrien/viec.js';
+import { expCanCu } from '../services/phatTrien/luat.js';
 import { Router, type Response, type Request } from 'express';
 import { prisma } from '../config/database.js';
 import { authenticate } from '../middleware/auth.js';
@@ -5,7 +7,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import type { ApiResponse } from '../types/index.js';
 import { isAiAvailable, llmComplete } from '../services/interview/llm/index.js';
 import {
-  ghiUyTin, khiTichXong, layUyTin, ngayVN, quetQuaHan,
+  ghiUyTin, layUyTin, ngayVN, quetQuaHan,
 } from '../services/dashboard/chamCong.js';
 import {
   bacUyTin, mocHetGio, mucTru, TRUOC_HET_GIO_PHUT, UY_TIN_DAU,
@@ -45,58 +47,6 @@ type TimelineSlot = { hour: number; activity?: { type: ActivityType; label: stri
 // row + active tasks + today's celebration. The frontend calls
 // this once on mount, then patches locally. We DO NOT 404 on
 // missing rows — a brand-new user just gets an empty snapshot.
-/**
- * SINH BẢN MỚI CHO VIỆC LẶP.
- *
- * Việc có `repeat` mà mốc `date` đã thuộc về kỳ TRƯỚC ⇒ chép sang kỳ hiện tại
- * (giữ tên, ghi chú, ưu tiên, EXP, nhịp lặp) rồi TẮT `repeat` ở bản cũ. Tắt là
- * điều bắt buộc: không tắt thì lần đọc sau nó lại sinh thêm một bản nữa, và
- * người dùng mở app buổi sáng thấy mười bản giống hệt nhau.
- *
- * ⚠️ Mốc kỳ hiện tại lấy từ THAM SỐ `homNay` của client, không tự tính bằng
- * UTC. Máy chủ ở UTC còn người dùng ở UTC+7: tự tính thì từ 00:00 tới 07:00 giờ
- * Việt Nam, "hôm nay" của máy chủ vẫn là hôm qua, nên việc hằng ngày không sinh
- * bản mới cho tới quá 7 giờ sáng.
- */
-async function sinhViecLap(userId: number, homNayClient: string): Promise<void> {
-  const cho = await prisma.dashboardTask.findMany({
-    where: { userId, archivedAt: null, repeat: { not: 'none' } },
-    // Trần: người bỏ app ba tháng rồi quay lại không nên phải chờ một vòng sinh
-    // hàng trăm bản. Số còn lại sinh ở lần mở sau.
-    take: 50,
-  });
-  if (cho.length === 0) return;
-
-  const moc = new Date(`${homNayClient}T00:00:00Z`);
-  if (Number.isNaN(moc.getTime())) return;
-
-  for (const v of cho) {
-    const kyNay = scopeDate(v.scope as TaskScope, moc);
-    if (v.date >= kyNay) continue; // vẫn trong kỳ hiện tại, chưa tới lúc sinh
-
-    /* Đã có bản của kỳ này chưa? Hai tab cùng mở, hoặc hai lần đọc trùng nhịp,
-       đều gọi hàm này — không kiểm thì mỗi lần là một bản trùng. */
-    const daCo = await prisma.dashboardTask.findFirst({
-      where: { userId, scope: v.scope, date: kyNay, title: v.title, archivedAt: null },
-      select: { id: true },
-    });
-    if (!daCo) {
-      await prisma.dashboardTask.create({
-        data: {
-          userId, scope: v.scope, date: kyNay, title: v.title,
-          exp: v.exp, activityType: v.activityType,
-          note: v.note, priority: v.priority, repeat: v.repeat,
-          sortOrder: v.sortOrder,
-          /* KHÔNG chép `dueAt`/`remindAt`: chúng là mốc TUYỆT ĐỐI của kỳ cũ.
-             Chép sang thì bản mới sinh ra đã quá hạn từ hôm qua, và lời nhắc
-             kêu ngay lập tức. */
-        },
-      });
-    }
-    await prisma.dashboardTask.update({ where: { id: v.id }, data: { repeat: 'none' } });
-  }
-}
-
 router.get('/', async (req: Request, res: Response<ApiResponse>, next) => {
   try {
     const userId = req.userId!;
@@ -500,8 +450,6 @@ router.patch('/tasks/:id', async (req: Request, res: Response<ApiResponse>, next
     }
     if (body.done !== undefined) {
       if (typeof body.done !== 'boolean') throw new AppError('done phai la boolean', 400);
-      data.done = body.done;
-      data.completedAt = body.done ? new Date() : null;
     }
     if (body.exp !== undefined) {
       if (typeof body.exp !== 'number' || body.exp < 0 || body.exp > 1000) {
@@ -551,46 +499,11 @@ router.patch('/tasks/:id', async (req: Request, res: Response<ApiResponse>, next
        bao giờ cảnh báo nữa vì hệ thống vẫn nhớ "đã báo rồi". */
     if (batDau !== undefined || han !== undefined) data.canhBaoLuc = null;
 
-    if (Object.keys(data).length === 0) {
+    if (Object.keys(data).length === 0 && body.done === undefined) {
       throw new AppError('Khong co truong hop le de cap nhat', 400);
     }
-
-    /* Ảnh chụp TRƯỚC khi sửa. Cần nó để chấm uy tín: sau `update` thì
-       `truotLuc`/`daTruUyTin` vẫn còn, nhưng mốc hết giờ có thể vừa bị
-       chính lời gọi này dời đi — và khi đó "xong đúng hạn hay trễ" sẽ
-       được chấm theo hạn MỚI, tức là ai cũng đúng hạn nếu biết dời hạn
-       trong cùng một request. */
-    const truoc = await prisma.dashboardTask.findFirst({
-      where: { id: taskId, userId },
-      select: {
-        id: true, title: true, done: true, doKho: true, priority: true,
-        dueAt: true, batDauAt: true, phutLam: true,
-        truotLuc: true, daTruUyTin: true,
-      },
-    });
-    if (!truoc) throw new AppError('Task khong ton tai hoac khong thuoc ve ban', 404);
-
-    // updateMany returns the count, not the row. We use it
-    // because it lets us put userId in the WHERE — that way
-    // a hostile client can't PATCH someone else's task.
-    const result = await prisma.dashboardTask.updateMany({
-      where: { id: taskId, userId },
-      data,
-    });
-    if (result.count === 0) {
-      throw new AppError('Task khong ton tai hoac khong thuoc ve ban', 404);
-    }
-
-    /* Chỉ chấm khi CHUYỂN từ chưa xong → xong. Không có chốt `!truoc.done`
-       thì mỗi lần PATCH một việc đã xong (đổi tên, đổi ghi chú) lại cộng
-       điểm thêm một lần. */
-    let uyTin: Awaited<ReturnType<typeof khiTichXong>> | null = null;
-    if (body.done === true && !truoc.done) {
-      uyTin = await khiTichXong(userId, truoc);
-    }
-
-    const task = await prisma.dashboardTask.findUnique({ where: { id: taskId } });
-    if (!task) throw new AppError('Task khong ton tai', 404);
+    const { task, uyTin } = await prisma.$transaction(tx =>
+      hoanTatViec(tx, userId, taskId, body.done, data));
 
     res.json({ success: true, data: { ...serializeTask(task), uyTin } });
   } catch (error) { next(error); }
@@ -729,7 +642,7 @@ router.post('/tasks/:id/hoan', async (req: Request, res: Response<ApiResponse>, 
 
     const cu = await prisma.dashboardTask.findFirst({
       where: { id: taskId, userId },
-      select: { id: true, truotLuc: true, daTruUyTin: true, title: true, soLanHoan: true },
+      select: { id: true, truotLuc: true, daTruUyTin: true, title: true, date: true, soLanHoan: true },
     });
     if (!cu) throw new AppError('Task khong ton tai hoac khong thuoc ve ban', 404);
 
@@ -753,6 +666,7 @@ router.post('/tasks/:id/hoan', async (req: Request, res: Response<ApiResponse>, 
         canhBaoLuc: null,
         remindedAt: null,
         soLanHoan: cu.soLanHoan + 1,
+        postponedCount: ngayMoi > cu.date ? { increment: 1 } : undefined,
       },
     });
     res.json({ success: true, data: { ...serializeTask(moi), hoanLai } });
@@ -1111,15 +1025,14 @@ router.post('/celebrate', async (req: Request, res: Response<ApiResponse>, next)
     // inflate its own level by sending a hand-crafted level=99
     // on the next /state call — the level you see here came
     // from the server's own counter.
-    const EXP_PER_LEVEL_BASE = 200;
     let exp = state.exp;
     let level = state.level;
-    let needed = EXP_PER_LEVEL_BASE + (level - 1) * 50;
+    let needed = expCanCu(level);
     let safety = 0;
     while (exp >= needed && safety < 1000) {
       exp -= needed;
       level += 1;
-      needed = EXP_PER_LEVEL_BASE + (level - 1) * 50;
+      needed = expCanCu(level);
       safety += 1;
     }
     if (level !== state.level || exp !== state.exp) {

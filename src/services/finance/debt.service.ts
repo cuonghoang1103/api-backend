@@ -8,7 +8,9 @@
  * Every query scoped by `userId`.
  */
 import { prisma } from '../../config/database.js';
-import { Prisma } from '@prisma/client';
+import { z } from 'zod';
+import { isValidIsoDate } from '../../utils/dashboard.js';
+import { Prisma, type DebtPayment, type DebtScheduleItem } from '@prisma/client';
 import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
 import { D, round2, sum, isPositive, clampZero } from './money.js';
 import { assertId, assertOneOf, toDateOnly, monthWindow, todayUtc, ngayVN } from './helpers.js';
@@ -157,18 +159,19 @@ export async function createDebt(userId: number, data: Record<string, unknown>) 
  */
 export async function updateDebt(userId: number, id: number, data: Record<string, unknown>) {
   assertId(id, 'debtId');
-  const existing = await prisma.debt.findFirst({ where: { id, userId }, include: { schedule: true, payments: true } });
-  if (!existing) throw new NotFoundError('Không tìm thấy khoản nợ');
-
-  const termFields = ['principal', 'interestType', 'interestRate', 'rateUnit', 'startDate', 'termMonths', 'paymentDay', 'currency'];
-  const changingTerms = termFields.some((f) => data[f] !== undefined);
-  const hasPaid = existing.schedule.some((s) => s.isPaid) || existing.payments.length > 0;
-
-  if (changingTerms && hasPaid) {
-    throw new BadRequestError('Không thể đổi điều khoản khi đã có kỳ thanh toán — hãy tạo khoản nợ mới');
-  }
-
   return prisma.$transaction(async (tx) => {
+    await khoaNo(tx, userId, id);
+    const existing = await tx.debt.findFirst({ where: { id, userId }, include: { schedule: true, payments: true } });
+    if (!existing) throw new NotFoundError('Không tìm thấy khoản nợ');
+
+    const termFields = ['principal', 'interestType', 'interestRate', 'rateUnit', 'startDate', 'termMonths', 'paymentDay', 'currency'];
+    const changingTerms = termFields.some((f) => data[f] !== undefined);
+    const hasPaid = existing.schedule.some((s) => s.isPaid) || existing.payments.length > 0;
+
+    if (changingTerms && hasPaid) {
+      throw new BadRequestError('Không thể đổi điều khoản khi đã có kỳ thanh toán — hãy tạo khoản nợ mới');
+    }
+
     const patch: Prisma.DebtUpdateInput = {};
     if (data.lenderName !== undefined) { const n = String(data.lenderName).trim(); if (!n) throw new BadRequestError('Tên bên cho vay không được để trống'); patch.lenderName = n; }
     if (data.lenderType !== undefined) patch.lenderType = assertOneOf(data.lenderType, LENDER_TYPES, 'Loại bên cho vay');
@@ -213,9 +216,12 @@ export async function updateDebt(userId: number, id: number, data: Record<string
 
 export async function deleteDebt(userId: number, id: number) {
   assertId(id, 'debtId');
-  const res = await prisma.debt.deleteMany({ where: { id, userId } });
-  if (res.count === 0) throw new NotFoundError('Không tìm thấy khoản nợ');
-  return { id }; // schedule + payments cascade via FK
+  return prisma.$transaction(async tx => {
+    await khoaNo(tx, userId, id);
+    // Tiền đã trả là tiền thật đã đi: xoá khoản nợ KHÔNG cộng lại vào ví. Muốn hoàn thì bỏ trả từng kỳ trước khi xoá.
+    await tx.debt.delete({ where: { id, userId } });
+    return { id };
+  });
 }
 
 // ─── Read (with computed remaining / interest wording) ───────
@@ -311,11 +317,57 @@ async function soTienTruVi(tx: Prisma.TransactionClient, userId: number, walletI
   if (!vi) throw new NotFoundError('Không tìm thấy ví');
   const noTe = debtCurrency || 'VND';
   if (vi.currency === noTe) return { soTien: amount, ghiChu: '' };
-  const fx = await getCurrentFxRate(userId);
+  const fx = await getCurrentFxRate(userId, tx);
   if (!fx) throw new BadRequestError('Ví và khoản nợ khác loại tiền — hãy đặt tỷ giá ở mục Tỷ giá trước.');
   const rate = D(fx.vndPerUsd);
   const soTien = noTe === 'USD' ? round2(amount.times(rate)) : vndToUsd(amount, rate);
   return { soTien, ghiChu: `trừ ví ${soTien.toString()} ${vi.currency} theo tỷ giá ${rate.toString()} ₫/$` };
+}
+
+// Khoá cả khoản nợ, vì hai kỳ khác nhau cùng quyết định trạng thái tất toán.
+async function khoaNo(tx: Prisma.TransactionClient, userId: number, id: number) {
+  const rows = await tx.$queryRaw<{ id: number }[]>`SELECT id FROM finance_debts WHERE id = ${id} AND user_id = ${userId} FOR UPDATE`;
+  if (!rows.length) throw new NotFoundError('Không tìm thấy khoản nợ');
+}
+
+function luuLich(ds: DebtScheduleItem[]) {
+  return ds.map(k => ({ installmentNo: k.installmentNo, dueDate: k.dueDate.toISOString(),
+    principalPart: k.principalPart.toString(), interestPart: k.interestPart.toString(), amountDue: k.amountDue.toString() }));
+}
+const lichCu = z.array(z.object({ installmentNo: z.number().int(), dueDate: z.string().datetime(),
+  principalPart: z.string(), interestPart: z.string(), amountDue: z.string() })).min(1);
+
+async function hoanVi(tx: Prisma.TransactionClient, p: DebtPayment, currency: string) {
+  if (!p.walletId) return;
+  let so = p.walletAmount;
+  if (!so) {
+    const vi = await tx.wallet.findFirst({ where: { userId: p.userId, id: p.walletId } });
+    if (!vi) throw new NotFoundError('Không tìm thấy ví');
+    // Bản cũ chỉ lưu dấu quy đổi ở cuối ghi chú.
+    const dau = p.note?.match(/trừ ví ([0-9.]+) (USD|VND) theo tỷ giá [0-9.]+ ₫\/\$$/);
+    if (currency === vi.currency) so = p.amount;
+    else if (dau && dau[2] === vi.currency) so = D(dau[1]);
+    else throw new BadRequestError('Thiếu số tiền gốc đã trừ khỏi ví');
+  }
+  await applyWalletDelta(tx, p.userId, p.walletId, so);
+}
+
+function tienTra(v: unknown, goc: Prisma.Decimal) {
+  const so = z.union([z.number().finite(), z.string().regex(/^\d+(?:\.\d+)?$/)]).safeParse(v);
+  if (!so.success) throw new BadRequestError('Số tiền không hợp lệ');
+  const amount = round2(so.data);
+  if (!isPositive(amount) || amount.lt(goc)) throw new BadRequestError('Số tiền phải đủ trả phần gốc của kỳ');
+  return amount;
+}
+
+async function docLaiNo(tx: Prisma.TransactionClient, userId: number, id: number) {
+  const d = await tx.debt.findFirstOrThrow({ where: { id, userId }, include: {
+    schedule: { where: { userId }, orderBy: { installmentNo: 'asc' } }, payments: { where: { userId }, orderBy: { date: 'desc' } },
+  } });
+  const con = d.schedule.filter(k => !k.isPaid);
+  const status = !con.length ? 'PAID_OFF' : con.some(k => k.dueDate < todayUtc()) ? 'OVERDUE' : 'ACTIVE';
+  if (status !== d.status) await tx.debt.update({ where: { id, userId }, data: { status } });
+  return decorate({ ...d, status }, { kemLich: true });
 }
 
 export async function payScheduleItem(
@@ -327,68 +379,70 @@ export async function payScheduleItem(
   assertId(debtId, 'debtId');
   assertId(itemId, 'scheduleItemId');
 
-  return prisma.$transaction(async (tx) => {
-    const debt = await tx.debt.findFirst({ where: { id: debtId, userId }, include: { schedule: true } });
-    if (!debt) throw new NotFoundError('Không tìm thấy khoản nợ');
-    const item = debt.schedule.find((s) => s.id === itemId);
+  return ghiKhoanTra(userId, debtId, itemId, input, false);
+}
+
+export async function suaKhoanTra(userId: number, debtId: number, itemId: number, input: Parameters<typeof payScheduleItem>[3]) {
+  assertId(debtId, 'debtId');
+  assertId(itemId, 'scheduleItemId');
+  return ghiKhoanTra(userId, debtId, itemId, input, true);
+}
+
+async function ghiKhoanTra(userId: number, debtId: number, itemId: number, input: Parameters<typeof payScheduleItem>[3], sua: boolean) {
+  return prisma.$transaction(async tx => {
+    await khoaNo(tx, userId, debtId);
+    const item = await tx.debtScheduleItem.findFirst({ where: { id: itemId, debtId, userId }, include: { debt: true } });
     if (!item) throw new NotFoundError('Không tìm thấy kỳ thanh toán');
-    if (item.isPaid) throw new BadRequestError('Kỳ này đã được thanh toán');
-
-    const amount = input.actualAmount !== undefined ? round2(D(input.actualAmount)) : D(item.amountDue);
+    if (item.isPaid !== sua) throw new BadRequestError(sua ? 'Kỳ này chưa thanh toán' : 'Kỳ này đã được thanh toán');
+    const cu = item.paymentId ? await tx.debtPayment.findFirst({ where: { id: item.paymentId, userId, debtId } }) : null;
+    if (sua && !cu) throw new NotFoundError('Không tìm thấy khoản trả');
+    const amount = input.actualAmount === undefined ? cu?.amount ?? item.amountDue : tienTra(input.actualAmount, item.principalPart);
     if (!isPositive(amount)) throw new BadRequestError('Số tiền thanh toán phải lớn hơn 0');
-    const date = input.date ? toDateOnly(input.date) : todayUtc();
-
-    // optional wallet deduction (verifies ownership inside applyWalletDelta)
-    let walletId: number | null = null;
-    let ghiChuQuyDoi = '';
-    if (input.walletId) {
-      assertId(input.walletId, 'walletId');
-      const tru = await soTienTruVi(tx, userId, input.walletId, debt.currency, amount);
-      await applyWalletDelta(tx, userId, input.walletId, tru.soTien.negated());
-      walletId = input.walletId;
-      ghiChuQuyDoi = tru.ghiChu;
+    if (input.date !== undefined && !isValidIsoDate(input.date)) throw new BadRequestError('Ngày không hợp lệ');
+    const date = input.date ? toDateOnly(input.date) : cu?.date ?? todayUtc();
+    const walletId = input.walletId === undefined ? cu?.walletId ?? null : input.walletId;
+    let walletAmount = cu?.walletAmount ?? null;
+    let note = input.note === undefined ? cu?.note ?? null : input.note?.toString().slice(0, 900) || null;
+    if (!cu || cu.walletId !== walletId || !amount.eq(cu.amount)) {
+      if (cu) await hoanVi(tx, cu, item.debt.currency);
+      walletAmount = null;
+      if (walletId !== null) {
+        assertId(walletId, 'walletId');
+        const tru = await soTienTruVi(tx, userId, walletId, item.debt.currency, amount);
+        await applyWalletDelta(tx, userId, walletId, tru.soTien.negated());
+        walletAmount = tru.soTien;
+        if (tru.ghiChu) note = [note, tru.ghiChu].filter(Boolean).join(' · ');
+      }
     }
-
-    const payment = await tx.debtPayment.create({
-      data: { userId, debtId, walletId, amount, date, note: [input.note?.toString().slice(0, 900), ghiChuQuyDoi].filter(Boolean).join(' · ') || null },
-    });
-    await tx.debtScheduleItem.update({
-      where: { id: itemId },
-      data: { isPaid: true, paidAt: new Date(), paymentId: payment.id },
-    });
-
-    // recompute: PAID_OFF when every installment is settled
-    const remainingUnpaid = debt.schedule.filter((s) => s.id !== itemId && !s.isPaid).length;
-    const newStatus = remainingUnpaid === 0 ? 'PAID_OFF' : (debt.status === 'OVERDUE' ? 'ACTIVE' : debt.status);
-    await tx.debt.update({ where: { id: debtId }, data: { status: newStatus } });
-
-    return tx.debt.findUnique({
-      where: { id: debtId },
-      include: { schedule: { orderBy: { installmentNo: 'asc' } }, payments: { orderBy: { date: 'desc' } } },
-    }).then((d) => decorate(d as DebtRow, { kemLich: true }));
+    const data = { walletId, walletAmount, amount, date, note };
+    const payment = cu ? await tx.debtPayment.update({ where: { id: cu.id, userId, debtId }, data })
+      : await tx.debtPayment.create({ data: { userId, debtId, ...data, scheduleBackup: luuLich([item]) } });
+    await tx.debtScheduleItem.update({ where: { id: itemId, userId, debtId }, data: {
+      isPaid: true, paidAt: date, paymentId: payment.id, amountDue: amount,
+      interestPart: clampZero(amount.minus(item.principalPart)),
+    } });
+    return docLaiNo(tx, userId, debtId);
   });
 }
 
-/** Un-tick a schedule item (revert an accidental payment). */
 export async function unpayScheduleItem(userId: number, debtId: number, itemId: number) {
   assertId(debtId, 'debtId');
   assertId(itemId, 'scheduleItemId');
-  return prisma.$transaction(async (tx) => {
-    const item = await tx.debtScheduleItem.findFirst({ where: { id: itemId, debtId, userId } });
+  return prisma.$transaction(async tx => {
+    await khoaNo(tx, userId, debtId);
+    const where = { id: itemId, debtId, userId };
+    const item = await tx.debtScheduleItem.findFirst({ where, include: { debt: true } });
     if (!item) throw new NotFoundError('Không tìm thấy kỳ thanh toán');
     if (!item.isPaid) throw new BadRequestError('Kỳ này chưa thanh toán');
-    if (item.paymentId) {
-      const payment = await tx.debtPayment.findFirst({ where: { id: item.paymentId, userId } });
-      if (payment?.walletId) {
-        const debtRow = await tx.debt.findFirst({ where: { id: debtId, userId }, select: { currency: true } });
-        const hoan = await soTienTruVi(tx, userId, payment.walletId, debtRow?.currency ?? 'VND', D(payment.amount));
-        await applyWalletDelta(tx, userId, payment.walletId, hoan.soTien); // refund wallet
-      }
-      if (payment) await tx.debtPayment.delete({ where: { id: payment.id } });
+    const p = item.paymentId ? await tx.debtPayment.findFirst({ where: { id: item.paymentId, userId, debtId } }) : null;
+    if (p) {
+      await hoanVi(tx, p, item.debt.currency);
+      await tx.debtPayment.delete({ where: { id: p.id, userId, debtId } });
     }
-    await tx.debtScheduleItem.update({ where: { id: itemId }, data: { isPaid: false, paidAt: null, paymentId: null } });
-    await tx.debt.update({ where: { id: debtId }, data: { status: 'ACTIVE' } });
-    return tx.debt.findUnique({ where: { id: debtId }, include: { schedule: { orderBy: { installmentNo: 'asc' } }, payments: { orderBy: { date: 'desc' } } } }).then((d) => decorate(d as DebtRow, { kemLich: true }));
+    const [dau, ...khac] = p?.scheduleBackup ? lichCu.parse(p.scheduleBackup) : [];
+    await tx.debtScheduleItem.update({ where, data: { ...dau, isPaid: false, paidAt: null, paymentId: null } });
+    if (khac.length) await tx.debtScheduleItem.createMany({ data: khac.map(k => ({ ...k, userId, debtId })) });
+    return docLaiNo(tx, userId, debtId);
   });
 }
 
@@ -420,8 +474,10 @@ export async function ghiTatToan(
   input: { ngay?: string; walletId?: number | null; actualAmount?: number | string; note?: string },
 ) {
   assertId(id, 'debtId');
-  const d = input.ngay && /^\d{4}-\d{2}-\d{2}$/.test(input.ngay) ? input.ngay : ngayVN();
+  if (input.ngay && !isValidIsoDate(input.ngay)) throw new BadRequestError('Ngày không hợp lệ');
+  const d = input.ngay || ngayVN();
   return prisma.$transaction(async (tx) => {
+    await khoaNo(tx, userId, id);
     const debt = await tx.debt.findFirst({ where: { id, userId }, include: { schedule: true, payments: true } });
     if (!debt) throw new NotFoundError('Không tìm thấy khoản nợ');
     const vao = noVaoTu(debt);
@@ -434,24 +490,26 @@ export async function ghiTatToan(
     if (kq.soKyBoQua === 0) throw new BadRequestError('Không còn kỳ nào để tất toán');
 
     const conLai = debt.schedule.filter((k) => !k.isPaid).sort((a, b) => a.installmentNo - b.installmentNo);
-    const amount = input.actualAmount !== undefined && input.actualAmount !== '' ? round2(D(input.actualAmount)) : kq.chiPhiTatToan;
+    const amount = input.actualAmount !== undefined && input.actualAmount !== '' ? tienTra(input.actualAmount, kq.gocTatToan) : kq.chiPhiTatToan;
     if (!isPositive(amount)) throw new BadRequestError('Số tiền tất toán phải lớn hơn 0');
     // Lãi ghi nhận = số thực trả − gốc (trả dư = phí/lãi thật bên cho vay thu).
     const lai = round2(Prisma.Decimal.max(new Prisma.Decimal(0), amount.minus(kq.gocTatToan)));
     const date = toDateOnly(d);
 
     let walletId: number | null = null;
+    let walletAmount = null;
     let ghiChuQuyDoi = '';
-    if (input.walletId) {
+    if (input.walletId != null) {
       assertId(input.walletId, 'walletId');
       const tru = await soTienTruVi(tx, userId, input.walletId, debt.currency, amount);
       await applyWalletDelta(tx, userId, input.walletId, tru.soTien.negated());
       walletId = input.walletId;
+      walletAmount = tru.soTien;
       ghiChuQuyDoi = tru.ghiChu;
     }
     const payment = await tx.debtPayment.create({
       data: {
-        userId, debtId: id, walletId, amount, date,
+        userId, debtId: id, walletId, walletAmount, amount, date, scheduleBackup: luuLich(conLai),
         note: [`Tất toán sớm (bỏ ${kq.soKyBoQua} kỳ)`, input.note?.toString().slice(0, 800), ghiChuQuyDoi].filter(Boolean).join(' · '),
       },
     });
@@ -460,12 +518,10 @@ export async function ghiTatToan(
       data: {
         userId, debtId: id, installmentNo: conLai[0].installmentNo, dueDate: date,
         amountDue: amount, principalPart: kq.gocTatToan, interestPart: lai,
-        isPaid: true, paidAt: new Date(), paymentId: payment.id,
+        isPaid: true, paidAt: date, paymentId: payment.id,
       },
     });
-    await tx.debt.update({ where: { id }, data: { status: 'PAID_OFF' } });
-    const full = await tx.debt.findUnique({ where: { id }, include: { schedule: { orderBy: { installmentNo: 'asc' } }, payments: { orderBy: { date: 'desc' } } } });
-    return decorate(full as DebtRow, { kemLich: true });
+    return docLaiNo(tx, userId, id);
   });
 }
 

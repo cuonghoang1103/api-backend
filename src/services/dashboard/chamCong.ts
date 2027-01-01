@@ -19,6 +19,7 @@
  * đó được chấm đúng một lượt, đúng kết quả.
  */
 
+import type { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 
 import {
@@ -49,10 +50,11 @@ export async function ghiUyTin(
   lyDo: string,
   taskId?: number | null,
   bayGio: Date = new Date(),
+  giaoDich?: Prisma.TransactionClient,
 ): Promise<{ diem: number; thuc: number }> {
   const homNay = ngayVN(bayGio);
 
-  return prisma.$transaction(async (tx) => {
+  const ghi = async (tx: Prisma.TransactionClient) => {
     const st = await tx.dashboardState.upsert({
       where: { userId },
       create: { userId, uyTin: UY_TIN_DAU },
@@ -89,7 +91,8 @@ export async function ghiUyTin(
       data: { userId, delta: thuc, diemSau: diem, loai, lyDo: lyDo.slice(0, 300), taskId: taskId ?? null },
     });
     return { diem, thuc };
-  });
+  };
+  return giaoDich ? ghi(giaoDich) : prisma.$transaction(ghi);
 }
 
 export interface KetQuaQuet {
@@ -170,6 +173,7 @@ export async function khiTichXong(
     truotLuc: Date | null; daTruUyTin: number | null;
   },
   bayGio: Date = new Date(),
+  giaoDich?: Prisma.TransactionClient,
 ): Promise<KetQuaTich> {
   if (t.truotLuc) {
     const daTru = t.daTruUyTin ?? mucTru(t.doKho, t.priority);
@@ -178,7 +182,7 @@ export async function khiTichXong(
        đó hoàn lại sẽ ra một con số không khớp với dòng sổ đã ghi. */
     const hoan = Math.floor(daTru / 2);
     if (hoan <= 0) return { delta: 0, diem: null, loai: null, cau: 'Đã xong (muộn) — không hoàn lại điểm vì mức trừ quá nhỏ.' };
-    const kq = await ghiUyTin(userId, hoan, 'hoan-tac', `Làm nốt việc đã trượt: ${t.title}`, t.id, bayGio);
+    const kq = await ghiUyTin(userId, hoan, 'hoan-tac', `Làm nốt việc đã trượt: ${t.title}`, t.id, bayGio, giaoDich);
     return { delta: kq.thuc, diem: kq.diem, loai: 'hoan-tac', cau: `Làm nốt việc đã trượt — hoàn lại +${kq.thuc} uy tín.` };
   }
 
@@ -186,12 +190,12 @@ export async function khiTichXong(
   if (moc && moc.getTime() < bayGio.getTime()) {
     const tru = mucTruTre(t.doKho, t.priority);
     if (tru <= 0) return { delta: 0, diem: null, loai: null, cau: 'Xong muộn — việc nhẹ nên không trừ điểm.' };
-    const kq = await ghiUyTin(userId, -tru, 'tre', `Xong muộn: ${t.title}`, t.id, bayGio);
+    const kq = await ghiUyTin(userId, -tru, 'tre', `Xong muộn: ${t.title}`, t.id, bayGio, giaoDich);
     return { delta: kq.thuc, diem: kq.diem, loai: 'tre', cau: `Xong muộn — trừ ${tru} uy tín (trượt hẳn sẽ trừ ${mucTru(t.doKho, t.priority)}).` };
   }
 
   const cong = mucCong(t.doKho, t.priority);
-  const kq = await ghiUyTin(userId, cong, 'xong', `Xong đúng hạn: ${t.title}`, t.id, bayGio);
+  const kq = await ghiUyTin(userId, cong, 'xong', `Xong đúng hạn: ${t.title}`, t.id, bayGio, giaoDich);
   if (kq.thuc === 0) return { delta: 0, diem: kq.diem, loai: null, cau: 'Xong đúng hạn — hôm nay đã chạm trần cộng điểm.' };
   return { delta: kq.thuc, diem: kq.diem, loai: 'xong', cau: `Xong đúng hạn +${kq.thuc} uy tín.` };
 }

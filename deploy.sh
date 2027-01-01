@@ -1132,6 +1132,7 @@ for route in \
     announcements \
     forum/topics \
     my-language \
+    phat-trien/hom-nay \
     finance/wallets \
     interview/tracks \
     pro/status \

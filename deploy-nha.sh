@@ -989,7 +989,7 @@ DS_ROUTE=$(git show "${SHA}:deploy.sh" 2>/dev/null | awk "$BOC_ROUTE" | tr '\n' 
 SO_ROUTE=$(echo "$DS_ROUTE" | wc -w | tr -d ' ')
 if [ "${SO_ROUTE:-0}" -lt 10 ]; then
     warn "Không đọc được danh sách route từ deploy.sh (chỉ thấy ${SO_ROUTE}) — dùng danh sách rút gọn."
-    DS_ROUTE="gifs forum/topics profile social/posts feed/posts notes notes-databases music/tracks courses cv/profile maker-lab/projects doc-tools/presets"
+    DS_ROUTE="phat-trien/hom-nay gifs forum/topics profile social/posts feed/posts notes notes-databases music/tracks courses cv/profile maker-lab/projects doc-tools/presets"
     SO_ROUTE=$(echo "$DS_ROUTE" | wc -w | tr -d ' ')
 fi
 info "  ${SO_ROUTE} route"

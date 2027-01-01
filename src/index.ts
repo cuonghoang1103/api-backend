@@ -124,6 +124,7 @@ const systemRoutes = (await import(path.join(__dirname, 'routes', 'system.routes
 const socialRoutes = (await import(path.join(__dirname, 'routes', 'social.routes.js'))).default;
 const notificationRoutes = (await import(path.join(__dirname, 'routes', 'notifications.routes.js'))).default;
 const githubRoutes = (await import(path.join(__dirname, 'routes', 'github.routes.js'))).default;
+const phatTrienRoutes = (await import(path.join(__dirname, 'routes', 'phatTrien.routes.js'))).default;
 const dashboardRoutes = (await import(path.join(__dirname, 'routes', 'dashboard.routes.js'))).default;
 // CT Work — quản lý dự án kiểu Jira (docs/work-hub-plan.md).
 const workRoutes = (await import(path.join(__dirname, 'routes', 'work.routes.js'))).default;
@@ -678,6 +679,7 @@ app.use('/api/v1/devices', deviceRoutes);
 app.use('/api/v1/feed', socialRoutes);
 app.use('/api/v1/repos', githubRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
+app.use('/api/v1/phat-trien', phatTrienRoutes);
 // Trần tệp của CT Work cho frontend (công khai — form công khai cũng cần; không có gì bí mật).
 app.get('/api/v1/work/limits', (_req, res) => { res.setHeader('Cache-Control', 'public, max-age=300'); res.json({ success: true, data: workPublicLimits() }); });
 app.use('/api/v1/work', workRoutes);

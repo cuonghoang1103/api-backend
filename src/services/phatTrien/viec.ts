@@ -1,0 +1,163 @@
+import type { DashboardTask, GrowthProfile, Prisma } from '@prisma/client';
+import { prisma } from '../../config/database.js';
+import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
+import { scopeDate, type TaskScope } from '../../utils/dashboard.js';
+import { khiTichXong } from '../dashboard/chamCong.js';
+import { dauNgay, doiNgay, ngayDiaPhuong } from './ngay.js';
+import { chup } from './nhanVat.js';
+import { khoaViec } from './luat.js';
+import { docMuc, ghiSo, khoaHoSo, suKien, type Tx } from './soDiem.js';
+
+export const kemViec = (userId: number) => ({
+  goal: { select: { title: true, categoryName: true, category: true, language: true, skill: true } },
+  con: { where: { userId, archivedAt: null }, orderBy: { id: 'asc' as const }, select: { id: true, title: true, done: true } },
+});
+type DayDu = Prisma.DashboardTaskGetPayload<{ include: ReturnType<typeof kemViec> }>;
+
+export function viec(t: DayDu) {
+  const { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, growthNoteId: noteId,
+    linkUrl, linkLabel, estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt } = t;
+  return { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, noteId, linkUrl, linkLabel,
+    estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt,
+    category: t.category ?? t.goal?.category ?? null, categoryName: t.goal?.categoryName ?? null,
+    language: t.language ?? t.goal?.language ?? null, skill: t.skill ?? t.goal?.skill ?? null, goalTitle: t.goal?.title ?? null };
+}
+
+export async function layViec(tx: Tx, userId: number, id: number) {
+  const t = await tx.dashboardTask.findFirst({ where: { id, userId, archivedAt: null }, include: kemViec(userId) });
+  if (!t) throw new NotFoundError('Không tìm thấy việc');
+  return t;
+}
+
+// Hai danh sách dùng chung ranh giới tuần (thứ hai) và tháng.
+function trongKy(ngay: string): Prisma.DashboardTaskWhereInput[] {
+  const moc = new Date(ngay);
+  const tuan = scopeDate('week', moc);
+  return [
+    { scope: 'week', date: { gte: tuan, lt: doiNgay(tuan, 7) } },
+    { scope: 'month', date: { startsWith: ngay.slice(0, 7) + '-' } },
+  ];
+}
+
+const conDangLam = (userId: number) => ({ con: { some: { userId, archivedAt: null, focusStartedAt: { not: null } } } });
+
+export function locHomNay(userId: number, ngay: string, timezone: string): Prisma.DashboardTaskWhereInput {
+  return { userId, archivedAt: null, parentId: null, OR: [
+    { date: ngay }, ...trongKy(ngay), { focusStartedAt: { not: null } }, conDangLam(userId),
+    { done: true, completedAt: { gte: dauNgay(ngay, timezone), lt: dauNgay(doiNgay(ngay, 1), timezone) } },
+  ] };
+}
+
+export function locCu(userId: number, ngay: string): Prisma.DashboardTaskWhereInput {
+  return { userId, archivedAt: null, parentId: null, done: false, date: { lt: ngay }, focusStartedAt: null,
+    NOT: [...trongKy(ngay), conDangLam(userId)] };
+}
+
+export async function vong(tx: Tx, p: GrowthProfile, ngay: string) {
+  const ds = await tx.dashboardTask.groupBy({ by: ['done'], where: locHomNay(p.userId, ngay, p.timezone), _count: true });
+  return { xong: ds.find(v => v.done)?._count ?? 0, tong: ds.reduce((s, v) => s + v._count, 0) };
+}
+
+// Chuyển quyền lặp từ bản cũ sang bản mới trong cùng giao dịch.
+// Hai tab cùng thấy bản cũ nhưng chỉ một tab tắt được repeat.
+export async function sinhViecLap(userId: number, homNayClient: string, client?: Tx) {
+  const sinh = async (tx: Tx) => {
+    const moc = new Date(homNayClient);
+    const cho = await tx.dashboardTask.findMany({
+      where: { userId, archivedAt: null, repeat: { not: 'none' }, date: { lt: homNayClient } },
+      orderBy: { id: 'asc' },
+    });
+    for (const v of cho) {
+      const scopeLap = v.scope === 'today'
+        ? v.repeat === 'weekly' ? 'week' : v.repeat === 'monthly' ? 'month' : 'today'
+        : v.scope as TaskScope;
+      const kyNay = scopeDate(scopeLap, moc);
+      if (v.date >= kyNay) continue;
+      const doi = await tx.dashboardTask.updateMany({
+        where: { userId, id: v.id, repeat: v.repeat, date: v.date, archivedAt: null }, data: { repeat: 'none' },
+      });
+      if (!doi.count) continue;
+      const { scope, title, exp, activityType, note, priority, repeat, sortOrder, doKho, phutLam, goalId,
+        milestoneId, growthNoteId, category, language, skill, linkUrl, linkLabel, activityKey, estimateMinutes } = v;
+      const date = scope === 'today' ? homNayClient : kyNay;
+      const daCo = await tx.dashboardTask.findFirst({
+        where: { userId, scope, date, title, goalId, milestoneId, growthNoteId, archivedAt: null },
+        select: { id: true },
+      });
+      if (daCo) continue;
+      await tx.dashboardTask.create({ data: { userId, scope, date, title, exp, activityType,
+        note, priority, repeat, sortOrder, doKho, phutLam, goalId, milestoneId, growthNoteId, category,
+        language, skill, linkUrl, linkLabel, activityKey, estimateMinutes } });
+    }
+  };
+  return client ? sinh(client) : prisma.$transaction(sinh);
+}
+
+export async function dungTapTrung(tx: Tx, p: GrowthProfile, t: DashboardTask, now: Date, phut?: number) {
+  if (!t.focusStartedAt) return;
+  const minutes = Math.max(0, Math.min(phut ?? Infinity, Math.floor((+now - +t.focusStartedAt) / 60000)));
+  const { userId, id } = t;
+  await tx.dashboardTask.update({ where: { userId, id }, data: { focusStartedAt: null, focusMinutes: { increment: minutes } } });
+  if (minutes) await ghiSo(tx, p, [{
+    sourceType: 'FOCUS', sourceKey: 'focus:' + id + ':' + t.focusStartedAt.getTime(), taskId: id,
+    title: t.title, minutes, localDate: ngayDiaPhuong(now, p.timezone), category: t.category,
+  }]);
+}
+
+export async function hoanTatViec(tx: Tx, userId: number, id: number, xong: boolean | undefined,
+  sua: Prisma.DashboardTaskUncheckedUpdateInput = {}, now = new Date()) {
+  const p = await khoaHoSo(tx, userId);
+  const localDate = ngayDiaPhuong(now, p.timezone);
+  const truoc = await layViec(tx, userId, id);
+  const where = { id, userId, archivedAt: null };
+  if (Object.keys(sua).length) await tx.dashboardTask.update({ where, data: {
+    ...sua, postponedCount: typeof sua.date === 'string' && sua.date > truoc.date ? { increment: 1 } : undefined,
+  } });
+  const mucCu = await docMuc(tx, p);
+  const doi = xong === undefined ? false : (await tx.dashboardTask.updateMany({
+    where: { ...where, done: !xong }, data: { done: xong, completedAt: xong ? now : null },
+  })).count > 0;
+  let uyTin = null;
+  if (doi && xong) {
+    await dungTapTrung(tx, p, truoc, now);
+    uyTin = await khiTichXong(userId, truoc, now, tx);
+  }
+  const task = await layViec(tx, userId, id);
+  const v = viec(task);
+  const sourceKey = khoaViec(id, task.activityKey, localDate);
+  let event = null;
+  if (doi && xong) {
+    const sourceType = sourceKey.startsWith('lang:') ? 'LANGUAGE' : sourceKey.startsWith('lesson:') ? 'LESSON'
+      : sourceKey.startsWith('study:') ? 'STUDY' : 'TASK';
+    [event] = await ghiSo(tx, p, [{ sourceKey, sourceType, title: v.title, taskId: id, goalId: v.goalId,
+      noteId: v.noteId, category: v.category ?? (sourceType === 'LANGUAGE' ? 'LANGUAGE' : sourceType === 'TASK' ? null : 'SCHOOL'),
+      language: v.language, skill: v.skill, link: v.linkUrl, localDate, createdAt: now }]);
+  } else if (doi) {
+    await tx.growthEvent.updateMany({ where: { userId, taskId: id, sourceType: { not: 'FOCUS' }, revokedAt: null },
+      data: { revokedAt: now } });
+  } else if (xong) {
+    event = await tx.growthEvent.findFirst({ where: { userId, revokedAt: null, sourceType: { not: 'FOCUS' },
+      OR: [{ taskId: id }, { sourceKey }] } });
+  }
+  const vongNgay = await vong(tx, p, localDate);
+  const muc = doi ? (await chup(tx, p, now, vongNgay.tong)).goc.muc : mucCu;
+  return { task, uyTin, viec: v, muc, vong: vongNgay, suKien: event ? suKien(event) : null, lenMuc: muc.level > mucCu.level };
+}
+
+export async function kiemLienKet(tx: Tx, userId: number, data: {
+  goalId?: number | null; milestoneId?: number | null; noteId?: number | null;
+}, cu?: DashboardTask) {
+  let goalId = data.goalId === undefined ? cu?.goalId : data.goalId;
+  const milestoneId = data.milestoneId !== undefined ? data.milestoneId :
+    goalId !== cu?.goalId ? null : cu?.milestoneId;
+  if (milestoneId) {
+    const m = await tx.growthMilestone.findFirst({ where: { id: milestoneId, userId } });
+    if (!m) throw new NotFoundError('Không tìm thấy cột mốc');
+    if (goalId !== m.goalId && data.goalId !== undefined) throw new BadRequestError('Cột mốc không thuộc mục tiêu');
+    goalId = m.goalId;
+  }
+  if (goalId && !await tx.growthGoal.findFirst({ where: { id: goalId, userId } })) throw new NotFoundError('Không tìm thấy mục tiêu');
+  if (data.noteId && !await tx.growthNote.findFirst({ where: { id: data.noteId, userId, kind: 'IMPROVE', status: 'ACTIVE' } }))
+    throw new NotFoundError('Không tìm thấy điểm cần sửa');
+  return { goalId, milestoneId, growthNoteId: data.noteId };
+}

@@ -540,7 +540,7 @@ export function startCronJobs(): void {
   // ─── Dashboard archive (daily @ 04:00 Vietnam / 21:00 UTC) ───
   // Two-phase retention to keep user data "forever" without
   // bloating the DB:
-  //   1. Hard-archive any active tasks whose date is more than
+  //   1. Archive only completed tasks whose date is more than
   //      DASHBOARD_ARCHIVE_DAYS ago (default 30). The user can
   //      still see them in /export for another 6 months.
   //   2. Hard-delete any archived tasks more than
@@ -555,7 +555,8 @@ export function startCronJobs(): void {
       const archiveDate = archiveCutoff.toISOString().slice(0, 10);
 
       const archived = await prisma.dashboardTask.updateMany({
-        where: { archivedAt: null, date: { lt: archiveDate } },
+        // Giữ bản đang mang nhịp lặp và việc còn dùng để tính tiến độ mục tiêu.
+        where: { archivedAt: null, done: true, repeat: 'none', goalId: null, date: { lt: archiveDate } },
         data: { archivedAt: new Date() },
       });
       if (archived.count > 0) {
@@ -568,7 +569,7 @@ export function startCronJobs(): void {
       // keeps the table from growing unbounded with stale done rows.
       // Active (unfinished) tasks are never touched here.
       const expiredCompleted = await prisma.dashboardTask.deleteMany({
-        where: { done: true, completedAt: { lt: completedExpiryCutoff() } },
+        where: { done: true, archiveBatch: null, repeat: 'none', goalId: null, completedAt: { lt: completedExpiryCutoff() } },
       });
       if (expiredCompleted.count > 0) {
         logger.info('cron purged expired completed dashboard tasks', {

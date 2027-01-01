@@ -33,7 +33,7 @@ function walk(dir, out = []) {
 }
 
 const files = [
-  ...readdirSync(path.join(root, 'src/routes')).filter((n) => /^(work|forum)\.(.+\.)?db\.test\.ts$/.test(n)).map((n) => `src/routes/${n}`),
+  ...readdirSync(path.join(root, 'src/routes')).filter((n) => /^(work|forum|phatTrien)\.(.+\.)?db\.test\.ts$/.test(n)).map((n) => `src/routes/${n}`),
   ...walk(path.join(root, 'src/services/work')),
 ].sort().filter((f) => !filters.length || filters.some((w) => f.includes(w)));
 

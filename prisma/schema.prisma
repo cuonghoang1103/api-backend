@@ -263,6 +263,13 @@ model User {
   // keeps a localStorage mirror for offline-first behavior.
   dashboardState        DashboardState?
   dashboardTasks        DashboardTask[]
+  growthProfile         GrowthProfile?
+  growthGoals           GrowthGoal[]
+  growthMilestones      GrowthMilestone[]
+  growthNotes           GrowthNote[]
+  growthEvents          GrowthEvent[]
+  growthDays            GrowthDay[]
+  growthLetters         GrowthLetter[]
   dashboardCelebrations DashboardCelebration[]
   dashboardUyTinLog     DashboardUyTinLog[]
 
@@ -4310,6 +4317,24 @@ model DashboardTask {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  goalId          Int?             @map("goal_id")
+  milestoneId     Int?             @map("milestone_id")
+  growthNoteId    Int?             @map("growth_note_id")
+  category        String?          @db.VarChar(20)
+  language        String?          @db.VarChar(2)
+  skill           String?          @db.VarChar(12)
+  linkUrl         String?          @map("link_url") @db.VarChar(300)
+  linkLabel       String?          @map("link_label") @db.VarChar(120)
+  activityKey     String?          @map("activity_key") @db.VarChar(120)
+  estimateMinutes Int?             @map("estimate_minutes")
+  postponedCount  Int              @default(0) @map("postponed_count")
+  archiveBatch    String?          @map("archive_batch") @db.Uuid
+  focusStartedAt  DateTime?        @map("focus_started_at") @db.Timestamptz(3)
+  focusMinutes    Int              @default(0) @map("focus_minutes")
+  goal            GrowthGoal?      @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  milestone       GrowthMilestone? @relation(fields: [milestoneId], references: [id], onDelete: SetNull)
+  growthNote      GrowthNote?      @relation(fields: [growthNoteId], references: [id], onDelete: SetNull)
+
   // Đối ứng của DashboardUyTinLog.task — thiếu nó `prisma generate` hỏng.
   uyTinLog DashboardUyTinLog[]
 
@@ -7269,14 +7294,17 @@ model DebtScheduleItem {
 }
 
 model DebtPayment {
-  id        Int      @id @default(autoincrement())
-  userId    Int      @map("user_id")
-  debtId    Int      @map("debt_id")
-  walletId  Int?     @map("wallet_id") // which wallet the payment came from
-  amount    Decimal  @db.Decimal(18, 2)
-  date      DateTime @db.Date
-  note      String?  @db.Text
-  createdAt DateTime @default(now()) @map("created_at")
+  // Hoàn đúng số đã trừ dù tỷ giá đổi, phục hồi lịch khi bỏ tất toán.
+  walletAmount   Decimal? @map("wallet_amount") @db.Decimal(18, 2)
+  scheduleBackup Json?    @map("schedule_backup") @db.JsonB
+  id             Int      @id @default(autoincrement())
+  userId         Int      @map("user_id")
+  debtId         Int      @map("debt_id")
+  walletId       Int?     @map("wallet_id") // which wallet the payment came from
+  amount         Decimal  @db.Decimal(18, 2)
+  date           DateTime @db.Date
+  note           String?  @db.Text
+  createdAt      DateTime @default(now()) @map("created_at")
 
   debt Debt @relation("DebtToPayment", fields: [debtId], references: [id], onDelete: Cascade)
 
@@ -19308,4 +19336,143 @@ model ForumReport {
   @@index([topicId], name: "idx_forum_report_topic")
   @@index([replyId], name: "idx_forum_report_reply")
   @@map("forum_reports")
+}
+
+model GrowthProfile {
+  avatarName     String?   @map("avatar_name") @db.VarChar(40)
+  dreamText      String?   @map("dream_text") @db.VarChar(200)
+  dreamOutfit    String?   @map("dream_outfit") @db.VarChar(24)
+  outfit         String?   @db.VarChar(24)
+  userId         Int       @id @map("user_id")
+  companion      String    @default("cuongmini") @db.VarChar(20)
+  timezone       String    @default("Asia/Ho_Chi_Minh") @db.VarChar(64)
+  openingXp      Int       @default(0) @map("opening_xp")
+  highestLevel   Int       @default(1) @map("highest_level")
+  remindersOn    Boolean   @default(true) @map("reminders_on")
+  remindFrom     String    @default("07:00") @map("remind_from") @db.VarChar(5)
+  remindTo       String    @default("22:00") @map("remind_to") @db.VarChar(5)
+  snoozedUntil   DateTime? @map("snoozed_until") @db.Timestamptz(3)
+  pushOn         Boolean   @default(false) @map("push_on")
+  financeVisible Boolean   @default(false) @map("finance_visible")
+  room           Json      @default("{}") @db.JsonB
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("growth_profiles")
+}
+
+model GrowthGoal {
+  id           Int               @id @default(autoincrement())
+  userId       Int               @map("user_id")
+  title        String            @db.VarChar(200)
+  why          String?           @db.Text
+  category     String            @db.VarChar(20)
+  categoryName String?           @map("category_name") @db.VarChar(60)
+  horizon      String            @db.VarChar(10)
+  language     String?           @db.VarChar(2)
+  skill        String?           @db.VarChar(12)
+  status       String            @default("ACTIVE") @db.VarChar(10)
+  targetDate   String?           @map("target_date") @db.VarChar(10)
+  sortOrder    Int               @default(0) @map("sort_order")
+  doneAt       DateTime?         @map("done_at") @db.Timestamptz(3)
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  milestones   GrowthMilestone[]
+  tasks        DashboardTask[]
+
+  @@index([userId])
+  @@map("growth_goals")
+}
+
+model GrowthMilestone {
+  id        Int             @id @default(autoincrement())
+  userId    Int             @map("user_id")
+  goalId    Int             @map("goal_id")
+  title     String          @db.VarChar(200)
+  dueDate   String?         @map("due_date") @db.VarChar(10)
+  doneAt    DateTime?       @map("done_at") @db.Timestamptz(3)
+  sortOrder Int             @default(0) @map("sort_order")
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal      GrowthGoal      @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  tasks     DashboardTask[]
+
+  @@index([userId, goalId])
+  @@map("growth_milestones")
+}
+
+model GrowthNote {
+  id          Int             @id @default(autoincrement())
+  userId      Int             @map("user_id")
+  kind        String          @db.VarChar(10)
+  text        String          @db.VarChar(300)
+  smallAction String?         @map("small_action") @db.VarChar(200)
+  status      String          @default("ACTIVE") @db.VarChar(10)
+  resolvedAt  DateTime?       @map("resolved_at") @db.Timestamptz(3)
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks       DashboardTask[]
+
+  @@index([userId])
+  @@map("growth_notes")
+}
+
+// Các id nguồn là ảnh chụp để sổ còn nguyên sau khi dọn việc cũ.
+model GrowthEvent {
+  id         Int       @id @default(autoincrement())
+  userId     Int       @map("user_id")
+  sourceKey  String    @map("source_key") @db.VarChar(120)
+  sourceType String    @map("source_type") @db.VarChar(16)
+  title      String    @db.VarChar(300)
+  xp         Int
+  localDate  String    @map("local_date") @db.VarChar(10)
+  category   String?   @db.VarChar(20)
+  language   String?   @db.VarChar(2)
+  skill      String?   @db.VarChar(12)
+  goalId     Int?      @map("goal_id")
+  taskId     Int?      @map("task_id")
+  noteId     Int?      @map("note_id")
+  minutes    Int?
+  link       String?   @db.VarChar(300)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sourceKey])
+  @@index([userId, localDate])
+  @@map("growth_events")
+}
+
+model GrowthDay {
+  levelAt      Int?      @map("level_at")
+  outfitAt     String?   @map("outfit_at") @db.VarChar(24)
+  // Giữ cả tên, thân, bố trí, số liệu phòng và ước mơ đúng ngày ấy.
+  snapshot     Json?     @db.JsonB
+  userId       Int       @map("user_id")
+  localDate    String    @map("local_date") @db.VarChar(10)
+  energy       Int?
+  questionId   Int?      @map("question_id")
+  answer       String?   @db.Text
+  learned      String?   @db.Text
+  plannedCount Int       @default(0) @map("planned_count")
+  closedAt     DateTime? @map("closed_at") @db.Timestamptz(3)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, localDate])
+  @@map("growth_days")
+}
+
+model GrowthLetter {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  body      String    @db.Text
+  openOn    String?   @map("open_on") @db.VarChar(10)
+  openLevel Int?      @map("open_level")
+  openedAt  DateTime? @map("opened_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, openedAt])
+  @@map("growth_letters")
 }

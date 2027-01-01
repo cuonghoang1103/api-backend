@@ -15,13 +15,14 @@ import { runDue } from './recurring.service.js';
 import { sweepOverdue } from './debt.service.js';
 import { getCurrentFxRate, toVnd } from './fx.service.js';
 
-export async function getDashboard(userId: number, month?: string) {
-  // lazy maintenance — safe & idempotent
-  await runDue(userId).catch(() => undefined);
-  await sweepOverdue(userId).catch(() => undefined);
+export async function getDashboard(userId: number, month?: string, opts: { readOnly?: boolean; today?: Date } = {}) {
+  if (!opts.readOnly) {
+    await runDue(userId).catch(() => undefined);
+    await sweepOverdue(userId).catch(() => undefined);
+  }
 
   const { start, end, year, month: mNum } = monthWindow(month);
-  const today = todayUtc();
+  const today = opts.today ?? todayUtc();
   const in14 = addDaysUtc(today, 14);
 
   const [fxRow, wallets, incomeByCur, expenseByCur, budgetCats, debts, upcomingItems, cashflowRows, savingsAccounts, assetInvestments, debtPaymentsMonth] =
@@ -33,14 +34,14 @@ export async function getDashboard(userId: number, month?: string) {
       prisma.expenseCategory.findMany({ where: { userId, monthlyBudget: { not: null } }, select: { id: true, name: true, icon: true, color: true, monthlyBudget: true } }),
       prisma.debt.findMany({ where: { userId }, include: { schedule: true } }),
       prisma.debtScheduleItem.findMany({
-        where: { userId, isPaid: false, dueDate: { lte: in14 } },
+        where: { userId, isPaid: false, debt: { userId, status: { not: 'PAID_OFF' } }, dueDate: { lte: in14 } },
         include: { debt: { select: { id: true, lenderName: true, lenderType: true, currency: true } } },
         orderBy: { dueDate: 'asc' },
       }),
       prisma.expense.findMany({ where: { userId, date: { gte: start, lt: end } }, select: { amount: true, date: true, currency: true } }),
       prisma.savingsAccount.findMany({ where: { userId, status: { not: 'WITHDRAWN' } }, select: { amount: true, currency: true } }),
       prisma.investment.findMany({ where: { userId, type: 'ASSET', status: { not: 'SOLD' } }, select: { amount: true, currentValue: true, currency: true } }),
-      prisma.debtPayment.findMany({ where: { userId, date: { gte: start, lt: end } }, select: { amount: true, debtId: true } }),
+      prisma.debtPayment.findMany({ where: { userId, date: { gte: start, lt: end } }, select: { amount: true, debtId: true, walletAmount: true, walletId: true, date: true } }),
     ]);
 
   // Every aggregate below is expressed in VND: USD amounts convert through
@@ -86,14 +87,13 @@ export async function getDashboard(userId: number, month?: string) {
   const netWorth = round2(totalBalance.plus(totalSavings).plus(totalAssetValue).minus(totalRemainingDebt));
 
   // income vs expense per DAY for the month (chart-ready)
-  const dayMap = new Map<string, { income: Prisma.Decimal; expense: Prisma.Decimal }>();
+  const dayMap = new Map<string, { income: Prisma.Decimal; expense: Prisma.Decimal; debtPaid: Prisma.Decimal }>();
   const incomeRows = await prisma.incomeEntry.findMany({ where: { userId, date: { gte: start, lt: end } }, select: { amount: true, date: true, currency: true } });
   for (let d = new Date(start); d < end; d = addDaysUtc(d, 1)) {
-    dayMap.set(d.toISOString().slice(0, 10), { income: new Prisma.Decimal(0), expense: new Prisma.Decimal(0) });
+    dayMap.set(d.toISOString().slice(0, 10), { income: new Prisma.Decimal(0), expense: new Prisma.Decimal(0), debtPaid: new Prisma.Decimal(0) });
   }
   for (const r of incomeRows) { const k = r.date.toISOString().slice(0, 10); const e = dayMap.get(k); if (e) e.income = e.income.plus(conv(r.amount, r.currency)); }
   for (const r of cashflowRows) { const k = r.date.toISOString().slice(0, 10); const e = dayMap.get(k); if (e) e.expense = e.expense.plus(conv(r.amount, r.currency)); }
-  const cashflow = [...dayMap.entries()].map(([date, v]) => ({ date, income: v.income, expense: v.expense }));
 
   // expense donut by category
   const donutAgg = await prisma.expense.groupBy({ by: ['categoryId', 'currency'], where: { userId, date: { gte: start, lt: end } }, _sum: { amount: true } });
@@ -111,7 +111,16 @@ export async function getDashboard(userId: number, month?: string) {
   // Trả nợ KHÔNG nằm trong Expense ⇒ phải trừ riêng (sửa 28/09/2026: trước đây
   // "Để dành tháng này" = thu − chi, báo dư ảo đúng bằng số tiền trả nợ).
   const debtCurrency = new Map(debts.map((d) => [d.id, d.currency]));
-  const debtPaidThisMonth = round2(sum(debtPaymentsMonth.map((p) => conv(p.amount, debtCurrency.get(p.debtId) ?? 'VND'))));
+  const viVnd = new Set(wallets.filter(w => w.currency === 'VND').map(w => w.id));
+  const debtPaidThisMonth = round2(sum(debtPaymentsMonth.map(p => {
+    // Nợ USD đã trả bằng ví VND có số thực trừ, không quy đổi lại theo tỷ giá mới.
+    const amount = p.walletId && viVnd.has(p.walletId) && p.walletAmount
+      ? p.walletAmount : conv(p.amount, debtCurrency.get(p.debtId));
+    const day = dayMap.get(p.date.toISOString().slice(0, 10));
+    if (day) day.debtPaid = day.debtPaid.plus(amount);
+    return amount;
+  })));
+  const cashflow = [...dayMap].map(([date, v]) => ({ date, ...v }));
 
   const spendingVsIncomePct = incomeThisMonth.isZero() ? null : round2(expenseThisMonth.dividedBy(incomeThisMonth).times(100)).toNumber();
 

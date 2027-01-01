@@ -300,7 +300,7 @@ export async function getWalletHistory(
     }),
     prisma.debtPayment.findMany({
       where: { userId, walletId }, orderBy: { date: 'desc' }, take: cap,
-      select: { id: true, amount: true, date: true, note: true },
+      select: { id: true, amount: true, walletAmount: true, date: true, note: true },
     }),
     prisma.walletAdjustment.findMany({
       where: { userId, walletId }, orderBy: { createdAt: 'desc' }, take: cap,
@@ -311,7 +311,7 @@ export async function getWalletHistory(
   const rows: LedgerRow[] = [
     ...incomes.map((r): LedgerRow => ({ kind: 'INCOME', refId: r.id, date: r.date, amount: D(r.amount), label: r.note || r.type })),
     ...expenses.map((r): LedgerRow => ({ kind: 'EXPENSE', refId: r.id, date: r.date, amount: D(r.amount).negated(), label: r.description || 'Chi tiêu' })),
-    ...payments.map((r): LedgerRow => ({ kind: 'DEBT_PAYMENT', refId: r.id, date: r.date, amount: D(r.amount).negated(), label: r.note || 'Trả nợ' })),
+    ...payments.map((r): LedgerRow => ({ kind: 'DEBT_PAYMENT', refId: r.id, date: r.date, amount: D(r.walletAmount ?? r.amount).negated(), label: r.note || 'Trả nợ' })),
     ...adjustments.map((r): LedgerRow => ({ kind: r.kind === 'TRANSFER' ? 'TRANSFER' : 'ADJUSTMENT', refId: r.id, date: r.createdAt, amount: D(r.amount), label: r.reason || (r.kind === 'TRANSFER' ? 'Chuyển ví' : 'Điều chỉnh') })),
   ].sort((a, b) => b.date.getTime() - a.date.getTime());
 

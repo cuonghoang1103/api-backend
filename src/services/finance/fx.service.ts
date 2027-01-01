@@ -20,8 +20,8 @@ const RATE_MIN = 1_000;
 const RATE_MAX = 1_000_000;
 
 /** Newest rate row for the user, or null if they never set one. */
-export async function getCurrentFxRate(userId: number) {
-  return prisma.financeFxRate.findFirst({
+export async function getCurrentFxRate(userId: number, db: Pick<typeof prisma, 'financeFxRate'> = prisma) {
+  return db.financeFxRate.findFirst({
     where: { userId },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
   });

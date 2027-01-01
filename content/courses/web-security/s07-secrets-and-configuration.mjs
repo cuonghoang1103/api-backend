@@ -1545,7 +1545,7 @@ gitleaks exit code: 1
   Line:        1
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
   Author:      Cuong Dev
-  Email:       cuong@labflow.local
+  Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:aws-access-token:1
   Finding:     ghp_9kLm...
@@ -1556,7 +1556,7 @@ gitleaks exit code: 1
   Line:        2
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
   Author:      Cuong Dev
-  Email:       cuong@labflow.local
+  Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:github-pat:2
   Finding:     JWT_SECRET=8fK2mP...
@@ -1567,7 +1567,7 @@ gitleaks exit code: 1
   Line:        3
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
   Author:      Cuong Dev
-  Email:       cuong@labflow.local
+  Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:generic-api-key:3
   INF 1 commits scanned.
@@ -2214,7 +2214,7 @@ gitleaks exit code: 1
   Line:        1
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
   Author:      Cuong Dev
-  Email:       cuong@labflow.local
+  Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:aws-access-token:1
   Finding:     ghp_9kLm...
@@ -2225,7 +2225,7 @@ gitleaks exit code: 1
   Line:        2
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
   Author:      Cuong Dev
-  Email:       cuong@labflow.local
+  Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:github-pat:2
   Finding:     JWT_SECRET=8fK2mP...
@@ -2236,7 +2236,7 @@ gitleaks exit code: 1
   Line:        3
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
   Author:      Cuong Dev
-  Email:       cuong@labflow.local
+  Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:generic-api-key:3
   INF 1 commits scanned.

@@ -1,0 +1,22 @@
+export const title = "Sanitising HTML and Markdown";
+export const pages = [
+  ["cover", "The preview grew a new link", "The editor accepts Markdown. Its preview creates HTML that the earlier check never examined. Move the check to the final output."],
+  ["screen", "A writer previews the B301 room link", "The preview turns a room label into a link.", "Markdown editor · local draft", "Label", "Phong B301", "Destination", "/rooms/B301", "The writer also emphasized SWP391"],
+  ["terminal", "Find the new tags in the preview", "Markdown created both a link and emphasis.", "Local renderer · input and HTML", "In : Mo phong tai [Phong B301](/rooms/B301) cho nhom *SWP391*.\n  Out: <p>Mo phong tai <a href=\"/rooms/B301\">Phong B301</a> cho nhom <em>SWP391</em>.</p>", "href", "The address became href."],
+  ["editor", "The old filter ran one step too soon", "The filter never saw the tags made on the next line.", "Original preview · order of calls", "function brokenPipeline(userMarkdown) {\n  const cleaned = badRegexSanitize(userMarkdown);\n  return naiveMarkdownToHtml(cleaned);\n}", "badRegexSanitize", "The conversion happens after the check."],
+  ["fork", "Decide whether formatting is required", "Plain comments can go straight into a text node.", "Comment policy", "What may readers see?", "Literal text", "Approved formatting"],
+  ["tree", "A pattern cannot see the whole tree", "A browser builds a tree before it displays the words.", "Example · B301 preview", "p · input pattern", "Unreviewed link", "p · parsed HTML", "Checked anchor"],
+  ["records", "Limit attributes as well as tags", "A formatting tag does not need an event handler.", "Preview policy · permitted markup", "Element|Property|Decision", "strong|Text|Keep", "a|Approved href|Keep", "Image|Event handler|Remove"],
+  ["quiz", "When should the HTML policy run?", "The preview must work even before the writer saves a draft.", "At which point are all generated tags available?", "After HTML generation", "Before Markdown parsing only", "Only on save"],
+  ["answer", "Check the HTML after Markdown conversion", "An early text filter misses the new link.", "A", "After HTML generation", "B", "Before Markdown parsing only"],
+  ["patch", "Render first and inspect the resulting HTML", "The cleaner now receives the generated tags.", "Revised preview · order of calls", "export function safeMarkdownPipeline(userMarkdown) {\n  const renderedHtml = renderMarkdown(userMarkdown);\n  return sanitizeHtmlAllowlist(renderedHtml);\n}", "sanitizeHtmlAllowlist", "Read the argument named renderedHtml."],
+  ["delta", "Compare the same nested input twice", "The second result leaves text instead of a script element.", "Output: <p><script>alert(\"pwn\")</script></p>", "Out: <p>ipt&gt;alert(&quot;pwn&quot;)ipt&gt;</p>", "<script>", "&gt;"],
+  ["gate", "Validate the destination after parsing", "Keep the link only when its parsed address is allowed.", "Link", "Allowed URL?", "Keep destination", "Remove destination"],
+  ["response", "What remains of the link named config?", "The local link survives without id or name.", "Cleaned preview · local link", "Out: <p><a href=\"/ok\">OK</a> </p>", "href", "The label OK and destination /ok are still present."],
+  ["timeline", "Recheck changes after cleaning", "A later HTML edit can undo the cleaning step.", "Clean output", "Browser", "Later transformation", "Reparsed tree"],
+  ["compare", "Repeat the order in Java", "CommonMark renders first. The Java sanitizer checks its HTML.", "Clean source only", "Unchecked output", "CommonMark then policy", "Reviewed HTML"],
+  ["records", "Choose a maintained sanitizer", "Use a maintained cleaner for the published preview.", "Editor review · production tools", "Stage|JavaScript|Java", "Render|Markdown|CommonMark", "Clean HTML|DOMPurify|OWASP sanitizer"],
+  ["evidence", "Markdown policy checks", "Six checks preserve valid formatting and remove unsupported elements, attributes and destinations.", "node --test chay/sec-2-3-sanitize/04-test-hoi-quy-sanitize.mjs", 6, "Local regression tests"],
+  ["interview", "Why keep the original Markdown?", "A new policy can require a fresh rendering.", "I can render it again under an updated policy before publishing the new output.", "Once cleaned, HTML stays safe forever."],
+  ["check", "Inspect a preview change", "Review the preview and the saved view under the same policy.", "Local review", "Render the stored source", "Apply the element policy", "Check the final tree"],
+];

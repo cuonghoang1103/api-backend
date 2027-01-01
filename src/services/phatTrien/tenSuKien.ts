@@ -68,7 +68,7 @@ export function tenBuoi({ nn, lessonKey, kind, stage, muc, chuDe }: Buoi) {
   if (ten) return { title: ten, skill };
   // Chỉ hiển thị tên từ danh mục hoặc chủ đề viết bằng lời. Không dùng mã làm tiêu đề dự phòng.
   const a = pickLang(chuDe, 'en'), v = tieuDeVi(chuDe);
-  const ro = [a, v].every(s => /\p{L}/u.test(s) && !/^[\w:.-]*[:_.\d-][\w:.-]*$/.test(s));
+  const ro = [a, v].every(s => /\p{L}/u.test(s) && !(/^[\w:.-]+$/.test(s) && /[:_.\d-]/.test(s)));
   return { skill, title: en + ' ' + anh + (ro ? ': ' + a : '') + '|||' + viet + ' ' + vi + (ro ? ': ' + v : '') };
 }
 

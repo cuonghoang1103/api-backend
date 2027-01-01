@@ -1,4 +1,8 @@
 /** Bài nào có phần "học theo slide" (chỉ thêm khi ảnh slide đã lên R2, thư mục DM5/v1). */
+import G0_1 from './dm5-00-1.mjs';
+import G0_2 from './dm5-00-2.mjs';
+import G0_3 from './dm5-00-3.mjs';
+import G0_4 from './dm5-00-4.mjs';
 import G1_1 from './dm5-01-1.mjs';
 import G1_2 from './dm5-01-2.mjs';
 import G1_3 from './dm5-01-3.mjs';
@@ -36,8 +40,29 @@ import G6_2 from './dm5-06-2.mjs';
 import G6_3 from './dm5-06-3.mjs';
 import G6_4 from './dm5-06-4.mjs';
 import G6_5 from './dm5-06-5.mjs';
+import G7_1 from './dm5-07-1.mjs';
+import G7_2 from './dm5-07-2.mjs';
+import G7_3 from './dm5-07-3.mjs';
+import G7_4 from './dm5-07-4.mjs';
+import G7_5 from './dm5-07-5.mjs';
+import G7_6 from './dm5-07-6.mjs';
+import G8_1 from './dm5-08-1.mjs';
+import G8_2 from './dm5-08-2.mjs';
+import G8_3 from './dm5-08-3.mjs';
+import G8_4 from './dm5-08-4.mjs';
+import G8_5 from './dm5-08-5.mjs';
+import G9_1 from './dm5-09-1.mjs';
+import G9_2 from './dm5-09-2.mjs';
+import G9_3 from './dm5-09-3.mjs';
+import G9_4 from './dm5-09-4.mjs';
+import G9_5 from './dm5-09-5.mjs';
+import G9_6 from './dm5-09-6.mjs';
 
 export const GIANG = {
+  'dm5-0-1-bat-dau-1': G0_1,
+  'dm5-0-2-bat-dau-2': G0_2,
+  'dm5-0-3-ban-do-labflow': G0_3,
+  'dm5-0-4-dung-cong-ty-mot-nguoi': G0_4,
   'dm5-1-1-leader-pm': G1_1,
   'dm5-1-2-ba': G1_2,
   'dm5-1-3-dev-be-fe-mien-doc': G1_3,
@@ -75,4 +100,21 @@ export const GIANG = {
   'dm5-6-3-ci-toi-thieu-dod': G6_3,
   'dm5-6-4-docker-compose-seed-env': G6_4,
   'dm5-6-5-tu-review-code-ai': G6_5,
+  'dm5-7-1-sprint-planning': G7_1,
+  'dm5-7-2-mot-req-qua-5-vai': G7_2,
+  'dm5-7-3-theo-doi-giua-iteration': G7_3,
+  'dm5-7-4-demo-review-giang-vien': G7_4,
+  'dm5-7-5-retro-mot-nguoi': G7_5,
+  'dm5-7-6-dong-iteration-package-rtm': G7_6,
+  'dm5-8-1-uu-tien-luong-loi-rui-ro': G8_1,
+  'dm5-8-2-tich-hop-be-fe-hop-dong-cors': G8_2,
+  'dm5-8-3-change-request-giua-iteration': G8_3,
+  'dm5-8-4-no-ky-thuat-ghi-do-tra': G8_4,
+  'dm5-8-5-nghen-vai-can-tai-wip-cat-pham-vi': G8_5,
+  'dm5-9-1-test-plan-chien-luoc': G9_1,
+  'dm5-9-2-thiet-ke-test-case-uc-ac': G9_2,
+  'dm5-9-3-report-5-1-unit-test': G9_3,
+  'dm5-9-4-report-5-2-5-3-integration-system': G9_4,
+  'dm5-9-5-vong-doi-loi-defect-hoi-quy': G9_5,
+  'dm5-9-6-uat-cong-khach-ct-work': G9_6,
 };

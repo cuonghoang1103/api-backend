@@ -29,6 +29,22 @@ import G7_1 from './sec-07-1.mjs';
 import G7_2 from './sec-07-2.mjs';
 import G7_3 from './sec-07-3.mjs';
 import G7_4 from './sec-07-4.mjs';
+import G8_1 from './sec-08-1.mjs';
+import G8_2 from './sec-08-2.mjs';
+import G8_3 from './sec-08-3.mjs';
+import G8_4 from './sec-08-4.mjs';
+import G9_1 from './sec-09-1.mjs';
+import G9_2 from './sec-09-2.mjs';
+import G9_3 from './sec-09-3.mjs';
+import G9_4 from './sec-09-4.mjs';
+import G10_1 from './sec-10-1.mjs';
+import G10_2 from './sec-10-2.mjs';
+import G10_3 from './sec-10-3.mjs';
+import G10_4 from './sec-10-4.mjs';
+import G11_1 from './sec-11-1.mjs';
+import G11_2 from './sec-11-2.mjs';
+import G11_3 from './sec-11-3.mjs';
+import G11_4 from './sec-11-4.mjs';
 
 export const GIANG = {
   'sec-0-1-phong-thi-nghiem': G0_1,
@@ -61,4 +77,20 @@ export const GIANG = {
   'sec-7-2-git': G7_2,
   'sec-7-3-docker-ci': G7_3,
   'sec-7-4-frontend': G7_4,
+  'sec-8-1-npm-audit': G8_1,
+  'sec-8-2-goi-doc': G8_2,
+  'sec-8-3-dependabot': G8_3,
+  'sec-8-4-it-phu-thuoc': G8_4,
+  'sec-9-1-log': G9_1,
+  'sec-9-2-phat-hien': G9_2,
+  'sec-9-3-ung-pho': G9_3,
+  'sec-9-4-sao-luu': G9_4,
+  'sec-10-1-checklist': G10_1,
+  'sec-10-2-cong-cu': G10_2,
+  'sec-10-3-ra-soat': G10_3,
+  'sec-10-4-phong-van': G10_4,
+  'sec-11-1-tim-lo': G11_1,
+  'sec-11-2-va': G11_2,
+  'sec-11-3-test': G11_3,
+  'sec-11-4-bao-cao': G11_4,
 };

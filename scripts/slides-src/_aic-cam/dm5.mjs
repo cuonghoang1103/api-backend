@@ -159,17 +159,17 @@ function trace([step,heading,caption,...fields]){
       rect(x,495,w-4,153,i===k?M.nenCam:grey)+text(x+w/2,572,i<=k?v:'—',w-16,i===k?orange:ink,46);
   })+left(129,753,caption,1640,blue,44);
 }
-const art={normalized,runlog,branch,sequence,states,erd,split,source,tree,system,trace,booking,relations,ranges,sheet,form,board,chat,edit,checklist,memo,ticket,clock,wire,timeline};
+const art={reportRow,rag,chart,weekly,kanban,paper,gantt,risk,budget,mail,ledger,normalized,runlog,branch,sequence,states,erd,split,source,tree,system,trace,booking,relations,ranges,sheet,form,board,chat,edit,checklist,memo,ticket,clock,wire,timeline};
 const special={guess,interview,practice:a=>list(a,false),recap:a=>list(a,true)};
 export function lesson(key,title,pages){
   const bai=key.slice(5).replace('-','.');
   const deck={key,code:'DM5 '+bai,title,sub:'SWP391 project'};
   const items=pages.map(([kind,t,...args],i)=>{
     if(kind==='cover')return bia(t,args[0],nv('cuongmini/chi',1490,905,630,{lat:true}));
-    const body=special[kind]?special[kind](args):art[kind](args.slice(1))+note(args[0]);
+    const body=kind==='practice'&&worksheets[bai]?worksheet(worksheets[bai],args):special[kind]?special[kind](args):art[kind](args.slice(1))+note(args[0]);
     return trang(t,'<g data-hinh="1">'+body+'</g>',{buoc:Math.ceil(i*5/(pages.length-1))});
   });
-  const meta={khoa:'SWP391 project',duong:'courses/du-an-mot-minh-5-vai',chuong:bai.startsWith('1.')?'Five roles':bai.startsWith('5.')?'Design':bai.startsWith('6.')?'Delivery':'Requirements',bai,
+  const meta={khoa:'SWP391 project',duong:'courses/du-an-mot-minh-5-vai',chuong:bai.startsWith('1.')?'Five roles':bai.startsWith('2.')?'Planning':bai.startsWith('3.')?'Tracking':bai.startsWith('5.')?'Design':bai.startsWith('6.')?'Delivery':'Requirements',bai,
     chang:['book-open','list','clock','users','flag'].map(icon=>[icon])};
   const hide='<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   const slides=lamBo(meta,items).map(s=>({...s,body:hide+s.body
@@ -292,3 +292,121 @@ function normalized(){
     pathLine('M802 543 H854 V637 H922 M854 543 H922',orange)+
     text(960,770,'Both bookings refer to the same user.',1570,blue,44);
 }
+
+// Chương 2–3. Số liệu nằm trong pages để kiểm lại cả phép tính lẫn hình.
+function budget([step,...hours]){
+  const total=hours.reduce((a,b)=>a+Number(b),0),n=+step;
+  let x=186;
+  return left(175,258,'MoSCoW  /  '+total+' hours',1510,blue,49)+
+    each(hours,(v,i)=>{
+      const y=389+i*97,m=n===i+1?orange:blue,w=1548*v/total;
+      const bar=w?rect(x,748,w,47,m===orange?orange:colors[[0,2,3][i]],undefined,2):'';
+      x+=w;
+      return bar+rect(168,y-45,1580,90,n===i+1?M.nenCam:grey)+
+        each([['Must','Should','Could',"Won’t"][i],['Core workflows','Extra operations','Extra reports','Native app'][i],v+' h',+(100*v/total).toFixed(1)+'%'],(s,k)=>left([209,598,1267,1516][k],y,s,[356,612,190,200][k],m,46));
+    });
+}
+function mail([to,subject,...lines]){
+  return rect(147,215,1626,590,white,border)+tag(148,215,1624,92,'To   /   '+to,blue)+
+    left(212,372,subject,1498,blue,49)+rule(201,431,1512)+each(lines,(s,i)=>left(216,491+i*292/lines.length,s,1480,i===lines.length-1?orange:ink,44));
+}
+function ledger([step,name,...items]){
+  const n=Number(step),h=464/items.length;
+  return rect(143,223,1634,576,white,border)+tag(143,223,1634,94,name,blue)+
+    each(items,(item,i)=>{
+      const [key,value]=item.split(':'),y=328+i*h,on=i+1===n;
+      return rect(162,y,1596,h-5,on?M.nenCam:grey)+left(208,y+h/2,key,517,on?orange:blue,44)+
+        (n===0||i<n?left(790,y+h/2,value,932,on?orange:ink,46):rule(794,y+h/2+15,879));
+    });
+}
+
+function gantt([label,...rows]){
+  const col=i=>614+114*i;
+  return left(154,263,label,430,blue,46)+each(Array.from({length:10}),(_,i)=>text(col(i)+57,263,String(i+1),105,blue,44))+
+    each(rows,(s,i)=>{
+      const [name,start,end]=s.split('/'),y=330+i*95;
+      return left(151,y+39,name,452,ink,44)+each(Array.from({length:10}),(_,j)=>rect(col(j),y,110,78,grey))+
+        rect(col(start-1),y,114*(end-start+1)-4,78,colors[i]);
+    });
+}
+function risk([p,i,review]){
+  const labels=['Low','Medium','High'],x=j=>598+j*403;
+  return left(163,263, review?'Impact stays high':'Impact',403,review?orange:blue,46)+text(1195,248,'Likelihood',997,blue,46)+
+    each(labels,(s,j)=>text(x(j)+196,330,s,390,ink,44)+left(169,702-j*133,s,399,blue,45))+
+    each([3,2,1],(a,y)=>each([1,2,3],(b,k)=>{
+      const m=[,green,green,'#895617','#895617',,orange,,,red][a*b],on=+p===b&&+i===a,v=438+y*133;
+      return rect(x(k),v-60,389,120,on?m:white,m)+text(x(k)+194,v,on?b+' × '+a+' = '+(b*a):String(b*a),363,on?white:m,48);
+    }));
+}
+
+function paper([n,doc,section,...rows]){
+  return rect(236,238,1488,569,border)+rect(211,214,1488,570,white,blue,4)+left(278,278,doc,1334,blue,42)+
+    rule(273,321,1356)+left(278,389,section,1366,ink,51)+each(rows,(s,i)=>{
+      const y=489+80*i,k=+n;
+      return (k===i+1?rect(257,y-38,1375,77,M.nenCam):'')+(k===0||k>i?left(278,y,s,1329,k===i+1?orange:ink,44):rule(278,y,1279));
+    });
+}
+
+function kanban([n]){
+  const step=+n;
+  return each(['1_To Do','2_Doing','3_Done','Closed'],(label,i)=>{
+    const x=115+425*i;
+    return rect(x,230,406,557,grey)+tag(x,230,406,92,label,blue)+
+      text(x+203,367,['Ready','In progress','In review','Accepted'][i],382,ink,41);
+  })+each([[18,step>=2?3:2,'Lab details','Check cases'],[22,step===1?0:1,'Booking',step===4?'Blocked':'Slot rule']],([id,col,title,desc],i)=>{
+    const x=136+425*col,m=i===0?(step===2?orange:green):step===4?red:step===3?orange:blue;
+    return rect(x,435,364,308,white,m)+tag(x+19,457,326,73,'LF-'+id,m)+text(x+182,597,title,336,ink,45)+
+      rule(x+19,645,326)+text(x+182,691,desc,337,m,44);
+  });
+}
+
+function weekly([step,...rows]){
+  return left(144,253,'WEEKLY REPORT   /   SEP490 practice   /   Group Gxxx   /   Week 13',1650,blue,45)+
+    each(rows,(s,i)=>{
+      const [heading,summary]=s.split('/'),active=+step===i+1,y=309+i*99;
+      return rect(135,y,1650,92,active?M.nenCam:grey)+tag(143,y+4,605,84,heading,active?orange:blue)+
+        (i<+step?left(786,y+46,summary,972,active?orange:ink,42):rule(800,y+56,904));
+    });
+}
+
+function rag([days]){
+  const d=+days,c=d>2?red:d? '#986000':green,label=d>2?'Red':d?'Amber':'Green';
+  return rect(136,225,1647,565,grey)+left(210,307,'Project health · example',1118,blue,52)+tag(1199,251,517,102,label,c)+
+    each(['Schedule','Scope','Quality','Effort'],(s,i)=>{
+      const y=395+i*95,m=i?green:c;
+      return rect(192,y-5,1535,90,white)+left(226,y+40,s,427,m,46)+
+        left(652,y+40,[d+' days late on critical path','No new requests','Checks passed','Hours on plan'][i],741,ink,43)+tag(1422,y+6,270,68,i?'Green':label,m);
+    });
+}
+function chart([type]){
+  const line=(d,m)=>'<path d="'+d+'" stroke-width="10" stroke-linejoin="round" fill="none" stroke="'+m+'"/>',
+    legend=(a,b)=>left(194,254,a,821,blue,46)+left(1079,254,b,658,orange,46);
+  const axes=line('M228 335 V702 H1683',border)+text(960,768,'Time within the iteration',1499,ink,44);
+  if(type==='flow')return axes+legend('Closed work','Work in progress')+
+    '<path d="M239 683 L820 508 L1650 328 V555 L820 564 Z" fill="#ffdbb2"/>'+
+    line('M239 683 L820 564 L1650 555',blue)+line('M239 683 L820 508 L1650 328',orange)+text(1380,483,'Queue grows',491,ink,44);
+  if(type==='up')return axes+legend('Completed work','Total scope')+line('M240 665 L781 549 L1240 507 L1640 425',blue)+line('M240 410 H994 V330 H1640',orange);
+  return axes+legend('Remaining work','Ideal pace')+line('M240 330 L1640 691',orange)+line('M240 330 L590 412 H1140 L1300 598 L1640 640',blue);
+}
+
+function reportRow([section,columns,values]){
+  const widths=[202,507,298,312,355],v=values.split('/');
+  let x=122;
+  return left(144,273,'Weekly report   /   '+section,1610,blue,48)+
+    each(columns.split('/'),(label,i)=>{
+      const w=widths[i]-5,px=x,m=i===3?orange:blue;
+      x+=widths[i];
+      return rect(px,361,w,123,m)+text(px+w/2,422,label,w-26,white,44)+
+        rect(px,491,w,245,i===3?M.nenCam:grey)+text(px+w/2,613,v[i],w-24,i===3?orange:ink,44);
+    });
+}
+
+// Đưa bài tập về đúng phiếu người học sẽ mở sau buổi học.
+function worksheet(label,items){
+  return rect(132,221,1160,580,white,border)+tag(132,221,1160,99,label,blue)+
+    each(items,(s,i)=>{
+      const y=410+146*i;
+      return tick(182,y-26,false)+left(275,y,s,968,ink,45);
+    })+nv('cuongmini/viet',1535,809,475);
+}
+const worksheets={'2.1':'Scope reply','2.3':'Weekly schedule','2.5':'Approval request','3.1':'End of day','3.2':'Sunday audit','3.4':'Delay notice','3.6':'Meeting follow-up'};

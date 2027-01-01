@@ -7656,7 +7656,7 @@ class JpaGrantAdapterIntegrationTest {
 }</code></pre>
 
 <h3>6. 🛠 Milestone 5: Classify your capstone's modules, build one clean Hexagonal core, and lock CI boundary gates</h3>
-<p>Now apply all of Chapter 5 to the <strong>capstone topic you registered in Lesson <a href="/courses/software-architecture/learn?lessonSlug=swarch-0-8-bat-dau-tai-day">0.8</a></strong> (building directly inside the Modular Monolith Core you finalized in <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab">Milestone 4</a>). The goal of Milestone 5 is <strong>NOT</strong> to wrap every table in 10 hexagonal files — it is to classify your modules deliberately into <strong>Tier A (Full Hexagonal / Clean)</strong>, <strong>Middle Tier (Pragmatic Collapse)</strong>, and <strong>Tier B (Thin CRUD)</strong>, implement ONE flagship Tier-A module cleanly with an ORM-free core and automated CI fitness tests, and commit your Chapter 5 ADR.</p>
+<p>Now apply all of Chapter 5 to the <strong>capstone topic you chose in Lesson <a href="/courses/software-architecture/learn?lessonSlug=swarch-0-8-bat-dau-tai-day">0.8</a></strong> (building directly inside the Modular Monolith Core you finalized in <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab">Milestone 4</a>). The goal of Milestone 5 is <strong>NOT</strong> to wrap every table in 10 hexagonal files — it is to classify your modules deliberately into <strong>Tier A (Full Hexagonal / Clean)</strong>, <strong>Middle Tier (Pragmatic Collapse)</strong>, and <strong>Tier B (Thin CRUD)</strong>, implement ONE flagship Tier-A module cleanly with an ORM-free core and automated CI fitness tests, and commit your Chapter 5 ADR.</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Module Tier Map (5.5)</span><span class="lz-v">Classify every module in your capstone into Tier A (Full Hexagonal: &gt;= 3 inter-field invariants or multiple adapters), Middle Tier (Pragmatic Collapse), or Tier B (2-file Thin CRUD with allowlist DTO).</span></div>
@@ -7670,7 +7670,7 @@ class JpaGrantAdapterIntegrationTest {
 
 <table>
   <thead>
-    <tr><th>Registered topic (from Lesson 0.8)</th><th>Flagship Tier-A Hexagonal Module (build now)</th><th>Tier-B Pragmatic Thin CRUD Module (keep 2–3 files)</th></tr>
+    <tr><th>Chosen topic (from Lesson 0.8)</th><th>Flagship Tier-A Hexagonal Module (build now)</th><th>Tier-B Pragmatic Thin CRUD Module (keep 2–3 files)</th></tr>
   </thead>
   <tbody>
     <tr><td><strong>1. LabFlow AI (Default)</strong></td><td><code>grant-requisition</code> (line-item sum, self-approval ban, <code>&gt; 5M =&gt; LAB_DIRECTOR</code>, semester cap, optimistic lock, HTTP + CLI + sandbox guard).</td><td><code>lab-faq</code> (lookup Q&amp;A catalog with allowlist DTO preventing student <code>pinned=true</code> and round-trip SQLite test).</td></tr>
@@ -8278,7 +8278,7 @@ class JpaGrantAdapterIntegrationTest {
 }</code></pre>
 
 <h3>6. 🛠 Mốc dự án 5: Phân hạng module, dựng một lõi Hexagonal sạch và khoá cổng ranh giới CI cho đề tài của bạn</h3>
-<p>Giờ hãy áp toàn bộ Chương 5 vào <strong>đề tài xuyên suốt bạn đã đăng ký ở Bài <a href="/courses/software-architecture/learn?lessonSlug=swarch-0-8-bat-dau-tai-day">0.8</a></strong> (dựng trực tiếp bên trong lõi Modular Monolith bạn vừa chốt ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab">Mốc dự án 4</a>). Mục tiêu của Mốc dự án 5 <strong>KHÔNG PHẢI</strong> là bọc mọi bảng dữ liệu thành 10 tệp lục giác — mà là phân hạng có chủ đích các module thành <strong>Hạng A (Hexagonal / Clean đầy đủ)</strong>, <strong>Tầng giữa (Pragmatic Collapse — gộp thực dụng)</strong> và <strong>Hạng B (CRUD mỏng 2 tệp)</strong>, cài đặt thật MỘT module mũi nhọn Hạng A sạch ORM kèm bài kiểm ranh giới CI, và chốt ADR Chương 5.</p>
+<p>Giờ hãy áp toàn bộ Chương 5 vào <strong>đề tài xuyên suốt bạn đã chọn ở Bài <a href="/courses/software-architecture/learn?lessonSlug=swarch-0-8-bat-dau-tai-day">0.8</a></strong> (dựng trực tiếp bên trong lõi Modular Monolith bạn vừa chốt ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab">Mốc dự án 4</a>). Mục tiêu của Mốc dự án 5 <strong>KHÔNG PHẢI</strong> là bọc mọi bảng dữ liệu thành 10 tệp lục giác — mà là phân hạng có chủ đích các module thành <strong>Hạng A (Hexagonal / Clean đầy đủ)</strong>, <strong>Tầng giữa (Pragmatic Collapse — gộp thực dụng)</strong> và <strong>Hạng B (CRUD mỏng 2 tệp)</strong>, cài đặt thật MỘT module mũi nhọn Hạng A sạch ORM kèm bài kiểm ranh giới CI, và chốt ADR Chương 5.</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Bảng phân hạng Module (5.5)</span><span class="lz-v">Phân loại mọi module trong đồ án vào Hạng A (Hexagonal đầy đủ: &gt;= 3 bất biến liên trường hoặc nhiều adapter), Tầng giữa (Pragmatic Collapse), hay Hạng B (CRUD mỏng 2 tệp có allowlist DTO).</span></div>
@@ -8292,7 +8292,7 @@ class JpaGrantAdapterIntegrationTest {
 
 <table>
   <thead>
-    <tr><th>Đề tài đã đăng ký (từ Bài 0.8)</th><th>Module mũi nhọn Hạng A Hexagonal (làm ngay)</th><th>Module Hạng B CRUD mỏng thực dụng (giữ 2–3 tệp)</th></tr>
+    <tr><th>Đề tài đã chọn (từ Bài 0.8)</th><th>Module mũi nhọn Hạng A Hexagonal (làm ngay)</th><th>Module Hạng B CRUD mỏng thực dụng (giữ 2–3 tệp)</th></tr>
   </thead>
   <tbody>
     <tr><td><strong>1. LabFlow AI (Mặc định)</strong></td><td><code>grant-requisition</code> (khớp tổng linh kiện, cấm tự duyệt, <code>&gt; 5 triệu =&gt; LAB_DIRECTOR</code>, trần học kỳ, khoá lạc quan, HTTP + CLI + chốt hộp cát).</td><td><code>lab-faq</code> (danh mục hỏi đáp với allowlist DTO chặn sinh viên tự ghim <code>pinned=true</code> và test đọc-ghi SQLite).</td></tr>

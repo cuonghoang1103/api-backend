@@ -77,7 +77,9 @@ export function daSoan(sections) {
     if (i < 9 || i > 14) return DA[i] ?? s;
     const lessons = s.lessons.map((lesson, index) => {
       const soan = baiRieng.get(lesson.slug);
-      return soan ? soan(lesson, s.lessons[index + 1] ?? sections[i + 1]?.lessons[0]) : lesson;
+      if (!soan) return lesson;
+      const next = s.lessons[index + 1];
+      return soan(lesson, next?.type === 'QUIZ' && !sections[i + 1] ? undefined : next);
     });
     return { ...s, lessons };
   });

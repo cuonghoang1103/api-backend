@@ -1,0 +1,24 @@
+export const title = "BE–FE Integration: Contract Drift, Mocking & CORS/Auth Failures — Ownership & Triage";
+export const pages = [
+  ["cover","Why does the browser block a working request?","Compare the preflight headers, fix the missing permission and check the real service."],
+  ["wire","The booking form stops before saving","Inspect the network request behind the message.","S22 · Booking","Selected lab","A102","Reserve","Blocked by CORS policy"],
+  ["edit","A shared contract prevents silent differences","Compare names, formats and units before coding.","The two sides agree on the idea.","Write the fields and units down.","Check the actual request against the contract."],
+  ["ticket","Start with the first failed request","The browser may stop before sending the booking.","Network","Blocked","Booking request","Method/OPTIONS","Target/Reservations","Next/Read both header lists"],
+  ["source","The browser asks about the POST request","The requested headers include the booking key.","OPTIONS /api/v1/reservations · example","3,4","Origin: http://localhost:5173\nAccess-Control-Request-Method: POST\nAccess-Control-Request-Headers:\n  authorization, idempotency-key"],
+  ["source","The first response leaves out a header","The browser cannot send the intended POST.","Before · response excerpt","3","Access-Control-Allow-Origin: http://localhost:5173\nAccess-Control-Allow-Methods: POST\nAccess-Control-Allow-Headers: Authorization"],
+  ["guess","Which change fixes this browser preflight check for booking?","","Allow every origin for booking.","Allow the missing header by name on the server.","Drop the key from the request."],
+  ["source","B adds the missing header explicitly","The allowed list now covers both requested names.","After · response excerpt","3","Access-Control-Allow-Origin: http://localhost:5173\nAccess-Control-Allow-Methods: POST\nAccess-Control-Allow-Headers: Authorization, Idempotency-Key"],
+  ["sequence","The browser can now send the booking","A successful preflight only permits the next request.","4","Browser/API","0/1/OPTIONS","1/0/Allowed headers","0/1/POST","1/0/201 Created"],
+  ["sheet","Each response points to a different check","Check the request before assigning the fix.","Code/Meaning/Check","400/Bad input/Fields","401/No valid login/Token","403/Forbidden/Role","409/Conflict/Slot","422/Rule failed/Policy"],
+  ["split","A field mismatch belongs in the contract review","The screen must send the agreed name.","Contract","Screen sent","labId/roomId","startAt/startAt","endAt/endAt"],
+  ["chat","The two roles share the diagnosis","A browser failure can involve both sides.","C4/I checked the request.","C3/I checked the allowed list.","C4/I will verify the proxy.","C5/I will test the real service."],
+  ["form","Write the contract before building the screen","One agreed record guides both roles.","1","S22 · integration card","Contract/POST and required fields","Mock/Loading and conflict states","Real service/Run with the database","Evidence/Save the network result"],
+  ["form","A mock lets the screen work early","A simulated response helps you build error states.","2","S22 · integration card","Contract/POST and required fields","Mock/Loading and conflict states","Real service/Run with the database","Evidence/Save the network result"],
+  ["form","Turn off the mock for integration","The real service must handle the same request.","3","S22 · integration card","Contract/POST and required fields","Mock/Loading and conflict states","Real service/Run with the database","Evidence/Save the network result"],
+  ["form","Save evidence from the real request","A conflict should lead to a clear next step.","4","S22 · integration card","Contract/POST and required fields","Mock/Loading and conflict states","Real service/Run with the database","Evidence/Save the network result"],
+  ["checklist","Restrict cross-origin access by design","Allow only the sources and headers you need.","Integration safeguards","Use a local development proxy","List trusted origins explicitly","Keep credentials out of URLs","Check error responses for private data"],
+  ["interview","Why does Postman work while the browser fails?","I inspected the OPTIONS request.","I matched the allowed headers and retested.","I opened all origins."],
+  ["tree","A shop needs the same contract discipline","The checkout must handle stock conflicts clearly.","Checkout contract","1Price format","2Whole currency units","1Stock conflict","2*409 response","2Item message"],
+  ["recap","A browser failure has a traceable cause","Find the first failure.","Compare header lists.","Fix the exact mismatch.","Verify with the real service."],
+  ["practice","Check one real endpoint today","Open the Network panel.","Compare the agreed fields.","Save a redacted request and response."]
+];

@@ -1,0 +1,23 @@
+export const title = "User Acceptance Testing (UAT) with \"Clients\" via the CT Work Client Portal";
+export const pages = [
+  ["cover","Can a guest complete the task without help?","Invite a real user, observe the attempt and record what they accept or reject."],
+  ["ticket","The guest receives a goal","The task gives a destination without giving directions.","UAT-01","Student","Find and reserve a room","Capacity/At least 20 seats","Time/Tomorrow 09:00–11:00","Result/Explain the booking status"],
+  ["split","A user task differs from a scripted test","Acceptance checks whether the user can reach a goal.","System test","Acceptance test","Follow exact steps/Choose a path","Check each result/Complete the task","Tester/Real user"],
+  ["sheet","Choose people who can represent the roles","A solo project still needs outside participants.","Person/Role/Task","P1/Student/Book a room","P2/Staff/Scan a code","P3/Manager/Review a request"],
+  ["mail","A short invitation sets expectations","Ask permission before recording the session.","Guest tester","Practice booking session","Please try a booking task.","We will use sample accounts.","May I record your feedback?"],
+  ["checklist","A guest session needs a tested build","Check the environment before inviting users.","Before acceptance","System testing complete","Sample accounts ready","Test mailbox connected","Guest access limited"],
+  ["form","Create a task in the guest portal","A short task leaves room for observation.","1","UAT-02 · sample","Participant/P1 · student","Goal/Join the waitlist","Observation/Link was hard to find","Decision/Accepted with a note","Action/Make the button clearer"],
+  ["form","Give the guest a goal instead of steps","The user chooses how to reach the waitlist.","2","UAT-02 · sample","Participant/P1 · student","Goal/Join the waitlist","Observation/Link was hard to find","Decision/Accepted with a note","Action/Make the button clearer"],
+  ["guess","What if the participant cannot find the link?","","Point to the link.","Wait and record the difficulty.","Mark the task as passed."],
+  ["form","B keeps the difficulty visible","The hesitation becomes evidence for the next design.","3","UAT-02 · sample","Participant/P1 · student","Goal/Join the waitlist","Observation/Link was hard to find","Decision/Accepted with a note","Action/Make the button clearer"],
+  ["form","The guest records the decision","A successful task can still reveal a usability problem.","4","UAT-02 · sample","Participant/P1 · student","Goal/Join the waitlist","Observation/Link was hard to find","Decision/Accepted with a note","Action/Make the button clearer"],
+  ["form","The feedback becomes a concrete change","The next guest can verify the clearer button.","5","UAT-02 · sample","Participant/P1 · student","Goal/Join the waitlist","Observation/Link was hard to find","Decision/Accepted with a note","Action/Make the button clearer"],
+  ["sheet","The acceptance matrix keeps each outcome","These sample times describe separate tasks.","Case/Guest/Time/Decision","UAT-01/P1/1m 45s/Accept","UAT-02/P1/2m 20s/Accept with note","UAT-03/P3/1m 30s/Accept","UAT-04/P2/4m 10s/Reject then accept"],
+  ["ledger","The student spent 4 minutes 5 seconds on two tasks","Convert the seconds before reporting the total.","0","P1 · sample","First task:60 + 45 = 105 seconds","Second task:120 + 20 = 140 seconds","Total:105 + 140 = 245 seconds","Minutes:4 × 60 + 5 = 245 seconds"],
+  ["ticket","A rejected task needs a repair and a retest","Keep the rejection even when the second run passes.","UAT-04","Retested","Camera fails on the phone","First run/Rejected","Repair/Use HTTPS","Second run/Accepted"],
+  ["tree","Guest access ends with the session","Keep private data out of the guest environment.","Guest portal","1Allowed tasks","2Feedback form","1*Sample accounts","1After review","2Revoke access"],
+  ["interview","Why invite users after system tests pass?","A student struggled to find the waitlist.","I recorded the issue and checked the fix.","I already knew how to use it."],
+  ["chat","A shop task can test the same skill","Let the guest explain what happened to the order.","Host/Find a product and order it.","Guest/How do I know it was accepted?","Host/Please tell me what you see.","Guest/I found the status."],
+  ["practice","Prepare a real guest task today","Invite someone new to the project.","Write a goal without directions.","Prepare a safe test account."],
+  ["paper","The minutes preserve the guest decision","A final decision needs evidence for every core task.","0","Acceptance minutes · excerpt","Task · UAT-04","First result · Rejected, DF-22","Retest · Accepted after repair","Next · Review all core tasks"]
+];

@@ -17,6 +17,7 @@ import s09 from './du-an-mot-minh-5-vai/s09-kiem-thu-qa.mjs';
 import s10 from './du-an-mot-minh-5-vai/s10-iteration-3-phat-hanh.mjs';
 import s11 from './du-an-mot-minh-5-vai/s11-ho-so-bao-ve.mjs';
 import s12 from './du-an-mot-minh-5-vai/s12-sau-do-an.mjs';
+import { GIANG } from './du-an-mot-minh-5-vai/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'career', name: 'Nghề nghiệp', icon: 'Briefcase', sortOrder: 7 },
@@ -35,5 +36,5 @@ export default {
     requirements: 'Biết lập trình cơ bản (Java/JavaScript). Nên học song song Spring Boot, React, PostgreSQL và Agile & Teamwork trên trang này — khoá dẫn link đúng bài khi cần.',
     documentsNote: 'Nguồn chính: Scrum Guide 2020 • PMBOK Guide 7th (PMI) • IEEE 830 / ISO/IEC/IEEE 29148 (SRS) • ISTQB Foundation • hướng dẫn hồ sơ SWP391/SEP490 FPT University • trang dự án LabFlow AI (/projects/labflow-ai).',
   },
-  sections: [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, ],
+  sections: [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12].map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

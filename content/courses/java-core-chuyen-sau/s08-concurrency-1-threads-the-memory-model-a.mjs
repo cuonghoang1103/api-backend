@@ -12,12 +12,12 @@ export default {
       slug: "jvc-8-1-thread-vong-doi",
       type: "LESSON",
       isFreePreview: true,
-      description: "Vòng đời luồng Java nhìn tận mắt qua Thread.State và thread dump HotSpot (jstack/jcmd Thread.print): 6 trạng thái (RUNNABLE gồm cả I/O chặn, ReentrantLock là WAITING parking chứ không phải BLOCKED), start() khác run() từ mã nguồn JDK 21 Thread.java, giao thức interrupt hợp tác và bẫy nuốt InterruptedException, sleep/wait/yield/join và quyền giữ khoá, luồng daemon cắt ngang finally, chuỗi 3 tầng UncaughtExceptionHandler và so sánh với Node.js.",
+      description: "Vòng đời luồng Java nhìn tận mắt qua Thread.State và thread dump HotSpot (jstack/jcmd Thread.print): 6 trạng thái (RUNNABLE gồm cả I/O chặn, ReentrantLock là WAITING parking chứ không phải BLOCKED), start() khác run() từ mã nguồn JDK 21 Thread.java, giao thức interrupt hợp tác và bẫy nuốt InterruptedException, sleep/wait/yield/join và quyền giữ khoá, nguy cơ luồng daemon không chạy xong finally, chuỗi 3 tầng UncaughtExceptionHandler và so sánh với Node.js.",
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.1 · Thread life cycle</span>
 <h2>Six states, one thread dump, and the rules that keep a JVM clean on shutdown: reading jstack, cooperative interruption, lock ownership in sleep/wait/join, daemon threads, and UncaughtExceptionHandler</h2>
-<p class="lead">Every Java learner hears that a thread has six states and that you should call <code>start()</code> instead of <code>run()</code>. Yet when a Spring Boot service freezes in production — or refuses to exit during a Docker rolling deploy — those textbook definitions collapse unless you know what HotSpot actually prints in <code>jstack</code>: why a thread stuck in socket I/O still says <code>RUNNABLE</code>, why <code>ReentrantLock</code> contention shows <code>WAITING (parking)</code> instead of <code>BLOCKED</code>, why swallowing <code>InterruptedException</code> breaks graceful shutdown, why a daemon thread silently skips its <code>finally</code> block, and how an uncaught exception walks a three-tier handler chain without killing sibling threads. In this lesson, you will run real JDK 21 experiments, capture live HotSpot thread dumps, and read OpenJDK 21's <code>Thread.java</code> and <code>Object.java</code> source plus <code>ThreadGroup</code> bytecode so every answer is backed by proof.</p>
+<p class="lead">Every Java learner hears that a thread has six states and that you should call <code>start()</code> instead of <code>run()</code>. Yet when a Spring Boot service freezes in production — or refuses to exit during a Docker rolling deploy — those textbook definitions collapse unless you know what HotSpot actually prints in <code>jstack</code>: why a thread stuck in socket I/O still says <code>RUNNABLE</code>, why <code>ReentrantLock</code> contention shows <code>WAITING (parking)</code> instead of <code>BLOCKED</code>, why swallowing <code>InterruptedException</code> breaks graceful shutdown, why a daemon thread may never reach its <code>finally</code> block, and how an uncaught exception walks a three-tier handler chain without killing sibling threads. In this lesson, you will run real JDK 21 experiments, capture live HotSpot thread dumps, and read OpenJDK 21's <code>Thread.java</code> and <code>Object.java</code> source plus <code>ThreadGroup</code> bytecode so every answer is backed by proof.</p>
 
 <h3>What you will be able to do</h3>
 <ul>
@@ -25,7 +25,7 @@ export default {
 <li>Trace inside JDK 21 <code>Thread.java</code> why calling <code>run()</code> leaves a thread in <code>NEW</code>, why restarting a thread throws <code>IllegalThreadStateException</code>, and why calling <code>run()</code> directly on a JDK 21 virtual thread does nothing.</li>
 <li>Apply Java's cooperative interruption protocol correctly: distinguish <code>isInterrupted()</code> from <code>Thread.interrupted()</code>, explain why <code>Thread.stop()</code> throws <code>UnsupportedOperationException</code>, handle <code>InterruptedException</code> without breaking cancellation, and know what <code>interrupt()</code> can and cannot unblock.</li>
 <li>Compare <code>sleep()</code>, <code>wait()</code>, <code>yield()</code>, and <code>join()</code> by monitor ownership, resulting state, and JDK 21 source internals (including why you must never synchronize on a <code>Thread</code> instance and how <code>join(Duration)</code> differs from <code>join(long)</code>).</li>
-<li>Explain JVM exit rules for daemon vs. non-daemon threads, prove that daemon threads abort without running <code>finally</code>, and know why virtual threads are always daemon.</li>
+<li>Explain JVM exit rules for daemon vs. non-daemon threads, show that daemon threads can exit without completing <code>finally</code>, and know why virtual threads are always daemon.</li>
 <li>Trace the three-tier <code>UncaughtExceptionHandler</code> lookup chain through <code>Thread.java</code> and <code>ThreadGroup.uncaughtException</code> bytecode, and map these concepts directly onto Node.js equivalents (<code>AbortSignal</code>, <code>unref()</code>, <code>uncaughtException</code>).</li>
 </ul>
 
@@ -39,10 +39,10 @@ java 02-start-vs-run.java                      <span class="tok-comment"># secti
 java 03-giao-thuc-interrupt.java               <span class="tok-comment"># section 3: interrupt flag, swallowed vs restored, BLOCKED, stop()</span>
 java 04-sleep-wait-yield-join.java             <span class="tok-comment"># section 4: sleep vs wait lock ownership, join(Duration), yield()</span>
 java 05-luong-daemon.java                      <span class="tok-comment"># section 5: daemon rules, inheritance, virtual threads</span>
-java 05b-daemon-finally.java                   <span class="tok-comment"># section 5: prove JVM cuts off daemon finally blocks on exit</span>
+java 05b-daemon-finally.java                   <span class="tok-comment"># section 5: daemon cleanup can be cut short</span>
 java 06-uncaught-handler.java                  <span class="tok-comment"># section 6: 3-tier UncaughtExceptionHandler chain &amp; isolation</span>
 javap -c -p java.lang.ThreadGroup              <span class="tok-comment"># section 6: verify Tier 2 -&gt; Tier 3 -&gt; System.err in bytecode</span></code></pre>
-<p>Every output block below is copied verbatim from real runs on the author's machine (<strong>JDK 21.0.9, macOS arm64, 10 cores</strong> — exact thread IDs, hex monitor addresses, and millisecond timings will differ on your machine).</p>
+<p>The sample outputs below come from runs on the author's machine (<strong>JDK 21.0.9, macOS arm64, 10 cores</strong> — exact thread IDs, hex monitor addresses, and millisecond timings will differ on your machine).</p>
 
 <h3>1. The six Thread.State values — and how jstack reveals what getState() hides</h3>
 <p>Everyday analogy: picture a busy bank branch with a single vault door and a waiting lounge. A customer who holds a ticket at home but has not walked in yet is <strong><code>NEW</code></strong>. Once inside, anyone actively talking to a teller, waiting in the fast-moving counter queue, or standing at the phone waiting for an external bank verification is <strong><code>RUNNABLE</code></strong>. Someone standing right outside the locked vault waiting for the current holder to walk out with the key is <strong><code>BLOCKED</code></strong>. Someone sitting in the lounge waiting for their number to be announced — with no alarm clock — is <strong><code>WAITING</code></strong>. Someone sitting in the lounge with a 5-minute kitchen timer set is <strong><code>TIMED_WAITING</code></strong>. Once they leave through the exit turnstile, they are <strong><code>TERMINATED</code></strong> and can never re-enter with the same ticket.</p>
@@ -688,7 +688,7 @@ class SleepWaitYieldJoin {
 <div class="pitfall co-tieu-de"><p><strong>Trap — Calling <code>Thread.sleep()</code> (or a retry backoff) while holding a <code>synchronized</code> monitor.</strong> Because <code>sleep()</code> never releases locks, a 5-second retry backoff inside a <code>synchronized</code> method turns into a 5-second global freeze for every other thread needing that monitor — and in <code>jstack</code> you will see dozens of threads <code>BLOCKED</code> waiting on the sleeping thread's lock. Release the lock before sleeping, or use <code>Condition.await()</code> / <code>ScheduledExecutorService</code> for delayed retries.</p></div>
 
 <h3>5. Daemon threads vs. user threads: when the JVM actually exits</h3>
-<p>Everyday analogy: think of a hotel at midnight. Paying guests are <strong>non-daemon (user) threads</strong>; the night-shift lobby cleaners are <strong>daemon threads</strong>. As long as even <em>one</em> guest is still checked in, the hotel stays open. The instant the last guest checks out, the manager flips the main breaker to shut down the building immediately — cleaners do not get a 10-second warning, and they do not even get to rinse their mops.</p>
+<p>Everyday analogy: think of a hotel at midnight. Paying guests are <strong>non-daemon (user) threads</strong>; the night-shift lobby cleaners are <strong>daemon threads</strong>. As long as even <em>one</em> guest is still checked in, the hotel stays open. When the last guest checks out, the manager starts closing up. The cleaners may finish a job during that time, but the manager need not wait for them.</p>
 <p>In Java, the JVM shutdown sequence begins the moment <strong>all started non-daemon threads terminate</strong> (or someone calls <code>System.exit()</code>). Internal Java service threads (<code>Reference Handler</code>, <code>Finalizer</code>, <code>Signal Dispatcher</code>, <code>Common-Cleaner</code>) are daemon threads — while GC threads and the VM thread are native HotSpot VM threads (not <code>java.lang.Thread</code> instances, so they carry no daemon flag and do not count toward the exit rule) — which is why none of them keep a CLI tool or batch job hanging after <code>main()</code> returns. Inspect OpenJDK 21's <code>Thread.java</code> (lines 2235–2263):</p>
 <pre><code class="language-java"><span class="tok-comment">// Excerpt from OpenJDK 21 — Thread.java (lines 2235–2263)</span>
 public final void setDaemon(boolean on) {
@@ -752,30 +752,30 @@ Virtual thread (JDK 21) luon la daemon:
   vt.setDaemon(false) nem: java.lang.IllegalArgumentException: 'false' not legal for virtual threads</div>
 
 <p>Now test the most dangerous "what if": <strong>what if a daemon thread has a <code>finally</code> block that flushes a file or closes a transaction when <code>main()</code> returns?</strong> Run <code>05b-daemon-finally.java</code>:</p>
-<pre><code class="language-java"><span class="tok-comment">// 05b-daemon-finally.java — Prove daemon finally blocks do NOT run when JVM exits</span>
+<pre><code class="language-java"><span class="tok-comment">// 05b-daemon-finally.java — A daemon may not reach finally during shutdown</span>
 class DaemonFinally {
     public static void main(String[] args) throws Exception {
         Thread daemonWriter = new Thread(() -&gt; {
             try {
                 System.out.println("  [daemon] bat dau ghi log nen...");
                 Thread.sleep(2_000);
-                System.out.println("  [daemon] ghi xong (KHONG BAO GIO IN)");
+                System.out.println("  [daemon] ghi xong");
             } catch (InterruptedException e) {
-                System.out.println("  [daemon] bi interrupt (KHONG BAO GIO IN)");
+                System.out.println("  [daemon] bi interrupt");
             } finally {
-                System.out.println("  [daemon] finally: dong file (KHONG BAO GIO CHAY KHI JVM THOAT!)");
+                System.out.println("  [daemon] finally: dong file");
             }
         }, "ct-daemon-writer");
 
         daemonWriter.setDaemon(true);
         daemonWriter.start();
         Thread.sleep(100);
-        System.out.println("[main] ket thuc — khong con luong non-daemon nao -&gt; JVM dung ngay lap tuc.");
+        System.out.println("[main] ket thuc — khong con luong non-daemon nao -&gt; JVM bat dau qua trinh tat.");
     }
 }</code></pre>
 <div class="out">  [daemon] bat dau ghi log nen...
-[main] ket thuc — khong con luong non-daemon nao -&gt; JVM dung ngay lap tuc.</div>
-<p>Look at what is missing from that output: <strong>not a single line from <code>catch</code> or <code>finally</code> ran!</strong> The JVM did <em>not</em> interrupt <code>ct-daemon-writer</code>; it simply terminated the process as soon as <code>main</code> returned. Therefore: use daemon threads <em>only</em> for stateless/expendable background helpers (metrics scraping, periodic cache eviction hints, heartbeat pings). Never put disk flushes, database writes, or lock-file cleanup on a daemon thread without an explicit non-daemon shutdown handshake (<code>interrupt()</code> + <code>join(Duration)</code>).</p>
+[main] ket thuc — khong con luong non-daemon nao -&gt; JVM bat dau qua trinh tat.</div>
+<p>Look at what is missing from that output: <strong>not a single line from <code>catch</code> or <code>finally</code> ran!</strong> The JVM did <em>not</em> interrupt <code>ct-daemon-writer</code>; in this run shutdown finished while the writer was still sleeping. A daemon could reach <code>finally</code> while shutdown hooks run, but the JVM does not wait for daemon cleanup by default. Therefore: use daemon threads <em>only</em> for stateless/expendable background helpers (metrics scraping, periodic cache eviction hints, heartbeat pings). Never put disk flushes, database writes, or lock-file cleanup on a daemon thread without an explicit non-daemon shutdown handshake (<code>interrupt()</code> + <code>join(Duration)</code>).</p>
 
 <div class="callout warn"><p><strong>Security &amp; resilience angle — thread-lifecycle abuse and shutdown hangs:</strong> Classic slow-header Slowloris does <em>not</em> automatically tie up all 200 Tomcat worker threads on modern Tomcat: Tomcat's default NIO connector waits for headers on a non-blocking poller and closes stalled sockets after <code>connectionTimeout</code> (default 20 s), so slow headers pressure <code>maxConnections</code> rather than pinning workers. However, platform worker threads <em>do</em> get pinned in <code>RUNNABLE</code> inside native socket reads whenever a blocking connector is used, whenever a worker reads a slow HTTP request body via blocking I/O (an R.U.D.Y. / slow-POST attack), or whenever a handler makes blocking outbound calls without read timeouts — starving the worker pool until legitimate users time out. Conversely, a single leaked non-daemon thread or a worker that swallows <code>InterruptedException</code> prevents a container from finishing graceful drain on <code>SIGTERM</code>, forcing Docker/Kubernetes to send <code>SIGKILL</code> after the grace period — cutting off in-flight payments or file writes mid-operation. <strong>Defenses:</strong> configure <code>connectionTimeout</code>, <code>maxConnections</code>, and strict request-body/socket read timeouts, bound thread pools (<a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-1-threadpoolexecutor">lesson 9.1</a>), always propagate or restore <code>InterruptedException</code>, and shut down non-daemon workers cleanly inside a shutdown hook.</p></div>
 
@@ -896,7 +896,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <thead><tr><th>Java Thread concept</th><th>Closest Node.js equivalent</th><th>Key difference</th></tr></thead>
 <tbody>
 <tr><td><code>t.interrupt()</code> + <code>isInterrupted()</code></td><td><code>AbortController.abort()</code> + <code>signal.aborted</code></td><td>Both are <strong>cooperative</strong> cancellation signals. Java pairs it with checked <code>InterruptedException</code> (which clears the flag); Node.js fires an <code>abort</code> event / rejects promises with <code>AbortError</code>.</td></tr>
-<tr><td><code>t.setDaemon(true)</code></td><td><code>timer.unref()</code> / <code>server.unref()</code></td><td>Both tell the runtime "do not keep the process alive solely for this handle/thread." In Java, daemon shutdown cuts off <code>finally</code> blocks abruptly.</td></tr>
+<tr><td><code>t.setDaemon(true)</code></td><td><code>timer.unref()</code> / <code>server.unref()</code></td><td>Both tell the runtime "do not keep the process alive solely for this handle/thread." In Java, JVM shutdown can cut a daemon’s <code>finally</code> block short.</td></tr>
 <tr><td><code>Thread.setDefaultUncaughtExceptionHandler</code></td><td><code>process.on('uncaughtException', ...)</code></td><td>In Node.js, an uncaught exception hits the single JS thread — the official docs warn you should log and exit the process. In Java, only that one thread dies (<code>TERMINATED</code>); sibling threads keep serving, which can hide dead background workers unless monitored.</td></tr>
 <tr><td><code>Thread.sleep()</code> / blocking I/O (<code>RUNNABLE</code>)</td><td><code>await setTimeout(ms)</code> (non-blocking)</td><td>Java blocks one platform thread (or unmounts a virtual thread); Node.js yields to the event loop without tying up a JS thread.</td></tr>
 </tbody>
@@ -939,7 +939,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <em>Common mistake:</em> Saying "calling <code>interrupt()</code> immediately throws <code>InterruptedException</code> in the target thread" — it only does so inside interruptible blocking methods, never in plain CPU loops or monitor entry.</li>
 
 <li><strong>[3–4 yrs] How does <code>Thread.join()</code> work internally in JDK 21 for platform threads, what subtle bug occurs if application code synchronizes on a <code>Thread</code> instance, and why are daemon threads unsafe for flushing state?</strong><br>
-<em>Model answer:</em> For platform threads, <code>Thread.join(long)</code> synchronizes on <code>this</code> (the <code>Thread</code> object itself) and loops <code>while (isAlive()) wait(...)</code> until HotSpot calls <code>notifyAll()</code> upon thread termination. Synchronizing or calling <code>wait/notify</code> on a <code>Thread</code> instance collides with that internal monitor and can deadlock or stall <code>join()</code>. For daemon threads, once all non-daemon threads exit, the JVM shuts down immediately without running daemon <code>finally</code> blocks — risking truncated files or lost buffers.<br>
+<em>Model answer:</em> For platform threads, <code>Thread.join(long)</code> synchronizes on <code>this</code> (the <code>Thread</code> object itself) and loops <code>while (isAlive()) wait(...)</code> until HotSpot calls <code>notifyAll()</code> upon thread termination. Synchronizing or calling <code>wait/notify</code> on a <code>Thread</code> instance collides with that internal monitor and can deadlock or stall <code>join()</code>. Once all started non-daemon threads finish, JVM shutdown begins. Daemons can still run, but their <code>finally</code> blocks may never finish — risking truncated files or lost buffers.<br>
 <em>Follow-up "why":</em> Can you mark a Java 21 virtual thread as non-daemon so it keeps the JVM alive while finishing background work?<br>
 <em>Answer to follow-up:</em> No — <code>VirtualThread</code> is always daemon, and calling <code>setDaemon(false)</code> throws <code>IllegalArgumentException</code>; you must keep a non-daemon thread (or <code>join()</code> / <code>ExecutorService.close()</code>) waiting for the virtual thread instead.<br>
 <em>Common mistake:</em> Assuming JVM shutdown waits for daemon <code>finally</code> blocks to complete before exiting.</li>
@@ -964,7 +964,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <div class="kv"><span class="k">BLOCKED vs. WAITING (parking)</span><span class="v"><code>BLOCKED</code> is exclusively for <code>synchronized</code> monitors; <code>ReentrantLock</code> / AQS contention appears as <code>WAITING (parking)</code>.</span></div>
 <div class="kv"><span class="k">Cooperative interruption</span><span class="v">Java's cancellation protocol where <code>t.interrupt()</code> sets a flag and wakes interruptible blocking calls instead of killing the thread unsafely.</span></div>
 <div class="kv"><span class="k">InterruptedException</span><span class="v">Checked exception thrown by blocking calls like <code>sleep</code>/<code>wait</code>/<code>join</code> when interrupted; throwing it clears the interrupt flag back to <code>false</code>.</span></div>
-<div class="kv"><span class="k">Daemon thread</span><span class="v">Background helper thread that does not prevent JVM shutdown; terminated abruptly without running <code>finally</code> when the last non-daemon thread exits.</span></div>
+<div class="kv"><span class="k">Daemon thread</span><span class="v">A background thread that does not keep the JVM alive. Its <code>finally</code> block may be cut short.</span></div>
 <div class="kv"><span class="k">Thread.join()</span><span class="v">Blocks the caller until the target thread terminates (implemented via <code>synchronized(this)</code> + <code>wait</code> for platform threads) and establishes a happens-before edge.</span></div>
 <div class="kv"><span class="k">UncaughtExceptionHandler</span><span class="v">Callback invoked via a 3-tier chain (per-thread → <code>ThreadGroup</code> → global default → <code>System.err</code>) when an uncaught <code>Throwable</code> terminates a thread.</span></div>
 </div>
@@ -975,7 +975,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <li><code>start()</code> spawns a new thread via <code>start0()</code> after checking <code>holder.threadStatus == 0</code>; <code>run()</code> is an ordinary call on the current thread (and a no-op on JDK 21 virtual threads); a <code>Thread</code> can never be started twice.</li>
 <li><code>Thread.stop()</code> throws <code>UnsupportedOperationException</code> in JDK 21; always cancel cooperatively with <code>interrupt()</code>, never swallow <code>InterruptedException</code> (either propagate or call <code>Thread.currentThread().interrupt()</code>), and remember <code>interrupt()</code> cannot unblock <code>synchronized</code> entry.</li>
 <li><code>sleep()</code> and <code>yield()</code> keep held monitors; <code>wait()</code> releases the object's monitor; platform <code>join()</code> synchronizes and waits on the <code>Thread</code> object itself (never use a <code>Thread</code> as your own lock).</li>
-<li>The JVM exits as soon as all non-daemon threads finish, abruptly cutting off daemon threads without running their <code>finally</code> blocks; virtual threads in JDK 21 are always daemon.</li>
+<li>JVM shutdown starts when all started non-daemon threads have terminated. Daemons may still run during shutdown, but their <code>finally</code> blocks are not guaranteed to finish. Virtual threads in JDK 21 are always daemons.</li>
 <li>Uncaught exceptions kill only the failing thread and dispatch through <code>Per-Thread → ThreadGroup → Global Default → System.err</code> — configure structured logging and alerts so background workers never die invisibly.</li>
 </ul>
 
@@ -1003,7 +1003,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.1 · Vòng đời Thread</span>
 <h2>Sáu trạng thái, một bản thread dump, và những quy tắc giúp JVM tắt sạch: đọc jstack, giao thức interrupt hợp tác, quyền giữ khoá của sleep/wait/join, luồng daemon và UncaughtExceptionHandler</h2>
-<p class="lead">Ai học Java cũng từng nghe một luồng (thread) có sáu trạng thái và phải gọi <code>start()</code> chứ không gọi <code>run()</code>. Thế nhưng khi một dịch vụ Spring Boot bị treo trên production — hoặc cứng đầu không chịu tắt lúc deploy Docker — mấy định nghĩa sách giáo khoa đó sụp đổ ngay nếu bạn không biết HotSpot thật sự in gì trong <code>jstack</code>: vì sao một luồng đang chờ mạng (socket I/O) vẫn báo <code>RUNNABLE</code>, vì sao tranh chấp <code>ReentrantLock</code> lại hiện <code>WAITING (parking)</code> chứ không phải <code>BLOCKED</code>, vì sao nuốt <code>InterruptedException</code> làm hỏng quá trình tắt ứng dụng êm đẹp (graceful shutdown), vì sao luồng daemon (luồng nền phục vụ) bỏ ngang khối <code>finally</code> không chạy, và ngoại lệ chưa bị bắt đi qua chuỗi 3 tầng xử lý thế nào mà không giết các luồng anh em. Trong bài này, bạn sẽ chạy các thí nghiệm thật trên JDK 21, chụp thread dump (bản kết xuất trạng thái các luồng) thật của HotSpot, và đọc thẳng mã nguồn <code>Thread.java</code>, <code>Object.java</code> cùng bytecode <code>ThreadGroup</code> của OpenJDK 21 để mọi câu trả lời đều có bằng chứng tận mắt.</p>
+<p class="lead">Ai học Java cũng từng nghe một luồng (thread) có sáu trạng thái và phải gọi <code>start()</code> chứ không gọi <code>run()</code>. Thế nhưng khi một dịch vụ Spring Boot bị treo trên production — hoặc cứng đầu không chịu tắt lúc deploy Docker — mấy định nghĩa sách giáo khoa đó sụp đổ ngay nếu bạn không biết HotSpot thật sự in gì trong <code>jstack</code>: vì sao một luồng đang chờ mạng (socket I/O) vẫn báo <code>RUNNABLE</code>, vì sao tranh chấp <code>ReentrantLock</code> lại hiện <code>WAITING (parking)</code> chứ không phải <code>BLOCKED</code>, vì sao nuốt <code>InterruptedException</code> làm hỏng quá trình tắt ứng dụng êm đẹp (graceful shutdown), vì sao luồng daemon (luồng nền phục vụ) có thể chưa kịp chạy khối <code>finally</code>, và ngoại lệ chưa bị bắt đi qua chuỗi 3 tầng xử lý thế nào mà không giết các luồng anh em. Trong bài này, bạn sẽ chạy các thí nghiệm thật trên JDK 21, chụp thread dump (bản kết xuất trạng thái các luồng) thật của HotSpot, và đọc thẳng mã nguồn <code>Thread.java</code>, <code>Object.java</code> cùng bytecode <code>ThreadGroup</code> của OpenJDK 21 để mọi câu trả lời đều có bằng chứng tận mắt.</p>
 
 <h3>Học xong bạn làm được gì</h3>
 <ul>
@@ -1011,7 +1011,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <li>Lần thẳng vào mã nguồn <code>Thread.java</code> (JDK 21) để giải thích vì sao gọi <code>run()</code> để nguyên luồng ở <code>NEW</code>, vì sao gọi <code>start()</code> lần hai ném <code>IllegalThreadStateException</code>, và vì sao gọi trực tiếp <code>run()</code> trên virtual thread (luồng ảo) của JDK 21 không làm gì cả.</li>
 <li>Áp dụng đúng giao thức interrupt hợp tác (cooperative interruption): phân biệt <code>isInterrupted()</code> với <code>Thread.interrupted()</code>, giải thích vì sao <code>Thread.stop()</code> ném <code>UnsupportedOperationException</code>, xử lý <code>InterruptedException</code> không làm mất tín hiệu huỷ, và biết rõ <code>interrupt()</code> đánh thức được thứ gì và không đánh thức được thứ gì.</li>
 <li>So sánh <code>sleep()</code>, <code>wait()</code>, <code>yield()</code> và <code>join()</code> theo quyền giữ khoá monitor, trạng thái luồng và cài đặt bên trong JDK 21 (gồm cả lý do tuyệt đối không được <code>synchronized</code> lên một đối tượng <code>Thread</code> và khác biệt giữa <code>join(Duration)</code> với <code>join(long)</code>).</li>
-<li>Giải thích quy tắc thoát JVM giữa luồng daemon và luồng non-daemon (luồng người dùng), chứng minh bằng thực nghiệm rằng luồng daemon bị cắt ngang không chạy <code>finally</code>, và hiểu vì sao virtual thread luôn là daemon.</li>
+<li>Giải thích quy tắc thoát JVM giữa luồng daemon và luồng non-daemon (luồng người dùng), chứng minh bằng thực nghiệm rằng luồng daemon có thể bị cắt ngang trước khi chạy xong <code>finally</code>, và hiểu vì sao virtual thread luôn là daemon.</li>
 <li>Lần theo chuỗi tra cứu 3 tầng của <code>UncaughtExceptionHandler</code> (bộ xử lý ngoại lệ chưa bị bắt) trong <code>Thread.java</code> và bytecode <code>ThreadGroup.uncaughtException</code>, đồng thời ánh xạ thẳng các khái niệm này sang Node.js (<code>AbortSignal</code>, <code>unref()</code>, <code>uncaughtException</code>).</li>
 </ul>
 
@@ -1025,10 +1025,10 @@ java 02-start-vs-run.java                      <span class="tok-comment"># mục
 java 03-giao-thuc-interrupt.java               <span class="tok-comment"># mục 3: cờ interrupt, nuốt vs khôi phục cờ, BLOCKED, Thread.stop()</span>
 java 04-sleep-wait-yield-join.java             <span class="tok-comment"># mục 4: quyền giữ khoá của sleep vs wait, join(Duration), yield()</span>
 java 05-luong-daemon.java                      <span class="tok-comment"># mục 5: luật daemon, tính kế thừa, virtual thread</span>
-java 05b-daemon-finally.java                   <span class="tok-comment"># mục 5: chứng minh JVM thoát cắt ngang bỏ qua finally của daemon</span>
+java 05b-daemon-finally.java                   <span class="tok-comment"># mục 5: daemon có thể không kịp dọn dẹp</span>
 java 06-uncaught-handler.java                  <span class="tok-comment"># mục 6: chuỗi 3 tầng UncaughtExceptionHandler và cô lập luồng chết</span>
 javap -c -p java.lang.ThreadGroup              <span class="tok-comment"># mục 6: kiểm chứng Tầng 2 -&gt; Tầng 3 -&gt; System.err từ bytecode</span></code></pre>
-<p>Mọi khối output bên dưới đều chép nguyên văn từ lần chạy thật trên máy soạn (<strong>JDK 21.0.9, macOS arm64, 10 lõi</strong> — mã luồng, địa chỉ hex của monitor và thời gian mili giây trên máy bạn sẽ khác).</p>
+<p>Các kết quả mẫu dưới đây được trích từ các lần chạy trên máy soạn (<strong>JDK 21.0.9, macOS arm64, 10 lõi</strong> — mã luồng, địa chỉ hex của monitor và thời gian mili giây trên máy bạn sẽ khác).</p>
 
 <h3>1. Sáu trạng thái Thread.State — và cách jstack lộ ra thứ getState() giấu kín</h3>
 <p>Liên tưởng đời thường: hãy tưởng tượng một phòng giao dịch ngân hàng có một cửa két sắt (chỉ một người vào cùng lúc) và một sảnh ghế chờ. Khách đã bấm lấy số ở nhà nhưng chưa bước qua cửa là <strong><code>NEW</code></strong> (mới tạo). Đã vào trong, đang nói chuyện với giao dịch viên, đứng ở hàng đợi nhanh trước quầy, hoặc đứng cầm điện thoại chờ ngân hàng khác xác minh đều là <strong><code>RUNNABLE</code></strong> (sẵn sàng / đang chạy). Người đứng chắn trước cửa két sắt bị khoá, chờ người bên trong bước ra trả chìa là <strong><code>BLOCKED</code></strong> (bị chặn chờ khoá monitor). Người ngồi ở sảnh chờ gọi số — không hẹn đồng hồ — là <strong><code>WAITING</code></strong> (đang chờ vô thời hạn). Người ngồi ở sảnh có bấm đồng hồ đếm ngược 5 phút là <strong><code>TIMED_WAITING</code></strong> (đang chờ có thời hạn). Khi đã bước ra khỏi cửa xoay lối ra, họ ở trạng thái <strong><code>TERMINATED</code></strong> (đã kết thúc) và không thể dùng lại tờ số cũ để quay vào.</p>
@@ -1674,7 +1674,7 @@ class SleepWaitYieldJoin {
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Gọi <code>Thread.sleep()</code> (hoặc đợi thử lại retry backoff) bên trong khối <code>synchronized</code>.</strong> Vì <code>sleep()</code> không bao giờ nhả khoá, một lần ngủ 5 giây để chờ thử lại bên trong hàm <code>synchronized</code> sẽ biến thành 5 giây đóng băng toàn bộ mọi luồng khác cần vào cùng monitor đó — và trong <code>jstack</code> bạn sẽ thấy hàng chục luồng <code>BLOCKED</code> xếp hàng sau luồng đang ngủ. Hãy nhả khoá trước khi ngủ, hoặc dùng <code>Condition.await()</code> / <code>ScheduledExecutorService</code> cho việc hẹn giờ thử lại.</p></div>
 
 <h3>5. Luồng daemon và luồng người dùng: khi nào JVM thật sự tắt</h3>
-<p>Liên tưởng đời thường: hình dung một khách sạn lúc nửa đêm. Khách thuê phòng là các <strong>luồng người dùng (non-daemon / user threads)</strong>; nhân viên dọn sảnh ca đêm là các <strong>luồng daemon (luồng nền phục vụ)</strong>. Còn dù chỉ <em>một</em> vị khách đang ở, khách sạn vẫn sáng đèn mở cửa. Ngay khoảnh khắc vị khách cuối cùng trả phòng, quản lý sập cầu dao tổng tắt điện cả toà nhà ngay lập tức — nhân viên dọn sảnh không có 10 giây báo trước, thậm chí không kịp vắt giẻ lau.</p>
+<p>Liên tưởng đời thường: hình dung một khách sạn lúc nửa đêm. Khách thuê phòng là các <strong>luồng người dùng (non-daemon / user threads)</strong>; nhân viên dọn sảnh ca đêm là các <strong>luồng daemon (luồng nền phục vụ)</strong>. Còn dù chỉ <em>một</em> vị khách đang ở, khách sạn vẫn sáng đèn mở cửa. Khi vị khách cuối cùng trả phòng, quản lý bắt đầu đóng cửa. Nhân viên dọn sảnh có thể kịp làm xong trong lúc đó, nhưng quản lý không buộc phải đợi họ.</p>
 <p>Trong Java, quy trình tắt JVM bắt đầu ngay khi <strong>tất cả các luồng non-daemon đã khởi động đều kết thúc</strong> (hoặc có lệnh <code>System.exit()</code>). Các luồng dịch vụ Java nội bộ của JVM (<code>Reference Handler</code>, <code>Finalizer</code>, <code>Signal Dispatcher</code>, <code>Common-Cleaner</code>) đều là luồng daemon — còn các luồng GC và VM Thread là luồng native của HotSpot, không phải đối tượng <code>java.lang.Thread</code> nên không có cờ daemon và không tính vào luật tắt JVM — nhờ vậy chúng không bao giờ giữ treo một chương trình CLI hay job chạy lô sau khi <code>main()</code> trả về. Đọc <code>Thread.java</code> của OpenJDK 21 (dòng 2235–2263):</p>
 <pre><code class="language-java"><span class="tok-comment">// Trích OpenJDK 21 — Thread.java (dòng 2235–2263)</span>
 public final void setDaemon(boolean on) {
@@ -1738,30 +1738,30 @@ Virtual thread (JDK 21) luon la daemon:
   vt.setDaemon(false) nem: java.lang.IllegalArgumentException: 'false' not legal for virtual threads</div>
 
 <p>Giờ thử tình huống "nếu… thì sao" nguy hiểm nhất: <strong>nếu một luồng daemon có khối <code>finally</code> để xả bộ đệm ghi file hoặc đóng giao dịch khi <code>main()</code> kết thúc thì sao?</strong> Chạy <code>05b-daemon-finally.java</code>:</p>
-<pre><code class="language-java"><span class="tok-comment">// 05b-daemon-finally.java — Chứng minh khối finally của luồng daemon KHÔNG chạy khi JVM thoát</span>
+<pre><code class="language-java"><span class="tok-comment">// 05b-daemon-finally.java — Daemon có thể chưa kịp chạy finally khi JVM tắt</span>
 class DaemonFinally {
     public static void main(String[] args) throws Exception {
         Thread daemonWriter = new Thread(() -&gt; {
             try {
                 System.out.println("  [daemon] bat dau ghi log nen...");
                 Thread.sleep(2_000);
-                System.out.println("  [daemon] ghi xong (KHONG BAO GIO IN)");
+                System.out.println("  [daemon] ghi xong");
             } catch (InterruptedException e) {
-                System.out.println("  [daemon] bi interrupt (KHONG BAO GIO IN)");
+                System.out.println("  [daemon] bi interrupt");
             } finally {
-                System.out.println("  [daemon] finally: dong file (KHONG BAO GIO CHAY KHI JVM THOAT!)");
+                System.out.println("  [daemon] finally: dong file");
             }
         }, "ct-daemon-writer");
 
         daemonWriter.setDaemon(true);
         daemonWriter.start();
         Thread.sleep(100);
-        System.out.println("[main] ket thuc — khong con luong non-daemon nao -&gt; JVM dung ngay lap tuc.");
+        System.out.println("[main] ket thuc — khong con luong non-daemon nao -&gt; JVM bat dau qua trinh tat.");
     }
 }</code></pre>
 <div class="out">  [daemon] bat dau ghi log nen...
-[main] ket thuc — khong con luong non-daemon nao -&gt; JVM dung ngay lap tuc.</div>
-<p>Nhìn xem thứ gì đã biến mất khỏi output: <strong>không một dòng nào trong <code>catch</code> hay <code>finally</code> được chạy!</strong> JVM <em>không hề</em> gọi <code>interrupt()</code> lên <code>ct-daemon-writer</code>; nó chấm dứt tiến trình ngay khi <code>main</code> trả về. Do đó: chỉ dùng luồng daemon cho các việc nền không giữ trạng thái quan trọng (gom chỉ số metrics, gợi ý dọn cache định kỳ, ping nhịp tim). Đừng bao giờ giao việc ghi đĩa, ghi CSDL hay dọn file khoá cho luồng daemon mà không có bước tắt hợp tác bằng luồng non-daemon (<code>interrupt()</code> + <code>join(Duration)</code>).</p>
+[main] ket thuc — khong con luong non-daemon nao -&gt; JVM bat dau qua trinh tat.</div>
+<p>Nhìn xem thứ gì đã biến mất khỏi output: <strong>không một dòng nào trong <code>catch</code> hay <code>finally</code> được chạy!</strong> JVM <em>không hề</em> gọi <code>interrupt()</code> lên <code>ct-daemon-writer</code>; trong lần chạy này, quá trình tắt kết thúc khi luồng ghi còn ngủ. Daemon có thể kịp chạy <code>finally</code> trong lúc các hàm được đăng ký để chạy khi tắt máy ảo (shutdown hook) đang chạy, nhưng mặc định JVM không đợi daemon dọn dẹp. Do đó: chỉ dùng luồng daemon cho các việc nền không giữ trạng thái quan trọng (gom chỉ số metrics, gợi ý dọn cache định kỳ, ping nhịp tim). Đừng bao giờ giao việc ghi đĩa, ghi CSDL hay dọn file khoá cho luồng daemon mà không có bước tắt hợp tác bằng luồng non-daemon (<code>interrupt()</code> + <code>join(Duration)</code>).</p>
 
 <div class="callout warn"><p><strong>Góc bảo mật &amp; độ bền — kẻ xấu lợi dụng vòng đời luồng và lỗi treo khi tắt dịch vụ:</strong> Kiểu tấn công Slowloris gửi header chậm cổ điển <em>không</em> tự động giam hết 200 luồng worker trên Tomcat hiện đại: connector NIO mặc định của Tomcat dùng NIO poller bất đồng bộ để chờ header và tự cắt kết nối trì trệ sau <code>connectionTimeout</code> (mặc định 20 giây), nên nó đánh vào giới hạn <code>maxConnections</code> thay vì giữ luồng worker. Tuy nhiên, luồng worker nền tảng <em>vẫn</em> bị giam ở trạng thái <code>RUNNABLE</code> trong hàm đọc socket native khi connector chạy kiểu chặn (blocking), khi worker đọc phần thân request (body) gửi nhỏ giọt theo kiểu chặn (tấn công R.U.D.Y. / slow-POST), hoặc khi handler gọi dịch vụ bên ngoài theo kiểu chặn mà thiếu read timeout — làm cạn pool worker khiến người dùng thật bị hết giờ chờ. Ở chiều ngược lại, chỉ cần một luồng non-daemon bị rò rỉ hoặc một worker nuốt <code>InterruptedException</code> cũng khiến container không thể xả hết request khi nhận <code>SIGTERM</code>, buộc Docker/Kubernetes phải bắn <code>SIGKILL</code> sau thời gian chờ — cắt ngang giao dịch thanh toán hoặc file đang ghi dở. <strong>Cách phòng:</strong> tinh chỉnh <code>connectionTimeout</code>, <code>maxConnections</code> cùng read timeout chặt cho phần thân request và mọi socket/HTTP client, giới hạn kích thước pool (<a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-1-threadpoolexecutor">bài 9.1</a>), không bao giờ nuốt <code>InterruptedException</code>, và tắt các luồng non-daemon sạch sẽ trong shutdown hook.</p></div>
 
@@ -1882,7 +1882,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <thead><tr><th>Khái niệm Thread trong Java</th><th>Tương đương gần nhất ở Node.js</th><th>Điểm khác nhau cốt lõi</th></tr></thead>
 <tbody>
 <tr><td><code>t.interrupt()</code> + <code>isInterrupted()</code></td><td><code>AbortController.abort()</code> + <code>signal.aborted</code></td><td>Cả hai đều là tín hiệu huỷ <strong>hợp tác</strong>. Java đi kèm checked <code>InterruptedException</code> (và tự xoá cờ); Node.js phát sự kiện <code>abort</code> / reject promise với <code>AbortError</code>.</td></tr>
-<tr><td><code>t.setDaemon(true)</code></td><td><code>timer.unref()</code> / <code>server.unref()</code></td><td>Cả hai đều dặn runtime "đừng giữ tiến trình sống chỉ vì bộ đếm/luồng này". Ở Java, tắt JVM cắt ngang luồng daemon mà không chạy khối <code>finally</code>.</td></tr>
+<tr><td><code>t.setDaemon(true)</code></td><td><code>timer.unref()</code> / <code>server.unref()</code></td><td>Cả hai đều dặn runtime "đừng giữ tiến trình sống chỉ vì bộ đếm/luồng này". Ở Java, khi JVM tắt, luồng daemon có thể chưa kịp chạy xong khối <code>finally</code>.</td></tr>
 <tr><td><code>Thread.setDefaultUncaughtExceptionHandler</code></td><td><code>process.on('uncaughtException', ...)</code></td><td>Ở Node.js, ngoại lệ chưa bắt đánh vào luồng JS duy nhất — tài liệu chính thức khuyên chỉ nên log rồi thoát tiến trình. Ở Java, chỉ một luồng chết (<code>TERMINATED</code>); các luồng anh em vẫn sống, nên luồng nền chết dễ bị bỏ sót nếu không có cảnh báo.</td></tr>
 <tr><td><code>Thread.sleep()</code> / I/O chặn (<code>RUNNABLE</code>)</td><td><code>await setTimeout(ms)</code> (không chặn)</td><td>Java chặn một luồng nền tảng (hoặc gỡ virtual thread khỏi carrier); Node.js trả quyền về event loop mà không giữ luồng JS.</td></tr>
 </tbody>
@@ -1925,7 +1925,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <em>Lỗi hay gặp:</em> Nói "gọi <code>interrupt()</code> sẽ ném ngay <code>InterruptedException</code> trong luồng kia" — thực tế nó chỉ ném khi luồng đang ở trong hàm chờ hỗ trợ ngắt, không bao giờ ném giữa vòng lặp CPU thuần hay lúc đang chờ vào <code>synchronized</code>.</li>
 
 <li><strong>[3–4 năm] <code>Thread.join()</code> cho luồng nền tảng được cài đặt thế nào trong <code>Thread.java</code> (JDK 21), có lỗi ngầm gì nếu ứng dụng tự <code>synchronized</code> lên một đối tượng <code>Thread</code>, và vì sao luồng daemon không an toàn để xả dữ liệu ra đĩa?</strong><br>
-<em>Câu trả lời mẫu:</em> Với luồng nền tảng, <code>Thread.join(long)</code> khoá <code>synchronized (this)</code> trên chính đối tượng <code>Thread</code> và lặp <code>while (isAlive()) wait(...)</code> tới khi HotSpot gọi <code>notifyAll()</code> lúc luồng kết thúc. Tự <code>synchronized</code> hoặc gọi <code>wait/notify</code> lên đối tượng <code>Thread</code> sẽ đụng khoá nội bộ đó, dễ gây treo hoặc làm kẹt <code>join()</code>. Còn với luồng daemon, ngay khi hết luồng non-daemon, JVM tắt tiến trình tức thì mà không chạy khối <code>finally</code> của luồng daemon — dễ cắt cụt tệp hoặc mất bộ đệm chưa xả.<br>
+<em>Câu trả lời mẫu:</em> Với luồng nền tảng, <code>Thread.join(long)</code> khoá <code>synchronized (this)</code> trên chính đối tượng <code>Thread</code> và lặp <code>while (isAlive()) wait(...)</code> tới khi HotSpot gọi <code>notifyAll()</code> lúc luồng kết thúc. Tự <code>synchronized</code> hoặc gọi <code>wait/notify</code> lên đối tượng <code>Thread</code> sẽ đụng khoá nội bộ đó, dễ gây treo hoặc làm kẹt <code>join()</code>. Khi tất cả luồng non-daemon đã khởi động đều kết thúc, JVM bắt đầu tắt. Daemon vẫn có thể chạy trong lúc đó nhưng không được bảo đảm sẽ chạy xong <code>finally</code> — dễ cắt cụt tệp hoặc mất bộ đệm chưa xả.<br>
 <em>Câu hỏi đào sâu "vì sao":</em> Trên Java 21, bạn có đổi một virtual thread thành non-daemon để giữ JVM sống chờ nó làm xong việc nền được không?<br>
 <em>Gợi ý trả lời:</em> Không — <code>VirtualThread</code> luôn là daemon và gọi <code>setDaemon(false)</code> ném <code>IllegalArgumentException</code>; bạn phải giữ một luồng non-daemon chờ nó (bằng <code>join()</code> hoặc <code>ExecutorService.close()</code>).<br>
 <em>Lỗi hay gặp:</em> Tưởng rằng trước khi thoát, JVM sẽ lịch sự đợi các khối <code>finally</code> của luồng daemon chạy xong.</li>
@@ -1950,7 +1950,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <div class="kv"><span class="k">BLOCKED vs WAITING (parking)</span><span class="v"><code>BLOCKED</code> chỉ xuất hiện khi chờ monitor <code>synchronized</code>; tranh chấp <code>ReentrantLock</code> / AQS hiện là <code>WAITING (parking)</code>.</span></div>
 <div class="kv"><span class="k">Cooperative interruption (Ngắt hợp tác)</span><span class="v">Giao thức huỷ của Java: <code>t.interrupt()</code> bật cờ và đánh thức các lệnh chờ hỗ trợ ngắt thay vì giết ép luồng.</span></div>
 <div class="kv"><span class="k">InterruptedException (Ngoại lệ bị ngắt)</span><span class="v">Checked exception do các hàm chờ như <code>sleep</code>/<code>wait</code>/<code>join</code> ném ra khi bị ngắt; lúc ném, JVM tự xoá cờ ngắt về <code>false</code>.</span></div>
-<div class="kv"><span class="k">Daemon thread (Luồng nền phục vụ)</span><span class="v">Luồng phụ không ngăn JVM tắt; khi luồng non-daemon cuối cùng kết thúc, JVM tắt tức thì mà không chạy khối <code>finally</code> của daemon.</span></div>
+<div class="kv"><span class="k">Daemon thread (Luồng nền phục vụ)</span><span class="v">Luồng phụ không ngăn JVM tắt. Khối <code>finally</code> của nó có thể chưa kịp chạy xong.</span></div>
 <div class="kv"><span class="k">Thread.join() (Chờ luồng kết thúc)</span><span class="v">Chặn luồng gọi tới khi luồng đích kết thúc (cài bằng <code>synchronized(this)</code> + <code>wait</code> cho luồng nền tảng) và tạo cạnh happens-before.</span></div>
 <div class="kv"><span class="k">UncaughtExceptionHandler (Bộ xử lý ngoại lệ chưa bắt)</span><span class="v">Hàm gọi lại đi qua chuỗi 3 tầng (riêng luồng → <code>ThreadGroup</code> → mặc định toàn JVM → <code>System.err</code>) khi một luồng chết vì ngoại lệ.</span></div>
 </div>
@@ -1961,7 +1961,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
 <li><code>start()</code> tạo luồng mới qua <code>start0()</code> sau khi kiểm tra <code>holder.threadStatus == 0</code>; <code>run()</code> chỉ là lời gọi hàm bình thường trên luồng hiện tại (và không làm gì trên virtual thread JDK 21); một <code>Thread</code> không bao giờ khởi động lại được.</li>
 <li><code>Thread.stop()</code> ném <code>UnsupportedOperationException</code> trên JDK 21; luôn huỷ hợp tác bằng <code>interrupt()</code>, tuyệt đối không nuốt <code>InterruptedException</code> (phải ném tiếp hoặc gọi <code>Thread.currentThread().interrupt()</code>), và nhớ <code>interrupt()</code> không gỡ được <code>BLOCKED</code> trên <code>synchronized</code>.</li>
 <li><code>sleep()</code> và <code>yield()</code> giữ nguyên monitor đang cầm; <code>wait()</code> nhả monitor của đối tượng; <code>join()</code> của luồng nền tảng khoá và <code>wait</code> trên chính đối tượng <code>Thread</code> (không bao giờ dùng đối tượng <code>Thread</code> làm khoá riêng).</li>
-<li>JVM tắt ngay khi hết luồng non-daemon và cắt ngang luồng daemon mà không chạy <code>finally</code>; virtual thread trên JDK 21 luôn là daemon.</li>
+<li>Khi tất cả luồng non-daemon đã khởi động đều kết thúc, JVM bắt đầu quá trình tắt. Daemon có thể chạy tiếp trong lúc đó nhưng không được bảo đảm sẽ chạy xong <code>finally</code>. Luồng ảo trên JDK 21 luôn là daemon.</li>
 <li>Ngoại lệ chưa bị bắt chỉ giết riêng luồng gây lỗi và đi theo chuỗi <code>Riêng luồng → ThreadGroup → Mặc định toàn JVM → System.err</code> — luôn gắn log có cấu trúc và cảnh báo để luồng nền không chết trong im lặng.</li>
 </ul>
 
@@ -2023,7 +2023,7 @@ java 03-final-field-va-this-escape.java      <span class="tok-comment"># section
 java 04-dcl-hong-va-sua.java                 <span class="tok-comment"># section 5: concurrent FixedDcl stress test (8 threads)</span>
 javap -c -p 'build/DclHongVaSua$BrokenDcl.class' 'build/DclHongVaSua$FixedDcl.class'  <span class="tok-comment"># section 5: DCL bytecode</span>
 java 05-holder-va-enum-singleton.java        <span class="tok-comment"># section 6: Holder laziness, JLS 12.4.2, reflection &amp; serialization attacks</span></code></pre>
-<p>Every output block below is copied verbatim from real runs on the author's machine (<strong>JDK 21.0.9, macOS arm64, 10 cores</strong> — exact reordering counts and over-grant totals depend on CPU architecture and scheduling, so your machine will print different numbers).</p>
+<p>The sample outputs below come from runs on the author's machine (<strong>JDK 21.0.9, macOS arm64, 10 cores</strong> — exact reordering counts and over-grant totals depend on CPU architecture and scheduling, so your machine will print different numbers).</p>
 
 <h3>1. Compiler and CPU reordering: why "impossible" results happen in pure Java</h3>
 <p>Everyday analogy: imagine a solo chef preparing one customer's order — boiling vegetables and frying an egg. The recipe lists "boil vegetables, then fry egg", but if the chef puts the egg on the pan first because the stove burner is already hot, the customer still receives the exact same plate and never notices. That single-thread freedom is called <strong>as-if-serial semantics</strong>: as long as one thread running alone cannot detect a difference, both the JIT compiler and the CPU are allowed to reorder independent loads and stores. The trouble starts the moment <em>two</em> chefs share an uncoordinated order board — reordering one chef's independent steps suddenly becomes visible to the other chef!</p>
@@ -2920,7 +2920,7 @@ java 03-final-field-va-this-escape.java      <span class="tok-comment"># mục 4
 java 04-dcl-hong-va-sua.java                 <span class="tok-comment"># mục 5: thử nghiệm đồng thời 8 luồng trên FixedDcl</span>
 javap -c -p 'build/DclHongVaSua$BrokenDcl.class' 'build/DclHongVaSua$FixedDcl.class'  <span class="tok-comment"># mục 5: soi bytecode DCL</span>
 java 05-holder-va-enum-singleton.java        <span class="tok-comment"># mục 6: chứng minh Holder lười, JLS 12.4.2, tấn công reflection &amp; serialization</span></code></pre>
-<p>Mọi khung output bên dưới đều chép nguyên văn từ lần chạy thật trên máy soạn (<strong>JDK 21.0.9, macOS arm64, 10 lõi</strong> — số lần đảo lệnh và số voucher bị cấp vượt phụ thuộc kiến trúc CPU và lịch chạy luồng, nên máy bạn sẽ ra con số khác).</p>
+<p>Các kết quả mẫu dưới đây được trích từ các lần chạy trên máy soạn (<strong>JDK 21.0.9, macOS arm64, 10 lõi</strong> — số lần đảo lệnh và số voucher bị cấp vượt phụ thuộc kiến trúc CPU và lịch chạy luồng, nên máy bạn sẽ ra con số khác).</p>
 
 <h3>1. Sắp xếp lại lệnh của trình biên dịch và CPU: vì sao kết quả "không thể" xảy ra ngay trong Java thuần</h3>
 <p>Liên tưởng đời thường: hình dung một đầu bếp nấu đơn cho đúng một bàn — thực đơn ghi "luộc rau trước, rồi chiên trứng". Thấy bếp chảo đang nóng sẵn, đầu bếp chiên trứng trước rồi mới luộc rau; khi bưng ra, vị khách nhận đúng đĩa rau luộc và trứng chiên nên không hề phát hiện thứ tự nấu bị đảo. Sự tự do trong phạm vi một luồng đó gọi là <strong>ngữ nghĩa như-tuần-tự (as-if-serial semantics)</strong>: miễn là chạy một luồng không thấy kết quả khác đi, cả trình biên dịch JIT lẫn CPU đều được phép đảo thứ tự các lệnh đọc/ghi độc lập. Rắc rối chỉ bùng nổ khi có <em>hai</em> đầu bếp dùng chung một bảng gọi món mà không có luật chốt: việc đảo lệnh ở bếp này lập tức làm bếp kia đọc thấy một trạng thái vô lý!</p>
@@ -3832,7 +3832,7 @@ javac -Xlint:synchronization -d build 05-bay-khoa-string-integer.java
 java -XX:+UnlockDiagnosticVMOptions -XX:DiagnoseSyncOnValueBasedClasses=2 05-bay-khoa-string-integer.java --vb-only
 java -Djdk.virtualThreadScheduler.parallelism=2 -XX:StartFlightRecording=filename=pinning.jfr,settings=default 06-virtual-thread-pinning-jfr.java
 jfr print --events jdk.VirtualThreadPinned pinning.jfr         <span class="tok-comment"># section 6: inspect real JFR pinning events</span></code></pre>
-<p>Every output block below is copied verbatim from real runs on the author's machine (<strong>JDK 21.0.9, macOS arm64, 10 cores</strong> — exact timings, heap addresses, and race counts depend on hardware and thread scheduling, so your machine will print different numbers).</p>
+<p>The sample outputs below come from runs on the author's machine (<strong>JDK 21.0.9, macOS arm64, 10 cores</strong> — exact timings, heap addresses, and race counts depend on hardware and thread scheduling, so your machine will print different numbers).</p>
 
 <h3>1. Monitor and bytecode: monitorenter/monitorexit vs. ACC_SYNCHRONIZED</h3>
 <p>Everyday analogy: imagine a private meeting room with a smart badge reader on the door (the <strong>monitor</strong>). Only one employee can hold the room at a time. Outside the door sits a reception hallway (<strong>EntryList</strong>) for colleagues waiting for the room to become free (<code>BLOCKED</code>). Inside the room is a quiet lounge corner (<strong>WaitSet</strong>): if the current owner realizes the projector hasn't arrived yet, they temporarily step into the lounge and hand back the key (<code>wait()</code> → <code>WAITING</code>) until someone announces the projector is ready (<code>notifyAll()</code>). When that happens, they walk back out to the reception hallway and compete for the door badge again.</p>
@@ -4295,6 +4295,50 @@ class TaiNhapVaWaitNhieuTang {
 <div class="pitfall co-tieu-de"><p><strong>Trap — nested-monitor lockout is an invisible deadlock that jstack will NOT flag as "Found one Java-level deadlock".</strong> If Part C called <code>inner.wait()</code> without a timeout, <code>holder</code> would stay in <code>WAITING</code> forever (holding <code>outer</code>) while <code>notifier</code> stayed in <code>BLOCKED</code> forever (waiting for <code>outer</code> to notify <code>inner</code>). Because HotSpot's automatic deadlock detector looks for a cycle of <code>BLOCKED</code>/lock-waiting edges and cannot know which thread was supposed to call <code>notify()</code>, <code>jstack</code> will NOT print its usual deadlock banner! Never call <code>wait()</code> while holding a second outer monitor.</p></div>
 
 <p><strong>What does that invisible lockout actually look like in a real thread dump?</strong> If we remove the <code>250</code> ms timeout (<code>03b-nested-jstack.java</code>) and capture a HotSpot thread dump (via <code>jstack &lt;pid&gt;</code> or <code>kill -QUIT &lt;pid&gt;</code>), there is <strong>no</strong> <code>Found one Java-level deadlock</code> section at the bottom — you have to read three monitor lines yourself:</p>
+<p>Run <code>java 03b-nested-jstack.java</code>. The program captures both threads via JMX, then interrupts the holder so both can exit. Addresses and line numbers can differ from this excerpt.</p>
+<pre><code class="language-java">// 03b-nested-jstack.java
+import java.lang.management.ManagementFactory;
+import javax.management.ObjectName;
+import java.util.concurrent.CountDownLatch;
+
+class NestedJstackDemo {
+    public static void main(String[] args) throws Exception {
+        Object outer = new Object(), inner = new Object();
+        var ready = new CountDownLatch(1);
+        Thread holder = Thread.ofPlatform().name("nested-holder").daemon().start(() -&gt; {
+            synchronized (outer) {
+                synchronized (inner) {
+                    ready.countDown();
+                    try { for (;;) inner.wait(); }
+                    catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                }
+            }
+        });
+        ready.await();
+        Thread notifier = Thread.ofPlatform().name("nested-notifier").daemon().start(() -&gt; {
+            synchronized (outer) {
+                synchronized (inner) { inner.notifyAll(); }
+            }
+        });
+        try {
+            long end = System.nanoTime() + 3_000_000_000L;
+            while (holder.getState() != Thread.State.WAITING ||
+                   notifier.getState() != Thread.State.BLOCKED) {
+                if (System.nanoTime() &gt;= end) throw new IllegalStateException("No snapshot");
+                Thread.sleep(1);
+            }
+            String dump = (String) ManagementFactory.getPlatformMBeanServer().invoke(
+                new ObjectName("com.sun.management:type=DiagnosticCommand"), "threadPrint",
+                new Object[]{new String[]{"-l"}}, new String[]{String[].class.getName()});
+            for (String block : dump.split("&#92;&#92;R&#92;&#92;R"))
+                if (block.contains("&#92;"nested-")) System.out.println(block);
+        } finally {
+            holder.interrupt();
+            holder.join();
+            notifier.join();
+        }
+    }
+}</code></pre>
 <div class="out">"nested-holder" #28 [34307] daemon prio=5 os_prio=31 cpu=0.08ms elapsed=0.03s tid=0x000000770f686a00 nid=34307 in Object.wait()  [0x00000001711d2000]
    java.lang.Thread.State: WAITING (on object monitor)
 	at java.lang.Object.wait0(java.base@21.0.9/Native Method)
@@ -4307,7 +4351,7 @@ class TaiNhapVaWaitNhieuTang {
 …
 "nested-notifier" #29 [34819] daemon prio=5 os_prio=31 cpu=0.11ms elapsed=0.03s tid=0x000000770f687100 nid=34819 waiting for monitor entry  [0x00000001713de000]
    java.lang.Thread.State: BLOCKED (on object monitor)
-	at NestedJstackDemo.lambda$main$1(03b-nested-jstack.java:28)
+	at NestedJstackDemo.lambda$main$1(03b-nested-jstack.java:22)
 	- waiting to lock &lt;0x0000007020132f28&gt; (a java.lang.Object)</div>
 <p>Read those three markers like a detective: (1) <code>waiting on &lt;0x0000007020132f38&gt;</code> means <code>nested-holder</code> released <code>inner</code> and is parked in <code>WAITING (on object monitor)</code> (HotSpot still prints <code>locked &lt;0x…2f38&gt;</code> on the enclosing frame to show which monitor was entered before <code>wait()</code>); (2) <code>locked &lt;0x0000007020132f28&gt;</code> proves <code>nested-holder</code> is <strong>still holding <code>outer</code></strong> while asleep; and (3) <code>waiting to lock &lt;0x0000007020132f28&gt;</code> shows <code>nested-notifier</code> is stuck in <code>BLOCKED</code> waiting for that exact same <code>outer</code> monitor. We cover full thread-dump diagnosis in <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-10-1-deadlock-livelock">Lesson 10.1</a> and <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-3-thread-dump-cpu">Lesson 12.3</a>.</p>
 
@@ -4415,20 +4459,87 @@ class WaitNotifyVongWhile {
             return item;
         }
     }
-    // ... demoIfVsWhile (1 producer + 4 consumers) and demoNotifySingleSlot (2 producers + 2 consumers, cap=1)
+
+    static void demo(boolean useIf, boolean all, int producers, int consumers)
+            throws InterruptedException {
+        var box = new TicketMailbox(1);
+        var taken = new AtomicInteger();
+        var empty = new AtomicInteger();
+        var done = new java.util.concurrent.CountDownLatch(400);
+        var workers = new java.util.ArrayList&lt;Thread&gt;();
+        for (int i = 0; i &lt; consumers; i++) {
+            workers.add(Thread.ofPlatform().name("C" + i).start(() -&gt; {
+                try {
+                    for (;;) {
+                        synchronized (box) {
+                            String item = useIf ? box.takeWithIf() : box.takeWithWhile(all);
+                            if (item == null) {
+                                if (box.closed) return;
+                                empty.incrementAndGet();
+                            } else {
+                                taken.incrementAndGet();
+                                done.countDown();
+                            }
+                        }
+                    }
+                } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            }));
+        }
+        for (int i = 0; i &lt; producers; i++) {
+            workers.add(Thread.ofPlatform().name("P" + i).start(() -&gt; {
+                try {
+                    for (int n = 0; n &lt; 400 / producers; n++) box.put("ticket", all);
+                } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            }));
+        }
+        try {
+            boolean ok = done.await(2, java.util.concurrent.TimeUnit.SECONDS);
+            if (producers == 1)
+                System.out.printf("  mode=%-5s -&gt; consumed=%d/400, empty-queue wakeups before close=%d%n",
+                        useIf ? "if" : "while", taken.get(), empty.get());
+            else {
+                System.out.printf("  %-11s -&gt; %s: consumed=%d/400", all ? "notifyAll()" : "notify()",
+                        ok ? "COMPLETED cleanly" : "STUCK (timeout)", taken.get());
+                if (!ok) for (int i : new int[]{2, 3, 0, 1}) {
+                    Thread t = workers.get(i);
+                    System.out.print(" " + t.getName() + "=" + t.getState());
+                }
+                System.out.println();
+            }
+        } finally {
+            box.close();
+            workers.forEach(Thread::interrupt);
+            for (Thread t : workers) t.join();
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("=== Part A: Calling wait() without owning monitor ===");
+        try { new Object().wait(); }
+        catch (IllegalMonitorStateException e) {
+            System.out.println("  caught: IllegalMonitorStateException (" + e.getMessage() + ")");
+        }
+        System.out.println("=== Part B: 'if' vs 'while' with 1 producer and 4 consumers ===");
+        demo(true, true, 1, 4);
+        demo(false, true, 1, 4);
+        System.out.println("=== Part C: notify() vs notifyAll() on a 1-slot buffer (2 producers + 2 consumers) ===");
+        demo(false, false, 2, 2);
+        demo(false, true, 2, 2);
+    }
 }</code></pre>
+<p>Run <code>java 04-wait-notify-vong-while.java</code>. Each trial waits up to two seconds before cleaning up the workers. Wakeups, ticket counts and whether notify() stalls depend on scheduling.</p>
 <div class="out">=== Part A: Calling wait() without owning monitor ===
   caught: IllegalMonitorStateException (current thread is not owner)
 
 === Part B: 'if' vs 'while' with 1 producer and 4 consumers ===
-  mode=if    -&gt; consumed=400/400, empty-queue wakeups before close=55
+  mode=if    -&gt; consumed=400/400, empty-queue wakeups before close=9
   mode=while -&gt; consumed=400/400, empty-queue wakeups before close=0
 
 === Part C: notify() vs notifyAll() on a 1-slot buffer (2 producers + 2 consumers) ===
-  notify()    -&gt; STUCK (lost signal / wrong-role wakeup)! consumed=2/400 | P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING
+  notify()    -&gt; STUCK (timeout): consumed=1/400 P0=WAITING P1=WAITING C0=WAITING C1=WAITING
   notifyAll() -&gt; COMPLETED cleanly: consumed=400/400</div>
 
-<p>Look directly at the <code>STUCK</code> line in that real output — <code>notify() -&gt; STUCK (lost signal / wrong-role wakeup)! consumed=2/400 | P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING</code>: after just <strong>2 out of 400</strong> tickets, <code>notify()</code> woke the wrong role and froze all four threads! Switching to <code>notifyAll()</code> completed all 400/400 cleanly. (And in <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs">Lesson 8.4</a>, you will see how <code>ReentrantLock</code> with two separate <code>Condition</code> objects — <code>notFull</code> and <code>notEmpty</code> — lets you wake <em>only</em> the right role without waking everyone, which is exactly how JDK's <code>ArrayBlockingQueue</code> works.)</p>
+<p>Look directly at the <code>STUCK</code> line in that real output — <code>notify() -&gt; STUCK (timeout): consumed=1/400 P0=WAITING P1=WAITING C0=WAITING C1=WAITING</code>: after just <strong>1 out of 400</strong> tickets, <code>notify()</code> woke the wrong role and froze all four threads! Switching to <code>notifyAll()</code> completed all 400/400 cleanly. (And in <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs">Lesson 8.4</a>, you will see how <code>ReentrantLock</code> with two separate <code>Condition</code> objects — <code>notFull</code> and <code>notEmpty</code> — lets you wake <em>only</em> the right role without waking everyone, which is exactly how JDK's <code>ArrayBlockingQueue</code> works.)</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — mistaking Thread.sleep() for Object.wait(), or notifying before mutating state.</strong> As proven in <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Lesson 8.1</a>, <code>Thread.sleep()</code> does <strong>not</strong> release any monitor — sleeping inside <code>synchronized</code> holds every waiting thread hostage. Also always mutate the condition variable <em>before</em> calling <code>notifyAll()</code>, and remember that <code>notify()</code> is safe only when two strict conditions hold simultaneously (Goetz, <em>Java Concurrency in Practice</em>): (1) uniform waiters (every thread in the WaitSet waits on the exact same predicate), and (2) one-in, one-out (each notification enables at most one waiter to proceed). When in doubt, default to <code>notifyAll()</code> — or better yet, use <code>BlockingQueue</code> (<a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-4-dong-bo-hoa">Lesson 9.4</a>).</p></div>
 
@@ -4459,8 +4570,10 @@ public static Integer valueOf(int i) {
 
 class BayKhoaStringInteger {
     static class BillingModule {
+        final java.util.concurrent.CountDownLatch entered = new java.util.concurrent.CountDownLatch(1);
         void process() {
             synchronized ("SYNC_KEY") {
+                entered.countDown();
                 try { Thread.sleep(150); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
             }
         }
@@ -4494,41 +4607,74 @@ class BayKhoaStringInteger {
             valueBasedTrapForCompilerWarning();
             return;
         }
-        // Part A: BillingModule holds "SYNC_KEY" while AuditModule waits on its own "SYNC_KEY"
-        // Part B: Integer.valueOf(42) == valueOf(42) vs Integer.valueOf(1000) == valueOf(1000)
-        // Part C: 4 threads x 50,000 increments on brokenBoxCounter vs PRIVATE_LOCK
+        String k1 = "SYNC_KEY", k2 = new String(k1).intern();
+        System.out.println("=== Part A: String literal / intern() shares one JVM-wide monitor ===");
+        System.out.printf("  k1 == k2 ? %s (identityHashCode k1=0x%x, k2=0x%x)%n",
+                k1 == k2, System.identityHashCode(k1), System.identityHashCode(k2));
+        var billing = new BillingModule();
+        Thread owner = Thread.startVirtualThread(billing::process);
+        billing.entered.await();
+        long wait = new AuditModule().measureBlockedWaitMs();
+        owner.join();
+        System.out.println("  AuditModule waited " + wait + " ms on BillingModule's unrelated &#92;"SYNC_KEY&#92;" literal!");
+
+        System.out.println("=== Part B: IntegerCache (default settings) ===");
+        for (int n : new int[]{42, 1000}) {
+            boolean same = Integer.valueOf(n) == Integer.valueOf(n);
+            System.out.printf("  Integer.valueOf(%d) == Integer.valueOf(%d) : %s%n", n, n, same);
+        }
+
+        System.out.println("=== Part C: Locking on mutable Integer field (brokenBoxCounter++) ===");
+        Thread[] workers = new Thread[4];
+        var gate = new java.util.concurrent.CountDownLatch(1);
+        for (int i = 0; i &lt; workers.length; i++) {
+            workers[i] = Thread.ofPlatform().start(() -&gt; {
+                try { gate.await(); }
+                catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
+                for (int j = 0; j &lt; 50_000; j++) {
+                    synchronized (brokenBoxCounter) {
+                        brokenBoxCounter++;
+                    }
+                    synchronized (PRIVATE_LOCK) { safeCounter++; }
+                }
+            });
+        }
+        gate.countDown();
+        for (Thread worker : workers) worker.join();
+        System.out.println("  4 threads x 50,000 (expected 200000):");
+        System.out.println("  synchronized (brokenBoxCounter) -&gt; " + brokenBoxCounter);
+        System.out.println("  synchronized (PRIVATE_LOCK)     -&gt; " + safeCounter);
     }
 }</code></pre>
-<div class="out">chay/jvc-8-3-synchronized-ben-trong/05-bay-khoa-string-integer.java:33: warning: [synchronization] attempt to synchronize on an instance of a value-based class
+<p>Sample run with the default Integer cache. The wait and the racy count vary. Even a correct total once cannot prove mutual exclusion.</p>
+<div class="out">05-bay-khoa-string-integer.java:29: warning: [synchronization] attempt to synchronize on an instance of a value-based class
         synchronized (cached) {
         ^
-chay/jvc-8-3-synchronized-ben-trong/05-bay-khoa-string-integer.java:35: warning: [synchronization] attempt to synchronize on an instance of a value-based class
+05-bay-khoa-string-integer.java:31: warning: [synchronization] attempt to synchronize on an instance of a value-based class
             synchronized (opt) {
             ^
-chay/jvc-8-3-synchronized-ben-trong/05-bay-khoa-string-integer.java:76: warning: [synchronization] attempt to synchronize on an instance of a value-based class
+05-bay-khoa-string-integer.java:67: warning: [synchronization] attempt to synchronize on an instance of a value-based class
                     synchronized (brokenBoxCounter) {
                     ^
 3 warnings
 === Part A: String literal / intern() shares one JVM-wide monitor ===
-  k1 == k2 ? true (identityHashCode k1=0x6b2ea799, k2=0x6b2ea799)
-  AuditModule waited 131 ms on BillingModule's unrelated "SYNC_KEY" literal!
-
-=== Part B: IntegerCache (-128..127) vs new Integer (&gt;127) ===
-  Integer.valueOf(42)   == Integer.valueOf(42)   : true (SHARED monitor across whole JVM!)
-  Integer.valueOf(1000) == Integer.valueOf(1000) : false (DIFFERENT objects -&gt; ZERO mutual exclusion!)
-
+  k1 == k2 ? true (identityHashCode k1=0x128d2484, k2=0x128d2484)
+  AuditModule waited 150 ms on BillingModule's unrelated "SYNC_KEY" literal!
+=== Part B: IntegerCache (default settings) ===
+  Integer.valueOf(42) == Integer.valueOf(42) : true
+  Integer.valueOf(1000) == Integer.valueOf(1000) : false
 === Part C: Locking on mutable Integer field (brokenBoxCounter++) ===
   4 threads x 50,000 (expected 200000):
-  synchronized (brokenBoxCounter) -&gt; 159506 (WRONG: lock object mutated!)
-  synchronized (PRIVATE_LOCK)     -&gt; 200000 (EXACT)</div>
+  synchronized (brokenBoxCounter) -&gt; 196682
+  synchronized (PRIVATE_LOCK)     -&gt; 200000</div>
 
 <p>Even better: in staging or CI you can turn on JEP 390's runtime diagnostic flag <code>-XX:+UnlockDiagnosticVMOptions -XX:DiagnoseSyncOnValueBasedClasses=2</code> (value <code>1</code> aborts the JVM with a fatal error; value <code>2</code> logs every violation with a full stack trace — catching even third-party JARs you didn't compile!):</p>
 <div class="out">[0.370s][info][valuebasedclasses] Synchronizing on object 0x00000072004c6630 of klass java.lang.Integer
-[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:33)
+[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:29)
 [0.370s][info][valuebasedclasses] 	- locked &lt;0x00000072004c6630&gt; (a java.lang.Integer)
 …
 [0.370s][info][valuebasedclasses] Synchronizing on object 0x00000070201fd060 of klass java.util.Optional
-[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:35)
+[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:31)
 [0.370s][info][valuebasedclasses] 	- locked &lt;0x00000070201fd060&gt; (a java.util.Optional)</div>
 
 <p><strong>The golden rule:</strong> Always declare a dedicated, private, final lock object: <code>private final Object lock = new Object();</code>. Nobody outside your class can see it, no reassignment can swap it, and it is never pooled or value-based.</p>
@@ -4619,7 +4765,7 @@ virtualThreadScheduler.parallelism = 2
     java.lang.VirtualThread.parkNanos(long) line: 648
     java.lang.VirtualThread.sleepNanos(long) line: 807
     java.lang.Thread.sleep(long) line: 507
-    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28
+    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23
     ...
   ]
 }
@@ -4633,7 +4779,7 @@ jdk.VirtualThreadPinned {
     java.lang.VirtualThread.parkNanos(long) line: 648
     java.lang.VirtualThread.sleepNanos(long) line: 807
     java.lang.Thread.sleep(long) line: 507
-    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28
+    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23
     ...
   ]
 }
@@ -4647,12 +4793,12 @@ jdk.VirtualThreadPinned {
     java.lang.VirtualThread.parkNanos(long) line: 648
     java.lang.VirtualThread.sleepNanos(long) line: 807
     java.lang.Thread.sleep(long) line: 507
-    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28
+    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23
     ...
   ]
 }</div>
 
-<p>Read the JFR timestamps: <code>.506</code> (threads 134–135), <code>.568</code> (threads 136–137), <code>.631</code> (threads 138–139), <code>.696</code> (threads 140–141) — you can literally see the 2 carriers executing 4 serialized ~63 ms waves, and the exact culprit line <code>VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28</code> via <code>VirtualThread.parkOnCarrierThread</code>!</p>
+<p>Read the JFR timestamps: <code>.506</code> (threads 134–135), <code>.568</code> (threads 136–137), <code>.631</code> (threads 138–139), <code>.696</code> (threads 140–141) — you can literally see the 2 carriers executing 4 serialized ~63 ms waves, and the exact culprit line <code>VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23</code> via <code>VirtualThread.parkOnCarrierThread</code>!</p>
 
 <p><strong>What changed in JDK 24 — JEP 491 ("Synchronize Virtual Threads without Pinning")?</strong> (Described conceptually here since our demo environment runs JDK 21.0.9.) JEP 491 re-engineered HotSpot's monitor implementation so that <strong>virtual threads themselves</strong> — not their carrier OS threads — acquire, hold, and release object monitors. As a result, starting in JDK 24 (and JDK 25 LTS):</p>
 <ul>
@@ -4821,7 +4967,7 @@ javac -Xlint:synchronization -d build 05-bay-khoa-string-integer.java
 java -XX:+UnlockDiagnosticVMOptions -XX:DiagnoseSyncOnValueBasedClasses=2 05-bay-khoa-string-integer.java --vb-only
 java -Djdk.virtualThreadScheduler.parallelism=2 -XX:StartFlightRecording=filename=pinning.jfr,settings=default 06-virtual-thread-pinning-jfr.java
 jfr print --events jdk.VirtualThreadPinned pinning.jfr         <span class="tok-comment"># mục 6: đọc sự kiện ghim carrier thật từ JFR</span></code></pre>
-<p>Mọi khối output phía dưới đều được chép nguyên văn từ lần chạy thật trên máy soạn (<strong>JDK 21.0.9, macOS arm64, 10 lõi</strong> — thời gian chạy, địa chỉ heap và số lần mất cập nhật phụ thuộc phần cứng và lịch điều phối luồng, nên máy bạn sẽ ra con số khác).</p>
+<p>Các kết quả mẫu dưới đây được trích từ các lần chạy trên máy soạn (<strong>JDK 21.0.9, macOS arm64, 10 lõi</strong> — thời gian chạy, địa chỉ heap và số lần mất cập nhật phụ thuộc phần cứng và lịch điều phối luồng, nên máy bạn sẽ ra con số khác).</p>
 
 <h3>1. Monitor và bytecode: monitorenter/monitorexit khác ACC_SYNCHRONIZED ở đâu</h3>
 <p>Liên tưởng đời thường: hãy tưởng tượng một phòng họp kín có đầu đọc thẻ từ gắn trên cửa (<strong>monitor</strong> — bộ giám sát độc quyền). Tại một thời điểm chỉ một nhân viên được giữ quyền dùng phòng. Ngoài cửa là hành lang chờ (<strong>EntryList</strong> — danh sách chờ vào) dành cho đồng nghiệp đang đứng đợi tới lượt (<code>BLOCKED</code>). Bên trong phòng có một góc ghế nghỉ (<strong>WaitSet</strong> — tập chờ điều kiện): nếu người đang giữ phòng thấy máy chiếu chưa mang tới, họ tạm bước ra ghế nghỉ và trả lại thẻ cửa (<code>wait()</code> → <code>WAITING</code>) cho tới khi có người báo máy chiếu đã sẵn sàng (<code>notifyAll()</code>). Lúc đó họ phải quay ra hành lang chờ và xếp lượt quẹt thẻ lại từ đầu.</p>
@@ -5284,6 +5430,50 @@ class TaiNhapVaWaitNhieuTang {
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — tắc khoá do lồng monitor (nested-monitor lockout) là deadlock tàng hình mà jstack KHÔNG báo "Found one Java-level deadlock".</strong> Nếu Phần C gọi <code>inner.wait()</code> không hạn giờ, <code>holder</code> sẽ ngủ ở <code>WAITING</code> vĩnh viễn (tay vẫn giữ chặt <code>outer</code>), còn <code>notifier</code> đứng <code>BLOCKED</code> vĩnh viễn (chờ <code>outer</code> để vào đánh thức <code>inner</code>). Vì bộ phát hiện deadlock tự động của HotSpot chỉ tìm chu trình chờ khoá <code>BLOCKED</code> và không thể đoán luồng nào "đáng lẽ phải gọi <code>notify()</code>", <code>jstack</code> sẽ không hề in dòng cảnh báo deadlock quen thuộc! Đừng bao giờ gọi <code>wait()</code> khi tay đang giữ một monitor vòng ngoài khác.</p></div>
 
 <p><strong>Vậy lỗi tắc khoá tàng hình đó trông ra sao trong thread dump thật?</strong> Nếu ta bỏ hạn giờ <code>250</code> ms (<code>03b-nested-jstack.java</code>) rồi chụp thread dump của HotSpot (bằng <code>jstack &lt;pid&gt;</code> hoặc <code>kill -QUIT &lt;pid&gt;</code>), cuối bản dump <strong>không hề có</strong> mục <code>Found one Java-level deadlock</code> — bạn phải tự đọc ba dòng đánh dấu monitor:</p>
+<p>Chạy <code>java 03b-nested-jstack.java</code>. Chương trình tự chụp hai luồng qua JMX rồi ngắt luồng giữ khoá để cả hai thoát. Địa chỉ và số dòng có thể khác bản trích dưới đây.</p>
+<pre><code class="language-java">// 03b-nested-jstack.java
+import java.lang.management.ManagementFactory;
+import javax.management.ObjectName;
+import java.util.concurrent.CountDownLatch;
+
+class NestedJstackDemo {
+    public static void main(String[] args) throws Exception {
+        Object outer = new Object(), inner = new Object();
+        var ready = new CountDownLatch(1);
+        Thread holder = Thread.ofPlatform().name("nested-holder").daemon().start(() -&gt; {
+            synchronized (outer) {
+                synchronized (inner) {
+                    ready.countDown();
+                    try { for (;;) inner.wait(); }
+                    catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                }
+            }
+        });
+        ready.await();
+        Thread notifier = Thread.ofPlatform().name("nested-notifier").daemon().start(() -&gt; {
+            synchronized (outer) {
+                synchronized (inner) { inner.notifyAll(); }
+            }
+        });
+        try {
+            long end = System.nanoTime() + 3_000_000_000L;
+            while (holder.getState() != Thread.State.WAITING ||
+                   notifier.getState() != Thread.State.BLOCKED) {
+                if (System.nanoTime() &gt;= end) throw new IllegalStateException("No snapshot");
+                Thread.sleep(1);
+            }
+            String dump = (String) ManagementFactory.getPlatformMBeanServer().invoke(
+                new ObjectName("com.sun.management:type=DiagnosticCommand"), "threadPrint",
+                new Object[]{new String[]{"-l"}}, new String[]{String[].class.getName()});
+            for (String block : dump.split("&#92;&#92;R&#92;&#92;R"))
+                if (block.contains("&#92;"nested-")) System.out.println(block);
+        } finally {
+            holder.interrupt();
+            holder.join();
+            notifier.join();
+        }
+    }
+}</code></pre>
 <div class="out">"nested-holder" #28 [34307] daemon prio=5 os_prio=31 cpu=0.08ms elapsed=0.03s tid=0x000000770f686a00 nid=34307 in Object.wait()  [0x00000001711d2000]
    java.lang.Thread.State: WAITING (on object monitor)
 	at java.lang.Object.wait0(java.base@21.0.9/Native Method)
@@ -5296,7 +5486,7 @@ class TaiNhapVaWaitNhieuTang {
 …
 "nested-notifier" #29 [34819] daemon prio=5 os_prio=31 cpu=0.11ms elapsed=0.03s tid=0x000000770f687100 nid=34819 waiting for monitor entry  [0x00000001713de000]
    java.lang.Thread.State: BLOCKED (on object monitor)
-	at NestedJstackDemo.lambda$main$1(03b-nested-jstack.java:28)
+	at NestedJstackDemo.lambda$main$1(03b-nested-jstack.java:22)
 	- waiting to lock &lt;0x0000007020132f28&gt; (a java.lang.Object)</div>
 <p>Cách đọc ba dấu hiệu như thám tử: (1) <code>waiting on &lt;0x0000007020132f38&gt;</code> cho biết <code>nested-holder</code> đã nhả <code>inner</code> và đang ngủ ở <code>WAITING (on object monitor)</code> (HotSpot vẫn in <code>locked &lt;0x…2f38&gt;</code> ở khung hàm bên dưới để chỉ monitor đã vào trước khi gọi <code>wait()</code>); (2) <code>locked &lt;0x0000007020132f28&gt;</code> chứng minh <code>nested-holder</code> <strong>vẫn đang cầm chặt <code>outer</code></strong> trong lúc ngủ; và (3) <code>waiting to lock &lt;0x0000007020132f28&gt;</code> cho thấy <code>nested-notifier</code> đứng <code>BLOCKED</code> chờ đúng địa chỉ <code>outer</code> đó nên không bao giờ vào gọi <code>inner.notifyAll()</code> được. Ta sẽ đi sâu vào chẩn đoán thread dump ở <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-10-1-deadlock-livelock">Bài 10.1</a> và <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-3-thread-dump-cpu">Bài 12.3</a>.</p>
 
@@ -5404,20 +5594,87 @@ class WaitNotifyVongWhile {
             return item;
         }
     }
-    <span class="tok-comment">// ... demoIfVsWhile (1 producer + 4 consumer) và demoNotifySingleSlot (2 producer + 2 consumer, sức chứa 1)</span>
+
+    static void demo(boolean useIf, boolean all, int producers, int consumers)
+            throws InterruptedException {
+        var box = new TicketMailbox(1);
+        var taken = new AtomicInteger();
+        var empty = new AtomicInteger();
+        var done = new java.util.concurrent.CountDownLatch(400);
+        var workers = new java.util.ArrayList&lt;Thread&gt;();
+        for (int i = 0; i &lt; consumers; i++) {
+            workers.add(Thread.ofPlatform().name("C" + i).start(() -&gt; {
+                try {
+                    for (;;) {
+                        synchronized (box) {
+                            String item = useIf ? box.takeWithIf() : box.takeWithWhile(all);
+                            if (item == null) {
+                                if (box.closed) return;
+                                empty.incrementAndGet();
+                            } else {
+                                taken.incrementAndGet();
+                                done.countDown();
+                            }
+                        }
+                    }
+                } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            }));
+        }
+        for (int i = 0; i &lt; producers; i++) {
+            workers.add(Thread.ofPlatform().name("P" + i).start(() -&gt; {
+                try {
+                    for (int n = 0; n &lt; 400 / producers; n++) box.put("ticket", all);
+                } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            }));
+        }
+        try {
+            boolean ok = done.await(2, java.util.concurrent.TimeUnit.SECONDS);
+            if (producers == 1)
+                System.out.printf("  mode=%-5s -&gt; consumed=%d/400, empty-queue wakeups before close=%d%n",
+                        useIf ? "if" : "while", taken.get(), empty.get());
+            else {
+                System.out.printf("  %-11s -&gt; %s: consumed=%d/400", all ? "notifyAll()" : "notify()",
+                        ok ? "COMPLETED cleanly" : "STUCK (timeout)", taken.get());
+                if (!ok) for (int i : new int[]{2, 3, 0, 1}) {
+                    Thread t = workers.get(i);
+                    System.out.print(" " + t.getName() + "=" + t.getState());
+                }
+                System.out.println();
+            }
+        } finally {
+            box.close();
+            workers.forEach(Thread::interrupt);
+            for (Thread t : workers) t.join();
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("=== Part A: Calling wait() without owning monitor ===");
+        try { new Object().wait(); }
+        catch (IllegalMonitorStateException e) {
+            System.out.println("  caught: IllegalMonitorStateException (" + e.getMessage() + ")");
+        }
+        System.out.println("=== Part B: 'if' vs 'while' with 1 producer and 4 consumers ===");
+        demo(true, true, 1, 4);
+        demo(false, true, 1, 4);
+        System.out.println("=== Part C: notify() vs notifyAll() on a 1-slot buffer (2 producers + 2 consumers) ===");
+        demo(false, false, 2, 2);
+        demo(false, true, 2, 2);
+    }
 }</code></pre>
+<p>Chạy <code>java 04-wait-notify-vong-while.java</code>. Mỗi lượt chờ tối đa hai giây trước khi dọn các luồng. Số lần thức dậy, số vé đã lấy và việc có kẹt khi dùng notify() hay không tuỳ lịch chạy.</p>
 <div class="out">=== Part A: Calling wait() without owning monitor ===
   caught: IllegalMonitorStateException (current thread is not owner)
 
 === Part B: 'if' vs 'while' with 1 producer and 4 consumers ===
-  mode=if    -&gt; consumed=400/400, empty-queue wakeups before close=55
+  mode=if    -&gt; consumed=400/400, empty-queue wakeups before close=9
   mode=while -&gt; consumed=400/400, empty-queue wakeups before close=0
 
 === Part C: notify() vs notifyAll() on a 1-slot buffer (2 producers + 2 consumers) ===
-  notify()    -&gt; STUCK (lost signal / wrong-role wakeup)! consumed=2/400 | P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING
+  notify()    -&gt; STUCK (timeout): consumed=1/400 P0=WAITING P1=WAITING C0=WAITING C1=WAITING
   notifyAll() -&gt; COMPLETED cleanly: consumed=400/400</div>
 
-<p>Nhìn thẳng dòng <code>STUCK</code> trong output chạy thật — <code>notify() -&gt; STUCK (lost signal / wrong-role wakeup)! consumed=2/400 | P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING</code>: mới đi qua đúng <strong>2 trên 400</strong> vé, <code>notify()</code> đánh thức nhầm vai trò làm đóng băng toàn bộ bốn luồng! Đổi sang <code>notifyAll()</code> thì chạy sạch 400/400. (Và sang <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs">Bài 8.4</a>, bạn sẽ thấy <code>ReentrantLock</code> với hai hàng đợi <code>Condition</code> tách riêng — <code>notFull</code> và <code>notEmpty</code> — giúp đánh thức <em>đúng</em> vai trò cần gọi mà không làm ồn cả nhóm, đúng cách <code>ArrayBlockingQueue</code> của JDK được viết.)</p>
+<p>Nhìn thẳng dòng <code>STUCK</code> trong output chạy thật — <code>notify() -&gt; STUCK (timeout): consumed=1/400 P0=WAITING P1=WAITING C0=WAITING C1=WAITING</code>: mới đi qua đúng <strong>1 trên 400</strong> vé, <code>notify()</code> đánh thức nhầm vai trò làm đóng băng toàn bộ bốn luồng! Đổi sang <code>notifyAll()</code> thì chạy sạch 400/400. (Và sang <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs">Bài 8.4</a>, bạn sẽ thấy <code>ReentrantLock</code> với hai hàng đợi <code>Condition</code> tách riêng — <code>notFull</code> và <code>notEmpty</code> — giúp đánh thức <em>đúng</em> vai trò cần gọi mà không làm ồn cả nhóm, đúng cách <code>ArrayBlockingQueue</code> của JDK được viết.)</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — nhầm Thread.sleep() với Object.wait(), hoặc gọi notify() trước khi đổi trạng thái.</strong> Như đã chứng minh ở <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Bài 8.1</a>, <code>Thread.sleep()</code> <strong>không</strong> nhả bất kỳ monitor nào — ngủ trong <code>synchronized</code> là bắt toàn bộ luồng khác đứng chết trân chờ bạn. Luôn cập nhật biến điều kiện <em>trước</em> khi gọi <code>notifyAll()</code>, và nhớ rằng <code>notify()</code> chỉ an toàn khi đồng thời thoả hai điều kiện ngặt nghèo (Goetz, <em>Java Concurrency in Practice</em>): (1) mọi luồng trong WaitSet đều chờ đúng một điều kiện giống hệt nhau (uniform waiters), và (2) mỗi tín hiệu chỉ đủ cho tối đa một luồng đi tiếp (one-in, one-out). Còn phân vân thì cứ dùng <code>notifyAll()</code> — hoặc tốt hơn nữa là dùng <code>BlockingQueue</code> (<a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-4-dong-bo-hoa">Bài 9.4</a>).</p></div>
 
@@ -5448,8 +5705,10 @@ public static Integer valueOf(int i) {
 
 class BayKhoaStringInteger {
     static class BillingModule {
+        final java.util.concurrent.CountDownLatch entered = new java.util.concurrent.CountDownLatch(1);
         void process() {
             synchronized ("SYNC_KEY") {
+                entered.countDown();
                 try { Thread.sleep(150); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
             }
         }
@@ -5483,41 +5742,74 @@ class BayKhoaStringInteger {
             valueBasedTrapForCompilerWarning();
             return;
         }
-        <span class="tok-comment">// Phần A: BillingModule giữ "SYNC_KEY" trong khi AuditModule đứng chờ trên đúng chuỗi "SYNC_KEY" của nó</span>
-        <span class="tok-comment">// Phần B: Integer.valueOf(42) == valueOf(42) so với Integer.valueOf(1000) == valueOf(1000)</span>
-        <span class="tok-comment">// Phần C: 4 luồng x 50.000 lần tăng trên brokenBoxCounter so với PRIVATE_LOCK</span>
+        String k1 = "SYNC_KEY", k2 = new String(k1).intern();
+        System.out.println("=== Part A: String literal / intern() shares one JVM-wide monitor ===");
+        System.out.printf("  k1 == k2 ? %s (identityHashCode k1=0x%x, k2=0x%x)%n",
+                k1 == k2, System.identityHashCode(k1), System.identityHashCode(k2));
+        var billing = new BillingModule();
+        Thread owner = Thread.startVirtualThread(billing::process);
+        billing.entered.await();
+        long wait = new AuditModule().measureBlockedWaitMs();
+        owner.join();
+        System.out.println("  AuditModule waited " + wait + " ms on BillingModule's unrelated &#92;"SYNC_KEY&#92;" literal!");
+
+        System.out.println("=== Part B: IntegerCache (default settings) ===");
+        for (int n : new int[]{42, 1000}) {
+            boolean same = Integer.valueOf(n) == Integer.valueOf(n);
+            System.out.printf("  Integer.valueOf(%d) == Integer.valueOf(%d) : %s%n", n, n, same);
+        }
+
+        System.out.println("=== Part C: Locking on mutable Integer field (brokenBoxCounter++) ===");
+        Thread[] workers = new Thread[4];
+        var gate = new java.util.concurrent.CountDownLatch(1);
+        for (int i = 0; i &lt; workers.length; i++) {
+            workers[i] = Thread.ofPlatform().start(() -&gt; {
+                try { gate.await(); }
+                catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
+                for (int j = 0; j &lt; 50_000; j++) {
+                    synchronized (brokenBoxCounter) {
+                        brokenBoxCounter++;
+                    }
+                    synchronized (PRIVATE_LOCK) { safeCounter++; }
+                }
+            });
+        }
+        gate.countDown();
+        for (Thread worker : workers) worker.join();
+        System.out.println("  4 threads x 50,000 (expected 200000):");
+        System.out.println("  synchronized (brokenBoxCounter) -&gt; " + brokenBoxCounter);
+        System.out.println("  synchronized (PRIVATE_LOCK)     -&gt; " + safeCounter);
     }
 }</code></pre>
-<div class="out">chay/jvc-8-3-synchronized-ben-trong/05-bay-khoa-string-integer.java:33: warning: [synchronization] attempt to synchronize on an instance of a value-based class
+<p>Lần chạy mẫu dùng bộ đệm Integer mặc định. Thời gian chờ và số đếm khi tranh chấp có thể khác. Một lần đếm đúng chưa chứng minh được các luồng luôn loại trừ nhau.</p>
+<div class="out">05-bay-khoa-string-integer.java:29: warning: [synchronization] attempt to synchronize on an instance of a value-based class
         synchronized (cached) {
         ^
-chay/jvc-8-3-synchronized-ben-trong/05-bay-khoa-string-integer.java:35: warning: [synchronization] attempt to synchronize on an instance of a value-based class
+05-bay-khoa-string-integer.java:31: warning: [synchronization] attempt to synchronize on an instance of a value-based class
             synchronized (opt) {
             ^
-chay/jvc-8-3-synchronized-ben-trong/05-bay-khoa-string-integer.java:76: warning: [synchronization] attempt to synchronize on an instance of a value-based class
+05-bay-khoa-string-integer.java:67: warning: [synchronization] attempt to synchronize on an instance of a value-based class
                     synchronized (brokenBoxCounter) {
                     ^
 3 warnings
 === Part A: String literal / intern() shares one JVM-wide monitor ===
-  k1 == k2 ? true (identityHashCode k1=0x6b2ea799, k2=0x6b2ea799)
-  AuditModule waited 131 ms on BillingModule's unrelated "SYNC_KEY" literal!
-
-=== Part B: IntegerCache (-128..127) vs new Integer (&gt;127) ===
-  Integer.valueOf(42)   == Integer.valueOf(42)   : true (SHARED monitor across whole JVM!)
-  Integer.valueOf(1000) == Integer.valueOf(1000) : false (DIFFERENT objects -&gt; ZERO mutual exclusion!)
-
+  k1 == k2 ? true (identityHashCode k1=0x128d2484, k2=0x128d2484)
+  AuditModule waited 150 ms on BillingModule's unrelated "SYNC_KEY" literal!
+=== Part B: IntegerCache (default settings) ===
+  Integer.valueOf(42) == Integer.valueOf(42) : true
+  Integer.valueOf(1000) == Integer.valueOf(1000) : false
 === Part C: Locking on mutable Integer field (brokenBoxCounter++) ===
   4 threads x 50,000 (expected 200000):
-  synchronized (brokenBoxCounter) -&gt; 159506 (WRONG: lock object mutated!)
-  synchronized (PRIVATE_LOCK)     -&gt; 200000 (EXACT)</div>
+  synchronized (brokenBoxCounter) -&gt; 196682
+  synchronized (PRIVATE_LOCK)     -&gt; 200000</div>
 
 <p>Thậm chí ở môi trường staging hay CI, bạn có thể bật cờ chẩn đoán lúc chạy của JEP 390 là <code>-XX:+UnlockDiagnosticVMOptions -XX:DiagnoseSyncOnValueBasedClasses=2</code> (giá trị <code>1</code> làm JVM dừng khẩn cấp ngay khi gặp lỗi; giá trị <code>2</code> ghi log kèm stack trace đầy đủ — bắt được cả lỗi giấu bên trong thư viện JAR bên thứ ba mà bạn không tự biên dịch!):</p>
 <div class="out">[0.370s][info][valuebasedclasses] Synchronizing on object 0x00000072004c6630 of klass java.lang.Integer
-[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:33)
+[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:29)
 [0.370s][info][valuebasedclasses] 	- locked &lt;0x00000072004c6630&gt; (a java.lang.Integer)
 …
 [0.370s][info][valuebasedclasses] Synchronizing on object 0x00000070201fd060 of klass java.util.Optional
-[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:35)
+[0.370s][info][valuebasedclasses] 	at BayKhoaStringInteger.valueBasedTrapForCompilerWarning(05-bay-khoa-string-integer.java:31)
 [0.370s][info][valuebasedclasses] 	- locked &lt;0x00000070201fd060&gt; (a java.util.Optional)</div>
 
 <p><strong>Quy tắc vàng:</strong> Luôn khai báo một đối tượng khoá riêng, kín và bất biến tham chiếu: <code>private final Object lock = new Object();</code>. Không ai ngoài lớp chạm được vào nó, không lệnh gán nào đổi được tham chiếu của nó, và nó không bao giờ nằm trong pool hay là lớp value-based.</p>
@@ -5608,7 +5900,7 @@ virtualThreadScheduler.parallelism = 2
     java.lang.VirtualThread.parkNanos(long) line: 648
     java.lang.VirtualThread.sleepNanos(long) line: 807
     java.lang.Thread.sleep(long) line: 507
-    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28
+    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23
     ...
   ]
 }
@@ -5622,7 +5914,7 @@ jdk.VirtualThreadPinned {
     java.lang.VirtualThread.parkNanos(long) line: 648
     java.lang.VirtualThread.sleepNanos(long) line: 807
     java.lang.Thread.sleep(long) line: 507
-    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28
+    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23
     ...
   ]
 }
@@ -5636,12 +5928,12 @@ jdk.VirtualThreadPinned {
     java.lang.VirtualThread.parkNanos(long) line: 648
     java.lang.VirtualThread.sleepNanos(long) line: 807
     java.lang.Thread.sleep(long) line: 507
-    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28
+    VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23
     ...
   ]
 }</div>
 
-<p>Đọc thẳng mốc thời gian trong JFR: <code>.506</code> (luồng 134–135), <code>.568</code> (luồng 136–137), <code>.631</code> (luồng 138–139), <code>.696</code> (luồng 140–141) — bạn thấy rõ mồn một 2 carrier bị buộc chạy nối đuôi thành 4 đợt ~63 ms, cùng đúng dòng thủ phạm <code>VirtualThreadPinningJfr.blockingSleepInsideSync() line: 28</code> đi qua <code>VirtualThread.parkOnCarrierThread</code>!</p>
+<p>Đọc thẳng mốc thời gian trong JFR: <code>.506</code> (luồng 134–135), <code>.568</code> (luồng 136–137), <code>.631</code> (luồng 138–139), <code>.696</code> (luồng 140–141) — bạn thấy rõ mồn một 2 carrier bị buộc chạy nối đuôi thành 4 đợt ~63 ms, cùng đúng dòng thủ phạm <code>VirtualThreadPinningJfr.blockingSleepInsideSync() line: 23</code> đi qua <code>VirtualThread.parkOnCarrierThread</code>!</p>
 
 <p><strong>JDK 24 đã đổi gì — JEP 491 ("Synchronize Virtual Threads without Pinning")?</strong> (Mô tả theo đặc tả JEP vì máy soạn chạy JDK 21.0.9.) JEP 491 thiết kế lại cơ chế monitor của HotSpot để <strong>chính virtual thread</strong> — chứ không phải luồng mang HĐH — tự lấy, giữ và nhả monitor độc lập với carrier. Hệ quả từ JDK 24 (và JDK 25 LTS):</p>
 <ul>
@@ -5790,6 +6082,7 @@ jdk.VirtualThreadPinned {
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.4 · Locks &amp; AQS</span>
 <h2>Beyond synchronized: ReentrantLock, Condition, ReadWriteLock, StampedLock and the AQS engine underneath</h2>
+<div class="note-ct"><strong>Source files</strong> · The commands and sample output refer to complete source files in <code>chay/jvc-8-4-lock-aqs/</code>. The snippets here show selected steps. To reproduce a run, use the named file from that directory.</div>
 <p class="lead">In Lesson 8.3 you hit the three structural walls of <code>synchronized</code>: a thread stuck in <code>BLOCKED</code> ignores <code>interrupt()</code>, cannot give up after a timeout, and shares a single <code>WaitSet</code> across every condition. Java’s <code>java.util.concurrent.locks</code> package solves all three in pure Java — built on a single synchronizer engine called <strong>AQS</strong> (<code>AbstractQueuedSynchronizer</code>) and one parking primitive called <strong>LockSupport</strong>. In this lesson you will read the real JDK 21 source code of every lock, trigger their deadlocks safely, build your own AQS lock from scratch, and read <code>parkBlocker</code> straight out of a HotSpot thread dump.</p>
 
 <div class="callout ok">
@@ -6360,6 +6653,7 @@ getBlocker(reentrant-waiter)    = java.util.concurrent.locks.ReentrantLock$Nonfa
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.4 · Khoá &amp; AQS</span>
 <h2>Khoá ngoài synchronized: ReentrantLock, Condition, ReadWriteLock, StampedLock và bộ máy AQS bên dưới</h2>
+<div class="note-ct"><strong>Mã nguồn để chạy thử</strong> · Lệnh chạy và kết quả mẫu dùng các tệp đầy đủ trong <code>chay/jvc-8-4-lock-aqs/</code>. Bài chỉ trích các bước cần phân tích. Để chạy lại, bạn cần đúng tệp được nêu trong thư mục đó.</div>
 <p class="lead">Ở Bài 8.3, bạn đã đụng ba bức tường cấu trúc của <code>synchronized</code>: luồng bị kẹt ở trạng thái <code>BLOCKED</code> phớt lờ <code>interrupt()</code>, không thể bỏ cuộc sau một thời hạn chờ, và mọi điều kiện chờ phải ngồi chung đúng một <code>WaitSet</code>. Gói <code>java.util.concurrent.locks</code> giải quyết trọn cả ba ngay bằng mã Java thuần — xây trên một bộ máy đồng bộ chung là <strong>AQS</strong> (<code>AbstractQueuedSynchronizer</code> — bộ đồng bộ xếp hàng trừu tượng) và một nguyên thuỷ đỗ luồng tên là <strong>LockSupport</strong>. Trong bài này, bạn sẽ đọc thẳng mã nguồn JDK 21 của từng loại khoá, tự tay tái hiện các lỗi tự deadlock an toàn, tự viết khoá kế thừa AQS từ đầu, và đọc <code>parkBlocker</code> ngay trong thread dump HotSpot thật.</p>
 
 <div class="callout ok">
@@ -6939,6 +7233,7 @@ getBlocker(reentrant-waiter)    = java.util.concurrent.locks.ReentrantLock$Nonfa
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.5 · Atomics, CAS &amp; VarHandle</span>
 <h2>Updating shared state without locks: CAS loops, ABA, Striped64, VarHandle modes and the Treiber stack</h2>
+<div class="note-ct"><strong>Source files</strong> · The commands and sample output refer to complete source files in <code>chay/jvc-8-5-atomic-cas/</code>. The snippets here show selected steps. To reproduce a run, use the named file from that directory.</div>
 <p class="lead">Locks in <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-3-synchronized-ben-trong">Lesson 8.3</a> and <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs">Lesson 8.4</a> are <strong>pessimistic</strong>: before touching shared data, a thread acquires exclusive ownership and parks everyone else. When the update is small — incrementing a counter, advancing a state machine, or pushing a node onto a stack — parking and waking OS threads costs far more than the work itself. <strong>Atomics</strong> flip the strategy to <strong>optimistic</strong> concurrency built on a single CPU instruction: <strong>CAS (compare-and-swap)</strong>. In this lesson you will trace CAS down to the CPU and JDK 21 source code, reproduce the ABA bug deterministically, inspect <code>Striped64</code> live inside <code>LongAdder</code>, master all four <code>VarHandle</code> memory modes, and build a lock-free Treiber stack — while measuring where lock-free wins and where it collapses.</p>
 
 <div class="callout ok">
@@ -7531,6 +7826,7 @@ threads=8 (400000 push+pop, 5 runs after warm-up):
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.5 · Atomic, CAS &amp; VarHandle</span>
 <h2>Cập nhật dữ liệu dùng chung không cần khoá: vòng CAS, ABA, Striped64, chế độ VarHandle và ngăn xếp Treiber</h2>
+<div class="note-ct"><strong>Mã nguồn để chạy thử</strong> · Lệnh chạy và kết quả mẫu dùng các tệp đầy đủ trong <code>chay/jvc-8-5-atomic-cas/</code>. Bài chỉ trích các bước cần phân tích. Để chạy lại, bạn cần đúng tệp được nêu trong thư mục đó.</div>
 <p class="lead">Các khoá ở <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-3-synchronized-ben-trong">Bài 8.3</a> và <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs">Bài 8.4</a> đi theo triết lý <strong>bi quan (pessimistic)</strong>: trước khi chạm vào dữ liệu dùng chung, một luồng phải giành quyền độc chiếm và bắt mọi luồng khác ngủ chờ. Khi thao tác cập nhật cực ngắn — tăng một bộ đếm, chuyển trạng thái, hay đẩy một nút vào ngăn xếp — chi phí đưa luồng đi ngủ rồi đánh thức tốn hơn chính công việc đó rất nhiều. Họ <strong>Atomic (nguyên tử)</strong> lật ngược cách tiếp cận sang đồng thời <strong>lạc quan (optimistic)</strong> dựa trên một lệnh CPU: <strong>CAS (compare-and-swap — so sánh rồi hoán đổi)</strong>. Trong bài này bạn sẽ lần theo CAS từ phần cứng xuống mã nguồn JDK 21, tái hiện tất định lỗi ABA, soi sống lớp <code>Striped64</code> bên trong <code>LongAdder</code>, nắm trọn 4 chế độ truy cập bộ nhớ của <code>VarHandle</code>, và tự viết ngăn xếp không khoá Treiber — đồng thời đo thật để thấy lúc nào không khoá thắng và lúc nào nó thua khoá.</p>
 
 <div class="callout ok">
@@ -8131,6 +8427,7 @@ threads=8 (400000 push+pop, 5 runs after warm-up):
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.6 · Lab &amp; Project Milestone 8</span>
 <h2>Four concurrency incident tickets from VeloTicket Live — then upgrade CTCache into a 16-shard thread-safe engine</h2>
+<div class="note-ct"><strong>Source files</strong> · The commands and sample output refer to complete source files in <code>chay/jvc-8-6-lab/</code>. The snippets here show selected steps. To reproduce a run, use the named file from that directory.</div>
 <p class="lead">Reading concurrency rules feels obvious until eight threads collide in production and freeze a service with no stack trace. In this lab you triage four real-style Java 21 concurrency tickets — covering thread lifecycle, the Java Memory Model, <code>synchronized</code> monitors, <code>java.util.concurrent.locks</code>, and lock-free CAS/<code>VarHandle</code> — and then complete <strong>Project Milestone 8</strong> by upgrading CTCache into a 16-shard lock-striped concurrent engine.</p>
 
 <div class="callout ok"><p>↪ Already covered elsewhere on this site (quick recap, not re-taught here): basic threads, executors, race conditions, and JDK 21 virtual-thread pinning appear in <a href="/courses/spring-boot/learn?lessonSlug=sb-2-3-thread-executor">Spring Boot 2.3</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition">Spring Boot 2.4</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-5-virtual-threads">Spring Boot 2.5</a>, and <a href="/courses/spring-boot/learn?lessonSlug=sb-2-7-lab-2">Spring Boot 2.7 Lab</a>; OS-level threads, futexes, mutexes, and read-write locks appear in <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-3-1-luong">OS 3.1</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex">OS 5.2</a>, and <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore">OS 5.3</a>; race debugging appears in <a href="/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race">Debugging 8.1</a>. This lab builds directly on <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Lessons 8.1</a> through <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-5-atomic-cas">8.5</a> using all-new tickets, bytecode, HotSpot thread dumps, and JDK 21 source code.</p></div>
@@ -8222,7 +8519,7 @@ getState(): velo-reaper-hold=TIMED_WAITING, velo-checkout-wait=BLOCKED
 [SUA] UncaughtExceptionHandler ghi nhan: [velo-reaper-crash -&gt; IllegalStateException: Ma su kien rong khi don ghe het han]</div>
 <p class="note-ct">Measured on the authoring machine (OpenJDK 21.0.9, macOS arm64, 10 cores) — thread IDs, hex addresses, and milliseconds will differ on your machine, but the lock address relationship (<code>- locked &lt;0x...&gt;</code> matching <code>- waiting to lock &lt;0x...&gt;</code>) and states are deterministic.</p>
 <p>Look at how quickly you can diagnose the hang in Part B by searching the hex lock address: <code>velo-checkout-wait</code> is <code>BLOCKED (on object monitor)</code> waiting for <code>&lt;0x000000701feb05f0&gt;</code>, and searching the dump for that exact hex address immediately points to <code>velo-reaper-hold</code> (<code>- locked &lt;0x000000701feb05f0&gt;</code>) parked inside <code>CountDownLatch.await</code>! Meanwhile, in Part A, throwing <code>InterruptedException</code> automatically cleared the thread&#39;s interrupt flag (<code>isInterrupted=false</code>), so swallowing it erased the stop signal completely.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — Marking a worker thread as <code>daemon</code> to "fix" slow shutdown.</strong> Making a cleanup or flush thread a daemon lets the JVM exit immediately once all user threads finish, but the JVM halts daemon threads mid-instruction without running their <code>finally</code> blocks (see <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Lesson 8.1</a>). Any buffered writes or lock releases in <code>finally</code> vanish. Always shut down stateful workers cooperatively with <code>interrupt()</code> + <code>join(timeout)</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — Marking a worker thread as <code>daemon</code> to "fix" slow shutdown.</strong> A daemon cannot keep the JVM alive. It may still run during shutdown, but the JVM does not wait for its <code>finally</code> block to complete (see <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Lesson 8.1</a>). Buffered writes in <code>finally</code> can be lost. Always shut down stateful workers cooperatively with <code>interrupt()</code> + <code>join(timeout)</code>.</p></div>
 
 <h3>▶️ Ticket 2 — "Payment checkout freezes when ticket generation runs, the ticket counter loses counts, wait/notify returns nulls, and DCL lacks volatile"</h3>
 <p><strong>What happened:</strong> During a concert flash sale, four seemingly unrelated bugs hit at once: (1) <code>CongThanhToan</code> (payment gateway) and <code>BoXuatMaVe</code> (ticket code generator) never share any field, yet whenever payment takes 120 ms, ticket generation stalls for the exact same duration; (2) a boxed counter <code>Integer demVeLoi</code> inside <code>synchronized (demVeLoi)</code> loses tens of thousands of tickets across 4 threads; (3) the ticket-dispatch queue wakes consumers on an empty queue; and (4) the lazy pricing table uses Double-Checked Locking without <code>volatile</code>. <em>What if</em> service code calls <code>eventCode.intern()</code> to lock per event and a tenant chooses an event code matching an internal string literal (such as <code>"VELO_SYNC"</code>)? Because <code>intern()</code> returns the exact same pooled <code>String</code> object as the literal, one slow tenant request can trigger a cross-tenant denial-of-service across unrelated modules! (Runtime-concatenated strings and raw user input are <em>not</em> automatically interned — collisions happen only when code calls <code>.intern()</code> or when two separate modules synchronize on identical compile-time string literals.)</p>
@@ -8466,7 +8763,7 @@ public final int updateAndGet(IntUnaryOperator updateFunction) {
 </ul>
 
 <h3>✅ Reference solutions (finish your own attempt before reading)</h3>
-<p>All four complete, runnable reproduction-and-fix programs live in <code>chay/jvc-8-6-lab/</code> and can be re-executed in one shot with <code>sh chay/jvc-8-6-lab/chay.sh</code>:</p>
+<p>If you have the full lab sources and script in <code>chay/jvc-8-6-lab/</code>, run the whole suite with <code>sh chay/jvc-8-6-lab/chay.sh</code>:</p>
 <ul>
   <li><strong>Ticket 1 fix (<code>01-phieu1-vong-doi-va-tat-gon.java</code>):</strong> Inside <code>catch (InterruptedException e)</code>, call <code>Thread.currentThread().interrupt();</code> and <code>break;</code> out of the loop so callers see the interrupt status and the thread reaches <code>TERMINATED</code> in <code>0 ms</code>. Always install an <code>UncaughtExceptionHandler</code> on manually created threads so runtime exceptions reach your audit log instead of disappearing into <code>stderr</code>.</li>
   <li><strong>Ticket 2 fix (<code>02-phieu2-jmm-va-bay-monitor.java</code>):</strong> Replace shared literals and boxed wrappers with dedicated <code>private final Object</code> lock instances. Wrap every <code>wait()</code> inside <code>while (!condition)</code> and use <code>notifyAll()</code> when multiple threads wait on the same monitor. Prefer the Initialization-on-Demand Holder idiom (backed by the JVM class initialization lock, JLS §12.4.2) with an immutable <code>record</code> over hand-rolled DCL; if DCL is required, declare the field <code>volatile</code> and read it once into a local variable <code>r</code>.</li>
@@ -8705,6 +9002,7 @@ Node SharedArrayBuffer CAS(10-&gt;99): witness=11, now=11</div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.6 · Lab &amp; Mốc dự án 8</span>
 <h2>Bốn phiếu sự cố đa luồng tại VeloTicket Live — rồi nâng cấp CTCache thành động cơ đồng thời 16 mảnh</h2>
+<div class="note-ct"><strong>Mã nguồn để chạy thử</strong> · Lệnh chạy và kết quả mẫu dùng các tệp đầy đủ trong <code>chay/jvc-8-6-lab/</code>. Bài chỉ trích các bước cần phân tích. Để chạy lại, bạn cần đúng tệp được nêu trong thư mục đó.</div>
 <p class="lead">Đọc lý thuyết đa luồng nghe có vẻ hiển nhiên cho tới khi tám luồng đụng nhau trên production và làm treo cứng cả dịch vụ mà không in nổi một dòng stack trace. Trong bài lab này, bạn xử lý bốn phiếu sự cố Java 21 sát việc đi làm — phủ trọn vòng đời luồng, mô hình bộ nhớ Java (JMM), monitor của <code>synchronized</code>, họ khoá <code>java.util.concurrent.locks</code> và lập trình không khoá CAS/<code>VarHandle</code> — rồi hoàn thiện <strong>Mốc dự án 8</strong> nâng cấp CTCache thành động cơ đồng thời phân mảnh (lock-striped) 16 mảnh.</p>
 
 <div class="callout ok"><p>↪ Đã học ở trên web (nhắc nhanh, không giảng lại): phần nền về luồng, pool, race condition (điều kiện tranh chấp) và ghim virtual thread (pinning) trên JDK 21 đã có ở <a href="/courses/spring-boot/learn?lessonSlug=sb-2-3-thread-executor">Spring Boot 2.3</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition">Spring Boot 2.4</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-5-virtual-threads">Spring Boot 2.5</a> và <a href="/courses/spring-boot/learn?lessonSlug=sb-2-7-lab-2">Lab Spring Boot 2.7</a>; tầng hệ điều hành về luồng, futex, mutex và khoá đọc-ghi đã có ở <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-3-1-luong">HĐH 3.1</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex">HĐH 5.2</a> và <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore">HĐH 5.3</a>; cách săn lỗi race đã có ở <a href="/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race">Gỡ lỗi 8.1</a>. Bài lab này tổng hợp trực tiếp từ <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Bài 8.1</a> tới <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-5-atomic-cas">Bài 8.5</a> bằng bộ phiếu hoàn toàn mới, có bytecode, thread dump HotSpot và mã nguồn JDK 21 thật.</p></div>
@@ -8796,7 +9094,7 @@ getState(): velo-reaper-hold=TIMED_WAITING, velo-checkout-wait=BLOCKED
 [SUA] UncaughtExceptionHandler ghi nhan: [velo-reaper-crash -&gt; IllegalStateException: Ma su kien rong khi don ghe het han]</div>
 <p class="note-ct">Đo trên máy soạn (OpenJDK 21.0.9, macOS arm64, 10 lõi) — mã định danh luồng, địa chỉ hex và số mili-giây trên máy bạn sẽ khác, nhưng cặp địa chỉ khoá (<code>- locked &lt;0x...&gt;</code> khớp đúng <code>- waiting to lock &lt;0x...&gt;</code>) và các trạng thái là tất định.</p>
 <p>Hãy nhìn cách Phần B giúp chẩn đoán nhanh bằng cách tìm chuỗi hex: luồng <code>velo-checkout-wait</code> đang <code>BLOCKED (on object monitor)</code> chờ địa chỉ <code>&lt;0x000000701feb05f0&gt;</code>; chỉ cần bấm tìm đúng chuỗi hex đó trong thread dump là trỏ thẳng ra hung thủ <code>velo-reaper-hold</code> (<code>- locked &lt;0x000000701feb05f0&gt;</code>) đang nằm ngủ trong <code>CountDownLatch.await</code>! Trong khi đó ở Phần A, ngay khoảnh khắc <code>Thread.sleep</code> ném <code>InterruptedException</code>, JVM tự động xoá cờ ngắt về <code>false</code> (<code>isInterrupted=false</code>), nên việc nuốt ngoại lệ đã xoá sạch tín hiệu dừng.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — Đặt <code>setDaemon(true)</code> cho luồng công nhân để "chữa" lỗi tắt chậm.</strong> Đánh dấu một luồng dọn dẹp hay ghi tệp là daemon (luồng nền dịch vụ) giúp JVM tắt ngay khi hết luồng người dùng, nhưng JVM cắt ngang luồng daemon giữa chừng và <strong>không chạy khối <code>finally</code></strong> (xem <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Bài 8.1</a>). Dữ liệu đang nằm trong bộ đệm hoặc thao tác đóng tệp trong <code>finally</code> sẽ biến mất sạch. Luôn tắt các luồng có trạng thái một cách hợp tác bằng <code>interrupt()</code> + <code>join(timeout)</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — Đặt <code>setDaemon(true)</code> cho luồng công nhân để "chữa" lỗi tắt chậm.</strong> Luồng daemon không giữ JVM sống. Nó vẫn có thể chạy trong quá trình tắt, nhưng JVM không chờ nó chạy xong <code>finally</code> (xem <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi">Bài 8.1</a>). Nếu chưa kịp ghi bộ đệm ra tệp, bạn có thể mất dữ liệu. Luôn tắt các luồng có trạng thái một cách hợp tác bằng <code>interrupt()</code> + <code>join(timeout)</code>.</p></div>
 
 <h3>▶️ Phiếu 2 — "Cổng thanh toán làm đứng bộ xuất mã vé, bộ đếm vé rơi mất số, wait/notify trả null và DCL thiếu volatile"</h3>
 <p><strong>Chuyện gì xảy ra:</strong> Vào đúng giờ mở bán concert, bốn lỗi tưởng chừng chẳng liên quan lại cùng lúc bùng nổ: (1) <code>CongThanhToan</code> và <code>BoXuatMaVe</code> không hề chia sẻ trường dữ liệu nào, nhưng hễ thanh toán chạy 120 ms là bộ xuất mã vé cũng đứng chờ đúng từng đó thời gian; (2) bộ đếm vé dạng hộp <code>Integer demVeLoi</code> đặt trong <code>synchronized (demVeLoi)</code> làm rơi hàng chục nghìn lượt tăng khi 4 luồng chạy song song; (3) cổng phát vé dùng <code>wait/notify</code> đánh thức luồng khi hàng đợi đang rỗng; và (4) bảng giá vé khởi tạo lười dùng Double-Checked Locking nhưng quên từ khoá <code>volatile</code>. <em>Nếu… thì sao?</em> Nếu mã dịch vụ gọi <code>maSuKien.intern()</code> để khoá theo từng sự kiện và khách hàng (tenant) chọn mã trùng với một chuỗi hằng nội bộ (như <code>"VELO_SYNC"</code>), hàm <code>intern()</code> sẽ trả về đúng cùng đối tượng <code>String</code> trong String pool và một yêu cầu chậm của khách A có thể gây tấn công từ chối dịch vụ (DoS) làm đứng luôn cả module khác! (Lưu ý: chuỗi ghép lúc chạy hay chuỗi đọc từ input <em>không</em> tự được intern — va chạm chỉ xảy ra khi code gọi <code>.intern()</code> hoặc khi hai module độc lập cùng khoá trên hai chuỗi hằng biên dịch giống hệt nhau.)</p>
@@ -9040,7 +9338,7 @@ public final int updateAndGet(IntUnaryOperator updateFunction) {
 </ul>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Toàn bộ bốn chương trình tái hiện và sửa hoàn chỉnh đã nằm trong <code>chay/jvc-8-6-lab/</code> và có thể chạy lại một lệnh bằng <code>sh chay/jvc-8-6-lab/chay.sh</code>:</p>
+<p>Nếu có đủ mã nguồn và kịch bản trong <code>chay/jvc-8-6-lab/</code>, bạn có thể chạy cả bài thực hành bằng <code>sh chay/jvc-8-6-lab/chay.sh</code>:</p>
 <ul>
   <li><strong>Sửa Phiếu 1 (<code>01-phieu1-vong-doi-va-tat-gon.java</code>):</strong> Trong <code>catch (InterruptedException e)</code>, gọi <code>Thread.currentThread().interrupt();</code> và <code>break;</code> để giữ nguyên trạng thái ngắt cho tầng trên và thoát vòng lặp về <code>TERMINATED</code> trong <code>0 ms</code>. Luôn gắn <code>UncaughtExceptionHandler</code> cho luồng tự tạo để lỗi runtime không bị nuốt vào <code>stderr</code>.</li>
   <li><strong>Sửa Phiếu 2 (<code>02-phieu2-jmm-va-bay-monitor.java</code>):</strong> Thay chuỗi hằng và biến hộp bằng các đối tượng khoá riêng <code>private final Object</code>. Luôn bọc <code>wait()</code> trong vòng <code>while (!dieuKien)</code> và dùng <code>notifyAll()</code> khi nhiều luồng dùng chung monitor. Ưu tiên mẫu Holder (dựa trên khoá khởi tạo lớp của JVM, JLS §12.4.2) kết hợp <code>record</code> bất biến thay cho tự viết DCL; nếu bắt buộc dùng DCL, phải khai báo trường <code>volatile</code> và đọc một lần vào biến cục bộ <code>r</code>.</li>
@@ -9288,6 +9586,7 @@ Node SharedArrayBuffer CAS(10-&gt;99): witness=11, now=11</div>
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.7 · Quiz</span>
 <h2>Eight questions: can you read thread states, JMM happens-before, monitors, AQS locks and CAS without shipping silent concurrency bugs?</h2>
+<div class="note-ct"><strong>Source files</strong> · The commands and sample output refer to complete source files in <code>chay/jvc-8-7-quiz/</code>. The snippets here show selected steps. To reproduce a run, use the named file from that directory.</div>
 <p class="lead">Chapter 8 opened the entire foundation of Java concurrency: the six <code>Thread.State</code> values seen in <code>jstack</code>, cooperative interruption and daemon shutdown (8.1); the Java Memory Model, happens-before transitivity, <code>volatile</code>, <code>final</code> freeze semantics, DCL and Holder/Enum singletons (8.2); <code>synchronized</code> monitors, lock inflation, nested-monitor <code>wait()</code>, value-based lock traps and virtual thread pinning before/after JDK 24 JEP 491 (8.3); <code>ReentrantLock</code>, <code>Condition</code>, <code>ReentrantReadWriteLock</code>, <code>StampedLock</code>, AQS and <code>LockSupport</code> (8.4); CAS loops, ABA, <code>LongAdder</code>/<code>Striped64</code>, <code>VarHandle</code> access modes and Treiber stacks (8.5); plus CTCache Milestone 8 sharded concurrency (8.6). These eight scenario questions follow the chapter order: predict every outcome first, then verify against the real JDK 21 programs and outputs below.</p>
 <div class="callout ok"><p>↪ Already covered at the introductory / OS level in <a href="/courses/spring-boot/learn?lessonSlug=sb-2-3-thread-executor">Spring Boot 2.3</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition">2.4</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-5-virtual-threads">2.5</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-3-1-luong">OS 3.1</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-4-2-java">4.2</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex">5.2</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore">5.3</a> and <a href="/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race">Debugging 8.1</a>: basic <code>Thread</code>/<code>count++</code> races, OS futexes/semaphores and basic virtual-thread demos. This quiz tests strictly the deeper JVM/JMM contracts, JDK 21 source-level mechanics and production concurrency traps built in Chapter 8.</p></div>
 <h3>Self-check before you start</h3>
@@ -9348,7 +9647,7 @@ Node SharedArrayBuffer CAS(10-&gt;99): witness=11, now=11</div>
 <div class="lz-layer"><span class="lz-k">Monitors &amp; AQS Locks</span><span class="lz-v"><code>monitorenter</code>/<code>wait</code>/<code>notifyAll</code>, JEP 390/491, <code>ReentrantLock</code> barging, <code>ReentrantReadWriteLock</code>, <code>StampedLock</code>, AQS &amp; <code>LockSupport</code></span></div>
 <div class="lz-layer"><span class="lz-k">CAS, Atomics &amp; Sharding</span><span class="lz-v"><code>updateAndGet</code> retries, ABA &amp; <code>AtomicStampedReference</code>, <code>LongAdder</code>/<code>Striped64</code>, <code>VarHandle</code> modes, 16-shard CTCache</span></div>
 </div>
-<p>Below are the source snippets and verbatim real outputs for all eight questions (every program lives in <code>chay/jvc-8-7-quiz/</code>; re-run everything in ~6 seconds with <code>sh chay/jvc-8-7-quiz/chay.sh</code>). All outputs were captured on the author machine (JDK 21.0.9, macOS arm64, 10 cores — thread-scheduling counts such as <code>demHop</code>, <code>tryLock()</code> barging count, CAS retries, duplicate IDs and corrupted node counts vary per run on your machine, while the underlying mechanisms are guaranteed).</p>
+<p>Below are the source snippets and verbatim real outputs for all eight questions (with the complete sources and script in <code>chay/jvc-8-7-quiz/</code>, re-run everything in ~6 seconds with <code>sh chay/jvc-8-7-quiz/chay.sh</code>). All outputs were captured on the author machine (JDK 21.0.9, macOS arm64, 10 cores — thread-scheduling counts such as <code>demHop</code>, <code>tryLock()</code> barging count, CAS retries, duplicate IDs and corrupted node counts vary per run on your machine, while the underlying mechanisms are guaranteed).</p>
 <p><strong>Question 1</strong> — <code>run()</code> vs <code>start()</code>, <code>BLOCKED</code> vs <code>WAITING (parking)</code>, swallowing <code>InterruptedException</code>, and daemon <code>finally</code> skipped on JVM exit. Source files: <code>chay/jvc-8-7-quiz/01-vong-doi-interrupt-daemon.java</code> &amp; <code>01b-daemon-exit.java</code></p>
 <pre><code class="language-java">// 1a. Direct run() vs restarting a TERMINATED thread
 Thread tRun = new Thread(() -&gt;
@@ -9607,6 +9906,7 @@ public V get(Object key) {
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.7 · Kiểm tra</span>
 <h2>Tám câu: bạn có đọc đúng trạng thái luồng, JMM happens-before, monitor, khoá AQS và CAS mà không đưa lỗi đồng thời âm thầm lên production?</h2>
+<div class="note-ct"><strong>Mã nguồn để chạy thử</strong> · Lệnh chạy và kết quả mẫu dùng các tệp đầy đủ trong <code>chay/jvc-8-7-quiz/</code>. Bài chỉ trích các bước cần phân tích. Để chạy lại, bạn cần đúng tệp được nêu trong thư mục đó.</div>
 <p class="lead">Chương 8 đã mở trọn vẹn phần móng của đa luồng Java: sáu trạng thái <code>Thread.State</code> thấy trong <code>jstack</code>, giao thức ngắt hợp tác (cooperative interruption) và tắt luồng daemon (8.1); mô hình bộ nhớ Java (JMM — Java Memory Model), tính bắc cầu happens-before (xảy-ra-trước), <code>volatile</code>, ngữ nghĩa đóng băng trường <code>final</code>, DCL (Double-Checked Locking — khoá kiểm tra hai lần) và Singleton kiểu Holder/Enum (8.2); monitor của <code>synchronized</code>, phình khoá (lock inflation), bẫy <code>wait()</code> lồng monitor, khoá trên lớp value-based và hiện tượng ghim virtual thread (pinning) trước/sau JDK 24 JEP 491 (8.3); <code>ReentrantLock</code>, <code>Condition</code>, <code>ReentrantReadWriteLock</code>, <code>StampedLock</code>, AQS (AbstractQueuedSynchronizer — bộ đồng bộ hàng đợi trừu tượng) và <code>LockSupport</code> (8.4); vòng lặp CAS (Compare-And-Swap — so sánh rồi đổi nguyên tử), vấn đề ABA, <code>LongAdder</code>/<code>Striped64</code>, các chế độ truy cập của <code>VarHandle</code> và ngăn xếp Treiber (8.5); cộng với Mốc dự án 8 CTCache phân mảnh đồng thời (8.6). Tám câu tình huống này đi đúng thứ tự chương: hãy tự đoán kết quả trước, rồi đối chiếu với các chương trình và output chạy thật trên JDK 21 bên dưới.</p>
 <div class="callout ok"><p>↪ Đã học ở mức nhập môn / hệ điều hành tại <a href="/courses/spring-boot/learn?lessonSlug=sb-2-3-thread-executor">Spring Boot 2.3</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition">2.4</a>, <a href="/courses/spring-boot/learn?lessonSlug=sb-2-5-virtual-threads">2.5</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-3-1-luong">HĐH 3.1</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-4-2-java">4.2</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex">5.2</a>, <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore">5.3</a> và <a href="/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race">Gỡ lỗi 8.1</a>: lỗi race <code>count++</code> cơ bản, futex/semaphore mức hệ điều hành và minh hoạ virtual thread nhập môn. Bài kiểm tra này chỉ tập trung vào hợp đồng sâu ở tầng JVM/JMM, mã nguồn JDK 21 và các bẫy đa luồng production đã dựng ở Chương 8.</p></div>
 <h3>Tự kiểm trước khi làm</h3>
@@ -9667,7 +9967,7 @@ public V get(Object key) {
 <div class="lz-layer"><span class="lz-k">Monitor &amp; khoá AQS</span><span class="lz-v"><code>monitorenter</code>/<code>wait</code>/<code>notifyAll</code>, JEP 390/491, <code>ReentrantLock</code> chen ngang, <code>ReentrantReadWriteLock</code>, <code>StampedLock</code>, AQS &amp; <code>LockSupport</code></span></div>
 <div class="lz-layer"><span class="lz-k">CAS, Atomic &amp; phân mảnh</span><span class="lz-v">Vòng thử lại <code>updateAndGet</code>, ABA &amp; <code>AtomicStampedReference</code>, <code>LongAdder</code>/<code>Striped64</code>, chế độ <code>VarHandle</code>, CTCache 16 mảnh</span></div>
 </div>
-<p>Dưới đây là các đoạn mã và output chạy thật nguyên văn của cả tám câu (mọi chương trình nằm trong <code>chay/jvc-8-7-quiz/</code>; chạy lại toàn bộ trong ~6 giây bằng <code>sh chay/jvc-8-7-quiz/chay.sh</code>). Toàn bộ output được ghi nhận trên máy soạn (JDK 21.0.9, macOS arm64, 10 lõi — các con số phụ thuộc lịch điều phối luồng như <code>demHop</code>, số lần <code>tryLock()</code> chen ngang, số lần thử lại CAS, số ID trùng và số nút còn sót sẽ khác đôi chút trên máy bạn, còn cơ chế gốc luôn chắc chắn).</p>
+<p>Dưới đây là các đoạn mã và output chạy thật nguyên văn của cả tám câu (nếu có đủ mã và kịch bản trong <code>chay/jvc-8-7-quiz/</code>, chạy lại toàn bộ trong ~6 giây bằng <code>sh chay/jvc-8-7-quiz/chay.sh</code>). Toàn bộ output được ghi nhận trên máy soạn (JDK 21.0.9, macOS arm64, 10 lõi — các con số phụ thuộc lịch điều phối luồng như <code>demHop</code>, số lần <code>tryLock()</code> chen ngang, số lần thử lại CAS, số ID trùng và số nút còn sót sẽ khác đôi chút trên máy bạn, còn cơ chế gốc luôn chắc chắn).</p>
 <p><strong>Câu 1</strong> — <code>run()</code> vs <code>start()</code>, <code>BLOCKED</code> vs <code>WAITING (parking)</code>, nuốt <code>InterruptedException</code> và luồng daemon bỏ qua <code>finally</code> khi JVM tắt. Tệp nguồn: <code>chay/jvc-8-7-quiz/01-vong-doi-interrupt-daemon.java</code> &amp; <code>01b-daemon-exit.java</code></p>
 <pre><code class="language-java">// 1a. Goi run() truc tiep vs khoi dong lai luong da TERMINATED
 Thread tRun = new Thread(() -&gt;

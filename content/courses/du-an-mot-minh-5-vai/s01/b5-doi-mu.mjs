@@ -95,23 +95,23 @@ ${bang(
 
 ${out(t(`[Cross-Hat Review Record — Card: LF-___ | Author Hat: C_ | Reviewer Hat: C_ | Gap: ___ hrs]
 [ ] 1. Scope Match     : Changes touch ONLY this card's requirement; no unrelated drive-by edits.
-[ ] 2. Diff Size       : PR <= 300–400 changed lines (or explicitly split); readable in <= 45 minutes.
+[ ] 2. Diff Size       : PR <= 300 changed lines (or explicitly split); readable in <= 45 minutes.
 [ ] 3. Spec & BR Sync  : Behaviour matches BR-xx & SM-xx; if rule changed, SRS updated same day.
 [ ] 4. Backend Auth    : Every endpoint checks JWT + role + ownership on server (not UI-only).
 [ ] 5. Unhappy Cases   : Empty/spaces, boundary, invalid state, and duplicate submit handled cleanly.
 [ ] 6. Data Integrity  : Migration runs on fresh DB; constraints enforce truth; no hard-delete of history.
-[ ] 7. UI 4-State Check: Loading, Empty, Error (mapped from BE codes), and Populated all verified.
+[ ] 7. Screen check: Loading, Empty, Error (mapped from BE codes), and Populated all verified. Test the route fallback separately.
 [ ] 8. Clean Code/Sec  : Zero secrets, zero debug logs, zero hardcoded URLs/BR numbers, CI green.
 [ ] 9. Real Evidence   : Screenshot / test output / curl log attached to CT Work card.
 [ ] 10. AI Critique Log: Ran Adversarial Critic prompt (no AI code copy-paste); recorded findings.
 Verdict: [ ] APPROVED (ready for C1 merge)   [ ] CHANGES REQUESTED (logged Defect/comment)`, `[Biên bản Review chéo — Thẻ: LF-___ | Mũ Tác giả: C_ | Mũ Reviewer: C_ | Khoảng nghỉ: ___ giờ]
 [ ] 1. Đúng phạm vi    : Code CHỈ chạm đúng yêu cầu của thẻ này; không sửa lan man ngoài lề.
-[ ] 2. Cỡ Diff vừa phải: PR <= 300–400 dòng thay đổi (hoặc đã tách rõ); đọc soát trọn trong <= 45 phút.
+[ ] 2. Cỡ Diff vừa phải: PR <= 300 dòng thay đổi (hoặc đã tách rõ); đọc soát trọn trong <= 45 phút.
 [ ] 3. Khớp Spec & BR  : Hành vi đúng BR-xx & SM-xx; nếu đổi luật, đã cập nhật SRS trong ngày.
 [ ] 4. Quyền ở Backend : Mọi endpoint đều kiểm JWT + role + chủ sở hữu ở server (không chỉ ẩn UI).
 [ ] 5. Đủ Unhappy Case : Xử lý sạch rỗng/dấu cách, giá trị biên, sai trạng thái và bấm gửi đúp.
 [ ] 6. Toàn vẹn dữ liệu: Migration chạy sạch trên DB mới; constraint bảo vệ sự thật; không xoá cứng lịch sử.
-[ ] 7. Đủ 4 trạng thái : Đã kiểm Đang tải, Rỗng, Lỗi (ánh xạ đúng mã BE) và Có dữ liệu trên UI.
+[ ] 7. Đủ 4 trạng thái : Đã kiểm Đang tải, Rỗng, Lỗi (ánh xạ đúng mã BE) và Có dữ liệu trên UI. Kiểm riêng màn dự phòng ở tuyến.
 [ ] 8. Code sạch & An ninh: Không secret, không log rác, không hard-code URL/con số BR, CI xanh.
 [ ] 9. Bằng chứng thật : Đã gắn ảnh chụp / output test / log curl vào thẻ CT Work.
 [ ] 10. Nhật ký AI soi : Đã chạy prompt AI Người phản biện (không chép code AI); đã ghi phát hiện.
@@ -141,7 +141,7 @@ ${bang(
 <h3>${t('6. Four hat-switching traps — and how to stay honest', '6. Bốn cái bẫy khi đổi mũ — và cách giữ kỷ luật thật')}</h3>
 <ul>
 <li>${t('<strong>"Fake 30-second switch":</strong> Committing at 22:00 under C3, switching browser tab at 22:01 to C5, clicking Approve without running a single test. Fix: enforce the <strong>≥ 1-hour gap</strong> and require at least 1 real command output/screenshot in Evidence.', '<strong>"Đổi mũ giả 30 giây":</strong> 22:00 vừa commit dưới C3, 22:01 nhảy sang tab C5 bấm Approve mà chẳng chạy test nào. Cách sửa: giữ cứng <strong>khoảng nghỉ ≥ 1 giờ</strong> và bắt buộc gắn ít nhất 1 ảnh/output chạy thật vào Evidence.')}</li>
-<li>${t('<strong>Mega-PRs (1,500 lines at once):</strong> Nobody — not even you tomorrow morning — can seriously review 1,500 lines. Keep PRs ≤ 300–400 lines per vertical sub-task.', '<strong>PR khổng lồ (1.500 dòng một cục):</strong> Không ai — kể cả chính bạn sáng mai — review nghiêm túc nổi 1.500 dòng. Giữ mỗi PR ≤ 300–400 dòng cho từng việc con.')}</li>
+<li>${t('<strong>Mega-PRs (1,500 lines at once):</strong> Nobody — not even you tomorrow morning — can seriously review 1,500 lines. Keep PRs ≤ 300 changed lines per vertical sub-task.', '<strong>PR khổng lồ (1.500 dòng một cục):</strong> Không ai — kể cả chính bạn sáng mai — review nghiêm túc nổi 1.500 dòng. Giữ mỗi PR ≤ 300 dòng thay đổi cho từng việc con.')}</li>
 <li>${t('<strong>Letting AI "just fix this one small bug":</strong> One small copy-paste breaks your mental model; three weeks later you cannot explain that method to the defense panel. Always read the AI\'s critique, close the chat, and type the fix from understanding.', '<strong>Tặc lưỡi để AI "sửa hộ đúng một lỗi nhỏ này thôi":</strong> Một lần copy-paste nhỏ làm gãy mô hình hiểu trong đầu bạn; ba tuần sau bạn đứng hình khi hội đồng hỏi hàm đó. Luôn đọc phản biện của AI, gấp cửa sổ chat lại và tự gõ bản sửa từ sự hiểu thật.')}</li>
 <li>${t('<strong>Skipping C5 review on "tiny" config/SQL changes:</strong> Tiny 2-line changes (a missing <code>WHERE</code> clause, a wrong env var, a timezone flag) cause some of the worst production outages. Every PR goes through the checklist.', '<strong>Bỏ qua review C5 cho các sửa "nhỏ xíu" ở config/SQL:</strong> Chính những thay đổi 2 dòng (thiếu mệnh đề <code>WHERE</code>, nhầm biến môi trường, sai múi giờ) lại hay gây sập hệ thống nặng nhất. Mọi PR đều đi qua checklist.')}</li>
 </ul>
@@ -171,7 +171,7 @@ ${thuatNgu([
 ${tomTat([
   t('Never self-approve immediately: Barings Bank (1995) shows what happens when execution and auditing sit in one unchecked hand.', 'Không bao giờ tự duyệt ngay lập tức: vụ Ngân hàng Barings (1995) cho thấy hậu quả khi thực thi và kiểm soát nằm trong một tay không chốt chặn.'),
   t('Enforce 4 mechanical hat-switching rules: Cooling-Off Gap (≥ 1h / overnight), Cross-Hat Review Matrix, 10-Point Adversarial Checklist, and AI strictly as Critic (zero ghostwriting).', 'Khoá bốn luật cơ học khi đổi mũ: Khoảng nghỉ làm nguội (≥ 1 giờ / qua đêm), Ma trận Review chéo giữa vai, Checklist phản biện 10 điểm và AI chỉ làm Người phản biện (cấm viết hộ).'),
-  t('Keep PRs small (≤ 300–400 changed lines) so your reviewer hat stays sharp — Cisco/SmartBear data shows giant reviews miss bugs.', 'Giữ PR nhỏ (≤ 300–400 dòng thay đổi) để mũ reviewer đủ tỉnh táo — nghiên cứu Cisco/SmartBear chứng minh review quá to sẽ lọt lỗi.'),
+  t('Keep PRs small (≤ 300 changed lines) so your reviewer hat stays sharp — Cisco/SmartBear data shows giant reviews miss bugs.', 'Giữ PR nhỏ (≤ 300 dòng thay đổi) để mũ reviewer đủ tỉnh táo — nghiên cứu Cisco/SmartBear chứng minh review quá to sẽ lọt lỗi.'),
   t('Finding 2 real gaps in your own work under C5 is a victory, not a failure — it prevents Leakage on defense day.', 'Tự bắt được 2 lỗi thật trên chính bài của mình dưới mũ C5 là chiến thắng, không phải thất bại — nó chặn Leakage ngay trước ngày bảo vệ.')
 ], en)}
 <p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-testing', 'swt301-static-reviews', 'SWT301 3.2 — Static reviews &amp; roles')} · ${cs('agile-teamwork', 'agl-4-4-checklist', 'Agile Teamwork 4.4 — Review checklist')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-1-6-raci-lich-tuan', t('1.6 — LabFlow RACI, Weekly Time-Box &amp; Role Log', '1.6 — RACI cho LabFlow, lịch tuần công ty một người &amp; nhật ký vai'))}.</p>

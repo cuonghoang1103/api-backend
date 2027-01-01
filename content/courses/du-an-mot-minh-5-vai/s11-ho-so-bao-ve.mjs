@@ -34,7 +34,7 @@ const QUIZ11 = [
     'Forward traceability (UC → SDS → Code → Test) catches missing SDS at Coded or Tested and missing System Tests at Tested before submission; backward traceability (Test → UC/BR) catches orphan tests or SRS gaps (ISO/IEC/IEEE 29148). Lesson 11.1.|||Truy vết xuôi (UC → SDS → Code → Test) bắt thiếu SDS ở Coded hoặc Tested và thiếu kiểm thử hệ thống ở Tested trước khi nộp; truy vết ngược (Test → UC/BR) bắt test mồ côi hoặc lỗ hổng SRS (ISO/IEC/IEEE 29148). Bài 11.1.'),
 
   Q('dm5-11-q3',
-    'Which slide design follows Michael Alley\'s Assertion–Evidence method best for a 15-minute defense?|||Cách thiết kế slide nào tuân thủ đúng phương pháp Khẳng định – Bằng chứng (Assertion–Evidence, Michael Alley) cho buổi bảo vệ 15 phút?',
+    'Which slide design follows Michael Alley\'s Assertion–Evidence method best for a 15-minute rehearsal?|||Cách thiết kế slide nào tuân thủ đúng phương pháp Khẳng định – Bằng chứng (Assertion–Evidence, Michael Alley) cho bài tập trình bày 15 phút?',
     [
       'Show a topic heading and a list of every database design choice|||Đặt tên chủ đề làm tiêu đề rồi liệt kê mọi lựa chọn thiết kế cơ sở dữ liệu',
       'Show a claim as the headline with a visual proving it|||Đặt kết luận làm tiêu đề kèm hình minh chứng',

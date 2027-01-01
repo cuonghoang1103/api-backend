@@ -92,15 +92,15 @@ const L86 = (en) => {
 
 <h3>${t('Progressive hints (open only if stuck)', 'Gợi ý từng bậc (chỉ mở khi vướng)')}</h3>
 ${giai(t('Hint 1 — Quick shell audit for orphan TODOs, forbidden CORS/Security debt &amp; ddl-auto', 'Gợi ý 1 — Bộ lệnh quét nhanh TODO mồ côi, nợ bảo mật CORS/Auth cấm và ddl-auto'), `
-${bash(`# 1. Find TODO/FIXME lines that do NOT reference a TD-xx ticket (target: empty output!)
-git grep -n -E "TODO|FIXME" -- backend/ frontend/ | grep -v -E "TODO\\(TD-[0-9]+\\)" || echo "ZERO ORPHAN TODOS"
+${bash(`# 1. Find TODO/FIXME lines that do NOT reference a TD-xx ticket (inspect each match for a TD-xx reference)
+git grep -n -E "TODO|FIXME" -- backend/ frontend/
 
 # 2. Scan for forbidden security/data-integrity shortcuts (case-insensitive for PermitAll/permitAll & both YAML/properties ddl-auto)
 # NOTE: permitAll() IS valid on public endpoints like /api/v1/auth/login, /register, /health — inspect every match manually!
-git grep -n -i -E "allowedOriginPatterns\\(\"\\*\"\\)|@?PermitAll|permitAll\\(\\)|ddl-auto[:=]\\s*update|dangerouslySetInnerHTML" -- backend/ frontend/ || echo "ZERO TOXIC SHORTCUTS"
+git grep -n -i -E 'allowedOriginPatterns[(]"[*]"[)]|@?PermitAll|permitAll[(][)]|ddl-auto[:=][[:space:]]*update|dangerouslySetInnerHTML' -- backend/ frontend/
 
 # 3. Verify real Testcontainers concurrency test runs and passes cleanly
-cd backend && ./mvnw test -Dtest=*Concurrency*`)}
+cd backend && ./mvnw test -Dtest="*Concurrency*"`)}
 `)}
 ${giai(t('Hint 2 — How to verify my CR-01 5-Point Baseline Sync has zero contradictions', 'Gợi ý 2 — Cách soát Đồng bộ nền 5 điểm CR-01 để không mâu thuẫn nhau'), `<p>${t('Run a 5-point cross-check on the exact changed rule (e.g., <code>BR-08</code> = 10 minutes) BEFORE merging the CR PR: (1) CT Work <code>changes</code>/<code>approvals</code> + linked Task reflect the approved decision; (2) Report 3 SRS → check both <strong>I. Record of Changes</strong> (dated <code>M</code> row citing <code>CR-01a</code> + supervisor approval date in <code>Description</code>) AND <strong>Section 5 Business Rules</strong> (says <code>10 minutes</code>, zero leftover <code>15 minutes</code> via Ctrl+F; update SDS if schema/API changed); (3) Project Tracking → check sheet <code>Q&amp;A</code> (Closed → BR-08) and sheet <code>Issues</code> (Closed → CR-01a/b); (4) sheet <code>RTM</code> → <code>BR-08</code> row points to updated boundary Unit/IT test IDs; (5) <code>Weekly Report</code> Section II logs CR-01a/b transparently.', 'Chạy đối chiếu đủ 5 điểm cho đúng luật vừa sửa (vd <code>BR-08</code> = 10 phút) TRƯỚC KHI merge PR của CR: (1) CT Work <code>changes</code>/<code>approvals</code> + Thẻ thực thi phản ánh đúng quyết định; (2) Report 3 SRS → kiểm cả <strong>I. Record of Changes</strong> (dòng <code>M</code> ghi ngày + mã <code>CR-01a</code> + ngày GV duyệt trong <code>Description</code>) LẪN <strong>Mục 5 Business Rules</strong> (ghi <code>10 minutes</code>, bấm Ctrl+F soát sạch không còn <code>15 minutes</code> cũ; sửa SDS nếu đổi schema/API); (3) Project Tracking → kiểm sheet <code>Q&amp;A</code> (Closed → BR-08) và sheet <code>Issues</code> (Closed → CR-01a/b); (4) sheet <code>RTM</code> → dòng <code>BR-08</code> trỏ đúng mã Unit/IT test giá trị biên mới; (5) <code>Weekly Report</code> Mục II ghi nhận minh bạch CR-01a/b.')}</p>`)}
 

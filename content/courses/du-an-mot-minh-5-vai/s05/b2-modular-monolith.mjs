@@ -69,6 +69,7 @@ ${bang(
     ['<strong>5</strong>', t('<strong>Dedicated Flyway migrations per module</strong>', '<strong>Migration Flyway rạch ròi theo module</strong>'), t('One massive chaotic <code>V1__everything.sql</code> mixed with random <code>ALTER</code> edits across unrelated modules.', 'Một file <code>V1__everything.sql</code> hỗn độn kèm đủ lệnh <code>ALTER</code> sửa chéo bảng của module khác.'), t('Group migrations cleanly by module prefix/folder (or schema per module); only a module\'s owner alters its own tables.', 'Tổ chức file migration rạch ròi theo nhóm/tiền tố module (hoặc schema riêng); chỉ chủ module mới sửa bảng của module đó.'), t('Copy that module\'s migration history straight into the new service\'s database!', 'Chép nguyên lịch sử migration của module đó sang CSDL dịch vụ mới!')]
   ]
 )}
+<p>${t("For example, reservation owns reservations, reservation_items, its audit records and its outbox. A rollback removes the queued event too. Only after commit does notification send mail, with retries if needed.", "Ví dụ, reservation sở hữu reservations, reservation_items, nhật ký đặt lịch và outbox của mình. Khi hoàn tác, sự kiện chờ gửi cũng bị huỷ. Sau commit, notification mới gửi thư và thử lại khi cần.")}</p>
 
 <p>${t(
     'For the Spring Boot implementation details of Rule 4 (application events and the transactional outbox pattern), see ',
@@ -92,7 +93,7 @@ ${bang(
               |       | (calls CatalogFacade ONLY — never CatalogRepository!)
               |       +---------------------------+
               |                                   |
-        [ reservation ] ---publishes event---&gt; [ waitlist ] &amp; [ notification (outbox) ]
+        [ reservation ] ---publishes event---&gt; [ waitlist ] &amp; [ notification ]
               ^                                   ^
               |                                   |
          [ checkin ]                          [ loan ] &lt;--event-- [ maintenance ]
@@ -109,7 +110,7 @@ ${bang(
               |       | (CHỈ gọi CatalogFacade — tuyệt đối không gọi CatalogRepository!)
               |       +---------------------------+
               |                                   |
-        [ reservation ] ---phát sự kiện---&gt; [ waitlist ] &amp; [ notification (outbox) ]
+        [ reservation ] ---phát sự kiện---&gt; [ waitlist ] &amp; [ notification ]
               ^                                   ^
               |                                   |
          [ checkin ]                          [ loan ] &lt;--sự kiện-- [ maintenance ]
@@ -158,7 +159,7 @@ ${cl('tip', `<p><strong>${t('Defense &amp; interview gold:', 'Điểm ăn tiền
 
 ${phongVan([
   [t('"How do you keep a Modular Monolith from slowly decaying into a Big Ball of Mud over 12 months?"', '"Làm sao giữ cho một Modular Monolith không dần mục nát thành khối bùn rối sau 12 tháng?"'), t('Combine four safeguards: (1) Package-by-feature with explicit <code>api/</code> vs. <code>internal/</code> visibility, (2) the 5 Boundary Rules (facade-only calls, no cross-module JOINs, separate transactions, domain events/outbox, module-owned migrations), (3) automated fitness functions in CI using ArchUnit or Spring Modulith that fail any PR violating module boundaries or creating cycles, and (4) module ownership in PR review.', 'Kết hợp bốn lớp chốt: (1) Package-by-feature phân rạch ròi <code>api/</code> và <code>internal/</code>, (2) 5 Nguyên tắc Ranh giới (chỉ gọi facade, không JOIN chéo, transaction tách biệt, sự kiện/outbox, migration riêng module), (3) hàm kiểm tra kiến trúc tự động trên CI bằng ArchUnit hoặc Spring Modulith tự đánh đỏ mọi PR phá ranh giới hay tạo vòng tròn, và (4) phân quyền review PR theo chủ module.')],
-  [t('"When a reservation is cancelled, how do you trigger waitlist promotion and email notification without coupling <code>reservation</code> tightly to <code>waitlist</code> and <code>notification</code>?"', '"Khi một lượt đặt bị huỷ, bạn kích hoạt đôn waitlist và gửi email kiểu gì mà không trói chặt module <code>reservation</code> vào <code>waitlist</code> và <code>notification</code>?"'), t('<code>ReservationService.cancel()</code> updates the reservation status and frees the slot inside its own transaction, writes an outbox record or publishes <code>ReservationCancelledEvent</code>, and commits. After commit, <code>waitlist</code> and <code>notification</code> react independently — if the email server is down, the cancellation still succeeds and the outbox retries safely.', '<code>ReservationService.cancel()</code> cập nhật trạng thái huỷ và nhả slot trong transaction của riêng mình, ghi dòng outbox hoặc phát <code>ReservationCancelledEvent</code> rồi commit. Sau khi commit, <code>waitlist</code> và <code>notification</code> tự xử lý độc lập — dù máy chủ email sập, lượt huỷ vẫn thành công và outbox sẽ tự thử gửi lại an toàn.')]
+  [t('"When a reservation is cancelled, how do you trigger waitlist promotion and email notification without coupling <code>reservation</code> tightly to <code>waitlist</code> and <code>notification</code>?"', '"Khi một lượt đặt bị huỷ, bạn kích hoạt đôn waitlist và gửi email kiểu gì mà không trói chặt module <code>reservation</code> vào <code>waitlist</code> và <code>notification</code>?"'), t('<code>ReservationService.cancel()</code> updates the reservation status and frees the slot inside its own transaction, queues an outbox record for <code>ReservationCancelledEvent</code>, and commits. After commit, <code>waitlist</code> and <code>notification</code> react independently — if the email server is down, the cancellation still succeeds and the outbox retries safely.', '<code>ReservationService.cancel()</code> cập nhật trạng thái huỷ và nhả slot trong transaction của riêng mình, ghi dòng outbox cho sự kiện <code>ReservationCancelledEvent</code> rồi commit. Sau khi commit, <code>waitlist</code> và <code>notification</code> tự xử lý độc lập — dù máy chủ email sập, lượt huỷ vẫn thành công và outbox sẽ tự thử gửi lại an toàn.')]
 ], en)}
 
 ${apDung([

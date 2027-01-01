@@ -90,3 +90,32 @@ Danh sách dựa trên các bài từng chứa cách chấm cũ và tệp khai b
 - Chốt cách hiển thị SM-11 khi giảng viên duyệt thay quản lý phòng. Kiểm lại các mã bổ sung SM-17, SM-18, SM-22, SM-23 và SM-28 với nhóm làm giao diện.
 - Chốt thời gian chặn đóng trên bảng. Bài luyện gợi ý nghỉ 1 giờ cho việc nhỏ, qua đêm cho việc rủi ro. Ví dụ cấu hình 12 giờ cần kiểm riêng.
 - Xác nhận mẫu hồ sơ của lớp nếu cần bảng luật nghiệp vụ song ngữ. Ví dụ trong bài 4.3 hiển thị tên và nội dung luật theo ngôn ngữ đang đọc.
+
+## Vòng 3 · Đối chiếu 15 nhận xét
+
+| Vị trí | Kết quả |
+|---|---|
+| 1 · 5.1–5.2 | Đã ghi rõ reservation sở hữu lượt đặt, chi tiết, nhật ký và outbox. Ghi cùng giao dịch, gửi thư sau commit. |
+| 2 · 5.3 | Tách kiểm phiên bản khi duyệt. Kiểm chủ tài khoản, nội dung và trạng thái. Đang chạy thì chờ, cùng nội dung đã xong thì trả kết quả cũ, khác nội dung trả 409. Đồng bộ 4.2, 5.4–5.6 và 8.1. |
+| 3 · 5.3 | Thêm ánh xạ booking_items, room_id, asset_id sang reservation_items, lab_id, equipment_id trước SQL. |
+| 4 · 5.4 | Tách ngày mất tàu 23/09/1999 và tháng NASA công bố báo cáo giai đoạn 1 là 11/1999. Dùng mốc đã chốt, không tra mạng. |
+| 5 · 5.4 | Thêm 200 cho lần gửi lại đã hoàn tất. Ghi rõ phần mô tả dữ liệu gửi đã rút gọn. |
+| 6 · 5.3–5.6 | Không sửa mã hết hàng, vì ví dụ cửa hàng đã dùng OUT_OF_STOCK. Ghi rõ ShopFlow và LabFlow cạnh bảng. BR-10 là hàng chờ, lý do từ chối dùng BR-17 và SM-29. |
+| 7 · 5.4, 5.6 | Giữ 2 biến thể. ShopFlow có bước CONFIRMED như 12.3. Mẫu đơn giản ở 5.6 đi thẳng từ PAID sang SHIPPED. |
+| 8 · 5.5, 6.5 | Tách 4 ca trên form và màn dự phòng ở ErrorBoundary. Bảng kiểm màn hình chung ở chương 1 dùng 4 trạng thái khác, gồm cả khi có dữ liệu. |
+| 9 · 5.7 | Đã có chú thích SEP490. Thêm dòng phân biệt ngay trước lịch W12–W17 với tuần 3, 8, 10 của SWP391. |
+| 10 · 6.1 | Tách lỗi Git, kết quả lọc tên và quét nội dung. Sửa tương tự ở 6.6, 7.7, 8.6. |
+| 11 · 6.2 | Tuần 8 cần ít nhất 8 commit mỗi người. Hỏi giảng viên đếm nhánh nào, giữ PR, mã commit và tác giả thật. |
+| 12 · 6.2–6.3 | Mở PR khi main đã khoá, chọn job bắt buộc sau lượt chạy đầu. Đồng bộ 6.6. |
+| 13 · 6.4 | Thêm backend, frontend vào profile full. Đợi backend báo sẵn sàng sau Flyway. |
+| 14 · 6.4 | Cảnh báo xoá volume trước lệnh. Bật ON_ERROR_STOP, so các dòng theo khoá. Ví dụ kiểm users, cần lặp cho mọi bảng đã nạp. |
+| 15 · 6.5 | 5 + 10 + 10 + 10 + 5–10 = 40–45 phút. Quy ước nội bộ 300 dòng thay đổi mỗi PR. Ngưỡng cảnh báo CT Work cấu hình riêng. |
+
+## Rà thêm và kiểm thử
+
+- Chương 10. Tách thời gian mẫu và đỉnh đo được, p95 cần nhiều lần chạy. Lab 10.6 có 65 + 70 = 135 phút làm việc.
+- Chương 11. Bài tập 15 phút nằm trong buổi bảo vệ 60 phút mỗi nhóm. Kịch bản SEP490 cộng đúng 5 phút 45 giây.
+- Chương 12. Quét lịch sử và email qua mọi ref. Bài 12.6 tính thiếu 1 thẻ theo 1,25/3 điểm, chỉ làm tròn khi hiển thị. Đề 12.7 cộng đúng 120 phút và 100 điểm.
+- Kiểm cú pháp 22 khối Bash bằng bash -n, đọc 3 mẫu YAML bằng Ruby, biên dịch OrderStatus bằng javac. Mô phỏng Git lỗi, có và không có đường dẫn khớp. Mô phỏng nạp mẫu lỗi, rỗng, khác và giống nhau.
+- Chưa chạy Docker, Flyway, PostgreSQL, API, GitHub Actions, Gitleaks hay ArchUnit trên dự án thật. Không thực hiện lệnh xoá volume hay quét bí mật kho thật. Chưa xác nhận phiên bản công cụ từ bên ngoài.
+- Đối chiếu HEAD giữ nguyên slug, mã và đáp án 149 câu quiz. Mô tả chương giữ nguyên. Kiểm nội dung 100 bài, 0 lỗi.

@@ -47,6 +47,7 @@ ${bang(
   ]
 )}
 
+<p>${t("SWP391 reviews fall in Weeks 3, 8 and 10. The following W12\u2013W17 schedule is a separate SEP490 example.", "SWP391 chấm ở Tuần 3, 8 và 10. Lịch W12–W17 dưới đây là ví dụ riêng cho SEP490.")}</p>
 <p>${t(
     '<strong>Incremental versioning cadence (never write all at once — SEP490 reference dates, check your real class schedule with your lecturer):</strong> <strong>v1.0</strong> (W12) locks Section 1 (High Level Design: Architecture, BE/FE Packages, Core Database Tables) + Section 4 baseline (Auth, Standardized API Response) with headings ready for §2–3. Then <strong>v1.1</strong> (W13) adds Section 2 Detailed Design (Round A + core booking/approval flows) &amp; Section 3 Class Specs; <strong>v1.2</strong> (W14) adds Round B + §4.4 AI integrations; and <strong>v1.3</strong> (W17) adds Round C + §4.2 jobs sync. After every tagged Package release, sync diagrams back to actual code and update <code>SDS §</code> and <code>Class.method</code> inside your <code>RTM</code> sheet (from ',
     '<strong>Nhịp ra phiên bản tăng dần (đừng bao giờ viết một cục cuối kỳ — mốc tham chiếu SEP490 của LabFlow, hãy kiểm lại ngày nộp thật với giảng viên):</strong> <strong>v1.0</strong> (W12) chốt Mục 1 (High Level Design: Kiến trúc, Package BE/FE, Bảng CSDL lõi) + nền Mục 4 (Auth, Khuôn API chuẩn), để sẵn khung đề mục cho §2–3. Sau đó <strong>v1.1</strong> (W13) bổ sung Mục 2 Detailed Design (vòng A + các luồng lõi đặt lịch/duyệt) và Mục 3 Đặc tả lớp; <strong>v1.2</strong> (W14) bổ sung vòng B + §4.4 tích hợp AI; và <strong>v1.3</strong> (W17) bổ sung vòng C + cập nhật §4.2 jobs. Sau mỗi lần gắn tag Package, soát ngược sơ đồ cho khớp code thật rồi điền cột <code>SDS §</code> và <code>Class.method</code> trên sheet <code>RTM</code> (đã dựng từ ')}${dm('dm5-4-6-report3-srs-rtm', t('Lesson 4.6', 'Bài 4.6'))}${t(')!', ')!')}</p>
@@ -79,7 +80,7 @@ CT Work Link  : /work/<workspace>/<project>/reviews/<id>
 [ ] 03. DATABASE (C3):        Unified USERS table? UTC timestamptz? Constraints match Flyway?
 [ ] 04. CONCURRENCY (C3/C5):  DB Exclusion Constraint + Idempotency-Key + @Version present?
 [ ] 05. API CONTRACT (C3/C4): OpenAPI matches SDS §4.6? Exact SM-xx codes? Zero 200-errors?
-[ ] 06. FRONTEND (C4):        src/features/ matches §1.2.2? 4-bucket State & 5 UI States set?
+[ ] 06. FRONTEND (C4):        src/features/ matches §1.2.2? 4-bucket State & 4 form cases + fallback set?
 [ ] 07. DIAGRAMS (C3):        <= 10 lifelines? Class/Method names match code? alt/else shown?
 [ ] 08. SECURITY (C5):        6-letter STRIDE checked (JWT/BOLA, narrow DTOs, Audit log,
                               HttpOnly refresh, rate limit/circuit breaker, Backend RBAC)?
@@ -99,7 +100,7 @@ Link CT Work  : /work/<workspace>/<project>/reviews/<id>
 [ ] 03. CSDL (C3):            1 bảng USERS thống nhất? UTC timestamptz? Constraint khớp Flyway?
 [ ] 04. ĐỒNG THỜI (C3/C5):    Có DB Exclusion Constraint + Idempotency-Key + @Version?
 [ ] 05. HỢP ĐỒNG API (C3/C4): OpenAPI khớp SDS §4.6? Đúng mã SM-xx SRS §5.2? Không lỗi 200?
-[ ] 06. FRONTEND (C4):        src/features/ khớp §1.2.2? Rõ 4 nhóm State & 5 trạng thái UI?
+[ ] 06. FRONTEND (C4):        src/features/ khớp §1.2.2? Rõ 4 nhóm State & 4 trường hợp trên form và màn dự phòng?
 [ ] 07. SƠ ĐỒ (C3):           <= 10 lifeline? Tên lớp/hàm khớp code? Có nhánh lỗi alt/else?
 [ ] 08. BẢO MẬT (C5):         Đã soát đủ 6 chữ STRIDE (JWT/BOLA, DTO gọn, Audit log,
                               HttpOnly refresh, rate limit/circuit breaker, RBAC Backend)?

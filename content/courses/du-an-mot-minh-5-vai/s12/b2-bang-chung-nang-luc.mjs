@@ -91,14 +91,17 @@ ${cl('danger', `<p>${t(
     'Trước khi bật chế độ Công khai (Public) cho BẤT KỲ repo đồ án nào hoặc đính ảnh chụp lên portfolio, hãy chạy bắt buộc <strong>Kiểm toán Làm sạch Bảo mật &amp; Quyền riêng tư</strong>. Kẻ tấn công liên tục quét các repo sinh viên mới công khai để săn chuỗi kết nối DB, token cloud, email/số điện thoại thật của sinh viên và tài liệu nội bộ trường. Nghiêm trọng hơn, một khi bạn đã vào OJT ở công ty thật, việc đăng dù chỉ MỘT ảnh chụp code khách hàng, bảng Jira nội bộ hay lược đồ DB công ty lên CV/GitHub là vi phạm <strong>Thoả thuận bảo mật (NDA)</strong> và có thể dẫn tới chấm dứt hợp đồng ngay lập tức kèm trách nhiệm pháp lý (xem ')}${cs('agile-teamwork', 'agl-10-1-nda', t('Agile Teamwork 10.1 — NDAs and what you may say', 'Agile Teamwork 10.1 — NDA và những gì được nói'))}${t(' and ', ' và ')}${cs('git', 'git-8-3-go-bi-mat', t('Git 8.3 — Removing a secret from all of history', 'Git 8.3 — Gỡ bí mật khỏi toàn bộ lịch sử'))}${t(').', ').')}</p>`)}
 
 ${out(`# 3-Command Pre-Public History Scan + 1 Mandatory Key-Rotation Step (run locally before making a repo public)
+set -o pipefail
 # 1) Check sensitive filenames across full Git history
 git log --all --stat -- "*.env" "*secret*" "*.pem" "*.p12"
 # 2) Scan content across ALL commits (never exclude *test*! Prefer gitleaks, or use built-in git grep over rev-list)
-gitleaks detect --source . --verbose
+gitleaks detect --source . --redact
 # ${t("   Built-in Git fallback (if gitleaks is not installed):", "Dùng Git nếu máy thiếu gitleaks.")}
-#    git grep -n -i -E "(password|api_key|secret|bearer|BEGIN PRIVATE KEY)" $(git rev-list --all) -- ':!*.example'
+#    git rev-list --all | while read -r rev; do
+#      git grep -l -i -E "(password|api_key|secret|bearer|BEGIN PRIVATE KEY)" "$rev" -- || test $? = 1 || exit 2
+#    done
 # 3) Check no private/sensitive author email accidentally exposed
-git log --format="%ae" | sort -u
+git log --all --format="%ae" | sort -u
 # ${t("+ Step 4 (Key Rotation): If ANY real secret ever entered git history -> ROTATE the key FIRST, then scrub history (Git 8.3)!", "Bước 4. Nếu từng lộ khoá thật trong Git, đổi khoá trước khi dọn lịch sử.")}`)}
 
 <h3>${t('Common mistakes when presenting a solo project to recruiters', 'Sai lầm hay gặp khi khoe đồ án một mình với nhà tuyển dụng')}</h3>

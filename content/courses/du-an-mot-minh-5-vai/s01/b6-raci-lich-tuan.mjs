@@ -36,7 +36,7 @@ ${bang(
     [t('SRS §1, Use Cases, BR-xx, Wireframes, Q&amp;A Log (Report 3)', 'SRS §1, Use Case, BR-xx, Wireframe, Sổ Q&amp;A (Report 3)'), 'I', '<strong>A/R</strong>', 'C', 'C', 'C'],
     [t('System Architecture, ERD, Flyway Migrations, API Contract (Report 4)', 'Kiến trúc, ERD, Flyway Migration, Hợp đồng API (Report 4)'), 'C', 'C', '<strong>A/R</strong>', 'C', 'I'],
     [t('Backend Modules, Security, Transactions &amp; Unit/Int Tests', 'Module Backend, Bảo mật, Transaction &amp; Unit/Int Test'), 'I', 'I', '<strong>A/R</strong>', 'C', 'C'],
-    [t('Frontend Screens, 4 UI States, Client Validation &amp; API Integration', 'Màn hình Frontend, 4 trạng thái UI, Validate Client &amp; Nối API'), 'I', 'C', 'C', '<strong>A/R</strong>', 'I'],
+    [t('Frontend Screens, 4 screen states, Client Validation &amp; API Integration', 'Màn hình Frontend, 4 trạng thái màn hình, Validate Client &amp; Nối API'), 'I', 'C', 'C', '<strong>A/R</strong>', 'I'],
     [t('Test Plan (5.0), UT/IT/ST Reports (5.1–5.3), Security Checks &amp; UAT', 'Test Plan (5.0), Báo cáo UT/IT/ST (5.1–5.3), Soát bảo mật &amp; UAT'), 'I', 'C', 'I', 'I', '<strong>A/R</strong>'],
     [t('PR Merge to <code>main</code>, Release Tag (<code>iter1..3</code>) &amp; Package', 'Merge PR vào <code>main</code>, Gắn tag (<code>iter1..3</code>) &amp; Đóng gói'), '<strong>A/R</strong>', 'I', 'C', 'C', t('C (sign-off)', 'C (xác nhận đạt)')],
     [t('Final Report (Report 7), User Guide (Report 6) &amp; Defense Slides', 'Báo cáo cuối (Report 7), Hướng dẫn dùng (Report 6) &amp; Slide bảo vệ'), '<strong>A</strong>', 'R', 'R', 'R', 'R']

@@ -121,8 +121,9 @@ curl -s -o /dev/null -w "ActEnv -> %{http_code}\\n" "$API/actuator/env"
 curl -s -o /dev/null -w "Heap   -> %{http_code}\\n" "$API/actuator/heapdump"
 
 # 6. Scan full Git history for any .env file or hardcoded secrets
+set -o pipefail
 git log --all --full-history -- "*.env"
-git log -p | grep -iE "secret|password|api[_-]?key" | head -n 20`)}
+git log --all --format="%H" -i -G "secret|password|api[_-]?key"`)}
 
 ${cl('ok', `<p><strong>${t('What healthy output looks like', 'Output khoẻ mạnh phải trông như thế này')}:</strong> ${t('<code>Unauth -> 401</code> · <code>RBAC -> 403</code> · <code>BOLA -> 403</code> (or <code>404</code>) · command 4 either returns <code>400</code> or ignores the <code>role</code> field (re-check the DB to confirm the user kept their old role) · <code>ActEnv</code> and <code>Heap -> 401/403/404</code> · and the Git history scan shows zero real keys or <code>.env</code> commits. If ANY line returns <code>200</code> or <code>500</code>, you just saved yourself from a severe defense penalty!', '<code>Unauth -> 401</code> · <code>RBAC -> 403</code> · <code>BOLA -> 403</code> (hoặc <code>404</code>) · lệnh 4 hoặc trả <code>400</code> hoặc bỏ qua trường <code>role</code> (kiểm lại trong DB thấy user vẫn giữ vai cũ) · <code>ActEnv</code> và <code>Heap -> 401/403/404</code> · và quét lịch sử Git không lộ khoá thật hay file <code>.env</code> nào. Nếu BẤT KỲ dòng nào trả <code>200</code> hay <code>500</code> — bạn vừa tự cứu mình khỏi một cú trừ điểm chí mạng trước hội đồng!')}</p>`)}
 

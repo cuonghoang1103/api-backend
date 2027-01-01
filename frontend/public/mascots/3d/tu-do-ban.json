@@ -1,0 +1,1298 @@
+{
+ "kodo": {
+  "thay-giao": {
+   "ten": {
+    "vi": "Thầy giáo Kodo",
+    "en": "Teacher Kodo"
+   },
+   "vai_tro": "Giảng bài",
+   "ngay": "05/09, 20/11",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "mon": {
+    "kinh": "mat",
+    "gi-le": "than",
+    "tay-ao": "tay_ao",
+    "sach": "tay_trai",
+    "que": "tay_phai"
+   },
+   "anNguc": true,
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "tot-nghiep": {
+   "ten": {
+    "vi": "Ngày tốt nghiệp",
+    "en": "Graduation day"
+   },
+   "vai_tro": "Nhận bằng",
+   "ngay": "Lễ tổng kết",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-vuong": "dau",
+    "ao-choang": "than",
+    "tay-choang": "tay_ao",
+    "bang": "tay_phai"
+   },
+   "ghim": {
+    "ang_ten": 7
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "giang-sinh": {
+   "ten": {
+    "vi": "Quà Giáng sinh",
+    "en": "Christmas courier"
+   },
+   "vai_tro": "Tặng quà",
+   "ngay": "24–25/12",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "mon": {
+    "mu-len": "dau",
+    "khan": "co",
+    "tui-qua": "tay_phai"
+   },
+   "ghim": {
+    "ang_ten": 14
+   },
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "tet": {
+   "ten": {
+    "vi": "Mai vàng đón Tết",
+    "en": "Apricot blossom Tết"
+   },
+   "vai_tro": "Chúc Tết",
+   "ngay": "Mùng 1–3 tháng Giêng âm lịch",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "khan-dong": "dau",
+    "ao-dai": "than",
+    "tay-ao-dai": "tay_ao",
+    "li-xi": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "di-mua": {
+   "ten": {
+    "vi": "Ngày mưa rào",
+    "en": "Rainy day"
+   },
+   "dot": 2,
+   "vai_tro": "Lội mưa đến lớp",
+   "ngay": "Những ngày mưa",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-mua": "dau",
+    "ao-mua": "than",
+    "tay-ao-mua": "tay_ao",
+    "ung-mua": "chan",
+    "o-mua": "tay_phai"
+   },
+   "ghim": {
+    "ang_ten": 7
+   },
+   "ten_mon": {
+    "tay-ao-mua": "Tay áo"
+   }
+  },
+  "dau-bep": {
+   "ten": {
+    "vi": "Bếp trưởng nhí",
+    "en": "Little chef"
+   },
+   "dot": 2,
+   "vai_tro": "Vào bếp",
+   "ngay": "Ngày hội ẩm thực, giờ nấu ăn",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-bep": "dau",
+    "ao-bep": "than",
+    "tay-ao-bep": "tay_ao",
+    "chao": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-bep": "Tay áo"
+   }
+  },
+  "di-ngu": {
+   "ten": {
+    "vi": "Chúc ngủ ngon",
+    "en": "Good night"
+   },
+   "dot": 2,
+   "vai_tro": "Kể chuyện trước giờ ngủ",
+   "ngay": "Giờ đi ngủ",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-ngu": "dau",
+    "ao-ngu": "than",
+    "tay-ao-ngu": "tay_ao",
+    "goi-om": "tay_trai"
+   },
+   "ten_mon": {
+    "tay-ao-ngu": "Tay áo"
+   }
+  },
+  "kham-pha": {
+   "ten": {
+    "vi": "Nhà khám phá nhí",
+    "en": "Little explorer"
+   },
+   "dot": 2,
+   "vai_tro": "Dẫn đoàn khám phá",
+   "ngay": "Ngày dã ngoại",
+   "giau": [
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-vanh": "dau",
+    "gi-le-tui": "than",
+    "tay-gi-le-tui": "tay_ao",
+    "ong-nhom": "co"
+   },
+   "ghim": {
+    "ang_ten": 7
+   },
+   "ten_mon": {
+    "tay-gi-le-tui": "Tay áo"
+   }
+  },
+  "the-thao": {
+   "ten": {
+    "vi": "Giờ thể thao",
+    "en": "Sports time"
+   },
+   "dot": 2,
+   "vai_tro": "Ra sân",
+   "ngay": "Hội khoẻ, giờ thể dục",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-luoi-trai": "dau",
+    "ao-dau": "than",
+    "tay-ao-dau": "tay_ao",
+    "giay": "chan",
+    "bong": "tay_phai"
+   },
+   "ghim": {
+    "ang_ten": 7
+   },
+   "ten_mon": {
+    "tay-ao-dau": "Tay áo"
+   }
+  },
+  "sieu-anh-hung": {
+   "ten": {
+    "vi": "Người hùng đám mây",
+    "en": "Cloud hero"
+   },
+   "dot": 2,
+   "vai_tro": "Giúp bạn bè",
+   "ngay": "Ngày hội hoá trang",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "ao-anh-hung": "than",
+    "tay-ao-anh-hung": "tay_ao",
+    "ao-choang-bay": "lung"
+   },
+   "ten_mon": {
+    "tay-ao-anh-hung": "Tay áo"
+   }
+  },
+  "trung-thu": {
+   "ten": {
+    "vi": "Đêm rằm Trung thu",
+    "en": "Mid-Autumn night"
+   },
+   "dot": 2,
+   "vai_tro": "Rước đèn",
+   "ngay": "Rằm tháng Tám",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "ao-tac": "than",
+    "tay-ao-tac": "tay_ao",
+    "den-ong-sao": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-tac": "Tay áo"
+   }
+  },
+  "sinh-nhat": {
+   "ten": {
+    "vi": "Mừng sinh nhật",
+    "en": "Happy birthday"
+   },
+   "dot": 2,
+   "vai_tro": "Chủ bữa tiệc",
+   "ngay": "Sinh nhật",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-chop": "dau",
+    "ao-tiec": "than",
+    "tay-ao-tiec": "tay_ao",
+    "banh-kem": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-tiec": "Tay áo"
+   }
+  }
+ },
+ "hunto": {
+  "thay-giao": {
+   "ten": {
+    "vi": "Thầy giáo Hunto",
+    "en": "Teacher Hunto"
+   },
+   "vai_tro": "Giảng bài",
+   "ngay": "05/09, 20/11",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "mon": {
+    "kinh": "mat",
+    "gi-le": "than",
+    "tay-ao": "tay_ao",
+    "sach": "tay_trai",
+    "que": "tay_phai"
+   },
+   "anNguc": true,
+   "ten_mon": {
+    "kinh": "Kính một tròng",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "tot-nghiep": {
+   "ten": {
+    "vi": "Ngày tốt nghiệp",
+    "en": "Graduation day"
+   },
+   "vai_tro": "Nhận bằng",
+   "ngay": "Lễ tổng kết",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-vuong": "dau",
+    "ao-choang": "than",
+    "tay-choang": "tay_ao",
+    "bang": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "giang-sinh": {
+   "ten": {
+    "vi": "Quà Giáng sinh",
+    "en": "Christmas courier"
+   },
+   "vai_tro": "Tặng quà",
+   "ngay": "24–25/12",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "mon": {
+    "mu-len": "dau",
+    "khan": "co",
+    "tui-qua": "tay_trai"
+   },
+   "anNguc": true,
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "tet": {
+   "ten": {
+    "vi": "Áo đỏ đón Tết",
+    "en": "Red áo dài for Tết"
+   },
+   "vai_tro": "Chúc Tết",
+   "ngay": "Mùng 1–3 tháng Giêng âm lịch",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "khan-dong": "dau",
+    "ao-dai": "than",
+    "tay-ao-dai": "tay_ao",
+    "li-xi": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài"
+   }
+  },
+  "di-mua": {
+   "ten": {
+    "vi": "Ngày mưa rào",
+    "en": "Rainy day"
+   },
+   "dot": 2,
+   "vai_tro": "Lội mưa đến lớp",
+   "ngay": "Những ngày mưa",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-mua": "dau",
+    "ao-mua": "than",
+    "tay-ao-mua": "tay_ao",
+    "o-mua": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-mua": "Tay áo"
+   }
+  },
+  "dau-bep": {
+   "ten": {
+    "vi": "Bếp trưởng nhí",
+    "en": "Little chef"
+   },
+   "dot": 2,
+   "vai_tro": "Vào bếp",
+   "ngay": "Ngày hội ẩm thực, giờ nấu ăn",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-bep": "dau",
+    "ao-bep": "than",
+    "tay-ao-bep": "tay_ao",
+    "chao": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-bep": "Tay áo"
+   }
+  },
+  "di-ngu": {
+   "ten": {
+    "vi": "Chúc ngủ ngon",
+    "en": "Good night"
+   },
+   "dot": 2,
+   "vai_tro": "Kể chuyện trước giờ ngủ",
+   "ngay": "Giờ đi ngủ",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-ngu": "dau",
+    "ao-ngu": "than",
+    "tay-ao-ngu": "tay_ao",
+    "goi-om": "tay_trai"
+   },
+   "ten_mon": {
+    "tay-ao-ngu": "Tay áo"
+   }
+  },
+  "kham-pha": {
+   "ten": {
+    "vi": "Nhà khám phá nhí",
+    "en": "Little explorer"
+   },
+   "dot": 2,
+   "vai_tro": "Dẫn đoàn khám phá",
+   "ngay": "Ngày dã ngoại",
+   "giau": [
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-vanh": "dau",
+    "gi-le-tui": "than",
+    "tay-gi-le-tui": "tay_ao",
+    "ong-nhom": "co"
+   },
+   "ten_mon": {
+    "tay-gi-le-tui": "Tay áo"
+   }
+  },
+  "the-thao": {
+   "ten": {
+    "vi": "Giờ thể thao",
+    "en": "Sports time"
+   },
+   "dot": 2,
+   "vai_tro": "Ra sân",
+   "ngay": "Hội khoẻ, giờ thể dục",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-luoi-trai": "dau",
+    "ao-dau": "than",
+    "tay-ao-dau": "tay_ao",
+    "bong": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-dau": "Tay áo"
+   }
+  },
+  "sieu-anh-hung": {
+   "ten": {
+    "vi": "Người hùng đám mây",
+    "en": "Cloud hero"
+   },
+   "dot": 2,
+   "vai_tro": "Giúp bạn bè",
+   "ngay": "Ngày hội hoá trang",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "ao-anh-hung": "than",
+    "tay-ao-anh-hung": "tay_ao",
+    "ao-choang-bay": "lung"
+   },
+   "ten_mon": {
+    "tay-ao-anh-hung": "Tay áo"
+   }
+  },
+  "trung-thu": {
+   "ten": {
+    "vi": "Đêm rằm Trung thu",
+    "en": "Mid-Autumn night"
+   },
+   "dot": 2,
+   "vai_tro": "Rước đèn",
+   "ngay": "Rằm tháng Tám",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "ao-tac": "than",
+    "tay-ao-tac": "tay_ao",
+    "den-ong-sao": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-tac": "Tay áo"
+   }
+  },
+  "sinh-nhat": {
+   "ten": {
+    "vi": "Mừng sinh nhật",
+    "en": "Happy birthday"
+   },
+   "dot": 2,
+   "vai_tro": "Chủ bữa tiệc",
+   "ngay": "Sinh nhật",
+   "giau": [
+    "Balo",
+    "Quai",
+    "Ve_Than"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-chop": "dau",
+    "ao-tiec": "than",
+    "tay-ao-tiec": "tay_ao",
+    "banh-kem": "tay_phai"
+   },
+   "ten_mon": {
+    "tay-ao-tiec": "Tay áo"
+   }
+  }
+ },
+ "lysi": {
+  "thay-giao": {
+   "ten": {
+    "vi": "Lysi đứng lớp",
+    "en": "Teacher Lysi"
+   },
+   "vai_tro": "Giảng bài",
+   "ngay": "05/09, 20/11",
+   "giau": [],
+   "mon": {
+    "kinh": "mat",
+    "gi-le": "than",
+    "tay-ao": "tay_ao",
+    "sach": "tay_trai",
+    "que": "tay_phai"
+   },
+   "anNguc": true,
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "dai": "Đai vàng"
+   }
+  },
+  "tot-nghiep": {
+   "ten": {
+    "vi": "Ngày tốt nghiệp",
+    "en": "Graduation day"
+   },
+   "vai_tro": "Nhận bằng",
+   "ngay": "Lễ tổng kết",
+   "giau": [],
+   "anNguc": true,
+   "mon": {
+    "mu-vuong": "dau",
+    "ao-choang": "than",
+    "tay-choang": "tay_ao",
+    "bang": "tay_phai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ghim": {
+    "la_trai": 12
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "dai": "Đai vàng"
+   }
+  },
+  "giang-sinh": {
+   "ten": {
+    "vi": "Quà Giáng sinh",
+    "en": "Christmas courier"
+   },
+   "vai_tro": "Tặng quà",
+   "ngay": "24–25/12",
+   "giau": [],
+   "mon": {
+    "mu-len": "dau",
+    "khan": "co",
+    "tui-qua": "tay_phai"
+   },
+   "anNguc": false,
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ghim": {
+    "la_phai": 12
+   },
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "dai": "Đai vàng"
+   }
+  },
+  "tet": {
+   "ten": {
+    "vi": "Áo dài đào đón Tết",
+    "en": "Peach-red áo dài for Tết"
+   },
+   "vai_tro": "Chúc Tết",
+   "ngay": "Mùng 1–3 tháng Giêng âm lịch",
+   "giau": [],
+   "anNguc": true,
+   "mon": {
+    "khan-dong": "dau",
+    "ao-dai": "than",
+    "tay-ao-dai": "tay_ao",
+    "dai": "than",
+    "li-xi": "tay_phai"
+   },
+   "ghim": {
+    "la_trai": 10,
+    "la_phai": 10
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "dai": "Đai vàng"
+   }
+  },
+  "di-mua": {
+   "ten": {
+    "vi": "Ngày mưa rào",
+    "en": "Rainy day"
+   },
+   "dot": 2,
+   "vai_tro": "Lội mưa đến lớp",
+   "ngay": "Những ngày mưa",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-mua": "dau",
+    "ao-mua": "than",
+    "ao-mua-chi-tiet": "than",
+    "tay-ao-mua": "tay_ao",
+    "o-mua": "tay_phai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ghim": {
+    "la_trai": 10,
+    "la_phai": 10
+   },
+   "ten_mon": {
+    "ao-mua-chi-tiet": "Chi tiết áo",
+    "tay-ao-mua": "Tay áo"
+   }
+  },
+  "dau-bep": {
+   "ten": {
+    "vi": "Bếp trưởng nhí",
+    "en": "Little chef"
+   },
+   "dot": 2,
+   "vai_tro": "Vào bếp",
+   "ngay": "Ngày hội ẩm thực, giờ nấu ăn",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-bep": "dau",
+    "ao-bep": "than",
+    "ao-bep-chi-tiet": "than",
+    "tay-ao-bep": "tay_ao",
+    "chao": "tay_phai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "ao-bep-chi-tiet": "Chi tiết áo",
+    "tay-ao-bep": "Tay áo"
+   }
+  },
+  "di-ngu": {
+   "ten": {
+    "vi": "Chúc ngủ ngon",
+    "en": "Good night"
+   },
+   "dot": 2,
+   "vai_tro": "Kể chuyện trước giờ ngủ",
+   "ngay": "Giờ đi ngủ",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-ngu": "dau",
+    "ao-ngu": "than",
+    "ao-ngu-chi-tiet": "than",
+    "tay-ao-ngu": "tay_ao",
+    "goi-om": "tay_trai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "ao-ngu-chi-tiet": "Chi tiết áo",
+    "tay-ao-ngu": "Tay áo"
+   }
+  },
+  "kham-pha": {
+   "ten": {
+    "vi": "Nhà khám phá nhí",
+    "en": "Little explorer"
+   },
+   "dot": 2,
+   "vai_tro": "Dẫn đoàn khám phá",
+   "ngay": "Ngày dã ngoại",
+   "giau": [
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-vanh": "dau",
+    "gi-le-tui": "than",
+    "gi-le-tui-chi-tiet": "than",
+    "tay-gi-le-tui": "tay_ao",
+    "ong-nhom": "co"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ghim": {
+    "la_trai": 10,
+    "la_phai": 10
+   },
+   "ten_mon": {
+    "gi-le-tui-chi-tiet": "Chi tiết áo",
+    "tay-gi-le-tui": "Tay áo"
+   }
+  },
+  "the-thao": {
+   "ten": {
+    "vi": "Giờ thể thao",
+    "en": "Sports time"
+   },
+   "dot": 2,
+   "vai_tro": "Ra sân",
+   "ngay": "Hội khoẻ, giờ thể dục",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-luoi-trai": "dau",
+    "ao-dau": "than",
+    "tay-ao-dau": "tay_ao",
+    "bong": "tay_phai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ghim": {
+    "la_trai": 10,
+    "la_phai": 10
+   },
+   "ten_mon": {
+    "tay-ao-dau": "Tay áo"
+   }
+  },
+  "sieu-anh-hung": {
+   "ten": {
+    "vi": "Người hùng đám mây",
+    "en": "Cloud hero"
+   },
+   "dot": 2,
+   "vai_tro": "Giúp bạn bè",
+   "ngay": "Ngày hội hoá trang",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "ao-anh-hung": "than",
+    "ao-anh-hung-chi-tiet": "than",
+    "tay-ao-anh-hung": "tay_ao",
+    "ao-choang-bay": "lung"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "ao-anh-hung-chi-tiet": "Chi tiết áo",
+    "tay-ao-anh-hung": "Tay áo"
+   }
+  },
+  "trung-thu": {
+   "ten": {
+    "vi": "Đêm rằm Trung thu",
+    "en": "Mid-Autumn night"
+   },
+   "dot": 2,
+   "vai_tro": "Rước đèn",
+   "ngay": "Rằm tháng Tám",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "ao-tac": "than",
+    "ao-tac-chi-tiet": "than",
+    "tay-ao-tac": "tay_ao",
+    "den-ong-sao": "tay_phai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "ao-tac-chi-tiet": "Chi tiết áo",
+    "tay-ao-tac": "Tay áo"
+   }
+  },
+  "sinh-nhat": {
+   "ten": {
+    "vi": "Mừng sinh nhật",
+    "en": "Happy birthday"
+   },
+   "dot": 2,
+   "vai_tro": "Chủ bữa tiệc",
+   "ngay": "Sinh nhật",
+   "giau": [
+    "Balo",
+    "Quai"
+   ],
+   "anNguc": true,
+   "mon": {
+    "mu-chop": "dau",
+    "ao-tiec": "than",
+    "ao-tiec-chi-tiet": "than",
+    "tay-ao-tiec": "tay_ao",
+    "banh-kem": "tay_phai"
+   },
+   "khoi": {
+    "Than": {
+     "mu": 2,
+     "no": 1
+    }
+   },
+   "ten_mon": {
+    "ao-tiec-chi-tiet": "Chi tiết áo",
+    "tay-ao-tiec": "Tay áo"
+   }
+  }
+ },
+ "akili": {
+  "thay-giao": {
+   "ten": {
+    "vi": "Thầy giáo Akili",
+    "en": "Teacher Akili"
+   },
+   "vai_tro": "Giảng bài",
+   "ngay": "05/09, 20/11",
+   "giau": [],
+   "mon": {
+    "kinh": "mat",
+    "gi-le": "than",
+    "tay-ao": "tay_ao",
+    "sach": "tay_trai",
+    "que": "tay_phai"
+   },
+   "anNguc": false,
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "ta-ao": "Tà áo",
+    "hop-qua": "Hộp quà",
+    "mu-vuong": "Mũ cử nhân"
+   }
+  },
+  "tot-nghiep": {
+   "ten": {
+    "vi": "Ngày tốt nghiệp",
+    "en": "Graduation day"
+   },
+   "vai_tro": "Nhận bằng",
+   "ngay": "Lễ tổng kết",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "ghim": {
+    "Mu": {
+     "ti": 0.3,
+     "goc": 2.5,
+     "nang": 0.006
+    }
+   },
+   "anNguc": false,
+   "mon": {
+    "mu-vuong": "dau",
+    "ao-choang": "than",
+    "tay-choang": "tay_ao",
+    "bang": "tay_phai"
+   },
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "ta-ao": "Tà áo",
+    "hop-qua": "Hộp quà",
+    "mu-vuong": "Mũ cử nhân"
+   }
+  },
+  "giang-sinh": {
+   "ten": {
+    "vi": "Quà Giáng sinh",
+    "en": "Christmas courier"
+   },
+   "vai_tro": "Tặng quà",
+   "ngay": "24–25/12",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "ghim": {
+    "Mu": {
+     "ti": 0.3,
+     "goc": 2.5,
+     "nang": 0.006
+    }
+   },
+   "anNguc": false,
+   "mon": {
+    "mu-len": "dau",
+    "khan": "co",
+    "hop-qua": "tay_phai"
+   },
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "ta-ao": "Tà áo",
+    "hop-qua": "Hộp quà",
+    "mu-vuong": "Mũ cử nhân"
+   }
+  },
+  "tet": {
+   "ten": {
+    "vi": "Áo dài tím đón Tết",
+    "en": "Violet áo dài for Tết"
+   },
+   "vai_tro": "Chúc Tết",
+   "ngay": "Mùng 1–3 tháng Giêng âm lịch",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "ghim": {
+    "Mu": {
+     "ti": 0.3,
+     "goc": 2.5,
+     "nang": 0.006
+    }
+   },
+   "anNguc": false,
+   "mon": {
+    "khan-dong": "dau",
+    "ao-dai": "than",
+    "ta-ao": "than",
+    "tay-ao-dai": "tay_ao",
+    "li-xi": "tay_phai"
+   },
+   "ten_mon": {
+    "mu-len": "Mũ đỏ",
+    "tay-ao": "Tay sơ mi",
+    "tay-choang": "Tay áo choàng",
+    "tay-ao-dai": "Tay áo dài",
+    "ta-ao": "Tà áo",
+    "hop-qua": "Hộp quà",
+    "mu-vuong": "Mũ cử nhân"
+   }
+  },
+  "di-mua": {
+   "ten": {
+    "vi": "Ngày mưa rào",
+    "en": "Rainy day"
+   },
+   "dot": 2,
+   "vai_tro": "Lội mưa đến lớp",
+   "ngay": "Những ngày mưa",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "anNguc": false,
+   "mon": {
+    "mu-mua": "dau",
+    "ao-mua": "than",
+    "tay-ao-mua": "tay_ao",
+    "o-mua": "tay_phai",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-mua": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "dau-bep": {
+   "ten": {
+    "vi": "Bếp trưởng nhí",
+    "en": "Little chef"
+   },
+   "dot": 2,
+   "vai_tro": "Vào bếp",
+   "ngay": "Ngày hội ẩm thực, giờ nấu ăn",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "anNguc": false,
+   "mon": {
+    "mu-bep": "dau",
+    "ao-bep": "than",
+    "tay-ao-bep": "tay_ao",
+    "chao": "tay_phai",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-bep": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "di-ngu": {
+   "ten": {
+    "vi": "Chúc ngủ ngon",
+    "en": "Good night"
+   },
+   "dot": 2,
+   "vai_tro": "Kể chuyện trước giờ ngủ",
+   "ngay": "Giờ đi ngủ",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "anNguc": false,
+   "mon": {
+    "mu-ngu": "dau",
+    "ao-ngu": "than",
+    "tay-ao-ngu": "tay_ao",
+    "goi-om": "tay_trai",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-ngu": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "kham-pha": {
+   "ten": {
+    "vi": "Nhà khám phá nhí",
+    "en": "Little explorer"
+   },
+   "dot": 2,
+   "vai_tro": "Dẫn đoàn khám phá",
+   "ngay": "Ngày dã ngoại",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "anNguc": false,
+   "mon": {
+    "mu-vanh": "dau",
+    "gi-le-tui": "than",
+    "tay-gi-le-tui": "tay_ao",
+    "ong-nhom": "co",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-gi-le-tui": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "the-thao": {
+   "ten": {
+    "vi": "Giờ thể thao",
+    "en": "Sports time"
+   },
+   "dot": 2,
+   "vai_tro": "Ra sân",
+   "ngay": "Hội khoẻ, giờ thể dục",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "anNguc": false,
+   "mon": {
+    "mu-luoi-trai": "dau",
+    "ao-dau": "than",
+    "tay-ao-dau": "tay_ao",
+    "bong": "tay_phai",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-dau": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "sieu-anh-hung": {
+   "ten": {
+    "vi": "Người hùng đám mây",
+    "en": "Cloud hero"
+   },
+   "dot": 2,
+   "vai_tro": "Giúp bạn bè",
+   "ngay": "Ngày hội hoá trang",
+   "giau": [],
+   "anNguc": false,
+   "mon": {
+    "ao-anh-hung": "than",
+    "tay-ao-anh-hung": "tay_ao",
+    "ao-choang-bay": "lung",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-anh-hung": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "trung-thu": {
+   "ten": {
+    "vi": "Đêm rằm Trung thu",
+    "en": "Mid-Autumn night"
+   },
+   "dot": 2,
+   "vai_tro": "Rước đèn",
+   "ngay": "Rằm tháng Tám",
+   "giau": [],
+   "anNguc": false,
+   "mon": {
+    "ao-tac": "than",
+    "tay-ao-tac": "tay_ao",
+    "den-ong-sao": "tay_phai",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-tac": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  },
+  "sinh-nhat": {
+   "ten": {
+    "vi": "Mừng sinh nhật",
+    "en": "Happy birthday"
+   },
+   "dot": 2,
+   "vai_tro": "Chủ bữa tiệc",
+   "ngay": "Sinh nhật",
+   "giau": [
+    "Ve_Mu"
+   ],
+   "anNguc": false,
+   "mon": {
+    "mu-chop": "dau",
+    "ao-tiec": "than",
+    "tay-ao-tiec": "tay_ao",
+    "banh-kem": "tay_phai",
+    "nut-nguc": "than"
+   },
+   "ten_mon": {
+    "tay-ao-tiec": "Tay áo",
+    "nut-nguc": "Ba nút ngực"
+   }
+  }
+ }
+}

@@ -247,6 +247,8 @@ export const financeApi = {
   debtSummary: (month?: string) => unwrap<{ totalRemaining: Money; dueThisMonth: Money; activeLenders: number; totalInterestPaid: Money; projectedTotalInterest: Money; dueThisMonthItems: Array<ScheduleItem & { debt: { id: number; lenderName: string; lenderType: string } }>; perLender: Array<{ id: number; lenderName: string; lenderType: string; interestType: string; status: string; remaining: Money; nextDueDate: string | null; nextDueAmount: Money | null }> }>(api.get('/finance/debts/summary', { params: { month } })),
   debtCalendar: (month?: string) => unwrap<{ month: number; year: number; days: Array<{ date: string; total: Money; items: Array<ScheduleItem & { debt: { id: number; lenderName: string; lenderType: string } }> }> }>(api.get('/finance/debts/calendar', { params: { month } })),
   payScheduleItem: (debtId: number, itemId: number, body: { walletId?: number | null; actualAmount?: number; date?: string; note?: string }) => unwrap<Debt>(api.post(`/finance/debts/${debtId}/schedule/${itemId}/pay`, body)),
+  editSchedulePayment: (debtId: number, itemId: number, body: { walletId: number | null; actualAmount: number; date: string }) =>
+    unwrap<Debt>(api.patch(`/finance/debts/${debtId}/schedule/${itemId}/pay`, body)),
   unpayScheduleItem: (debtId: number, itemId: number) => unwrap<Debt>(api.post(`/finance/debts/${debtId}/schedule/${itemId}/unpay`)),
   payoffStrategy: (extraMonthly?: number) => unwrap<PayoffComparison | null>(api.get('/finance/debts/payoff-strategy', { params: { extraMonthly } })),
 

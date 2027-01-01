@@ -6583,3 +6583,19 @@ export const adminGopYApi = {
   capNhat: (id: number, d: { trangThai?: TrangThaiGopY; traLoi?: string | null; ghiChuNoiBo?: string | null }) =>
     api.patch<ApiResponse<GopYAdmin>>(`/admin/gop-y/${id}`, d).then((r) => r.data.data!),
 };
+
+// Phương thức và kiểu phản hồi theo docs/phat-trien-api.md.
+import type { DuLieu, TraVe } from '@/components/phatTrien/types';
+
+export async function phatTrienApi<K extends keyof DuLieu>(
+  route: K,
+  options: { id?: number; ngay?: string; params?: Record<string, string | number>; body?: object; signal?: AbortSignal } = {},
+): Promise<DuLieu[K]> {
+  const [method, path] = route.split(' ');
+  const url = '/phat-trien' + path.replace(':id', String(options.id)).replace(':ngay', options.ngay ?? '');
+  const { data } = await api.request<TraVe<K>>({
+    method, url, data: options.body, params: options.params, signal: options.signal,
+  });
+  if (!data.success) throw new Error(data.message);
+  return data.data;
+}

@@ -1,5 +1,5 @@
 /**
- * Đường quay về sau đăng nhập (`?callbackUrl=` / `?redirect=`) — chỉ nhận đường NỘI BỘ, trả null nếu không an toàn.
+ * Đường quay về sau đăng nhập (`?callbackUrl=` / `?redirect=` / `?next=`) — chỉ nhận đường NỘI BỘ, trả null nếu không an toàn.
  *
  * Kiểm bằng regex `^/(?!/)` là chưa đủ: trình duyệt coi `\` như `/`, nên `/\evil.com` vẫn nhảy ra ngoài; `/.//evil.com`
  * sau khi chuẩn hoá thành `//evil.com`. Vì vậy chuẩn hoá bằng URL rồi mới xét.
@@ -18,9 +18,9 @@ export function duongNoiBo(tho: string | null | undefined): string | null {
   return u.pathname + u.search + u.hash;
 }
 
-/** Đọc từ query của trang đăng nhập / đăng ký: `callbackUrl` trước, `redirect` sau. */
+/** Đọc từ query của trang đăng nhập / đăng ký: ưu tiên `callbackUrl`, rồi `redirect` và `next`. */
 export function duongQuayVe(q: { get(k: string): string | null }): string | null {
-  return duongNoiBo(q.get('callbackUrl')) ?? duongNoiBo(q.get('redirect'));
+  return duongNoiBo(q.get('callbackUrl')) ?? duongNoiBo(q.get('redirect')) ?? duongNoiBo(q.get('next'));
 }
 
 /** Gắn đường quay về vào một trang trong vòng đăng nhập: `kemQuayVe('/register', '/my-courses')`. */

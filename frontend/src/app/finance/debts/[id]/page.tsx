@@ -6,6 +6,8 @@
  * mô phỏng tất toán sớm (và ghi nhận), sửa phí trả trước hạn tại chỗ.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from '@/context/LocaleContext';
+import { EditPayment } from '@/components/finance/EditPayment';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -21,6 +23,8 @@ import { KhoiTatToan, KhungCuon, Th, Td, tien, ngayVN, phanTram } from '@/compon
 const NHAN_TRANG_THAI: Record<DongLich['trangThai'], string> = { DA_TRA: 'Đã trả', QUA_HAN: 'Quá hạn', HOM_NAY: 'Hôm nay', CHUA_DEN: '' };
 
 export default function DebtDetailPage() {
+  const en = useTranslation().locale === 'en';
+  const [editItem, setEditItem] = useState<ScheduleItem | null>(null);
   const params = useParams();
   const router = useRouter();
   const id = Number(params.id);
@@ -71,7 +75,7 @@ export default function DebtDetailPage() {
         </div>
         <div className="flex gap-1">
           <button onClick={() => setEditing(true)} className="rounded-lg p-2 text-text-muted hover:text-neon-violet" title="Sửa"><Pencil size={16} /></button>
-          <button onClick={async () => { if (confirm('Xoá khoản nợ này?')) { await financeApi.deleteDebt(id); toast.success('Đã xoá'); router.push('/finance/debts'); } }} className="rounded-lg p-2 text-text-muted hover:text-neon-red" title="Xoá"><Trash2 size={16} /></button>
+          <button onClick={async () => { if (confirm(en ? 'Delete this debt? Payments already made will not be refunded to your wallets.' : 'Xoá khoản nợ này? Tiền đã trả sẽ không được hoàn về ví.')) { await financeApi.deleteDebt(id); toast.success('Đã xoá'); router.push('/finance/debts'); } }} className="rounded-lg p-2 text-text-muted hover:text-neon-red" title={en ? "Delete debt" : "Xoá khoản nợ"}><Trash2 size={16} /></button>
         </div>
       </div>
 
@@ -165,7 +169,10 @@ export default function DebtDetailPage() {
                         <Td className="text-text-secondary">{tien(k.duNoSau, te)}</Td>
                         <Td>
                           {daTra ? (
-                            <button onClick={() => k.id && unpay(k.id)} className="inline-flex items-center gap-1 text-xs text-neon-green hover:text-neon-red" title="Hoàn tác"><RotateCcw size={13} /> {NHAN_TRANG_THAI.DA_TRA}</button>
+                            <div className="flex items-center justify-end gap-2 whitespace-nowrap">
+                              {s && s.paymentId && <button className="min-h-11 min-w-11 text-sm text-neon-violet hover:underline" onClick={() => setEditItem(s)}>{en ? 'Edit' : 'Sửa'}</button>}
+                              <button onClick={() => k.id && unpay(k.id)} className="inline-flex min-h-11 items-center gap-1 text-sm text-neon-green hover:text-neon-red" title={en ? 'Undo payment' : 'Hoàn tác'}><RotateCcw size={13} /> {en ? 'Paid' : NHAN_TRANG_THAI.DA_TRA}</button>
+                            </div>
                           ) : s ? (
                             <button onClick={() => setPayItem(s)} className="rounded-lg bg-neon-green/15 px-2 py-1 text-xs font-medium text-neon-green hover:bg-neon-green/25">Trả kỳ này</button>
                           ) : null}
@@ -201,6 +208,7 @@ export default function DebtDetailPage() {
         </Card>
       )}
 
+      {editItem && <EditPayment debt={debt} item={editItem} close={() => setEditItem(null)} saved={setDebt} />}
       <PayScheduleSheet open={!!payItem} onClose={() => setPayItem(null)} debtId={id} item={payItem} currency={te} onPaid={(d) => { setDebt(d); setPayItem(null); }} />
       {editing && (
         <Sheet open onClose={() => setEditing(false)} title="Sửa khoản nợ" size="lg">

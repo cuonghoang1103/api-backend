@@ -126,6 +126,7 @@ const ProExpiryReminder = dynamic(
   { ssr: false }
 )
 
+const NhacWeb = dynamic(() => import('@/components/phatTrien/NhacWeb'), { ssr: false })
 const LangReviewReminder = dynamic(
   () => import('@/components/language/LangReviewReminder'),
   { ssr: false }
@@ -454,6 +455,7 @@ export default function RootLayout({
               <FloatingAIAssistant />
               <ProExpiryReminder />
               <LangReviewReminder />
+              <NhacWeb />
               <QuickCaptureHost />
               <SoundInitializer />
               <AmThanhUiHost />

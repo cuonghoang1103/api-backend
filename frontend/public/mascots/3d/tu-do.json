@@ -1,0 +1,74 @@
+{
+  "thay-giao": {
+    "ten": {"vi":"Thầy giáo CuongMini","en":"Teacher CuongMini"},
+    "giau_ba_lo":true, "mua":"quanh năm", "ngay":"05/09, 20/11", "vai_tro":"Giảng bài",
+    "dang":"Mở bài", "clip":"chi_tay",
+    "mon":{"gi-le":"than","no":"co","gong":"mat","sach":"tay_trai","que":"tay_phai"}
+  },
+  "giang-sinh": {
+    "ten":{"vi":"Quà Giáng sinh","en":"Christmas courier"},
+    "giau_ba_lo":true, "mua":"đông", "ngay":"24–25/12", "vai_tro":"Tặng quà",
+    "dang":"Chào đêm đông", "clip":"vay_chao",
+    "mon":{"mu-len":"dau","khan":"co","tui-qua":"tay_phai"}
+  },
+  "tet": {
+    "ten":{"vi":"Mai vàng đón Tết","en":"Apricot blossom Tết"},
+    "giau_ba_lo":true, "mua":"xuân", "ngay":"Mùng 1–3 tháng Giêng âm lịch", "vai_tro":"Chúc Tết",
+    "dang":"Mừng tuổi", "clip":"dung_tho",
+    "mon":{"khan-dong":"dau","ao-dai":"than","li-xi":"tay_trai"}
+  },
+  "tot-nghiep": {
+    "ten":{"vi":"Ngày tốt nghiệp","en":"Graduation day"},
+    "giau_ba_lo":true, "mua":"hè", "ngay":"Lễ tổng kết", "vai_tro":"Nhận bằng",
+    "dang":"Vỡ òa", "clip":"vui_mung",
+    "mon":{"mu-vuong":"dau","ao-choang":"than","bang":"tay_phai"}
+  },
+  "di-mua": {
+    "ten":{"vi":"Ngày mưa rào","en":"Rainy day"}, "dot":2,
+    "giau_ba_lo":true, "mua":"mùa mưa", "ngay":"Những ngày mưa", "vai_tro":"Lội mưa đến lớp",
+    "dang":"Chào dưới mưa", "clip":"vay_chao",
+    "mon":{"mu-mua":"dau","ao-mua":"than","ung-mua":"chan","o-mua":"tay_phai"}
+  },
+  "dau-bep": {
+    "ten":{"vi":"Bếp trưởng nhí","en":"Little chef"}, "dot":2,
+    "giau_ba_lo":true, "mua":"quanh năm", "ngay":"Ngày hội ẩm thực, giờ nấu ăn", "vai_tro":"Vào bếp",
+    "dang":"Mời món", "clip":"vui_mung",
+    "mon":{"mu-bep":"dau","ao-bep":"than","chao":"tay_phai"}
+  },
+  "di-ngu": {
+    "ten":{"vi":"Chúc ngủ ngon","en":"Good night"}, "dot":2,
+    "giau_ba_lo":true, "mua":"quanh năm", "ngay":"Giờ đi ngủ", "vai_tro":"Kể chuyện trước giờ ngủ",
+    "dang":"Ngáp một cái", "clip":"ngap",
+    "mon":{"mu-ngu":"dau","ao-ngu":"than","goi-om":"tay_trai"}
+  },
+  "kham-pha": {
+    "ten":{"vi":"Nhà khám phá nhí","en":"Little explorer"}, "dot":2,
+    "giau_ba_lo":false, "mua":"hè", "ngay":"Ngày dã ngoại", "vai_tro":"Dẫn đoàn khám phá",
+    "dang":"Chỉ đường", "clip":"chi_tay",
+    "mon":{"mu-vanh":"dau","gi-le-tui":"than","ong-nhom":"co"}
+  },
+  "the-thao": {
+    "ten":{"vi":"Giờ thể thao","en":"Sports time"}, "dot":2,
+    "giau_ba_lo":true, "mua":"quanh năm", "ngay":"Hội khoẻ, giờ thể dục", "vai_tro":"Ra sân",
+    "dang":"Ăn mừng", "clip":"vui_mung",
+    "mon":{"mu-luoi-trai":"dau","ao-dau":"than","giay":"chan","bong":"tay_phai"}
+  },
+  "sieu-anh-hung": {
+    "ten":{"vi":"Người hùng đám mây","en":"Cloud hero"}, "dot":2,
+    "giau_ba_lo":true, "mua":"quanh năm", "ngay":"Ngày hội hoá trang", "vai_tro":"Giúp bạn bè",
+    "dang":"Giơ tay mừng", "clip":"vui_mung",
+    "mon":{"ao-anh-hung":"than","ao-choang-bay":"lung"}
+  },
+  "trung-thu": {
+    "ten":{"vi":"Đêm rằm Trung thu","en":"Mid-Autumn night"}, "dot":2,
+    "giau_ba_lo":true, "mua":"thu", "ngay":"Rằm tháng Tám", "vai_tro":"Rước đèn",
+    "dang":"Vẫy chào", "clip":"vay_chao",
+    "mon":{"ao-tac":"than","den-ong-sao":"tay_phai"}
+  },
+  "sinh-nhat": {
+    "ten":{"vi":"Mừng sinh nhật","en":"Happy birthday"}, "dot":2,
+    "giau_ba_lo":true, "mua":"quanh năm", "ngay":"Sinh nhật", "vai_tro":"Chủ bữa tiệc",
+    "dang":"Reo vui", "clip":"vui_mung",
+    "mon":{"mu-chop":"dau","ao-tiec":"than","banh-kem":"tay_phai"}
+  }
+}

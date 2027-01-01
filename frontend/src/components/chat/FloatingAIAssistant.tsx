@@ -90,7 +90,7 @@ export default function FloatingAIAssistant() {
  // tắt thì bản cập nhật làm trợ lý biến mất với tất cả họ.
  const nguoiDungBat = usePreferencesStore((st) => st.hienTroLy) !== false;
  const anTheoTrang = Boolean(
-   pathname?.startsWith('/creator') || pathname?.startsWith('/admin')
+   pathname === '/dashboard' || pathname?.startsWith('/creator') || pathname?.startsWith('/admin')
    || pathname?.startsWith('/nhung-video')
    // Studio has its own project CTA; the floating tutor obscures the exhibit.
    || pathname === '/about/studio' || pathname?.startsWith('/about/studio/case/')
@@ -197,6 +197,7 @@ export default function FloatingAIAssistant() {
   // Route-based hide happens HERE — after every hook has run — so the hook
   // order stays identical whether or not the bubble is shown (see `hidden`).
   const san = <SanPhanUng duong={pathname || '/'} ban={isOpen || isStreaming} bat={nguoiDungBat} nn={locale === 'en' ? 'en' : 'vi'} dangNhay={setDangNhay} />;
+  if (pathname === '/dashboard') return null;
   if (hidden) return !anTheoTrang && !nguoiDungBat ? <button type="button" className="cm-vet" onClick={hienCuongMini} aria-label={chu.moLai} title={chu.moLai} /> : san;
 
   /*

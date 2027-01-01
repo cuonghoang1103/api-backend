@@ -1,0 +1,158 @@
+import { useEffect, useState } from 'react'
+import { Archive, CalendarDays, Check, GitBranch, Pencil, ChevronDown } from 'lucide-react'
+import { api, s, Hop, LuaChon, Tai, useDoc, useGhi, useT, useTrang } from './chung'
+import { loai } from './tinh'
+import type { LienKet, Viec, KetQuaCat } from './types'
+
+type Sua={v?:Viec; goalId?:number; milestoneId?:number; close:()=>void}
+const local=(iso?:string|null)=>{
+  if(!iso)return ''
+  const d=new Date(iso)
+  return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
+}
+function BaiHoc({chon}:{chon:(link:LienKet)=>void}){
+  const t=useT()
+  const [q,setQ]=useState('')
+  const [text,setText]=useState('')
+  useEffect(()=>{const id=setTimeout(()=>setQ(text),300);return ()=>clearTimeout(id)},[text])
+  const query=useDoc('GET /goi-y-lien-ket',{params:{q}})
+  return <div>
+    <label>{t('Bài học gợi ý','Suggested lessons')}<input type="search" maxLength={120} value={text} onChange={e=>setText(e.target.value)} placeholder={t('Tìm bài học…','Search lessons…')}/></label>
+    <Tai q={query}/>
+    {query.data?.map((b,i)=><button key={i} className={s.item} type="button" onClick={()=>chon(b)}>{b.linkLabel}</button>)}
+    {query.data?.length===0 && <small>{t('Chưa tìm thấy bài phù hợp.','No matching lessons.')}</small>}
+  </div>
+}
+
+export function SuaViec({v,goalId,milestoneId,close}:Sua){
+  const {h}=useTrang()
+  const t=useT()
+  const [more,setMore]=useState(!!(v||goalId))
+  const [goal,setGoal]=useState(goalId||v?.goalId||0)
+  const [milestone,setMilestone]=useState(milestoneId||v?.milestoneId||0)
+  const [link,setLink]=useState<LienKet|null>()
+  const [search,setSearch]=useState(false)
+  const goals=useDoc('GET /muc-tieu',{},more)
+  const {loi,run,pending}=useGhi()
+  return <form className={s.stack} onSubmit={e=>{
+    e.preventDefault()
+    const f=new FormData(e.currentTarget)
+    const date=(key:string)=>f.get(key)?new Date(String(f.get(key))).toISOString():null
+    const body={
+      title:String(f.get('title')).trim(),
+      ...(more && {date:f.get('date'),repeat:f.get('repeat'),dueAt:date('due'),goalId:goal||null,milestoneId:milestone||null,
+        remindAt:date('remind'),estimateMinutes:Number(f.get('minutes'))||null,category:f.get('category')||null,
+        priority:Number(f.get('priority')),note:f.get('note')||null}),
+      ...(link===null ? {linkUrl:null,linkLabel:null,activityKey:null,language:null,skill:null} :
+        link && {...link,language:link.language??null,skill:link.skill??null}),
+    }
+    run(async()=>{await api(v?'PATCH /viec/:id':'POST /viec',{id:v?.id,body});close()})
+  }}>
+    <div className={s.inline}>
+      <input name="title" autoFocus aria-label={t('Tên việc','Task name')} maxLength={500} required pattern=".*\S.*"
+        defaultValue={v?.title} placeholder={t('Việc mình muốn làm…','What would you like to do?')}/>
+      <button className={s.primary} disabled={pending}>{v?t('Lưu','Save'):t('Thêm','Add')}</button>
+    </div>
+    {v && v.title.length>70 && <p>{v.title}</p>}
+    {!more ? <button type="button" className={s.text} onClick={()=>setMore(true)}><ChevronDown/>{t('Ngày, hạn, lặp, mục tiêu, bài học và nhắc việc','Dates, repeat, goal, lessons and reminders')}</button>:
+    <>
+      <div className={s.pair}>
+        <label>{t('Ngày làm','Date')}<input type="date" name="date" required defaultValue={v?.date||h.ngay}/></label>
+        <label>{t('Lặp','Repeat')}<select name="repeat" defaultValue={v?.repeat}>
+          <LuaChon ds={{none:t('Không lặp','Never'),daily:t('Mỗi ngày','Daily'),weekly:t('Mỗi tuần','Weekly'),monthly:t('Mỗi tháng','Monthly')}}/>
+        </select></label>
+        <label>{t('Hạn','Due')}<input type="datetime-local" name="due" defaultValue={local(v?.dueAt)}/></label>
+        <label>{t('Nhắc lúc','Remind at')}<input type="datetime-local" name="remind" defaultValue={local(v?.remindAt)}/></label>
+        <label>{t('Số phút','Minutes')}<input name="minutes" type="number" min="1" max="1440" defaultValue={v?.estimateMinutes??''}/></label>
+        <label>{t('Ưu tiên','Priority')}<select name="priority" defaultValue={v?.priority||0}><LuaChon ds={{0:'—',1:t('Thấp','Low'),2:t('Vừa','Medium'),3:t('Cao','High')}}/></select></label>
+        <label>{t('Mục tiêu','Goal')}<select value={goal} onChange={e=>{setGoal(+e.target.value);setMilestone(0)}}>
+          <option value={0}>—</option>{goals.data?.map(g=><option key={g.id} value={g.id}>{g.title}</option>)}
+        </select></label>
+        <label>{t('Cột mốc','Milestone')}<select disabled={!goal} value={milestone} onChange={e=>setMilestone(+e.target.value)}>
+          <option value={0}>—</option>{goals.data?.find(g=>g.id===goal)?.cotMoc.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}
+        </select></label>
+      </div>
+      <Tai q={goals}/>
+      <label>{t('Nhóm','Category')}<select name="category" defaultValue={v?.category||''}><option value="">—</option><LuaChon ds={loai(t)}/></select></label>
+      <label>{t('Ghi chú','Notes')}<textarea name="note" maxLength={5000} defaultValue={v?.note||''}/></label>
+      {(link || (link===undefined && v?.linkUrl)) && <div className={s.between}>
+        {link?.linkLabel||v?.linkLabel||v?.linkUrl}<button type="button" onClick={()=>setLink(null)}>{t('Bỏ liên kết','Unlink')}</button></div>}
+      {search?<BaiHoc chon={b=>{setLink(b);setSearch(false)}}/>:<button type="button" className={s.secondary} onClick={()=>setSearch(true)}>{t('Chọn bài học gợi ý','Link a lesson')}</button>}
+      {v && <button type="button" disabled={pending} onClick={()=>run(async()=>{await api('DELETE /viec/:id',{id:v.id});close()})}><Archive/>{t('Cất việc','Archive task')}</button>}
+    </>}
+    {loi}
+    <div className={s.row}>
+      <button type="button" onClick={close}>{t('Huỷ','Cancel')}</button>
+      {more && <button disabled={pending} className={s.primary}>{t('Lưu việc','Save task')}</button>}
+    </div>
+  </form>
+}
+
+export function DongViec({v,ngay=false}:{v:Viec;ngay?:boolean}){
+  const {mung}=useTrang()
+  const t=useT()
+  const [mode,modeSet]=useState<'edit'|'date'|'split'>()
+  const {run,pending,loi}=useGhi()
+  const close=()=>modeSet(undefined)
+  const edit=t('Sửa','Edit'),move=t('Dời ngày','Reschedule'),split=t('Chia nhỏ','Break down')
+  function tick(task:Pick<Viec,'id'|'done'>){
+    run(async()=>{mung(await api('POST /viec/:id/xong',{id:task.id,body:{xong:!task.done}}))})
+  }
+  const check=(task:Pick<Viec,'id'|'done'|'title'>)=>
+    <button className={s.tick} role="checkbox" aria-checked={task.done} aria-label={task.title} disabled={pending} onClick={()=>tick(task)}>
+      <span>{task.done && <Check/>}</span>
+    </button>
+  return <div className={s.task}>
+    <div className={s.taskRow}>
+      {check(v)}
+      <button className={s.name} title={v.title} onClick={()=>modeSet('edit')}><span className={s.clamp}>{v.done?<s>{v.title}</s>:v.title}</span></button>
+      <small>{ngay?v.date:v.estimateMinutes?`${v.estimateMinutes} ${t('phút','min')}`:null}</small>
+      {!v.done && <div className={s.icons}>
+        <button title={edit} aria-label={edit+' '+v.title} onClick={()=>modeSet('edit')}><Pencil/></button>
+        <button title={move} aria-label={move+' '+v.title} onClick={()=>modeSet('date')}><CalendarDays/></button>
+        <button title={split} aria-label={split+' '+v.title} onClick={()=>modeSet('split')}><GitBranch/></button>
+      </div>}
+    </div>
+    {v.con.map(c=><div key={c.id} className={s.child}>{check(c)}{c.done?<s>{c.title}</s>:c.title}</div>)}
+    {!mode && loi}
+    {mode && <Hop title={mode==='edit'?edit:mode==='date'?move:split} close={close}>
+      {mode==='edit'?<SuaViec v={v} close={close}/>:<form className={s.stack} onSubmit={e=>{
+        e.preventDefault()
+        const body=Object.fromEntries(new FormData(e.currentTarget))
+        run(async()=>{await api(mode==='date'?'PATCH /viec/:id':'POST /viec/:id/chia-nho',{id:v.id,body});close()})
+      }}>
+        <p>{v.title}</p>
+        {mode==='date'?<label>{move}<input name="date" type="date" required defaultValue={v.date}/></label>:
+          <label>{t('Bước nhỏ tiếp theo','Next small step')}<input name="title" maxLength={500} required autoFocus/></label>}
+        {loi}<button disabled={pending} className={s.primary}>{t('Lưu','Save')}</button>
+      </form>}
+    </Hop>}
+  </div>
+}
+
+export function ViecCu(){
+  const {h:{viecCu:{tong,ds},ngay}}=useTrang()
+  const [undo,setUndo]=useState<KetQuaCat>()
+  const t=useT()
+  const {run,pending,loi}=useGhi()
+  return <>
+    {tong>0 && <details className={s.old}>
+      <summary>{t(`Mình còn ${tong} việc từ trước`,`I have ${tong} earlier tasks`)}</summary>
+      {ds.slice(0,3).map(v=><div key={v.id} className={s.line}><b>{v.title}</b><div className={s.row}>
+        {Object.entries({HOM_NAY:t('Làm hôm nay','Do today'),DE_SAU:t('Để sau','Later'),CAT:t('Cất đi','Archive')}).map(([chon,label])=>
+          <button key={chon} disabled={pending} onClick={()=>run(async()=>{
+            const res=await api('POST /viec-cu',{body:{id:v.id,chon}})
+            if('maHoanTac' in res)setUndo(res)
+          })}>{label}</button>)}
+      </div></div>)}
+      <button className={s.text} disabled={pending} onClick={()=>run(async()=>setUndo(await api('POST /viec-cu/cat-het',{body:{truocNgay:ngay}})))}>
+        <Archive/>{t('Cất hết, bắt đầu nhẹ nhàng','Archive all and start fresh')}
+      </button>
+    </details>}
+    {undo && undo.daCat>0 && <div role="status" className={s.row}>{t(`Đã cất ${undo.daCat} việc.`,`Archived ${undo.daCat}.`)}
+      <button disabled={pending} className={s.text} onClick={()=>run(async()=>{
+        await api('POST /viec-cu/hoan-tac',{body:{maHoanTac:undo.maHoanTac}});setUndo(undefined)
+      })}>{t('Hoàn tác','Undo')}</button>
+    </div>}{loi}
+  </>
+}

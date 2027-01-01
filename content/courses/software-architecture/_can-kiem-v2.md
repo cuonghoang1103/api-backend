@@ -34,5 +34,5 @@
 
 ## Chốt khoá
 
-- Bài 0.8 cho phép chọn đề tài riêng, còn 14.1–14.5 yêu cầu LabFlow. Cần chốt có cho phép dùng đề tài riêng ở phần nộp bài Chương 14 hay chỉ dùng để luyện thêm.
-- Cần đối chiếu các liên kết SWD392, PostgreSQL, IDE và STM301 trên bản đầy đủ vì bản làm việc này thiếu tệp khoá hoặc mô đun phụ thuộc.
+- Đề tài riêng: cho phép, 14.1 đã ghi rõ.
+- Liên kết SWD392, STM301, PostgreSQL, IDE: đã đối chiếu trên bản đầy đủ, đều có bài.

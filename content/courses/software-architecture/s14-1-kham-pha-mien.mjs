@@ -9,6 +9,8 @@ export default bai({
     h('Your brief', 'Đề bài của nhóm'),
     p('Explore four areas of LabFlow AI. Students book lab rooms and borrow equipment. The lab collects data from connected devices and offers an AI assistant. Your task is to discover the work people do, the terms they use and the places where decisions belong. Submit a map that another team can question.',
       'Hãy khám phá 4 mảng của LabFlow AI. Sinh viên đặt phòng lab và mượn thiết bị. Lab thu dữ liệu từ thiết bị kết nối và có trợ lý AI. Nhiệm vụ của nhóm là tìm hiểu việc mọi người làm, từ họ dùng và nơi chịu trách nhiệm quyết định. Hãy nộp bản đồ mà nhóm khác có thể chất vấn.'),
+    p('Did you choose your own project in Lesson 0.8? Keep it. Hand in the same documents and use the same checks throughout Chapter 14. LabFlow AI then serves as the worked example.',
+      'Bạn đã chọn đề tài riêng ở Bài 0.8? Cứ giữ đề tài đó. Cả Chương 14, bạn nộp đúng các tài liệu như đề bài và tự kiểm theo cùng tiêu chí. Khi ấy LabFlow AI là ví dụ để bạn nhìn theo.'),
     p('Treat this as a discovery exercise. Do not assume that each area needs a service or that a sensor reading is a business decision. Ask the person responsible for each activity what happens on a normal day and what happens when the usual path fails.',
       'Hãy coi đây là buổi tìm hiểu. Đừng mặc định mỗi mảng cần một dịch vụ hoặc một giá trị cảm biến đã là quyết định nghiệp vụ. Hỏi người phụ trách từng hoạt động chuyện gì xảy ra vào ngày thường và khi quy trình quen thuộc gặp lỗi.'),
     h('Prepare the session', 'Chuẩn bị buổi làm việc'),

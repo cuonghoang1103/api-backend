@@ -101,7 +101,7 @@ describe('soChuongCuaModule', () => {
     assert.equal(soChuongTuSlug('math-ml-4-5-chuan-ma-tran'), 4);
     assert.equal(soChuongTuSlug('math-ml-13-4-so-sanh-bao-cao'), 13);
     assert.deepEqual(ml.nhom.map(g => g.ten), [
-      'Mục 0 — Vì sao cần toán cho ML, và học không sợ',
+      'Mục 0 — Vì sao cần toán cho ML và lấy lại gốc toán',
       'Chương 1 — Đọc toán: ký hiệu, hàm số, mũ và logarit',
       'Chương 2 — Vector',
       'Chương 3 — Ma trận',
@@ -122,7 +122,7 @@ describe('soChuongCuaModule', () => {
     datNgonDich('en');
     try {
       assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(n => tenChuong(track, n)), [
-        'Section 0 — Why math for ML, and how to learn it without fear',
+        'Section 0 — Why math for ML and how to rebuild the basics',
         'Chapter 1 — Reading math: notation, functions, exponentials and logs',
         'Chapter 2 — Vectors',
         'Chapter 3 — Matrices',

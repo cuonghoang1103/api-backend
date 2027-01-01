@@ -7,7 +7,7 @@
   "docsUrl": "https://numpy.org/doc/stable/user/absolute_beginners.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện trọn khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, SVD, đạo hàm, lan truyền ngược, gradient descent, xác suất, entropy, attention và sai số của số thực, rồi ghép lại thành một dự án phát hiện bất thường.",
+  "description": "Luyện trọn khoá Toán cho Machine Learning. Sáu bài lấy lại gốc toán bắt đầu từ số âm, phân số, luỹ thừa, toạ độ, công thức và độ dốc. Sau đó bạn dùng vài dòng Python để học cộng dồn, logarit, vector, ma trận, SVD, đạo hàm, lan truyền ngược, gradient descent, xác suất, entropy, attention và sai số của số thực, rồi ghép lại thành một dự án phát hiện bất thường.",
   "modules": [
     {
       "slug": "math-ml-0-8-bat-dau-tai-day",
@@ -32,6 +32,42 @@
       "name": "0.2 If you took Machine Learning Ch1–2: what this course adds",
       "level": "BEGINNER",
       "description": "Chuyến xe đêm tưởng như đoán trúng · Máy gắp thú rộng rãi tới đâu? · Một núm vặn cho hai thước nước · Độ dốc bằng 0 mà vẫn đoán sai"
+    },
+    {
+      "slug": "math-ml-0-11-so-am-thu-tu",
+      "name": "Basics 1 Negative numbers and the order of operations",
+      "level": "BEGINNER",
+      "description": "Qua mốc 0 · Vay cùng một khoản mỗi ngày · Túi giấy trên hoá đơn"
+    },
+    {
+      "slug": "math-ml-0-12-phan-so-phan-tram",
+      "name": "Basics 2 Fractions, ratios and percentages",
+      "level": "BEGINNER",
+      "description": "Một phần tư khay bánh · Chỗ ngồi cạnh cửa sổ · Trung bình cả tuần"
+    },
+    {
+      "slug": "math-ml-0-13-luy-thua-can",
+      "name": "Basics 3 Powers, roots, and very large or tiny numbers",
+      "level": "BEGINNER",
+      "description": "Ba lượt nhân đôi · Nền gạch vuông · Mỗi lớp giảm nửa ánh sáng"
+    },
+    {
+      "slug": "math-ml-0-14-truc-toa-do-mui-ten",
+      "name": "Basics 4 Coordinates and arrows",
+      "level": "BEGINNER",
+      "description": "Xe đạp đang ở đâu? · Từ cổng tới quầy hàng · Dây diều căng giữa hai điểm"
+    },
+    {
+      "slug": "math-ml-0-15-chu-thay-so",
+      "name": "Basics 5 Letters for numbers, formulas and equations",
+      "level": "BEGINNER",
+      "description": "Chuyến xe 2 km · Xu chơi trò chơi · Bạn đã đi bao xa?"
+    },
+    {
+      "slug": "math-ml-0-16-do-thi-do-doc",
+      "name": "Basics 6 Reading graphs and how fast they rise",
+      "level": "BEGINNER",
+      "description": "Đọc mực nước trong bể · Mỗi phút thêm bao nhiêu lít? · Độ dốc giữa hai lần đo"
     },
     {
       "slug": "math-ml-1-1-ky-hieu",

@@ -1,6 +1,6 @@
 # Toán cho Machine Learning, Mục 0 và Chương 1 đến 13
 
-Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. Đề 1 thường là đọc mã rồi tính tay, đề 2 viết hàm, đề 3 xử lý một việc cụ thể. Đề 4 ghép cả chương và chỉ có ở bài cuối chương.
+Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. Đề 1 thường là đọc mã rồi tính tay, đề 2 viết hàm, đề 3 xử lý một việc cụ thể. Đề 4 ghép cả chương ở bài cuối chương hoặc bài 0.2. Riêng Gốc 1 đến Gốc 6, mỗi bài có 3 đề theo thứ tự đoán kết quả trong 2 phút, điền dòng còn thiếu và sửa lỗi trong hàm.
 
 | Bài | Nội dung người học thực hành |
 | --- | --- |
@@ -8,6 +8,12 @@ Mỗi dòng theo thứ tự trong khoá. Số cuối chỉ đề trong module. �
 | 0.9 | 0.9.1 Đổi một con số rồi đoán kết quả trước khi chạy. 0.9.2 Mỗi lần chỉ đổi một thứ, đọc nhật ký thử nghiệm. |
 | 0.1 | 0.1.1 Tính trung bình bằng hai cách và so. 0.1.2 Đọc số từ chữ, dòng thiếu, phương trình một ẩn. |
 | 0.2 | 0.2.1 Vector sai lệch và MSE. 0.2.2 Độ hợp lý của dữ liệu theo một giả thuyết. 0.2.3 Bias dùng chung và bias riêng. 0.2.4 Độ dốc bằng 0 mà dự báo vẫn sai. |
+| Gốc 1 | 0.11.1 Tầng thang máy qua mốc 0. 0.11.2 Số dư sau nhiều ngày vay. 0.11.3 Thứ tự tính tiền hàng và tiền túi. |
+| Gốc 2 | 0.12.1 Phần bánh đã ăn dưới dạng thập phân và phần trăm. 0.12.2 Tỉ lệ ghế cạnh cửa sổ. 0.12.3 Trung bình cả ngày vắng khách. |
+| Gốc 3 | 0.13.1 Số đội sau mỗi lượt nhân đôi. 0.13.2 Cạnh nền gạch vuông. 0.13.3 Ánh sáng qua nhiều lớp kính và mũ 0. |
+| Gốc 4 | 0.14.1 Toạ độ xe đạp. 0.14.2 Hướng đi từ điểm đầu đến đích. 0.14.3 Độ dài dây diều theo Pythagore. |
+| Gốc 5 | 0.15.1 Thay số vào công thức tiền xe. 0.15.2 Xu được tặng khi chơi. 0.15.3 Tìm quãng đường từ hoá đơn. |
+| Gốc 6 | 0.16.1 Đọc điểm trên đồ thị mực nước. 0.16.2 Mức đổi mỗi phút. 0.16.3 Độ dốc qua hai điểm, kể cả đường ngang. |
 | 1.1 | 1.1.1 Σ, Π, chỉ số trên là địa chỉ hay luỹ thừa. 1.1.2 Trung bình có trọng số. 1.1.3 Π bắt đầu từ 1, chữ "với mọi", argmin và trường hợp bằng nhau. |
 | 1.2 | 1.2.1 Thứ tự ghép hàm và ReLU. 1.2.2 Chuỗi hàm affine với ReLU. 1.2.3 Phân biệt tuyến tính, affine và hàm gãy khúc. |
 | 1.3 | 1.3.1 Log cơ số 2, log của tích, log âm. 1.3.2 Tràn dưới, trung bình log, log của 0. 1.3.3 Softmax bền với số lớn. |

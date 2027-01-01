@@ -1,4 +1,5 @@
 import { bai, p, h, bang, chay, loi, link, hinh } from './_chung.mjs';
+import { viSao } from './_goc.mjs';
 
 export default bai({
   lead: ["LabFlow shows one row per room and one column per shift on a heat map. Brighter cells mean more seats are reserved. If a phone can only load a preview, could we keep the broad bands of light at the expense of some fine detail? We’ll compress an image small enough to check every pixel by hand.","Bảng màu của LabFlow có một hàng cho mỗi phòng, một cột cho mỗi ca. Ô càng sáng thì càng nhiều ghế được giữ. Nếu điện thoại chỉ tải được bản xem trước, có cách nào giữ những dải sáng lớn mà chịu mất vài khác biệt nhỏ? Ta sẽ thử nén 1 ảnh bé đến mức kiểm từng ô bằng tay được."],
@@ -9,7 +10,7 @@ export default bai({
       "Để hiểu cách nén, tạm lấy một bảng khác có hai hàng, hai cột làm máy biến đổi mũi tên. Máy đưa bước ngang sang chiều đứng và kéo dài gấp 3, còn bước đứng thì đưa sang trái, giữ nguyên độ dài. Vậy (1, 0) đến (0, 3) và (0, 1) đến (−1, 0). Trước khi bật máy, nhìn hai đầu mũi trên đường tròn bán kính 1."),
     hinh({x:[-2,2],y:[-2,2],vuong:true,ve:[{elip:[0,0],a:1,b:1},{mui:[[0,0],[1,0]],chu:'1'},{mui:[[0,0],[0,1]],chu:'2',mau:'cam'}]},'The two input rulers have equal length.','Hai thước đầu vào dài bằng nhau.'),
     p("The first tip will travel farthest from the origin. Any length you allocate to the second direction gets a multiplier of just 1 instead of 3. Compare the two semiaxes, the distances from the centre to the rim along the main directions, after a horizontal stretch followed by a quarter turn to the left.",
-      "Đầu mũi thứ nhất sẽ đi xa nhất. Thật vậy, nếu dành một phần độ dài cho hướng thứ 2 thì phần ấy chỉ được nhân 1 thay vì 3. Hãy so chiều dài 2 bán trục, tức đoạn từ tâm ra mép theo hai hướng chính, sau khi kéo ngang rồi quay trái một góc vuông."),
+      "Đầu mũi thứ nhất sẽ đi xa nhất. Nếu chia độ dài cho cả hai hướng thì phần theo hướng thứ hai chỉ được nhân 1. Hãy so chiều dài 2 bán trục, tức đoạn từ tâm ra mép theo hai hướng chính, sau khi kéo ngang rồi quay trái một góc vuông."),
     hinh({x:[-3,3],y:[-3.5,3.5],vuong:true,ve:[{elip:[0,0],a:3,b:1,mau:'xam'},{elip:[0,0],a:1,b:3},{mui:[[0,0],[0,3]],chu:'1'},{mui:[[0,0],[-1,0]],chu:'2',mau:'cam'}]},'The wide ellipse after stretching becomes the tall ellipse after turning.','Elip nằm ngang sau khi kéo thành elip đứng sau khi quay.'),
     p("The lengths 3 and 1 are the <strong>singular values</strong>. Reversing an arrow can’t make its length negative. Looking only for arrows that stay on their original lines as in Lesson 4.2 would miss both of these directions, precisely the ones that reveal the strongest and weakest stretches.",
       "Độ dài 3 và 1 gọi là <strong>giá trị suy biến</strong>. Dù máy có đảo chiều mũi tên thì độ dài vẫn từ 0 trở lên. Nếu chỉ tìm những mũi giữ nguyên đường đi như ở bài 4.2 thì ta bỏ lỡ cả hai hướng này, trong khi chính chúng cho biết máy kéo mạnh nhất và nhẹ nhất ở đâu."),
@@ -23,11 +24,22 @@ export default bai({
       "Chia (1, 1) và (1, −1) cho √2 được hai thước vuông góc dài 1. Bảng kéo thước đầu gấp 3 và giữ thước sau. Vậy trước khi co giãn chỉ cần đo theo hai thước này, sau đó đặt kết quả trở lại theo hai hướng đầu ra."),
     p("That’s how to read the <strong>singular value decomposition</strong>, or SVD, A = UΣVᵀ. Starting on the right, Vᵀ measures along input rulers, Σ has stretch factors only on its diagonal, and U rebuilds the result with output rulers. Either change of rulers may involve a reflection. Rectangular tables work too because we can drop extra directions or insert zero coordinates.",
       "Đó là cách đọc <strong>SVD</strong>, tên viết tắt của phép phân tích giá trị suy biến, A = UΣVᵀ. Từ bên phải, Vᵀ đo theo thước đầu vào, Σ là bảng chỉ có các hệ số co giãn trên đường chéo, U dựng lại bằng thước đầu ra. Hai bước đổi thước có thể gồm cả soi gương. Bảng chữ nhật cũng làm được vì ta có thể bỏ hướng thừa hoặc chèn toạ độ 0."),
+    bang([["Step", "Bước"], ["First machine", "Máy đầu bài"]],
+      [["Read along the axes", "Đo theo trục"], "Vᵀ → (2, 4)"],
+      [["Scale", "Co giãn"], "Σ → (6, 4)"],
+      [["Rebuild", "Ghép lại"], "U → (−4, 6)"]),
+    viSao(
+      p("Take the first machine. It sends (1, 0) to (0, 3) and (0, 1) to (−1, 0). Input (2, 4) takes 2 horizontal steps and 4 vertical ones. Adding their outputs gives 2·(0, 3) + 4·(−1, 0) = (−4, 6).",
+        "Máy đầu bài đưa (1, 0) tới (0, 3) và (0, 1) tới (−1, 0). Đầu vào (2, 4) gồm 2 bước ngang và 4 bước dọc. Cộng các bước sau biến đổi được 2·(0, 3) + 4·(−1, 0) = (−4, 6)."),
+      p("The output rulers point up and left. Measured along them, the answer is (6, 4), which equals (2·3, 4·1). Each ruler measures just its own part because they are perpendicular.",
+        "Hai thước đầu ra hướng lên và sang trái. Đo theo chúng, ta được (6, 4), đúng bằng (2·3, 4·1). Hai thước vuông góc nên mỗi thước chỉ đo phần của mình."),
+      p("In SVD, Vᵀ reads the input along perpendicular unit rulers. The machine sends each ruler to an arrow in the output direction with length equal to its singular value. A zero length sends it to the origin. So Σ scales the readings before U adds the output arrows. The same addition works for any real matrix once we have those rulers.",
+        "Trong SVD, Vᵀ đo đầu vào theo các thước đơn vị vuông góc. Máy biến từng thước thành mũi tên theo hướng đầu ra, dài bằng giá trị suy biến tương ứng. Nếu độ dài bằng 0, mũi tên co về gốc. Vì thế Σ nhân từng số đo rồi U cộng các mũi đầu ra. Cách ghép ấy dùng được cho mọi bảng thực khi đã tìm được các thước.")),
     h("What disappears when we drop one direction?",
       "Bỏ một hướng thì ảnh mất gì?"),
     p("What brightness would the phone see if we sent only the common direction? Each input and output ruler has two entries of 1/√2, so every cell receives 3·(1/√2)·(1/√2) = 1.5. Restoring the original would require adding 0.5 on the diagonal and subtracting 0.5 elsewhere. The preview preserves room totals but hides which room was busier in the morning.",
-      "Nếu chỉ gửi hướng chung cho điện thoại thì mỗi ô sẽ sáng tới mức nào? Thước đầu vào và đầu ra đều có hai thành phần bằng 1/√2, nên mỗi ô nhận 3·(1/√2)·(1/√2) = 1,5. Để lấy lại ảnh gốc, phải cộng 0,5 vào hai ô chéo và trừ 0,5 ở hai ô còn lại. Bản xem trước giữ đúng tổng ghế theo phòng nhưng che mất phòng nào đông buổi sáng."),
-    bang([['Preview','Xem trước'],['AM','Sáng'],['PM','Chiều']],['A','<strong>1.5</strong>','1.5'],['B','1.5','<strong>1.5</strong>']),
+      "Nếu chỉ gửi hướng chung cho điện thoại thì mỗi ô sẽ sáng tới mức nào? Thước đầu vào và đầu ra đều có 2 thành phần bằng 1/√2, nên mỗi ô nhận 3·(1/√2)·(1/√2) = 1,5. Để lấy lại ảnh gốc, phải cộng 0,5 vào hai ô chéo và trừ 0,5 ở hai ô còn lại. Bản xem trước giữ đúng tổng ghế theo phòng nhưng che mất phòng nào đông buổi sáng."),
+    bang([['Preview','Xem trước'],['AM','Sáng'],['PM','Chiều']],['A',['<strong>1.5</strong>','<strong>1,5</strong>'],['1.5','1,5']],['B',['1.5','1,5'],['<strong>1.5</strong>','<strong>1,5</strong>']]),
     chay(`import numpy as np
 A = np.array([[2., 1.], [1., 2.]])
 U, s, Vh = np.linalg.svd(A, full_matrices=False)
@@ -57,12 +69,25 @@ print(round(np.sum((A - preview)**2), 3))`, `[3. 1.]
   ],
   phut: 30, may: true,
   viec: [
-    ["Add an evening shift with two zeros. Predict the three compact SVD shapes, reconstruct with one and then two directions and measure total squared error.","Thêm ca tối với hai số 0. Ghi kích thước ba kết quả SVD gọn, dựng lại với 1 rồi hai hướng và đo sai số bình phương cộng dồn."],
+    ["Add an evening shift with two zeros. Predict the three compact SVD shapes, reconstruct with one and then two directions and measure total squared error.","Thêm ca tối với 2 số 0. Ghi kích thước ba kết quả SVD gọn, dựng lại với 1 hướng rồi 2 hướng và đo sai số bình phương cộng dồn."],
     ["Count the numbers needed for the new image and for 100 rooms by 60 shifts with one retained direction. Decide which image is worth compressing.","Đếm số cần lưu cho ảnh mới và ảnh 100 phòng, 60 ca nếu giữ một hướng. Quyết định ảnh nào đáng nén."],
   ],
   giai: [
     p("The empty shift leaves both lengths alone because it only adds an input that has no effect. One direction costs two room entries, one length and three shift entries, exactly as many as the original six cells.",
-      "Ca trống không đổi độ dài nào vì chỉ thêm một đầu vào vô tác dụng. Giữ một hướng tốn hai số cho phòng, 1 độ dài và ba số cho ca, vừa bằng 6 ô gốc."),
+      "Ca trống không đổi độ dài nào vì chỉ thêm một đầu vào vô tác dụng. Giữ một hướng tốn 2 số cho phòng, 1 độ dài và 3 số cho ca, vừa bằng 6 ô gốc."),
+    chay(`image = [[2, 1, 0], [1, 2, 0]]
+for k in (1, 2):
+    error = 0
+    for i, row in enumerate(image):
+        for j, value in enumerate(row):
+            preview = 0 if j == 2 else 1.5
+            if k == 2 and j != 2:
+                preview += 0.5 if j == i else -0.5
+            error += (value - preview)**2
+    print(k, error)`, `1 1.0
+2 0.0`, 'python'),
+    p("For this image the first direction gives 1.5 on the first two shifts. The second restores the missing 0.5 or removes the excess 0.5. The evening stays at 0.", "Riêng ảnh này, hướng đầu cho 1,5 ở hai ca đầu. Hướng sau bù 0,5 còn thiếu hoặc bớt 0,5 dư ra. Ca tối giữ nguyên 0."),
+    h("The same check in NumPy", "Đối chiếu bằng NumPy"),
     chay(`import numpy as np
 A = np.array([[2., 1., 0.], [1., 2., 0.]])
 U, s, Vh = np.linalg.svd(A, full_matrices=False)

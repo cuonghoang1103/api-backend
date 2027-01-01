@@ -1,0 +1,338 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-16-do-thi-do-doc",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-16-do-thi-do-doc"
+  },
+  "exercises": [
+    {
+      "title": "Reading a water gauge",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The graph shows (0, 2), (1, 5), (2, 8). Each pair gives the minute first and litres second. Look up minute 1.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>minute</code>, <code>reading</code>, <code>point</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li><code>point</code> holds several values. Put all of them, brackets included, in that one place of the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đồ thị có các điểm (0, 2), (1, 5), (2, 8). Mỗi cặp ghi phút trước, số lít sau. Bạn tìm điểm ứng với phút 1.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>minute</code>, <code>reading</code>, <code>point</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li><code>point</code> gồm nhiều giá trị. Bạn đặt tất cả, kèm dấu ngoặc, vào đúng một chỗ đó trong tuple.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The first entry is at index 0.|||Ô đầu tiên có chỉ số 0.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "litres = [2, 5, 8]\nminute = 1\nreading = litres[minute]\npoint = (minute, reading)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "litres = [2, 5, 8]\nminute = 1\nreading = litres[minute]\npoint = (minute, reading)\n\ndef predict():\n    return (1, 5, (1, 5))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Minute 1 uses the second entry, 5 litres. The point is (1, 5).</p>\n<p>Where this lives in a real model: a plotted point can pair a training step with the loss at that step.</p>",
+      "solutionExplanationHtmlVi": "<p>Phút 1 ứng với ô thứ hai, tức 5 lít. Điểm cần đọc là (1, 5).</p>\n<p>Trong một mô hình thật: một điểm trên đồ thị có thể ghép bước học với mức lỗi tại bước ấy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · minute · The first entry is at index 0.",
+              "vi": "predict()[0] · minute · Ô đầu tiên có chỉ số 0."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · reading · The first entry is at index 0.",
+              "vi": "predict()[1] · reading · Ô đầu tiên có chỉ số 0."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · point · The first entry is at index 0.",
+              "vi": "predict()[2] · point · Ô đầu tiên có chỉ số 0."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 5, (1, 5))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The list was counted from 1.|||Bạn đếm vị trí trong danh sách từ 1."
+        },
+        {
+          "loi": "The graph axes were swapped.|||Bạn đổi chỗ hai trục đồ thị."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Water per minute",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A tank starts with some water. A second reading gives the level after a few minutes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rate(before, after, minutes)</code> in <code>main.py</code>.</li>\n  <li>Replace the pass line.</li>\n  <li>The first two inputs are nonnegative whole litres, and minutes is a positive integer. Return the signed average change in litres per minute as a float.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rate; print(rate(2, 8, 2))\"</code>. You should see <code>3.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bể đã có sẵn nước. Sau vài phút, bạn đo lại để biết lượng nước thay đổi thế nào.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rate(before, after, minutes)</code> trong <code>main.py</code>.</li>\n  <li>Bạn thay dòng pass bằng phép tính còn thiếu.</li>\n  <li>Hai số đo đầu là số lít nguyên từ 0 trở lên, số phút là số nguyên dương. Trả về mức đổi trung bình có dấu, tính bằng lít mỗi phút, kiểu số thực.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rate; print(rate(2, 8, 2))\"</code>. Màn hình phải hiện <code>3.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rate(2, 8, 2)",
+          "output": "3.0",
+          "explanation": null
+        },
+        {
+          "input": "rate(10, 4, 3)",
+          "output": "-2.0",
+          "explanation": null
+        },
+        {
+          "input": "rate(7, 7, 4)",
+          "output": "0.0",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare the two readings before sharing the change across minutes.|||Bạn so hai số đo rồi mới chia đều phần thay đổi cho số phút.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rate(before, after, minutes):\n    change = after - before\n    pass\n    return speed\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rate(before, after, minutes):\n    change = after - before\n    speed = change / minutes\n    return speed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first reading changes by 8 − 2 = 6 litres over 2 minutes, giving 6/2 = 3 litres per minute.</p>\n<p>Where this lives in a real model: the change in loss per step tells us whether the curve is rising or falling.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ví dụ đầu, lượng nước đổi 8 − 2 = 6 lít trong 2 phút, vậy mỗi phút thêm 6/2 = 3 lít.</p>\n<p>Trong một mô hình thật: mức đổi của điểm lỗi mỗi bước cho biết đường cong đang lên hay xuống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rate(2, 8, 2) · Compare the two readings before sharing the change across minutes.",
+              "vi": "rate(2, 8, 2) · Bạn so hai số đo rồi mới chia đều phần thay đổi cho số phút."
+            },
+            "goi": "rate(2, 8, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rate(10, 4, 3) · Compare the two readings before sharing the change across minutes.",
+              "vi": "rate(10, 4, 3) · Bạn so hai số đo rồi mới chia đều phần thay đổi cho số phút."
+            },
+            "goi": "rate(10, 4, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "-2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rate(7, 7, 4) · Compare the two readings before sharing the change across minutes.",
+              "vi": "rate(7, 7, 4) · Bạn so hai số đo rồi mới chia đều phần thay đổi cho số phút."
+            },
+            "goi": "rate(7, 7, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rate(3, 4, 2) · Compare the two readings before sharing the change across minutes.",
+              "vi": "rate(3, 4, 2) · Bạn so hai số đo rồi mới chia đều phần thay đổi cho số phút."
+            },
+            "goi": "rate(3, 4, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The starting water is counted as new water.|||Bạn tính cả nước có sẵn vào phần mới thêm."
+        },
+        {
+          "loi": "A falling level looks like a rise.|||Mực nước giảm lại thành tăng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The slope between two readings",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A graph records minutes on the horizontal axis and litres on the vertical axis. Vy divided the change in minutes by the change in litres.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>slope(p, q)</code> in <code>main.py</code>.</li>\n  <li>Both points are pairs (minute, litres) of nonnegative integers. The minute of q is later than that of p. Return the slope of the line through the points as a float in litres per minute.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import slope; print(slope((1, 2), (4, 8)))\"</code>. You should see <code>2.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đồ thị ghi phút trên trục ngang và lít trên trục đứng. Vy lấy mức đổi số phút chia cho mức đổi số lít.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>slope(p, q)</code> trong <code>main.py</code>.</li>\n  <li>Mỗi điểm là cặp (phút, lít) gồm hai số nguyên từ 0 trở lên. Thời điểm q muộn hơn p. Trả về độ dốc đường thẳng qua hai điểm, kiểu số thực tính bằng lít mỗi phút.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import slope; print(slope((1, 2), (4, 8)))\"</code>. Màn hình phải hiện <code>2.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "slope((1, 2), (4, 8))",
+          "output": "2.0",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Which change belongs on top when the unit is litres per minute?|||Với đơn vị lít mỗi phút, mức đổi nào nằm trên tử số?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def slope(p, q):\n    right = q[0] - p[0]\n    up = q[1] - p[1]\n    return right / up\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def slope(p, q):\n    right = q[0] - p[0]\n    up = q[1] - p[1]\n    return up / right\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The graph rises by 8 − 2 = 6 and moves right by 4 − 1 = 3. The slope is 6/3 = 2. A flat line has a rise of 0.</p>\n<p>Where this lives in a real model: measuring slopes over shorter intervals leads to the derivative.</p>",
+      "solutionExplanationHtmlVi": "<p>Đường đi lên 8 − 2 = 6 và sang phải 4 − 1 = 3. Độ dốc là 6/3 = 2. Đường nằm ngang có mức tăng bằng 0.</p>\n<p>Trong một mô hình thật: đo độ dốc trên những quãng ngắn dần dẫn tới đạo hàm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slope((1, 2), (4, 8)) · Which change belongs on top when the unit is litres per minute?",
+              "vi": "slope((1, 2), (4, 8)) · Với đơn vị lít mỗi phút, mức đổi nào nằm trên tử số?"
+            },
+            "goi": "slope((1, 2), (4, 8))",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slope((2, 7), (6, 7)) · Which change belongs on top when the unit is litres per minute?",
+              "vi": "slope((2, 7), (6, 7)) · Với đơn vị lít mỗi phút, mức đổi nào nằm trên tử số?"
+            },
+            "goi": "slope((2, 7), (6, 7))",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slope((3, 9), (5, 4)) · Which change belongs on top when the unit is litres per minute?",
+              "vi": "slope((3, 9), (5, 4)) · Với đơn vị lít mỗi phút, mức đổi nào nằm trên tử số?"
+            },
+            "goi": "slope((3, 9), (5, 4))",
+            "saiSo": 1e-8,
+            "mongDoi": "-2.5",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "slope((0, 1), (2, 2)) · Which change belongs on top when the unit is litres per minute?",
+              "vi": "slope((0, 1), (2, 2)) · Với đơn vị lít mỗi phút, mức đổi nào nằm trên tử số?"
+            },
+            "goi": "slope((0, 1), (2, 2))",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The unit is minutes per litre.|||Bạn đang tính phút trên mỗi lít."
+        },
+        {
+          "loi": "The order of the points changes between axes.|||Thứ tự hai điểm đổi giữa hai trục."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

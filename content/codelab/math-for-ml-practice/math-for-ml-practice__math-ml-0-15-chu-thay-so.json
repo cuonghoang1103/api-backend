@@ -1,0 +1,338 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-15-chu-thay-so",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-15-chu-thay-so"
+  },
+  "exercises": [
+    {
+      "title": "A ride of 2 kilometres",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A ride costs 10 thousand to start plus 5 thousand per kilometre. Try the formula for 2 km.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>x</code>, <code>distance_fee</code>, <code>fare</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xe ôm lấy 10 nghìn mở cửa và 5 nghìn mỗi ki-lô-mét. Bạn thử thay quãng đường 2 km vào công thức.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>x</code>, <code>distance_fee</code>, <code>fare</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Which amount appears just once?|||Khoản nào chỉ tính 1 lần?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "x = 2\ndistance_fee = 5 * x\nfare = 10 + distance_fee\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "x = 2\ndistance_fee = 5 * x\nfare = 10 + distance_fee\n\ndef predict():\n    return (2, 10, 20)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Substituting 2 for x gives 5·2 = 10 for distance and 10 + 10 = 20 in total.</p>\n<p>Where this lives in a real model: a formula can take a different input for each example.</p>",
+      "solutionExplanationHtmlVi": "<p>Thay x bằng 2, tiền đường là 5·2 = 10, tổng cộng 10 + 10 = 20.</p>\n<p>Trong một mô hình thật: cùng một công thức có thể nhận đầu vào khác nhau cho từng mẫu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · x · Which amount appears just once?",
+              "vi": "predict()[0] · x · Khoản nào chỉ tính 1 lần?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · distance_fee · Which amount appears just once?",
+              "vi": "predict()[1] · distance_fee · Khoản nào chỉ tính 1 lần?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · fare · Which amount appears just once?",
+              "vi": "predict()[2] · fare · Khoản nào chỉ tính 1 lần?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "20"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 10, 20)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The rate was copied without using the distance.|||Bạn chép đơn giá mà chưa dùng quãng đường."
+        },
+        {
+          "loi": "The opening fee was charged per kilometre.|||Bạn tính phí mở cửa theo từng ki-lô-mét."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Tokens for the games",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>An arcade gives you 4 tokens at entry and 2 extra tokens per game you finish. You spend none.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>tokens(games)</code> in <code>main.py</code>.</li>\n  <li>Replace the pass line.</li>\n  <li>The game count is a nonnegative integer. Return the total number of tokens as an integer.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import tokens; print(tokens(3))\"</code>. You should see <code>10</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khu trò chơi tặng bạn 4 xu lúc vào cửa và thêm 2 xu mỗi khi bạn chơi xong một trò. Bạn giữ lại hết số xu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>tokens(games)</code> trong <code>main.py</code>.</li>\n  <li>Bạn thay dòng pass bằng phép tính còn thiếu.</li>\n  <li>Số trò đã chơi xong là số nguyên từ 0 trở lên. Bạn trả về tổng số xu, kiểu số nguyên.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import tokens; print(tokens(3))\"</code>. Màn hình phải hiện <code>10</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tokens(3)",
+          "output": "10",
+          "explanation": null
+        },
+        {
+          "input": "tokens(0)",
+          "output": "4",
+          "explanation": null
+        },
+        {
+          "input": "tokens(1)",
+          "output": "6",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the count before you play anything.|||Bạn thử tính số xu lúc chưa chơi trò nào.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tokens(games):\n    extra = games * 2\n    pass\n    return total\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tokens(games):\n    extra = games * 2\n    total = 4 + extra\n    return total\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each game adds 2 to the 4 you already have. For 3 games the formula gives 4 + 2·3 = 10.</p>\n<p>Where this lives in a real model: a constant term lets a prediction start above zero.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi trò thêm 2 xu vào 4 xu ban đầu. Với 3 trò, công thức cho 4 + 2·3 = 10.</p>\n<p>Trong một mô hình thật: số hạng cố định cho phép dự đoán bắt đầu ở mức trên 0.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tokens(3) · Check the count before you play anything.",
+              "vi": "tokens(3) · Bạn thử tính số xu lúc chưa chơi trò nào."
+            },
+            "goi": "tokens(3)",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tokens(0) · Check the count before you play anything.",
+              "vi": "tokens(0) · Bạn thử tính số xu lúc chưa chơi trò nào."
+            },
+            "goi": "tokens(0)",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tokens(1) · Check the count before you play anything.",
+              "vi": "tokens(1) · Bạn thử tính số xu lúc chưa chơi trò nào."
+            },
+            "goi": "tokens(1)",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tokens(5) · Check the count before you play anything.",
+              "vi": "tokens(5) · Bạn thử tính số xu lúc chưa chơi trò nào."
+            },
+            "goi": "tokens(5)",
+            "saiSo": 1e-8,
+            "mongDoi": "14"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The entry gift was repeated.|||Quà vào cửa bị tính lặp."
+        },
+        {
+          "loi": "The total leaves out a gift.|||Tổng còn thiếu một khoản tặng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How far did you ride?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A ride costs 10 thousand plus 5 thousand per kilometre. Huy divides the whole bill by the rate to recover the distance.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>distance(fare)</code> in <code>main.py</code>.</li>\n  <li>The fare in thousands is an integer of at least 10 and a multiple of 5. Return the distance in whole kilometres as an integer.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import distance; print(distance(45))\"</code>. You should see <code>7</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xe ôm lấy 10 nghìn mở cửa và 5 nghìn mỗi ki-lô-mét. Huy chia cả hoá đơn cho đơn giá để tìm quãng đường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>distance(fare)</code> trong <code>main.py</code>.</li>\n  <li>Tiền xe tính bằng nghìn đồng là số nguyên từ 10 trở lên và chia hết cho 5. Trả về số ki-lô-mét đã đi, kiểu số nguyên.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import distance; print(distance(45))\"</code>. Màn hình phải hiện <code>7</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "distance(45)",
+          "output": "7",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "What does the bill say for a trip of 0 km?|||Đi 0 km thì hoá đơn ghi bao nhiêu?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def distance(fare):\n    paid = fare\n    return paid // 5\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def distance(fare):\n    paid = fare - 10\n    return paid // 5\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In 10 + 5x = 45, subtracting 10 on both sides leaves 5x = 35. Divide both sides by 5 to get x = 7. Check 10 + 5·7 = 45.</p>\n<p>Where this lives in a real model: undoing a scale and an offset can recover the original measurement.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong 10 + 5x = 45, trừ 10 ở hai vế còn 5x = 35. Chia cả hai vế cho 5 được x = 7. Thay lại thấy 10 + 5·7 = 45.</p>\n<p>Trong một mô hình thật: đảo phép đổi thang và cộng bù giúp tìm lại số đo ban đầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "distance(45) · What does the bill say for a trip of 0 km?",
+              "vi": "distance(45) · Đi 0 km thì hoá đơn ghi bao nhiêu?"
+            },
+            "goi": "distance(45)",
+            "saiSo": 1e-8,
+            "mongDoi": "7"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "distance(10) · What does the bill say for a trip of 0 km?",
+              "vi": "distance(10) · Đi 0 km thì hoá đơn ghi bao nhiêu?"
+            },
+            "goi": "distance(10)",
+            "saiSo": 1e-8,
+            "mongDoi": "0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "distance(20) · What does the bill say for a trip of 0 km?",
+              "vi": "distance(20) · Đi 0 km thì hoá đơn ghi bao nhiêu?"
+            },
+            "goi": "distance(20)",
+            "saiSo": 1e-8,
+            "mongDoi": "2",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "distance(60) · What does the bill say for a trip of 0 km?",
+              "vi": "distance(60) · Đi 0 km thì hoá đơn ghi bao nhiêu?"
+            },
+            "goi": "distance(60)",
+            "saiSo": 1e-8,
+            "mongDoi": "10",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The opening fee is still in the amount.|||Số tiền vẫn gồm cả phí mở cửa."
+        },
+        {
+          "loi": "The operations were undone in the wrong order.|||Bạn đảo phép tính sai thứ tự."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

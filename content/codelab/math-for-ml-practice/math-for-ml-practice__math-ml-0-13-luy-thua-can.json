@@ -1,0 +1,338 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-13-luy-thua-can",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-13-luy-thua-can"
+  },
+  "exercises": [
+    {
+      "title": "Three rounds of doubling",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A club starts with 1 team. Each round every team splits into 2. Count teams after each round.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>first</code>, <code>second</code>, <code>third</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ có 1 đội. Sau mỗi lượt, mỗi đội tách thành 2 đội. Bạn đếm số đội sau từng lượt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>first</code>, <code>second</code>, <code>third</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Double the previous count each time.|||Mỗi lượt số đội gấp đôi lượt trước.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "first = 2 ** 1\nsecond = 2 ** 2\nthird = 2 ** 3\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "first = 2 ** 1\nsecond = 2 ** 2\nthird = 2 ** 3\n\ndef predict():\n    return (2, 4, 8)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The three counts are 2, 2·2 = 4 and 2·2·2 = 8. The exponent counts copies of 2 in the product.</p>\n<p>Where this lives in a real model: a binary choice at each of 3 steps gives 2³ possible paths.</p>",
+      "solutionExplanationHtmlVi": "<p>Số đội lần lượt là 2, 2·2 = 4 và 2·2·2 = 8. Số mũ đếm số thừa số 2 trong tích.</p>\n<p>Trong một mô hình thật: mỗi bước có 2 lựa chọn thì sau 3 bước có 2³ đường đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · first · Double the previous count each time.",
+              "vi": "predict()[0] · first · Mỗi lượt số đội gấp đôi lượt trước."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · second · Double the previous count each time.",
+              "vi": "predict()[1] · second · Mỗi lượt số đội gấp đôi lượt trước."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · third · Double the previous count each time.",
+              "vi": "predict()[2] · third · Mỗi lượt số đội gấp đôi lượt trước."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "8"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 4, 8)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The starting team is still counted.|||Bạn vẫn tính cả đội trước khi tách."
+        },
+        {
+          "loi": "The exponent was used as a multiplier.|||Bạn dùng số mũ làm thừa số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A square of tiles",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A square floor has equally many tiles across and down. Find the number along one side.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>side(tiles)</code> in <code>main.py</code>.</li>\n  <li>Replace the pass line.</li>\n  <li>The tile count is the square of an integer from 1 through 20. Return the side count as an integer.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import side; print(side(9))\"</code>. You should see <code>3</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nền vuông có số viên gạch theo hàng ngang và hàng dọc bằng nhau. Bạn tìm số viên dọc theo một cạnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>side(tiles)</code> trong <code>main.py</code>.</li>\n  <li>Bạn thay dòng pass bằng phép tính còn thiếu.</li>\n  <li>Số viên gạch là bình phương của một số nguyên từ 1 đến 20. Trả về số viên trên một cạnh, kiểu số nguyên.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import side; print(side(9))\"</code>. Màn hình phải hiện <code>3</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "side(9)",
+          "output": "3",
+          "explanation": null
+        },
+        {
+          "input": "side(1)",
+          "output": "1",
+          "explanation": null
+        },
+        {
+          "input": "side(16)",
+          "output": "4",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Which number multiplied by itself gives the tile count?|||Số nào nhân với chính nó thì ra số viên gạch?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def side(tiles):\n    from math import sqrt\n    pass\n    return int(length)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def side(tiles):\n    from math import sqrt\n    length = sqrt(tiles)\n    return int(length)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first floor has 3·3 = 9 tiles, so √9 = 3. The square root gives a float and int converts this whole value to an integer.</p>\n<p>Where this lives in a real model: taking a square root restores the original unit after squaring.</p>",
+      "solutionExplanationHtmlVi": "<p>Nền đầu tiên có 3·3 = 9 viên nên √9 = 3. Hàm sqrt trả số thực, còn int đổi kết quả nguyên này về kiểu số nguyên.</p>\n<p>Trong một mô hình thật: lấy căn đưa kết quả về đơn vị ban đầu sau khi bình phương.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "side(9) · Which number multiplied by itself gives the tile count?",
+              "vi": "side(9) · Số nào nhân với chính nó thì ra số viên gạch?"
+            },
+            "goi": "side(9)",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "side(1) · Which number multiplied by itself gives the tile count?",
+              "vi": "side(1) · Số nào nhân với chính nó thì ra số viên gạch?"
+            },
+            "goi": "side(1)",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "side(16) · Which number multiplied by itself gives the tile count?",
+              "vi": "side(16) · Số nào nhân với chính nó thì ra số viên gạch?"
+            },
+            "goi": "side(16)",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "side(100) · Which number multiplied by itself gives the tile count?",
+              "vi": "side(100) · Số nào nhân với chính nó thì ra số viên gạch?"
+            },
+            "goi": "side(100)",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Halving does not undo squaring.|||Chia đôi chưa đảo được phép bình phương."
+        },
+        {
+          "loi": "The area grows instead of shrinking.|||Bạn lại làm diện tích lớn thêm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Half the light each time",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Each filter lets half the light through. Mai used the number of filters to divide the light reading.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>light(start, layers)</code> in <code>main.py</code>.</li>\n  <li>The starting reading is a positive integer up to 100 and the layer count is an integer from 0 to 6. Return the final reading as a float.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import light; print(light(8, 2))\"</code>. You should see <code>2.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi lớp kính cho một nửa ánh sáng đi qua. Mai lấy số đo ánh sáng chia cho số lớp kính.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>light(start, layers)</code> trong <code>main.py</code>.</li>\n  <li>Số đo ban đầu là số nguyên dương tối đa 100, số lớp kính là số nguyên từ 0 đến 6. Trả về số đo cuối, kiểu số thực.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import light; print(light(8, 2))\"</code>. Màn hình phải hiện <code>2.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "light(8, 2)",
+          "output": "2.0",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Follow the reading through each layer separately.|||Bạn theo dõi số đo qua từng lớp kính.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def light(start, layers):\n    factor = layers\n    return start / factor\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def light(start, layers):\n    factor = 2 ** layers\n    return start / factor\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two layers give 8/2/2 = 8/2² = 2. With no layers, 2⁰ = 1 keeps the reading unchanged.</p>\n<p>Where this lives in a real model: a repeated shrinkage factor can be written as a power.</p>",
+      "solutionExplanationHtmlVi": "<p>Qua 2 lớp kính ta được 8/2/2 = 8/2² = 2. Với 0 lớp, 2⁰ = 1 nên số đo giữ nguyên.</p>\n<p>Trong một mô hình thật: hệ số thu nhỏ lặp lại có thể viết thành luỹ thừa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "light(8, 2) · Follow the reading through each layer separately.",
+              "vi": "light(8, 2) · Bạn theo dõi số đo qua từng lớp kính."
+            },
+            "goi": "light(8, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "light(9, 0) · Follow the reading through each layer separately.",
+              "vi": "light(9, 0) · Bạn theo dõi số đo qua từng lớp kính."
+            },
+            "goi": "light(9, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "9.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "light(5, 1) · Follow the reading through each layer separately.",
+              "vi": "light(5, 1) · Bạn theo dõi số đo qua từng lớp kính."
+            },
+            "goi": "light(5, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "2.5",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "light(4, 3) · Follow the reading through each layer separately.",
+              "vi": "light(4, 3) · Bạn theo dõi số đo qua từng lớp kính."
+            },
+            "goi": "light(4, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The exponent and the base were swapped.|||Bạn đổi chỗ cơ số và số mũ."
+        },
+        {
+          "loi": "The light grows as layers are added.|||Số đo lại tăng khi thêm lớp kính."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

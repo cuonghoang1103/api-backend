@@ -104,11 +104,22 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     assert.equal(practiceTrackSlugFor(courseSlug), trackSlug);
     const track = JSON.parse(readFileSync('content/codelab/math-for-ml-practice/_track.json', 'utf8'));
     const moduleSlugs = track.modules.map((m: { slug: string }) => m.slug);
+    const soDe = moduleSlugs.reduce((tong: number, slug: string) => {
+      const tep = `content/codelab/${trackSlug}/${trackSlug}__${slug}.json`;
+      return tong + JSON.parse(readFileSync(tep, 'utf8')).exercises.length;
+    }, 0);
+    assert.equal(soDe, 217);
     assert.deepEqual(moduleSlugs, [
       'math-ml-0-8-bat-dau-tai-day',
       'math-ml-0-9-bat-dau-hoc-xong',
       'math-ml-0-1-cai-dat',
       'math-ml-0-2-neu-da-hoc-ml',
+      'math-ml-0-11-so-am-thu-tu',
+      'math-ml-0-12-phan-so-phan-tram',
+      'math-ml-0-13-luy-thua-can',
+      'math-ml-0-14-truc-toa-do-mui-ten',
+      'math-ml-0-15-chu-thay-so',
+      'math-ml-0-16-do-thi-do-doc',
       'math-ml-1-1-ky-hieu',
       'math-ml-1-2-ham-so',
       'math-ml-1-3-mu-log',

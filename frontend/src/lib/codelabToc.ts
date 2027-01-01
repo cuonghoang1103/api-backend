@@ -71,7 +71,7 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 11() { return dich('Feature engineering và dự án cuối khoá', 'Feature engineering and capstone'); },
   },
   'math-for-ml-practice': {
-    get 0() { return dich('Vì sao cần toán cho ML, và học không sợ', 'Why math for ML, and how to learn it without fear'); },
+    get 0() { return dich('Vì sao cần toán cho ML và lấy lại gốc toán', 'Why math for ML and how to rebuild the basics'); },
     get 1() { return dich('Đọc toán: ký hiệu, hàm số, mũ và logarit', 'Reading math: notation, functions, exponentials and logs'); },
     get 2() { return dich('Vector', 'Vectors'); },
     get 3() { return dich('Ma trận', 'Matrices'); },

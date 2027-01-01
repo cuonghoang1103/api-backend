@@ -49,13 +49,13 @@ function dung({ ten, mo, yeu, dau, giai, ca, sai, khac, goiY, gt, mau, kho, phut
 }
 
 /** Ba biểu thức trên cùng dữ liệu, người học đoán trước rồi điền. sai: [nhãn, vị trí, giá trị sai]. */
-export function doc({ ten, mo, setup, hoi, dap, sai, goiY, tip, gt, mau, goi }) {
+export function doc({ ten, mo, setup, hoi, dap, sai, goiY, tip, gt, mau, goi, phut = 6 }) {
   const code = ds => setup.trim() + '\n\ndef predict():\n    return (' + ds.join(', ') + ')\n';
   const show = hoi.map(x => '`' + x + '`').join(', ');
   // Kết quả là danh sách/tuple: nói rõ để người học không nộp tổng của nó thay cho cả danh sách.
   const nhieu = hoi.filter((_, i) => /^[[(]/.test(dap[i])).map(x => '`' + x + '`');
   const de = dung({
-    ten, mo, gt, mau, goi, kho: 'EASY', phut: 6,
+    ten, mo, gt, mau, goi, kho: 'EASY', phut,
     yeu: [
       [`Read the data and code in \`main.py\`. Work out ${show} by hand, in that order, and return the 3 results as a tuple from \`predict()\`.`,
         `Bạn đọc dữ liệu và mã trong \`main.py\`, tính tay ${show} theo đúng thứ tự này rồi cho \`predict()\` trả về tuple gồm 3 kết quả.`],
@@ -77,7 +77,7 @@ export function doc({ ten, mo, setup, hoi, dap, sai, goiY, tip, gt, mau, goi }) 
   return de;
 }
 
-export function viet({ ten, mo, spec, ham: chuKy, giai, ca, sai, khac, goiY, tip, gt, mau, goi, tron, truoc, may, de: deDe, dai }) {
+export function viet({ ten, mo, spec, ham: chuKy, giai, ca, sai, khac, goiY, tip, gt, mau, goi, tron, truoc, may, de: deDe, dai, phut, dau }) {
   const name = chuKy.split('(')[0];
   const cac = ca.map(([thamSo, mong, ghi]) => ({
     goi: thamSo.startsWith('=') ? thamSo.slice(1) : `${name}(${thamSo})`, thuong: !thamSo.startsWith('='), mong, ghi: hai(ghi ?? goiY),
@@ -103,8 +103,8 @@ export function viet({ ten, mo, spec, ham: chuKy, giai, ca, sai, khac, goiY, tip
   const de = dung({
     ten, mo, yeu, gt, mau, goi, truoc, ca: cac,
     goiY: [hai(goiY), hai(tip ?? 'Trace the first call on paper, then compare with your code.¦Bạn tính tay lời gọi đầu tiên rồi so với mã của mình.')],
-    kho: dai ? 'HARD' : deDe ? 'EASY' : 'MEDIUM', phut: dai ? 30 : deDe ? 9 : 15,
-    dau: ham(chuKy, [...imports, 'pass'].join('\n')), giai: ham(chuKy, giai), khac: ham(chuKy, khac),
+    kho: dai ? 'HARD' : deDe ? 'EASY' : 'MEDIUM', phut: phut ?? (dai ? 30 : deDe ? 9 : 15),
+    dau: ham(chuKy, dau ?? [...imports, 'pass'].join('\n')), giai: ham(chuKy, giai), khac: ham(chuKy, khac),
     sai: sai.map(([nhan, cu, moi]) => [nhan, ham(chuKy, thay(giai.trim(), cu, moi))]),
   });
   de.viDu = cac.filter(c => c.thuong).slice(0, 3).map(c => ({ input: c.goi, output: c.mong.replace('~', '≈ ') }));

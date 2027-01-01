@@ -25,9 +25,12 @@ export const nhoLai = {
     ["Two negative factors give a positive product: (−2)·(−3) = 6.", "Hai thừa số âm cho tích dương: (−2)·(−3) = 6."],
   ],
   'math-ml-2-3-tich-vo-huong': [
-    ["Match entries by position before multiplying: (2, 3) and (4, 5) → 2·4 = 8 and 3·5 = 15.", "Ghép các thành phần cùng vị trí trước khi nhân: (2, 3) và (4, 5) → 2·4 = 8 và 3·5 = 15."],
+    ["Match entries by position. The dot · between numbers means multiply: (2, 3) and (4, 5) → 2·4 = 8 and 3·5 = 15.", "Ghép các ô cùng vị trí rồi nhân. Dấu · giữa hai số chỉ phép nhân: (2, 3) và (4, 5) → 2·4 = 8 và 3·5 = 15."],
     ["Squaring a negative number gives a positive result: (−3)² = 9.", "Bình phương số âm ra số dương: (−3)² = 9."],
     ["The square root of a sum of squares gives the vector length: √(3² + 4²) = 5.", "Căn bậc hai của tổng các bình phương cho độ dài vector: √(3² + 4²) = 5."],
+    ["Add the products to get one total: 8 + 15 = 23.","Cộng các tích để có một tổng: 8 + 15 = 23."],
+    ["Absolute value drops the minus sign: |−4| = 4.","Giá trị tuyệt đối bỏ dấu âm: |−4| = 4."],
+    ["Divide both coordinates by the same number: (3, 4) ⁄ 5 = (0.6, 0.8).","Chia cả hai toạ độ cho cùng một số: (3, 4) ⁄ 5 = (0,6; 0,8)."],
   ],
   'math-ml-2-4-chieu': [
     ["For a dot product, add the products of matching entries: (3, 5)·(1, 1) = 3 + 5 = 8.", "Tính tích vô hướng bằng cách cộng các tích cùng vị trí: (3, 5)·(1, 1) = 3 + 5 = 8."],
@@ -45,6 +48,8 @@ export const nhoLai = {
   'math-ml-3-3-chuyen-vi-nghich-dao': [
     ["Count rows before columns: [[1, 2, 3], [4, 5, 6]] → 2 × 3.", "Đếm hàng trước rồi đến cột: [[1, 2, 3], [4, 5, 6]] → 2 × 3."],
     ["A row times a column gives one number: [2, 1]·[3, 4]ᵀ = 10.", "Nhân một hàng với một cột cho ra một số: [2, 1]·[3, 4]ᵀ = 10."],
+    ["Subtract before dividing: (30 − 15) ⁄ 5 = 3.","Trừ trước khi chia: (30 − 15) ⁄ 5 = 3."],
+    ["A triangle takes half a rectangle: 2·3 ⁄ 2 = 3.","Tam giác vuông chiếm nửa hình chữ nhật: 2·3 ⁄ 2 = 3."],
   ],
   'math-ml-3-4-he-phuong-trinh': [
     ["Subtract the known part from the total to find the rest: 7 − 3 = 4.", "Lấy tổng trừ phần đã biết để tìm phần còn lại: 7 − 3 = 4."],
@@ -62,10 +67,14 @@ export const nhoLai = {
   'math-ml-4-2-tri-rieng': [
     ["Multiply each row by the input column: [[2, 1], [1, 2]]·(1, 1)ᵀ = (3, 3)ᵀ.", "Nhân từng hàng với cột đầu vào: [[2, 1], [1, 2]]·(1, 1)ᵀ = (3, 3)ᵀ."],
     ["A negative scale reverses the direction: −2·(1, −1) = (−2, 2).", "Hệ số âm đảo chiều vector: −2·(1, −1) = (−2, 2)."],
+    ["A dot product adds matching products: (1, 1) · (1, −1) = 1 − 1 = 0.","Tích vô hướng cộng các tích cùng vị trí: (1, 1) · (1, −1) = 1 − 1 = 0."],
+    ["Split a percentage equally: 15 % ⁄ 2 = 7.5 %.","Chia đều phần trăm: 15 % ⁄ 2 = 7,5 %."],
   ],
   'math-ml-4-3-svd': [
     ["A unit vector has length 1: √(0² + 1²) = 1.", "Vector đơn vị có độ dài 1: √(0² + 1²) = 1."],
     ["A diagonal matrix scales each coordinate separately: [[3, 0], [0, 1]]·(2, 4)ᵀ = (6, 4)ᵀ.", "Ma trận đường chéo nhân từng toạ độ với hệ số riêng: [[3, 0], [0, 1]]·(2, 4)ᵀ = (6, 4)ᵀ."],
+    ["Add arrows by coordinate: (0, 6) + (−4, 0) = (−4, 6).","Cộng từng toạ độ: (0, 6) + (−4, 0) = (−4, 6)."],
+    ["Square the difference: (2 − 1.5)² = 0.25.","Bình phương hiệu: (2 − 1,5)² = 0,25."],
   ],
   'math-ml-4-4-pca-tu-dau': [
     ["Divide the sum by the count to get the mean: (2 + 6 + 3 + 5)⁄4 = 4.", "Chia tổng cho số giá trị để tính trung bình: (2 + 6 + 3 + 5)⁄4 = 4."],
@@ -75,6 +84,7 @@ export const nhoLai = {
   'math-ml-4-5-chuan-ma-tran': [
     ["Divide output length by input length to find the stretch: 6⁄2 = 3.", "Chia độ dài đầu ra cho độ dài đầu vào để tính hệ số kéo giãn: 6⁄2 = 3."],
     ["Square each entry before adding the squares: 3² + 0² + 0² + 1² = 10.", "Bình phương từng phần tử rồi cộng các bình phương: 3² + 0² + 0² + 1² = 10."],
+    ["Find the relative change: 1 ⁄ 2 = 50 % of the original length.","Tìm mức đổi tương đối: 1 ⁄ 2 = 50 % độ dài ban đầu."],
   ],
 
   'math-ml-5-1-gioi-han': [
@@ -88,6 +98,7 @@ export const nhoLai = {
   'math-ml-5-3-quy-tac': [
     ["Divide the change in output by the change in input: (9 − 4)⁄(3 − 2) = 5.", "Chia mức thay đổi đầu ra cho mức thay đổi đầu vào: (9 − 4)⁄(3 − 2) = 5."],
     ["The derivative of x² is 2x, so double the input: x = 3 → 2·3 = 6.", "Đạo hàm của x² là 2x nên nhân đôi đầu vào: x = 3 → 2·3 = 6."],
+    ["Cancel a common factor: (6 ⁄ 3)·(3 ⁄ 2) = 6 ⁄ 2 = 3.","Rút gọn thừa số chung: (6 ⁄ 3)·(3 ⁄ 2) = 6 ⁄ 2 = 3."],
   ],
   'math-ml-5-4-cuc-tri': [
     ["Subtract before squaring when the difference is in parentheses: (1 − 2)² = 1.", "Trừ trước khi bình phương nếu hiệu nằm trong ngoặc: (1 − 2)² = 1."],
@@ -184,6 +195,7 @@ export const nhoLai = {
   'math-ml-9-4-cross-entropy-kl': [
     ["For a binary outcome, the other probability is the remainder out of 1: 1 − 0.75 = 0.25.", "Với hai kết quả, lấy 1 trừ xác suất của kết quả này để tính xác suất của kết quả kia: 1 − 0,75 = 0,25."],
     ["Average the information values using their probabilities as weights: 0.5·1 + 0.5·1 = 1.", "Tính trung bình lượng tin với trọng số là xác suất tương ứng: 0,5·1 + 0,5·1 = 1."],
+    ["Read the natural logarithm of a ratio: ln 4 − ln 2 = ln(4 ⁄ 2) = ln 2.","Đọc log tự nhiên của tỉ số: ln 4 − ln 2 = ln(4 ⁄ 2) = ln 2."],
   ],
   'math-ml-9-5-softmax-on-dinh': [
     ["Exponentiating a natural logarithm recovers the original number: exp(ln 2) = 2.", "Lấy hàm mũ cơ số e của logarit tự nhiên để thu lại số ban đầu: exp(ln 2) = 2."],

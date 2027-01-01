@@ -242,7 +242,7 @@ function guess([q,...choices]){
     join(choices,(s,i)=>box(665,452+i*165,1080,140,'ABC'[i]+'.  '+s,lam));
 }
 
-const draw = { sampleStack,cacheLine,retention,owners,readings,layers,carrier,waitLoop,
+const draw = { commandRoute,mockClock,lruState,queueState,sampleStack,cacheLine,retention,owners,readings,layers,carrier,waitLoop,
   treeify,diBeans,txRows,casValue,moveBin,keysTree,recency,splitBin,binChain,binTree,arrayEdit,slots,movedKey,path,cards,tree,cycle,arrays,pairs,memory,bars,stack,code,shared,bucket,store,table,time,graph,parts,terminal,trace,frame,pool,heap,tiers,interview,guess,
   fork: data=>graph(data,true),
   shapes: data=>path(data,shapes),
@@ -260,7 +260,7 @@ export function lesson(key, title, pages) {
     const body = draw[kind](data);
     return trang(t,`<g data-hinh="1">${body}</g>`,{ buoc: Math.min(5,Math.ceil(i*5/(pages.length-1))) });
   });
-  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:{0:'Sources',1:'JVM',2:'Data types',3:'Collections',4:'Generics',10:'Concurrency',11:'Patterns',12:'Performance'}[bai.split('.')[0]],
+  const meta = { khoa:'Java Core', duong:'courses/java-core-chuyen-sau', chuong:{0:'Sources',1:'JVM',2:'Data types',3:'Collections',4:'Generics',10:'Concurrency',11:'Patterns',12:'Performance',13:'Interviews',14:'CTCache'}[bai.split('.')[0]],
     bai, chang:['book-open','list','clock','users','flag'].map(icon => [icon]) };
   const hide = '<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   // Nới chữ ở phần khung cho riêng JVC và dời tên chương để chừa chỗ cho URL.
@@ -452,12 +452,12 @@ function txRows([tip,step]){
     label(472,722,['Rows · empty','Rows · binh=5','Rows · binh=5, chi=−1'][k],766,nau,47)+note(tip);
 }
 
-// Cùng mã 7 suốt bốn lượt put. Cây cuối chỉ biểu diễn hình dạng, không suy đoán thứ tự khoá.
-function treeify([tip]){
+// Giữ cùng mã băm suốt bốn lượt put. Cây cuối chỉ biểu diễn hình dạng, không suy đoán thứ tự khoá.
+function treeify([tip,hash=7]){
   return join(['Put 8','Put 9','Put 10','Put 11'],(s,i)=>{
     const y=282+i*145,n=[16,32,64,64][i],m=i===3?nau:lam;
     const table=join(Array.from({length:n}),(_,j)=>
-      hop(405+j%16*31,y-13*n/16+Math.floor(j/16)*26,26,21,{r:3,v:j===7?nau:lam,n:j===7?nau:M.nenLam,day:2}));
+      hop(405+j%16*31,y-13*n/16+Math.floor(j/16)*26,26,21,{r:3,v:j===(hash&(n-1))?nau:lam,n:j===(hash&(n-1))?nau:M.nenLam,day:2}));
     const nodes=[[1390,638],[1250,680],[1530,680],[1180,723],[1320,723],[1460,723],[1600,723],[1130,770],[1230,770],[1550,770],[1650,770]];
     const tree=join(nodes,([x,v],j)=>{
       if(!j)return '';
@@ -574,4 +574,52 @@ function sampleStack([tip,...frames]){
       label(1540,y+42,'Line '+n,267,m,44)
   })+label(277,270,'Leaf',280,nau,46)+ten(277,341,277,625,{m:lam,day:10})+
     label(277,731,'Caller',280,luc,46)+note(tip)
+}
+
+// Bài 13.4 đặt nút mới dùng ở đầu, ngược chiều duyệt của LinkedHashMap.
+function lruState([tip,step]){
+  const k=+step,keys=[[2,1],[1,2],[3,1],[1,3]][k]
+  return label(960,253,['put(2,20)','get(1)','put(3,30)','put(1,11)'][k],650,nau,53)+
+    line(120,398,'HashMap index',440,lam,47)+
+    join(keys,(v,i)=>{
+      const x=721+514*i,m=i?lam:nau
+      return box(x-171,332,342,110,'Key '+v,m)+ten(x,455,x,550,{m})+
+        mark(x-171,566,342,128,v+' = '+(v===1&&k===3?11:v*10),m)+
+        label(x,756,i?'Least recent':'Most recent',445,m,44)
+    })+join([283,978,1494],(x,i)=>{
+      const left=[477,907,1421][i],right=[535,1048,1507][i]
+      return ten(left,602,right,602,{m:lam,day:7})+ten(right,661,left,661,{m:luc,day:7})
+    })+box(147,565,317,130,'Head',lam)+box(1520,565,282,130,'Tail',lam)+note(tip)
+}
+function queueState([tip,step]){
+  const k=+step,states=[['Waiting','Waiting'],['Ready','Ready'],['Took job-1','Ready'],['Took job-1','Wait again']][k]
+  return label(960,262,'Bounded queue · capacity 1',1040,lam,49)+
+    box(708,343,504,147,k===1?'job-1':'Empty',k===1?nau:lam)+
+    join(states,(s,i)=>{
+      const x=202+i*886,m=k===3&&i||k===2&&!i?nau:lam
+      return mark(x,590,625,125,'c'+(i+1)+' · '+s,m)+
+        label(x+313,774,s==='Ready'?'Needs the lock':s==='Took job-1'?'Signals notFull':'Awaits notEmpty',582,m,41)
+    })+note(tip)
+}
+
+function mockClock([tip,step]){
+  const times=[0,5,20,32,47,55,60]
+  const names=['Intro','A','B','C','D','E']
+  return join(names,(s,i)=>{
+    const x=120+28*times[i],w=28*(times[i+1]-times[i]),m=i===+step?nau:lam
+    return label(x,302,String(times[i]),120,m,46)+
+      (i===+step?mark:box)(x,375,w-4,124,s,m)+
+      (i===5?label(1800,302,'60',120,lam,46):'')
+  })+label(960,608,['Project introduction','JVM and collections','Concurrency','Live coding','Incident story','Candidate questions'][step],1410,nau,56)+
+    label(960,733,['90 seconds to introduce yourself','Four questions · 30 points','Three questions · 25 points','Hit counter · 25 points','STAR · 15 points','Closing · 5 points'][step],1380,lam,48)+note(tip)
+}
+
+// Cùng đường đi cho một lệnh. Hàng dưới giữ dữ liệu để đối chiếu từng tầng.
+function commandRoute([tip,step,...stages]){
+  const S=sodo()
+  return join(stages,(row,i)=>{
+    const [name,verb,value]=row.split('/'),x=300+i*440,m=i===+step?nau:lam
+    return S.nut('stage'+i,x,378,name,{w:355,h:212,c:46,cp:36,p:verb,m})+
+      ten(x,500,x,595,{m,day:8})+(i===+step?mark:box)(x-183,614,366,150,value,m)
+  })+join(stages.slice(1),(_,i)=>S.day('stage'+i,'stage'+(i+1)))+note(tip)
 }

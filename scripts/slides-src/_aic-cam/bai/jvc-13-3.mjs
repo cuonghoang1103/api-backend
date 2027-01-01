@@ -1,0 +1,22 @@
+export const title = "Interview bank (3/3) — 3–4 years: 25 questions on the JMM, thread pools, GC tuning, diagnostics and design trade-offs";
+export const pages = [
+  ["cover", "What does the evidence actually prove?", "A timeout, a memory graph and a full worker pool can each support a very tempting wrong conclusion."],
+  ["code", "Can two volatile fields form a broken pair?", "min = lo;\nmax = lo + 10;\nint a = min, b = max;\nif (b - a != 10) brokenPair++;", "One thread updates the range while another checks that the gap stays at ten."],
+  ["slots", "One captured record keeps both limits together.", "The run found 908447 broken pairs with separate fields and none with a single captured record.", "Two fields/Old min/*New max", "Read once/*Range r", "From r/Same min/Same max"],
+  ["parts", "Will more threads finish this batch sooner?", "Every request needs a database permit for its entire simulated query. Where will extra workers wait?", "Batch/400/Requests", "Database/10/Permits", "Query/20 ms/Simulated", "Pool/200/Threads"],
+  ["bars", "Ten connections set the limit in this experiment.", "5 workers", "2202 ms", "10 workers", "1090 ms", "50 workers", "1087 ms", "200 workers", "1136 ms", "Extra workers wait for permits once every connection is busy."],
+  ["guess", "What is still busy after the timeout?", "A single worker runs a 600 ms task. Its future times out after 100 ms. What happens to the next request?", "It starts immediately", "It waits about 493 ms here", "It is automatically cancelled"],
+  ["time", "B is correct because the worker is still occupied.", "The timeout completes the future. Immediate service would require the underlying work to stop as well.", "Start/600 ms task", "100 ms/Caller times out", "Pool check/1 active", "Next task/Waits 493 ms"],
+  ["terminal", "Does this rising heap prove a leak?", "These are the first and last young collections from the same short run of G1.", "24M->6M(64M) 5.008ms:::First pause", "44M->9M(64M) 0.398ms:::Last pause", "kept 30 arrays:::Live data"],
+  ["readings", "The program deliberately kept thirty arrays alive.", "Nine collections in one short run cannot establish a continuing leak.", "2", "First pause/Last pause", "Before/24 MB/44 MB", "After/6 MB/9 MB", "Pause/5.008 ms/0.398 ms"],
+  ["table", "What should you capture before a restart?", "The service has stopped responding even though CPU use is low and no deadlock was reported.", "Requests/No replies", "CPU/Low usage", "Deadlock detector/No cycle reported"],
+  ["graph", "All eight workers wait at the same call.", "Twelve jobs are queued because the workers wait for a partner. No lock cycle is required.", "Queue/12 jobs", "Workers/8 waiting", "callPartner/Shared frame"],
+  ["same", "Can two synchronized purchases sell one item twice?", "Service A", "Service B", "Stock 1", "Each service holds its own lock while reading and writing the same stock value."],
+  ["pairs", "A local lock cannot protect stock across instances.", "Separate locks", "Sold 2 of 1", "Conditional update", "Sold 1 of 1", "The shared store must check availability and subtract in one operation."],
+  ["trace", "A safe upgrade starts while Java 8 still works.", "Updating dependencies first separates build problems from runtime changes.", "1", "Prepare/Java 8/Update libraries", "Trial/Java 21/Old target", "New target/After tests/Retire fallback"],
+  ["trace", "A small trial changes the runtime first.", "A build that still supports Java 8 lets the team compare latency and collection behavior safely.", "2", "Prepare/Java 8/Update libraries", "Trial/Java 21/Old target", "New target/After tests/Retire fallback"],
+  ["trace", "Raising the class target closes the old return path.", "A Java 8 runtime cannot load classes with major version 61 or 65.", "3", "Prepare/Java 8/Update libraries", "Trial/Java 21/Old target", "New target/After tests/Retire fallback"],
+  ["interview", "How would you limit damage from a slow partner?", "I set a deadline on the actual network call.", "I also bound queued work and retries.", "A future timeout frees the worker."],
+  ["practice", "A rerun should test the rule behind the number.", "Run 01-snapshot.java on JDK 21.", "Compare both broken read counts.", "Explain which result must stay fixed."],
+  ["recap", "An incident answer should have a clear limit.", "Keep related values together.", "Locate the scarce resource.", "Separate timeouts from cancellation.", "Preserve evidence and a way back."],
+];

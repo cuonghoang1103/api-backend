@@ -3324,7 +3324,7 @@ thêm khoá thứ 13 -&gt; bảng 32 ngăn, thứ tự duyệt: [python, nginx, 
 <pre><code class="language-java">        HashMap&lt;Integer, String&gt; m = new HashMap&lt;&gt;();
         // 5 khoá đều đồng dư 5 (mod 16) -&gt; cùng ngăn 5 trong bảng 16 ngăn
         for (int k : new int[]{5, 21, 37, 53, 69}) m.put(k, "v" + k);
-        // thêm khoá đệm ở ngăn khác để vượt ngưỡng 12 ở lần put thứ 13
+        // add filler keys up to size 12; key 101 also lands in bucket 5
         for (int k = 100; k &lt; 107; k++) m.put(k, "v" + k);
         System.out.println("== trước lần put thứ 13 (size=" + m.size() + ") ==");
         soi(m);
@@ -4177,7 +4177,7 @@ thêm khoá thứ 13 -&gt; bảng 32 ngăn, thứ tự duyệt: [python, nginx, 
 <pre><code class="language-java">        HashMap&lt;Integer, String&gt; m = new HashMap&lt;&gt;();
         // 5 khoá đều đồng dư 5 (mod 16) -&gt; cùng ngăn 5 trong bảng 16 ngăn
         for (int k : new int[]{5, 21, 37, 53, 69}) m.put(k, "v" + k);
-        // thêm khoá đệm ở ngăn khác để vượt ngưỡng 12 ở lần put thứ 13
+        // thêm khoá đệm cho đủ 12 mục, riêng khoá 101 cũng vào ngăn 5
         for (int k = 100; k &lt; 107; k++) m.put(k, "v" + k);
         System.out.println("== trước lần put thứ 13 (size=" + m.size() + ") ==");
         soi(m);

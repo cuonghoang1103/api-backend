@@ -94,7 +94,7 @@ Final blackhole checksum = -565891722597963541</div>
 <p>Stare at those numbers in Round 6 — they are astonishing. All three loops asked the JVM to execute <strong>10,000,000 iterations</strong>:</p>
 <ul>
   <li>In <strong>Round 1</strong>, <code>deadLoop</code> took <strong>38.62 ms</strong> and <code>constFold</code> took <strong>62.54 ms</strong> — because Round 1 still includes interpreter execution, JIT compilation overhead, and mid-loop OSR; only from the subsequent invocations onward do the methods run the fully optimized C2 machine code from the start.</li>
-  <li>By <strong>Round 3–6</strong> (C2 Tier 4), <code>deadLoop</code> collapsed to <strong>0.0003 ms</strong> (300 nanoseconds total!) and <code>constFold</code> collapsed to <strong>0.0002 ms</strong> (200 nanoseconds total!) — while the honest <code>realWorkLoop</code> stayed rock-solid at <strong>42.73 ms</strong> (<strong>4.27 ns/op</strong>).</li>
+  <li>In <strong>Round 6</strong> (C2 Tier 4), <code>deadLoop</code> collapsed to <strong>0.0003 ms</strong> (300 nanoseconds total!) and <code>constFold</code> collapsed to <strong>0.0002 ms</strong> (200 nanoseconds total!) — while the honest <code>realWorkLoop</code> stayed rock-solid at <strong>42.73 ms</strong> (<strong>4.27 ns/op</strong>).</li>
   <li><strong>Inside the JVM:</strong> C2 inlined <code>mix64</code> into <code>deadLoop</code>, built its Sea-of-Nodes intermediate representation, noticed no output of <code>mix64</code> escaped to heap, return value, or any memory barrier, and deleted the entire counted loop down to a single <code>return</code>! In <code>constantFoldedLoop</code>, C2 evaluated <code>mix64(123456789L) + mix64(987654321L)</code> at JIT compile time into one 64-bit constant and hoisted it completely out of the loop. A developer comparing <code>deadLoop</code> against <code>realWorkLoop</code> would falsely conclude it is <strong>over 100,000× faster</strong>!</li>
 </ul>
 
@@ -554,7 +554,7 @@ Final blackhole checksum = -565891722597963541</div>
 <p>Hãy nhìn thật kỹ dòng Round 6 — con số gây choáng váng. Cả ba hàm đều yêu cầu JVM chạy đúng <strong>10.000.000 vòng lặp</strong>:</p>
 <ul>
   <li>Ở <strong>Round 1</strong>, <code>deadLoop</code> tốn <strong>38,62 ms</strong> và <code>constFold</code> tốn <strong>62,54 ms</strong> — vì Round 1 còn gồm thời gian chạy thông dịch, biên dịch JIT và OSR giữa vòng; phải từ các lượt gọi sau hàm mới chạy thẳng bản mã máy C2 đã tối ưu ngay từ đầu.</li>
-  <li>Tới <strong>Round 3–6</strong> (C2 Tầng 4), <code>deadLoop</code> sụp xuống còn <strong>0,0003 ms</strong> (tổng cộng 300 nano giây!) và <code>constFold</code> còn <strong>0,0002 ms</strong> (200 nano giây!) — trong khi <code>realWorkLoop</code> chạy thật vẫn vững ở <strong>42,73 ms</strong> (<strong>4,27 ns/lượt</strong>).</li>
+  <li>Ở <strong>lượt 6</strong> (C2 Tầng 4), <code>deadLoop</code> sụp xuống còn <strong>0,0003 ms</strong> (tổng cộng 300 nano giây!) và <code>constFold</code> còn <strong>0,0002 ms</strong> (200 nano giây!) — trong khi <code>realWorkLoop</code> chạy thật vẫn vững ở <strong>42,73 ms</strong> (<strong>4,27 ns/lượt</strong>).</li>
   <li><strong>Bên trong JVM:</strong> C2 nhúng nội tuyến (inline) <code>mix64</code> vào <code>deadLoop</code>, dựng đồ thị biểu diễn trung gian (Sea-of-Nodes), thấy không có kết quả nào của <code>mix64</code> thoát ra heap, giá trị trả về hay rào cản bộ nhớ (memory barrier), nên xoá sạch toàn bộ vòng lặp đếm chỉ còn một lệnh <code>return</code>! Ở <code>constantFoldedLoop</code>, C2 tính sẵn <code>mix64(123456789L) + mix64(987654321L)</code> ngay lúc biên dịch JIT thành một hằng số 64-bit duy nhất rồi nhấc hẳn ra ngoài vòng lặp. Nếu ai đó so <code>deadLoop</code> với <code>realWorkLoop</code>, họ sẽ kết luận nhầm rằng cách đầu nhanh hơn tới <strong>hơn 100.000 lần</strong>!</li>
 </ul>
 
@@ -1027,7 +1027,7 @@ ObjectName diag = new ObjectName("com.sun.management:type=DiagnosticCommand");
 dcmd(mbs, diag, "jfrStart", "name=prod-diag", "settings=profile", "disk=true", "maxage=10m", "maxsize=50m");
 dcmd(mbs, diag, "jfrCheck");
 <span class="tok-comment">// ... 2 seconds of live cache + lock workload ...</span>
-dcmd(mbs, diag, "jfrDump", "name=prod-diag", "filename=live-dump.jfr");
+dcmd(mbs, diag, "jfrDump", "name=prod-diag", "filename=02-live-dump.jfr");
 dcmd(mbs, diag, "jfrStop", "name=prod-diag");</code></pre>
 
 <div class="out">Running LiveJfrControl (PID=27788), invoking HotSpot JFR diagnostic commands...
@@ -1862,7 +1862,7 @@ ObjectName diag = new ObjectName("com.sun.management:type=DiagnosticCommand");
 dcmd(mbs, diag, "jfrStart", "name=prod-diag", "settings=profile", "disk=true", "maxage=10m", "maxsize=50m");
 dcmd(mbs, diag, "jfrCheck");
 <span class="tok-comment">// ... 2 giây chạy tải cache + tranh chấp khoá ...</span>
-dcmd(mbs, diag, "jfrDump", "name=prod-diag", "filename=live-dump.jfr");
+dcmd(mbs, diag, "jfrDump", "name=prod-diag", "filename=02-live-dump.jfr");
 dcmd(mbs, diag, "jfrStop", "name=prod-diag");</code></pre>
 
 <div class="out">Running LiveJfrControl (PID=27788), invoking HotSpot JFR diagnostic commands...

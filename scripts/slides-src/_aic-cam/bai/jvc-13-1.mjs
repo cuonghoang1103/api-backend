@@ -1,0 +1,22 @@
+export const title = "Interview bank (1/3) — intern and fresher: 25 questions with model answers and \"why\" follow-ups";
+export const pages = [
+  ["cover", "Can you explain a surprising result without running Java?", "Predict what survives a call, a lookup or a failure. Then point to the step that decides it."],
+  ["code", "What does the caller see after change returns?", "Box box = new Box(1);\nchange(box);\nstatic void change(Box b) { b.v = 99; b = new Box(-1); }", "The method writes a field and then assigns a different box to its parameter."],
+  ["pairs", "The caller still reaches the box containing 99.", "Caller box", "Original box · 99", "Local b", "New box · −1", "Reassigning b changes only the local copy of the reference."],
+  ["code", "Can one hash choose between these two cases?", "switch (cmd) {\n    case \"Aa\": return 1;\n    case \"BB\": return 2;\n    default: return 0;\n}", "Both strings have hash 2112, yet the method promises different answers."],
+  ["fork", "The hash selects candidates and equals checks the text.", "Both strings reach the same branch before their actual characters decide the result.", "Hash 2112/One branch", "BB matches/Return 2", "Aa matches/Return 1"],
+  ["guess", "What does the first lookup return?", "A Map<Long, String> stores Cuong under 1L. The caller asks for users.get(1). What happens?", "It returns Cuong", "It returns null", "It fails to compile"],
+  ["table", "B is correct because get accepts any object.", "The call compiles, but Integer and Long are different keys even when the numbers agree.", "Stored key/Long/1L", "Lookup with 1/Integer/null", "Lookup with 1L/Long/Cuong"],
+  ["code", "Which read runs the static block first?", "static final String APP = \"CTCache\";\nstatic final long STARTED = System.nanoTime();\nstatic { System.out.println(\"  >> Config initialized\"); }", "The caller reads APP before STARTED and watches for the message."],
+  ["time", "Reading STARTED triggers initialization in this example.", "The caller already contains the text of APP, but the time must be calculated at runtime.", "Read APP/CTCache", "Read STARTED/Initialize Config", "Static block/Print message", "Continue/Done"],
+  ["terminal", "What happens after the loop removes B directly?", "The loop removes B from the list just after visiting it. Only C remains ahead.", "public boolean hasNext() {", "    return cursor != size;", "}"],
+  ["slots", "The loop ends quietly and skips C.", "The cursor equals the new size, so hasNext returns false before another next call can check for changes.", "Original/A/B/C", "After removal/A/*C/-", "Next position/Passed/Passed/*End"],
+  ["graph", "Which failure reaches the catch block?", "The query fails and both resources also throw while closing.", "Open connection/First resource", "Open statement/Second resource", "Run query/Failure"],
+  ["parts", "The query failure stays primary while both closes fail.", "The statement closes first because it depends on the connection. Both cleanup failures remain attached.", "Body/Query failed/Primary", "First close/Statement/Suppressed", "Last close/Connection/Suppressed"],
+  ["trace", "A deployment check starts with the class file.", "The major version records which Java runtime the generated class requires.", "1", "Inspect Hello/Major 65/Java 21", "Target Java 8/API missing/Runtime.version", "Build Hello8/Major 52/Java 8"],
+  ["trace", "Targeting Java 8 also checks the available library.", "The compiler rejects Runtime.version because the older API does not include that method.", "2", "Inspect Hello/Major 65/Java 21", "Target Java 8/API missing/Runtime.version", "Build Hello8/Major 52/Java 8"],
+  ["trace", "The compatible source produces major version 52.", "Hello8 avoids the newer call and the resulting class targets Java 8.", "3", "Inspect Hello/Major 65/Java 21", "Target Java 8/API missing/Runtime.version", "Build Hello8/Major 52/Java 8"],
+  ["interview", "Why might a class work locally but fail on a server?", "I compare the class version with the server JVM.", "I rebuild for that target and check its APIs.", "Copying the same file again will fix it."],
+  ["practice", "A small edit can test your explanation.", "Remove A instead of B in the loop.", "Predict the last visited element.", "Run it and compare both outcomes."],
+  ["recap", "A strong answer names the step that decides the result.", "Separate references from objects.", "Check actual key types.", "Trace the next operation.", "Keep the original failure visible."],
+];

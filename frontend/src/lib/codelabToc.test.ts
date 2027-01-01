@@ -79,7 +79,7 @@ describe('soChuongCuaModule', () => {
     }
   });
 
-  it('Toán cho ML gom Mục 0 và Chương 1–6, nhận slug có tiền tố math-ml', () => {
+  it('Toán cho ML gom Mục 0 và Chương 1–13, nhận slug có tiền tố math-ml', () => {
     const track = 'math-for-ml-practice';
     const ml = dungMucLuc(track, [
       mod(0, 'math-ml-0-8-bat-dau-tai-day', 'Start here (1/2)'),
@@ -90,8 +90,16 @@ describe('soChuongCuaModule', () => {
       mod(5, 'math-ml-4-1-doc-lap-hang', '4.1 Deeper linear algebra: rank, eigenvectors, SVD and PCA'),
       mod(6, 'math-ml-5-1-gioi-han', '5.1 Single-variable calculus'),
       mod(7, 'math-ml-6-1-dao-ham-rieng', '6.1 Multivariable calculus and backpropagation'),
+      mod(8, 'math-ml-7-1-gradient-descent', '7.1 Optimization'),
+      mod(9, 'math-ml-8-1-neu-da-hoc-ml-ch2', '8.1 Probability'),
+      mod(10, 'math-ml-9-1-mle', '9.1 Estimation and information theory'),
+      mod(11, 'math-ml-10-1-hoi-quy-tuyen-tinh', '10.1 The math inside real models, in plain numpy'),
+      mod(12, 'math-ml-11-1-float', '11.1 Numbers on real computers'),
+      mod(13, 'math-ml-12-1-doc-paper', '12.1 Reading papers, interviews and where to go next'),
+      mod(14, 'math-ml-13-1-bai-toan', '13.1 Capstone: sensor anomaly detection for LabFlow AI in plain numpy'),
     ]);
     assert.equal(soChuongTuSlug('math-ml-4-5-chuan-ma-tran'), 4);
+    assert.equal(soChuongTuSlug('math-ml-13-4-so-sanh-bao-cao'), 13);
     assert.deepEqual(ml.nhom.map(g => g.ten), [
       'Mục 0 — Vì sao cần toán cho ML, và học không sợ',
       'Chương 1 — Đọc toán: ký hiệu, hàm số, mũ và logarit',
@@ -100,13 +108,20 @@ describe('soChuongCuaModule', () => {
       'Chương 4 — Đại số tuyến tính sâu hơn: hạng, vector riêng, SVD và PCA',
       'Chương 5 — Giải tích một biến',
       'Chương 6 — Giải tích nhiều biến và backpropagation',
+      'Chương 7 — Tối ưu hoá',
+      'Chương 8 — Xác suất',
+      'Chương 9 — Ước lượng và lý thuyết thông tin',
+      'Chương 10 — Toán bên trong mô hình thật, bằng numpy thuần',
+      'Chương 11 — Con số trên máy tính thật',
+      'Chương 12 — Đọc paper, phỏng vấn và học tiếp ở đâu',
+      'Chương 13 — Dự án cuối khoá: phát hiện bất thường cảm biến cho LabFlow AI bằng numpy thuần',
     ]);
     assert.deepEqual(ml.nhom[0].dong.map(d => d.module.slug), ['math-ml-0-8-bat-dau-tai-day', 'math-ml-0-1-cai-dat']);
     assert.equal(duongBaiHoc(track, 'math-ml-3-2-nhan-ma-tran'),
       '/code-lab/math-for-ml-practice?bai=math-ml-3-2-nhan-ma-tran&khoa=math-for-ml');
     datNgonDich('en');
     try {
-      assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(n => tenChuong(track, n)), [
+      assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(n => tenChuong(track, n)), [
         'Section 0 — Why math for ML, and how to learn it without fear',
         'Chapter 1 — Reading math: notation, functions, exponentials and logs',
         'Chapter 2 — Vectors',
@@ -114,6 +129,13 @@ describe('soChuongCuaModule', () => {
         'Chapter 4 — Deeper linear algebra: rank, eigenvectors, SVD and PCA',
         'Chapter 5 — Single-variable calculus',
         'Chapter 6 — Multivariable calculus and backpropagation',
+        'Chapter 7 — Optimization',
+        'Chapter 8 — Probability',
+        'Chapter 9 — Estimation and information theory',
+        'Chapter 10 — The math inside real models, in plain numpy',
+        'Chapter 11 — Numbers on real computers',
+        'Chapter 12 — Reading papers, interviews and where to go next',
+        'Chapter 13 — Capstone: sensor anomaly detection for LabFlow AI in plain numpy',
       ]);
     } finally {
       datNgonDich('vi');

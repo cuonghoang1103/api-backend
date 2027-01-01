@@ -85,6 +85,6 @@ for value, group in groupby(crying):
     t += length
 return share(sum(alarm)), share(sum(crying)), delays`,
     goiY: 'Find the start of each episode first and print it.¦Bạn tìm điểm bắt đầu của mỗi đợt trước rồi in ra.',
-    gt: 'In the fifth test recall is only 0.25, and yet the parents were called, 3 minutes late. Whether 3 minutes are fine is no question for mathematics. The report only makes the question visible.¦Ở ca thứ năm, recall chỉ có 0,25, vậy mà bố mẹ vẫn được gọi, trễ 3 phút. 3 phút có chấp nhận được không thì toán học không trả lời. Báo cáo chỉ làm cho câu hỏi hiện ra.',
+    gt: 'In the fifth test recall is only 0.25, and yet the parents were called, 3 minutes late. Whether 3 minutes are fine is no question for mathematics. The report only makes the question visible.¦Ở ca thứ năm, recall chỉ có 0,25, vậy mà bố mẹ vẫn được gọi, trễ 3 phút. Trễ như vậy có chấp nhận được hay không, toán học không trả lời thay bạn. Báo cáo chỉ làm cho câu hỏi hiện ra.',
     mau: 'monitoring systems count episodes, because ten alarms for the same fault are one problem for the person on duty, not ten.¦hệ thống giám sát đếm theo đợt, vì mười báo động cho cùng một lỗi là một vấn đề với người trực, không phải mười.',
   }));

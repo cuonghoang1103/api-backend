@@ -298,7 +298,7 @@
         }
       ],
       "solutionExplanationHtml": "<p>In the fifth test recall is only 0.25, and yet the parents were called, 3 minutes late. Whether 3 minutes are fine is no question for mathematics. The report only makes the question visible.</p>\n<p>Where this lives in a real model: monitoring systems count episodes, because ten alarms for the same fault are one problem for the person on duty, not ten.</p>",
-      "solutionExplanationHtmlVi": "<p>Ở ca thứ năm, recall chỉ có 0,25, vậy mà bố mẹ vẫn được gọi, trễ 3 phút. 3 phút có chấp nhận được không thì toán học không trả lời. Báo cáo chỉ làm cho câu hỏi hiện ra.</p>\n<p>Trong một mô hình thật: hệ thống giám sát đếm theo đợt, vì mười báo động cho cùng một lỗi là một vấn đề với người trực, không phải mười.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ca thứ năm, recall chỉ có 0,25, vậy mà bố mẹ vẫn được gọi, trễ 3 phút. Trễ như vậy có chấp nhận được hay không, toán học không trả lời thay bạn. Báo cáo chỉ làm cho câu hỏi hiện ra.</p>\n<p>Trong một mô hình thật: hệ thống giám sát đếm theo đợt, vì mười báo động cho cùng một lỗi là một vấn đề với người trực, không phải mười.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {

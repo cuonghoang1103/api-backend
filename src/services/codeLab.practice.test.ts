@@ -97,7 +97,7 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     ]);
   });
 
-  it('nối Toán cho Machine Learning với đúng mọi bài từ Mục 0 đến Chương 6', () => {
+  it('nối Toán cho Machine Learning với đúng mọi bài từ Mục 0 đến Chương 13', () => {
     const courseSlug = 'math-for-ml';
     const trackSlug = 'math-for-ml-practice';
     assert.equal(isPracticeCourse(courseSlug), true);
@@ -136,6 +136,39 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
       'math-ml-6-2-jacobian-hessian',
       'math-ml-6-3-chuoi-nhieu-bien',
       'math-ml-6-4-backprop-tay',
+      'math-ml-7-1-gradient-descent',
+      'math-ml-7-2-sgd-minibatch',
+      'math-ml-7-3-momentum-adam',
+      'math-ml-7-4-loi-khong-loi',
+      'math-ml-7-5-rang-buoc',
+      'math-ml-7-6-khoi-tao-bac-hai',
+      'math-ml-8-1-neu-da-hoc-ml-ch2',
+      'math-ml-8-2-xac-suat-dieu-kien',
+      'math-ml-8-3-bayes',
+      'math-ml-8-4-bien-ngau-nhien',
+      'math-ml-8-5-phan-phoi',
+      'math-ml-8-6-nhieu-bien',
+      'math-ml-8-7-xac-suat-chuoi',
+      'math-ml-9-1-mle',
+      'math-ml-9-2-map',
+      'math-ml-9-3-entropy',
+      'math-ml-9-4-cross-entropy-kl',
+      'math-ml-9-5-softmax-on-dinh',
+      'math-ml-10-1-hoi-quy-tuyen-tinh',
+      'math-ml-10-2-logistic',
+      'math-ml-10-3-mang-hai-lop',
+      'math-ml-10-4-attention-toan',
+      'math-ml-11-1-float',
+      'math-ml-11-2-tran-so',
+      'math-ml-11-3-luong-tu-hoa',
+      'math-ml-11-4-flops-bo-nho',
+      'math-ml-12-1-doc-paper',
+      'math-ml-12-2-phong-van',
+      'math-ml-12-3-hoc-tiep',
+      'math-ml-13-1-bai-toan',
+      'math-ml-13-2-pca-gaussian',
+      'math-ml-13-3-logistic-canh-bao',
+      'math-ml-13-4-so-sanh-bao-cao',
     ]);
     assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
       { loai: 'course', ten: 'Math for Machine Learning', courseSlug, trackSlug, moduleSlugs },

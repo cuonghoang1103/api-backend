@@ -78,6 +78,13 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 4() { return dich('Đại số tuyến tính sâu hơn: hạng, vector riêng, SVD và PCA', 'Deeper linear algebra: rank, eigenvectors, SVD and PCA'); },
     get 5() { return dich('Giải tích một biến', 'Single-variable calculus'); },
     get 6() { return dich('Giải tích nhiều biến và backpropagation', 'Multivariable calculus and backpropagation'); },
+    get 7() { return dich('Tối ưu hoá', 'Optimization'); },
+    get 8() { return dich('Xác suất', 'Probability'); },
+    get 9() { return dich('Ước lượng và lý thuyết thông tin', 'Estimation and information theory'); },
+    get 10() { return dich('Toán bên trong mô hình thật, bằng numpy thuần', 'The math inside real models, in plain numpy'); },
+    get 11() { return dich('Con số trên máy tính thật', 'Numbers on real computers'); },
+    get 12() { return dich('Đọc paper, phỏng vấn và học tiếp ở đâu', 'Reading papers, interviews and where to go next'); },
+    get 13() { return dich('Dự án cuối khoá: phát hiện bất thường cảm biến cho LabFlow AI bằng numpy thuần', 'Capstone: sensor anomaly detection for LabFlow AI in plain numpy'); },
   },
   'statistics-practice': {
     get 0() { return dich('Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'What data science is, and why statistics comes first'); },

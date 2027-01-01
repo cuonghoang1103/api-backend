@@ -1,0 +1,21 @@
+export const title = "User Stories & Acceptance Criteria (Given/When/Then)";
+export const pages = [
+  ["cover", "A small user story gives the team a result to test", "Rewrite a task, then walk through one case that should fail."],
+  ["memo", "The recipe and the order ticket work together", "The recipe stays available while one order gets made.", "Kitchen order", "Make this dish for the waiting customer.", "Recipe book", "Keep all steps and variations here."],
+  ["sheet", "Keep a link between the story and its use case", "A short card can reuse a longer description.", "Question/Use case/Story card", "How much?/Whole goal/One slice", "What detail?/All branches/Chosen cases", "Where linked?/UC-12/*Same ID"],
+  ["timeline", "Split a large goal into results people can try", "Each slice should work from the screen to the stored result.", "Example split by path and data", "First/Standard room", "Later/Approval path", "Later/Extra equipment"],
+  ["edit", "Rewrite a technical task as a user story", "The revised card gives the student a reason to care.", "Create a reservation table.", "As a student, I want a free lab so my group can practise.", "Keep database work inside the card."],
+  ["ticket", "Keep the evidence close to the story", "A reviewer needs the source rule and a way to test it.", "S22 · Excerpt", "Draft", "Reserve an available room", "Use case/UC-12 · Create Reservation", "Rule/BR-16 · Purpose", "Design/Link the approved sketch"],
+  ["form", "Given sets the starting scene", "The tester knows exactly where to begin this example.", "1", "AC-2 · Blank purpose", "Given/Student is on step 2 of S22", "When/Enter only spaces and choose Next", "Then/Show SM-26 and save nothing"],
+  ["form", "When describes the action that triggers the check", "Spaces test a different mistake from leaving the field untouched.", "2", "AC-2 · Blank purpose", "Given/Student is on step 2 of S22", "When/Enter only spaces and choose Next", "Then/Show SM-26 and save nothing"],
+  ["form", "Then names the result a tester can verify", "A warning alone cannot prove that nothing was saved.", "3", "AC-2 · Blank purpose", "Given/Student is on step 2 of S22", "When/Enter only spaces and choose Next", "Then/Show SM-26 and save nothing"],
+  ["checklist", "Use INVEST to find a story that is too large", "A story needs value and a test the team understands.", "Story review", "*Independent and open to discussion", "*Valuable to the student", "Small enough to estimate", "Testable with a clear outcome"],
+  ["sheet", "A mix of cases exposes different mistakes", "The suggested mix is a planning aid.", "Suggested cases/Count/Example", "Success/1/Free room", "Failure/3/Blank, date, clash", "Misuse/1/*Wrong role"],
+  ["chat", "Put a denied action on the same card", "A security case should check that no booking was created.", "C2/Lab Staff cannot book here.", "C3/What if the data is valid?", "C5/Expect 403 and no booking.", "C1/Keep the denied attempt on record."],
+  ["guess", "Which result can another tester mark as passed?", "A student submits only spaces. Choose the clearest Then line.", "Everything feels smooth", "The page looks right", "SM-26 appears and nothing is saved"],
+  ["edit", "C gives two checks with clear outcomes", "A page can look right while a bad record is saved.", "The screen looks right.", "SM-26 appears and the booking count stays the same.", "Check the message and the data."],
+  ["clock", "Read acceptance criteria before taking the work", "An unclear result can send a card back for editing.", "Planning/Bring stories/Feature owner", "Review/Read each Then/C5", "Decision/Resolve open items/Team"],
+  ["interview", "How can you tell a story is small enough?", "I check that one useful path fits the available time.", "I ask a tester to explain the expected result.", "The title fits on a single line."],
+  ["practice", "Rewrite three real cards from your backlog", "Name a specific person and benefit.", "Write success, failure and misuse cases.", "Link the agreed rule and sketch."],
+  ["recap", "A useful story can survive a handoff", "Give the user a clear benefit.", "Split by behavior or data.", "Write Given, When and Then.", "Review the card with a tester."],
+];

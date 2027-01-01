@@ -1,0 +1,21 @@
+export const title = "Use Cases & Use Case Specifications (The 7-Row Standard)";
+export const pages = [
+  ["cover", "A use case follows a goal through every turn", "Write one booking step, then ask what changes when a slot disappears or a user leaves."],
+  ["chat", "Boarding a plane takes more than a ticket", "A useful script covers the moment a check fails.", "Passenger/Here is my boarding pass.", "Agent/Let me check the flight.", "Passenger/What if the gate has changed?", "Agent/We need a branch for that."],
+  ["sheet", "Look at the whole workflow before one use case", "A handoff reveals where another person takes over.", "Stage/Student/Lab manager", "Request/Ask for a slot/Wait", "If needed/Wait for review/*Decide", "Result/Check status/See decision"],
+  ["edit", "A goal makes a better name than a button", "The same name should follow the work into its tests.", "Click Submit", "Create Reservation", "Use the name in every document."],
+  ["ticket", "Who starts the work and who helps?", "A background job can start without a person clicking.", "Actor list", "Excerpt", "People and services", "Primary/Student starts a booking", "Secondary/Email Service helps", "Timed work/Timer starts a scheduled job"],
+  ["relations", "Arrow direction depends on which behavior is optional", "A full slot can trigger the optional waitlist path.", "Create Reservation", "Send Notification", "Join Waitlist"],
+  ["form", "Start one flow line with its step number", "A stable number gives later branches a place to start.", "1", "UC-12 · Normal flow excerpt", "Step/4", "Who/LabFlow", "Action/Check whether the slot is free", "Rule/BR-15"],
+  ["form", "Name the product that performs the check", "A named actor makes the handoff easy to follow.", "2", "UC-12 · Normal flow excerpt", "Step/4", "Who/LabFlow", "Action/Check whether the slot is free", "Rule/BR-15"],
+  ["form", "Describe a check the reader can understand", "The reader needs the behavior without implementation details.", "3", "UC-12 · Normal flow excerpt", "Step/4", "Who/LabFlow", "Action/Check whether the slot is free", "Rule/BR-15"],
+  ["form", "Link the step to its rule", "BR-15 tells the reader where to check the overlap policy.", "4", "UC-12 · Normal flow excerpt", "Step/4", "Who/LabFlow", "Action/Check whether the slot is free", "Rule/BR-15"],
+  ["timeline", "A full slot opens another path", "A branch names its starting step and where it returns.", "Availability check · Sample path", "Step 4/Check time", "4A/Slot full", "Suggestion/Pick another", "Step 4/Check again"],
+  ["checklist", "A safe flow checks again before saving", "Skipping a screen must never skip the final rule check.", "Server review", "*Check the initial conditions", "Recheck the slot when saving", "Handle a competing booking", "Keep a safe failure path"],
+  ["guess", "What remains if the student exits early?", "The user cancels the form at 3A before saving. Which result fits?", "A confirmed booking", "No new booking", "An approval request"],
+  ["memo", "B matches the early exit", "The success state cannot cover a path that stops before saving.", "Postconditions", "After 3A, no new booking exists.", "Review note", "Keep the normal result separate."],
+  ["sheet", "Seven rows keep the description and paths together", "Each ending needs a matching result.", "Rows/Content/Check", "1 and 2/Actors and goal/Who starts?", "3 and 4/Before and after/What changes?", "5/Normal flow/What happens?", "6 and 7/Other paths/*Where next?"],
+  ["interview", "How do valid alternatives differ from exceptions?", "A full slot can lead to a normal choice of another time.", "A conflict during saving needs recovery.", "Every branch is a system failure."],
+  ["practice", "Draft two use cases for your project", "Use the seven rows for each goal.", "Check every branch number against a step.", "Write the data state for each ending."],
+  ["recap", "A use case is a script you can test", "Name the goal and actors.", "Separate setup from results.", "Link steps to business rules.", "Follow every branch to its end."],
+];

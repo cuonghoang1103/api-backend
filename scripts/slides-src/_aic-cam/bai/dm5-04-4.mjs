@@ -1,0 +1,21 @@
+export const title = "Screen Flow, Wireframes/Mockups & Mockup Sign-off";
+export const pages = [
+  ["cover", "A sketch lets people test a screen early", "Walk through a booking on paper and catch missing decisions before building the real screen."],
+  ["edit", "Move the wall while it is still a drawing", "A rough layout makes changes cheap.", "Polish colors before asking about fields.", "Check where a person picks a room and time.", "Try the layout first."],
+  ["memo", "A confusing screen can change a real decision", "People need to see the effect before confirming.", "Citibank case", "What will this action actually send?", "Design review", "Show the outcome near the action."],
+  ["timeline", "Label the action that opens each screen", "Cancel should take the student somewhere familiar.", "Student screen flow · Excerpt", "Start/Lab Detail", "Reserve/Create Reservation", "Cancel/Lab Detail"],
+  ["sheet", "Opening the same screen can mean different rights", "A note below the matrix must explain the scope.", "S25 excerpt/Lecturer/Lab manager", "Open queue/X/X", "Scope/*Own group/Whole lab", "Server/Check group/Check lab"],
+  ["booking", "Reserve space for the availability check", "The page should show that the selected time is still being checked.", "Loading", "Checking the selected time"],
+  ["booking", "A free slot gives the user a next step", "Availability is a result to read rather than a value to type.", "Available", "Continue to details"],
+  ["booking", "A conflict needs a way forward", "The same area can offer a different time or a waitlist.", "Conflict", "Try another time or join the waitlist"],
+  ["wire", "An empty list still needs a useful action", "A person can change the search even when no records match.", "Lab results", "Search and filters", "Current selection", "Change filters", "No records found."],
+  ["wire", "A missing date belongs beside the date field", "An inline error tells the student what to fix before continuing.", "Create Reservation", "Date", "Select a date", "Next", "SM-20 · Date is required."],
+  ["checklist", "A mockup needs a short written guide", "The guide covers the picture, actions and field behavior.", "Screen specification", "*Picture and caption", "*Main actions", "*Other actions", "Field names and descriptions"],
+  ["ticket", "Keep the approval with the requirement", "An open review is a reason to resolve questions before coding.", "Mockup review", "Pending", "Create Reservation", "Design/Link the current Figma frame", "Reviewer/Instructor or customer", "Record/Decision and date"],
+  ["guess", "Can a hidden menu enforce access?", "A student sees no approval link. What must still happen?", "Check access on the server", "Hide the heading too", "Remove the menu icon"],
+  ["chat", "A checks access where the decision is made", "Changing a menu cannot protect the approval action.", "C2/Who can approve this request?", "C4/The student menu hides it.", "C3/The server must check the scope.", "C5/I will test the denied case."],
+  ["sheet", "Keep the field list beside the shared design", "Shared names help people find the right control.", "Field name/Description", "dtp_Date/Required date with a range", "lbl_Availability/Read-only slot status", "btn_Submit/*Locked while sending"],
+  ["interview", "What is missing from a polished success screen?", "I ask for empty, loading, input error and conflict states.", "I also check what Submit does while waiting.", "The colors look fine, so we can build."],
+  ["practice", "Walk through two sketches with a reviewer", "Use sample data for both screens.", "Mark states and field names.", "Attach the review link to each card."],
+  ["recap", "A screen is ready when its behavior is clear", "Trace entry and exit actions.", "Check permissions and their scope.", "Sketch five possible states.", "Save the design decision."],
+];

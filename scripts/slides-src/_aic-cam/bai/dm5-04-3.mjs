@@ -1,0 +1,21 @@
+export const title = "Business Rules, System Messages & Data Constraints";
+export const pages = [
+  ["cover", "A rule needs a test and a clear message", "Follow one booking field from a policy decision to the words a student sees."],
+  ["memo", "A route and a traffic rule do different jobs", "The same limit can apply on several journeys.", "Route note", "Turn at the next corner.", "Traffic rule", "The speed limit applies whichever route you take."],
+  ["sheet", "Classify a rule by the job it does", "A definition, a limit and a trigger answer different questions.", "Type/Question/Example", "Fact/What is it?/Time interval", "Constraint/What fits?/Capacity", "Trigger/What happens?/*Request approval"],
+  ["ticket", "Deriving a status differs from computing a number", "A formula needs units and a rounding rule.", "Rule book", "Two more types", "Inference and computation", "Inference/Infer a missed arrival", "Calculation/Usage hours divided by open hours", "Display/Percent to one decimal place"],
+  ["edit", "Give each policy one place to change", "A shared definition helps every channel give the same answer.", "Repeat a limit in every screen.", "Refer to the same rule and setting.", "Check every published answer."],
+  ["form", "Identify the field before setting its limits", "A shared field name lets both developers find the rule.", "1", "Data dictionary · Booking", "Field/reservation.purpose", "Type/VARCHAR(255)", "Allowed/10 to 255 characters after trimming", "Message/SM-26"],
+  ["form", "Storage size tells only part of the story", "A text column alone cannot enforce a meaningful purpose.", "2", "Data dictionary · Booking", "Field/reservation.purpose", "Type/VARCHAR(255)", "Allowed/10 to 255 characters after trimming", "Message/SM-26"],
+  ["form", "Remove outer spaces before counting characters", "Spaces alone leave no purpose to accept.", "3", "Data dictionary · Booking", "Field/reservation.purpose", "Type/VARCHAR(255)", "Allowed/10 to 255 characters after trimming", "Message/SM-26"],
+  ["form", "Connect the failed check to its message", "A message ID points to the wording the team agreed on.", "4", "Data dictionary · Booking", "Field/reservation.purpose", "Type/VARCHAR(255)", "Allowed/10 to 255 characters after trimming", "Message/SM-26"],
+  ["wire", "Tell the student exactly what to change", "SM-26 gives the field name and the allowed length.", "Reservation details", "Purpose", "Spaces only", "Next", "Purpose is required and must be 10 to 255 characters."],
+  ["sheet", "Find data objects in the words of a use case", "Some nouns describe a detail of another object.", "Noun/Model/Reason", "Reservation/Entity/Has a lifecycle", "Time slot/*Attribute/Describes booking", "Staff/Role/Kind of user"],
+  ["checklist", "Check a rule where it can still fail", "A final data check can catch two requests racing.", "Overlap review", "*Show early feedback in the browser", "*Apply the rule on the server", "Protect the stored bookings", "Test simultaneous requests"],
+  ["guess", "Which line makes the target measurable?", "You want to prevent double bookings. What should a test count?", "Happy users", "Clicks on Submit", "Confirmed bookings for the same slot"],
+  ["form", "C counts saved bookings", "Clicks measure demand while saved records reveal duplicates.", "0", "Test target · Not a measured result", "Ambition/Prevent double booking", "Scale/Confirmed count for 50 parallel requests", "Goal/1 confirmed and 49 conflicts", "Fail/At least 2 confirmed for one slot"],
+  ["chat", "Agree on a shared rule book before adding IDs", "A single editor can prevent duplicate numbers.", "C4/This field needs a warning.", "C3/Which rule failed?", "C2/I will check the existing list.", "C5/Link the new test too."],
+  ["interview", "Why check overlap again when saving?", "Two requests can both see the slot as free.", "A final constraint prevents both from saving it.", "The browser already checked."],
+  ["practice", "Connect one rule to its field and test", "Draft the rule in both languages.", "Write the exact message for one failure.", "Give a quality goal a test location."],
+  ["recap", "A rule is useful when others can check it", "Classify the rule and name it.", "Describe valid data precisely.", "Give each failure clear words.", "Measure the outcome that matters."],
+];

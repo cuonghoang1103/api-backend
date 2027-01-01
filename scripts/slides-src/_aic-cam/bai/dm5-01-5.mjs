@@ -1,0 +1,21 @@
+export const title = "Hat-switching rules & separation of duties: the author never self-approves";
+export const pages = [
+  ["cover", "A change of role needs a change of question", "Practise reviewing your own work honestly and leave a record of what you checked."],
+  ["memo", "A cashier needs a separate check", "Separating duties makes mistakes easier to notice.", "Till record", "I counted the cash and signed my own audit.", "Reviewer", "Who checked the count independently?"],
+  ["edit", "A smaller change is easier to challenge", "A short checklist keeps attention on likely mistakes.", "Read every change in one long sitting.", "Read one small change and record each missed check.", "Pause before the next review."],
+  ["clock", "Leave time between writing and checking", "Riskier work deserves a fresh look the next day.", "Small card/Switch tasks/At least one hour", "API contract/Leave it/Overnight", "Next session/Read again/New questions"],
+  ["sheet", "Match each draft to different review roles", "Each reviewer brings a question the author may miss.", "Work/Author/Review roles", "Plan/C1/C2 and C5", "Requirements/C2/C3 and C5", "Server/C3/*C4 and C5", "Screen/C4/C2 and C5", "Tests/C5/C1 and C2"],
+  ["form", "Keep the author visible in the review record", "The role identifies the work while the name identifies the person.", "1", "Solo review · One student", "Author/C3 · Server change", "Reviewer/C5 · Same student", "Finding/Missing permission test", "Decision/Request changes"],
+  ["form", "Return as C5 after the break", "The record shows a new role and the same student.", "2", "Solo review · One student", "Author/C3 · Server change", "Reviewer/C5 · Same student", "Finding/Missing permission test", "Decision/Request changes"],
+  ["form", "Describe the missing check before deciding", "A specific finding gives the author something to repair.", "3", "Solo review · One student", "Author/C3 · Server change", "Reviewer/C5 · Same student", "Finding/Missing permission test", "Decision/Request changes"],
+  ["form", "An open finding sends the draft back", "Asking for a change keeps missing evidence visible.", "4", "Solo review · One student", "Author/C3 · Server change", "Reviewer/C5 · Same student", "Finding/Missing permission test", "Decision/Request changes"],
+  ["checklist", "A tick needs evidence beside it", "One open item can hold a change for repair.", "Part of the ten checks", "*Rule matches the draft", "*Clean setup works", "Permission test attached", "Failure response checked"],
+  ["memo", "Ask AI to find gaps in your draft", "A list of questions leaves the thinking with you.", "Prompt excerpt", "Find unclear words and missing failure cases. Do not rewrite my draft.", "C5", "Verify every suggestion against the rule."],
+  ["ticket", "Record what you did with the AI feedback", "A useful log explains what you verified and changed.", "AI log", "Practice entry", "Question about access", "AI suggestion/Check the other student case", "My check/Compare with the actor list", "My action/Write the missing test myself"],
+  ["guess", "Does a role switch count as independent approval?", "One student wrote as C3 and checked as C5. What can they claim?", "Two people approved", "AI approved it", "One person performed a self-review"],
+  ["chat", "C reports exactly who did the work", "Two role labels still describe one real author.", "Teacher/Who reviewed the work?", "Student/I checked it myself as C5.", "Teacher/Was that independent approval?", "Student/No. That needs another person."],
+  ["timeline", "A real team can rotate reviewers", "A teammate can check the work independently.", "Peer review in a team", "Author/Open change", "Peer/Check evidence", "Author/Repair issues", "Peer/Verify again"],
+  ["interview", "How do you keep solo reviews honest?", "I record my name, both roles and the break.", "I show a finding, my fix and any AI help.", "Five accounts prove five reviewers."],
+  ["practice", "Run a review on your earlier card", "Leave the contract overnight.", "Use the checklist and ask AI for questions.", "Verify gaps and make your own edits."],
+  ["recap", "A useful review can change the work", "Pause before switching roles.", "Use a different review question.", "Record evidence and AI help.", "Keep your identity clear."],
+];

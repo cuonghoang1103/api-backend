@@ -1,0 +1,22 @@
+export const title = "What a real BA does: turning vague wishes into unambiguous specs";
+export const pages = [
+  ["cover", "A good question can save a rewrite", "Take one vague request about cancelling a booking and turn it into a check your teammate can run."],
+  ["chat", "A tailor asks for a measure before cutting", "A question can turn a feeling into a check.", "Customer/I want a comfortable jacket.", "Tailor/What will you do in it?", "Customer/I need to raise my arms.", "Tailor/Let us try that movement."],
+  ["sheet", "Each document answers a different question", "C2 makes the expected behavior clear before the team builds it.", "Question/Record/Reader", "Who acts?/Actor list/Developer", "What limit?/Business rule/Tester", "Which step?/*Use case/Designer", "How to check?/Criteria/Tester"],
+  ["memo", "A late test leaves little room for questions", "Shared rules help separate teams test the same journey.", "HealthCare.gov", "Can a visitor finish the whole application across systems?", "BA review", "Check the handoff between teams."],
+  ["edit", "Replace a vague word with a question", "An exact boundary needs an answer from the customer.", "Allow early cancellation.", "Does exactly two hours before the start count?", "Record who confirms the rule."],
+  ["form", "Start the use case with a person and a goal", "Ownership narrows the meaning of student.", "1", "Use case · Cancel a booking", "Actor/Booking owner", "Before/Booking is confirmed", "Action/Request cancellation"],
+  ["form", "Check the booking before showing the action", "A confirmed booking gives this example a clear starting point.", "2", "Use case · Cancel a booking", "Actor/Booking owner", "Before/Booking is confirmed", "Action/Request cancellation"],
+  ["form", "Write the action in the owner’s words", "A request can still fail a later rule check.", "3", "Use case · Cancel a booking", "Actor/Booking owner", "Before/Booking is confirmed", "Action/Request cancellation"],
+  ["timeline", "The exact cutoff deserves its own test", "BR-07 includes the instant exactly two hours before the start.", "Free cancellation window", "Earlier/Inside", "Two hours left/Included", "Later/Outside"],
+  ["wire", "A screen sketch gives the warning a home", "The team can review the message before building the screen.", "Cancel booking", "Reason", "Schedule change", "Cancel booking", "Too close to the start"],
+  ["ticket", "Give the tester an outcome they can see", "A clear result makes a pass or failure easy to explain.", "Acceptance check", "Example", "Cancel a confirmed booking", "Given/Three hours remain", "When/The owner cancels", "Then/The status becomes CANCELLED"],
+  ["checklist", "A short draft still needs failure cases", "A missing branch can hide a real permission problem.", "C2 review of one booking request", "*Owner identified", "*Normal path recorded", "Check a completed booking", "Try another student"],
+  ["ticket", "C2 owns features and shared terms", "The screen and the shared list must name the same roles.", "S25 · Excerpt", "C2 review", "Approval Queue", "Shared list/Lecturer and Lab Manager", "Screen note/Which requests can each approve?", "Next check/Compare with the access table"],
+  ["guess", "Can a student cancel someone else’s booking?", "The screen hides the button. Which check is still needed?", "Check the owner on the server", "Ask whether the student signed in", "Hide the link too"],
+  ["sheet", "A checks the person against this booking", "A login identifies the caller but cannot prove ownership.", "Caller/Signed in/Owner check", "Owner/Yes/*Matches", "Other student/Yes/*Fails", "Guest/No/Denied"],
+  ["chat", "A shared rule needs a shared name", "One name helps the team find every use of the rule.", "BA/Which rule sets the cutoff?", "Developer/I used BR-07.", "Tester/My test says early.", "BA/Add the rule ID there too."],
+  ["interview", "What if the cancellation limit is unclear?", "I would mark my proposed limit as open.", "I would ask about the exact cutoff and save the reply.", "I would pick a number myself."],
+  ["practice", "Audit one LabFlow requirement as C2", "Pick one card and circle its actor.", "Compare the spelling with the actor list.", "Add one case that should fail."],
+  ["recap", "A clear request survives a change of hands", "Name the actor and the goal.", "Ask about the exact limit.", "Sketch both success and failure.", "Give the tester a visible result."],
+];

@@ -143,6 +143,10 @@ const thang = async (u: number, r: Request) => k.thang.optional().parse(r.query.
 router.get('/phien-ban', api(async (u, r) => tong.lich(u, await thang(u, r))));
 router.get('/phien-ban/:ngay', api((u, r) => tong.phienBan(u, k.ngay.parse(r.params.ngay))));
 router.get('/so-sanh', api(u => giaoDich(u, tong.soSanh)));
+router.get('/so-sanh/:ma', api((u, r) => {
+  const chiSo = z.enum(tong.CAC_CHI_SO).parse(r.params.ma);
+  return giaoDich(u, (tx, p, ngay) => tong.chiTietSoSanh(tx, p, ngay, chiSo));
+}));
 router.get('/goc', api(u => giaoDich(u, goc)));
 router.get('/ngoai-ngu', api(async u => {
   await hoatDong(u, (tx, p, _, now) => dongBo(tx, p, now));
@@ -176,9 +180,14 @@ router.post('/nhac/nhan', api((userId, r) => giaoDich(userId, async (tx, p, _, n
   return { nhan };
 })));
 router.post('/nhac/hoan', api((userId, r) => giaoDich(userId, async (tx, _, __, now) => {
-  const { phut } = z.object({ phut: k.id.max(1440) }).strict().parse(r.body);
+  const { phut, id } = z.object({ phut: k.id.max(1440), id: k.id.optional() }).strict().parse(r.body);
   const snoozedUntil = new Date(+now + phut * 60000);
-  await tx.growthProfile.update({ where: { userId }, data: { snoozedUntil } });
+  if (id !== undefined) {
+    await tx.dashboardTask.update({ where: { id, userId, archivedAt: null, done: false },
+      data: { remindAt: snoozedUntil, remindedAt: null }, select: { id: true } });
+  } else {
+    await tx.growthProfile.update({ where: { userId }, data: { snoozedUntil } });
+  }
   return { snoozedUntil };
 })));
 

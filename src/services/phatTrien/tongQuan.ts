@@ -5,12 +5,12 @@ import { homNayGop } from '../hocTap/viecCaNhan.js';
 import { apnsSanSang } from '../push/apns.js';
 import { cauHoi } from './cauHoi.js';
 import { goiY } from './goiY.js';
-import { dongBo } from './hoc.js';
+import { docSuKien, dongBo } from './hoc.js';
 import { CAC_CHANG } from './luat.js';
 import { cacBan, chup } from './nhanVat.js';
 import { viecTon } from './viecCu.js';
 import { cachNgay, dauNgay, doiNgay, haiKy, ngayDiaPhuong } from './ngay.js';
-import { khoaHoSo, suKien, type Tx } from './soDiem.js';
+import { khoaHoSo, type Tx } from './soDiem.js';
 import { kemViec, locHomNay, sinhViecLap, viec } from './viec.js';
 
 export async function hoSo(tx: Tx, p: GrowthProfile) {
@@ -64,7 +64,7 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
     const deXuat = goiY([...ds, ...ganHan], d.energy, now, p.timezone).map(x => ({ viec: viec(x.viec), lyDo: x.lyDo }));
     return { ngay, phienBan: ngay.replaceAll('-', '.'), hoSo: await hoSo(tx, p), muc: goc.muc, nhanVat, cacChang: CAC_CHANG, viecCu,
       vong: { xong: ds.filter(t => t.done).length, tong: ds.length }, viecTiep: deXuat[0] ?? null, goiY: deXuat,
-      viec: ds.map(viec), daLam: sk.map(suKien), ngayNay: ngayNay(ngay, d), lanDau, vangMat,
+      viec: ds.map(viec), daLam: await docSuKien(tx, sk), ngayNay: ngayNay(ngay, d), lanDau, vangMat,
       loiNhan: { ma: nhanVat.trangThai === 'VUA_VE' ? 'CHAO_LAI' : deXuat.length ? 'BAT_DAU' : 'NGHI_NGOI', bien: { vangMat } } };
   }, { timeout: 15000 });
   const [sapHan, no] = await Promise.all([
@@ -98,18 +98,36 @@ export async function phienBan(userId: number, ngay: string) {
     prisma.growthDay.findUnique({ where: { userId_localDate } }),
     prisma.growthEvent.findMany({ where: { ...userId_localDate, revokedAt: null }, orderBy: { id: 'asc' } }),
   ]);
-  const nhom = (...loai: string[]) => ds.filter(x => loai.includes(x.sourceType)).map(suKien);
+  const suKien = await docSuKien(prisma, ds);
+  const nhom = (...loai: string[]) => suKien.filter(x => loai.includes(x.loai));
   return { ngay, phienBan: ngay.replaceAll('-', '.'), moi: nhom('TASK', 'MILESTONE'), totHon: nhom('LANGUAGE', 'LESSON', 'STUDY'),
     daSua: nhom('NOTE'), ghiLai: { ...ngayNay(ngay, d), tapTrung: nhom('FOCUS') } };
+}
+
+export const CAC_CHI_SO = ['DISCIPLINE', 'SCHOOL', 'LANGUAGE', 'WORK', 'HEALTH', 'MONEY'] as const;
+function locKy(userId: number, tu: string, den: string) {
+  return { userId, revokedAt: null, localDate: { gte: tu, lte: den },
+    sourceType: { in: ['TASK', 'LESSON', 'LANGUAGE', 'STUDY'] } };
+}
+
+export async function chiTietSoSanh(tx: Tx, p: GrowthProfile, ngay: string, ma: typeof CAC_CHI_SO[number]) {
+  const ky = haiKy(ngay);
+  async function doc({ tu, den }: typeof ky.nay) {
+    const ds = await tx.growthEvent.findMany({
+      where: { ...locKy(p.userId, tu, den), category: ma === 'DISCIPLINE' ? undefined : ma },
+      orderBy: [{ localDate: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }], take: 100,
+    });
+    return docSuKien(tx, ds);
+  }
+  return { nay: await doc(ky.nay), truoc: await doc(ky.truoc) };
 }
 
 export async function soSanh(tx: Tx, p: GrowthProfile, ngay: string, now: Date) {
   const { userId } = p;
   const ky = haiKy(ngay);
-  const ds = await tx.growthEvent.findMany({ where: { userId, revokedAt: null,
-    localDate: { gte: ky.truoc.tu, lte: ngay }, sourceType: { in: ['TASK', 'LESSON', 'LANGUAGE', 'STUDY'] } },
+  const ds = await tx.growthEvent.findMany({ where: locKy(userId, ky.truoc.tu, ky.nay.den),
     select: { localDate: true, category: true } });
-  const chiSo = ['DISCIPLINE', 'SCHOOL', 'LANGUAGE', 'WORK', 'HEALTH', 'MONEY'].map(ma => {
+  const chiSo = CAC_CHI_SO.map(ma => {
     const dem = ds.filter(x => ma === 'DISCIPLINE' || ma === x.category);
     const nay = dem.filter(x => x.localDate >= ky.nay.tu).length;
     return { ma, nay, truoc: dem.length - nay };

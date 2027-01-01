@@ -4324,7 +4324,7 @@ model DashboardTask {
   language        String?          @db.VarChar(2)
   skill           String?          @db.VarChar(12)
   linkUrl         String?          @map("link_url") @db.VarChar(300)
-  linkLabel       String?          @map("link_label") @db.VarChar(120)
+  linkLabel       String?          @map("link_label") @db.VarChar(600)
   activityKey     String?          @map("activity_key") @db.VarChar(120)
   estimateMinutes Int?             @map("estimate_minutes")
   postponedCount  Int              @default(0) @map("postponed_count")

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cauHoi } from './cauHoi.js';
+import { catTieuDe, idChuDe, tenBuoi, tenIelts, tenNhatKy, tenTuDong } from './tenSuKien.js';
 import { goiY } from './goiY.js';
 import * as k from './kiemTra.js';
 import { CAC_CHANG, vocDang, trangThai, diemCong, doVat, khoaViec, muc, tienDo, xpKhoiDiem } from './luat.js';
@@ -106,4 +107,47 @@ test('nhập vai, thư có đúng một điều kiện mở', () => {
   for (const input of [{}, { afterDays: 29 }, { openOn: '2027-02-30' }, { openLevel: 0 }, { openLevel: 2, afterDays: 30 }])
     assert.ok(!k.thu.safeParse({ body: 'Thư', ...input }).success);
   for (const afterDays of [30, 90, 365]) assert.ok(k.thu.safeParse({ body: 'Thư', afterDays }).success);
+});
+
+test('tiêu đề sự kiện giữ hai ngôn ngữ và không cắt đôi ký tự Unicode', () => {
+  const dai = '😀'.repeat(400);
+  assert.equal(catTieuDe(dai), '😀'.repeat(300));
+  assert.equal(catTieuDe(dai + '|||Việt'), '😀'.repeat(293) + '|||Việt');
+  assert.equal(catTieuDe('Text|||' + dai), 'Text|||' + '😀'.repeat(293));
+  assert.equal(tenTuDong('Bài học'), 'Bài học|||Bài học');
+  assert.equal(tenTuDong('Raw ||| Thô'), 'Raw ||| Thô');
+  assert.ok(k.viec.safeParse({ title: 'x', linkLabel: 'x'.repeat(600) }).success);
+  assert.ok(!k.viec.safeParse({ title: 'x', linkLabel: 'x'.repeat(601) }).success);
+});
+
+test('tên buổi theo kỹ năng và chủ đề, mã lạ không lọt ra nhật ký', () => {
+  assert.equal(idChuDe('vocab:34'), 34);
+  assert.equal(idChuDe('vocab:34:1'), null);
+  assert.equal(idChuDe('vocab:99999999999'), null);
+  assert.deepEqual(tenBuoi({ nn: 'ja', lessonKey: 'vocab:34', chuDe: 'Food|||Đồ ăn' }),
+    { skill: 'VOCAB', title: 'Japanese vocabulary: Food|||Từ vựng tiếng Nhật: Đồ ăn' });
+  assert.equal(tenBuoi({ nn: 'ja', lessonKey: 'vocab:34' }).title, 'Japanese vocabulary|||Từ vựng tiếng Nhật');
+  assert.equal(tenBuoi({ nn: 'zh', chuDe: 'Mua vé tàu' }).title, 'Chinese practice: Mua vé tàu|||Luyện tiếng Trung: Mua vé tàu');
+  assert.equal(tenBuoi({ nn: 'zh', lessonKey: 'xyz:4', chuDe: 'unknown_key' }).title, 'Chinese practice|||Luyện tiếng Trung');
+  for (const [kind, skill, vi] of [['listenings', 'LISTEN', 'Nghe'], ['readings', 'READ', 'Đọc'],
+    ['speakings', 'SPEAK', 'Nói'], ['writings', 'WRITE', 'Viết'], ['vocab', 'VOCAB', 'Từ vựng']]) {
+    const b = tenIelts('stage1', kind, 'unknown-324');
+    assert.equal(b.skill, skill);
+    assert.equal(b.title.split('|||')[1], vi + ' tiếng Anh');
+    assert.ok(!b.title.includes('unknown'));
+  }
+});
+
+test('sách, bài, câu và nhật ký cũ có tên đọc được', () => {
+  for (const [stage, muc, vi] of [
+    ['nen-tang', 'ngay-01', 'Nền tảng tiếng Anh: ngày 1'], ['nentang1', 'a0d1-nghe-hieu', 'Nền tảng tiếng Anh: ngày 1'],
+    ['sach2', 't2d14-doc', 'IELTS tập 2: ngày 14'], ['giaotiep1', 'gtd7-nghe', 'Giao tiếp tiếng Anh: ngày 7'],
+    ['dekirucau1', 'cn25-kiem', 'Luyện câu tiếng Nhật: câu 25'], ['ch1', 'b1-chao', 'Tiếng Trung: bài 1'],
+    ['jp1', 'b0-chao-hoi', 'Tiếng Nhật: bài 0'], ['khong-biet', 'muc-12', 'Luyện tiếng Anh'],
+  ]) assert.equal(tenIelts(stage, 'bai', muc).title.split('|||')[1], vi);
+  const cu = { language: 'en', skill: null, taskId: null, title: 'nen-tang · ngay-01', sourceKey: 'lang:ielts:3:2027-01-01' };
+  assert.equal(tenNhatKy(cu), 'English foundations: day 1|||Nền tảng tiếng Anh: ngày 1');
+  assert.equal(tenNhatKy({ ...cu, language: 'ja', title: 'Tiếng Nhật · vocab:34', sourceKey: 'lang:vocab:34:2027-01-01' }),
+    'Japanese vocabulary|||Từ vựng tiếng Nhật');
+  assert.equal(tenNhatKy({ ...cu, sourceKey: 'manual:3' }), cu.title);
 });

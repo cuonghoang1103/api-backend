@@ -31,6 +31,7 @@ export type DuLieu = {
   "GET /phien-ban": NgayTrongThang[]
   "GET /phien-ban/:ngay": PhienBan
   "GET /so-sanh": SoSanh
+  "GET /so-sanh/:ma": ChiTietSoSanh
   "GET /goc": Goc
   "GET /nhan-vat/:ngay": NhanVat
   "GET /thu": PhongBi[]
@@ -141,6 +142,7 @@ type PhienBan = {
   ghiLai: NgayNay & { tapTrung: SuKien[] }
 }
 type Ky = { tu: Ngay, den: Ngay }
+type ChiTietSoSanh = { nay: SuKien[], truoc: SuKien[] }
 type SoSanh = {
   nay: Ky, truoc: Ky, cachTinh: string,
   chiSo: { ma: 'DISCIPLINE' | Exclude<Loai, 'CUSTOM'>, nay: number, truoc: number }[],
@@ -151,7 +153,7 @@ type NgoaiNgu = ThongKe & {
   language: Tieng, kyNang: (ThongKe & { skill: KyNang })[], mucTieu: MucTieu[], ganDay: SuKien[]
 }
 type LienKet = {
-  linkLabel: string, linkUrl: string, activityKey: string | null, language?: Tieng, skill?: 'VOCAB'
+  linkLabel: string, linkUrl: string, activityKey: string | null, khoa?: string, language?: Tieng, skill?: 'VOCAB'
 }
 type Vi = Id & {
   userId: number, name: string, type: string, icon: string | null, color: string | null,
@@ -176,10 +178,14 @@ type Tien = {
 
 ## Dùng trên giao diện
 
+- `GET /goi-y-lien-ket?q=` trả tối đa 12 bài đã xuất bản, ưu tiên khoá đang học. Từng từ phải xuất hiện trong tên bài hoặc tên khoá, bỏ qua “bài”, “học”, “khoá”, “khóa”. Với bài học, `linkLabel` là tên bài và `khoa` là tên khoá. Khi tạo hoặc sửa việc, gửi lại `linkLabel` nguyên vẹn (tối đa 600 ký tự).
+- API giữ chuỗi thô `English|||Tiếng Việt` trong tên bài, tên khoá và tiêu đề sự kiện. Giao diện chọn nửa theo ngôn ngữ khi hiển thị. Sự kiện tự đặt tên dùng cùng định dạng. Với tiêu đề dài quá 300 ký tự, máy chủ rút gọn từng nửa để vẫn còn cả hai. Chữ do người dùng nhập có thể chỉ có một ngôn ngữ.
+- `GET /so-sanh/:ma` nhận `ma` từ `SoSanh.chiSo` gồm `DISCIPLINE`, `SCHOOL`, `LANGUAGE`, `WORK`, `HEALTH` hoặc `MONEY`. Hai mảng `nay` và `truoc` cùng kỳ 30 ngày với `GET /so-sanh`. Mỗi mảng trả tối đa 100 sự kiện mới nhất trước, nên dùng số tổng từ `chiSo` để hiển thị bộ đếm.
 - `GET /hom-nay?tz=Asia/Ho_Chi_Minh` dùng múi giờ khi khởi tạo. Sau đó chỉ đổi qua `PUT /ho-so` khi người dùng xác nhận. Gửi một phần `HoSo` trừ `pushCoThe`, có thể kèm `room: Phong`. Đọc bố trí qua `GET /goc`. Năm thân đều chọn được. Dùng trực tiếp `nhanVat.cao` và `nhanVat.chang` để dựng 3D. `cacChang` là mốc đầu từng chặng. `dangLam` là mã loại việc để chọn đồ cầm tay, ưu tiên việc đang tập trung rồi đến việc vừa hoàn thành trong hai giờ.
 - `mo.phanTram` tính trên tất cả cột mốc thuộc mục tiêu DREAM chưa bỏ. `GET /so-sanh` sắp phiên bản từ cũ tới mới, bỏ các mốc trùng và mốc trước ngày đầu. Ngày vắng giữ diện mạo và phòng từ lần gần nhất, bỏ trạng thái làm việc. Trước bản đầu hoặc sau hôm nay, `GET /nhan-vat/:ngay` trả 404.
 - `POST /thu` gửi `body` dài 1–10000 ký tự và đúng một trong ba trường `afterDays` (30, 90, 365), `openOn` (ngày tương ứng) hoặc `openLevel` (mức cao hơn mức cao nhất từng đạt). Chỉ `POST /thu/:id/mo` có nội dung. Gọi lại để đọc thư đã mở. Chưa đến hạn trả 409, sai chủ trả 404. `thuToiHan` chỉ đếm thư đến hạn chưa mở.
 - `viecCu.ds` tối đa ba việc. `viecTiep` có thể thuộc việc cũ có hạn gần. `POST /viec-cu` nhận `{ id, chon, ngay? }`. HOM_NAY và DE_SAU trả `Viec`, tăng số lần dời một lần. DE_SAU mặc định ngày mai. CAT trả `KetQuaCat`. `POST /viec-cu/cat-het` nhận `{ truocNgay }`, chỉ cất việc cũ trước ngày đó. Số đếm tính theo việc cha. Có thể gửi `{ maHoanTac }` đến `POST /viec-cu/hoan-tac` một lần trong 24 giờ nếu đã cất ít nhất một việc.
 - `/viec/:id/xong` nhận `{ xong: boolean }`. `/tap-trung` nhận `{ hanhDong: 'bat-dau' | 'dung', phut?: number }`, `/chia-nho` nhận `{ title }`. Khi gắn liên kết từ `/goi-y-lien-ket?q=`, gửi cả `activityKey` để tránh cộng điểm trùng. Cột mốc dùng `done` khi ghi, trả `doneAt` khi đọc.
 - `PUT /ngay/:ngay` nhận một phần của `{ energy, answer, learned, closed: boolean }`. `GET /sap-toi?ngay=14` nhận số ngày từ 1 đến 365. `GET /phien-ban` và `GET /tien` nhận `?thang=YYYY-MM`, mặc định tháng địa phương hiện tại. Chỉ gọi `/tien` khi cần hiển thị tiền.
-- `POST /ngoai-ngu/buoi` gửi `{ language, skill, title, minutes, clientId }`. Giữ nguyên `clientId` khi thử lại. `POST /nhac/nhan` nhận `{ id }`, chỉ hiện khi `nhan` là true. `POST /nhac/hoan` nhận `{ phut }`.
+- `POST /ngoai-ngu/buoi` gửi `{ language, skill, title, minutes, clientId }`. Giữ nguyên `clientId` khi thử lại. `POST /nhac/nhan` nhận `{ id }`, chỉ hiện khi `nhan` là true.
+- `POST /nhac/hoan` nhận `{ phut: number, id?: number }` với 1–1440 phút. Bỏ `id` để hoãn toàn bộ. Có `id` thì chỉ đặt `remindAt` của việc đó bằng `snoozedUntil` trong phản hồi và xoá dấu đã nhắc. Giữ nguyên thời gian hoãn chung. Việc đã xong, đã cất hoặc không thuộc người dùng trả 404.

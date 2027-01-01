@@ -70,6 +70,11 @@ import G12_2 from './fa-12-2.mjs';
 import G12_3 from './fa-12-3.mjs';
 import G12_4 from './fa-12-4.mjs';
 import G12_5 from './fa-12-5.mjs';
+import G13_1 from './fa-13-1.mjs';
+import G13_2 from './fa-13-2.mjs';
+import G13_3 from './fa-13-3.mjs';
+import G13_4 from './fa-13-4.mjs';
+import G14_1 from './fa-14-1.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -143,4 +148,9 @@ export const GIANG = {
   'fa-12-3-tep-va-dia-chi': G12_3,
   'fa-12-4-lo-loi': G12_4,
   'fa-12-5-lab': G12_5,
+  'fa-13-1-do-cho-dung': G13_1,
+  'fa-13-2-nut-that': G13_2,
+  'fa-13-3-tu-choi-tu-te': G13_3,
+  'fa-13-4-lab': G13_4,
+  'fa-14-1-phong-van': G14_1,
 };

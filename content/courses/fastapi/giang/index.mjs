@@ -65,6 +65,11 @@ import G11_1 from './fa-11-1.mjs';
 import G11_2 from './fa-11-2.mjs';
 import G11_3 from './fa-11-3.mjs';
 import G11_4 from './fa-11-4.mjs';
+import G12_1 from './fa-12-1.mjs';
+import G12_2 from './fa-12-2.mjs';
+import G12_3 from './fa-12-3.mjs';
+import G12_4 from './fa-12-4.mjs';
+import G12_5 from './fa-12-5.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -133,4 +138,9 @@ export const GIANG = {
   'fa-11-2-stream-va-luu': G11_2,
   'fa-11-3-test-toan-dien': G11_3,
   'fa-11-4-deploy-tong-ket': G11_4,
+  'fa-12-1-thua-truong': G12_1,
+  'fa-12-2-tiem-sql': G12_2,
+  'fa-12-3-tep-va-dia-chi': G12_3,
+  'fa-12-4-lo-loi': G12_4,
+  'fa-12-5-lab': G12_5,
 };

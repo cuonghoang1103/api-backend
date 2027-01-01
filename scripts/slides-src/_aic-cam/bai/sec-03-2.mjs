@@ -1,0 +1,23 @@
+export const title = "Roles and permissions that hold";
+export const pages = [
+  ["cover", "Lab-B301 disappeared without a delete button", "LabFlow hides a room management button from students. The server still needs to decide whether that operation is allowed."],
+  ["screen", "An can see only two student actions", "The menu offers no way to delete a room.", "LabFlow · Student menu", "First action", "View my bookings", "Second action", "Book a room", "Signed in as An"],
+  ["response", "Why did room 1 disappear?", "The service says An deleted room 1.", "Original response · room deletion", "200 {\"deletedRoomId\":1,\"by\":\"an\"}", "deletedRoomId", "The screen and the service disagree."],
+  ["editor", "Find the missing check before DELETE", "The handler deletes the row as soon as the route matches.", "Original handler · room 1", "if (req.method === 'DELETE' && req.path === '/api/admin/rooms/1') {\n    db.prepare('DELETE FROM rooms WHERE id = ?').run(1);", "DELETE FROM rooms", "The condition checks only method and path."],
+  ["patch", "Give this route a named permission", "Deleting room 1 requires room:delete.", "Room service · route registration", "registerRoute('DELETE', '/api/admin/rooms/1', { permission: 'room:delete' }, (ctx) => {\n  db.prepare('DELETE FROM rooms WHERE id = ?').run(1);", "room:delete", "The router can now check this operation by name."],
+  ["patch", "Does An have that permission?", "The student permission set leaves out room:delete.", "Role lookup · permission check", "const perms = ROLE_PERMISSIONS[user.role] || new Set();\n  if (!perms.has(entry.policy.permission)) {\n    return { status: 403, body: { error: 'FORBIDDEN' } };\n  }", "perms.has", "A missing permission returns 403."],
+  ["delta", "Run the room deletion check again", "The service now refuses An’s room deletion request.", "200 {\"deletedRoomId\":1,\"by\":\"an\"}", "403 {\"error\":\"FORBIDDEN\"}", "200", "403"],
+  ["matrix", "The same assistant has two outcomes", "Minh can approve booking 101 but cannot delete room 1.", "ta_minh", "Approve booking 101", "ta_minh", "Delete room 1"],
+  ["gate", "Distinguish missing identity from missing rights", "A missing session gets 401. Missing permission gets 403.", "Session", "Verified?", "Check permission", "Return 401"],
+  ["quiz", "A new route has no policy. What now?", "The caller has signed in and the action has no declared rule.", "What happens when nobody has reviewed the action yet?", "Allow administrators", "Trust the menu", "Deny by default"],
+  ["answer", "Deny a route with no policy", "An administrator also needs an explicit rule.", "C", "Deny by default", "A", "Allow administrators"],
+  ["terminal", "Which route needs a policy?", "The server log identifies the missing audit rule.", "Internal log · two refused calls", "[INTERNAL] POLICY_MISSING GET /api/admin/audit-logs (actor=an)\n[INTERNAL] POLICY_MISSING GET /api/admin/audit-logs (actor=admin_huy)", "POLICY_MISSING", "The caller only receives a refusal."],
+  ["timeline", "An old token can outlive a role", "An old session stops working after a downgrade.", "cu_admin", "Account store", "Role changes to student", "Version increases to 2"],
+  ["delta", "Is the old session still valid?", "The previous session now gets a 401 error for room 10.", "{\"status\":200,\"body\":{\"warning\":\"DELETED_WITH_STALE_TOKEN\",\"roomId\":10,\"actorId\":1}}", "{\"status\":401,\"body\":{\"error\":\"SESSION_REVOKED\"}}", "200", "SESSION_REVOKED"],
+  ["records", "Check the department as well", "Only the lecturer in SE can approve this SE room.", "Lab-SE-301 · department check", "Lecturer|Department|Response", "thay_nam|AI|403", "co_lan|SE|200"],
+  ["compare", "Trust only verified identity fields", "The account record decides the role used for approval.", "Role from header", "Student approval", "Verified role", "403 for An"],
+  ["fork", "Stop the call before business code", "Check permissions before changing the room table.", "Permission check", "Where does it run?", "Express middleware", "Spring method guard"],
+  ["evidence", "Role and permission checks", "Six checks cover identity, action rights, missing policies, revoked sessions and departments.", "node --test chay/sec-3-2-vai-tro/04-test-hoi-quy-rbac.mjs", 6, "Local regression tests"],
+  ["interview", "Is an admin check enough for approval?", "The action and its scope both matter.", "I check the approval permission and the department of the requested room.", "A hidden button settles access."],
+  ["check", "Review one new action", "A new action needs a declared policy and a denial test.", "Local review", "Name its permission", "Check the default decision", "Test a revoked session"],
+];

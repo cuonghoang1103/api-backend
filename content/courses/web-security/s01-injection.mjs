@@ -58,7 +58,7 @@ db.exec(&#96;
   );
   INSERT INTO users (email, password_hash, role) VALUES
     ('admin@labflow.local', 'hash_admin_9f8e7d', 'admin'),
-    ('cuong@labflow.local', 'hash_student_1a2b', 'student');
+    ('khanh@labflow.local', 'hash_student_1a2b', 'student');
   INSERT INTO rooms (code, title) VALUES
     ('B301', 'Network Security Lab'),
     ('B302', 'Database Systems Lab'),
@@ -127,11 +127,11 @@ db.close();</code></pre>
 
 === 4. UNION-based SQLi dumping users table ===
 [SQL /rooms]  SELECT id, code, title FROM rooms WHERE title LIKE '%' UNION SELECT id, email, password_hash FROM users --%'
-{"status":200,"body":[{"id":1,"code":"B301","title":"Network Security Lab"},{"id":1,"code":"admin@labflow.local","title":"hash_admin_9f8e7d"},{"id":2,"code":"B302","title":"Database Systems Lab"},{"id":2,"code":"cuong@labflow.local","title":"hash_student_1a2b"},{"id":3,"code":"C105","title":"Seminar Room"}]}
+{"status":200,"body":[{"id":1,"code":"B301","title":"Network Security Lab"},{"id":1,"code":"admin@labflow.local","title":"hash_admin_9f8e7d"},{"id":2,"code":"B302","title":"Database Systems Lab"},{"id":2,"code":"khanh@labflow.local","title":"hash_student_1a2b"},{"id":3,"code":"C105","title":"Seminar Room"}]}
 
 === 5. Numeric SQLi with ZERO single quotes ===
 [SQL /user]   SELECT id, email, role FROM users WHERE id = 1 OR 1=1
-{"status":200,"body":[{"id":1,"email":"admin@labflow.local","role":"admin"},{"id":2,"email":"cuong@labflow.local","role":"student"}]}</div>
+{"status":200,"body":[{"id":1,"email":"admin@labflow.local","role":"admin"},{"id":2,"email":"khanh@labflow.local","role":"student"}]}</div>
 
 <p>Read every printed <code>[SQL ...]</code> line carefully — that is the exact text the database received:</p>
 <ul>
@@ -207,7 +207,7 @@ db.exec(&#96;
   );
   INSERT INTO users (email, password_hash, role) VALUES
     ('admin@labflow.local', 'hash_admin_9f8e7d', 'admin'),
-    ('cuong@labflow.local', 'hash_student_1a2b', 'student');
+    ('khanh@labflow.local', 'hash_student_1a2b', 'student');
   INSERT INTO rooms (code, title) VALUES
     ('B301', 'Network Security Lab'),
     ('B302', 'Database Systems Lab'),
@@ -245,7 +245,7 @@ function getUserProfile(idParam) {
 }
 
 console.log('=== 1. Valid student login still works ===');
-console.log(JSON.stringify(postLogin('cuong@labflow.local', 'hash_student_1a2b')));
+console.log(JSON.stringify(postLogin('khanh@labflow.local', 'hash_student_1a2b')));
 
 console.log('&#92;n=== 2. Same auth bypass payload is now blocked ===');
 console.log(JSON.stringify(postLogin("admin@labflow.local' --", 'anything')));
@@ -263,7 +263,7 @@ console.log(JSON.stringify(getUserProfile('1 OR 1=1')));
 db.close();</code></pre>
 
 <div class="out">=== 1. Valid student login still works ===
-{"status":200,"body":{"ok":true,"user":{"id":2,"email":"cuong@labflow.local","role":"student"}}}
+{"status":200,"body":{"ok":true,"user":{"id":2,"email":"khanh@labflow.local","role":"student"}}}
 
 === 2. Same auth bypass payload is now blocked ===
 {"status":401,"body":{"ok":false,"error":"Invalid credentials"}}
@@ -826,7 +826,7 @@ db.exec(&#96;
   );
   INSERT INTO users (email, password_hash, role) VALUES
     ('admin@labflow.local', 'hash_admin_9f8e7d', 'admin'),
-    ('cuong@labflow.local', 'hash_student_1a2b', 'student');
+    ('khanh@labflow.local', 'hash_student_1a2b', 'student');
   INSERT INTO rooms (code, title) VALUES
     ('B301', 'Network Security Lab'),
     ('B302', 'Database Systems Lab'),
@@ -895,11 +895,11 @@ db.close();</code></pre>
 
 === 4. UNION-based SQLi dumping users table ===
 [SQL /rooms]  SELECT id, code, title FROM rooms WHERE title LIKE '%' UNION SELECT id, email, password_hash FROM users --%'
-{"status":200,"body":[{"id":1,"code":"B301","title":"Network Security Lab"},{"id":1,"code":"admin@labflow.local","title":"hash_admin_9f8e7d"},{"id":2,"code":"B302","title":"Database Systems Lab"},{"id":2,"code":"cuong@labflow.local","title":"hash_student_1a2b"},{"id":3,"code":"C105","title":"Seminar Room"}]}
+{"status":200,"body":[{"id":1,"code":"B301","title":"Network Security Lab"},{"id":1,"code":"admin@labflow.local","title":"hash_admin_9f8e7d"},{"id":2,"code":"B302","title":"Database Systems Lab"},{"id":2,"code":"khanh@labflow.local","title":"hash_student_1a2b"},{"id":3,"code":"C105","title":"Seminar Room"}]}
 
 === 5. Numeric SQLi with ZERO single quotes ===
 [SQL /user]   SELECT id, email, role FROM users WHERE id = 1 OR 1=1
-{"status":200,"body":[{"id":1,"email":"admin@labflow.local","role":"admin"},{"id":2,"email":"cuong@labflow.local","role":"student"}]}</div>
+{"status":200,"body":[{"id":1,"email":"admin@labflow.local","role":"admin"},{"id":2,"email":"khanh@labflow.local","role":"student"}]}</div>
 
 <p>Hãy đọc kỹ từng dòng <code>[SQL ...]</code> in ra — đó chính là câu lệnh thật mà cơ sở dữ liệu đã nhận và chạy:</p>
 <ul>
@@ -975,7 +975,7 @@ db.exec(&#96;
   );
   INSERT INTO users (email, password_hash, role) VALUES
     ('admin@labflow.local', 'hash_admin_9f8e7d', 'admin'),
-    ('cuong@labflow.local', 'hash_student_1a2b', 'student');
+    ('khanh@labflow.local', 'hash_student_1a2b', 'student');
   INSERT INTO rooms (code, title) VALUES
     ('B301', 'Network Security Lab'),
     ('B302', 'Database Systems Lab'),
@@ -1013,7 +1013,7 @@ function getUserProfile(idParam) {
 }
 
 console.log('=== 1. Valid student login still works ===');
-console.log(JSON.stringify(postLogin('cuong@labflow.local', 'hash_student_1a2b')));
+console.log(JSON.stringify(postLogin('khanh@labflow.local', 'hash_student_1a2b')));
 
 console.log('&#92;n=== 2. Same auth bypass payload is now blocked ===');
 console.log(JSON.stringify(postLogin("admin@labflow.local' --", 'anything')));
@@ -1031,7 +1031,7 @@ console.log(JSON.stringify(getUserProfile('1 OR 1=1')));
 db.close();</code></pre>
 
 <div class="out">=== 1. Valid student login still works ===
-{"status":200,"body":{"ok":true,"user":{"id":2,"email":"cuong@labflow.local","role":"student"}}}
+{"status":200,"body":{"ok":true,"user":{"id":2,"email":"khanh@labflow.local","role":"student"}}}
 
 === 2. Same auth bypass payload is now blocked ===
 {"status":401,"body":{"ok":false,"error":"Invalid credentials"}}
@@ -1598,7 +1598,7 @@ const usersCollection = [
   },
   {
     _id: 'u2',
-    email: 'cuong@labflow.local',
+    email: 'khanh@labflow.local',
     passwordHash: 'demo_argon2:StudentPass#2026',
     role: 'student',
     resetToken: 'rt_11m8p',
@@ -1807,7 +1807,7 @@ const usersCollection = [
   },
   {
     _id: 'u2',
-    email: 'cuong@labflow.local',
+    email: 'khanh@labflow.local',
     passwordHash: 'demo_argon2:StudentPass#2026',
     role: 'student',
     resetTokenHash: hashToken('rt_11m8p'),
@@ -1893,7 +1893,7 @@ function postVerifyResetTokenSafe(rawJsonBody) {
 console.log('=== 1. Valid student login still works ===');
 console.log(
   JSON.stringify(
-    postLoginSafe('{"email":"cuong@labflow.local","password":"StudentPass#2026"}')
+    postLoginSafe('{"email":"khanh@labflow.local","password":"StudentPass#2026"}')
   )
 );
 
@@ -1919,7 +1919,7 @@ console.log(
 );</code></pre>
 
 <div class="out">=== 1. Valid student login still works ===
-{"status":200,"body":{"ok":true,"user":{"email":"cuong@labflow.local","role":"student"}}}
+{"status":200,"body":{"ok":true,"user":{"email":"khanh@labflow.local","role":"student"}}}
 
 === 2. Same $ne operator payload is rejected with 400 ===
 {"status":400,"body":{"ok":false,"error":"INVALID_FIELD:password"}}
@@ -1965,7 +1965,7 @@ db.exec(&#96;
   );
   INSERT INTO users (id, email, role, reset_token) VALUES
     (1, 'admin@labflow.local', 'admin', 'rt_78qz'),
-    (2, 'cuong@labflow.local', 'student', 'rt_11ab');
+    (2, 'khanh@labflow.local', 'student', 'rt_11ab');
   INSERT INTO bookings (id, room_code, status, user_id) VALUES
     (101, 'B301', 'approved', 1),
     (102, 'B302', 'pending', 2);
@@ -2257,7 +2257,7 @@ import assert from 'node:assert/strict';
 
 const USERS = [
   { email: 'admin@labflow.local', passwordHash: 'demo_argon2:AdminPass#2026', role: 'admin' },
-  { email: 'cuong@labflow.local', passwordHash: 'demo_argon2:StudentPass#2026', role: 'student' },
+  { email: 'khanh@labflow.local', passwordHash: 'demo_argon2:StudentPass#2026', role: 'student' },
 ];
 
 const ALLOWED_BOOKING_STATUS = new Set(['pending', 'approved', 'cancelled']);
@@ -2298,8 +2298,8 @@ function buildSafeBookingFilter(currentUserId, input) {
 
 test('allows valid string login and blocks wrong password', () =&gt; {
   assert.deepEqual(
-    loginSafe({ email: 'cuong@labflow.local', password: 'StudentPass#2026' }),
-    { email: 'cuong@labflow.local', role: 'student' }
+    loginSafe({ email: 'khanh@labflow.local', password: 'StudentPass#2026' }),
+    { email: 'khanh@labflow.local', role: 'student' }
   );
   assert.equal(
     loginSafe({ email: 'admin@labflow.local', password: 'wrong' }),
@@ -2524,7 +2524,7 @@ const usersCollection = [
   },
   {
     _id: 'u2',
-    email: 'cuong@labflow.local',
+    email: 'khanh@labflow.local',
     passwordHash: 'demo_argon2:StudentPass#2026',
     role: 'student',
     resetToken: 'rt_11m8p',
@@ -2733,7 +2733,7 @@ const usersCollection = [
   },
   {
     _id: 'u2',
-    email: 'cuong@labflow.local',
+    email: 'khanh@labflow.local',
     passwordHash: 'demo_argon2:StudentPass#2026',
     role: 'student',
     resetTokenHash: hashToken('rt_11m8p'),
@@ -2819,7 +2819,7 @@ function postVerifyResetTokenSafe(rawJsonBody) {
 console.log('=== 1. Valid student login still works ===');
 console.log(
   JSON.stringify(
-    postLoginSafe('{"email":"cuong@labflow.local","password":"StudentPass#2026"}')
+    postLoginSafe('{"email":"khanh@labflow.local","password":"StudentPass#2026"}')
   )
 );
 
@@ -2845,7 +2845,7 @@ console.log(
 );</code></pre>
 
 <div class="out">=== 1. Valid student login still works ===
-{"status":200,"body":{"ok":true,"user":{"email":"cuong@labflow.local","role":"student"}}}
+{"status":200,"body":{"ok":true,"user":{"email":"khanh@labflow.local","role":"student"}}}
 
 === 2. Same $ne operator payload is rejected with 400 ===
 {"status":400,"body":{"ok":false,"error":"INVALID_FIELD:password"}}
@@ -2891,7 +2891,7 @@ db.exec(&#96;
   );
   INSERT INTO users (id, email, role, reset_token) VALUES
     (1, 'admin@labflow.local', 'admin', 'rt_78qz'),
-    (2, 'cuong@labflow.local', 'student', 'rt_11ab');
+    (2, 'khanh@labflow.local', 'student', 'rt_11ab');
   INSERT INTO bookings (id, room_code, status, user_id) VALUES
     (101, 'B301', 'approved', 1),
     (102, 'B302', 'pending', 2);
@@ -3183,7 +3183,7 @@ import assert from 'node:assert/strict';
 
 const USERS = [
   { email: 'admin@labflow.local', passwordHash: 'demo_argon2:AdminPass#2026', role: 'admin' },
-  { email: 'cuong@labflow.local', passwordHash: 'demo_argon2:StudentPass#2026', role: 'student' },
+  { email: 'khanh@labflow.local', passwordHash: 'demo_argon2:StudentPass#2026', role: 'student' },
 ];
 
 const ALLOWED_BOOKING_STATUS = new Set(['pending', 'approved', 'cancelled']);
@@ -3224,8 +3224,8 @@ function buildSafeBookingFilter(currentUserId, input) {
 
 test('allows valid string login and blocks wrong password', () =&gt; {
   assert.deepEqual(
-    loginSafe({ email: 'cuong@labflow.local', password: 'StudentPass#2026' }),
-    { email: 'cuong@labflow.local', role: 'student' }
+    loginSafe({ email: 'khanh@labflow.local', password: 'StudentPass#2026' }),
+    { email: 'khanh@labflow.local', role: 'student' }
   );
   assert.equal(
     loginSafe({ email: 'admin@labflow.local', password: 'wrong' }),

@@ -1,0 +1,21 @@
+export const title = "Fixing them properly";
+export const pages = [
+  ["cover", "A patch passed one check and missed another", "Your assignment starts with a confirmed observation. Design a change that survives a second review."],
+  ["worksheet", "Describe the invariant before editing code", "Write a rule that should hold across related operations.", "Patch plan", "Observed behavior|Link your evidence", "Required behavior|Write the invariant", "Scope|List affected actions"],
+  ["trail", "Follow the affected value in both directions", "Find every caller that relies on the same decision.", "User action", "Server entry", "Shared operation", "Stored effect"],
+  ["records", "Separate symptoms from causes", "A visible symptom can have several contributing decisions.", "Change analysis", "Question|Look for|Record", "What changed?|Observed output|Evidence", "Why?|Decision point|Cause", "Where else?|Related callers|Scope"],
+  ["quiz", "What should you do after one green test?", "The first result covers only one route through the feature.", "Choose the next check for the patch.", "Close the finding", "Remove the old test", "Review related operations"],
+  ["verdict", "C tests the reach of the change", "A closes the issue before related operations are checked.", "C · Related operations", "Repeat the invariant on each caller.", "A · Close immediately", "A single passing case covers one path."],
+  ["editor", "Read the input to the coverage model", "The example examines a supplied table of routes.", "Coverage excerpt", "function auditSiblingCoverage(table) {\n  const gaps = [];\n  for (const r of table) {", "table", "Check how the rows were collected."],
+  ["response", "What does an empty list establish?", "The function can only report gaps in the supplied rows.", "Coverage return", "return gaps;\n}", "gaps", "Check the inventory before trusting the result."],
+  ["delta", "Compare the coverage summaries", "The teaching model reports fewer gaps after consolidation.", "Total sibling gaps: 4", "Total sibling gaps: 0", "4", "0"],
+  ["terminal", "Find a second source for the route list", "A source search helps you compare the inventory with the project.", "Illustrative source search", "//    grep -rnE \"router\\.(get|post|patch|delete)\" src/", "router", "Inspect the matches manually."],
+  ["patch", "Inspect the route metadata", "The model enumerates the methods attached to each route.", "Express excerpt", "if (layer.route) {\n      const names = layer.route.stack.map((s) => s.handle.name);\n      for (const method of Object.keys(layer.route.methods)) {", "layer.route.methods", "Compare the method with the inventory."],
+  ["tree", "Document the two implementation levels", "Describe how a shared rule reaches individual callers.", "Change review", "Shared behavior", "Rule and rationale", "Individual caller", "Integration evidence", "Design", "Verification"],
+  ["ledger", "Plan the sequence of changes", "Small changes make review and rollback easier.", "Patch sequence", "First|Protect the confirmed impact", "Next|Check related operations", "Then|Verify the integrated build"],
+  ["worksheet", "Write the review note for the patch", "A reviewer should be able to connect the change to the finding.", "Change record", "Reason|Reference the observation", "Implementation|Describe your own change", "Verification|Link the retest output"],
+  ["gate", "Did the normal workflow survive?", "A passing denial test needs a valid counterpart.", "Revised build", "Valid case works?", "Review related behavior", "Investigate the break"],
+  ["editor", "Read the model’s scope before quoting it", "The heading explicitly labels the report as illustrative.", "Coverage report", "=== SIBLING-ROUTE & SHARED-GUARD COVERAGE MODEL (ILLUSTRATIVE) ===", "ILLUSTRATIVE", "Label simulated and observed evidence separately."],
+  ["review", "Review your implementation with a teammate", "Keep the checks independent of the framework.", "Code review", "Express or Spring|Trace the call chain", "Test state|Reset the fixtures", "Evidence|Verify the changed outcome"],
+  ["records", "Prepare your patch for the next review", "Bring a small change with evidence from your own application.", "Review packet", "Section|Provide", "Behavior|Explain the intended rule", "Evidence|Attach a repeatable check", "Open work|List unverified cases"],
+];

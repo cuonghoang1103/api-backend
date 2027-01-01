@@ -1544,7 +1544,7 @@ gitleaks exit code: 1
   File:        .env
   Line:        1
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
-  Author:      Cuong Dev
+  Author:      Khanh Dev
   Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:aws-access-token:1
@@ -1555,7 +1555,7 @@ gitleaks exit code: 1
   File:        .env
   Line:        2
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
-  Author:      Cuong Dev
+  Author:      Khanh Dev
   Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:github-pat:2
@@ -1566,7 +1566,7 @@ gitleaks exit code: 1
   File:        .env
   Line:        3
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
-  Author:      Cuong Dev
+  Author:      Khanh Dev
   Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:generic-api-key:3
@@ -2213,7 +2213,7 @@ gitleaks exit code: 1
   File:        .env
   Line:        1
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
-  Author:      Cuong Dev
+  Author:      Khanh Dev
   Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:aws-access-token:1
@@ -2224,7 +2224,7 @@ gitleaks exit code: 1
   File:        .env
   Line:        2
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
-  Author:      Cuong Dev
+  Author:      Khanh Dev
   Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:github-pat:2
@@ -2235,7 +2235,7 @@ gitleaks exit code: 1
   File:        .env
   Line:        3
   Commit:      7e91af0c0ae49eac70cac03775821b93de162d1b
-  Author:      Cuong Dev
+  Author:      Khanh Dev
   Email:       khanh@labflow.local
   Date:        2026-11-30T02:00:00Z
   Fingerprint: 7e91af0c0ae49eac70cac03775821b93de162d1b:.env:generic-api-key:3
@@ -4427,7 +4427,7 @@ export function projectPublicDto(record, allowedFields) {
   Built bundle findings: 0 (PASS)
 
 === PHASE C: STRICT PUBLIC DTO PROJECTION ===
-  Serialized DTO sent to Client Component: {"id":"usr_1042","displayName":"Minh Cuong"}</div>
+  Serialized DTO sent to Client Component: {"id":"usr_1042","displayName":"Minh Khanh"}</div>
 
 <p>Look at that very first finding in Phase A: <code>NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> is normally allowed, yet someone accidentally pasted <code>sk_live_...</code> (the SECRET key!) into the publishable variable slot — and rule <code>FE-001</code> caught it immediately before build!</p>
 
@@ -5074,7 +5074,7 @@ export function projectPublicDto(record, allowedFields) {
   Built bundle findings: 0 (PASS)
 
 === PHASE C: STRICT PUBLIC DTO PROJECTION ===
-  Serialized DTO sent to Client Component: {"id":"usr_1042","displayName":"Minh Cuong"}</div>
+  Serialized DTO sent to Client Component: {"id":"usr_1042","displayName":"Minh Khanh"}</div>
 
 <p>Để ý phát hiện đầu tiên ở Pha A: dù <code>NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> vốn được phép xuất hiện ở frontend, ai đó đã lỡ tay dán nhầm <code>sk_live_...</code> (khoá BÍ MẬT!) vào biến này — và luật <code>FE-001</code> đã bắt sống ngay trước khi build!</p>
 

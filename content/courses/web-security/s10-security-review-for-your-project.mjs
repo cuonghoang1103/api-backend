@@ -7102,7 +7102,7 @@ try {
 
 <p><strong>How OAuth pre-account hijacking happens in 3 steps (and why clearing the old password fixes it):</strong></p>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">Step 1 · Attacker pre-registers</span><span class="lz-t">Unverified local account created</span><span class="lz-d">Before the victim ever signs up, the attacker registers <code>victim@fpt.edu.vn</code> with <code>AttackerPass!99</code>. The account stays <code>email_verified = 0</code>.</span></div>
+<div class="lz-step"><span class="lz-k">Step 1 · Attacker pre-registers</span><span class="lz-t">Unverified local account created</span><span class="lz-d">Before the victim ever signs up, the attacker registers <code>victim@demo.local</code> with <code>AttackerPass!99</code>. The account stays <code>email_verified = 0</code>.</span></div>
 <div class="lz-step"><span class="lz-k">Step 2 · Victim clicks Google</span><span class="lz-t">Buggy merge flips verified flag only</span><span class="lz-d">The victim clicks "Sign in with Google" (<code>email_verified: true</code>). A buggy backend merges by email and sets <code>email_verified = 1</code> without wiping the pre-set password.</span></div>
 <div class="lz-step"><span class="lz-k">Step 3 · Both sides get in</span><span class="lz-t">Attacker still logs in &rarr; Fix wipes password</span><span class="lz-d">Victim enters via Google while the attacker logs into the same account with <code>AttackerPass!99</code>. <strong>Fix:</strong> set <code>password_hash = NULL</code> and bump <code>role_version</code> on unverified OAuth merge.</span></div>
 </div>
@@ -7197,7 +7197,7 @@ function sendJson(res, status, data, extraHeaders = {}) {
 
 <span class="tok-comment">// Seed user An (verified)</span>
 db.prepare('INSERT INTO users (id, email, password_hash, email_verified, role_version) VALUES (?, ?, ?, 1, 1)')
-  .run('u-an', 'an@fpt.edu.vn', hashPassword('OldPass!2026#'));
+  .run('u-an', 'an@demo.local', hashPassword('OldPass!2026#'));
 
 const server = http.createServer(async (req, res) =&gt; {
   const url = new URL(req.url, &#96;http://127.0.0.1:&#36;{PORT}&#96;);
@@ -7273,7 +7273,7 @@ try {
   const loginRes = await fetch(&#96;&#36;{base}/auth/login&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'an@fpt.edu.vn', password: 'OldPass!2026#' }),
+    body: JSON.stringify({ email: 'an@demo.local', password: 'OldPass!2026#' }),
   });
   const cookieHeader = loginRes.headers.get('set-cookie');
   const { token: oldToken } = await loginRes.json();
@@ -7300,17 +7300,17 @@ try {
   await fetch(&#96;&#36;{base}/auth/register&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id: 'u-victim', email: 'victim@fpt.edu.vn', password: 'AttackerPassword!99' }),
+    body: JSON.stringify({ id: 'u-victim', email: 'victim@demo.local', password: 'AttackerPassword!99' }),
   });
   const oauthRes = await fetch(&#96;&#36;{base}/auth/oauth/google&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'victim@fpt.edu.vn' }),
+    body: JSON.stringify({ email: 'victim@demo.local' }),
   }).then((r) =&gt; r.json());
   const attackerLogin = await fetch(&#96;&#36;{base}/auth/login&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'victim@fpt.edu.vn', password: 'AttackerPassword!99' }),
+    body: JSON.stringify({ email: 'victim@demo.local', password: 'AttackerPassword!99' }),
   });
   console.log('[D1] Victim Google OAuth merge:', JSON.stringify(oauthRes));
   console.log('[D2] Attacker pre-set password login:', attackerLogin.status, await attackerLogin.text());
@@ -7322,10 +7322,10 @@ try {
 <p>Run <code>node chay/sec-10-4-phong-van/03-auth-session-interview-lab.mjs</code>:</p>
 <div class="out">[A] Salted scrypt hashes differ: true | verify h1: true
 [B] Hardened Set-Cookie: sid=&lt;redacted&gt;; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600
-[C1] Before password change /api/me: 200 {"id":"u-an","email":"an@fpt.edu.vn","roleVersion":1}
+[C1] Before password change /api/me: 200 {"id":"u-an","email":"an@demo.local","roleVersion":1}
 [C2] Password changed, newRoleVersion: 2
 [C3] Old JWT after password change: 401 {"error":"SESSION_REVOKED"}
-[C4] Fresh JWT after password change: 200 {"id":"u-an","email":"an@fpt.edu.vn","roleVersion":2}
+[C4] Fresh JWT after password change: 200 {"id":"u-an","email":"an@demo.local","roleVersion":2}
 [D1] Victim Google OAuth merge: {"merged":true,"clearedUnverifiedPassword":true}
 [D2] Attacker pre-set password login: 401 {"error":"PASSWORD_LOGIN_DISABLED"}</div>
 
@@ -7414,8 +7414,8 @@ function escapeHtml(s) {
   return String(s).replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;').replaceAll('"', '&amp;quot;').replaceAll("'", '&amp;#39;');
 }
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?, 1, ?, 1)').run('u-an', 'an@fpt.edu.vn', hashPassword('AnPass!2026'), 'student');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, 0, ?, 1)').run('u-pre', 'pre@fpt.edu.vn', hashPassword('EvilPass!99'), 'student');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, 1, ?, 1)').run('u-an', 'an@demo.local', hashPassword('AnPass!2026'), 'student');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, 0, ?, 1)').run('u-pre', 'pre@demo.local', hashPassword('EvilPass!99'), 'student');
 
 const server = http.createServer(async (req, res) =&gt; {
   const url = new URL(req.url, &#96;http://127.0.0.1:&#36;{PORT}&#96;);
@@ -7529,12 +7529,12 @@ test('INT-07: OAuth merge onto unverified account wipes pre-registered attacker 
   await fetch(&#96;&#36;{base}/auth/oauth-merge&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'pre@fpt.edu.vn' }),
+    body: JSON.stringify({ email: 'pre@demo.local' }),
   });
   const login = await fetch(&#96;&#36;{base}/auth/login&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'pre@fpt.edu.vn', password: 'EvilPass!99' }),
+    body: JSON.stringify({ email: 'pre@demo.local', password: 'EvilPass!99' }),
   });
   assert.equal(login.status, 401);
 });</code></pre>
@@ -8228,7 +8228,7 @@ try {
 
 <p><strong>Ví dụ 3 bước về pre-account hijacking (chiếm tài khoản trước khi gộp OAuth):</strong></p>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">Bước 1 · Kẻ xấu đăng ký trước</span><span class="lz-t">Tạo tài khoản chưa xác thực</span><span class="lz-d">Trước khi nạn nhân tạo tài khoản, kẻ xấu đăng ký trước bằng email nạn nhân (<code>victim@fpt.edu.vn</code>) với mật khẩu <code>AttackerPass!99</code>; trạng thái là <code>email_verified = 0</code>.</span></div>
+<div class="lz-step"><span class="lz-k">Bước 1 · Kẻ xấu đăng ký trước</span><span class="lz-t">Tạo tài khoản chưa xác thực</span><span class="lz-d">Trước khi nạn nhân tạo tài khoản, kẻ xấu đăng ký trước bằng email nạn nhân (<code>victim@demo.local</code>) với mật khẩu <code>AttackerPass!99</code>; trạng thái là <code>email_verified = 0</code>.</span></div>
 <div class="lz-step"><span class="lz-k">Bước 2 · Nạn nhân bấm Google</span><span class="lz-t">Gộp lỗi chỉ bật cờ xác thực</span><span class="lz-d">Nạn nhân bấm "Đăng nhập bằng Google" (<code>email_verified: true</code>). Backend viết lỗi tự gộp theo email và đổi <code>email_verified = 1</code> mà quên xoá mật khẩu cũ.</span></div>
 <div class="lz-step"><span class="lz-k">Bước 3 · Hai bên cùng vào được</span><span class="lz-t">Kẻ xấu vẫn đăng nhập &rarr; Vá bằng xoá mật khẩu</span><span class="lz-d">Nạn nhân vào bằng Google còn kẻ xấu vẫn đăng nhập cùng tài khoản đó bằng <code>AttackerPass!99</code>. <strong>Cách vá:</strong> đặt <code>password_hash = NULL</code> và tăng <code>role_version</code> khi gộp OAuth vào tài khoản chưa xác thực.</span></div>
 </div>
@@ -8323,7 +8323,7 @@ function sendJson(res, status, data, extraHeaders = {}) {
 
 <span class="tok-comment">// Khởi tạo tài khoản An (đã xác thực email)</span>
 db.prepare('INSERT INTO users (id, email, password_hash, email_verified, role_version) VALUES (?, ?, ?, 1, 1)')
-  .run('u-an', 'an@fpt.edu.vn', hashPassword('OldPass!2026#'));
+  .run('u-an', 'an@demo.local', hashPassword('OldPass!2026#'));
 
 const server = http.createServer(async (req, res) =&gt; {
   const url = new URL(req.url, &#96;http://127.0.0.1:&#36;{PORT}&#96;);
@@ -8399,7 +8399,7 @@ try {
   const loginRes = await fetch(&#96;&#36;{base}/auth/login&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'an@fpt.edu.vn', password: 'OldPass!2026#' }),
+    body: JSON.stringify({ email: 'an@demo.local', password: 'OldPass!2026#' }),
   });
   const cookieHeader = loginRes.headers.get('set-cookie');
   const { token: oldToken } = await loginRes.json();
@@ -8426,17 +8426,17 @@ try {
   await fetch(&#96;&#36;{base}/auth/register&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id: 'u-victim', email: 'victim@fpt.edu.vn', password: 'AttackerPassword!99' }),
+    body: JSON.stringify({ id: 'u-victim', email: 'victim@demo.local', password: 'AttackerPassword!99' }),
   });
   const oauthRes = await fetch(&#96;&#36;{base}/auth/oauth/google&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'victim@fpt.edu.vn' }),
+    body: JSON.stringify({ email: 'victim@demo.local' }),
   }).then((r) =&gt; r.json());
   const attackerLogin = await fetch(&#96;&#36;{base}/auth/login&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'victim@fpt.edu.vn', password: 'AttackerPassword!99' }),
+    body: JSON.stringify({ email: 'victim@demo.local', password: 'AttackerPassword!99' }),
   });
   console.log('[D1] Victim Google OAuth merge:', JSON.stringify(oauthRes));
   console.log('[D2] Attacker pre-set password login:', attackerLogin.status, await attackerLogin.text());
@@ -8448,10 +8448,10 @@ try {
 <p>Chạy <code>node chay/sec-10-4-phong-van/03-auth-session-interview-lab.mjs</code>:</p>
 <div class="out">[A] Salted scrypt hashes differ: true | verify h1: true
 [B] Hardened Set-Cookie: sid=&lt;redacted&gt;; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600
-[C1] Before password change /api/me: 200 {"id":"u-an","email":"an@fpt.edu.vn","roleVersion":1}
+[C1] Before password change /api/me: 200 {"id":"u-an","email":"an@demo.local","roleVersion":1}
 [C2] Password changed, newRoleVersion: 2
 [C3] Old JWT after password change: 401 {"error":"SESSION_REVOKED"}
-[C4] Fresh JWT after password change: 200 {"id":"u-an","email":"an@fpt.edu.vn","roleVersion":2}
+[C4] Fresh JWT after password change: 200 {"id":"u-an","email":"an@demo.local","roleVersion":2}
 [D1] Victim Google OAuth merge: {"merged":true,"clearedUnverifiedPassword":true}
 [D2] Attacker pre-set password login: 401 {"error":"PASSWORD_LOGIN_DISABLED"}</div>
 
@@ -8540,8 +8540,8 @@ function escapeHtml(s) {
   return String(s).replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;').replaceAll('"', '&amp;quot;').replaceAll("'", '&amp;#39;');
 }
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?, 1, ?, 1)').run('u-an', 'an@fpt.edu.vn', hashPassword('AnPass!2026'), 'student');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, 0, ?, 1)').run('u-pre', 'pre@fpt.edu.vn', hashPassword('EvilPass!99'), 'student');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, 1, ?, 1)').run('u-an', 'an@demo.local', hashPassword('AnPass!2026'), 'student');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, 0, ?, 1)').run('u-pre', 'pre@demo.local', hashPassword('EvilPass!99'), 'student');
 
 const server = http.createServer(async (req, res) =&gt; {
   const url = new URL(req.url, &#96;http://127.0.0.1:&#36;{PORT}&#96;);
@@ -8655,12 +8655,12 @@ test('INT-07: OAuth merge onto unverified account wipes pre-registered attacker 
   await fetch(&#96;&#36;{base}/auth/oauth-merge&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'pre@fpt.edu.vn' }),
+    body: JSON.stringify({ email: 'pre@demo.local' }),
   });
   const login = await fetch(&#96;&#36;{base}/auth/login&#96;, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'pre@fpt.edu.vn', password: 'EvilPass!99' }),
+    body: JSON.stringify({ email: 'pre@demo.local', password: 'EvilPass!99' }),
   });
   assert.equal(login.status, 401);
 });</code></pre>
@@ -9036,8 +9036,8 @@ Active True Positives (must fix): 3
 Expired Waivers (re-opened as blocking): 1
   [EXPIRED]  ZAP | 10038-csp-missing @ http://127.0.0.1:18581/preview:1 (expired 2026-03-01)
 Valid Documented False Positives (suppressed): 2
-  [FP-OK]    CodeQL | js/sql-injection (owner=cuong.nguyen, until=2027-06-01)
-  [FP-OK]    Semgrep | javascript.express.security.audit.xss.direct-response-write (owner=cuong.nguyen, until=2027-06-01)
+  [FP-OK]    CodeQL | js/sql-injection (owner=khanh.nguyen, until=2027-06-01)
+  [FP-OK]    Semgrep | javascript.express.security.audit.xss.direct-response-write (owner=khanh.nguyen, until=2027-06-01)
 Scanner Blind Spots (False Negatives found via 10.3 manual review): 5
   [FN-MANUAL] REV-01: POST /api/orders trusts client unitPrice &amp; negative qty (A06:2025)
   [FN-MANUAL] REV-02: GET /api/orders/:id missing owner_id filter -&gt; IDOR (A01:2025)
@@ -9554,8 +9554,8 @@ Active True Positives (must fix): 3
 Expired Waivers (re-opened as blocking): 1
   [EXPIRED]  ZAP | 10038-csp-missing @ http://127.0.0.1:18581/preview:1 (expired 2026-03-01)
 Valid Documented False Positives (suppressed): 2
-  [FP-OK]    CodeQL | js/sql-injection (owner=cuong.nguyen, until=2027-06-01)
-  [FP-OK]    Semgrep | javascript.express.security.audit.xss.direct-response-write (owner=cuong.nguyen, until=2027-06-01)
+  [FP-OK]    CodeQL | js/sql-injection (owner=khanh.nguyen, until=2027-06-01)
+  [FP-OK]    Semgrep | javascript.express.security.audit.xss.direct-response-write (owner=khanh.nguyen, until=2027-06-01)
 Scanner Blind Spots (False Negatives found via 10.3 manual review): 5
   [FN-MANUAL] REV-01: POST /api/orders trusts client unitPrice &amp; negative qty (A06:2025)
   [FN-MANUAL] REV-02: GET /api/orders/:id missing owner_id filter -&gt; IDOR (A01:2025)

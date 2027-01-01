@@ -132,8 +132,30 @@ test('SEC 4–7 đủ bài lý thuyết, có lời giải liền câu hỏi và 
   assert.ok(reviews >= batch.length / 2, 'Ít nhất nửa số bài có thẻ PR');
 });
 
-test('SEC 4–7 giữ nguyên chữ trong SVG và không ngắt giữa tên trong mã', async () => {
-  for (const file of batch) {
+const finalBatch = decks.filter(file => /^sec-(08|09|10|11)-/.test(file));
+
+test('SEC 8–11 đủ 16 bài, có lời giải ngay sau câu hỏi và đa dạng cách kết bài', async () => {
+  const expected = ['08', '09', '10', '11'].flatMap(ch => [1, 2, 3, 4].map(part => 'sec-' + ch + '-' + part + '.mjs'));
+  assert.deepEqual([...finalBatch].sort(), expected);
+  let differentEndings = 0;
+  for (const file of finalBatch) {
+    const { slides } = await import('./slides-src/' + file);
+    const quiz = slides.findIndex(s => s.kind === 'quiz');
+    assert.ok(quiz > 0 && ['patch', 'response', 'verdict'].includes(slides[quiz + 1]?.kind), file);
+    if (slides.at(-1).kind !== 'interview') differentEndings++;
+    const { default: html } = await import(new URL('giang/' + file, course));
+    for (const source of [html, ...slides.map(s => s.body)]) {
+      assert.doesNotMatch(source, /cuong(?:@|\.nguyen)/i, file);
+      if (file.startsWith('sec-11-')) {
+        assert.doesNotMatch(source, /\bF(?:0[1-9]|10)\b|\[ROOT-FIXED\]|\[VULN\]/, file);
+      }
+    }
+  }
+  assert.ok(differentEndings >= finalBatch.length / 2);
+});
+
+test('SEC 4–11 giữ nguyên chữ trong SVG và không ngắt giữa tên trong mã', async () => {
+  for (const file of [...batch, ...finalBatch]) {
     const { slides } = await import('./slides-src/' + file);
     const { pages } = await import('./slides-src/_aic-cam/bai/' + file);
     for (const [i, { kind, body }] of slides.entries()) {

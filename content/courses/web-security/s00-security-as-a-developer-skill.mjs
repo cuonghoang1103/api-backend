@@ -414,7 +414,7 @@ Optional&lt;User&gt; findByUsername(@Param("username") String username);</code><
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-  <li>Create a local folder (for example <code>web-sec-0</code>), save Demo 1 as <code>01-idor-nhin-len.mjs</code>, and run <code>node 01-idor-nhin-len.mjs</code>. Add a third booking <code>103</code> owned by <code>cuong</code> to the <code>bookings</code> <code>Map</code>, update the loop inside <code>runScenario</code> to <code>for (const id of ['101', '102', '103'])</code>, and re-run to verify that <code>an</code> gets <code>200</code> on booking <code>103</code> before the fix and <code>403 FORBIDDEN_NOT_OWNER</code> after the fix.</li>
+  <li>Create a local folder (for example <code>web-sec-0</code>), save Demo 1 as <code>01-idor-nhin-len.mjs</code>, and run <code>node 01-idor-nhin-len.mjs</code>. Add a third booking <code>103</code> owned by <code>khanh</code> to the <code>bookings</code> <code>Map</code>, update the loop inside <code>runScenario</code> to <code>for (const id of ['101', '102', '103'])</code>, and re-run to verify that <code>an</code> gets <code>200</code> on booking <code>103</code> before the fix and <code>403 FORBIDDEN_NOT_OWNER</code> after the fix.</li>
   <li>Save Demo 2 as <code>02-sqli-xem-truoc.mjs</code> and run <code>node 02-sqli-xem-truoc.mjs</code>. Change <code>payloadUser</code> to <code>' OR '1'='1' --</code> and run again: confirm that <code>loginUnsafe</code> still leaks an account while <code>loginSafe</code> returns <code>null</code>.</li>
   <li>Save Demo 3 as <code>03-regression-test.mjs</code> and run <code>node --test --test-reporter=spec 03-regression-test.mjs</code>. Temporarily comment out the <code>if (booking.ownerId !== userId)</code> block, re-run the test to see it turn <strong>red</strong> (proving the test truly catches the regression), then restore the check and verify all 3 tests pass.</li>
   <li>Pick your course-long project topic from the table above and write down three bullet points: (a) what user roles exist, (b) what the single most sensitive record or secret is, and (c) what would happen if an unauthorized user read or modified it.</li>
@@ -895,7 +895,7 @@ Optional&lt;User&gt; findByUsername(@Param("username") String username);</code><
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-  <li>Tạo một thư mục cục bộ (ví dụ <code>web-sec-0</code>), lưu Demo 1 thành tệp <code>01-idor-nhin-len.mjs</code> và chạy <code>node 01-idor-nhin-len.mjs</code>. Thêm bản ghi đặt phòng số <code>103</code> thuộc về <code>cuong</code> vào <code>Map</code> <code>bookings</code>, đồng thời sửa vòng lặp trong <code>runScenario</code> thành <code>for (const id of ['101', '102', '103'])</code>, rồi chạy lại để xác nhận <code>an</code> nhận <code>200</code> với đơn <code>103</code> trước khi vá và bị chặn <code>403 FORBIDDEN_NOT_OWNER</code> sau khi vá.</li>
+  <li>Tạo một thư mục cục bộ (ví dụ <code>web-sec-0</code>), lưu Demo 1 thành tệp <code>01-idor-nhin-len.mjs</code> và chạy <code>node 01-idor-nhin-len.mjs</code>. Thêm bản ghi đặt phòng số <code>103</code> thuộc về <code>khanh</code> vào <code>Map</code> <code>bookings</code>, đồng thời sửa vòng lặp trong <code>runScenario</code> thành <code>for (const id of ['101', '102', '103'])</code>, rồi chạy lại để xác nhận <code>an</code> nhận <code>200</code> với đơn <code>103</code> trước khi vá và bị chặn <code>403 FORBIDDEN_NOT_OWNER</code> sau khi vá.</li>
   <li>Lưu Demo 2 thành <code>02-sqli-xem-truoc.mjs</code> và chạy <code>node 02-sqli-xem-truoc.mjs</code>. Thử đổi <code>payloadUser</code> thành <code>' OR '1'='1' --</code> rồi chạy lại: xác nhận <code>loginUnsafe</code> vẫn bị vượt qua trong khi <code>loginSafe</code> trả <code>null</code>.</li>
   <li>Lưu Demo 3 thành <code>03-regression-test.mjs</code> và chạy <code>node --test --test-reporter=spec 03-regression-test.mjs</code>. Thử tạm comment khối <code>if (booking.ownerId !== userId)</code>, chạy lại test để thấy nó báo <strong>đỏ</strong> (chứng minh test thật sự bắt được lỗi quay lại), sau đó mở lại và kiểm tra cả 3 test xanh.</li>
   <li>Chọn đề tài dự án xuyên suốt khoá ở bảng phía trên và ghi ra 3 gạch đầu dòng: (a) hệ thống có những vai trò người dùng nào, (b) dữ liệu hoặc bí mật nào nhạy cảm nhất, và (c) hậu quả gì xảy ra nếu người không có quyền đọc hoặc sửa nó.</li>
@@ -1198,9 +1198,9 @@ function createInitialUsers() {
   <span class="tok-comment">// Account is unverified, so normal login is blocked for now.</span>
   return new Map([
     [
-      'lan@fpt.edu.vn',
+      'lan@demo.local',
       {
-        email: 'lan@fpt.edu.vn',
+        email: 'lan@demo.local',
         <span class="tok-comment">// Simulated placeholder; in production store a real bcrypt/argon2 hash (Chapter 4.1)</span>
         passwordHash: 'hash_of_attacker_password',
         emailVerified: false,
@@ -1240,13 +1240,13 @@ function mergeOAuthSafe(users, email, provider) {
 
 console.log('=== PART A: OAuth pre-account hijacking ===');
 const unsafeDb = createInitialUsers();
-console.log('1. Before victim uses Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@fpt.edu.vn', 'hash_of_attacker_password')));
-mergeOAuthUnsafe(unsafeDb, 'lan@fpt.edu.vn', 'google');
-console.log('2. [UNSAFE] After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@fpt.edu.vn', 'hash_of_attacker_password')));
+console.log('1. Before victim uses Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@demo.local', 'hash_of_attacker_password')));
+mergeOAuthUnsafe(unsafeDb, 'lan@demo.local', 'google');
+console.log('2. [UNSAFE] After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@demo.local', 'hash_of_attacker_password')));
 
 const safeDb = createInitialUsers();
-mergeOAuthSafe(safeDb, 'lan@fpt.edu.vn', 'google');
-console.log('3. [SAFE]   After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(safeDb, 'lan@fpt.edu.vn', 'hash_of_attacker_password')));
+mergeOAuthSafe(safeDb, 'lan@demo.local', 'google');
+console.log('3. [SAFE]   After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(safeDb, 'lan@demo.local', 'hash_of_attacker_password')));
 
 <span class="tok-comment">// --- PART B: Constant-time secret comparison (avoiding === timing leak) ---</span>
 export function safeTokenEqual(provided, expected) {
@@ -1321,7 +1321,7 @@ test('frontend bundle never embeds server API keys', () =&gt; {
 
 test('merging OAuth into an unverified account clears the pre-registered password', () =&gt; {
   const account = {
-    email: 'lan@fpt.edu.vn',
+    email: 'lan@demo.local',
     passwordHash: 'hash_of_attacker_password',
     emailVerified: false,
     oauthProviders: [],
@@ -1740,9 +1740,9 @@ function createInitialUsers() {
   <span class="tok-comment">// Tài khoản chưa xác thực email nên lúc này đăng nhập mật khẩu bị chặn.</span>
   return new Map([
     [
-      'lan@fpt.edu.vn',
+      'lan@demo.local',
       {
-        email: 'lan@fpt.edu.vn',
+        email: 'lan@demo.local',
         <span class="tok-comment">// Giá trị mô phỏng; thực tế lưu chuỗi băm thật từ bcrypt/argon2 (Chương 4.1)</span>
         passwordHash: 'hash_of_attacker_password',
         emailVerified: false,
@@ -1782,13 +1782,13 @@ function mergeOAuthSafe(users, email, provider) {
 
 console.log('=== PART A: OAuth pre-account hijacking ===');
 const unsafeDb = createInitialUsers();
-console.log('1. Before victim uses Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@fpt.edu.vn', 'hash_of_attacker_password')));
-mergeOAuthUnsafe(unsafeDb, 'lan@fpt.edu.vn', 'google');
-console.log('2. [UNSAFE] After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@fpt.edu.vn', 'hash_of_attacker_password')));
+console.log('1. Before victim uses Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@demo.local', 'hash_of_attacker_password')));
+mergeOAuthUnsafe(unsafeDb, 'lan@demo.local', 'google');
+console.log('2. [UNSAFE] After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(unsafeDb, 'lan@demo.local', 'hash_of_attacker_password')));
 
 const safeDb = createInitialUsers();
-mergeOAuthSafe(safeDb, 'lan@fpt.edu.vn', 'google');
-console.log('3. [SAFE]   After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(safeDb, 'lan@fpt.edu.vn', 'hash_of_attacker_password')));
+mergeOAuthSafe(safeDb, 'lan@demo.local', 'google');
+console.log('3. [SAFE]   After victim signs in with Google, attacker tries password -&gt;', JSON.stringify(loginWithPassword(safeDb, 'lan@demo.local', 'hash_of_attacker_password')));
 
 <span class="tok-comment">// --- PHẦN B: So sánh bí mật theo thời gian hằng (tránh rò thời gian của ===) ---</span>
 export function safeTokenEqual(provided, expected) {
@@ -1863,7 +1863,7 @@ test('frontend bundle never embeds server API keys', () =&gt; {
 
 test('merging OAuth into an unverified account clears the pre-registered password', () =&gt; {
   const account = {
-    email: 'lan@fpt.edu.vn',
+    email: 'lan@demo.local',
     passwordHash: 'hash_of_attacker_password',
     emailVerified: false,
     oauthProviders: [],
@@ -5192,14 +5192,14 @@ console.log('Leaked payment secret:', leakedConfig.PAYMENT_API_SECRET);
 console.log('Naive === webhook check:', verifyInternalWebhookUnsafe('sync_tok_fptu_77412b', serverEnv.INTERNAL_SYNC_TOKEN));
 
 const preCreatedAccount = {
-  email: 'linh@fpt.edu.vn',
+  email: 'linh@demo.local',
   emailVerified: false,
   passwordHash: 'scrypt$attacker_set_this_password',
 };
 const hijacked = mergeOAuthAccountUnsafe(preCreatedAccount, {
   provider: 'google',
   sub: 'g-9001',
-  email: 'linh@fpt.edu.vn',
+  email: 'linh@demo.local',
   emailVerified: true,
 });
 console.log('After OAuth merge -&gt; emailVerified:', hijacked.emailVerified, '| attacker password still active?:', Boolean(hijacked.passwordHash));
@@ -5728,14 +5728,14 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
   console.log('Safe public keys:', Object.keys(pubCfg).join(', '));
   console.log('Constant-time webhook verify (wrong len):', verifyInternalWebhookSafe('short', 'sync_tok_fptu_77412b'));
   const mergedUnverified = mergeOAuthAccountSafe(
-    { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
-    { provider: 'google', sub: 'g-9001', email: 'linh@fpt.edu.vn', emailVerified: true }
+    { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
+    { provider: 'google', sub: 'g-9001', email: 'linh@demo.local', emailVerified: true }
   );
   console.log('Unverified merge cleared attacker passwordHash?:', mergedUnverified.passwordHash === null);
   try {
     mergeOAuthAccountSafe(
-      { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
-      { provider: 'untrusted-idp', sub: 'u-9', email: 'linh@fpt.edu.vn', emailVerified: false }
+      { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
+      { provider: 'untrusted-idp', sub: 'u-9', email: 'linh@demo.local', emailVerified: false }
     );
   } catch (err) {
     console.log('Blocked unverified IdP merge:', err.message);
@@ -5902,15 +5902,15 @@ describe('Lab 0 — Chapter 0 Security Foundations &amp; Threat Modelling (10/10
 
   it('5. OAuth merge requires verified matching IdP email and wipes untrusted password on unverified account', () =&gt; {
     const unverified = mergeOAuthAccountSafe(
-      { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker' },
-      { provider: 'google', sub: 'g-1', email: ' LINH@fpt.edu.vn ', emailVerified: true }
+      { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker' },
+      { provider: 'google', sub: 'g-1', email: ' LINH@demo.local ', emailVerified: true }
     );
     assert.equal(unverified.emailVerified, true);
     assert.equal(unverified.passwordHash, null);
 
     const verified = mergeOAuthAccountSafe(
-      { email: 'nam@fpt.edu.vn', emailVerified: true, passwordHash: 'scrypt$legit_owner' },
-      { provider: 'google', sub: 'g-2', email: 'nam@fpt.edu.vn', emailVerified: true }
+      { email: 'nam@demo.local', emailVerified: true, passwordHash: 'scrypt$legit_owner' },
+      { provider: 'google', sub: 'g-2', email: 'nam@demo.local', emailVerified: true }
     );
     assert.equal(verified.emailVerified, true);
     assert.equal(verified.passwordHash, 'scrypt$legit_owner');
@@ -5918,8 +5918,8 @@ describe('Lab 0 — Chapter 0 Security Foundations &amp; Threat Modelling (10/10
     assert.throws(
       () =&gt;
         mergeOAuthAccountSafe(
-          { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker' },
-          { provider: 'untrusted-idp', sub: 'u-1', email: 'linh@fpt.edu.vn', emailVerified: false }
+          { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker' },
+          { provider: 'untrusted-idp', sub: 'u-1', email: 'linh@demo.local', emailVerified: false }
         ),
       /OAUTH_EMAIL_NOT_VERIFIED/
     );
@@ -5927,8 +5927,8 @@ describe('Lab 0 — Chapter 0 Security Foundations &amp; Threat Modelling (10/10
     assert.throws(
       () =&gt;
         mergeOAuthAccountSafe(
-          { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker' },
-          { provider: 'google', sub: 'g-3', email: 'other@fpt.edu.vn', emailVerified: true }
+          { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker' },
+          { provider: 'google', sub: 'g-3', email: 'other@demo.local', emailVerified: true }
         ),
       /OAUTH_EMAIL_MISMATCH/
     );
@@ -6366,14 +6366,14 @@ console.log('Leaked payment secret:', leakedConfig.PAYMENT_API_SECRET);
 console.log('Naive === webhook check:', verifyInternalWebhookUnsafe('sync_tok_fptu_77412b', serverEnv.INTERNAL_SYNC_TOKEN));
 
 const preCreatedAccount = {
-  email: 'linh@fpt.edu.vn',
+  email: 'linh@demo.local',
   emailVerified: false,
   passwordHash: 'scrypt$attacker_set_this_password',
 };
 const hijacked = mergeOAuthAccountUnsafe(preCreatedAccount, {
   provider: 'google',
   sub: 'g-9001',
-  email: 'linh@fpt.edu.vn',
+  email: 'linh@demo.local',
   emailVerified: true,
 });
 console.log('After OAuth merge -&gt; emailVerified:', hijacked.emailVerified, '| attacker password still active?:', Boolean(hijacked.passwordHash));
@@ -6902,14 +6902,14 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
   console.log('Safe public keys:', Object.keys(pubCfg).join(', '));
   console.log('Constant-time webhook verify (wrong len):', verifyInternalWebhookSafe('short', 'sync_tok_fptu_77412b'));
   const mergedUnverified = mergeOAuthAccountSafe(
-    { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
-    { provider: 'google', sub: 'g-9001', email: 'linh@fpt.edu.vn', emailVerified: true }
+    { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
+    { provider: 'google', sub: 'g-9001', email: 'linh@demo.local', emailVerified: true }
   );
   console.log('Unverified merge cleared attacker passwordHash?:', mergedUnverified.passwordHash === null);
   try {
     mergeOAuthAccountSafe(
-      { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
-      { provider: 'untrusted-idp', sub: 'u-9', email: 'linh@fpt.edu.vn', emailVerified: false }
+      { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker_hash' },
+      { provider: 'untrusted-idp', sub: 'u-9', email: 'linh@demo.local', emailVerified: false }
     );
   } catch (err) {
     console.log('Blocked unverified IdP merge:', err.message);
@@ -7076,15 +7076,15 @@ describe('Lab 0 — Chapter 0 Security Foundations &amp; Threat Modelling (10/10
 
   it('5. OAuth merge requires verified matching IdP email and wipes untrusted password on unverified account', () =&gt; {
     const unverified = mergeOAuthAccountSafe(
-      { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker' },
-      { provider: 'google', sub: 'g-1', email: ' LINH@fpt.edu.vn ', emailVerified: true }
+      { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker' },
+      { provider: 'google', sub: 'g-1', email: ' LINH@demo.local ', emailVerified: true }
     );
     assert.equal(unverified.emailVerified, true);
     assert.equal(unverified.passwordHash, null);
 
     const verified = mergeOAuthAccountSafe(
-      { email: 'nam@fpt.edu.vn', emailVerified: true, passwordHash: 'scrypt$legit_owner' },
-      { provider: 'google', sub: 'g-2', email: 'nam@fpt.edu.vn', emailVerified: true }
+      { email: 'nam@demo.local', emailVerified: true, passwordHash: 'scrypt$legit_owner' },
+      { provider: 'google', sub: 'g-2', email: 'nam@demo.local', emailVerified: true }
     );
     assert.equal(verified.emailVerified, true);
     assert.equal(verified.passwordHash, 'scrypt$legit_owner');
@@ -7092,8 +7092,8 @@ describe('Lab 0 — Chapter 0 Security Foundations &amp; Threat Modelling (10/10
     assert.throws(
       () =&gt;
         mergeOAuthAccountSafe(
-          { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker' },
-          { provider: 'untrusted-idp', sub: 'u-1', email: 'linh@fpt.edu.vn', emailVerified: false }
+          { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker' },
+          { provider: 'untrusted-idp', sub: 'u-1', email: 'linh@demo.local', emailVerified: false }
         ),
       /OAUTH_EMAIL_NOT_VERIFIED/
     );
@@ -7101,8 +7101,8 @@ describe('Lab 0 — Chapter 0 Security Foundations &amp; Threat Modelling (10/10
     assert.throws(
       () =&gt;
         mergeOAuthAccountSafe(
-          { email: 'linh@fpt.edu.vn', emailVerified: false, passwordHash: 'scrypt$attacker' },
-          { provider: 'google', sub: 'g-3', email: 'other@fpt.edu.vn', emailVerified: true }
+          { email: 'linh@demo.local', emailVerified: false, passwordHash: 'scrypt$attacker' },
+          { provider: 'google', sub: 'g-3', email: 'other@demo.local', emailVerified: true }
         ),
       /OAUTH_EMAIL_MISMATCH/
     );

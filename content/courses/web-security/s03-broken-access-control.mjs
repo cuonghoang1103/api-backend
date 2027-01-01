@@ -1796,9 +1796,9 @@ db.exec(
   'CREATE TABLE audit_logs (id INTEGER PRIMARY KEY, message TEXT);'
 );
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@fpt.edu.vn');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@demo.local');
 
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(1, 'Lab-B301', 40);
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(2, 'Lab-B305', 30);
@@ -1916,7 +1916,7 @@ Cac nut hien tren man hinh: [ 'Xem lich cua toi', 'Dat phong moi' ]
 === Sinh vien "an" bo qua UI, goi thang 4 API bang script/curl ===
 [1] DELETE /api/admin/rooms/1 (quen kiem role): 200 {"deletedRoomId":1,"by":"an"}
 [2] POST /api/bookings/101/approve (gia header x-user-role): 200 {"bookingId":101,"status":"APPROVED","approvedBy":"an"}
-[3] POST /api/admin/users/export (quen khoa tuyen phu): 200 {"count":3,"users":[{"username":"an","role":"student","email":"an.sv@fpt.edu.vn"},{"username":"co_lan","role":"lecturer","email":"lan.gv@fpt.edu.vn"},{"username":"admin_huy","role":"admin","email":"huy.admin@fpt.edu.vn"}]}
+[3] POST /api/admin/users/export (quen khoa tuyen phu): 200 {"count":3,"users":[{"username":"an","role":"student","email":"an.sv@demo.local"},{"username":"co_lan","role":"lecturer","email":"lan.gv@demo.local"},{"username":"admin_huy","role":"admin","email":"huy.admin@demo.local"}]}
 [4] GET /api/admin/audit-logs (lot qua vi default-allow): 200 {"logs":[{"id":1,"message":"admin_huy rotated API key at 09:00"}]}
 
 === Hau qua trong CSDL sau khi sinh vien "an" goi thang API ===
@@ -1958,10 +1958,10 @@ db.exec(
   'CREATE TABLE audit_logs (id INTEGER PRIMARY KEY, message TEXT);'
 );
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(4, 'ta_minh', 'ta', 'minh.ta@fpt.edu.vn');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(4, 'ta_minh', 'ta', 'minh.ta@demo.local');
 
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(1, 'Lab-B301', 40);
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(2, 'Lab-B305', 30);
@@ -2774,9 +2774,9 @@ db.exec(
   'CREATE TABLE audit_logs (id INTEGER PRIMARY KEY, message TEXT);'
 );
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@fpt.edu.vn');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@demo.local');
 
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(1, 'Lab-B301', 40);
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(2, 'Lab-B305', 30);
@@ -2894,7 +2894,7 @@ Cac nut hien tren man hinh: [ 'Xem lich cua toi', 'Dat phong moi' ]
 === Sinh vien "an" bo qua UI, goi thang 4 API bang script/curl ===
 [1] DELETE /api/admin/rooms/1 (quen kiem role): 200 {"deletedRoomId":1,"by":"an"}
 [2] POST /api/bookings/101/approve (gia header x-user-role): 200 {"bookingId":101,"status":"APPROVED","approvedBy":"an"}
-[3] POST /api/admin/users/export (quen khoa tuyen phu): 200 {"count":3,"users":[{"username":"an","role":"student","email":"an.sv@fpt.edu.vn"},{"username":"co_lan","role":"lecturer","email":"lan.gv@fpt.edu.vn"},{"username":"admin_huy","role":"admin","email":"huy.admin@fpt.edu.vn"}]}
+[3] POST /api/admin/users/export (quen khoa tuyen phu): 200 {"count":3,"users":[{"username":"an","role":"student","email":"an.sv@demo.local"},{"username":"co_lan","role":"lecturer","email":"lan.gv@demo.local"},{"username":"admin_huy","role":"admin","email":"huy.admin@demo.local"}]}
 [4] GET /api/admin/audit-logs (lot qua vi default-allow): 200 {"logs":[{"id":1,"message":"admin_huy rotated API key at 09:00"}]}
 
 === Hau qua trong CSDL sau khi sinh vien "an" goi thang API ===
@@ -2936,10 +2936,10 @@ db.exec(
   'CREATE TABLE audit_logs (id INTEGER PRIMARY KEY, message TEXT);'
 );
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@fpt.edu.vn');
-db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(4, 'ta_minh', 'ta', 'minh.ta@fpt.edu.vn');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(1, 'an', 'student', 'an.sv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(2, 'co_lan', 'lecturer', 'lan.gv@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(3, 'admin_huy', 'admin', 'huy.admin@demo.local');
+db.prepare('INSERT INTO users VALUES (?, ?, ?, ?)').run(4, 'ta_minh', 'ta', 'minh.ta@demo.local');
 
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(1, 'Lab-B301', 40);
 db.prepare('INSERT INTO rooms VALUES (?, ?, ?)').run(2, 'Lab-B305', 30);

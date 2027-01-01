@@ -99,7 +99,7 @@ export default {
 <span class="tok-comment">// Deliberately vulnerable LabFlow app showing 3 real CSRF exploit paths in memory.</span>
 
 const users = {
-  an_sv: { email: 'an.sv@fpt.edu.vn', points: 100 },
+  an_sv: { email: 'an.sv@demo.local', points: 100 },
   hacker_sv: { email: 'hacker@evil-promo.example', points: 0 },
 };
 
@@ -241,7 +241,7 @@ console.log('Server parse JSON khong kiem Content-Type =&gt; HTTP', res3.status,
 console.log('Diem an_sv:', users.an_sv.points, '| Diem hacker_sv:', users.hacker_sv.points);</code></pre>
 
 <div class="out">=== TRANG THAI BAN DAU CUA an_sv ===
-Email: an.sv@fpt.edu.vn | Diem: 100 | Lich #42: ACTIVE
+Email: an.sv@demo.local | Diem: 100 | Lich #42: ACTIVE
 
 === KHAI THAC 1: FORM HTML GIA TU SUBMIT (SameSite=None / truoc thoi SameSite) ===
 Trang doc gui POST form an =&gt; HTTP 200 {"ok":true,"user":"an_sv","newEmail":"hacker@evil-promo.example"}
@@ -458,7 +458,7 @@ const res = await fetch('/api/account/email', {
     'X-CSRF-Token': token,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ newEmail: 'an.new@fpt.edu.vn' }),
+  body: JSON.stringify({ newEmail: 'an.new@demo.local' }),
 });</code></pre>
 <p>Setting <code>credentials: 'include'</code> ensures the browser attaches the <code>HttpOnly</code> <code>__Host-sid</code> cookie (required when talking to a separate API origin, and safe for same-origin too). An attacker site cannot read <code>GET /api/csrf-token</code> (blocked by Same-Origin Policy) and cannot send custom headers like <code>X-CSRF-Token</code> cross-origin without passing a strict CORS preflight.</p>
 
@@ -540,8 +540,8 @@ export function createHardenedLabFlowApp({
   allowedOrigin = 'https://app.labflow.vn',
 } = {}) {
   const users = {
-    an_sv: { email: 'an.sv@fpt.edu.vn', points: 100 },
-    binh_sv: { email: 'binh.sv@fpt.edu.vn', points: 100 },
+    an_sv: { email: 'an.sv@demo.local', points: 100 },
+    binh_sv: { email: 'binh.sv@demo.local', points: 100 },
     hacker_sv: { email: 'hacker@evil-promo.example', points: 0 },
   };
   const bookings = new Map([
@@ -818,7 +818,7 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
       'content-type': 'application/json',
       'x-csrf-token': loginAn.body.csrfToken,
     },
-    rawBody: JSON.stringify({ newEmail: 'an.new@fpt.edu.vn' }),
+    rawBody: JSON.stringify({ newEmail: 'an.new@demo.local' }),
   });
   console.log('Synchronizer Token hop le        =&gt; HTTP', rOkSync.status, JSON.stringify(rOkSync.body));
 
@@ -854,7 +854,7 @@ Token cua binh_sv =&gt; HTTP 403 {"error":"CSRF_TOKEN_INVALID"}
 Cookie gia khop header nhung sai HMAC =&gt; HTTP 403 {"error":"CSRF_DOUBLE_SUBMIT_INVALID"}
 
 === 5. REQUEST HOP LE DI QUA CA HAI CO CHE ===
-Synchronizer Token hop le        =&gt; HTTP 200 {"ok":true,"user":"an_sv","newEmail":"an.new@fpt.edu.vn"}
+Synchronizer Token hop le        =&gt; HTTP 200 {"ok":true,"user":"an_sv","newEmail":"an.new@demo.local"}
 Signed Double-Submit hop le      =&gt; HTTP 200 {"ok":true,"from":"an_sv","to":"binh_sv","transferred":10}</div>
 
 <p><em>Quick Node.js syntax notes:</em> (1) <code>crypto.timingSafeEqual(bufA, bufB)</code> throws if the two <code>Buffer</code> objects have different byte lengths, which is why <code>safeEqualText</code> checks <code>bufA.length !== bufB.length</code> first; (2) <code>crypto.createHmac('sha256', hmacSecret)</code> signs <code>sidHash + "!" + nonce</code> using a server-only secret key (the <code>!</code> delimiter separates the two fields unambiguously); (3) <code>import.meta.url === pathToFileURL(process.argv[1]).href</code> is the ESM idiom for "run the demo block only when launched directly, not when imported by our test file."</p>
@@ -1078,7 +1078,7 @@ test('4. Chan Synchronizer Token thieu hoac thuoc phien nguoi khac', () =&gt; {
       'content-type': 'application/json',
       'x-csrf-token': binh.syncToken,
     },
-    rawBody: JSON.stringify({ newEmail: 'wrong@fpt.edu.vn' }),
+    rawBody: JSON.stringify({ newEmail: 'wrong@demo.local' }),
   });
   assert.equal(res.status, 403);
   assert.equal(res.body.error, 'CSRF_TOKEN_INVALID');
@@ -1142,10 +1142,10 @@ test('7. Cho phep thao tac hop le voi Synchronizer Token va Signed Double-Submit
       'content-type': 'application/json',
       'x-csrf-token': an.syncToken,
     },
-    rawBody: JSON.stringify({ newEmail: 'an.verified@fpt.edu.vn' }),
+    rawBody: JSON.stringify({ newEmail: 'an.verified@demo.local' }),
   });
   assert.equal(okSync.status, 200);
-  assert.equal(okSync.body.newEmail, 'an.verified@fpt.edu.vn');
+  assert.equal(okSync.body.newEmail, 'an.verified@demo.local');
 
   const okDouble = app.handleRequest({
     method: 'POST',
@@ -1415,7 +1415,7 @@ if ((fetchSite &amp;&amp; fetchSite !== 'same-origin' &amp;&amp; fetchSite !== '
 <span class="tok-comment">// App LabFlow bản CỐ Ý CÓ LỖ để thấy 3 kiểu khai thác CSRF chạy thật trong bộ nhớ.</span>
 
 const users = {
-  an_sv: { email: 'an.sv@fpt.edu.vn', points: 100 },
+  an_sv: { email: 'an.sv@demo.local', points: 100 },
   hacker_sv: { email: 'hacker@evil-promo.example', points: 0 },
 };
 
@@ -1557,7 +1557,7 @@ console.log('Server parse JSON khong kiem Content-Type =&gt; HTTP', res3.status,
 console.log('Diem an_sv:', users.an_sv.points, '| Diem hacker_sv:', users.hacker_sv.points);</code></pre>
 
 <div class="out">=== TRANG THAI BAN DAU CUA an_sv ===
-Email: an.sv@fpt.edu.vn | Diem: 100 | Lich #42: ACTIVE
+Email: an.sv@demo.local | Diem: 100 | Lich #42: ACTIVE
 
 === KHAI THAC 1: FORM HTML GIA TU SUBMIT (SameSite=None / truoc thoi SameSite) ===
 Trang doc gui POST form an =&gt; HTTP 200 {"ok":true,"user":"an_sv","newEmail":"hacker@evil-promo.example"}
@@ -1774,7 +1774,7 @@ const res = await fetch('/api/account/email', {
     'X-CSRF-Token': token,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ newEmail: 'an.new@fpt.edu.vn' }),
+  body: JSON.stringify({ newEmail: 'an.new@demo.local' }),
 });</code></pre>
 <p>Tuỳ chọn <code>credentials: 'include'</code> buộc trình duyệt gửi kèm cookie phiên <code>__Host-sid</code> dạng <code>HttpOnly</code> (bắt buộc nếu API ở origin khác và dùng an toàn cả khi cùng origin). Trang của kẻ xấu không thể đọc kết quả từ <code>GET /api/csrf-token</code> (do Same-Origin Policy) và không thể tự ý gửi header tuỳ biến <code>X-CSRF-Token</code> liên trang nếu không vượt qua kiểm tra CORS preflight chặt chẽ.</p>
 
@@ -1856,8 +1856,8 @@ export function createHardenedLabFlowApp({
   allowedOrigin = 'https://app.labflow.vn',
 } = {}) {
   const users = {
-    an_sv: { email: 'an.sv@fpt.edu.vn', points: 100 },
-    binh_sv: { email: 'binh.sv@fpt.edu.vn', points: 100 },
+    an_sv: { email: 'an.sv@demo.local', points: 100 },
+    binh_sv: { email: 'binh.sv@demo.local', points: 100 },
     hacker_sv: { email: 'hacker@evil-promo.example', points: 0 },
   };
   const bookings = new Map([
@@ -2134,7 +2134,7 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
       'content-type': 'application/json',
       'x-csrf-token': loginAn.body.csrfToken,
     },
-    rawBody: JSON.stringify({ newEmail: 'an.new@fpt.edu.vn' }),
+    rawBody: JSON.stringify({ newEmail: 'an.new@demo.local' }),
   });
   console.log('Synchronizer Token hop le        =&gt; HTTP', rOkSync.status, JSON.stringify(rOkSync.body));
 
@@ -2170,7 +2170,7 @@ Token cua binh_sv =&gt; HTTP 403 {"error":"CSRF_TOKEN_INVALID"}
 Cookie gia khop header nhung sai HMAC =&gt; HTTP 403 {"error":"CSRF_DOUBLE_SUBMIT_INVALID"}
 
 === 5. REQUEST HOP LE DI QUA CA HAI CO CHE ===
-Synchronizer Token hop le        =&gt; HTTP 200 {"ok":true,"user":"an_sv","newEmail":"an.new@fpt.edu.vn"}
+Synchronizer Token hop le        =&gt; HTTP 200 {"ok":true,"user":"an_sv","newEmail":"an.new@demo.local"}
 Signed Double-Submit hop le      =&gt; HTTP 200 {"ok":true,"from":"an_sv","to":"binh_sv","transferred":10}</div>
 
 <p><em>Giải thích nhanh cú pháp Node.js:</em> (1) <code>crypto.timingSafeEqual(bufA, bufB)</code> sẽ ném lỗi nếu hai <code>Buffer</code> khác độ dài byte, nên hàm <code>safeEqualText</code> luôn kiểm <code>bufA.length !== bufB.length</code> trước; (2) <code>crypto.createHmac('sha256', hmacSecret)</code> ký chuỗi <code>sidHash + "!" + nonce</code> bằng khoá bí mật chỉ server có (dấu <code>!</code> tách rõ ranh giới hai trường); (3) <code>import.meta.url === pathToFileURL(process.argv[1]).href</code> là cách viết chuẩn ESM để chỉ chạy đoạn demo khi bạn gõ <code>node 03-...mjs</code> trực tiếp, còn khi file test <code>import</code> vào thì không chạy đoạn in log đó.</p>
@@ -2394,7 +2394,7 @@ test('4. Chan Synchronizer Token thieu hoac thuoc phien nguoi khac', () =&gt; {
       'content-type': 'application/json',
       'x-csrf-token': binh.syncToken,
     },
-    rawBody: JSON.stringify({ newEmail: 'wrong@fpt.edu.vn' }),
+    rawBody: JSON.stringify({ newEmail: 'wrong@demo.local' }),
   });
   assert.equal(res.status, 403);
   assert.equal(res.body.error, 'CSRF_TOKEN_INVALID');
@@ -2458,10 +2458,10 @@ test('7. Cho phep thao tac hop le voi Synchronizer Token va Signed Double-Submit
       'content-type': 'application/json',
       'x-csrf-token': an.syncToken,
     },
-    rawBody: JSON.stringify({ newEmail: 'an.verified@fpt.edu.vn' }),
+    rawBody: JSON.stringify({ newEmail: 'an.verified@demo.local' }),
   });
   assert.equal(okSync.status, 200);
-  assert.equal(okSync.body.newEmail, 'an.verified@fpt.edu.vn');
+  assert.equal(okSync.body.newEmail, 'an.verified@demo.local');
 
   const okDouble = app.handleRequest({
     method: 'POST',
@@ -2841,7 +2841,7 @@ Response Status: 200
 Response ACAO  : https://evil-promo.example
 Response ACAC  : true
 Quyet dinh SOP : TRINH DUYET MO CUA: JS trang doc DOC SACH response!
-Du lieu bi doc : email=cuong.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
+Du lieu bi doc : email=khanh.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
 
 === CA 3 — Tin Origin: null tu iframe sandbox (cookie SameSite=None; Secure) ===
 Request  Origin: null | Cookie SameSite=None | Gui cookie? CO
@@ -2849,7 +2849,7 @@ Response Status: 200
 Response ACAO  : null
 Response ACAC  : true
 Quyet dinh SOP : TRINH DUYET MO CUA: JS trang doc DOC SACH response!
-Du lieu bi doc : email=cuong.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
+Du lieu bi doc : email=khanh.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
 
 === CA 4a — Bat SameSite=Lax: evil-promo.example (cross-site) bi chan cookie ===
 Request  Origin: https://evil-promo.example | Cookie SameSite=Lax | Gui cookie? KHONG
@@ -2865,7 +2865,7 @@ Response Status: 200
 Response ACAO  : https://blog.labflow.vn
 Response ACAC  : true
 Quyet dinh SOP : TRINH DUYET MO CUA: JS trang doc DOC SACH response!
-Du lieu bi doc : email=cuong.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc</div>
+Du lieu bi doc : email=khanh.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc</div>
 
 <p>Read Cases 2, 3, 4a, and 4b closely: first, Case 4a proves why modern <code>SameSite=Lax</code> cookies stop a random cross-site page (<code>evil-promo.example</code>) from attaching the session cookie in <code>fetch()</code> — the server simply returns <code>401</code>. Second, Cases 2, 3, and 4b prove why you STILL cannot rely on <code>SameSite</code> alone: whenever the cookie is <code>SameSite=None; Secure</code> (or omitted on non-Lax/older browsers), OR whenever an attacker gains JavaScript execution on a same-site sibling subdomain like <code>blog.labflow.vn</code> (Case 4b), the cookie IS attached and arbitrary Origin reflection hands over <code>apiKey=lf_live_9f8a7b6c5d4e3f2a</code> and <code>csrfToken=csrf_tok_778899aabbcc</code>! Once an attacker steals your live CSRF token through a CORS read bug, they can immediately submit authenticated write requests with that exact token, bypassing the Synchronizer Token defense you built in <a href="/courses/web-security/learn?lessonSlug=sec-5-1-csrf">Lesson 5.1</a>!</p>
 
@@ -3213,7 +3213,7 @@ test(<span class="tok-string">'3. Chan toan bo bypass tien to, hau to, dau cham 
     const res = app.handleRequest({
       method: <span class="tok-string">'GET'</span>,
       path: <span class="tok-string">'/api/student/profile'</span>,
-      headers: { Origin: spoof, Cookie: <span class="tok-string">'sid=sess_cuong_2026'</span> },
+      headers: { Origin: spoof, Cookie: <span class="tok-string">'sid=sess_khanh_2026'</span> },
     });
     assert.equal(res.headers[<span class="tok-string">'access-control-allow-origin'</span>], undefined);
     assert.equal(res.headers[<span class="tok-string">'access-control-allow-credentials'</span>], undefined);
@@ -3576,7 +3576,7 @@ Response Status: 200
 Response ACAO  : https://evil-promo.example
 Response ACAC  : true
 Quyet dinh SOP : TRINH DUYET MO CUA: JS trang doc DOC SACH response!
-Du lieu bi doc : email=cuong.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
+Du lieu bi doc : email=khanh.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
 
 === CA 3 — Tin Origin: null tu iframe sandbox (cookie SameSite=None; Secure) ===
 Request  Origin: null | Cookie SameSite=None | Gui cookie? CO
@@ -3584,7 +3584,7 @@ Response Status: 200
 Response ACAO  : null
 Response ACAC  : true
 Quyet dinh SOP : TRINH DUYET MO CUA: JS trang doc DOC SACH response!
-Du lieu bi doc : email=cuong.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
+Du lieu bi doc : email=khanh.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc
 
 === CA 4a — Bat SameSite=Lax: evil-promo.example (cross-site) bi chan cookie ===
 Request  Origin: https://evil-promo.example | Cookie SameSite=Lax | Gui cookie? KHONG
@@ -3600,7 +3600,7 @@ Response Status: 200
 Response ACAO  : https://blog.labflow.vn
 Response ACAC  : true
 Quyet dinh SOP : TRINH DUYET MO CUA: JS trang doc DOC SACH response!
-Du lieu bi doc : email=cuong.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc</div>
+Du lieu bi doc : email=khanh.se@labflow.vn | apiKey=lf_live_9f8a7b6c5d4e3f2a | csrfToken=csrf_tok_778899aabbcc</div>
 
 <p>Đọc kỹ các Ca 2, 3, 4a và 4b trong output thật ở trên: trước hết, Ca 4a cho thấy <code>SameSite=Lax</code> chặn được trang khác site (<code>evil-promo.example</code>) gửi cookie trong <code>fetch()</code> — server trả về <code>401</code> ngay. Nhưng Ca 2, 3 và 4b chứng minh bạn TUYỆT ĐỐI không thể ỷ lại vào <code>SameSite</code>: chỉ cần cookie là <code>SameSite=None; Secure</code> (hoặc trình duyệt cũ/không mặc định <code>Lax</code>), HOẶC kẻ xấu chạy được JS từ một subdomain cùng site như <code>blog.labflow.vn</code> bị XSS (Ca 4b), cookie VẪN được gửi đi và lỗi phản chiếu Origin giao sạch <code>apiKey=lf_live_9f8a7b6c5d4e3f2a</code> cùng <code>csrfToken=csrf_tok_778899aabbcc</code>! Một khi kẻ xấu đã đọc được token CSRF sống nhờ lỗi CORS, chúng lập tức gửi tiếp lệnh ghi có kèm đúng token CSRF đó — đánh sập luôn hàng rào Synchronizer Token bạn vừa xây ở <a href="/courses/web-security/learn?lessonSlug=sec-5-1-csrf">Bài 5.1</a>!</p>
 
@@ -3948,7 +3948,7 @@ test(<span class="tok-string">'3. Chan toan bo bypass tien to, hau to, dau cham 
     const res = app.handleRequest({
       method: <span class="tok-string">'GET'</span>,
       path: <span class="tok-string">'/api/student/profile'</span>,
-      headers: { Origin: spoof, Cookie: <span class="tok-string">'sid=sess_cuong_2026'</span> },
+      headers: { Origin: spoof, Cookie: <span class="tok-string">'sid=sess_khanh_2026'</span> },
     });
     assert.equal(res.headers[<span class="tok-string">'access-control-allow-origin'</span>], undefined);
     assert.equal(res.headers[<span class="tok-string">'access-control-allow-credentials'</span>], undefined);
@@ -4370,8 +4370,8 @@ Final booking states in LabFlow DB:
 <h4>B. <code>Content-Security-Policy: frame-ancestors</code> (the modern standard)</h4>
 <p>In <a href="/courses/web-security/learn?lessonSlug=sec-2-4-csp">Lesson 2.4</a>, you met Content Security Policy (CSP) for stopping XSS and noticed <code>frame-ancestors</code> in the core directive table. Here is where <code>frame-ancestors</code> takes center stage. Compared to <code>X-Frame-Options</code>, <code>frame-ancestors</code> solves four major headaches at once:</p>
 <ol>
-  <li><strong>Granular partner allowlists:</strong> You can forbid everyone (<code>frame-ancestors 'none'</code>), allow only yourself (<code>frame-ancestors 'self'</code>), or allow specific trusted partner origins (<code>frame-ancestors 'self' https://portal.fpt.edu.vn</code>) — something <code>X-Frame-Options</code> cannot do.</li>
-  <li><strong>Full ancestor-chain verification:</strong> Suppose <code>evil.example</code> embeds <code>portal.fpt.edu.vn</code>, which embeds <code>app.labflow.vn/embed/room-schedule</code>. Because <code>frame-ancestors</code> inspects <em>every single ancestor</em> up to the top-level browser tab, the browser spots <code>evil.example</code> at the top of the chain and <strong>blocks the entire frame</strong>.</li>
+  <li><strong>Granular partner allowlists:</strong> You can forbid everyone (<code>frame-ancestors 'none'</code>), allow only yourself (<code>frame-ancestors 'self'</code>), or allow specific trusted partner origins (<code>frame-ancestors 'self' https://portal.demo.local</code>) — something <code>X-Frame-Options</code> cannot do.</li>
+  <li><strong>Full ancestor-chain verification:</strong> Suppose <code>evil.example</code> embeds <code>portal.demo.local</code>, which embeds <code>app.labflow.vn/embed/room-schedule</code>. Because <code>frame-ancestors</code> inspects <em>every single ancestor</em> up to the top-level browser tab, the browser spots <code>evil.example</code> at the top of the chain and <strong>blocks the entire frame</strong>.</li>
   <li><strong>Clear precedence:</strong> Whenever a modern browser sees CSP <code>frame-ancestors</code>, it <strong>obeys <code>frame-ancestors</code> and ignores <code>X-Frame-Options</code></strong>. That lets you safely ship <code>X-Frame-Options: DENY</code> as a fallback for ancient browsers while modern browsers enforce <code>frame-ancestors</code>.</li>
   <li><strong>Safe rollout with Report-Only:</strong> Just like in <a href="/courses/web-security/learn?lessonSlug=sec-2-4-csp">Lesson 2.4</a>, if you are inheriting a legacy company app and are unsure which partner portals legitimately embed your pages, you can ship <code>Content-Security-Policy-Report-Only: frame-ancestors 'self'; report-to csp-endpoint</code> first to collect real reports before switching to enforcement!</li>
 </ol>
@@ -4404,7 +4404,7 @@ Final booking states in LabFlow DB:
     <tr>
       <td>Allow specific external partner(s)</td>
       <td><strong>Unsupported</strong> (<code>ALLOW-FROM</code> is obsolete &amp; ignored)</td>
-      <td><code>frame-ancestors 'self' https://portal.fpt.edu.vn</code></td>
+      <td><code>frame-ancestors 'self' https://portal.demo.local</code></td>
     </tr>
     <tr>
       <td>Works inside HTML <code>&lt;meta&gt;</code> tag?</td>
@@ -4542,7 +4542,7 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
   Ancestors: https://evil.example -&gt; https://app.labflow.vn
   Verdict  : BLOCK | Reason: CSP frame-ancestors (rejected ancestor https://evil.example)
 5. Partner allowlist with frame-ancestors overrides X-Frame-Options: DENY
-  Ancestors: https://portal.fpt.edu.vn
+  Ancestors: https://portal.demo.local
   Verdict  : ALLOW | Reason: CSP frame-ancestors (all ancestors matched)
 6. Legacy browser (no CSP) falls back to X-Frame-Options: DENY
   Ancestors: https://evil.example
@@ -4574,7 +4574,7 @@ const FRAMED_DESTINATIONS = new Set(['iframe', 'frame', 'object', 'embed']);
 
 export function createFramingHardenedLabFlowApp({
   origin = 'https://app.labflow.vn',
-  allowedEmbedPartners = ['https://portal.fpt.edu.vn'],
+  allowedEmbedPartners = ['https://portal.demo.local'],
 } = {}) {
   const partnerList = allowedEmbedPartners.join(' ');
 
@@ -4660,19 +4660,19 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
 
 B. Approved partner frames /embed/room-schedule
   HTTP status     : 200
-  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn
+  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local
   XFO header      : (none)
   Browser verdict : ALLOW (CSP frame-ancestors (all ancestors matched))
 
 C. Unapproved site frames /embed/room-schedule
   HTTP status     : 200
-  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn
+  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local
   XFO header      : (none)
   Browser verdict : BLOCK (CSP frame-ancestors (rejected ancestor https://fake-fpt.example))
 
-D. Nested attack: evil -&gt; portal.fpt.edu.vn -&gt; /embed/room-schedule
+D. Nested attack: evil -&gt; portal.demo.local -&gt; /embed/room-schedule
   HTTP status     : 200
-  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn
+  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local
   XFO header      : (none)
   Browser verdict : BLOCK (CSP frame-ancestors (rejected ancestor https://free-voucher.example))</div>
 
@@ -4713,7 +4713,7 @@ app.get('/embed/room-schedule', (req, res) =&gt; {
   res.removeHeader('X-Frame-Options');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn"
+    "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local"
   );
   res.send('&lt;h1&gt;Room Schedule (Read-only)&lt;/h1&gt;');
 });</code></pre>
@@ -4740,7 +4740,7 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn",
+            value: "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local",
           },
         ],
       },
@@ -4788,7 +4788,7 @@ public class FramingSecurityConfig {
             .headers(headers -&gt; headers
                 .frameOptions(frame -&gt; frame.disable()) <span class="tok-comment">// Avoid XFO conflict on partner-only read-only widget</span>
                 .contentSecurityPolicy(csp -&gt; csp
-                    .policyDirectives("default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn")
+                    .policyDirectives("default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local")
                 )
             );
         return http.build();
@@ -4863,7 +4863,7 @@ import { createFramingHardenedLabFlowApp } from './03-phong-thu-da-lop-clickjack
 
 const app = createFramingHardenedLabFlowApp({
   origin: 'https://app.labflow.vn',
-  allowedEmbedPartners: ['https://portal.fpt.edu.vn'],
+  allowedEmbedPartners: ['https://portal.demo.local'],
 });
 
 test('1. Sensitive page sends both CSP frame-ancestors none and X-Frame-Options DENY', () =&gt; {
@@ -4897,7 +4897,7 @@ test('3. Approved partner portal can frame read-only /embed/room-schedule, unapp
 
   const okPartner = evaluateFramingDecision({
     targetOrigin: app.origin,
-    ancestorChain: ['https://portal.fpt.edu.vn'],
+    ancestorChain: ['https://portal.demo.local'],
     httpHeaders: res.headers,
   });
   assert.equal(okPartner.allowed, true);
@@ -4914,7 +4914,7 @@ test('4. Nested double-framing chain is rejected when top ancestor is untrusted'
   const res = app.handleRequest({ method: 'GET', path: '/embed/room-schedule' });
   const nested = evaluateFramingDecision({
     targetOrigin: app.origin,
-    ancestorChain: ['https://free-voucher.example', 'https://portal.fpt.edu.vn'],
+    ancestorChain: ['https://free-voucher.example', 'https://portal.demo.local'],
     httpHeaders: res.headers,
   });
   assert.equal(nested.allowed, false);
@@ -4934,7 +4934,7 @@ test('6. Obsolete ALLOW-FROM and &lt;meta&gt; tags do NOT block framing on moder
   const allowFromVerdict = evaluateFramingDecision({
     targetOrigin: app.origin,
     ancestorChain: ['https://free-voucher.example'],
-    httpHeaders: { 'X-Frame-Options': 'ALLOW-FROM https://portal.fpt.edu.vn' },
+    httpHeaders: { 'X-Frame-Options': 'ALLOW-FROM https://portal.demo.local' },
   });
   assert.equal(allowFromVerdict.allowed, true);
 
@@ -5361,8 +5361,8 @@ Final booking states in LabFlow DB:
 <h4>B. <code>Content-Security-Policy: frame-ancestors</code> (chuẩn hiện đại)</h4>
 <p>Ở <a href="/courses/web-security/learn?lessonSlug=sec-2-4-csp">Bài 2.4</a>, bạn đã học Content Security Policy (CSP — <em>Chính sách Bảo mật Nội dung</em>) để chống XSS và thấy chỉ thị <code>frame-ancestors</code> (<em>danh sách khung cha được phép</em>) trong bảng tổng quan. Giờ là lúc đào sâu đúng chỉ thị này. So với <code>X-Frame-Options</code>, <code>frame-ancestors</code> giải quyết cùng lúc bốn bài toán lớn:</p>
 <ol>
-  <li><strong>Cho phép linh hoạt theo danh sách đối tác:</strong> Bạn có thể cấm tất cả (<code>frame-ancestors 'none'</code>), chỉ cho chính mình (<code>frame-ancestors 'self'</code>), hoặc cho đúng vài cổng đối tác tin cậy (<code>frame-ancestors 'self' https://portal.fpt.edu.vn</code>) — điều mà <code>X-Frame-Options</code> bó tay.</li>
-  <li><strong>Kiểm tra toàn bộ chuỗi khung cha (ancestor chain):</strong> Giả sử <code>evil.example</code> nhúng <code>portal.fpt.edu.vn</code>, rồi trang này lại nhúng <code>app.labflow.vn/embed/room-schedule</code>. Vì <code>frame-ancestors</code> rà soát <em>tất cả các khung bọc bên ngoài</em> lên tận tab cấp cao nhất, trình duyệt phát hiện <code>evil.example</code> ở đỉnh chuỗi và <strong>chặn đứng cả khung</strong>.</li>
+  <li><strong>Cho phép linh hoạt theo danh sách đối tác:</strong> Bạn có thể cấm tất cả (<code>frame-ancestors 'none'</code>), chỉ cho chính mình (<code>frame-ancestors 'self'</code>), hoặc cho đúng vài cổng đối tác tin cậy (<code>frame-ancestors 'self' https://portal.demo.local</code>) — điều mà <code>X-Frame-Options</code> bó tay.</li>
+  <li><strong>Kiểm tra toàn bộ chuỗi khung cha (ancestor chain):</strong> Giả sử <code>evil.example</code> nhúng <code>portal.demo.local</code>, rồi trang này lại nhúng <code>app.labflow.vn/embed/room-schedule</code>. Vì <code>frame-ancestors</code> rà soát <em>tất cả các khung bọc bên ngoài</em> lên tận tab cấp cao nhất, trình duyệt phát hiện <code>evil.example</code> ở đỉnh chuỗi và <strong>chặn đứng cả khung</strong>.</li>
   <li><strong>Thứ tự ưu tiên rõ ràng:</strong> Khi trình duyệt hiện đại thấy CSP <code>frame-ancestors</code>, nó <strong>tuân theo <code>frame-ancestors</code> và bỏ qua <code>X-Frame-Options</code></strong>. Nhờ đó bạn hoàn toàn yên tâm gửi kèm <code>X-Frame-Options: DENY</code> làm lớp dự phòng cho trình duyệt đời cổ trong khi trình duyệt mới chạy đúng theo <code>frame-ancestors</code>.</li>
   <li><strong>Triển khai êm bằng chế độ Report-Only:</strong> Hệt như <a href="/courses/web-security/learn?lessonSlug=sec-2-4-csp">Bài 2.4</a>, khi tiếp quản một hệ thống cũ ở công ty mà chưa rõ cổng đối tác nào đang nhúng trang mình hợp pháp, bạn gửi trước <code>Content-Security-Policy-Report-Only: frame-ancestors 'self'; report-to csp-endpoint</code> để thu báo cáo thật rồi mới bật chế độ chặn!</li>
 </ol>
@@ -5395,7 +5395,7 @@ Final booking states in LabFlow DB:
     <tr>
       <td>Cho phép đối tác ngoài cụ thể</td>
       <td><strong>Không hỗ trợ</strong> (<code>ALLOW-FROM</code> lỗi thời &amp; bị bỏ qua)</td>
-      <td><code>frame-ancestors 'self' https://portal.fpt.edu.vn</code></td>
+      <td><code>frame-ancestors 'self' https://portal.demo.local</code></td>
     </tr>
     <tr>
       <td>Dùng được trong thẻ HTML <code>&lt;meta&gt;</code>?</td>
@@ -5533,7 +5533,7 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
   Ancestors: https://evil.example -&gt; https://app.labflow.vn
   Verdict  : BLOCK | Reason: CSP frame-ancestors (rejected ancestor https://evil.example)
 5. Partner allowlist with frame-ancestors overrides X-Frame-Options: DENY
-  Ancestors: https://portal.fpt.edu.vn
+  Ancestors: https://portal.demo.local
   Verdict  : ALLOW | Reason: CSP frame-ancestors (all ancestors matched)
 6. Legacy browser (no CSP) falls back to X-Frame-Options: DENY
   Ancestors: https://evil.example
@@ -5565,7 +5565,7 @@ const FRAMED_DESTINATIONS = new Set(['iframe', 'frame', 'object', 'embed']);
 
 export function createFramingHardenedLabFlowApp({
   origin = 'https://app.labflow.vn',
-  allowedEmbedPartners = ['https://portal.fpt.edu.vn'],
+  allowedEmbedPartners = ['https://portal.demo.local'],
 } = {}) {
   const partnerList = allowedEmbedPartners.join(' ');
 
@@ -5651,19 +5651,19 @@ if (process.argv[1] &amp;&amp; import.meta.url === pathToFileURL(process.argv[1]
 
 B. Approved partner frames /embed/room-schedule
   HTTP status     : 200
-  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn
+  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local
   XFO header      : (none)
   Browser verdict : ALLOW (CSP frame-ancestors (all ancestors matched))
 
 C. Unapproved site frames /embed/room-schedule
   HTTP status     : 200
-  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn
+  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local
   XFO header      : (none)
   Browser verdict : BLOCK (CSP frame-ancestors (rejected ancestor https://fake-fpt.example))
 
-D. Nested attack: evil -&gt; portal.fpt.edu.vn -&gt; /embed/room-schedule
+D. Nested attack: evil -&gt; portal.demo.local -&gt; /embed/room-schedule
   HTTP status     : 200
-  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn
+  CSP header      : default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local
   XFO header      : (none)
   Browser verdict : BLOCK (CSP frame-ancestors (rejected ancestor https://free-voucher.example))</div>
 
@@ -5704,7 +5704,7 @@ app.get('/embed/room-schedule', (req, res) =&gt; {
   res.removeHeader('X-Frame-Options');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn"
+    "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local"
   );
   res.send('&lt;h1&gt;Lịch phòng trống (Chỉ đọc)&lt;/h1&gt;');
 });</code></pre>
@@ -5731,7 +5731,7 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn",
+            value: "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local",
           },
         ],
       },
@@ -5779,7 +5779,7 @@ public class FramingSecurityConfig {
             .headers(headers -&gt; headers
                 .frameOptions(frame -&gt; frame.disable()) <span class="tok-comment">// Tránh xung đột XFO trên widget chỉ-đọc dành riêng cho đối tác</span>
                 .contentSecurityPolicy(csp -&gt; csp
-                    .policyDirectives("default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.fpt.edu.vn")
+                    .policyDirectives("default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' https://portal.demo.local")
                 )
             );
         return http.build();
@@ -5854,7 +5854,7 @@ import { createFramingHardenedLabFlowApp } from './03-phong-thu-da-lop-clickjack
 
 const app = createFramingHardenedLabFlowApp({
   origin: 'https://app.labflow.vn',
-  allowedEmbedPartners: ['https://portal.fpt.edu.vn'],
+  allowedEmbedPartners: ['https://portal.demo.local'],
 });
 
 test('1. Sensitive page sends both CSP frame-ancestors none and X-Frame-Options DENY', () =&gt; {
@@ -5888,7 +5888,7 @@ test('3. Approved partner portal can frame read-only /embed/room-schedule, unapp
 
   const okPartner = evaluateFramingDecision({
     targetOrigin: app.origin,
-    ancestorChain: ['https://portal.fpt.edu.vn'],
+    ancestorChain: ['https://portal.demo.local'],
     httpHeaders: res.headers,
   });
   assert.equal(okPartner.allowed, true);
@@ -5905,7 +5905,7 @@ test('4. Nested double-framing chain is rejected when top ancestor is untrusted'
   const res = app.handleRequest({ method: 'GET', path: '/embed/room-schedule' });
   const nested = evaluateFramingDecision({
     targetOrigin: app.origin,
-    ancestorChain: ['https://free-voucher.example', 'https://portal.fpt.edu.vn'],
+    ancestorChain: ['https://free-voucher.example', 'https://portal.demo.local'],
     httpHeaders: res.headers,
   });
   assert.equal(nested.allowed, false);
@@ -5925,7 +5925,7 @@ test('6. Obsolete ALLOW-FROM and &lt;meta&gt; tags do NOT block framing on moder
   const allowFromVerdict = evaluateFramingDecision({
     targetOrigin: app.origin,
     ancestorChain: ['https://free-voucher.example'],
-    httpHeaders: { 'X-Frame-Options': 'ALLOW-FROM https://portal.fpt.edu.vn' },
+    httpHeaders: { 'X-Frame-Options': 'ALLOW-FROM https://portal.demo.local' },
   });
   assert.equal(allowFromVerdict.allowed, true);
 
@@ -6205,7 +6205,7 @@ function simulateBrowserMimeDecision({ contentType, xContentTypeOptions, body, i
      -&gt; Script XSS có chạy?   : false
 
 [3A] Bấm link ngoài từ trang /reset-password với Referrer-Policy: unsafe-url:
-     -&gt; Server ngoài thấy Referer : https://app.labflow.vn/reset-password?token=rst_live_99a8f2c1&amp;email=an@fpt.edu.vn
+     -&gt; Server ngoài thấy Referer : https://app.labflow.vn/reset-password?token=rst_live_99a8f2c1&amp;email=an@demo.local
 [3B] Với Referrer-Policy: strict-origin-when-cross-origin (chuẩn chung):
      -&gt; Server ngoài thấy Referer : https://app.labflow.vn/
 [3C] Với Referrer-Policy: no-referrer (dành riêng cho trang chứa token):
@@ -6996,7 +6996,7 @@ function simulateBrowserMimeDecision({ contentType, xContentTypeOptions, body, i
      -&gt; Script XSS có chạy?   : false
 
 [3A] Bấm link ngoài từ trang /reset-password với Referrer-Policy: unsafe-url:
-     -&gt; Server ngoài thấy Referer : https://app.labflow.vn/reset-password?token=rst_live_99a8f2c1&amp;email=an@fpt.edu.vn
+     -&gt; Server ngoài thấy Referer : https://app.labflow.vn/reset-password?token=rst_live_99a8f2c1&amp;email=an@demo.local
 [3B] Với Referrer-Policy: strict-origin-when-cross-origin (chuẩn chung):
      -&gt; Server ngoài thấy Referer : https://app.labflow.vn/
 [3C] Với Referrer-Policy: no-referrer (dành riêng cho trang chứa token):

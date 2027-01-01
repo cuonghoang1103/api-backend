@@ -200,7 +200,7 @@ function clientDomScriptUnsafe(fullBrowserUrl, initialHtml) {
 }
 
 console.log('=== 1. STORED XSS (saved in SQLite, runs for every viewer) ===');
-insertComment.run('B301', 'cuong', 'May chieu phong B301 hoat dong tot.');
+insertComment.run('B301', 'khanh', 'May chieu phong B301 hoat dong tot.');
 insertComment.run('B301', 'mallory', '&lt;img src=x onerror="fetch(&#92;'/api/admin/promote?u=mallory&#92;')"&gt;');
 const storedHtml = renderRoomPageUnsafe('B301');
 console.log('[HTML]   ', storedHtml);
@@ -226,7 +226,7 @@ console.log('[BROWSER CHECK]  ', detectExecutableMarkup(domAfterJs));
 db.close();</code></pre>
 
 <div class="out">=== 1. STORED XSS (saved in SQLite, runs for every viewer) ===
-[HTML]    &lt;h1&gt;Room B301&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;cuong:&lt;/b&gt; May chieu phong B301 hoat dong tot.&lt;/li&gt;&lt;li&gt;&lt;b&gt;mallory:&lt;/b&gt; &lt;img src=x onerror="fetch('/api/admin/promote?u=mallory')"&gt;&lt;/li&gt;&lt;/ul&gt;
+[HTML]    &lt;h1&gt;Room B301&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;khanh:&lt;/b&gt; May chieu phong B301 hoat dong tot.&lt;/li&gt;&lt;li&gt;&lt;b&gt;mallory:&lt;/b&gt; &lt;img src=x onerror="fetch('/api/admin/promote?u=mallory')"&gt;&lt;/li&gt;&lt;/ul&gt;
 [RESULT]  [ &#96;&lt;img&gt; event onerror="fetch('/api/admin/promote?u=mallory')"&#96; ]
 
 === 2. REFLECTED XSS (lives only in the malicious link) ===
@@ -964,7 +964,7 @@ function clientDomScriptUnsafe(fullBrowserUrl, initialHtml) {
 }
 
 console.log('=== 1. STORED XSS (saved in SQLite, runs for every viewer) ===');
-insertComment.run('B301', 'cuong', 'May chieu phong B301 hoat dong tot.');
+insertComment.run('B301', 'khanh', 'May chieu phong B301 hoat dong tot.');
 insertComment.run('B301', 'mallory', '&lt;img src=x onerror="fetch(&#92;'/api/admin/promote?u=mallory&#92;')"&gt;');
 const storedHtml = renderRoomPageUnsafe('B301');
 console.log('[HTML]   ', storedHtml);
@@ -990,7 +990,7 @@ console.log('[BROWSER CHECK]  ', detectExecutableMarkup(domAfterJs));
 db.close();</code></pre>
 
 <div class="out">=== 1. STORED XSS (saved in SQLite, runs for every viewer) ===
-[HTML]    &lt;h1&gt;Room B301&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;cuong:&lt;/b&gt; May chieu phong B301 hoat dong tot.&lt;/li&gt;&lt;li&gt;&lt;b&gt;mallory:&lt;/b&gt; &lt;img src=x onerror="fetch('/api/admin/promote?u=mallory')"&gt;&lt;/li&gt;&lt;/ul&gt;
+[HTML]    &lt;h1&gt;Room B301&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;khanh:&lt;/b&gt; May chieu phong B301 hoat dong tot.&lt;/li&gt;&lt;li&gt;&lt;b&gt;mallory:&lt;/b&gt; &lt;img src=x onerror="fetch('/api/admin/promote?u=mallory')"&gt;&lt;/li&gt;&lt;/ul&gt;
 [RESULT]  [ &#96;&lt;img&gt; event onerror="fetch('/api/admin/promote?u=mallory')"&#96; ]
 
 === 2. REFLECTED XSS (lives only in the malicious link) ===
@@ -3631,11 +3631,11 @@ const listPosts = db.prepare('SELECT id, author, body_md, body_html_clean, sanit
 
 const submissions = [
   {
-    author: 'minh@fpt.edu.vn',
+    author: 'minh@demo.local',
     md: 'Nhom minh cap nhat **tien do tuan 4** tai [Repo SWP391](https://github.com/org/labflow).',
   },
   {
-    author: 'mallory@fpt.edu.vn',
+    author: 'mallory@demo.local',
     md: 'Xem [diem danh](javascript:fetch(&#92;'/api/admin&#92;')) &lt;img src=x onerror="alert(1)"&gt;',
   },
 ];
@@ -3676,11 +3676,11 @@ console.log(&#96;  Truoc sanitise (OK) : &#36;{fixedPreSanitizeShortcode(postSan
 
 <div class="out">=== DEMO 3A: LUU MARKDOWN GOC + HTML DA LAM SACH TRONG SQLITE ===
 
-[Post #1 - minh@fpt.edu.vn] (policy: allowlist-v1)
+[Post #1 - minh@demo.local] (policy: allowlist-v1)
   Raw MD (cho Edit) : Nhom minh cap nhat **tien do tuan 4** tai [Repo SWP391](https://github.com/org/labflow).
   Clean HTML (View) : &lt;p&gt;Nhom minh cap nhat &lt;strong&gt;tien do tuan 4&lt;/strong&gt; tai &lt;a href=&quot;https://github.com/org/labflow&quot; rel="noopener noreferrer ugc nofollow"&gt;Repo SWP391&lt;/a&gt;.&lt;/p&gt;
 
-[Post #2 - mallory@fpt.edu.vn] (policy: allowlist-v1)
+[Post #2 - mallory@demo.local] (policy: allowlist-v1)
   Raw MD (cho Edit) : Xem [diem danh](javascript:fetch('/api/admin')) &lt;img src=x onerror="alert(1)"&gt;
   Clean HTML (View) : &lt;p&gt;Xem &lt;a&gt;diem danh&lt;/a&gt; &lt;/p&gt;
 
@@ -4553,11 +4553,11 @@ const listPosts = db.prepare('SELECT id, author, body_md, body_html_clean, sanit
 
 const submissions = [
   {
-    author: 'minh@fpt.edu.vn',
+    author: 'minh@demo.local',
     md: 'Nhom minh cap nhat **tien do tuan 4** tai [Repo SWP391](https://github.com/org/labflow).',
   },
   {
-    author: 'mallory@fpt.edu.vn',
+    author: 'mallory@demo.local',
     md: 'Xem [diem danh](javascript:fetch(&#92;'/api/admin&#92;')) &lt;img src=x onerror="alert(1)"&gt;',
   },
 ];
@@ -4598,11 +4598,11 @@ console.log(&#96;  Truoc sanitise (OK) : &#36;{fixedPreSanitizeShortcode(postSan
 
 <div class="out">=== DEMO 3A: LUU MARKDOWN GOC + HTML DA LAM SACH TRONG SQLITE ===
 
-[Post #1 - minh@fpt.edu.vn] (policy: allowlist-v1)
+[Post #1 - minh@demo.local] (policy: allowlist-v1)
   Raw MD (cho Edit) : Nhom minh cap nhat **tien do tuan 4** tai [Repo SWP391](https://github.com/org/labflow).
   Clean HTML (View) : &lt;p&gt;Nhom minh cap nhat &lt;strong&gt;tien do tuan 4&lt;/strong&gt; tai &lt;a href=&quot;https://github.com/org/labflow&quot; rel="noopener noreferrer ugc nofollow"&gt;Repo SWP391&lt;/a&gt;.&lt;/p&gt;
 
-[Post #2 - mallory@fpt.edu.vn] (policy: allowlist-v1)
+[Post #2 - mallory@demo.local] (policy: allowlist-v1)
   Raw MD (cho Edit) : Xem [diem danh](javascript:fetch('/api/admin')) &lt;img src=x onerror="alert(1)"&gt;
   Clean HTML (View) : &lt;p&gt;Xem &lt;a&gt;diem danh&lt;/a&gt; &lt;/p&gt;
 

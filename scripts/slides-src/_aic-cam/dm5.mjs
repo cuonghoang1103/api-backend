@@ -169,7 +169,7 @@ export function lesson(key,title,pages){
     const body=kind==='practice'&&worksheets[bai]?worksheet(worksheets[bai],args):special[kind]?special[kind](args):art[kind](args.slice(1))+note(args[0]);
     return trang(t,'<g data-hinh="1">'+body+'</g>',{buoc:Math.ceil(i*5/(pages.length-1))});
   });
-  const meta={khoa:'SWP391 project',duong:'courses/du-an-mot-minh-5-vai',chuong:bai.startsWith('1.')?'Five roles':bai.startsWith('2.')?'Planning':bai.startsWith('3.')?'Tracking':bai.startsWith('5.')?'Design':bai.startsWith('6.')?'Delivery':'Requirements',bai,
+  const meta={khoa:'SWP391 project',duong:'courses/du-an-mot-minh-5-vai',chuong:bai.startsWith('0.')?'Start here':bai.startsWith('7.')?'Iteration':bai.startsWith('8.')?'Integration':bai.startsWith('9.')?'Testing':bai.startsWith('1.')?'Five roles':bai.startsWith('2.')?'Planning':bai.startsWith('3.')?'Tracking':bai.startsWith('5.')?'Design':bai.startsWith('6.')?'Delivery':'Requirements',bai,
     chang:['book-open','list','clock','users','flag'].map(icon=>[icon])};
   const hide='<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   const slides=lamBo(meta,items).map(s=>({...s,body:hide+s.body
@@ -409,4 +409,16 @@ function worksheet(label,items){
       return tick(182,y-26,false)+left(275,y,s,968,ink,45);
     })+nv('cuongmini/viet',1535,809,475);
 }
-const worksheets={'2.1':'Scope reply','2.3':'Weekly schedule','2.5':'Approval request','3.1':'End of day','3.2':'Sunday audit','3.4':'Delay notice','3.6':'Meeting follow-up'};
+const worksheets={'7.6':'Release check','8.3':'Change request','9.1':'Test plan','9.2':'Boundary checks','9.3':'Unit report','9.4':'Integration and system checks','9.5':'Defect review','8.1':'Risk test','8.2':'Integration check','8.4':'Debt review','8.5':'Queue review','7.1':'Sprint planning','7.3':'Midweek health check','7.5':'Next experiment','0.2':'Your first week','0.3':'LabFlow reading route','2.1':'Scope reply','2.3':'Weekly schedule','2.5':'Approval request','3.1':'End of day','3.2':'Sunday audit','3.4':'Delay notice','3.6':'Meeting follow-up'};
+
+// Đọc phần việc còn lại theo từng ngày. Các đường dùng chung gốc và thang đo.
+function burn([label,plan,actual]){
+  const points=actual.split(' ').map(Number),target=plan.split(' ').map(Number);
+  const max=Math.max(...points,...target),x=i=>270+1400*i/(points.length-1),y=n=>704-355*n/max;
+  const line=(values,m,dash)=>pathLine(values.map((n,i)=>(i?'L':'M')+x(i)+' '+y(n)).join(' '),m,dash);
+  return left(146,248,label,1020,blue,46)+left(1190,248,'Plan',240,blue,44)+left(1490,248,'Actual',275,orange,44)+
+    pathLine('M220 310 V705 H1740',border)+line(target,blue,true)+line(points,orange)+
+    each(points,(v,i)=>rect(x(i)-10,y(v)-10,20,20,orange)+text(x(i),y(v)-43,String(v),180,orange,44)+
+      text(x(i),765,'Day '+(i+1),235,ink,43))+left(132,704,'0',78,blue,44);
+}
+art.burn=burn;

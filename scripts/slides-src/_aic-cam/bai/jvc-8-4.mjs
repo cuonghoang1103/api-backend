@@ -1,0 +1,21 @@
+export const title = "Locks and AQS";
+export const pages = [
+  ["cover", "Payment cannot wait forever.", "A transfer needs two accounts. Follow a failed acquisition, a safe retreat and the waiting queue behind an explicit Java lock."],
+  ["cycle", "Opposite acquisition order closes a cycle.", "Choose one account order or release the first lock when the second attempt expires.", "Holds account A", "Transfer A to B", "Holds account B", "Transfer B to A"],
+  ["fork", "Acquisition decides whether cleanup is legal.", "Enter the protected try block only after the lock was successfully acquired.", "tryLock with timeout/Wait up to the budget", "Success/Unlock in finally", "Timeout/Leave without unlocking"],
+  ["term", "A failed lock attempt leaves no owner here.", "The cleanup exception hides the interruption that explains why the worker left.", "java chay/jvc-8-4-lock-aqs/01-reentrantlock-tinh-nang.java", "buggy caught InterruptedException", "buggy finally threw: IllegalMonitorStateException"],
+  ["queue", "Fairness depends on the entry method.", "An untimed tryLock may bypass queued threads even on a fair ReentrantLock.", "New contender", "Next queued owner", "Immediate probe", "Oldest eligible waiter", "New", "Later", "First"],
+  ["lanes", "The buffer fills up.", "A producer must hold the lock while deciding whether another item fits.", "1", "Producer/Buffer/Consumer", "Checks space/Full/Outside", "Awaits notFull/Full/Enters", "Queued again/Space/Signals", "Rechecks/Space/Unlocks"],
+  ["lanes", "The producer joins the space waiters.", "Calling await releases the lock so the consumer can remove an order.", "2", "Producer/Buffer/Consumer", "Checks space/Full/Outside", "Awaits notFull/Full/Enters", "Queued again/Space/Signals", "Rechecks/Space/Unlocks"],
+  ["lanes", "A signal moves one producer back.", "The consumer still holds the lock while signalling that a slot is free.", "3", "Producer/Buffer/Consumer", "Checks space/Full/Outside", "Awaits notFull/Full/Enters", "Queued again/Space/Signals", "Rechecks/Space/Unlocks"],
+  ["lanes", "Recheck space after the handoff.", "A loop protects the producer if another contender takes the slot first.", "4", "Producer/Buffer/Consumer", "Checks space/Full/Outside", "Awaits notFull/Full/Enters", "Queued again/Space/Signals", "Rechecks/Space/Unlocks"],
+  ["parts", "One integer counts two kinds of claims.", "A writer must wait for unrelated readers to release their shared claims.", "Upper half/16 bits/Read holds", "Lower half/16 bits/Write holds", "Owner/Thread/Exclusive writer"],
+  ["guess", "Can a reader become the writer?", "A reader holds ReentrantReadWriteLock and needs to update. What works safely?", "Keep reading and request write", "Release, acquire write and recheck", "Request a fair lock"],
+  ["time", "B lets the read count reach zero.", "A waits for its own read claim and can block forever.", "Release read/Data may change", "Take write/Check again", "Downgrade/Take read before releasing write"],
+  ["lanes", "An optimistic read can straddle an update.", "Discard both local copies if the stamp fails validation.", "4", "Reader/Stamp/Writer", "Copies x/Initial/Idle", "Keeps old x/Busy/Updates pair", "Copies new y/Changed/Unlocks", "Validation fails/Changed/Done"],
+  ["inside", "AQS separates the policy from waiting.", "A custom mutex defines acquisition and release while AQS manages contention.", "ReentrantLock/Delegates to Sync", "AQS state/Atomic hold count", "CLH style queue/Links waiting threads"],
+  ["sequence", "An early unpark can pay for a later park.", "LockSupport keeps at most one permit and park can also return without consuming one.", "Sender/Permit/Waiter", "0/1/unpark", "0/1/Still one", "1/2/park returns"],
+  ["table", "Choose a lock from observed waiting.", "Measure wait time alongside throughput before adding a more complex lock.", "Short update/Use a monitor", "Deadline/Use timed tryLock", "Node callback/Avoid blocking the event loop"],
+  ["interview", "Does signal hand over the lock?", "It selects a waiter for reacquisition.", "The waiter checks again after taking the lock.", "The waiter runs inside the lock immediately."],
+  ["practice", "Follow an order through both queues.", "Fill the bounded buffer with orders.", "Remove one and inspect waiting producers.", "Explain which thread owns the lock at signal time."],
+];

@@ -1,0 +1,27 @@
+export const title = "Buffers, channels and the NIO selector";
+export const pages = [
+  ["cover", "How can one thread serve twenty clients?", "One client reads slowly. Trace the pending bytes and see how the server keeps answering everyone else."],
+  ["buffer", "The next write starts after the exclamation mark.", "Position advances with each byte while capacity stays fixed at sixteen.", "0"],
+  ["buffer", "Flip makes the written prefix readable.", "The old position becomes the new limit and reading begins at zero.", "1"],
+  ["buffer", "A partial read leaves three bytes in place.", "The unread interval runs from position five up to the limit at eight.", "2"],
+  ["buffer", "Compact moves the unread suffix to the front.", "The next write starts at position three and preserves the unread bytes.", "3"],
+  ["term", "The next read joins old and new bytes.", "Rewind reopens the same interval. Reset returns to a saved mark inside that interval.", "java 01-bytebuffer-vong-doi.java", "pos= 3, lim=16, cap=16, remaining=13:::After compact", "\"he!21\":::Joined bytes", "pos= 0, lim= 5, cap=16, remaining= 5:::After rewind"],
+  ["same", "A slice has its own cursor but shares storage.", "Original index 2", "Slice index 0", "Byte X", "Writing through the slice changes the original array to ABXDEFGH."],
+  ["fork", "A direct buffer can exhaust a separate budget.", "The direct allocation failed while the sample used only 4.41 MB of its 64 MB heap.", "ByteBuffer/Java object", "Heap buffer/Bytes in an array", "Direct buffer/Bytes in native memory"],
+  ["merge", "One file record can span two buffers.", "A gathering write joins the header and body. A scattering read separates them again.", "Two buffers", "Header", "Body", "33 bytes", "8 bytes", "25 bytes"],
+  ["inside", "A mapped file exposes bytes through memory addresses.", "The operating system can bring in a page when the program first touches it.", "MappedByteBuffer/Indexed access", "Virtual address/Part of a file", "File pages/4 MB mapping"],
+  ["sequence", "A transfer can bypass the application buffer.", "Advance by the returned count and handle zero progress before trying again.", "Application/Kernel/Socket", "0/1/Request transfer", "1/2/Send file data", "1/0/Report count"],
+  ["reactor", "The listener waits for a connection.", "Accepting creates a separate client channel for the loop to watch.", "0"],
+  ["reactor", "A readable client supplies a complete BULK line here.", "The loop queues a reply and tries writing immediately.", "1"],
+  ["reactor", "A partial write adds a second interest.", "Writable readiness lets the loop retry the remaining bytes.", "2"],
+  ["reactor", "Draining the queue removes write interest.", "The client stays registered for future reads.", "3"],
+  ["time", "A newline separates commands even across reads.", "Collect bytes through the delimiter before decoding a complete UTF-8 line.", "Read/Append bytes", "No newline/Keep suffix", "Newline/Decode line", "More bytes/Continue scanning"],
+  ["output", "The queue starts with a full reply.", "The server attempts the first write before asking for writable events.", "0"],
+  ["output", "A short write leaves the cursor inside the head.", "Keep the same buffer queued so the next attempt starts at its first unsent byte.", "1"],
+  ["guess", "What should happen after the final write?", "The reply queue is empty and the connection should stay open. Which interest remains?", "Read and write", "Read only", "Accept only"],
+  ["output", "The last byte changes what the selector should watch.", "B is correct. Keeping write interest as in A can wake the loop repeatedly with nothing to send.", "2"],
+  ["term", "One loop processed commands from twenty clients.", "One client sent two commands together, so the command count exceeded the connection count.", "java 05-selector-echo-server.java", "sun.nio.ch.KQueueSelectorImpl:::Selector", "[PONG, sticky_ok]:::Two replies", "524288 B:::Slow reader", "20/20:::Clients served"],
+  ["table", "When does each API return control?", "Slow work can stall either event loop.", "Blocking call/Wait for progress", "Selector/Try an operation now", "Async call/Receive completion", "Virtual thread/Block per task", "Node.js/Dispatch network callbacks"],
+  ["interview", "Does a readable key guarantee a whole message?", "Readiness only tells me to try reading.", "I keep partial bytes until the delimiter arrives.", "Each read returns exactly one command."],
+  ["practice", "Trace one slow reader beside a healthy client.", "Mark the first partial write", "Follow another client through a read", "Remove write interest after draining"]
+];

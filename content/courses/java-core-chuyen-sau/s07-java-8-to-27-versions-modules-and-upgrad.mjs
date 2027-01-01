@@ -500,7 +500,7 @@ OpenJDK 64-Bit Server VM Homebrew (build 21.0.9, mixed mode, sharing)</div>
      bool ZGenerational                            = false                                     {product} {default}</div>
 <p>Look at those four <code>{product}</code> lines on JDK 21.0.9: <code>UseG1GC = true</code> (ergonomically chosen default on this 10-core machine; JDK 27 JEP 523 makes G1 default in <em>every</em> environment), <code>ZGenerational = false</code> (opt-in in JDK 21 JEP 439, then non-generational ZGC was removed completely in JDK 24 JEP 490), and <code>EnableDynamicAgentLoading = true</code> (still allowed by default in JDK 21 with warnings under JEP 451 while preparing to turn off in a future release).</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Trap — turning on <code>--enable-preview</code> in a production service or shared library.</strong> What if your team enables <code>--enable-preview</code> in Maven just to use <code>StructuredTaskScope</code> on JDK 21? Two bad things happen: (1) with <code>--enable-preview</code>, <code>--release</code> must equal the exact <code>javac</code> version in use and every compiled <code>.class</code> gets stamped <code>65.65535</code>, so you cannot upgrade the production JVM from 21 → 25 LTS without recompiling and rewriting any changed preview APIs; (2) if you publish a shared internal JAR containing <code>65.65535</code> classes, every downstream microservice is forced to turn on <code>--enable-preview</code> or crash with <code>UnsupportedClassVersionError</code>. Use Preview features in experiments and spikes only — never in production artifacts.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — turning on <code>--enable-preview</code> in a production service or shared library.</strong> With javac 21.0.9 and <code>--enable-preview --release 21</code>, <code>javap -v</code> still reports major 65, minor 0 for an ordinary class. Only classes that depend on preview features are marked <code>65.65535</code>. Loading such a class requires Java 21 with <code>--enable-preview</code>, otherwise expect <code>UnsupportedClassVersionError</code>. Recompile for a newer release and check for API changes.</p></div>
 
 <h3>4. JDK distributions, licensing and the security cost of EOL runtimes</h3>
 <p>Everyday analogy: <strong>OpenJDK</strong> is like the upstream open-source Linux kernel — one shared codebase (<code>github.com/openjdk/jdk</code>) developed in the open under GPLv2 with the Classpath Exception. Just as companies rarely compile the Linux kernel from scratch and instead install Ubuntu, Fedora, or Debian, Java teams download pre-built, tested installers and Docker images from a <strong>JDK vendor (distribution)</strong>. To legally call their build "Java SE compatible", vendors run the <strong>TCK (Technology Compatibility Kit)</strong> — tens of thousands of conformance tests proving their binary behaves identically to the Java SE specification.</p>
@@ -1145,7 +1145,7 @@ OpenJDK 64-Bit Server VM Homebrew (build 21.0.9, mixed mode, sharing)</div>
      bool ZGenerational                            = false                                     {product} {default}</div>
 <p>Đọc bốn dòng <code>{product}</code> trên JDK 21.0.9: <code>UseG1GC = true</code> (được JVM tự chọn theo phần cứng trên máy 10 lõi này; tới JDK 27 JEP 523 thì G1 thành mặc định ở <em>mọi</em> môi trường), <code>ZGenerational = false</code> (ở JDK 21 JEP 439 phải bật chủ động, rồi tới JDK 24 JEP 490 gỡ hẳn ZGC không thế hệ), và <code>EnableDynamicAgentLoading = true</code> (ở JDK 21 JEP 451 vẫn cho phép mặc định nhưng cảnh báo để chuẩn bị tắt ở bản sau).</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — bật <code>--enable-preview</code> cho dịch vụ production hoặc thư viện dùng chung.</strong> Điều gì xảy ra nếu nhóm bạn bật <code>--enable-preview</code> trong Maven chỉ để dùng <code>StructuredTaskScope</code> trên JDK 21? Hai hậu quả đến ngay: (1) với <code>--enable-preview</code>, <code>--release</code> phải bằng đúng bản <code>javac</code> đang dùng và mọi tệp <code>.class</code> đều bị đóng dấu <code>65.65535</code>, nên khi nâng máy chủ từ 21 → 25 LTS bạn không thể chạy lại JAR cũ mà phải biên dịch lại và sửa mọi API preview đã đổi; (2) nếu bạn đóng gói JAR thư viện nội bộ có chứa lớp <code>65.65535</code>, mọi microservice dùng thư viện đó đều bị ép bật <code>--enable-preview</code> hoặc nổ <code>UnsupportedClassVersionError</code>. Chỉ dùng Preview để thử nghiệm — không bao giờ đưa lên production.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — bật <code>--enable-preview</code> cho dịch vụ production hoặc thư viện dùng chung.</strong> Dùng javac 21.0.9 với <code>--enable-preview --release 21</code>, chạy <code>javap -v</code> trên lớp thường vẫn thấy major 65, minor 0. Chỉ lớp phụ thuộc tính năng preview mới mang dấu <code>65.65535</code>. Khi nạp lớp đó cần Java 21 với <code>--enable-preview</code>, nếu không sẽ gặp <code>UnsupportedClassVersionError</code>. Khi nâng phiên bản, hãy dịch lại và kiểm tra thay đổi API.</p></div>
 
 <h3>4. Nhà phân phối JDK, giấy phép và cái giá bảo mật của bản hết hỗ trợ</h3>
 <p>Liên tưởng đời thường: <strong>OpenJDK</strong> giống như nhân hệ điều hành Linux mã nguồn mở — một kho mã nguồn gốc chung (<code>github.com/openjdk/jdk</code>) phát hành theo giấy phép GPLv2 kèm Classpath Exception (cho phép mã ứng dụng của bạn liên kết và chạy mà không phải mở mã nguồn). Giống như công ty hiếm khi tự biên dịch nhân Linux mà cài Ubuntu, Fedora hay Debian, đội làm Java tải bộ cài và ảnh Docker đóng gói sẵn từ một <strong>nhà phân phối JDK (JDK distribution)</strong>. Để được phép gọi bản dựng của mình là "tương thích chuẩn Java SE", nhà phân phối phải chạy qua bộ kiểm thử <strong>TCK (Technology Compatibility Kit — bộ kiểm thử tương thích công nghệ)</strong> gồm hàng chục nghìn phép kiểm chứng minh bản dựng chạy giống hệt đặc tả Java SE.</p>
@@ -1490,7 +1490,53 @@ module ct.cache.cli {
     requires java.logging;
     <span class="tok-comment">// Notice: NO "requires ct.cache.memory" — discovered via ServiceLoader at runtime!</span>
 }</code></pre>
+<p>Save each file under the path in its comment. The fingerprint is a sample label.</p>
+<pre><code class="language-java">// mods/ct.cache.api/ct/cache/spi/CacheStore.java
+package ct.cache.spi;
+public interface CacheStore {
+    void set(String k, String v);
+    String get(String k);
+    Object inspectRaw(String k);
+}
 
+// mods/ct.cache.api/ct/cache/internal/InternalSigningKey.java
+package ct.cache.internal;
+public final class InternalSigningKey {
+    private final String secret = "demo";
+    public String fingerprint() { return "sha256:internal"; }
+}
+
+// mods/ct.cache.api/ct/cache/api/CacheClient.java
+package ct.cache.api;
+import ct.cache.spi.CacheStore;
+import java.util.ServiceLoader;
+public record CacheClient(CacheStore store) {
+    public static CacheClient discover() {
+        return new CacheClient(ServiceLoader.load(CacheStore.class).findFirst().orElseThrow());
+    }
+    public void set(String k, String v) { store.set(k, v); }
+    public String get(String k) { return store.get(k); }
+    public Object inspectRaw(String k) { return store.inspectRaw(k); }
+    public String providerName() {
+        var type = store.getClass();
+        return type.getSimpleName() + " (module=" + type.getModule().getName() + ")";
+    }
+    public String keyFingerprint() { return new ct.cache.internal.InternalSigningKey().fingerprint(); }
+}
+
+// mods/ct.cache.memory/ct/cache/memory/model/CacheEntry.java
+package ct.cache.memory.model;
+public record CacheEntry(String value, int version) {}
+
+// mods/ct.cache.memory/ct/cache/memory/InMemoryStore.java
+package ct.cache.memory;
+import ct.cache.memory.model.CacheEntry;
+public final class InMemoryStore implements ct.cache.spi.CacheStore {
+    private final java.util.Map&lt;String, CacheEntry&gt; data = new java.util.HashMap&lt;&gt;();
+    public void set(String k, String v) { data.put(k, new CacheEntry(v, 1)); }
+    public String get(String k) { return data.containsKey(k) ? data.get(k).value() : null; }
+    public Object inspectRaw(String k) { return data.get(k); }
+}</code></pre>
 <p>Inside <code>ct.cache.api</code>, we put a <code>public</code> class <code>ct.cache.internal.InternalSigningKey</code> inside an unexported package. Inside <code>ct.cache.cli/ct/cache/cli/Main.java</code>, we load the store via <code>ServiceLoader</code>, reflect on <code>CacheEntry.version</code> (allowed via <code>opens</code>), and attempt to reflect on <code>InternalSigningKey.secret</code> (blocked):</p>
 <pre><code class="language-java"><span class="tok-comment">// mods/ct.cache.cli/ct/cache/cli/Main.java</span>
 package ct.cache.cli;
@@ -1534,6 +1580,14 @@ public final class Main {
         }
     }
 }</code></pre>
+<pre><code class="language-bash">javac -d out-mods --module-source-path mods &#36;(find mods -name '*.java')
+java --module-path out-mods --module ct.cache.cli/ct.cache.cli.Main
+javap -v out-mods/ct.cache.memory/module-info.class
+mkdir -p mlib
+for m in ct.cache.api ct.cache.memory ct.cache.cli; do
+    jar --create --file "mlib/&#36;m.jar" -C "out-mods/&#36;m" .
+done</code></pre>
+<p>The boot layer size depends on the runtime image.</p>
 <div class="out">=== CTCache Modular App ===
 Main module     = ct.cache.cli (isNamed=true)
 Boot layer size = 48 modules
@@ -2130,7 +2184,53 @@ module ct.cache.cli {
     requires java.logging;
     <span class="tok-comment">// Để ý: KHÔNG có "requires ct.cache.memory" — tự tìm thấy qua ServiceLoader lúc chạy!</span>
 }</code></pre>
+<p>Lưu từng tệp theo đường dẫn ở dòng chú thích. Dấu vân tay ở đây là chuỗi minh hoạ.</p>
+<pre><code class="language-java">// mods/ct.cache.api/ct/cache/spi/CacheStore.java
+package ct.cache.spi;
+public interface CacheStore {
+    void set(String k, String v);
+    String get(String k);
+    Object inspectRaw(String k);
+}
 
+// mods/ct.cache.api/ct/cache/internal/InternalSigningKey.java
+package ct.cache.internal;
+public final class InternalSigningKey {
+    private final String secret = "demo";
+    public String fingerprint() { return "sha256:internal"; }
+}
+
+// mods/ct.cache.api/ct/cache/api/CacheClient.java
+package ct.cache.api;
+import ct.cache.spi.CacheStore;
+import java.util.ServiceLoader;
+public record CacheClient(CacheStore store) {
+    public static CacheClient discover() {
+        return new CacheClient(ServiceLoader.load(CacheStore.class).findFirst().orElseThrow());
+    }
+    public void set(String k, String v) { store.set(k, v); }
+    public String get(String k) { return store.get(k); }
+    public Object inspectRaw(String k) { return store.inspectRaw(k); }
+    public String providerName() {
+        var type = store.getClass();
+        return type.getSimpleName() + " (module=" + type.getModule().getName() + ")";
+    }
+    public String keyFingerprint() { return new ct.cache.internal.InternalSigningKey().fingerprint(); }
+}
+
+// mods/ct.cache.memory/ct/cache/memory/model/CacheEntry.java
+package ct.cache.memory.model;
+public record CacheEntry(String value, int version) {}
+
+// mods/ct.cache.memory/ct/cache/memory/InMemoryStore.java
+package ct.cache.memory;
+import ct.cache.memory.model.CacheEntry;
+public final class InMemoryStore implements ct.cache.spi.CacheStore {
+    private final java.util.Map&lt;String, CacheEntry&gt; data = new java.util.HashMap&lt;&gt;();
+    public void set(String k, String v) { data.put(k, new CacheEntry(v, 1)); }
+    public String get(String k) { return data.containsKey(k) ? data.get(k).value() : null; }
+    public Object inspectRaw(String k) { return data.get(k); }
+}</code></pre>
 <p>Bên trong <code>ct.cache.api</code>, ta đặt một lớp <code>public</code> tên <code>ct.cache.internal.InternalSigningKey</code> trong gói nội bộ không xuất ra ngoài. Ở <code>ct.cache.cli/ct/cache/cli/Main.java</code>, ta nạp bộ lưu cache qua <code>ServiceLoader</code>, phản chiếu vào trường <code>private</code> <code>CacheEntry.version</code> (được phép nhờ <code>opens</code>), rồi thử phản chiếu vào <code>InternalSigningKey.secret</code> (bị chặn đứng):</p>
 <pre><code class="language-java"><span class="tok-comment">// mods/ct.cache.cli/ct/cache/cli/Main.java</span>
 package ct.cache.cli;
@@ -2174,6 +2274,14 @@ public final class Main {
         }
     }
 }</code></pre>
+<pre><code class="language-bash">javac -d out-mods --module-source-path mods &#36;(find mods -name '*.java')
+java --module-path out-mods --module ct.cache.cli/ct.cache.cli.Main
+javap -v out-mods/ct.cache.memory/module-info.class
+mkdir -p mlib
+for m in ct.cache.api ct.cache.memory ct.cache.cli; do
+    jar --create --file "mlib/&#36;m.jar" -C "out-mods/&#36;m" .
+done</code></pre>
+<p>Số mô-đun ở lớp khởi động tuỳ bộ chạy Java.</p>
 <div class="out">=== CTCache Modular App ===
 Main module     = ct.cache.cli (isNamed=true)
 Boot layer size = 48 modules
@@ -3181,6 +3289,7 @@ Record tu JDK 16 da CHONG sua final: IllegalAccessException: Can not set final i
 <div class="lz-layer"><span class="lz-k">Running on JDK 8</span><span class="lz-v">Java 8 does not know about <code>Multi-Release</code> at all — it simply ignores <code>META-INF/versions/</code> and loads the root <code>ct/mrjar/HexEncoder.class</code> (major 52).</span></div>
 </div>
 
+<p>Save each source path below relative to <code>05-mrjar/</code>.</p>
 <p>Let's build, inspect, and execute a real 3-version MR-JAR (Java 8 base + JDK 17 + JDK 21) in Demo 5 (<code>05-mrjar/</code>):</p>
 <pre><code class="language-java"><span class="tok-comment">// src-base/ct/mrjar/HexEncoder.java (compiled with --release 8)</span>
 package ct.mrjar;
@@ -3209,6 +3318,26 @@ public final class HexEncoder {
         return "META-INF/versions/21 (HexFormat on JDK " + Runtime.version().feature() + ")";
     }
     public static String toHex(byte[] data) { return HexFormat.of().formatHex(data); }
+}
+
+// src-base/ct/mrjar/MrJarMain.java
+package ct.mrjar;
+public final class MrJarMain {
+    public static void main(String[] args) {
+        byte[] data = "CTCache-v2".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        System.out.println("Runtime JDK  = " + System.getProperty("java.version"));
+        System.out.println("Loaded impl  = " + HexEncoder.implName());
+        System.out.println("Hex output   = " + HexEncoder.toHex(data));
+    }
+}
+
+// src-17/ct/mrjar/HexEncoder.java
+package ct.mrjar;
+public final class HexEncoder {
+    public static String implName() {
+        return "META-INF/versions/17 (HexFormat on JDK " + Runtime.version().feature() + ")";
+    }
+    public static String toHex(byte[] data) { return java.util.HexFormat.of().formatHex(data); }
 }</code></pre>
 <pre><code class="language-bash"><span class="tok-comment"># Compile base (major 52), v17 (major 61), v21 (major 65) and package into ONE JAR</span>
 javac --release 8 -d build/demo5/base 05-mrjar/src-base/ct/mrjar/*.java
@@ -3977,6 +4106,7 @@ Record tu JDK 16 da CHONG sua final: IllegalAccessException: Can not set final i
 <div class="lz-layer"><span class="lz-k">Chạy trên JDK 8</span><span class="lz-v">Java 8 không hề biết khái niệm <code>Multi-Release</code> — nó bỏ qua hẳn <code>META-INF/versions/</code> và nạp <code>ct/mrjar/HexEncoder.class</code> ở thư mục gốc (major 52).</span></div>
 </div>
 
+<p>Lưu từng đường dẫn mã nguồn dưới đây tính từ thư mục <code>05-mrjar/</code>.</p>
 <p>Hãy tự tay đóng gói, kiểm tra cấu trúc và chạy một MR-JAR thật gồm 3 phiên bản (nền Java 8 + JDK 17 + JDK 21) trong Demo 5 (<code>05-mrjar/</code>):</p>
 <pre><code class="language-java"><span class="tok-comment">// src-base/ct/mrjar/HexEncoder.java (biên dịch với --release 8)</span>
 package ct.mrjar;
@@ -4005,6 +4135,26 @@ public final class HexEncoder {
         return "META-INF/versions/21 (HexFormat on JDK " + Runtime.version().feature() + ")";
     }
     public static String toHex(byte[] data) { return HexFormat.of().formatHex(data); }
+}
+
+// src-base/ct/mrjar/MrJarMain.java
+package ct.mrjar;
+public final class MrJarMain {
+    public static void main(String[] args) {
+        byte[] data = "CTCache-v2".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        System.out.println("Runtime JDK  = " + System.getProperty("java.version"));
+        System.out.println("Loaded impl  = " + HexEncoder.implName());
+        System.out.println("Hex output   = " + HexEncoder.toHex(data));
+    }
+}
+
+// src-17/ct/mrjar/HexEncoder.java
+package ct.mrjar;
+public final class HexEncoder {
+    public static String implName() {
+        return "META-INF/versions/17 (HexFormat on JDK " + Runtime.version().feature() + ")";
+    }
+    public static String toHex(byte[] data) { return java.util.HexFormat.of().formatHex(data); }
 }</code></pre>
 <pre><code class="language-bash"><span class="tok-comment"># Biên dịch bản gốc (major 52), v17 (major 61), v21 (major 65) rồi đóng vào MỘT tệp JAR</span>
 javac --release 8 -d build/demo5/base 05-mrjar/src-base/ct/mrjar/*.java

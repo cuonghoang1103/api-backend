@@ -1,0 +1,27 @@
+export const title = "Inside the Stream pipeline";
+export const pages = [
+  ["cover", "Why did the counter stay at zero?", "Five records went into a stream and count returned five. Follow the work Java could skip and the work it had to do."],
+  ["time", "Intermediate operations build a plan for later.", "The cache pipeline stores links between stages before any record has to move.", "Head/Source list", "Filter/Keep hits", "Map/Extract keys", "Sort/Order keys"],
+  ["term", "The implementation walks backward to build its receivers.", "Each stage wraps the receiver it will call when an element arrives.", "javap -c -p java.util.stream.AbstractPipeline", "16: getfield      #7:::Previous stage", "23: invokevirtual #235:::Wrap receiver", "32: goto          7:::Repeat"],
+  ["sinks", "Start with the receiver that needs one match.", "The terminal operation findFirst will keep the first value that reaches it.", "0"],
+  ["sinks", "The filter wraps the receiver for findFirst.", "Only a code equal to A-3 can reach the receiver on the right.", "1"],
+  ["sinks", "The outer receiver expands each group.", "The source can now send a group into flatMap and let values travel forward.", "2"],
+  ["stream", "The first call produces A-1 and goes no further.", "The filter rejects A-1 before the terminal receiver sees it.", "0"],
+  ["stream", "The next request stays inside group A.", "A-2 fails the same comparison and findFirst still has no result.", "1"],
+  ["stream", "The third code reaches the terminal receiver.", "A-3 passes the filter and becomes the first result in encounter order.", "2"],
+  ["stream", "A cancellation check stops the inner traversal.", "The sequential JDK 21 run produced only three of fifteen possible codes.", "3"],
+  ["guess", "How often will peek run before count?", "The list contains five items. A one-to-one map comes before peek and count on JDK 21.", "Five times", "Once", "Zero times in this run"],
+  ["fork", "An exact size can answer count immediately.", "C is correct. A assumes traversal is mandatory even when map preserves the known size.", "Five records/SIZED source", "map keeps size/peek ran = 0 times", "filter may drop items/peek ran = 5 times"],
+  ["splits", "Two equally sized sources split very differently.", "ArrayList divides an index range. LinkedList copies an initial batch into an array in this run.", "ArrayList/2500/2500", "LinkedList/1024/3976"],
+  ["table", "Source flags carry guarantees.", "A split must respect the advertised characteristics.", "SIZED and SUBSIZED/Exact total and child sizes", "ORDERED, SORTED/Encounter order and sorting", "DISTINCT, NONNULL/Unique elements and no nulls", "IMMUTABLE/No structural changes", "CONCURRENT/Supports concurrent changes"],
+  ["time", "Sorting can delay the first result indefinitely.", "A global sort of an unbounded unsorted source cannot emit its first value this way.", "Source/Keep arriving", "Sort/Retain values", "End/Still waiting", "Limit/No value yet"],
+  ["merge", "A parallel collector combines private partial results.", "The measured reduction used 64 containers, 63 combinations and one final conversion.", "100,000 requests", "Local counts", "Local counts", "One report", "Accumulate", "Accumulate"],
+  ["table", "A collector flag grants permission to skip work.", "Incorrect declarations can lose updates or return an object of the wrong type.", "IDENTITY_FINISH/May skip the final conversion", "UNORDERED/Result ignores encounter order", "CONCURRENT/Supports shared accumulation"],
+  ["bars", "Splitting costs can erase a parallel speedup.", "Array serial", "68 ms", "Array parallel", "17 ms", "Linked parallel", "22 ms", "Iterate parallel", "148 ms", "All four runs computed the same sum over two million inputs on the lesson machine."],
+  ["term", "A bad starting value gets counted repeatedly.", "Parallel reduction needs an associative operation and a starting value that leaves each partial result unchanged.", "java 05-parallel-spliterator-va-pool.java", "Non-associative reduce(0, a-b) : seq=-10, par=0", "Broken identity reduce(10, sum): seq=20, par=50"],
+  ["parts", "One input can emit several tags or none.", "mapMulti hands each emitted tag directly to the next receiver in this example.", "k1/hot, user, vip/Three tags", "k2/Empty/No tag", "k3/session/One tag"],
+  ["windows", "A fixed window can finish with a shorter group.", "JDK 24 Gatherers can express this intermediate operation. The JDK 21 example groups by index.", "10 20 30 40 50 60 70"],
+  ["pairs", "JavaScript array methods can do more work up front.", "Array map", "Build the result array", "Generator", "Yield on demand", "Java streams and lazy iterator helpers can stop when the consumer has enough values."],
+  ["interview", "Can I log every cache hit inside peek?", "A sized count may skip traversal entirely.", "I would make required logging explicit.", "Every intermediate step runs once per item."],
+  ["practice", "Predict the work before timing the pipeline.", "Compare map and filter before count", "Mark the first match in group A", "Check both sums before comparing speed"]
+];

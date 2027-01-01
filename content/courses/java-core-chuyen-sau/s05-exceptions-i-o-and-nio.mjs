@@ -4819,7 +4819,7 @@ class ZeroCopyTransferTo {
             while (pos &lt; size) {
                 long moved = in.transferTo(pos, size - pos, out);
                 soLanGoi++;
-                if (moved == 0) break;
+                if (moved == 0) throw new IOException(pos &gt;= in.size() ? "Unexpected EOF" : "No progress");
                 pos += moved;
             }
         }
@@ -4851,7 +4851,7 @@ class ZeroCopyTransferTo {
         }, "tcp-sink");
         server.setDaemon(true);
         server.start();
-        serverSanSang.await();
+        if (!serverSanSang.await(5, java.util.concurrent.TimeUnit.SECONDS)) throw new IOException("Server timeout");
 
         long t0 = System.nanoTime();
         long soLanGoi = 0;
@@ -4862,6 +4862,7 @@ class ZeroCopyTransferTo {
                 while (pos &lt; kichThuoc) {
                     long moved = fc.transferTo(pos, kichThuoc - pos, client);
                     soLanGoi++;
+                    if (moved == 0) throw new IOException(pos &gt;= fc.size() ? "Unexpected EOF" : "No progress");
                     pos += moved;
                 }
             } else {
@@ -4877,13 +4878,56 @@ class ZeroCopyTransferTo {
             }
         }
         server.join(5000);
+        if (server.isAlive() || tongNhan.get() != kichThuoc) throw new IOException("Incomplete transfer");
         long elapsed = System.nanoTime() - t0;
         String ten = dungTransferTo ? "FileChannel.transferTo -&gt; Socket" : "HeapByteBuffer(8KB) -&gt; Socket   ";
         System.out.printf("  %s | %6.2f ms | so lan goi ghi=%4d | nhan=%d B (khop=%s)%n",
                 ten, elapsed / 1e6, soLanGoi, tongNhan.get(), tongNhan.get() == kichThuoc);
     }
-    <span class="tok-comment">// (main() creates a 32 MB temp file, warms up 1 pass, measures disk &amp; TCP, and cleans up in finally)</span>
+
+    static void doDia(Path src, Path dst, boolean print) throws IOException {
+        long t = System.nanoTime();
+        try (var in = Files.newInputStream(src); var out = Files.newOutputStream(dst)) {
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) != -1;) out.write(buf, 0, n);
+        }
+        if (print) System.out.printf("  Classic Stream byte[8KB]:  %7.2f ms | kich thuoc dich=%d B%n",
+                (System.nanoTime() - t) / 1e6, Files.size(dst));
+        t = System.nanoTime();
+        try (var in = FileChannel.open(src);
+             var out = FileChannel.open(dst, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
+            var b = ByteBuffer.allocateDirect(65536);
+            while (in.read(b) != -1) {
+                b.flip();
+                while (b.hasRemaining()) out.write(b);
+                b.clear();
+            }
+        }
+        if (print) System.out.printf("  FileChannel DirectBuf 64KB:%7.2f ms | kich thuoc dich=%d B%n",
+                (System.nanoTime() - t) / 1e6, Files.size(dst));
+        long[] a = chepTransferTo(src, dst);
+        if (print) System.out.printf("  FileChannel.transferTo():  %7.2f ms | so lan goi=%d | kich thuoc dich=%d B%n",
+                a[0] / 1e6, a[1], Files.size(dst));
+    }
+
+    public static void main(String[] args) throws Exception {
+        Path src = Files.createTempFile("nio", ".src");
+        try {
+            Path dst = Files.createTempFile("nio", ".dst");
+            try {
+                Files.write(src, new byte[32 * 1024 * 1024]);
+                doDia(src, dst, false);
+                System.out.println("=== 1) Chep tep 32 MB tren dia (sau 1 luot lam nong) ===");
+                doDia(src, dst, true);
+                if (Files.mismatch(src, dst) != -1) throw new IOException("Copy mismatch");
+                System.out.println("=== 2) Gui tep 32 MB qua TCP loopback 127.0.0.1:18852 ===");
+                guiQuaTcp(src, 18852, false);
+                guiQuaTcp(src, 18852, true);
+            } finally { Files.deleteIfExists(dst); }
+        } finally { Files.deleteIfExists(src); }
+    }
 }</code></pre>
+<p>Timings and call counts vary by machine and run.</p>
 <div class="out">=== 1) Chep tep 32 MB tren dia (sau 1 luot lam nong) ===
   Classic Stream byte[8KB]:   106.76 ms | kich thuoc dich=33554432 B
   FileChannel DirectBuf 64KB:  44.86 ms | kich thuoc dich=33554432 B
@@ -4893,7 +4937,7 @@ class ZeroCopyTransferTo {
   FileChannel.transferTo -&gt; Socket |   5.73 ms | so lan goi ghi=   1 | nhan=33554432 B (khop=true)</div>
 <p>Read section 2 of that output (one run on JDK 21.0.9, macOS arm64; repeat run gave 31.28 ms vs 5.82 ms): sending 32 MB from a file to a TCP socket via an 8 KB heap buffer required <strong>4,096 write calls</strong> and <strong>40.03 ms</strong>, while <code>FileChannel.transferTo()</code> finished in <strong>5.73 ms</strong> with <strong>1 call</strong> and zero user-space payload copies. Keep in mind that 40.03 ms vs 5.73 ms comes from a single run on localhost loopback with the receiver on the same machine, not a universal speedup factor: <strong>on a real network, NIC bandwidth governs throughput, so the primary gain is saving CPU cycles and reducing GC pressure</strong>. In practice, Apache Kafka uses <code>FileChannel.transferTo()</code> on the consumer log-read path to stream log segments straight from the OS page cache to sockets (when TLS is not enabled on that connection), reducing CPU and GC overhead. (Note: when TLS encryption or on-the-fly GZIP compression is applied inside the JVM, the JVM must read bytes into user space to encrypt/compress them, so kernel zero-copy no longer applies unless offloaded to TLS termination like nginx or kTLS.)</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Trap — assuming one <code>transferTo(0, fileSize, target)</code> call transfers the entire file silently truncates large files in production.</strong> The Javadoc of <code>FileChannel.transferTo()</code> explicitly warns that it <em>may transfer fewer bytes than requested</em> — for example, OS kernels cap a single <code>sendfile</code> call (often 2 GB minus one page on Linux, or 8 MB chunks in older JDK builds), and a non-blocking <code>SocketChannel</code> stops as soon as the kernel send buffer fills up (returning <code>0</code> until <code>OP_WRITE</code> fires). Always wrap <code>transferTo()</code> and <code>transferFrom()</code> in a <code>while (pos &lt; size)</code> loop and advance <code>pos += moved</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — assuming one <code>transferTo(0, fileSize, target)</code> call transfers the entire file silently truncates large files in production.</strong> The Javadoc of <code>FileChannel.transferTo()</code> explicitly warns that it <em>may transfer fewer bytes than requested</em> — for example, OS kernels cap a single <code>sendfile</code> call (often 2 GB minus one page on Linux, or 8 MB chunks in older JDK builds), and a non-blocking <code>SocketChannel</code> stops as soon as the kernel send buffer fills up (returning <code>0</code> until <code>OP_WRITE</code> fires). For a stable file, stop at the original size. Advance only by positive counts. Zero before the end can mean early EOF (the file shrank) or no progress. For either blocking target here, fail explicitly. For a full non-blocking socket, keep the offset and resume on <code>OP_WRITE</code>.</p></div>
 
 <h3>5. Non-blocking Selector: build a single-threaded echo server</h3>
 <p>Everyday analogy: imagine a restaurant with 1,000 seated tables. Classic BIO hires 1,000 waiters — one waiter standing motionless beside each table waiting for the customer to look up. A <strong>Selector</strong> hires <em>one</em> attentive floor manager holding a call-button board: whenever any table presses its button (a new customer walks in = <code>OP_ACCEPT</code>, a table speaks an order = <code>OP_READ</code>, or the kitchen window opens for a delayed tray = <code>OP_WRITE</code>), the board lights up with <em>only</em> the active tables. The manager handles them quickly and returns to watching the board.</p>
@@ -4923,7 +4967,7 @@ public abstract class java.nio.channels.SelectionKey {
 <ul>
 <li><strong><code>select()</code> vs <code>select(timeout)</code> vs <code>selectNow()</code>:</strong> <code>select()</code> blocks indefinitely until at least one registered channel is ready (or woken up); <code>select(long timeout)</code> blocks at most <code>timeout</code> ms; <code>selectNow()</code> never blocks and returns immediately (returning <code>0</code> if nothing is ready).</li>
 <li><strong><code>selector.wakeup()</code>:</strong> immediately unblocks a thread currently asleep in <code>select()</code> (used in <code>05-selector-echo-server.java</code> during graceful shutdown so the loop exits immediately instead of waiting out the 200 ms timeout). If no thread is currently inside <code>select()</code>, the <em>next</em> <code>select()</code> call returns right away.</li>
-<li><strong>Thread safety &amp; why <code>channel.register(selector, ...)</code> from another thread can hang:</strong> while <code>wakeup()</code> is thread-safe, a <code>Selector</code>'s key sets (<code>keys()</code>, <code>selectedKeys()</code>) are <strong>not thread-safe</strong>. Crucially, <code>select()</code> holds internal locks on the selector and key sets while blocking in the OS — so if another thread calls <code>channel.register(selector, ...)</code> directly while the event-loop thread is sleeping in <code>select()</code>, <strong><code>register()</code> blocks waiting for those locks</strong> until <code>select()</code> wakes up. Production event loops (like Netty) solve this by having external threads push registration tasks into a <code>ConcurrentLinkedQueue</code> and call <code>selector.wakeup()</code>, letting the Selector thread itself run <code>register()</code>.</li>
+<li><strong>Thread safety in JDK 21.</strong> The selector and its registered key set (<code>keys()</code>) are thread-safe. Its selected (<code>selectedKeys()</code>) and cancelled key sets are not. Changes to registrations or interest sets during selection take effect on the next selection. Do not assume that <code>register()</code> waits for <code>select()</code> to return. One simple design is to enqueue work in a <code>ConcurrentLinkedQueue</code>, call <code>wakeup()</code> and let the loop register channels and iterate the selected keys.</li>
 <li><strong><code>key.cancel()</code> and <code>key.isValid()</code>:</strong> calling <code>key.cancel()</code> (or closing the channel) marks the key invalid immediately (<code>isValid()</code> turns <code>false</code>) and places it in the cancelled-key set, but actual deregistration from OS <code>epoll</code>/<code>kqueue</code> completes on the <em>next</em> <code>select()</code> call. Always guard event dispatch with <code>if (!key.isValid()) continue;</code>.</li>
 </ul>
 
@@ -4961,11 +5005,103 @@ class SelectorEchoServer {
         final Queue&lt;ByteBuffer&gt; hangDoiGhi = new ArrayDeque&lt;&gt;();
     }
 
-    <span class="tok-comment">// Core Reactor loop running on ONE thread: "nio-selector-loop"</span>
-    <span class="tok-comment">// Selector selector = Selector.open();</span>
-    <span class="tok-comment">// ssc.configureBlocking(false); ssc.bind(...); ssc.register(selector, SelectionKey.OP_ACCEPT);</span>
-    <span class="tok-comment">// while (!dung.stop) { selector.select(200); ... it.remove(); if (!key.isValid()) continue; ... }</span>
-    <span class="tok-comment">// On shutdown: dung.stop = true; selector.wakeup();</span>
+    static String client(int id) throws Exception {
+        try (Socket socket = new Socket("127.0.0.1", PORT)) {
+            socket.setSoTimeout(10000);
+            var out = socket.getOutputStream();
+            var in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+            String request = switch (id) {
+                case 0 -&gt; "ECHO xin_chào_half&#92;n";
+                case 1 -&gt; "PING&#92;nECHO sticky_ok&#92;n";
+                case 2 -&gt; "BULK&#92;n";
+                default -&gt; "ECHO client-" + id + "&#92;n";
+            };
+            byte[] b = request.getBytes(StandardCharsets.UTF_8);
+            if (id == 0) {
+                int cut = "ECHO xin_ch".length() + 1;
+                out.write(b, 0, cut);
+                Thread.sleep(30);
+                out.write(b, cut, b.length - cut);
+            } else out.write(b);
+            if (id == 2) Thread.sleep(150);
+            String reply = Objects.requireNonNull(in.readLine());
+            if (id == 1) reply = List.of(reply, in.readLine()).toString();
+            String expected = switch (id) {
+                case 0 -&gt; "xin_chào_half";
+                case 1 -&gt; "[PONG, sticky_ok]";
+                case 2 -&gt; "B".repeat(512 * 1024);
+                default -&gt; "client-" + id;
+            };
+            if (!reply.equals(expected)) throw new IOException("Wrong reply " + id);
+            return switch (id) {
+                case 0 -&gt; "half-packet UTF-8 -&gt; " + reply;
+                case 1 -&gt; "sticky-packet -&gt; " + reply;
+                case 2 -&gt; "slow-reader (OP_WRITE) -&gt; nhan " + reply.length() + " B";
+                default -&gt; reply;
+            };
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        try (var sel = Selector.open(); var server = ServerSocketChannel.open();
+             var clients = Executors.newVirtualThreadPerTaskExecutor()) {
+            server.bind(new InetSocketAddress("127.0.0.1", PORT));
+            server.configureBlocking(false);
+            server.register(sel, SelectionKey.OP_ACCEPT);
+            System.out.println("=== 1) Khoi dong may chu NIO Selector 1 luong tren 127.0.0.1:18853 ===");
+            System.out.println("  Selector implementation: " + sel.getClass().getName());
+            System.out.println("=== 2) Gui thu 20 client dong thoi (cat doi UTF-8, dinh goi &amp; client doc cham kich OP_WRITE) ===");
+            var commands = new AtomicInteger();
+            var on = new AtomicInteger();
+            var off = new AtomicInteger();
+            var results = new ArrayList&lt;CompletableFuture&lt;String&gt;&gt;();
+            for (int i = 0; i &lt; 20; i++) {
+                int id = i;
+                results.add(CompletableFuture.supplyAsync(() -&gt; {
+                    try { return client(id); }
+                    catch (Exception e) { throw new CompletionException(e); }
+                }, clients));
+            }
+            var done = CompletableFuture.allOf(results.toArray(CompletableFuture[]::new));
+            done.whenComplete((v, e) -&gt; sel.wakeup());
+            Thread.currentThread().setName("nio-selector-loop");
+            int accepted = 0;
+            try {
+                while (!done.isDone()) {
+                    sel.select(200);
+                    var it = sel.selectedKeys().iterator();
+                    while (it.hasNext()) {
+                        SelectionKey key = it.next();
+                        it.remove();
+                        if (!key.isValid()) continue;
+                        if (key.isAcceptable()) {
+                            var ch = server.accept();
+                            if (ch == null) continue;
+                            ch.configureBlocking(false);
+                            ch.setOption(StandardSocketOptions.SO_SNDBUF, 8192);
+                            ch.register(sel, SelectionKey.OP_READ, new TrangThaiKetNoi());
+                            accepted++;
+                            continue;
+                        }
+                        try {
+                            if (key.isReadable()) xuLyDoc(key, commands, on);
+                            if (key.isValid() &amp;&amp; key.isWritable()) xuLyGhi(key, off);
+                        } catch (IOException e) { key.channel().close(); }
+                    }
+                }
+                for (int i = 0; i &lt; results.size(); i++) {
+                    String reply = results.get(i).get();
+                    if (i &lt; 4) System.out.println("  Client #" + i + ": " + reply);
+                }
+                System.out.println("=== 3) Thong ke may chu ===");
+                System.out.println("  So luong may chu xu ly su kien: 1 [" + Thread.currentThread().getName() + "]");
+                System.out.println("  Tong ket noi phuc vu: " + accepted + " | tong lenh xu ly: " + commands);
+                System.out.println("  Client nhan phan hoi thanh cong: " + results.size() + "/20 | bat OP_WRITE: " + on + " | tat OP_WRITE: " + off);
+            } finally {
+                for (var key : sel.keys()) key.channel().close();
+            }
+        }
+    }
 
     static void xuLyDoc(SelectionKey key, AtomicInteger tongLenh, AtomicInteger soLanBatOpWrite) throws IOException {
         SocketChannel ch = (SocketChannel) key.channel();
@@ -5035,6 +5171,7 @@ class SelectorEchoServer {
         return true;
     }
 }</code></pre>
+<p>The selector implementation depends on the OS. TCP may combine writes, and the number of OP_WRITE cycles depends on buffering and timing.</p>
 <div class="out">=== 1) Khoi dong may chu NIO Selector 1 luong tren 127.0.0.1:18853 ===
   Selector implementation: sun.nio.ch.KQueueSelectorImpl
 === 2) Gui thu 20 client dong thoi (cat doi UTF-8, dinh goi &amp; client doc cham kich OP_WRITE) ===
@@ -5111,16 +5248,19 @@ class BioNioAioSoSanh {
                 @Override
                 public void completed(AsynchronousSocketChannel ch, Void att) {
                     luongCallback.add("accept@" + Thread.currentThread().getName());
-                    ByteBuffer buf = ByteBuffer.allocate(64);
+                    ByteBuffer buf = ByteBuffer.allocate(9);
                     ch.read(buf, buf, new CompletionHandler&lt;Integer, ByteBuffer&gt;() {
                         @Override
                         public void completed(Integer n, ByteBuffer b) {
                             luongCallback.add("read@" + Thread.currentThread().getName());
+                            if (n &lt; 0) { xong.countDown(); return; }
+                            if (b.hasRemaining()) { ch.read(b, b, this); return; }
                             b.flip();
                             ch.write(b, b, new CompletionHandler&lt;Integer, ByteBuffer&gt;() {
                                 @Override
                                 public void completed(Integer w, ByteBuffer b2) {
                                     luongCallback.add("write@" + Thread.currentThread().getName());
+                                    if (b2.hasRemaining()) { ch.write(b2, b2, this); return; }
                                     try { ch.close(); } catch (IOException ignored) {}
                                     xong.countDown();
                                 }
@@ -5132,13 +5272,67 @@ class BioNioAioSoSanh {
                 }
                 @Override public void failed(Throwable exc, Void att) { xong.countDown(); }
             });
-            <span class="tok-comment">// Client connects, sends "HELLO_AIO", and reads back the echo</span>
-        } finally {
-            nhom.shutdownNow();
-        }
+            try (var client = new Socket("127.0.0.1", 18854)) {
+                client.setSoTimeout(5000);
+                client.getOutputStream().write("HELLO_AIO".getBytes(StandardCharsets.UTF_8));
+                byte[] data = client.getInputStream().readNBytes(9);
+                String echo = new String(data, StandardCharsets.UTF_8);
+                if (!xong.await(5, TimeUnit.SECONDS) || !echo.equals("HELLO_AIO")) throw new IOException("Echo failed");
+                System.out.printf("  Client AIO nhan (%dB): &#92;"%s&#92;"%n", data.length, echo);
+                System.out.println("  Cac callback AIO da chay tren luong: " + luongCallback);
+            }
+        } finally { nhom.shutdownNow(); }
     }
-    <span class="tok-comment">// Plus AsynchronousFileChannel.read(buf, 0).get() and 20 x 80ms connections: 1-thread BIO vs Thread.ofVirtual()</span>
+
+    static long bio(boolean virtual) throws Exception {
+        long t = System.nanoTime();
+        try (var server = new ServerSocket();
+             var clients = Executors.newVirtualThreadPerTaskExecutor();
+             var handlers = virtual ? Executors.newVirtualThreadPerTaskExecutor() : Executors.newSingleThreadExecutor()) {
+            server.bind(new InetSocketAddress("127.0.0.1", 18855));
+            server.setSoTimeout(5000);
+            var replies = new java.util.ArrayList&lt;Future&lt;Integer&gt;&gt;();
+            for (int i = 0; i &lt; 20; i++) replies.add(clients.submit(() -&gt; {
+                try (var c = new Socket("127.0.0.1", 18855)) {
+                    c.setSoTimeout(5000);
+                    return c.getInputStream().read();
+                }
+            }));
+            for (int i = 0; i &lt; 20; i++) {
+                var socket = server.accept();
+                handlers.submit(() -&gt; {
+                    try (socket) {
+                        Thread.sleep(80);
+                        socket.getOutputStream().write(1);
+                    }
+                    return null;
+                });
+            }
+            for (var reply : replies) if (reply.get() != 1) throw new IOException("Incomplete response");
+        }
+        return (System.nanoTime() - t) / 1_000_000;
+    }
+
+    public static void main(String[] args) throws Exception {
+        System.out.println("=== 1) NIO.2 AIO: AsynchronousServerSocketChannel + CompletionHandler ===");
+        chayDemoAioSocket();
+        System.out.println("=== 2) NIO.2 AIO: AsynchronousFileChannel doc bat dong bo tra Future ===");
+        Path file = Files.createTempFile("wal", ".txt");
+        try {
+            Files.writeString(file, "CTCache WAL record #1: SET user:1 Cuong&#92;n");
+            try (var ch = AsynchronousFileChannel.open(file, StandardOpenOption.READ)) {
+                var buf = ByteBuffer.allocate(64);
+                while (buf.hasRemaining() &amp;&amp; ch.read(buf, buf.position()).get() &gt; 0) {}
+                System.out.printf("  AsynchronousFileChannel doc %dB: &#92;"%s&#92;"%n", buf.position(),
+                        StandardCharsets.UTF_8.decode(buf.flip()).toString().stripTrailing());
+            }
+        } finally { Files.deleteIfExists(file); }
+        System.out.println("=== 3) BIO co dien (1 luong) vs BIO + Virtual Threads (JDK 21): 20 ket noi cham 80ms ===");
+        System.out.printf("  BIO 1 luong tuan tu (20 ket noi x 80ms): %8d ms%n", bio(false));
+        System.out.printf("  BIO + Virtual Threads (20 ket noi x 80ms): %6d ms%n", bio(true));
+    }
 }</code></pre>
+<p>Timings, thread names and callback set order vary between runs.</p>
 <div class="out">=== 1) NIO.2 AIO: AsynchronousServerSocketChannel + CompletionHandler ===
   Client AIO nhan (9B): "HELLO_AIO"
   Cac callback AIO da chay tren luong: [read@aio-worker-875, write@aio-worker-875, accept@aio-worker-291]
@@ -5878,7 +6072,7 @@ class ZeroCopyTransferTo {
             while (pos &lt; size) {
                 long moved = in.transferTo(pos, size - pos, out);
                 soLanGoi++;
-                if (moved == 0) break;
+                if (moved == 0) throw new IOException(pos &gt;= in.size() ? "Unexpected EOF" : "No progress");
                 pos += moved;
             }
         }
@@ -5910,7 +6104,7 @@ class ZeroCopyTransferTo {
         }, "tcp-sink");
         server.setDaemon(true);
         server.start();
-        serverSanSang.await();
+        if (!serverSanSang.await(5, java.util.concurrent.TimeUnit.SECONDS)) throw new IOException("Server timeout");
 
         long t0 = System.nanoTime();
         long soLanGoi = 0;
@@ -5921,6 +6115,7 @@ class ZeroCopyTransferTo {
                 while (pos &lt; kichThuoc) {
                     long moved = fc.transferTo(pos, kichThuoc - pos, client);
                     soLanGoi++;
+                    if (moved == 0) throw new IOException(pos &gt;= fc.size() ? "Unexpected EOF" : "No progress");
                     pos += moved;
                 }
             } else {
@@ -5936,13 +6131,56 @@ class ZeroCopyTransferTo {
             }
         }
         server.join(5000);
+        if (server.isAlive() || tongNhan.get() != kichThuoc) throw new IOException("Incomplete transfer");
         long elapsed = System.nanoTime() - t0;
         String ten = dungTransferTo ? "FileChannel.transferTo -&gt; Socket" : "HeapByteBuffer(8KB) -&gt; Socket   ";
         System.out.printf("  %s | %6.2f ms | so lan goi ghi=%4d | nhan=%d B (khop=%s)%n",
                 ten, elapsed / 1e6, soLanGoi, tongNhan.get(), tongNhan.get() == kichThuoc);
     }
-    <span class="tok-comment">// (main() tạo tệp tạm 32 MB, làm nóng 1 lượt, đo đĩa &amp; TCP rồi tự xoá trong finally)</span>
+
+    static void doDia(Path src, Path dst, boolean print) throws IOException {
+        long t = System.nanoTime();
+        try (var in = Files.newInputStream(src); var out = Files.newOutputStream(dst)) {
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) != -1;) out.write(buf, 0, n);
+        }
+        if (print) System.out.printf("  Classic Stream byte[8KB]:  %7.2f ms | kich thuoc dich=%d B%n",
+                (System.nanoTime() - t) / 1e6, Files.size(dst));
+        t = System.nanoTime();
+        try (var in = FileChannel.open(src);
+             var out = FileChannel.open(dst, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
+            var b = ByteBuffer.allocateDirect(65536);
+            while (in.read(b) != -1) {
+                b.flip();
+                while (b.hasRemaining()) out.write(b);
+                b.clear();
+            }
+        }
+        if (print) System.out.printf("  FileChannel DirectBuf 64KB:%7.2f ms | kich thuoc dich=%d B%n",
+                (System.nanoTime() - t) / 1e6, Files.size(dst));
+        long[] a = chepTransferTo(src, dst);
+        if (print) System.out.printf("  FileChannel.transferTo():  %7.2f ms | so lan goi=%d | kich thuoc dich=%d B%n",
+                a[0] / 1e6, a[1], Files.size(dst));
+    }
+
+    public static void main(String[] args) throws Exception {
+        Path src = Files.createTempFile("nio", ".src");
+        try {
+            Path dst = Files.createTempFile("nio", ".dst");
+            try {
+                Files.write(src, new byte[32 * 1024 * 1024]);
+                doDia(src, dst, false);
+                System.out.println("=== 1) Chep tep 32 MB tren dia (sau 1 luot lam nong) ===");
+                doDia(src, dst, true);
+                if (Files.mismatch(src, dst) != -1) throw new IOException("Copy mismatch");
+                System.out.println("=== 2) Gui tep 32 MB qua TCP loopback 127.0.0.1:18852 ===");
+                guiQuaTcp(src, 18852, false);
+                guiQuaTcp(src, 18852, true);
+            } finally { Files.deleteIfExists(dst); }
+        } finally { Files.deleteIfExists(src); }
+    }
 }</code></pre>
+<p>Thời gian và số lần gọi thay đổi theo máy và từng lần chạy.</p>
 <div class="out">=== 1) Chep tep 32 MB tren dia (sau 1 luot lam nong) ===
   Classic Stream byte[8KB]:   106.76 ms | kich thuoc dich=33554432 B
   FileChannel DirectBuf 64KB:  44.86 ms | kich thuoc dich=33554432 B
@@ -5952,7 +6190,7 @@ class ZeroCopyTransferTo {
   FileChannel.transferTo -&gt; Socket |   5.73 ms | so lan goi ghi=   1 | nhan=33554432 B (khop=true)</div>
 <p>Nhìn phần 2 của kết quả chạy thật (một lần chạy trên máy soạn JDK 21.0.9, macOS arm64; lần chạy lặp ra 31,28 ms vs 5,82 ms): gửi 32 MB từ đĩa qua TCP socket bằng <code>HeapByteBuffer</code> 8 KB tốn <strong>4.096 lần gọi ghi</strong> và <strong>40,03 ms</strong>, còn <code>FileChannel.transferTo()</code> chỉ mất <strong>5,73 ms</strong> với <strong>1 lần gọi</strong> và không kéo một byte dữ liệu nào lên Java heap. Lưu ý rằng con số 40,03 ms so với 5,73 ms chỉ là một lần chạy trên loopback nội bộ (bên nhận nằm cùng máy), không phải tỉ lệ tăng tốc ~7× cố định cho mọi tình huống: <strong>trên mạng thật, băng thông NIC quyết định, nên mức tăng chủ yếu là tiết kiệm CPU và GC</strong>. Trong thực tế, Apache Kafka dùng <code>FileChannel.transferTo()</code> cho đường consumer đọc các đoạn log từ page cache đĩa gửi thẳng ra socket (khi không bật TLS), giúp giảm tải CPU và áp lực bộ gom rác JVM. (Lưu ý quan trọng: nếu chính JVM phải mã hoá TLS hay nén GZIP ngay trên đường gửi, dữ liệu bắt buộc phải chép lên không gian người dùng để CPU xử lý nên không còn zero-copy thuần nữa — trừ khi bạn đẩy TLS ra reverse proxy như nginx hoặc dùng kTLS của nhân.)</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — tin rằng một lệnh <code>transferTo(0, fileSize, target)</code> sẽ chuyển trọn vẹn cả tệp lớn sẽ âm thầm làm cụt tệp trên production.</strong> Javadoc chính thức của <code>FileChannel.transferTo()</code> cảnh báo rõ hàm này <em>được phép chuyển ít hơn số byte bạn yêu cầu</em> — ví dụ nhân Linux giới hạn cỡ tối đa một lần gọi <code>sendfile</code> (thường ~2 GB trừ 1 trang, hoặc các bản JDK cũ chia khúc 8 MB), và với <code>SocketChannel</code> không chặn thì nó dừng ngay khi bộ đệm gửi của nhân đầy (thậm chí trả về <code>0</code> cho tới khi có <code>OP_WRITE</code>). Luôn luôn bọc <code>transferTo()</code> và <code>transferFrom()</code> trong vòng <code>while (pos &lt; size)</code> và cộng dồn <code>pos += moved</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — tin rằng một lệnh <code>transferTo(0, fileSize, target)</code> sẽ chuyển trọn vẹn cả tệp lớn sẽ âm thầm làm cụt tệp trên production.</strong> Javadoc chính thức của <code>FileChannel.transferTo()</code> cảnh báo rõ hàm này <em>được phép chuyển ít hơn số byte bạn yêu cầu</em> — ví dụ nhân Linux giới hạn cỡ tối đa một lần gọi <code>sendfile</code> (thường ~2 GB trừ 1 trang, hoặc các bản JDK cũ chia khúc 8 MB), và với <code>SocketChannel</code> không chặn thì nó dừng ngay khi bộ đệm gửi của nhân đầy (thậm chí trả về <code>0</code> cho tới khi có <code>OP_WRITE</code>). Với tệp cố định, chỉ kết thúc thành công khi đã gửi đủ kích thước ban đầu. Chỉ cộng số byte dương. Nếu nhận 0 khi còn thiếu, kiểm tra xem nguồn đã hết sớm vì tệp bị thu ngắn hay chỉ tạm thời chưa tiến thêm. Cả hai đích trong ví dụ đều dùng chế độ chặn nên ta báo lỗi ngay. Nếu bộ đệm socket không chặn đầy, giữ vị trí và tiếp tục khi có <code>OP_WRITE</code>.</p></div>
 
 <h3>5. Selector không chặn: tự dựng máy chủ echo một luồng</h3>
 <p>Liên tưởng đời thường: một nhà hàng có 1.000 bàn đang ngồi. Kiểu BIO cổ điển thuê 1.000 phục vụ — mỗi người đứng bất động cạnh một bàn chờ khách ngẩng lên. Kiểu <strong>Selector</strong> chỉ thuê <em>một</em> quản lý sảnh đứng trước bảng chuông điện tử: bàn nào bấm chuông (khách mới vào cửa = <code>OP_ACCEPT</code>, khách gọi món = <code>OP_READ</code>, hay cửa bếp vừa trống để bưng món còn nợ ra = <code>OP_WRITE</code>) thì đèn bàn đó sáng lên. Quản lý chỉ xử lý đúng những bàn sáng đèn rồi quay lại nhìn bảng.</p>
@@ -5982,7 +6220,7 @@ public abstract class java.nio.channels.SelectionKey {
 <ul>
 <li><strong><code>select()</code> vs <code>select(timeout)</code> vs <code>selectNow()</code>:</strong> <code>select()</code> chặn vô thời hạn cho tới khi có ít nhất một kênh sẵn sàng (hoặc được đánh thức); <code>select(long timeout)</code> chặn tối đa <code>timeout</code> ms; <code>selectNow()</code> không chặn và trả về ngay lập tức (trả <code>0</code> nếu chưa có kênh nào sẵn sàng).</li>
 <li><strong><code>selector.wakeup()</code>:</strong> đánh thức ngay lập tức luồng đang ngủ trong <code>select()</code> (được dùng ở dòng đóng máy chủ trong <code>05-selector-echo-server.java</code> để thoát vòng lặp ngay mà không phải đợi hết 200 ms timeout). Nếu lúc gọi chưa có luồng nào nằm trong <code>select()</code>, thì lần gọi <code>select()</code> <em>kế tiếp</em> sẽ trả về ngay lập tức.</li>
-<li><strong>Tính an toàn đa luồng &amp; vì sao gọi <code>channel.register(selector, ...)</code> từ luồng khác có thể bị treo/chặn:</strong> tuy <code>wakeup()</code> an toàn đa luồng, nhưng các tập khoá của <code>Selector</code> (<code>keys()</code>, <code>selectedKeys()</code>) lại <strong>không an toàn đa luồng</strong>. Quan trọng hơn, khi luồng Reactor đang ngủ bên trong <code>select()</code>, nó <em>đang giữ các khoá nội bộ</em> trên selector và tập key — vì vậy nếu một luồng khác gọi trực tiếp <code>channel.register(selector, ...)</code>, lệnh <strong><code>register()</code> sẽ bị chặn đứng chờ khoá</strong> cho tới khi <code>select()</code> thoát ra! Các máy chủ thực tế (như Netty) giải quyết bằng cách đẩy tác vụ đăng ký vào <code>ConcurrentLinkedQueue</code> rồi gọi <code>selector.wakeup()</code>, để chính luồng Selector tự chạy <code>register()</code> ở vòng lặp tiếp theo.</li>
+<li><strong>An toàn luồng trên JDK 21.</strong> Bản thân selector và tập khoá đã đăng ký (<code>keys()</code>) an toàn khi nhiều luồng cùng truy cập. Tập khoá được chọn (<code>selectedKeys()</code>) và tập khoá đã huỷ thì không. Thay đổi đăng ký hay tập sự kiện quan tâm trong lúc chọn có hiệu lực từ lượt chọn tiếp theo. Đừng giả định <code>register()</code> luôn phải đợi <code>select()</code> trả về. Một cách đơn giản là đưa việc vào <code>ConcurrentLinkedQueue</code>, gọi <code>wakeup()</code> rồi để luồng chạy vòng lặp đăng ký kênh và duyệt tập khoá được chọn.</li>
 <li><strong><code>key.cancel()</code> và <code>key.isValid()</code>:</strong> gọi <code>key.cancel()</code> (hoặc đóng kênh) lập tức đánh dấu khoá hết hiệu lực (<code>isValid()</code> thành <code>false</code>) và đưa khoá vào tập chờ huỷ (cancelled-key set), nhưng việc gỡ kênh khỏi <code>epoll</code>/<code>kqueue</code> ở tầng OS chỉ hoàn tất ở lần gọi <code>select()</code> <em>tiếp theo</em>. Vì vậy mọi vòng xử lý sự kiện đều phải kiểm tra <code>if (!key.isValid()) continue;</code>.</li>
 </ul>
 
@@ -6020,11 +6258,103 @@ class SelectorEchoServer {
         final Queue&lt;ByteBuffer&gt; hangDoiGhi = new ArrayDeque&lt;&gt;();
     }
 
-    <span class="tok-comment">// Vòng lặp Reactor cốt lõi chạy trên ĐÚNG MỘT luồng: "nio-selector-loop"</span>
-    <span class="tok-comment">// Selector selector = Selector.open();</span>
-    <span class="tok-comment">// ssc.configureBlocking(false); ssc.bind(...); ssc.register(selector, SelectionKey.OP_ACCEPT);</span>
-    <span class="tok-comment">// while (!dung.stop) { selector.select(200); ... it.remove(); if (!key.isValid()) continue; ... }</span>
-    <span class="tok-comment">// Khi dừng: dung.stop = true; selector.wakeup();</span>
+    static String client(int id) throws Exception {
+        try (Socket socket = new Socket("127.0.0.1", PORT)) {
+            socket.setSoTimeout(10000);
+            var out = socket.getOutputStream();
+            var in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+            String request = switch (id) {
+                case 0 -&gt; "ECHO xin_chào_half&#92;n";
+                case 1 -&gt; "PING&#92;nECHO sticky_ok&#92;n";
+                case 2 -&gt; "BULK&#92;n";
+                default -&gt; "ECHO client-" + id + "&#92;n";
+            };
+            byte[] b = request.getBytes(StandardCharsets.UTF_8);
+            if (id == 0) {
+                int cut = "ECHO xin_ch".length() + 1;
+                out.write(b, 0, cut);
+                Thread.sleep(30);
+                out.write(b, cut, b.length - cut);
+            } else out.write(b);
+            if (id == 2) Thread.sleep(150);
+            String reply = Objects.requireNonNull(in.readLine());
+            if (id == 1) reply = List.of(reply, in.readLine()).toString();
+            String expected = switch (id) {
+                case 0 -&gt; "xin_chào_half";
+                case 1 -&gt; "[PONG, sticky_ok]";
+                case 2 -&gt; "B".repeat(512 * 1024);
+                default -&gt; "client-" + id;
+            };
+            if (!reply.equals(expected)) throw new IOException("Wrong reply " + id);
+            return switch (id) {
+                case 0 -&gt; "half-packet UTF-8 -&gt; " + reply;
+                case 1 -&gt; "sticky-packet -&gt; " + reply;
+                case 2 -&gt; "slow-reader (OP_WRITE) -&gt; nhan " + reply.length() + " B";
+                default -&gt; reply;
+            };
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        try (var sel = Selector.open(); var server = ServerSocketChannel.open();
+             var clients = Executors.newVirtualThreadPerTaskExecutor()) {
+            server.bind(new InetSocketAddress("127.0.0.1", PORT));
+            server.configureBlocking(false);
+            server.register(sel, SelectionKey.OP_ACCEPT);
+            System.out.println("=== 1) Khoi dong may chu NIO Selector 1 luong tren 127.0.0.1:18853 ===");
+            System.out.println("  Selector implementation: " + sel.getClass().getName());
+            System.out.println("=== 2) Gui thu 20 client dong thoi (cat doi UTF-8, dinh goi &amp; client doc cham kich OP_WRITE) ===");
+            var commands = new AtomicInteger();
+            var on = new AtomicInteger();
+            var off = new AtomicInteger();
+            var results = new ArrayList&lt;CompletableFuture&lt;String&gt;&gt;();
+            for (int i = 0; i &lt; 20; i++) {
+                int id = i;
+                results.add(CompletableFuture.supplyAsync(() -&gt; {
+                    try { return client(id); }
+                    catch (Exception e) { throw new CompletionException(e); }
+                }, clients));
+            }
+            var done = CompletableFuture.allOf(results.toArray(CompletableFuture[]::new));
+            done.whenComplete((v, e) -&gt; sel.wakeup());
+            Thread.currentThread().setName("nio-selector-loop");
+            int accepted = 0;
+            try {
+                while (!done.isDone()) {
+                    sel.select(200);
+                    var it = sel.selectedKeys().iterator();
+                    while (it.hasNext()) {
+                        SelectionKey key = it.next();
+                        it.remove();
+                        if (!key.isValid()) continue;
+                        if (key.isAcceptable()) {
+                            var ch = server.accept();
+                            if (ch == null) continue;
+                            ch.configureBlocking(false);
+                            ch.setOption(StandardSocketOptions.SO_SNDBUF, 8192);
+                            ch.register(sel, SelectionKey.OP_READ, new TrangThaiKetNoi());
+                            accepted++;
+                            continue;
+                        }
+                        try {
+                            if (key.isReadable()) xuLyDoc(key, commands, on);
+                            if (key.isValid() &amp;&amp; key.isWritable()) xuLyGhi(key, off);
+                        } catch (IOException e) { key.channel().close(); }
+                    }
+                }
+                for (int i = 0; i &lt; results.size(); i++) {
+                    String reply = results.get(i).get();
+                    if (i &lt; 4) System.out.println("  Client #" + i + ": " + reply);
+                }
+                System.out.println("=== 3) Thong ke may chu ===");
+                System.out.println("  So luong may chu xu ly su kien: 1 [" + Thread.currentThread().getName() + "]");
+                System.out.println("  Tong ket noi phuc vu: " + accepted + " | tong lenh xu ly: " + commands);
+                System.out.println("  Client nhan phan hoi thanh cong: " + results.size() + "/20 | bat OP_WRITE: " + on + " | tat OP_WRITE: " + off);
+            } finally {
+                for (var key : sel.keys()) key.channel().close();
+            }
+        }
+    }
 
     static void xuLyDoc(SelectionKey key, AtomicInteger tongLenh, AtomicInteger soLanBatOpWrite) throws IOException {
         SocketChannel ch = (SocketChannel) key.channel();
@@ -6094,6 +6424,7 @@ class SelectorEchoServer {
         return true;
     }
 }</code></pre>
+<p>Lớp selector tuỳ hệ điều hành. TCP có thể gộp các lần ghi, số lượt bật OP_WRITE tuỳ bộ đệm và thời điểm đọc.</p>
 <div class="out">=== 1) Khoi dong may chu NIO Selector 1 luong tren 127.0.0.1:18853 ===
   Selector implementation: sun.nio.ch.KQueueSelectorImpl
 === 2) Gui thu 20 client dong thoi (cat doi UTF-8, dinh goi &amp; client doc cham kich OP_WRITE) ===
@@ -6170,16 +6501,19 @@ class BioNioAioSoSanh {
                 @Override
                 public void completed(AsynchronousSocketChannel ch, Void att) {
                     luongCallback.add("accept@" + Thread.currentThread().getName());
-                    ByteBuffer buf = ByteBuffer.allocate(64);
+                    ByteBuffer buf = ByteBuffer.allocate(9);
                     ch.read(buf, buf, new CompletionHandler&lt;Integer, ByteBuffer&gt;() {
                         @Override
                         public void completed(Integer n, ByteBuffer b) {
                             luongCallback.add("read@" + Thread.currentThread().getName());
+                            if (n &lt; 0) { xong.countDown(); return; }
+                            if (b.hasRemaining()) { ch.read(b, b, this); return; }
                             b.flip();
                             ch.write(b, b, new CompletionHandler&lt;Integer, ByteBuffer&gt;() {
                                 @Override
                                 public void completed(Integer w, ByteBuffer b2) {
                                     luongCallback.add("write@" + Thread.currentThread().getName());
+                                    if (b2.hasRemaining()) { ch.write(b2, b2, this); return; }
                                     try { ch.close(); } catch (IOException ignored) {}
                                     xong.countDown();
                                 }
@@ -6191,13 +6525,67 @@ class BioNioAioSoSanh {
                 }
                 @Override public void failed(Throwable exc, Void att) { xong.countDown(); }
             });
-            <span class="tok-comment">// Client kết nối, gửi "HELLO_AIO" và nhận lại đúng chuỗi echo</span>
-        } finally {
-            nhom.shutdownNow();
-        }
+            try (var client = new Socket("127.0.0.1", 18854)) {
+                client.setSoTimeout(5000);
+                client.getOutputStream().write("HELLO_AIO".getBytes(StandardCharsets.UTF_8));
+                byte[] data = client.getInputStream().readNBytes(9);
+                String echo = new String(data, StandardCharsets.UTF_8);
+                if (!xong.await(5, TimeUnit.SECONDS) || !echo.equals("HELLO_AIO")) throw new IOException("Echo failed");
+                System.out.printf("  Client AIO nhan (%dB): &#92;"%s&#92;"%n", data.length, echo);
+                System.out.println("  Cac callback AIO da chay tren luong: " + luongCallback);
+            }
+        } finally { nhom.shutdownNow(); }
     }
-    <span class="tok-comment">// Kèm AsynchronousFileChannel.read(buf, 0).get() và đo 20 kết nối x 80ms: BIO 1 luồng vs Thread.ofVirtual()</span>
+
+    static long bio(boolean virtual) throws Exception {
+        long t = System.nanoTime();
+        try (var server = new ServerSocket();
+             var clients = Executors.newVirtualThreadPerTaskExecutor();
+             var handlers = virtual ? Executors.newVirtualThreadPerTaskExecutor() : Executors.newSingleThreadExecutor()) {
+            server.bind(new InetSocketAddress("127.0.0.1", 18855));
+            server.setSoTimeout(5000);
+            var replies = new java.util.ArrayList&lt;Future&lt;Integer&gt;&gt;();
+            for (int i = 0; i &lt; 20; i++) replies.add(clients.submit(() -&gt; {
+                try (var c = new Socket("127.0.0.1", 18855)) {
+                    c.setSoTimeout(5000);
+                    return c.getInputStream().read();
+                }
+            }));
+            for (int i = 0; i &lt; 20; i++) {
+                var socket = server.accept();
+                handlers.submit(() -&gt; {
+                    try (socket) {
+                        Thread.sleep(80);
+                        socket.getOutputStream().write(1);
+                    }
+                    return null;
+                });
+            }
+            for (var reply : replies) if (reply.get() != 1) throw new IOException("Incomplete response");
+        }
+        return (System.nanoTime() - t) / 1_000_000;
+    }
+
+    public static void main(String[] args) throws Exception {
+        System.out.println("=== 1) NIO.2 AIO: AsynchronousServerSocketChannel + CompletionHandler ===");
+        chayDemoAioSocket();
+        System.out.println("=== 2) NIO.2 AIO: AsynchronousFileChannel doc bat dong bo tra Future ===");
+        Path file = Files.createTempFile("wal", ".txt");
+        try {
+            Files.writeString(file, "CTCache WAL record #1: SET user:1 Cuong&#92;n");
+            try (var ch = AsynchronousFileChannel.open(file, StandardOpenOption.READ)) {
+                var buf = ByteBuffer.allocate(64);
+                while (buf.hasRemaining() &amp;&amp; ch.read(buf, buf.position()).get() &gt; 0) {}
+                System.out.printf("  AsynchronousFileChannel doc %dB: &#92;"%s&#92;"%n", buf.position(),
+                        StandardCharsets.UTF_8.decode(buf.flip()).toString().stripTrailing());
+            }
+        } finally { Files.deleteIfExists(file); }
+        System.out.println("=== 3) BIO co dien (1 luong) vs BIO + Virtual Threads (JDK 21): 20 ket noi cham 80ms ===");
+        System.out.printf("  BIO 1 luong tuan tu (20 ket noi x 80ms): %8d ms%n", bio(false));
+        System.out.printf("  BIO + Virtual Threads (20 ket noi x 80ms): %6d ms%n", bio(true));
+    }
 }</code></pre>
+<p>Thời gian, tên luồng và thứ tự liệt kê các callback thay đổi theo từng lần chạy.</p>
 <div class="out">=== 1) NIO.2 AIO: AsynchronousServerSocketChannel + CompletionHandler ===
   Client AIO nhan (9B): "HELLO_AIO"
   Cac callback AIO da chay tren luong: [read@aio-worker-875, write@aio-worker-875, accept@aio-worker-291]

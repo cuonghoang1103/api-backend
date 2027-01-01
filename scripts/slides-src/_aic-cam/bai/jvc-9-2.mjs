@@ -1,0 +1,22 @@
+export const title = "ForkJoinPool and scheduling";
+export const pages = [
+  ["cover", "Who finishes the other half?", "One worker splits a calculation while another runs out of work. Later a scheduled cleanup disappears after throwing just once."],
+  ["queue", "Two ends keep workers apart.", "In default mode the owner takes recent work while a thief looks for older work.", "Owner pushes here", "Idle thief takes here", "Top holds newest", "Base holds oldest", "New", "Middle", "Old"],
+  ["lanes", "Only one branch remains.", "The owner and thief can now target the same array slot.", "1", "Owner/Last slot/Thief", "Finds task/Present/Scans", "Reads task/Present/Reads task", "Wins CAS/Empty/Tries CAS", "Computes/Empty/Scans again"],
+  ["lanes", "Both workers see the same task.", "Reading the slot alone cannot establish which worker owns the calculation.", "2", "Owner/Last slot/Thief", "Finds task/Present/Scans", "Reads task/Present/Reads task", "Wins CAS/Empty/Tries CAS", "Computes/Empty/Scans again"],
+  ["lanes", "The owner clears the slot first.", "A successful compare and set gives one worker the right to execute this task.", "3", "Owner/Last slot/Thief", "Finds task/Present/Scans", "Reads task/Present/Reads task", "Wins CAS/Empty/Tries CAS", "Computes/Empty/Scans again"],
+  ["lanes", "The loser resumes scanning.", "A failed claim sends this thief looking for another source of work.", "4", "Owner/Last slot/Thief", "Finds task/Present/Scans", "Reads task/Present/Reads task", "Wins CAS/Empty/Tries CAS", "Computes/Empty/Scans again"],
+  ["merge", "Fork one side and compute the other.", "Doing local work before join gives another worker time to take the forked branch.", "Split range", "Left fork", "Right compute", "Combine", "Available to steal", "Run locally"],
+  ["fork", "Where should splitting stop?", "A useful threshold balances available parallel work against the cost of creating tasks.", "Range length/Compare with threshold", "Small enough/Compute directly", "Still large/Split into subranges"],
+  ["inside", "Many callers meet in the common pool.", "A blocking library call can delay unrelated parallel work in the same JVM.", "Application/Parallel stream", "Common pool/Shared by other callers", "Workers/Target depends on CPUs"],
+  ["sequence", "Tell the pool before a blocking wait.", "ManagedBlocker gives the pool a chance to compensate within its configured limits.", "Worker/Pool/Spare", "0/1/May block", "1/2/Try to compensate", "2/1/Handle other work", "0/1/Wait finished"],
+  ["time", "Scheduled work needs a due time.", "DelayedWorkQueue keeps the earliest deadline at its head and wakes a waiting worker when needed.", "Insert/Order by deadline", "Wait/Leader times the head", "Take/Only when due"],
+  ["cadence", "Fixed rate keeps the original timetable.", "After the long first run, overdue invocations start close together without overlapping.", "rate"],
+  ["cadence", "Fixed delay starts a fresh wait.", "Each completion starts another minimum delay before the next invocation can run.", "delay"],
+  ["guess", "The cleanup stopped after an exception.", "An unchecked error escapes a periodic job. What happens to its next run?", "It retries automatically", "Later runs are suppressed", "The JVM exits"],
+  ["term", "B explains the missing third tick.", "A requires explicit recovery because an escaped exception ends this periodic schedule.", "java chay/jvc-9-2-forkjoin-scheduled/05-exception-dung-lich-cam.java", "[A] tick #2:::Escaped", "[B] tick #3:::Recovered"],
+  ["bars", "Cancelled tasks can stay in the queue.", "Default policy", "1000", "Remove on cancel", "0", "Tasks cancelled", "1000", "Immediate removal cleared every cancelled entry in this measured queue."],
+  ["table", "Protect unrelated work from slow callers.", "Monitor scheduling lag and the last successful cleanup alongside pool saturation.", "Node timers/Event loop must be free", "Java timers/Workers must be free", "Incoming requests/Limit scheduled work per client"],
+  ["interview", "Can one fixed rate job overlap itself?", "Late runs may start back to back.", "Each invocation waits for its predecessor.", "Extra workers run missed ticks together."],
+  ["practice", "Measure the gap that matters.", "Mark each finish and the next start.", "Compare both schedules under slow work.", "Inspect the future after a failed tick."],
+];

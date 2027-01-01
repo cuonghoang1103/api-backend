@@ -1,0 +1,25 @@
+export const title = "Classic I/O and serialization";
+export const pages = [
+  ["cover", "Who still holds the bytes?", "A log line looks complete in Java, yet its destination is empty. Follow the characters through each layer to find the missing write."],
+  ["inside", "A writer converts text before compression.", "The digest in this example covers the compressed bytes that reach the destination.", "Writer/Text to UTF-8", "Buffer/Group writes", "GZIP/Compress bytes", "Digest/Observe output"],
+  ["flush", "The writer holds the encoded line.", "In this shorter chain the writer still holds all the bytes after write returns.", "0"],
+  ["guess", "Which flush will move the line?", "You call flush only on the middle buffer. How many bytes will the destination hold now?", "All 33 bytes", "A partial line", "Zero bytes"],
+  ["flush", "The middle buffer has nothing to forward.", "C is correct. Flushing the middle layer cannot pull the writer’s pending bytes down from above.", "1"],
+  ["flush", "Flushing the outer writer delivers the line.", "All 33 bytes reach the memory destination when the writer flushes through the lower buffer.", "2"],
+  ["sequence", "A buffer serves many small reads locally.", "The one megabyte test counted 129 underlying calls with buffering, including the final check for end of input.", "Caller/Buffer/Source", "0/1/Read one byte", "1/2/Refill a block", "2/1/Return bytes", "1/0/Serve a byte"],
+  ["term", "The file test writes the same two megabytes.", "Batching cuts the number of trips into the operating system in this run.", "java 02-do-dem-buffering.java", "5150.23 ms:::Single bytes", "35.07 ms:::8 KB buffer", "0.85 ms:::64 KB blocks"],
+  ["bytes", "A decoder must decide what to do with invalid input.", "Strict decoding stops at the invalid byte before the application accepts damaged text.", "4f 4b 3a ff c3 21", "3", "4", "Incoming UTF-8 bytes", "REPORT raises MalformedInputException"],
+  ["fork", "File readers can disagree about the same bytes.", "JEP 400 made UTF-8 the default in JDK 18. Specify the exchange format explicitly.", "UTF-8 file/Same original bytes", "FileReader/Uses the default unless specified", "Files.readString/Uses UTF-8 by default"],
+  ["time", "Path checks start before the file opens.", "A lexical path check alone cannot tell you where a symbolic link leads.", "Base/Absolute path", "Resolve/Join input", "Normalize/Fold parent steps", "Check/Stay under base"],
+  ["table", "File operations have different failure boundaries.", "Keep the old snapshot available until the replacement is ready to publish.", "Files.lines/Close the stream after reading", "Files.delete/Inspect the specific exception", "Temporary file/Write beside the destination", "ATOMIC_MOVE/Handle unsupported moves"],
+  ["snapshot", "Write the new snapshot beside the old file.", "Until publication, readers can keep opening the previous snapshot under its usual name.", "0"],
+  ["snapshot", "Force the temporary file before publishing it.", "The request covers file data and metadata while the old name still points to the earlier contents.", "1"],
+  ["snapshot", "The final move switches what new readers open.", "Check whether the file system supports atomic replacement before depending on this publication strategy.", "2"],
+  ["bytes", "The stream header identifies a format.", "The version bytes describe the serialization protocol and give no assurance about the object inside.", "AC ED 00 05", "2", "4", "Java object stream", "Magic bytes followed by protocol version"],
+  ["merge", "Construction rules change the restored balance.", "The record checks its components during reconstruction while the ordinary class needs explicit validation.", "Balance of −99", "Ordinary class", "Record", "Two outcomes", "Field restored", "Value rejected"],
+  ["sequence", "A cast happens after the object has been read.", "A callback can run during reconstruction before the caller gets a chance to check the result.", "Caller/Stream/Object", "0/1/Read object", "1/2/Restore fields", "2/1/Finish callback", "1/0/Return for cast"],
+  ["term", "An input filter can reject a class or an oversized array.", "Both rejected reads stop at the filter before the application accepts an object.", "java 06-gadget-va-bo-loc.java", "InvalidClassException: filter status: REJECTED", "filter status: REJECTED:::Array limit"],
+  ["inside", "The application chooses a filter for each context.", "JEP 415 lets a factory select filters for streams that different parts of an application create.", "Factory/Choose policy", "Stream/Apply JEP 290 checks", "Object/Validate fields"],
+  ["interview", "Does flush make the file durable?", "It forwards buffered data toward the destination.", "For a file I would also examine force or sync.", "The bytes will survive any power loss."],
+  ["practice", "Locate the first layer that changes the result.", "Compare both flush calls in memory", "Count reads at the original stream", "Decode the damaged input with REPORT"]
+];

@@ -102,7 +102,7 @@ const QUIZ4 = [
     'Designing all 5 states upfront prevents Citibank-style UX confusion, double-submit bugs, blank crash screens, and missing error layouts. Lesson 4.4.|||Thiết kế đủ 5 trạng thái ngay từ đầu chặn nhầm lẫn UX kiểu Citibank, lỗi bấm đúp Submit, màn trắng khi lỗi và thiếu chỗ hiện thông báo. Bài 4.4.'),
 
   Q('dm5-4-q9',
-    'To systematically cover unhappy cases (supporting Quality L2 preparation — confirm exact grading criteria with your lecturer) AND catch OWASP bugs early on every LabFlow Req card, which recommended Given/When/Then AC checklist should hat C2 use?|||Để phủ bài bản các ca lỗi (hỗ trợ chuẩn bị mục tiêu Quality L2 — xác nhận tiêu chí chấm cụ thể với giảng viên) VÀ chặn lỗ hổng OWASP sớm trên mỗi thẻ Req LabFlow, mũ C2 nên dùng checklist thiết kế AC Given/When/Then đề xuất nào?',
+    'To systematically cover unhappy cases AND catch OWASP bugs early on every LabFlow Req card, which recommended Given/When/Then AC checklist should hat C2 use?|||Để phủ bài bản các ca lỗi VÀ chặn lỗ hổng OWASP sớm trên mỗi thẻ Req LabFlow, mũ C2 nên dùng checklist thiết kế AC Given/When/Then đề xuất nào?',
     [
       'One success case and four variations of the same valid form submission|||Một ca thành công và bốn biến thể gửi form hợp lệ',
       'Only technical sub-tasks ("Create SQL table", "Write JPA Repo")|||Chỉ cần các việc con kỹ thuật ("Tạo bảng SQL", "Viết JPA Repo")',
@@ -110,7 +110,7 @@ const QUIZ4 = [
       'A 1-sentence note saying "Follow SRS"|||Một câu ngắn ghi "Làm theo SRS"'
     ],
     2,
-    'The "1 + 3 + 1" Given/When/Then list is a recommended AC design checklist (not a SWP391 rule or automatic L2 guarantee) that helps build happy, unhappy, and Evil security scenarios into every ticket from Day 1; always confirm L2 criteria with your lecturer. Lesson 4.5.|||Bộ "1 + 3 + 1" Given/When/Then là checklist đề xuất để thiết kế AC (không phải quy định SWP391 hay bảo đảm tự động đạt L2), giúp đưa đủ kịch bản đẹp, ca lỗi và bảo mật vào từng thẻ từ Ngày 1; luôn xác nhận tiêu chí chấm L2 với giảng viên. Bài 4.5.'),
+    'The "1 + 3 + 1" Given/When/Then list is a recommended AC design checklist that helps build happy, unhappy, and Evil security scenarios into every ticket from Day 1. Lesson 4.5.|||Bộ "1 + 3 + 1" Given/When/Then là checklist đề xuất để thiết kế AC, giúp đưa đủ kịch bản đẹp, ca lỗi và bảo mật vào từng thẻ từ Ngày 1. Bài 4.5.'),
 
   Q('dm5-4-q10',
     'In Report 3 SRS §1.5 Conceptual ERD, your teammate suggests creating two separate tables — `students` and `lab_staff` — with duplicate email/password columns because they have different permissions. What does the SEP490 Report 3 rule say?|||Trong ERD khái niệm Report 3 SRS §1.5, đồng đội gợi ý tách thành hai bảng riêng — `students` và `lab_staff` — lặp lại các cột email/mật khẩu chỉ vì họ khác quyền. Quy tắc Report 3 SEP490 nói gì?',

@@ -66,7 +66,7 @@ ${out(`[REUSABLE DISCLOSURE TEMPLATE — Report 7 (Confirm exact placement with 
    "AI assistants (e.g., Claude / Gemini) were used strictly as a technical mentor,
    specification/code reviewer, English proofreading aid, and mock defense panel —
    NEVER to auto-generate unverified production code. All production source code,
-   migrations, and test executions were authored, verified, and owned by the student.
+   migrations, and test executions were authored, đã kiểm chứng, and owned by the student.
    Every significant AI consultation — including outputs modified or rejected — is
    recorded in the AI Usage Log (Appendix D / Template5)."
 
@@ -115,7 +115,7 @@ ${viecLabflow([
 
 ${thuatNgu([
   ['Academic Integrity (Liêm chính học thuật)', t('Honest attribution of authorship, citations, data sources, and tool assistance — a mandatory pass/fail gate ("No cheating found") independent of grades.', 'Sự trung thực về quyền tác giả, trích dẫn, nguồn số liệu và công cụ hỗ trợ — cổng chặn bắt buộc ("Không gian lận") độc lập với điểm số.')],
-  ['AI Usage Log (Template5)', t('Structured weekly record documenting what AI tool was consulted, what output it gave, and — most critically — what you verified, modified, or rejected.', 'Sổ ghi hằng tuần ghi rõ đã hỏi công cụ AI nào, nó trả gì và — quan trọng nhất — bạn đã kiểm chứng, sửa lại hoặc từ chối điều gì.')],
+  ['AI Usage Log (Template5)', t('Structured weekly record documenting what AI tool was consulted, what output it gave, and — most critically — what you đã kiểm chứng, modified, or rejected.', 'Sổ ghi hằng tuần ghi rõ đã hỏi công cụ AI nào, nó trả gì và — quan trọng nhất — bạn đã kiểm chứng, sửa lại hoặc từ chối điều gì.')],
   ['Baseline vs. Delta (Kế thừa vs. Đóng góp mới)', t('Explicit separation via Git tags and diff between previously built core software (v1) and newly engineered capstone contributions (v2).', 'Sự phân tách minh bạch qua Git tag và diff giữa phần lõi đã xây trước đó (v1) và phần đóng góp xây mới của đồ án hiện tại (v2).')],
   ['IP Compliance (Tuân thủ sở hữu trí tuệ)', t('Enterprise rules governing licensed tools, NDAs, and prohibiting pasting proprietary client source code or personal data into public AI services.', 'Quy định doanh nghiệp về bản quyền phần mềm, NDA và cấm dán mã nguồn hoặc dữ liệu khách hàng lên dịch vụ AI công cộng.')]
 ], en)}

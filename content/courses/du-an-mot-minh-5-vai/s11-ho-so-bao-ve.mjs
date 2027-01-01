@@ -83,7 +83,7 @@ const QUIZ11 = [
       'Reuse the SWP391 weights because both courses assess the final presentation|||Dùng lại trọng số SWP391 vì cả hai môn đều chấm thuyết trình cuối',
       'Confirm the SEP490 rubric with the supervisor|||Xác nhận rubric SEP490 với người hướng dẫn',
       'Ignore the grading rubric until the defense|||Bỏ qua rubric đến lúc bảo vệ',
-      'Apply the SWP391 LOC formula to SEP490|||Áp công thức LOC của SWP391 cho SEP490',
+      'Apply a fixed score per screen|||Gán điểm cố định cho từng màn hình',
     ],
     1,
     'Never fabricate or assume internal school weights, verify exact SEP490 rules with your supervisor while self-assessing quality against universal engineering & research standards. Lesson 11.4.|||Không tự đoán quy định nội bộ trường, luôn hỏi thầy luật SEP490 thật, đồng thời tự đánh giá chất lượng theo 5 trụ cột kỹ thuật và chuẩn đánh giá nghiên cứu. Bài 11.4.'),

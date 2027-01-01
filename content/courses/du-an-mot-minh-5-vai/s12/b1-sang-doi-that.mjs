@@ -6,7 +6,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, out, ac, cs, ng, vo, dm, lf, mu, viecLabflow, apDung } from '../_chung.mjs';
 
-const L121 = (en) => {
+const untested21 = (en) => {
   const t = (a, b) => (en ? a : b);
   return vo(en, 'Chapter 12 · Lesson 12.1', 'Chương 12 · Bài 12.1', `
 <h2>${t('12.1 — From Five Solo Hats to a Real Team (SEP490 &amp; OJT): Keeping the Process, Re-splitting the Roles', '12.1 — Từ 5 vai sang đội thật (SEP490/OJT): giữ quy trình, chia lại vai')}</h2>
@@ -39,7 +39,7 @@ ${cl('info', `<p>${t(
   | KEEP 100% (The Process Skeleton)           |         | MUST CHANGE ON DAY 1 (Human Mechanics)     |
   |  * Vertical slices per owner (not BE/FE)   |  ====&gt;  |  * 1 Git ID -&gt; 5 real GitHub/CT Work IDs   |
   |  * OpenAPI contract + Flyway + CI gates    |         |  * Cooling-off self-review -&gt; Peer buddy   |
-  |  * Definition of Done &amp; Quality &gt;= L2      |         |  * Solo daily log -&gt; 10-min team standup   |
+  |  * Definition of Done &amp; tested exceptions      |         |  * Solo daily log -&gt; 10-min team standup   |
   |  * Weekly Report, RAID, CR, RTM discipline |         |  * Implicit rules -&gt; Signed Team Contract  |
   |  * 100% honest attribution &amp; AI log        |         |  * Solo code ownership -&gt; Fresh repo split |
   +--------------------------------------------+         +--------------------------------------------+</code></pre>
@@ -101,7 +101,7 @@ ${cl('danger', `<p>${t(
 
 <h3>${t('Common pitfalls &amp; how to avoid them', 'Lỗi hay gặp &amp; cách tránh')}</h3>
 <ul>
-<li>${t('<strong>Trap 1 — Splitting horizontally ("you do all Backend, you do all Frontend, you do Docs"):</strong> Fails SWP391 vertical-slice LOC fairness and leaves FE blocked waiting for BE. <em>Fix:</em> Split by business domain slices; share an OpenAPI contract upfront.', '<strong>Bẫy 1 — Chia ngang theo tầng ("ông làm hết Backend, ông làm hết Frontend, ông viết tài liệu"):</strong> Vỡ luật công bằng LOC theo màn hình của SWP391 và khiến FE ngồi chờ BE. <em>Cách tránh:</em> Chia theo miền nghiệp vụ dọc; chốt hợp đồng OpenAPI từ đầu.')}</li>
+<li>${t('<strong>Trap 1 — Splitting horizontally ("you do all Backend, you do all Frontend, you do Docs"):</strong> Obscures individual contributions and leaves FE blocked waiting for BE. <em>Fix:</em> Split by business domain slices; share an OpenAPI contract upfront.', '<strong>Bẫy 1 — Chia ngang theo tầng ("ông làm hết Backend, ông làm hết Frontend, ông viết tài liệu"):</strong> Khó truy vết đóng góp từng người và khiến FE ngồi chờ BE. <em>Cách tránh:</em> Chia theo miền nghiệp vụ dọc; chốt hợp đồng OpenAPI từ đầu.')}</li>
 <li>${t('<strong>Trap 2 — Silent heroism at 2 a.m.:</strong> Rewriting a teammate\'s unfinished code without telling them destroys trust and leaves them unable to pass defense Q&amp;A. <em>Fix:</em> Surface delays at Day 2 via CT Work <code>blocked</code> flag, cut P2 scope, or pair-program transparently.', '<strong>Bẫy 2 — Âm thầm làm anh hùng lúc 2 giờ sáng:</strong> Tự sửa/viết đè phần của đồng đội mà không nói khiến họ mất động lực và trắng tay khi hội đồng hỏi. <em>Cách tránh:</em> Báo sớm từ ngày 2 qua cờ <code>blocked</code> trên CT Work, cắt bớt P2 hoặc pair-program công khai.')}</li>
 <li>${t('<strong>Trap 3 — Single reviewer bottleneck (only C1 approves PRs):</strong> PRs sit for 3 days, merge conflicts pile up, and Sunday night becomes chaos. <em>Fix:</em> Rotate peer-review buddies so at least 2–3 members actively review every day.', '<strong>Bẫy 3 — Cổ chai một người review (mọi PR đều chờ C1):</strong> PR nằm đắp chiếu 3 ngày, xung đột merge chất đống, đêm Chủ nhật thành thảm hoạ. <em>Cách tránh:</em> Xoay cặp review chéo để mỗi ngày luôn có 2–3 người duyệt PR.')}</li>
 </ul>
@@ -146,5 +146,5 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Cách chuyển từ công ty một người 5 vai sang đội thật 5 người (SEP490) hoặc squad OJT: Định luật Brooks, thứ giữ nguyên vs thứ phải đổi, mô hình Sở hữu Kép (miền dọc + mũ chung), gói onboarding 30 phút, tách repo & khai báo kế thừa và bảo mật tài khoản nhóm ngày đầu.',
-  content: L121(true) + L121(false),
+  content: untested21(true) + untested21(false),
 };

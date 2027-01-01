@@ -6,7 +6,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, ac, cs, vo, dm, lf, mu, viecLabflow, apDung } from '../_chung.mjs';
 
-const L25 = (en) => {
+const tested5 = (en) => {
   const t = (a, b) => (en ? a : b);
   return vo(en, 'Chapter 2 · Lesson 2.5', 'Chương 2 · Bài 2.5', `
 <h2>${t('2.5 — Communication & Governance Plan: Who Gets What Report and When', '2.5 — Kế hoạch truyền thông & quản trị: ai nhận báo cáo gì, khi nào')}</h2>
@@ -48,7 +48,7 @@ const L25 = (en) => {
   <ul>
     <li>${t('<strong>Level 0 — Normal (Green):</strong> Tracked in daily CT Work log; rolled into Sunday Weekly Report.', '<strong>Bậc 0 — Bình thường (Xanh):</strong> Ghi vào daily log trên CT Work; gom vào Weekly Report Chủ nhật.')}</li>
     <li>${t('<strong>Level 1 — Amber (24–48h slip or pending decision):</strong> Flag in Wednesday mid-week check; send a short, structured message to Lecturer/Sponsor with <em>Problem + Impact + 2 Options + Your Recommendation</em>.', '<strong>Bậc 1 — Vàng (trễ 24–48 giờ hoặc chờ quyết định):</strong> Bật cờ ở buổi soát thứ Tư; nhắn gọn, có cấu trúc cho Giảng viên/Nhà tài trợ gồm <em>Vấn đề + Tác động + 2 Phương án + Đề xuất của bạn</em>.')}</li>
-    <li>${t('<strong>Level 2 — Red (Critical Path blocked &gt; 48h, gate at risk, or security incident):</strong> Escalate the SAME day with a concrete scope-trade proposal (e.g., cut P2 item to keep P0 booking at Quality L2).', '<strong>Bậc 2 — Đỏ (tắc Đường găng &gt; 48 giờ, nguy cơ vỡ gate, hoặc sự cố bảo mật):</strong> Báo ngay TRONG NGÀY kèm phương án đánh đổi phạm vi cụ thể (vd cắt mục P2 để giữ lõi đặt phòng đạt Quality L2).')}</li>
+    <li>${t('<strong>Level 2 — Red (Critical Path blocked &gt; 48h, gate at risk, or security incident):</strong> Escalate the SAME day with a concrete scope-trade proposal (e.g., cut P2 item to keep P0 booking with kiểm thử nhánh lỗi passing).', '<strong>Bậc 2 — Đỏ (tắc Đường găng &gt; 48 giờ, nguy cơ vỡ gate, hoặc sự cố bảo mật):</strong> Báo ngay TRONG NGÀY kèm phương án đánh đổi phạm vi cụ thể (vd cắt mục P2 để giữ lõi đặt phòng qua kiểm thử nhánh lỗi).')}</li>
   </ul>
 </li>
 <li>${t('<strong>Single Source of Truth for Metrics:</strong> Your Weekly Report, Project Tracking, CT Work dashboard, and Supervisor meeting slides MUST pull from the exact same numbers (Done Reqs, real focus hours from TimeLogs, open Defects/Leakages fed by', '<strong>Một Nguồn Sự Thật Duy Nhất cho Số liệu:</strong> Weekly Report, Project Tracking, dashboard CT Work và slide báo cáo thầy PHẢI kéo từ cùng một bộ số (số Req Done, giờ tập trung thật từ TimeLogs, số Defect/Leakage mở do')} ${mu('C5', en)}${t('). Never hand-type optimistic percentages that contradict your own board.', ' cung cấp). Không bao giờ tự gõ phần trăm lạc quan trái ngược với bảng công việc của chính mình.')}</li>
@@ -99,7 +99,7 @@ ${apDung([
 
 ${viecLabflow([
   [t('Under hat <strong>C1 (Purple)</strong>, open CT Work (<strong>LF #2</strong>) → <code>docs</code> and create <code>02-Communication-and-Governance-Plan</code> pasting your Power–Interest Grid, 6-row Communication Matrix, and 3-level Escalation Ladder tailored to your real lecturer\'s schedule.', 'Dưới mũ <strong>C1 (Tím)</strong>, mở CT Work (<strong>LF #2</strong>) → <code>docs</code> và tạo trang <code>02-Communication-and-Governance-Plan</code> gồm Ma trận Quyền lực–Quan tâm, Ma trận Truyền thông 6 dòng và Thang Leo thang 3 bậc khớp lịch gặp thầy thật của bạn.'), t('The doc exists in CT Work with exact Sunday Weekly Report time, weekly meeting slot, and written Q&amp;A / escalation templates ready to copy.', 'Trang tài liệu đã lưu trên CT Work có đúng giờ gửi Weekly Report Chủ nhật, lịch họp tuần và mẫu tin nhắn Q&amp;A / báo trễ sẵn sàng dùng.')],
-  [t('Create a sample meeting entry in CT Work <code>meetings</code> titled <code>W1 Kickoff &amp; Q&amp;A Review with Supervisor</code> with an agenda covering your 3 Week-1 Q&amp;A items (PostgreSQL, MaxLOC, BR-01..14).', 'Tạo một phiên họp trong mục <code>meetings</code> trên CT Work mang tên <code>W1 Kickoff &amp; Q&amp;A Review with Supervisor</code> có sẵn agenda gồm 3 câu Q&amp;A Tuần 1 (PostgreSQL, MaxLOC, BR-01..14).'), t('The meeting record exists with a numbered agenda ready to capture minutes and convert decisions into action cards.', 'Bản ghi cuộc họp có đủ agenda đánh số sẵn sàng ghi biên bản và chuyển quyết định thành thẻ việc.')]
+  [t('Create a sample meeting entry in CT Work <code>meetings</code> titled <code>W1 Kickoff &amp; Q&amp;A Review with Supervisor</code> with an agenda covering your 3 Week-1 Q&amp;A items (PostgreSQL, syllabus, BR-01..14).', 'Tạo một phiên họp trong mục <code>meetings</code> trên CT Work mang tên <code>W1 Kickoff &amp; Q&amp;A Review with Supervisor</code> có sẵn agenda gồm 3 câu Q&amp;A Tuần 1 (PostgreSQL, syllabus, BR-01..14).'), t('The meeting record exists with a numbered agenda ready to capture minutes and convert decisions into action cards.', 'Bản ghi cuộc họp có đủ agenda đánh số sẵn sàng ghi biên bản và chuyển quyết định thành thẻ việc.')]
 ], en)}
 
 ${thuatNgu([
@@ -126,5 +126,5 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Thiết kế Kế hoạch Truyền thông & Quản trị dưới mũ PM C1: số liệu PMI Pulse 2013, Ma trận Quyền lực–Quan tâm (GV = Khách hàng/Nhà tài trợ), luật Q&A/MoM bằng văn bản, Thang leo thang Không bất ngờ, góc vệ sinh dữ liệu & chống rò rỉ PII/secret qua kênh chat, mẫu Ma trận truyền thông khớp Report 2 PMP §4.',
-  content: L25(true) + L25(false),
+  content: tested5(true) + tested5(false),
 };

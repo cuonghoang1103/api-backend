@@ -79,8 +79,8 @@ const QUIZ0 = [
   Q('dm5-0-q7',
     'In the 20-minute LabFlow reading route (Lesson 0.3), which item is LOCKED and which item MUST be confirmed with your lecturer in Week 1 via a Q&A card?|||Trong đường đọc 20 phút LabFlow (Bài 0.3), mục nào ĐÃ CHỐT và mục nào BẮT BUỘC phải hỏi giảng viên xác nhận ở Tuần 1 qua thẻ Q&A?',
     [
-      'Lock PostgreSQL and MaxLOC, confirm the project architecture and coding method|||Chốt PostgreSQL và MaxLOC, hỏi lại kiến trúc dự án và cách viết code',
-      'Lock the modular monolith and hand coding, confirm PostgreSQL, MaxLOC and BR values|||Chốt monolith dạng module và tự viết code, hỏi lại PostgreSQL, MaxLOC và giá trị BR',
+      'Lock PostgreSQL and the schedule, confirm the project architecture and coding method|||Chốt PostgreSQL và lịch nộp, hỏi lại kiến trúc dự án và cách viết code',
+      'Lock the modular monolith and hand coding, confirm PostgreSQL, the syllabus and BR values|||Chốt monolith dạng module và tự viết code, hỏi lại PostgreSQL, đề cương và giá trị BR',
       'Lock the service split, confirm the choice of database with the lecturer|||Chốt cách chia service, hỏi giảng viên về lựa chọn cơ sở dữ liệu',
       'Lock all proposed business rules, confirm only the presentation schedule|||Chốt mọi quy tắc nghiệp vụ đề xuất, chỉ hỏi lại lịch thuyết trình',
     ],
@@ -88,15 +88,15 @@ const QUIZ0 = [
     'Never treat proposed BR numbers or stack exceptions as automatically approved, log Week-1 Q&A cards with fallback options (e.g., MySQL UNIQUE constraint if PostgreSQL is rejected). Lesson 0.3.|||Đừng mặc định số BR đề xuất hay ngoại lệ stack đã được duyệt, luôn tạo thẻ Q&A Tuần 1 kèm phương án dự phòng (vd ràng buộc UNIQUE trên MySQL nếu bị từ chối PostgreSQL). Bài 0.3.'),
 
   Q('dm5-0-q8',
-    'In SWP391 LOC grading on LabFlow, a Medium (M = 120 LOC) screen works on the happy path only (Quality L1) instead of covering unhappy cases (Quality L2). What happens?|||Theo luật chấm LOC SWP391 trên LabFlow, một màn Medium (M = 120 LOC) chỉ chạy happy path (Quality L1) thay vì có đủ unhappy case (Quality L2). Điều gì xảy ra?',
+    'At Week 8, a team can demonstrate a successful booking and one exception. What is missing from the core workflow?|||Tuần 8, nhóm demo được một lượt đặt lịch thành công và một nhánh lỗi. Luồng nghiệp vụ chính còn thiếu gì?',
     [
-      'It earns 120 LOC because the happy path works and the UI is complete|||Màn hình được 120 LOC vì luồng chính chạy được và UI hoàn chỉnh',
-      'It earns 60 LOC at L1 instead of 90 LOC for a screen that meets L2|||Màn hình được 60 LOC ở L1 thay vì 90 LOC nếu đạt L2',
-      'It is automatically upgraded to Complex (240 LOC)|||Nó tự động được nâng lên Complex (240 LOC)',
-      'Quality level only matters in Iteration 3|||Mức chất lượng chỉ tính ở Iteration 3',
+      'A second dashboard|||Bảng điều khiển thứ 2',
+      'At least one more distinct exception path|||Ít nhất một nhánh lỗi khác',
+      'A longer SRS|||Một bản SRS dài hơn',
+      'A third presentation slide|||Trang chiếu thứ 3',
     ],
     1,
-    'Golden rule of LabFlow & SWP391: bring every screen to at least Quality L2 (1 happy + ≥ 3 unhappy cases) before starting the next screen. Lesson 0.3.|||Luật vàng của LabFlow & SWP391: đưa mọi màn hình đạt tối thiểu Quality L2 (1 happy + ≥ 3 unhappy case) rồi mới sang màn mới. Bài 0.3.'),
+    'Milestone 2 asks for workflows 0, 1 and 2 with the main flow and at least 2 exception paths. Lesson 0.2.|||Mốc 2 yêu cầu workflow 0, 1 và 2 chạy được với luồng chính và ít nhất 2 nhánh lỗi. Bài 0.2.'),
 
   Q('dm5-0-q9',
     'What is the difference between a Defect and a Leakage in LabFlow / SWP391?|||Defect và Leakage khác nhau thế nào trong LabFlow / SWP391?',
@@ -107,7 +107,7 @@ const QUIZ0 = [
       'There is no difference; they are synonyms|||Không khác nhau; là hai từ đồng nghĩa',
     ],
     1,
-    'Catching bugs yourself as Defects under the C5 QA hat protects your score; letting bugs slip to the lecturer creates penalised Leakage. Lesson 0.3.|||Tự bắt lỗi dạng Defect dưới mũ QA C5 giúp bảo vệ điểm; để lọt lỗi tới tay giảng viên sẽ thành Leakage bị trừ điểm. Bài 0.3.'),
+    'Record the discovery point and prioritise the repair by impact. Lesson 0.3.|||Ghi lại thời điểm phát hiện lỗi rồi ưu tiên sửa theo mức ảnh hưởng. Bài 0.3.'),
 
   Q('dm5-0-q10',
     'Why should you enable GitHub Branch Protection (including "Do not allow bypassing" for admins) on main even when working completely alone?|||Vì sao bạn vẫn nên bật Branch Protection trên GitHub (kèm tuỳ chọn không cho admin vượt qua) cho nhánh main ngay cả khi làm một mình?',
@@ -145,7 +145,7 @@ const QUIZ0 = [
 
 export default {
   title: 'Section 0 — Start Here|||Mục 0 — Bắt đầu tại đây',
-  description: 'Mục khởi động trọn vẹn cho khoá Đồ án một mình đóng 5 vai: hiểu mô hình 1 người 5 vai cùng lịch sử/sự cố có nguồn, cách học nhịp 10+10 tuần, luật trung thực và tự code tay 100%, đường đọc bản đồ LabFlow AI trong 20 phút, dựng không gian CT Work + GitHub + lịch họp và bài Lab khai trương có rubric.',
+  description: 'Mục khởi động trọn vẹn cho khoá Đồ án một mình đóng 5 vai: hiểu mô hình 1 người 5 vai cùng lịch sử/sự cố có nguồn, cách học lịch 3 mốc và buổi bảo vệ, luật trung thực và tự code tay 100%, đường đọc bản đồ LabFlow AI trong 20 phút, dựng không gian CT Work + GitHub + lịch họp và bài Lab khai trương có rubric.',
   lessons: [
     B1,
     B2,
@@ -157,7 +157,7 @@ export default {
       slug: 'dm5-0-quiz',
       type: 'QUIZ',
       isFreePreview: true,
-      description: 'Mười hai câu trắc nghiệm tình huống kiểm tra toàn bộ Mục 0: mô hình 1 người 5 vai, bài học từ sự cố thật, cơ chế đổi mũ, trung thực học thuật, bẫy code AI (Stanford/ACM CCS 2023), đường đọc LabFlow, luật LOC/Leakage, bảo vệ nhánh, bảo mật .env và nghiệm thu Ngày 0.',
+      description: 'Mười hai câu trắc nghiệm tình huống kiểm tra toàn bộ Mục 0: mô hình 1 người 5 vai, bài học từ sự cố thật, cơ chế đổi mũ, trung thực học thuật, bẫy code AI (Stanford/ACM CCS 2023), đường đọc LabFlow, nhánh lỗi và cách ghi lỗi lọt, bảo vệ nhánh, bảo mật .env và nghiệm thu Ngày 0.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Quiz</span>

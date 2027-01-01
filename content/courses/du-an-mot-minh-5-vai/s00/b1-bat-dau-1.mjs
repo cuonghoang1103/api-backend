@@ -51,7 +51,7 @@ ${bang(
     ],
     [
       t('<strong>2012 / 2013</strong> — Knight Capital (SEC Press Release 2013-222) &amp; HealthCare.gov (GAO-14-694)', '<strong>2012 / 2013</strong> — Knight Capital (Thông cáo SEC 2013-222) &amp; HealthCare.gov (Báo cáo GAO-14-694)'),
-      t('Knight Capital lost over $460 million in 45 minutes when a manual deploy missed 1 of 8 servers with no verification checklist. HealthCare.gov crashed on launch day because separate pieces were never integrated and load-verified under one owner.', 'Knight Capital mất hơn 460 triệu USD trong 45 phút khi triển khai tay sót 1 trên 8 máy chủ mà không có checklist kiểm lại. HealthCare.gov sập ngày ra mắt vì các mảnh tách rời không có ai chịu trách nhiệm tích hợp và kiểm tải tổng thể.'),
+      t('Knight Capital lost over $460 million in 45 minutes when a manual deploy missed 1 of 8 servers with no verification checklist. HealthCare.gov crashed on launch day because separate pieces were never integrated and load-đã kiểm chứng under one owner.', 'Knight Capital mất hơn 460 triệu USD trong 45 phút khi triển khai tay sót 1 trên 8 máy chủ mà không có checklist kiểm lại. HealthCare.gov sập ngày ra mắt vì các mảnh tách rời không có ai chịu trách nhiệm tích hợp và kiểm tải tổng thể.'),
       t('Code that "runs on my laptop" is not a delivered system. You need checklists, CI, repeatable Docker deployment, and end-to-end QA before defense day.', 'Code "chạy trên máy mình" chưa phải hệ thống bàn giao. Bạn cần checklist, CI, triển khai Docker lặp lại được và kiểm thử đầu-cuối trước ngày bảo vệ.')
     ],
     [
@@ -72,7 +72,7 @@ ${bang(
   [
     [
       ac('software-development-project', 'swp391-gioi-thieu', 'Academy SWP391'),
-      t('Subject syllabus, 3 iterations, LOC calculation formula, school templates, sample G5, defense rubric for a 5-student team.', 'Đề cương môn, 3 iteration, công thức tính LOC, mẫu của trường, bài mẫu G5, rubric bảo vệ cho nhóm 5 sinh viên.'),
+      t('Subject syllabus, 3 iterations, assessment criteria, school templates, sample G5, defense rubric for a 5-student team.', 'Đề cương môn, 3 iteration, tiêu chí đánh giá, mẫu của trường, bài mẫu G5, rubric bảo vệ cho nhóm 5 sinh viên.'),
       t('Adds the <strong>solo 5-hat operating model</strong>: how one person fills all 5 roles cleanly without cheating, runs CT Work LF #2 daily, and bridges SWP391 straight into SEP490.', 'Bổ sung <strong>mô hình vận hành một mình 5 vai</strong>: cách một người đóng trọn 5 vai minh bạch không gian lận, chạy CT Work LF #2 mỗi ngày và nối thẳng SWP391 sang SEP490.')
     ],
     [
@@ -110,7 +110,7 @@ ${bang(
     'Đây không phải khoá lý thuyết "xem rồi gật đầu". Tới Chương 12, trên tay bạn có những bằng chứng cụ thể cho cả điểm đại học lẫn hồ sơ đi làm:')}</p>
 <ol>
 <li>${t('<strong>Ship LabFlow AI v1 (SWP391)</strong> — a working modular-monolith system (Spring Boot 3 + React/TypeScript + PostgreSQL + Flyway + Docker Compose) with proven concurrency protection against double-booking, role-based access control, and repeatable tests.', '<strong>Hoàn thiện LabFlow AI v1 (SWP391)</strong> — hệ thống modular monolith chạy thật (Spring Boot 3 + React/TypeScript + PostgreSQL + Flyway + Docker Compose) có kiểm chứng chống đặt trùng lịch, phân quyền chặt ở backend và bộ test chạy lại được.')}</li>
-<li>${t('<strong>Assemble an enterprise-grade documentation set</strong> — official SWP391 submissions (Project Tracking PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Template7 Slides) plus practice on the full SEP490 Report 1–7 &amp; RTM framework (completed formally through Report 7 in SEP490 Week 20).', '<strong>Hoàn chỉnh bộ hồ sơ chuẩn doanh nghiệp</strong> — đầy đủ bản nộp thật của SWP391 (Project Tracking PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Slide Template7) kết hợp luyện theo khung trọn bộ Report 1–7 &amp; RTM của SEP490 (hoàn thiện chính thức tới Report 7 ở Tuần 20 SEP490).')}</li>
+<li>${t('<strong>Assemble an enterprise-grade documentation set</strong> — sample SWP391 files (Project Tracking PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Template7 Slides) plus practice on the full SEP490 Report 1–7 &amp; RTM framework (completed formally through Report 7 in SEP490 Week 20).', '<strong>Hoàn chỉnh bộ hồ sơ chuẩn doanh nghiệp</strong> — hồ sơ minh hoạ cho SWP391 (Project Tracking PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Slide Template7) kết hợp luyện theo khung trọn bộ Report 1–7 &amp; RTM của SEP490 (hoàn thiện chính thức tới Report 7 ở Tuần 20 SEP490).')}</li>
 <li>${t('<strong>Defend at 8–9/10 from all five angles</strong> — answer council questions fluently whether the examiner asks like a PM (schedule/risk), a BA (use case/business rule), a Backend Lead (DB constraint/state machine), a Frontend Dev (form validation/error path), or a QA Lead (test levels/leakage).', '<strong>Bảo vệ 8–9 điểm từ đủ năm góc nhìn</strong> — trả lời trôi chảy dù hội đồng hỏi như PM (tiến độ/rủi ro), BA (use case/business rule), Dev BE (ràng buộc DB/máy trạng thái), Dev FE (validate/luồng lỗi) hay QA Lead (các cấp test/leakage).')}</li>
 <li>${t('<strong>Transition effortlessly into a real 5-person team (SEP490 &amp; OJT)</strong> — when you join a real team at university or FPT Software, you already know every document, ceremony, handoff, and red flag because you personally operated all five seats.', '<strong>Bước thẳng vào đội thật 5 người (SEP490 &amp; OJT)</strong> — khi vào nhóm thật ở trường hay FPT Software, bạn đã quen mọi biểu mẫu, nghi thức, điểm bàn giao và dấu hiệu rủi ro vì chính tay bạn từng vận hành đủ cả năm chiếc ghế.')}</li>
 </ol>
@@ -132,7 +132,7 @@ ${bang(
   +---------------------------------+---------------------------------+
   |  [C3 Dev BE]     DB Flyway, API contract, service, unit/int test  |
   |  [C4 Dev FE]     Shared layout, form validation, API integration  |
-  |   (In SWP391 LOC grading: vertical slice per screen per seat!)    |
+  |   (Each feature has an owner and a reviewer.)                   |
   +---------------------------------+---------------------------------+
                                     | PR + CI green + cooling-off review
                                     v
@@ -145,8 +145,8 @@ ${bang(
   |  [C1 Leader/PM]  Verify DoD, move to Done, update Tracking/Weekly |
   +-------------------------------------------------------------------+</code></pre>
 ${note(t(
-    '<strong>Crucial distinction for SWP391:</strong> Notice the two ways we use C1–C5 in LabFlow. By <em>professional discipline</em> (how companies work), the 5 hats represent PM, BA, Dev BE, Dev FE, and QA. By <em>SWP391 LOC grading</em> (each seat owns vertical screens end-to-end), C1–C5 also divide the 46 screens into 5 vertical domains. For example, screen <code>S22</code> (Create reservation wizard) belongs to <strong>C1\'s vertical domain</strong> for LOC tracking, yet when building <code>S22</code> you still rotate through the 5 process hats sequentially (C2 writes spec → C3/C4 code BE &amp; FE → C5 tests unhappy cases → C1 merges and signs off DoD). Lessons 0.3 and 1.3 unpack this further.',
-    '<strong>Điểm phân biệt sống còn cho SWP391:</strong> Hãy để ý hai lớp nghĩa của C1–C5 trong LabFlow. Theo <em>kỷ luật nghề nghiệp doanh nghiệp</em>, năm chiếc mũ đại diện cho PM, BA, Dev BE, Dev FE và QA. Theo <em>luật chấm LOC của SWP391</em> (mỗi vị trí sở hữu trọn màn hình theo chiều dọc), C1–C5 cũng chia 46 màn hình thành 5 miền dọc. Ví dụ, màn <code>S22</code> (Create reservation wizard) thuộc <strong>miền dọc của C1</strong> khi tính LOC, nhưng khi làm <code>S22</code> một mình bạn vẫn đội lần lượt 5 mũ quy trình (C2 viết spec → C3/C4 code BE &amp; FE → C5 test unhappy case → C1 merge và chốt DoD). Bài 0.3 và Bài 1.3 sẽ mổ xẻ kỹ hơn.'))}
+    '<strong>Crucial distinction for SWP391:</strong> Notice the two ways we use C1–C5 in LabFlow. By <em>professional discipline</em> (how companies work), the 5 hats represent PM, BA, Dev BE, Dev FE, and QA. For planning, C1–C5 also divide the 46 screens into 5 vertical domains. For example, screen <code>S22</code> (Create reservation wizard) belongs to <strong>C1\'s vertical domain</strong>, yet when building <code>S22</code> you still rotate through the 5 process hats sequentially (C2 writes spec → C3/C4 code BE &amp; FE → C5 tests unhappy cases → C1 merges and signs off DoD). Lessons 0.3 and 1.3 unpack this further.',
+    '<strong>Điểm phân biệt sống còn cho SWP391:</strong> Hãy để ý hai lớp nghĩa của C1–C5 trong LabFlow. Theo <em>kỷ luật nghề nghiệp doanh nghiệp</em>, năm chiếc mũ đại diện cho PM, BA, Dev BE, Dev FE và QA. Khi chia việc, C1–C5 cũng chia 46 màn hình thành 5 miền dọc. Ví dụ, màn <code>S22</code> (Create reservation wizard) thuộc <strong>miền dọc của C1</strong>, nhưng khi làm <code>S22</code> một mình bạn vẫn đội lần lượt 5 mũ quy trình (C2 viết spec → C3/C4 code BE &amp; FE → C5 test unhappy case → C1 merge và chốt DoD). Bài 0.3 và Bài 1.3 sẽ mổ xẻ kỹ hơn.'))}
 
 <h3>${t('6. Course roadmap (13 sections) &amp; companion courses map', '6. Bản đồ 13 phần của khoá &amp; bản đồ học kèm trên cuongthai.com')}</h3>
 ${bang(
@@ -195,7 +195,7 @@ ${bang(
   ]
 )}
 
-${cl('warn', `<p><strong>${t('Common beginner mistake', 'Lỗi người mới hay gặp')}</strong> — ${t('jumping straight into IntelliJ/VS Code on Day 1 and coding screens before understanding the 5 roles, grading rules, and milestones. Two weeks later you discover your screens have no unhappy cases (50% LOC loss), no wireframe approval, and zero tracking history. Spend Section 0 setting the rails first — trains run fast only after tracks are laid.', 'nhảy thẳng vào IntelliJ/VS Code ngay Ngày 1 và code màn hình trước khi hiểu 5 vai, luật chấm điểm và các mốc nộp. Hai tuần sau bạn mới phát hiện màn hình thiếu unhappy case (mất 50% điểm LOC), chưa duyệt wireframe và không có lịch sử theo dõi. Hãy dành trọn Mục 0 đặt đường ray trước — tàu chỉ chạy nhanh khi đường ray đã chắc.')}</p>`)}
+${cl('warn', `<p><strong>${t('Common beginner mistake', 'Lỗi người mới hay gặp')}</strong> — ${t('jumping straight into IntelliJ/VS Code on Day 1 and coding screens before understanding the 5 roles, grading rules, and milestones. Two weeks later you discover your screens have no unhappy cases, no wireframe approval, and zero tracking history. Spend Section 0 setting the rails first — trains run fast only after tracks are laid.', 'nhảy thẳng vào IntelliJ/VS Code ngay Ngày 1 và code màn hình trước khi hiểu 5 vai, luật chấm điểm và các mốc nộp. Hai tuần sau bạn mới phát hiện màn hình thiếu unhappy case, chưa duyệt wireframe và không có lịch sử theo dõi. Hãy dành trọn Mục 0 đặt đường ray trước — tàu chỉ chạy nhanh khi đường ray đã chắc.')}</p>`)}
 
 ${viecLabflow([
   [
@@ -217,7 +217,7 @@ ${apDung([
 ${thuatNgu([
   [t('conceptual integrity (design coherence)', 'conceptual integrity (nhất quán về ý tưởng thiết kế)'), t('Fred Brooks\'s principle that a software system should reflect one coherent set of design ideas rather than conflicting styles.', 'Nguyên lý của Fred Brooks: hệ thống phần mềm cần phản ánh một bộ ý tưởng thiết kế nhất quán thay vì nhiều kiểu chắp vá đối lập.')],
   [t('vertical slice (lát cắt dọc)', 'vertical slice (lát cắt dọc)'), t('Splitting work by end-to-end screen/feature (DB + API + UI + test) rather than by technical layer.', 'Chia việc theo trọn một màn hình/tính năng từ đầu tới cuối (CSDL + API + giao diện + test) thay vì chia theo tầng kỹ thuật.')],
-  ['LOC (SWP391)', t('Converted effort points per screen (Complexity S/M/C × Quality L1/L2/L3), not raw lines of code.', 'Điểm quy đổi công sức theo màn hình (Độ phức tạp S/M/C × Chất lượng L1/L2/L3), không phải đếm số dòng code thô.')],
+  ['Workflow', t("A sequence of actions that takes a user from a goal to a result they can verify.", "Chuỗi thao tác giúp người dùng đạt mục tiêu và kiểm tra được kết quả.")],
   ['Definition of Done (DoD)', t('The shared checklist of conditions every ticket must satisfy before it can move to Done.', 'Danh sách điều kiện bắt buộc mọi thẻ việc phải đạt trước khi được kéo sang cột Done.')],
   ['RTM (Requirements Traceability Matrix)', t('A table linking each Requirement/Use Case to its design, code, and test cases so nothing is dropped.', 'Bảng nối từng Yêu cầu/Use Case tới thiết kế, mã nguồn và test case để không sót hạng mục nào.')]
 ], en)}

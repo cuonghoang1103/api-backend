@@ -68,7 +68,7 @@ const QUIZ3 = [
     'Overall RAG equals the worst dimension, never average away a Red Critical Path slip (avoiding Watermelon Reporting). Lesson 3.3.|||RAG tổng bằng chiều tệ nhất, không bao giờ chia trung bình để che một cú trượt Đường găng Đỏ (tránh Báo cáo Dưa hấu). Bài 3.3.'),
 
   Q('dm5-3-q6',
-    'Under Earned-Stage Weights (0/20/50/75/100) for honest % Complete, you finished coding S22 Create Reservation (Complex, 240 LOC) and its unit tests pass, but you have NOT yet merged, run integration/concurrency tests, or verified 3 unhappy cases. What % Complete is S22?|||Theo Trọng số theo Chặng (0/20/50/75/100) để tính % hoàn thành trung thực, bạn đã code xong S22 Đặt lịch (Complex, 240 LOC) và unit test xanh, nhưng CHƯA merge, chưa chạy test tích hợp/đồng thời và chưa kiểm 3 unhappy case. S22 đang ở mức bao nhiêu %?',
+    'Under Earned-Stage Weights (0/20/50/75/100) for honest % Complete, you finished coding S22 Create Reservation (Complex) and its unit tests pass, but you have NOT yet merged, run integration/concurrency tests, or verified 3 unhappy cases. What % Complete is S22?|||Theo Trọng số theo Chặng (0/20/50/75/100) để tính % hoàn thành trung thực, bạn đã code xong S22 Đặt lịch (Complex) và unit test xanh, nhưng CHƯA merge, chưa chạy test tích hợp/đồng thời và chưa kiểm 3 unhappy case. S22 đang ở mức bao nhiêu %?',
     [
       '95% because most of the effort went into writing the implementation|||95% vì phần lớn công sức đã dành cho viết code',
       '50% because coding is complete but testing remains|||50% vì đã code xong nhưng còn kiểm thử',
@@ -98,7 +98,7 @@ const QUIZ3 = [
       'Safe: hide the delay, risky: update the WBS and discuss the trade-off|||An toàn: giấu tiến độ chậm, rủi ro: cập nhật WBS và bàn cách đánh đổi',
     ],
     2,
-    'Deferring optional Iter-2 scope protects Quality L2 (higher LOC + zero Leakages) and preserves RBAC security, whereas cutting tests/auth or sleep triggers Leakage spirals and OWASP A01 / API5 holes. Lesson 3.4.|||Dời phần phụ của Iter 2 bảo vệ trọn Quality L2 (điểm LOC cao hơn + 0 Leakage) và giữ nguyên bảo mật RBAC, còn cắt test/phân quyền hay cắt ngủ dẫn tới vòng xoáy Leakage và lỗ hổng OWASP A01 / API5. Bài 3.4.'),
+    'Deferring optional Iter-2 scope protects exception tests and preserves RBAC security, whereas cutting tests/auth or sleep triggers Leakage spirals and OWASP A01 / API5 holes. Lesson 3.4.|||Dời phần phụ của Iter 2 bảo vệ trọn kiểm thử nhánh lỗi và giữ nguyên bảo mật RBAC, còn cắt test/phân quyền hay cắt ngủ dẫn tới vòng xoáy Leakage và lỗ hổng OWASP A01 / API5. Bài 3.4.'),
 
   Q('dm5-3-q9',
     'What is the core change-management lesson of the 1996 Ariane 5 Flight 501 disaster (ESA/CNES Inquiry Board Report) for a student handling a mid-iteration requirement change?|||Bài học cốt lõi về quản lý thay đổi từ thảm hoạ tên lửa Ariane 5 chuyến 501 năm 1996 (Báo cáo ESA/CNES) dành cho sinh viên khi xử lý thay đổi yêu cầu giữa iteration là gì?',

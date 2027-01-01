@@ -1,0 +1,3023 @@
+# Rà soát SWP391 trước khi sửa
+
+Đối chiếu ngày 02/01/2027 với bản chụp 08/11/2026, sylID 14177, quyết định 377/QĐ-ĐHFPT ngày 04/09/2026. Số dòng theo bản gốc. Các đoạn dưới đây trích cả câu hỏi và phương án nhiễu, kể cả chú thích và ví dụ.
+
+- **Cũ** — cách chấm cũ hoặc thuật ngữ phụ thuộc cách chấm đó. Chuyển sang tiêu chí hiện hành.
+- **Môn** — câu liên quan quy định, hồ sơ hoặc lịch của môn. Đối chiếu với đề cương. Tên mẫu, ngày cụ thể, lịch SEP490 và cổng nội bộ chỉ dùng để luyện tập.
+- **Quản lý** — ví dụ ước lượng, số liệu theo dõi, quy trình nhóm, nhãn lỗi, lịch luyện hoặc thang tự chấm. Giữ nguyên nguyên tắc.
+- **Dòng mã** — số dòng thay đổi để giới hạn kích thước lần review, hoặc đơn vị đo sản lượng ở công ty.
+
+## Kiểm kê theo tệp
+
+### du-an-mot-minh-5-vai/s00/b1-bat-dau-1.mjs
+
+- 75 · **Cũ** — Subject syllabus, 3 iterations, LOC calculation formula, school templates, sample G5, defense rubric for a 5-student team.
+- 75 · **Cũ** — Đề cương môn, 3 iteration, công thức tính LOC, mẫu của trường, bài mẫu G5, rubric bảo vệ cho nhóm 5 sinh viên.')
+- 86 · **Quản lý** — Focuses on project governance, documentation (Report 1–7, Weekly, RTM), quality gates, and defense — and respects the 100% hand-coded rule (no ready-made LabFlow code to copy).
+- 86 · **Quản lý** — Tập trung vào quản trị dự án, bộ hồ sơ (Report 1–7, Weekly, RTM), cổng chất lượng và bảo vệ — đồng thời giữ nghiêm luật tự code tay 100% (không bày sẵn code LabFlow để chép).')
+- 98 · **Quản lý** — On the process side, this course starts from absolute zero: every word (charter, WBS, RAID, RTM, SRS, SDS, UAT, leakage, DoD) is explained with everyday examples before you use it.
+- 99 · **Quản lý** — Về mặt quy trình, khoá này dạy từ con số 0 tuyệt đối: mọi khái niệm (charter, WBS, RAID, RTM, SRS, SDS, UAT, leakage, DoD) đều được giải thích bằng ví dụ đời thường trước khi dùng.
+- 113 · **Môn** — ${t('Assemble an enterprise-grade documentation set — official SWP391 submissions (Project Tracking PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Template7 Slides) plus practice on the full SEP490 Report 1–7 & RTM framework (completed formally through Report 7 in SEP490 Week 20).
+- 113 · **Môn** — Hoàn chỉnh bộ hồ sơ chuẩn doanh nghiệp — đầy đủ bản nộp thật của SWP391 (Project Tracking PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Slide Template7) kết hợp luyện theo khung trọn bộ Report 1–7 & RTM của SEP490 (hoàn thiện chính thức tới Report 7 ở Tuần 20 SEP490).')}
+- 114 · **Quản lý** — ${t('Defend at 8–9/10 from all five angles — answer council questions fluently whether the examiner asks like a PM (schedule/risk), a BA (use case/business rule), a Backend Lead (DB constraint/state machine), a Frontend Dev (form validation/error path), or a QA Lead (test levels/leakage).
+- 114 · **Quản lý** — Bảo vệ 8–9 điểm từ đủ năm góc nhìn — trả lời trôi chảy dù hội đồng hỏi như PM (tiến độ/rủi ro), BA (use case/business rule), Dev BE (ràng buộc DB/máy trạng thái), Dev FE (validate/luồng lỗi) hay QA Lead (các cấp test/leakage).')}
+- 135 · **Cũ** — | (In SWP391 LOC grading: vertical slice per screen per seat!) |
+- 148 · **Cũ** — By SWP391 LOC grading (each seat owns vertical screens end-to-end), C1–C5 also divide the 46 screens into 5 vertical domains.
+- 148 · **Cũ** — For example, screen S22 (Create reservation wizard) belongs to C1's vertical domain for LOC tracking, yet when building S22 you still rotate through the 5 process hats sequentially (C2 writes spec → C3/C4 code BE & FE → C5 tests unhappy cases → C1 merges and signs off DoD).
+- 149 · **Cũ** — Theo luật chấm LOC của SWP391 (mỗi vị trí sở hữu trọn màn hình theo chiều dọc), C1–C5 cũng chia 46 màn hình thành 5 miền dọc.
+- 149 · **Cũ** — Ví dụ, màn S22 (Create reservation wizard) thuộc miền dọc của C1 khi tính LOC, nhưng khi làm S22 một mình bạn vẫn đội lần lượt 5 mũ quy trình (C2 viết spec → C3/C4 code BE & FE → C5 test unhappy case → C1 merge và chốt DoD).
+- 157 · **Môn** — Ch 2–3 — Lập kế hoạch & nhịp doanh nghiệp'), `${mu('C1', en)}`, t('Project Charter, WBS, RAID, PT26/Template6 (plus SEP490 Report 1–2 practice), CR process
+- 157 · **Môn** — Điều lệ dự án, WBS, RAID, PT26/Template6 (luyện thêm khung Report 1–2 SEP490), quy trình CR')
+- 158 · **Môn** — Ch 4 — Yêu cầu phần mềm'), `${mu('C2', en)}`, t('Q&A list, UC specs, BR-01..14, wireframes, SRS (Template1 / Report 3 frame) + RTM
+- 158 · **Môn** — Q&A list, đặc tả UC, BR-01..14, wireframe, SRS (Template1 / khung Report 3) + RTM')
+- 159 · **Môn** — Ch 5–6 — Thiết kế & quy trình code'), `${mu('C3', en)} ${mu('C4', en)}`, t('ADR, ERD/Flyway, OpenAPI, SDS (Template2 / Report 4 frame), Git flow, Docker, CI
+- 159 · **Môn** — ADR, ERD/Flyway, OpenAPI, SDS (Template2 / khung Report 4), Git flow, Docker, CI')
+- 160 · **Quản lý** — t('Ch 7–8 — Iteration 1 & 2
+- 160 · **Quản lý** — Ch 7–8 — Iteration 1 & 2'), `${mu('C1', en)} ${mu('C2', en)} ${mu('C3', en)} ${mu('C4', en)} ${mu('C5', en)}`, t('Full Req lifecycle, demo scripts, burndown, CR handling, tech debt
+- 161 · **Môn** — Ch 9–10 — Kiểm thử & phát hành'), `${mu('C5', en)} ${mu('C1', en)}`, t('Template3 / Report 5.0–5.3, defect lifecycle, UAT portal, OWASP check, FRD22 (SWP391) & Report 6 (SEP490), Release
+- 161 · **Môn** — Template3 / khung Report 5.0–5.3, vòng đời lỗi, cổng UAT, soát OWASP, FRD22 (SWP391) & Report 6 (SEP490), Release')
+- 162 · **Môn** — Ch 11–12 — Bảo vệ 8–9 điểm & sau đồ án'), `${mu('C1', en)}`, t('Template7 slides & 5-role defense rehearsal (SWP391), Report 7 + final RTM (SEP490 W20), CV/OJT handover
+- 162 · **Môn** — Slide Template7 & tổng duyệt hỏi đáp 5 vai (SWP391), Report 7 + RTM cuối (SEP490 W20), bàn giao CV/OJT')
+- 170 · **Môn** — SWP391 P.1')}`, t('Compare Scrum/Kanban rhythms and SWP391 grading milestones.
+- 170 · **Môn** — So sánh nhịp Scrum/Kanban và mốc chấm điểm SWP391.')
+- 187 · **Môn** — Mốc chấm điểm (0–3): 0 = chưa từng làm · 1 = làm được theo hướng dẫn · 2 = tự làm được · 3 = giải thích rõ được cho người khác.')}
+- 198 · **Quản lý** — Lỗi người mới hay gặp')} — ${t('jumping straight into IntelliJ/VS Code on Day 1 and coding screens before understanding the 5 roles, grading rules, and milestones.
+- 198 · **Cũ** — Two weeks later you discover your screens have no unhappy cases (50% LOC loss), no wireframe approval, and zero tracking history.
+- 198 · **Môn** — nhảy thẳng vào IntelliJ/VS Code ngay Ngày 1 và code màn hình trước khi hiểu 5 vai, luật chấm điểm và các mốc nộp.
+- 198 · **Cũ** — Hai tuần sau bạn mới phát hiện màn hình thiếu unhappy case (mất 50% điểm LOC), chưa duyệt wireframe và không có lịch sử theo dõi.
+- 206 · **Quản lý** — Viết một đoạn mục tiêu cá nhân 3 câu ở đầu trang đó: mục tiêu điểm bảo vệ (8–9/10), ngày chốt v1 dự kiến, và lý do bạn luyện đủ 5 vai.')
+- 220 · **Cũ** — LOC (SWP391)', t('Converted effort points per screen (Complexity S/M/C × Quality L1/L2/L3), not raw lines of code.
+- 220 · **Cũ** — Điểm quy đổi công sức theo màn hình (Độ phức tạp S/M/C × Chất lượng L1/L2/L3), không phải đếm số dòng code thô.')
+
+### du-an-mot-minh-5-vai/s00/b2-bat-dau-2.mjs
+
+- 2 · **Quản lý** — * 0.2 — Bắt đầu tại đây (2/2): Cách học, lịch 10+10 tuần, "đội mũ", luật trung thực, luật tự code tay & AI làm mentor (dm5-0-2-bat-dau-2).
+- 13 · **Môn** — This lesson gives you the exact operating rules: your 10+10 week study rhythm, the mechanics of wearing hats, the academic honesty rule, the 100% hand-coded rule, and how to turn AI into a strict mentor instead of a crutch.
+- 14 · **Môn** — Bài này đưa ra bộ luật vận hành cụ thể: nhịp học 10+10 tuần, cơ chế "đội mũ", luật trung thực học thuật, luật tự code tay 100%, và cách biến AI thành mentor khó tính thay vì chiếc nạng.')}
+- 16 · **Quản lý** — Liên tưởng đời thường: vì sao đầu bếp không nên tự chấm điểm món ăn khi đang đứng cạnh bếp lửa')}
+- 21 · **Quản lý** — The 10+10 week rhythm: study this course IN PARALLEL with building LabFlow
+- 21 · **Quản lý** — Nhịp 10+10 tuần: học khoá này SONG SONG với lúc làm LabFlow')}
+- 25 · **Môn** — ) runs in two main blocks: Weeks 1–10 + early Week 11 defense = SWP391 (LabFlow Core v1) and Weeks 11–20 = SEP490 (LabFlow v2: IoT + RAG + full Report 1–7).
+- 26 · **Môn** — ) chạy theo hai khối chính: Tuần 1–10 + bảo vệ đầu Tuần 11 = SWP391 (LabFlow Core v1) và Tuần 11–20 = SEP490 (LabFlow v2: IoT + RAG + trọn bộ Report 1–7).
+- 31 · **Môn** — W1: CT Work LF #2 setup, 5 hats RACI, Project Charter, RAID, PT26 Tracking, backend skeleton + PostgreSQL.
+- 31 · **Môn** — T1: Dựng CT Work LF #2, RACI 5 mũ, Điều lệ dự án, RAID, PT26 Tracking, bộ khung backend + PostgreSQL.
+- 32 · **Môn** — t('Week 3 (Iteration 1)
+- 32 · **Môn** — Tuần 3 (Iteration 1)
+- 32 · **Môn** — SRS §1 (Template1), SDS §1–2 (Template2), approved wireframes, WF0 auth + shared layout + first vertical screens, Weekly Report (Template6)
+- 32 · **Môn** — SRS §1 (Template1), SDS §1–2 (Template2), wireframe được duyệt, WF0 xác thực + layout chung + màn đầu mỗi miền, Weekly Report (Template6)
+- 32 · **Môn** — SWP-M1 (15%) (25/10 · end of W3) · Git tag iter1
+- 32 · **Môn** — SWP-M1 (15%) (25/10 · cuối T3) · Git tag iter1')
+- 33 · **Môn** — t('Weeks 4–8 (Iteration 2)
+- 33 · **Môn** — Tuần 4–8 (Iteration 2)
+- 33 · **Môn** — WF1 master data + WF2 core transactions (booking, waitlist, QR, loan, maintenance), System Test Round 1 (Template3), Unit & Integration tests, CR handling
+- 33 · **Môn** — WF1 danh mục + WF2 giao dịch lõi (đặt lab, waitlist, QR, mượn/trả, bảo trì), System Test vòng 1 (Template3), Unit & Integration test, xử lý CR
+- 33 · **Môn** — G1 Booking core (07/11) · SWP-M2 (20%) (29/11) · tag iter2
+- 33 · **Môn** — G1 Booking core (07/11) · SWP-M2 (20%) (29/11) · tag iter2')
+- 34 · **Môn** — t('Weeks 9–10 + early W11 (Iteration 3 & SWP Defense)
+- 34 · **Môn** — Tuần 9–10 + đầu Tuần 11 (Iteration 3 & Bảo vệ SWP)
+- 34 · **Môn** — Code freeze W9, WF3 reports, OWASP check, System Test 3 rounds (Template3), UAT, Final Release Document (FRD22) + Package, Slides (Template7), 3 rehearsals
+- 34 · **Môn** — Khoá tính năng T9, WF3 báo cáo, soát OWASP, System Test 3 vòng (Template3), UAT, Final Release Document (FRD22) + Package, Slide (Template7), 3 lần tổng duyệt
+- 34 · **Môn** — SWP-M3 (25%) (12/12 · W10) · SWP-Final (40%) (~19/12 · early W11)
+- 34 · **Môn** — SWP-M3 (25%) (12/12 · T10) · SWP-Final (40%) (~19/12 · đầu T11)')
+- 35 · **Quản lý** — Tuần 11–20 (SEP490 v2)
+- 39 · **Môn** — SEP490 Report 1–7: For SWP391 (Weeks 1–10), your official school submissions follow the SWP391 template pack (PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Template7 Slides).
+- 40 · **Môn** — Phân biệt mẫu SWP391 và bộ Report 1–7 của SEP490: Ở SWP391 (Tuần 1–10), bản nộp thật cho môn học là bộ mẫu SWP391 (PT26, Template1 SRS, Template2 SDS, Template3 System Test, Template5 AI Usage, Template6 Weekly Report, FRD22 Final Release, Slide Template7).
+- 40 · **Môn** — Khoá học lồng ghép khung Report 1–7 để bạn luyện dần từ SWP391, còn hồ sơ Report 1–7 chính thức (tới Report 6 ở Tuần 19 và Report 7 ở Tuần 20) là bản nộp của SEP490 (Tuần 11–20).'))}
+- 70 · **Quản lý** — The 100% hand-coded rule & using AI as a strict mentor (not a ghostwriter)
+- 70 · **Quản lý** — Luật tự code tay 100% & dùng AI làm mentor khó tính (không làm hộ)')}
+- 85 · **Môn** — swp391-8-2-ai-usage-log', t('AI Usage Report (Template5)
+- 85 · **Môn** — AI Usage Report (Template5)'))}${t(' and read
+- 133 · **Cũ** — t('Simple (S = 60 LOC)
+- 133 · **Cũ** — Simple (S = 60 LOC)
+- 134 · **Cũ** — t('Medium (M = 120 LOC)
+- 134 · **Cũ** — Medium (M = 120 LOC)
+- 135 · **Cũ** — t('Complex (C = 240 LOC)
+- 135 · **Cũ** — Complex (C = 240 LOC)
+- 136 · **Quản lý** — t('Docs, Weekly, QA cycles & buffer (~20%)
+- 136 · **Quản lý** — Hồ sơ, Weekly, vòng QA & dự phòng (~20%)
+- 145 · **Quản lý** — Add a section My Solo Operating Rules to your CT Work doc 00-Solo-Charter-Notes pasting your customised Weekly Study Block, your filled Reality-check capacity planner (real hours/week + P2 cut decision if needed), and your commitment to the 4 honesty rules + 100% hand-coded rule.
+- 145 · **Quản lý** — Thêm mục My Solo Operating Rules vào trang 00-Solo-Charter-Notes trên CT Work, điền khung giờ rảnh thật từng ngày trong tuần, Bảng tính năng lực thật (giờ thật/tuần + quyết định cắt P2 nếu thiếu giờ) kèm cam kết 4 luật trung thực + luật tự code tay 100%.')
+- 156 · **Môn** — Replace the solo cooling-off gap with true peer review (Dev A never approves Dev A's PR), keep honest per-member worklogs (never inflate hours), maintain the weekly AI disclosure log (Template5), and protect Sunday for the 45-min Weekly Report + Retro.
+- 156 · **Môn** — Thay khoảng nghỉ tự review bằng peer review thật (Dev A không tự duyệt PR của mình), giữ log work trung thực theo từng thành viên (không thổi phồng giờ), duy trì sổ khai báo AI (Template5) và giữ Chủ nhật cho phiên 45 phút Weekly Report + Retro.')
+- 165 · **Môn** — AI Usage Report (Template5)', t('Weekly log recording what AI tools were used, for what purpose, and how the student verified the output.
+- 169 · **Môn** — Run this course in parallel with LabFlow's roadmap (SWP391 W1–10 + early W11 defense with Template1–7/FRD22, then SEP490 W11–20 with formal Report 1–7) on a 6+1 weekly rhythm.
+- 169 · **Môn** — Học khoá này song song với lộ trình LabFlow (SWP391 T1–10 + bảo vệ đầu T11 nộp bộ Template/FRD22, rồi SEP490 T11–20 nộp trọn bộ Report 1–7) theo nhịp 6+1.')
+- 172 · **Quản lý** — Academic honesty is absolute: declare "1 person, 5 roles" openly, use one real Git identity, never multiply worklogs across the 5 hats (sum ≤ real hours), and hand-code 100% of LabFlow using AI strictly as a mentor (Stanford/ACM CCS 2023).
+- 172 · **Quản lý** — Trung thực học thuật là tuyệt đối: công khai "1 người 5 vai", dùng một danh tính Git thật, không nhân giờ log trên 5 mũ (tổng ≤ giờ thật), và tự code tay 100% LabFlow chỉ dùng AI làm mentor (Stanford/ACM CCS 2023).')
+- 183 · **Môn** — description: 'Lịch học song song 10 tuần SWP391 (bộ Template/FRD22, bảo vệ đầu T11) + 10 tuần SEP490 (Report 1–7), bảng tính giờ thật/tuần × giờ/màn (S/M/C), cơ chế đội mũ chống thiên kiến tác giả, 4 luật trung thực học thuật (gồm bảo toàn giờ log), luật tự code tay 100%, nghiên cứu Stanford (ACM CCS 2023) và 4 mẫu prompt AI mentor.
+
+### du-an-mot-minh-5-vai/s00/b3-ban-do-labflow.mjs
+
+- 71 · **Môn** — 46 màn hình và ai làm màn nào'))} → ${lf(t('SWP391 grading rules
+- 72 · **Cũ** — See how 46 Req map across C1–C5 and Iter 1–3, why every screen must reach Quality L2 before starting a new screen, what the DoD demands, and the 11 documented traps to avoid.
+- 72 · **Cũ** — Thấy cách 46 Req phân bổ cho C1–C5 qua Iter 1–3, vì sao mọi màn phải chạm Quality L2 trước khi sang màn mới, DoD đòi hỏi gì và 11 cái bẫy đã ghi sẵn để né.')
+- 73 · **Cũ** — What is the difference between a Defect and a Leakage, and why does stopping at L1 hurt your LOC grade?
+- 73 · **Cũ** — Defect khác Leakage ở đâu, và vì sao dừng ở L1 làm mất nửa điểm LOC?')
+- 78 · **Quản lý** — See how the blueprint becomes real cards: 608 SWP cards (covering the 46 Req cards and their 5 role sub-tasks each, daily study cards, epics, gates, and 36 defense Q&A cards) + 44 SEP490 report cards (LF-610…LF-653 under epic LF-609, W11–W20).
+- 78 · **Quản lý** — Thấy bản vẽ biến thành thẻ thật ra sao: 608 thẻ SWP (gồm 46 thẻ Req cùng 5 việc theo vai mỗi Req, thẻ học theo ngày, epic, cổng gate và 36 thẻ câu hỏi bảo vệ) + 44 thẻ hồ sơ SEP490 (LF-610…LF-653 trong epic LF-609, W11–W20).
+- 98 · **Cũ** — Keep two lenses separate right now: (1) Vertical-slice domain owner (for SWP391 LOC grading) — screen S22 (Create reservation wizard) belongs to C1, meaning in a 5-student SWP391 team C1 owns S22 end-to-end and earns its 240 LOC; (2) Process hat (company workflow discipline) — as one student building S22, you still wear the 5 hats in sequence: C2 writes S22's spec/BRs, C3 & C4 code S22's BE & FE (under C1's vertical domain), C5 attacks S22 with unhappy cases, and C1 merges & verifies DoD.
+- 99 · **Cũ** — Hãy tách hai lớp ngay từ bây giờ: (1) Chủ miền dọc (để tính điểm LOC SWP391) — màn S22 (Create reservation wizard) thuộc về C1, nghĩa là theo luật SWP391 5 người thì C1 chịu trách nhiệm trọn gói S22 và hưởng 240 LOC của màn này; (2) Chiếc mũ quy trình (kỷ luật vận hành công ty) — khi một mình bạn làm S22, bạn vẫn đội lần lượt 5 chiếc mũ: C2 viết spec/BR cho S22, C3 & C4 code BE & FE (thuộc miền dọc của C1), C5 test unhappy case của S22, còn C1 merge và chốt DoD.
+- 111 · **Quản lý** — 100% hand-coded; AI = mentor only; declare "1 person, 5 roles" openly.
+- 111 · **Quản lý** — Tự code tay 100%; AI chỉ làm mentor; công khai "1 người 5 vai".
+- 111 · **Môn** — Log AI usage weekly in Template5; never fake Git history.
+- 111 · **Môn** — Ghi AI Usage Report hằng tuần (Template5); không giả lịch sử Git.')
+- 113 · **Cũ** — t('MaxLOC & Grading scale
+- 113 · **Cũ** — Bảng MaxLOC & Thang điểm
+- 113 · **Cũ** — Whether your class uses 180/240/660 or 240/240/720 MaxLOC across Iter 1–3, and exact submission dates.
+- 113 · **Môn** — Lớp bạn áp bảng 180/240/660 hay 240/240/720 cho Iter 1–3, và hạn nộp chính xác từng mốc.
+- 115 · **Quản lý** — ❓ CONFIRM BEFORE W11
+- 115 · **Quản lý** — ❓ CHỐT TRƯỚC TUẦN 11
+- 140 · **Cũ** — 5', t('How many points of LOC is a Medium (M) screen worth at Quality L1 vs L2?
+- 140 · **Cũ** — Một màn độ phức tạp Medium (M) được bao nhiêu điểm LOC ở mức L1 so với L2?'), '________________', lf(t('SWP391 grading rules
+- 152 · **Cũ** — ${t('Role C1 (Leader), complexity C (240 LOC), scheduled in iter2.
+- 152 · **Cũ** — Vai C1 (Leader), độ phức tạp C (240 LOC), xếp ở iter2.')}
+- 153 · **Cũ** — ${t('Medium = 120 LOC base: L1 (50%) = 60 LOC · L2 (75%) = 90 LOC — skipping unhappy cases costs 30 LOC on just one screen!
+- 153 · **Cũ** — Medium = 120 LOC gốc: L1 (50%) = 60 LOC · L2 (75%) = 90 LOC — bỏ qua unhappy case mất ngay 30 LOC chỉ trên một màn!')}
+- 179 · **Môn** — Gate (G0, SWP-M1..M3, SEP-M4..M6)', t('A mandatory quality checkpoint where specific technical or academic proof must pass before advancing.
+- 180 · **Cũ** — Leakage', t('Defect = bug found by your own team/QA before submission; Leakage = bug found by the lecturer/client AFTER submission (penalised and fixed first).
+- 180 · **Cũ** — Defect = lỗi do chính nhóm/QA tìm trước khi nộp; Leakage = lỗi do giảng viên/khách phát hiện SAU khi nộp (bị trừ điểm và phải sửa đầu tiên).')
+- 188 · **Cũ** — Separate locked decisions (modular monolith, hand-coding, honesty) from Week-1 lecturer Q&A items (PostgreSQL approval, MaxLOC table, BR-01..14 numbers).
+- 188 · **Cũ** — Tách rõ quyết định đã chốt (modular monolith, tự code tay, trung thực) khỏi các mục cần hỏi giảng viên Tuần 1 (duyệt PostgreSQL, bảng MaxLOC, số BR-01..14).')
+
+### du-an-mot-minh-5-vai/s00/b4-dung-cong-ty-mot-nguoi.mjs
+
+- 58 · **Quản lý** — `${mu('C5', en)} · Alt+5`, 'cuongmini --vai C5 ⇒ Cuong · C5 QA', t('Test cases & cycles, Defects/Leakage, UAT; closes C3/C4 cards and decides reviews
+- 58 · **Quản lý** — Test case & cycle, Defect/Leakage, UAT; đóng thẻ C3/C4 và quyết định review
+- 73 · **Quản lý** — ${t('Five standard labels (mirroring school GitLab): Req (one screen/feature), Task (sub-work), Q&A (lecturer questions → BR), Defect (bugs found internally), Leakage (bugs found after submission).
+- 73 · **Quản lý** — Leakage stays in sync with the Leakage flag on the Defect panel of a Bug card.
+- 73 · **Quản lý** — Năm nhãn chuẩn (khớp GitLab môn học): Req (một màn/chức năng), Task (việc nhỏ), Q&A (câu hỏi GV → BR), Defect (lỗi tự tìm), Leakage (lỗi GV tìm sau khi nộp).
+- 73 · **Quản lý** — Nhãn Leakage tự đồng bộ với cờ Leakage ở khung Defect của thẻ Bug.')}
+- 179 · **Quản lý** — Reuse the exact 4-pillar setup: configure Req/Task/Q&A/Defect/Leakage for Cart/Order/Payment/Shipping screens, store payment-gateway sandbox keys (VNPay/Stripe) ONLY in local .env (placeholders in .env.example), ban real buyer phone/address PII from seed data, and enforce protected main + webhook.
+- 179 · **Quản lý** — Dùng lại trọn 4 trụ: tạo nhãn Req/Task/Q&A/Defect/Leakage cho các màn Giỏ hàng/Đơn hàng/Thanh toán/Vận chuyển, giữ khoá sandbox cổng thanh toán (VNPay/Stripe) CHỈ trong .env dưới máy (mẫu rỗng ở .env.example), cấm đưa SĐT/địa chỉ thật của người mua vào dữ liệu mẫu và bật bảo vệ main + webhook.')
+- 180 · **Quản lý** — Turn role mode off and use 5 real teammates' accounts; keep the exact same labels (Req/Task/Q&A/Defect/Leakage), Done rules, branch protection (only Maintainer merges), honest per-member worklogs, and Day-0 security hygiene.
+- 180 · **Quản lý** — Tắt chế độ đóng vai và dùng tài khoản của 5 thành viên thật; giữ nguyên bộ nhãn (Req/Task/Q&A/Defect/Leakage), Done rules, bảo vệ nhánh (chỉ Maintainer merge), log giờ trung thực từng người và vệ sinh bảo mật Ngày 0.')
+
+### du-an-mot-minh-5-vai/s00/b5-lab.mjs
+
+- 5 · **Quản lý** — * tiêu chí chấm 10 điểm (rubric), bảng tự chấm điền được, mẫu đầu ra và thử thách thêm.
+- 14 · **Quản lý** — Reading lessons 0.1–0.4 without wiring and stress-testing your workspace leaves silent holes that explode in Week 3.
+- 15 · **Quản lý** — Đọc bài 0.1–0.4 mà không tự tay lắp và thử phá các hàng rào bảo vệ sẽ để lại lỗ hổng ngầm nổ tung ở Tuần 3.
+- 52 · **Quản lý** — ${t('Open settings: verify the project description includes the solo transparency statement, verify the 5 labels (Req, Task, Q&A, Defect, Leakage) exist, and in Settings › Details make Evidence a required Done rule field before a card can move to Done.
+- 52 · **Quản lý** — Mở settings: kiểm tra mô tả dự án có câu tuyên bố trung thực làm một mình 5 vai, kiểm đủ 5 nhãn (Req, Task, Q&A, Defect, Leakage), và trong Cài đặt › Chi tiết đặt Evidence là trường bắt buộc của Done rules trước khi kéo thẻ sang Done.
+- 59 · **Cũ** — ${t('Open School › Q&A (each question is a RAID item of type QUESTION, not an issue card) and log three questions for your lecturer meeting: (a) Q&A #1: Confirm tech stack (PostgreSQL 16 + Spring Boot 3 + React) vs MySQL; (b) Q&A #2: Confirm MaxLOC grading table (180/240/660 vs 240/240/720) & iteration dates; (c) Q&A #3: Confirm 14 proposed Business Rules (BR-01..14).
+- 59 · **Cũ** — Mở School › Q&A (mỗi câu hỏi là một mục RAID loại QUESTION, không phải thẻ issue) và ghi ba câu hỏi cho buổi gặp giảng viên Tuần 1: (a) Q&A #1: Xác nhận tech stack (PostgreSQL 16 + Spring Boot 3 + React) so với MySQL; (b) Q&A #2: Xác nhận bảng MaxLOC (180/240/660 hay 240/240/720) & hạn nộp; (c) Q&A #3: Xác nhận 14 Business Rule đề xuất (BR-01..14).
+- 60 · **Quản lý** — ${t('Open one existing Iteration 1 Req card (for example S03 Login or S13 Building & Lab list) and cross-check it against
+- 60 · **Quản lý** — Mở một thẻ Req có sẵn của Iteration 1 (ví dụ S03 Login hoặc S13 Building & Lab list) rồi đối chiếu với
+- 60 · **Cũ** — Add one comment while acting as C2 (it shows a C2 · BA chip next to your name) listing 1 happy case and 3 unhappy cases that this screen must satisfy to reach Quality L2.
+- 60 · **Cũ** — Thêm một bình luận khi đang đóng vai C2 (cạnh tên bạn hiện chip C2 · BA) liệt kê 1 happy case và 3 unhappy case mà màn này phải đạt để chạm Quality L2.')}
+- 103 · **Quản lý** — ${t('Grading rubric (10 points — 2 / 1 / 0 per criterion) & mandatory evidence screenshots
+- 103 · **Quản lý** — Thang chấm Rubric (10 điểm — mức 2 / 1 / 0 mỗi tiêu chí) & danh sách ảnh bằng chứng bắt buộc')}
+- 116 · **Quản lý** — Đủ 3 câu hỏi Q&A dạng câu hỏi đóng do C2 ghi ở School › Q&A kèm đề xuất + phương án lùi; 1 Req Iter 1 có bình luận C2 đủ 1 happy + ≥ 3 unhappy case.')
+- 118 · **Quản lý** — Chưa ghi câu hỏi Q&A hoặc chưa có bình luận C2 trên thẻ Req Iter 1.')
+- 180 · **Quản lý** — rubric (thang chấm tiêu chí)', t('An explicit scoring table stating what evidence earns full marks vs partial marks.
+- 186 · **Quản lý** — Score at least 8/10 on the rubric with zero security or honesty red flags before moving to Section 0 Quiz and Chapter 1.
+- 186 · **Quản lý** — Đạt ít nhất 8/10 trên rubric và không dính cờ đỏ bảo mật/trung thực trước khi làm Kiểm tra Mục 0 và sang Chương 1.')
+- 197 · **Quản lý** — description: 'Bài lab thực hành Mục 0: nghiệm thu trọn bộ "công ty một người" qua 5 nhiệm vụ theo 5 mũ C1–C5 trên CT Work LF #2, GitHub và lịch cá nhân; cố tình phá hàng rào bảo vệ nhánh & Done rules để kiểm chứng; gợi ý từng bậc, thang chấm rubric 10 điểm và bảng tự chấm.
+
+### du-an-mot-minh-5-vai/s00-bat-dau.mjs
+
+- 55 · **Môn** — Declare solo 5-role transparently, keep one real Git identity, and log AI mentor usage honestly in Template5.
+- 55 · **Môn** — Công khai 1 người 5 vai, giữ một danh tính Git thật và ghi nhận việc dùng AI mentor trung thực trong Template5.
+- 66 · **Quản lý** — False confidence + hidden security bugs (such as missing backend @PreAuthorize or race conditions) is why LabFlow enforces 100% hand-coding and using AI strictly as a mentor/reviewer.
+- 66 · **Quản lý** — Sự tự tin ảo + lỗ hổng bảo mật ngầm (như quên @PreAuthorize ở backend hay lỗi tranh chấp) là lý do LabFlow giữ luật tự code tay 100% và chỉ dùng AI làm mentor/phản biện.
+- 82 · **Cũ** — Lock PostgreSQL and MaxLOC, confirm the project architecture and coding method
+- 82 · **Cũ** — Chốt PostgreSQL và MaxLOC, hỏi lại kiến trúc dự án và cách viết code
+- 83 · **Cũ** — Lock the modular monolith and hand coding, confirm PostgreSQL, MaxLOC and BR values
+- 83 · **Cũ** — Chốt monolith dạng module và tự viết code, hỏi lại PostgreSQL, MaxLOC và giá trị BR
+- 91 · **Cũ** — In SWP391 LOC grading on LabFlow, a Medium (M = 120 LOC) screen works on the happy path only (Quality L1) instead of covering unhappy cases (Quality L2).
+- 91 · **Cũ** — Theo luật chấm LOC SWP391 trên LabFlow, một màn Medium (M = 120 LOC) chỉ chạy happy path (Quality L1) thay vì có đủ unhappy case (Quality L2).
+- 93 · **Cũ** — It earns 120 LOC because the happy path works and the UI is complete
+- 93 · **Cũ** — Màn hình được 120 LOC vì luồng chính chạy được và UI hoàn chỉnh
+- 94 · **Cũ** — It earns 60 LOC at L1 instead of 90 LOC for a screen that meets L2
+- 94 · **Cũ** — Màn hình được 60 LOC ở L1 thay vì 90 LOC nếu đạt L2
+- 95 · **Cũ** — It is automatically upgraded to Complex (240 LOC)
+- 95 · **Cũ** — Nó tự động được nâng lên Complex (240 LOC)
+- 96 · **Quản lý** — Quality level only matters in Iteration 3
+- 96 · **Quản lý** — Mức chất lượng chỉ tính ở Iteration 3
+- 99 · **Cũ** — Golden rule of LabFlow & SWP391: bring every screen to at least Quality L2 (1 happy + ≥ 3 unhappy cases) before starting the next screen.
+- 99 · **Cũ** — Luật vàng của LabFlow & SWP391: đưa mọi màn hình đạt tối thiểu Quality L2 (1 happy + ≥ 3 unhappy case) rồi mới sang màn mới.
+- 102 · **Môn** — What is the difference between a Defect and a Leakage in LabFlow / SWP391?
+- 102 · **Môn** — Defect và Leakage khác nhau thế nào trong LabFlow / SWP391?
+- 104 · **Quản lý** — Defect is found in backend logic, Leakage in the user interface
+- 104 · **Quản lý** — Defect nằm trong logic backend, Leakage nằm ở giao diện
+- 105 · **Quản lý** — Defect is found before submission, Leakage after submission
+- 105 · **Quản lý** — Defect được phát hiện trước khi nộp, Leakage sau khi nộp
+- 106 · **Quản lý** — Leakage only refers to memory leaks in Java
+- 106 · **Quản lý** — Leakage chỉ là lỗi rò rỉ bộ nhớ trong Java
+- 110 · **Cũ** — Catching bugs yourself as Defects under the C5 QA hat protects your score; letting bugs slip to the lecturer creates penalised Leakage.
+- 110 · **Cũ** — Tự bắt lỗi dạng Defect dưới mũ QA C5 giúp bảo vệ điểm; để lọt lỗi tới tay giảng viên sẽ thành Leakage bị trừ điểm.
+- 148 · **Quản lý** — description: 'Mục khởi động trọn vẹn cho khoá Đồ án một mình đóng 5 vai: hiểu mô hình 1 người 5 vai cùng lịch sử/sự cố có nguồn, cách học nhịp 10+10 tuần, luật trung thực và tự code tay 100%, đường đọc bản đồ LabFlow AI trong 20 phút, dựng không gian CT Work + GitHub + lịch họp và bài Lab khai trương có rubric.
+- 160 · **Cũ** — description: 'Mười hai câu trắc nghiệm tình huống kiểm tra toàn bộ Mục 0: mô hình 1 người 5 vai, bài học từ sự cố thật, cơ chế đổi mũ, trung thực học thuật, bẫy code AI (Stanford/ACM CCS 2023), đường đọc LabFlow, luật LOC/Leakage, bảo vệ nhánh, bảo mật .env và nghiệm thu Ngày 0.
+
+### du-an-mot-minh-5-vai/s01/b1-leader-pm.mjs
+
+- 33 · **Quản lý** — Only checks progress 24 hours before the deadline; discovers 40% is missing.
+- 33 · **Quản lý** — Chỉ hỏi tiến độ 24 giờ trước hạn nộp; tá hoả phát hiện hụt 40% khối lượng.
+- 34 · **Quản lý** — Protects main, enforces daily PR merge + green CI, and owns release tags (iter1/iter2/iter3).
+- 34 · **Quản lý** — Bảo vệ nhánh main, giữ kỷ luật merge PR hằng ngày + CI xanh, và chịu trách nhiệm gắn tag phát hành (iter1/iter2/iter3).')
+- 36 · **Quản lý** — Tells the lecturer "almost done, 90%!" with zero numbers.
+- 36 · **Quản lý** — Nói miệng với giảng viên "sắp xong rồi thầy, khoảng 90%!" không có một con số nào.
+- 36 · **Cũ** — Reports by evidence: X/Y Reqs at Quality L2, actual logged hours vs plan, open Defects/Leakage, RAG status.
+- 36 · **Cũ** — Báo cáo bằng bằng chứng: X/Y Req đạt Quality L2, giờ làm thực tế so với kế hoạch, số Defect/Leakage mở, trạng thái RAG.')
+- 37 · **Cũ** — Either does 0% code (only makes slides → fails LOC) or does 90% code for everyone (burns out).
+- 37 · **Cũ** — Hoặc không code dòng nào (chỉ làm slide → rớt LOC) hoặc ôm code hộ cả nhóm (kiệt sức).
+- 37 · **Cũ** — In solo mode, caps pure C1 governance to 10–15% (~2–3 hours/week) and splits the remaining 85–90% across C2–C5 (specs, vertical-slice coding, QA); in a 5-person team, keeps governance ≤ 20–30% so own vertical-slice screens still earn full LOC.
+- 37 · **Cũ** — Khi làm một mình, giữ quản trị thuần C1 chỉ 10–15% (~2–3 giờ/tuần), phần còn lại chia cho C2–C5 (đặc tả, code miền dọc, QA); ở nhóm thật 5 người, giữ quản trị ≤ 20–30% để vẫn làm trọn màn hình miền dọc đủ LOC.')
+- 93 · **Quản lý** — ${t('Pillar 4 — Risk (RAID) & Change Control: Whenever a new requirement, technical surprise, or exam week hits, C1 logs it in raid or changes, calculates the hour impact, and explicitly trades scope (e.g., "moving S47 export PDF to Iter 3 to protect S22 booking concurrency").
+- 93 · **Quản lý** — Trụ 4 — Quản lý Rủi ro (RAID) & Kiểm soát thay đổi: Bất cứ khi nào có yêu cầu mới, sự cố kỹ thuật hay tuần thi nặng ập tới, C1 ghi vào raid hoặc changes, tính tác động theo giờ, rồi đánh đổi phạm vi công khai (vd "dời S47 xuất PDF sang Iter 3 để bảo vệ luồng chống đặt trùng S22").')}
+- 94 · **Môn** — This maps directly to SWP391 Weekly Report (Template6) and SEP490 Report 2 (Project Tracking + Weekly Report).
+- 94 · **Môn** — Quy trình này khớp thẳng với Weekly Report (Template6) của SWP391 và bộ Report 2 / Weekly Report của SEP490.')}
+- 101 · **Quản lý** — LabFlow AI example (Week 2, Iter 1)
+- 101 · **Quản lý** — Ví dụ trên LabFlow AI (Tuần 2, Iter 1)')
+- 103 · **Môn** — Còn mấy ngày tới mốc nộp & bao nhiêu % thẻ P0 đã Done?
+- 103 · **Quản lý** — &lt; 50% P0 Done at sprint midpoint ⇒ Amber
+- 103 · **Quản lý** — Giữa sprint mà &lt; 50% P0 Done ⇒ Cờ Vàng
+- 103 · **Môn** — 7 days to SWP-M1 (25/10); 4/7 Iter-1 P0 cards Done (57%) ⇒ Green.
+- 103 · **Môn** — Còn 7 ngày tới SWP-M1 (25/10); 4/7 thẻ P0 Iter 1 Done (57%) ⇒ Xanh.')
+- 104 · **Quản lý** — Quality & Leakage
+- 104 · **Quản lý** — Chất lượng & Leakage
+- 104 · **Cũ** — Any card at L1 only?
+- 104 · **Quản lý** — Any open P0/P1 Defect or Leakage?
+- 104 · **Cũ** — Có màn nào mới ở L1 không?
+- 104 · **Quản lý** — Có Defect/Leakage P0/P1 đang mở không?
+- 104 · **Quản lý** — Any Leakage or P0 bug ⇒ freeze new features
+- 104 · **Quản lý** — Có bất kỳ Leakage hay bug P0 nào ⇒ dừng tính năng mới để sửa
+- 104 · **Quản lý** — S03 Login hit L2 (5-fail lockout tested); 1 minor defect on S06 Profile assigned to C3.
+- 104 · **Quản lý** — S03 Login đã đạt L2 (đã test khoá sau 5 lần sai); 1 lỗi nhỏ ở S06 Profile đã giao C3.')
+- 107 · **Quản lý** — Available &lt; 80% planned ⇒ cut P2 explicitly
+- 107 · **Quản lý** — Giờ thật &lt; 80% dự kiến ⇒ cắt P2 công khai
+- 107 · **Quản lý** — Midterm exam Thursday → only 18h available next week ⇒ defer P2 polish on S08 Home to Iter 2.
+- 107 · **Quản lý** — Thứ Năm có kiểm tra giữa kỳ → tuần tới chỉ còn 18 giờ ⇒ dời phần trau chuốt P2 của S08 Home sang Iter 2.')
+- 118 · **Quản lý** — ${t('Governance lane (PM/Maintainer): Own CT Work board, backlog, raid, changes, releases, reports, and meetings; maintain main branch protection & CI; prepare iteration tags (iter1, iter2, iter3), file links, Weekly Reports, and Report 2 (Project Management Plan + Project Tracking).
+- 118 · **Quản lý** — Làn quản trị (PM/Maintainer): Nắm board, backlog, raid, changes, releases, reports và meetings trên CT Work; giữ bảo vệ nhánh main & CI; lo tag các mốc (iter1, iter2, iter3), gói nộp, Weekly Report và Report 2 (Project Management Plan + Project Tracking).')}
+- 133 · **Cũ** — Beautiful board, empty product; fails SWP391 LOC and demo.
+- 133 · **Cũ** — Bảng cực đẹp, sản phẩm rỗng; rớt LOC và demo SWP391.
+- 134 · **Môn** — Lose real hour logs, miss risks, panic before SWP-M1/M2.
+- 134 · **Môn** — Mất số giờ thực tế, bỏ sót rủi ro, cuống cuồng trước mốc SWP-M1/M2.
+- 136 · **Quản lý** — Lecturer discovers missing screens on grading day → harsh penalty and zero time to adjust.
+- 136 · **Cũ** — Send an Amber alert early with 2 concrete options ("Keep S22 at L2 and move S37 to Iter 3 — OK?").
+- 136 · **Cũ** — Báo cờ Vàng sớm kèm 2 phương án cụ thể ("Giữ S22 đạt L2 và dời S37 sang Iter 3 — thầy đồng ý không?").')
+- 137 · **Quản lý** — Five cards at 80% = 0% demoable screens at the gate.
+- 137 · **Quản lý** — Năm thẻ đang 80% = 0 màn hình demo được tại cổng chấm.
+- 137 · **Cũ** — Enforce WIP ≤ 2: finish Card A to Quality L2 + Done before opening Card C.
+- 137 · **Cũ** — Giữ WIP ≤ 2: dứt điểm Thẻ A đạt Quality L2 + Done rồi mới mở Thẻ C.')
+- 142 · **Cũ** — Use the STAR format: describe a real mid-iteration slip (e.g., exam week or concurrency bug taking 2 extra days), show the data you checked (burndown + P0/P1/P2 list), explain the explicit trade-off you proposed to your stakeholder/lecturer (cutting a P2 screen to protect core booking quality at L2), and state the measurable outcome (0 Leakage at the gate).
+- 142 · **Cũ** — Dùng khung STAR: kể một lần trễ thật giữa iteration (vd tuần thi hoặc bug concurrency tốn thêm 2 ngày), nêu số liệu bạn đã nhìn (burndown + danh sách P0/P1/P2), giải thích phương án đánh đổi bạn chủ động đề xuất với giảng viên (cắt thẻ P2 để giữ lõi đặt lịch đạt L2), và kết quả đo được (0 Leakage ở mốc nộp).')
+- 148 · **Quản lý** — As C1 Leader with four real teammates, you stop doing their work and spend your 20–30% governance time running a 15-minute check-in, spotting silent teammates on Day 2 (see
+- 148 · **Quản lý** — Khi làm Leader C1 với bốn bạn thật, bạn tuyệt đối không làm hộ việc của họ mà dành 20–30% quỹ giờ quản trị để chạy check-in 15 phút, phát hiện bạn im lặng ngay Ngày 2 (xem ')+cs('agile-teamwork
+- 162 · **Môn** — Quality Gate (Cổng chất lượng)', t('A milestone checkpoint (like G0, SWP-M1) requiring explicit pass criteria before moving to the next phase.
+- 162 · **Môn** — Mốc kiểm duyệt (như G0, SWP-M1) đòi hỏi đạt đủ tiêu chí rõ ràng trước khi sang chặng kế tiếp.')
+- 170 · **Cũ** — Always report with numbers (RAG + Reqs at L2 + logged hours) and surface Amber slips early with concrete scope trade-offs.
+- 170 · **Cũ** — Luôn báo cáo bằng con số (RAG + số Req đạt L2 + giờ làm thật) và bật cờ Vàng sớm kèm phương án đánh đổi phạm vi rõ ràng.')
+
+### du-an-mot-minh-5-vai/s01/b2-ba.mjs
+
+- 79 · **Môn** — ${t('Step 3 — Write 1 Normal Flow + ≥ 3 Unhappy / Exception Flows: In SWP391 (and real life), the happy path is only 30% of the work.
+- 79 · **Môn** — Bước 3 — Viết 1 Luồng chính + ≥ 3 Luồng ngoại lệ (Unhappy Flow): Trong SWP391 (và ngoài đời), luồng đẹp chỉ là 30% công việc.
+- 105 · **Quản lý** — Notice a classic SEP490 grading trap from the Report 3 guide: always write "LabFlow" instead of generic "System", never stuff Business Rules into Postconditions, and keep every UC/screen/BR name identical across SRS, SDS, WBS, and Tests.
+- 133 · **Quản lý** — Chọn một thẻ Req của Iteration 1 (ví dụ S13 Building & Lab list hoặc S14 Lab detail) và điền trọn bảng Mini-Spec 8 dòng của C2 vào mô tả thẻ (đủ Luồng chính, Wireframe/Trường/SM-xx, BR-xx & Q&A, ít nhất 3 Unhappy Case và 1 Abuse Case).
+- 134 · **Quản lý** — Bài toán và người dùng'))+'.', t('Actor names are 100% consistent across requirements and your chosen Req card — zero spelling or role-name drift.
+- 134 · **Quản lý** — Tên actor đồng nhất 100% giữa trang requirements và thẻ Req bạn chọn — không lệch tên hay chính tả.')
+- 150 · **Quản lý** — Keep names and codes (UC-xx, BR-xx, SM-xx) 100% consistent from SRS through SDS, code, tests, and Report 7.
+- 150 · **Quản lý** — Giữ tên và mã (UC-xx, BR-xx, SM-xx) đồng nhất 100% từ SRS qua SDS, code, test tới Report 7.')
+
+### du-an-mot-minh-5-vai/s01/b3-dev-be-fe.mjs
+
+- 4 · **Cũ** — * OWASP Top 10 (2021) A01 Broken Access Control; quy tắc chấm LOC theo màn hình SWP391 (ngu-canh/labflow-ai.md).
+- 14 · **Cũ** — When five students form a capstone team, their very first instinct is almost always wrong: "Two of us do Backend, two do Frontend, one does Database + Docs." Two weeks later, the Frontend team is idle waiting for APIs, the Backend team returns JSON fields with different names than the UI expects, nobody can demo a complete feature at Iteration 1, and half the team fails individual LOC grading.
+- 15 · **Cũ** — Khi năm sinh viên lập nhóm đồ án, phản xạ đầu tiên gần như lúc nào cũng sai: "Hai đứa làm Backend, hai đứa làm Frontend, một đứa làm Database với viết báo cáo." Hai tuần sau, phe Frontend ngồi chơi đợi API, phe Backend trả về JSON lệch tên trường so với giao diện, tới Iteration 1 không ai demo nổi một luồng hoàn chỉnh, và nửa nhóm rớt điểm LOC cá nhân.
+- 19 · **Quản lý** — If you slice the cake horizontally — spending Weeks 1–4 baking the entire sponge for all 46 screens, Weeks 5–7 pouring all backend APIs, and Weeks 8–9 slapping on React — then at Week 3 (Iteration 1 review) you serve the lecturer a dry plate of bare sponge with zero cream and zero fruit!
+- 19 · **Quản lý** — Cutting vertically means Week 3 delivers 3–4 complete, delicious slices from base to glaze: you can taste, test, demo, and grade them immediately.
+- 20 · **Quản lý** — Nếu bạn cắt bánh theo chiều ngang — dành Tuần 1–4 làm xong hết toàn bộ bảng DB cho 46 màn, Tuần 5–7 viết sạch API backend, Tuần 8–9 mới ghép React — thì đến Tuần 3 (chấm Iteration 1) bạn bưng ra cho giảng viên một đĩa cốt bánh khô khốc không kem không nhân!
+- 20 · **Quản lý** — Cắt theo lát dọc nghĩa là Tuần 3 bạn giao ngay 3–4 lát bánh trọn vẹn từ cốt tới lớp phủ: ăn thử được, test được, demo được và chấm điểm được ngay.')}
+- 32 · **Quản lý** — Week 10 : [ Panic Integration ] [ DB ] [ DB ] [ DB
+- 34 · **Quản lý** — Result at Iter 1: 0 demoable flows Result at Iter 1: Working end-to-end slices!`, ` CHIA NGANG THEO TẦNG (BẪY!) CHIA DỌC THEO MIỀN (CHUẨN!)
+- 39 · **Quản lý** — Tuần 10 : [ Hoảng loạn ghép nối] [ DB ] [ DB ] [ DB
+- 41 · **Quản lý** — Kết quả Iter 1: 0 luồng demo được Kết quả Iter 1: Có ngay lát cắt chạy đầu-cuối!`)}
+- 46 · **Cũ** — t('SWP391 LOC Grading
+- 46 · **Cũ** — Chấm điểm LOC SWP391
+- 46 · **Cũ** — Catastrophic: LOC is graded per complete screen per member (see
+- 46 · **Cũ** — Thảm hoạ: LOC chấm theo từng màn hoàn chỉnh của từng người (xem ')+ac('software-development-project
+- 46 · **Cũ** — swp391-4-complexity-loc-grade
+- 46 · **Cũ** — Pure-UI or pure-DB members get near-zero LOC.
+- 46 · **Cũ** — Người chỉ làm UI hay chỉ vẽ DB gần như 0 điểm LOC.
+- 46 · **Môn** — Aligned 100%: Every member owns 3–4 full-stack screens per iteration and demos their own working slices.
+- 46 · **Môn** — Khớp 100%: Mỗi thành viên sở hữu 3–4 màn hình full-stack mỗi iteration và tự demo trọn luồng của mình.')
+- 58 · **Cũ** — That simulates a real 5-person SWP391 team where every member earns fair LOC.
+- 58 · **Cũ** — Điều này mô phỏng đúng nhóm SWP391 5 người thật nơi ai cũng có điểm LOC công bằng.')}
+- 118 · **Cũ** — Vertical slices deliver testable, demoable user value from Iteration 1, eliminate handoff waiting queues (Conway's Law), make ownership clear when a bug appears, and in SWP391 ensure every member owns full-stack screens fairly for LOC grading.
+- 118 · **Cũ** — Chia dọc giao được giá trị chạy thông suốt, demo được ngay từ Iteration 1, triệt tiêu hàng chờ bàn giao (Định luật Conway), rõ người chịu trách nhiệm khi có lỗi, và trong SWP391 giúp mọi thành viên sở hữu màn hình full-stack công bằng để chấm LOC.
+- 129 · **Quản lý** — Chọn đúng thẻ Req Iteration 1 bạn vừa viết spec ở Bài 1.2 trên CT Work (LF #2).
+- 142 · **Cũ** — FE team" — slice vertically by business domain so every iteration ships working, demoable, LOC-gradable screens.
+- 142 · **Cũ** — Đừng bao giờ chia ngang nhóm nhỏ thành "phe BE vs. phe FE" — hãy chia dọc theo miền nghiệp vụ để mỗi iteration đều giao được màn hình chạy thật, demo được và chấm LOC công bằng.')
+- 147 · **Cũ** — swp391-4-complexity-loc-grade
+- 147 · **Cũ** — SWP391 4.3 — LOC grading')} · ${cs('agile-teamwork
+- 156 · **Cũ** — description: 'Vì sao chia dọc (Vertical Slice) thắng chia ngang (Định luật Conway 1968 + luật chấm LOC SWP391), ranh giới tư duy C3 Dev BE và C4 Dev FE, quy trình Contract-First, checklist thi công lát cắt dọc dùng lại được, góc hacker OWASP A01 Broken Access Control và áp dụng cho sàn TMĐT / nhóm thật / công ty lớn.
+
+### du-an-mot-minh-5-vai/s01/b4-qa-tester.mjs
+
+- 15 · **Quản lý** — QA is the quality engineer and controlled adversary who joins from the requirement phase, designs systematic test cases, hunts unhappy paths, and prevents Defects from escaping as Leakage.
+- 16 · **Quản lý** — QA là kỹ sư chất lượng và đối thủ có kiểm soát tham gia ngay từ khâu yêu cầu, thiết kế test case có hệ thống, săn lỗi ở đường tối, và chặn không cho Defect lọt thành Leakage.
+- 35 · **Quản lý** — Leakage
+- 35 · **Quản lý** — Defect so với Leakage
+- 35 · **Cũ** — Leakage = caught by lecturer/user AFTER submission (penalised!).
+- 35 · **Cũ** — Leakage = GV/người dùng phát hiện SAU khi nộp (bị trừ điểm!).
+- 35 · **Môn** — Measured at every iteration gate (SWP-M1/M2/M3).
+- 35 · **Môn** — Đo tại mọi cổng iteration (SWP-M1/M2/M3).
+- 35 · **Quản lý** — C5 finds a 500 error on empty reason before tag iter1 → Defect (fixed cleanly).
+- 35 · **Quản lý** — Lecturer finds it at demo → Leakage.
+- 35 · **Quản lý** — C5 bắt lỗi 500 khi để trống lý do trước tag iter1 → Defect (sửa gọn).
+- 35 · **Quản lý** — Thầy phát hiện lúc demo → Leakage.')
+- 83 · **Cũ** — ${t('Remember the SWP391 Quality L2 rule: every single screen needs 1 happy case + ≥ 3 unhappy cases.
+- 83 · **Cũ** — Nhớ luật vàng Quality L2 của SWP391: mọi màn hình cần tối thiểu 1 happy case + ≥ 3 unhappy case.
+- 105 · **Quản lý** — ), hat C5 wears two hats cleanly: (1) QA & Release Quality Lead — owning CT Work tests (Test Plan Report 5.0, Unit Test 5.1, Integration Test 5.2, System Test 5.3 across 3 rounds), UAT scripts via portal, Defect/Leakage triage, AI Usage Report consolidation, and Final Release Document; (2) Vertical Slice C5 — owning S10–S12 User/Role Management, S19 Settings/Master Data, S34–S36 Equipment Issue & Maintenance Board, S45 Audit Log Viewer, and S46 Admin Dashboard.
+- 106 · **Quản lý** — ), mũ C5 đảm nhận hai mảng rõ ràng: (1) QA & Chất lượng phát hành — quản trị trang tests trên CT Work (Test Plan Report 5.0, Unit Test 5.1, Integration Test 5.2, System Test 5.3 đủ 3 vòng), kịch bản UAT qua cổng khách portal, phân loại Defect/Leakage, tổng hợp AI Usage Report và Final Release Document; (2) Miền dọc C5 — phụ trách S10–S12 Quản trị User/Role, S19 Cấu hình chính sách, S34–S36 Báo hỏng & Bảng bảo trì, S45 Xem Audit Log và S46 Admin Dashboard.
+- 115 · **Môn** — Luôn test trên DB sạch từ đầu (docker compose down -v && docker compose up + seed) trước mỗi mốc nộp.')}
+- 117 · **Quản lý** — ${t('Mixing Precondition into Test Steps (classic SEP490 Report 5 grading error): In Report 5.1/5.2/5.3, "User is logged in as Student" belongs in Precondition, NOT Step 1 of the test action.
+- 118 · **Quản lý** — Honest Defect logs with 0 Leakage earn far higher trust and marks.
+- 118 · **Quản lý** — Sổ Defect trung thực kèm 0 Leakage mang lại điểm tin cậy cao hơn nhiều.')}
+- 128 · **Quản lý** — Nobody tests only their own screens: run structured cross-testing (Member 1 tests Member 2's screens, Member 2 tests Member 3's…) using shared Report 5.3 templates on CT Work tests, while one QA Coordinator tracks Defect/Leakage counts and coordinates 3 formal test rounds before defense.
+- 128 · **Quản lý** — Không ai chỉ tự test màn mình làm: chạy test chéo có hệ thống (Bạn 1 test màn Bạn 2, Bạn 2 test màn Bạn 3…) dùng chung mẫu Report 5.3 trên trang tests CT Work, trong khi một bạn điều phối QA theo dõi chỉ số Defect/Leakage và chốt đủ 3 vòng test trước ngày bảo vệ.')
+- 129 · **Quản lý** — Dedicated QC teams, Automation QA engineers (Playwright/Selenium/RestAssured), Performance testers (JMeter/k6), and Security/Pentest teams work alongside a QA Lead who enforces CMMI/ISO exit criteria (e.g., 100% P0/P1 bugs closed, ≥ 95% test pass rate) before User Acceptance Testing (UAT) with the client.
+- 129 · **Quản lý** — Có đội QC chuyên trách, kỹ sư Automation QA (Playwright/Selenium/RestAssured), kiểm thử hiệu năng (JMeter/k6) và đội bảo mật/pentest phối hợp cùng QA Lead giữ tiêu chí đầu ra theo CMMI/ISO (vd đóng 100% lỗi P0/P1, tỷ lệ pass ≥ 95%) trước khi bàn giao UAT cho khách hàng.')
+- 133 · **Quản lý** — Mở trang tests và tạo ít nhất 6 test case (đúng Ma trận 6 dòng của C5 ở trên: Luồng chính, Rỗng/Dấu cách, Biên, Xung đột/Trùng, Vượt quyền, Biên sát hợp lệ) gắn với thẻ Req Iteration 1 bạn đã làm ở Bài 1.2–1.3.
+- 138 · **Quản lý** — Leakage', t('Defect: bug found internally before release.
+- 138 · **Quản lý** — Leakage: bug that escaped to the lecturer/client after submission.
+- 138 · **Quản lý** — Leakage: lỗi lọt ra ngoài để giảng viên/khách phát hiện sau khi nộp.')
+- 145 · **Quản lý** — A real QA/Tester does not just click happy paths — C5 shifts left to critique specs, designs systematic black-box & security tests, and blocks Defects from becoming Leakage.
+- 145 · **Quản lý** — QA/Tester thật không chỉ bấm luồng đẹp — mũ C5 dịch trái để soi spec, thiết kế bộ test hộp đen & bảo mật bài bản, và chặn Defect không lọt thành Leakage.')
+- 147 · **Cũ** — Every screen must pass the 6-category minimum test matrix (Happy, Empty/Spaces, Boundary, Conflict, Security Bypass, Adjacent Edge) to earn Quality ≥ L2.
+- 147 · **Cũ** — Mọi màn hình phải qua ma trận tối thiểu 6 nhóm (Luồng chính, Rỗng/Dấu cách, Biên, Xung đột, Vượt quyền, Biên sát hợp lệ) để chắc chắn đạt Quality ≥ L2.')
+- 148 · **Quản lý** — An honest Defect log with 0 Leakage builds far more credibility with lecturers and employers than a fake "0 bugs" report.
+- 148 · **Quản lý** — Sổ ghi Defect trung thực với 0 Leakage tạo độ tin cậy cao gấp nhiều lần so với báo cáo giả tạo "0 lỗi".')
+- 150 · **Môn** — SWP391 5.1 — Testing & Defect vs Leakage')}. ${t('Next:
+- 159 · **Quản lý** — description: 'Vai trò thật của mũ C5 QA/Tester: phân biệt QA vs QC vs Testing, Defect vs Leakage, hai thảm hoạ kiểm thử lịch sử (Ariane 5 1996 & Therac-25), phễu chất lượng 5 chặng Shift-Left, ma trận test tối thiểu 6 dòng dùng lại được + ví dụ LabFlow, góc hacker 4 phát kiểm bảo mật và áp dụng đa bối cảnh.
+
+### du-an-mot-minh-5-vai/s01/b5-doi-mu.mjs
+
+- 6 · **Dòng mã** — * SmartBear / Cisco Code Review Study (Jason Cohen, 2006 — &lt;= 200-400 LOC / &lt;= 60 min).
+- 26 · **Quản lý** — ${t('WHO Surgical Safety Checklist (Haynes et al., New England Journal of Medicine, 2009 / Atul Gawande, The Checklist Manifesto): Across eight hospitals worldwide, introducing a structured 19-item pause-and-verify checklist reduced major surgical complications from 11.0% to 7.0% and inpatient deaths from 1.5% to 0.8% — even among veteran surgeons.
+- 26 · **Quản lý** — Checklist An toàn Phẫu thuật của WHO (Haynes và cộng sự, tạp chí NEJM, 2009 / Atul Gawande, The Checklist Manifesto): Tại tám bệnh viện trên toàn cầu, chỉ cần đưa vào một checklist 19 mục buộc cả kíp mổ dừng lại rà soát đã giảm tỷ lệ biến chứng nặng từ 11,0% xuống 7,0% và tỷ lệ tử vong từ 1,5% xuống 0,8% — ngay cả với các bác sĩ phẫu thuật kỳ cựu.
+- 34 · **Dòng mã** — Finish small PR (&lt;= 300 LOC) + CI green + move card to "In Review"
+- 47 · **Dòng mã** — Xong PR nhỏ (&lt;= 300 LOC) + CI xanh + chuyển thẻ sang "In Review"
+- 65 · **Quản lý** — ${t('Rule 4 — AI as "Adversarial Critic", NEVER as Ghostwriter: Remember the 100% hand-coded rule (
+- 65 · **Quản lý** — Luật 4 — Dùng AI làm "Người phản biện", TUYỆT ĐỐI không làm người viết hộ: Nhớ luật tự code tay 100% (
+- 160 · **Quản lý** — Sau đó mở profile Đỏ (C5 QA) trên CT Work (LF #2), mở mục reviews (hoặc chính thẻ Req Iteration 1 bạn đã viết), và chạy Checklist phản biện 10 điểm + prompt AI Phản biện Spec lên chính spec C2 và hợp đồng API C3 của bạn.
+- 174 · **Dòng mã** — Keep PRs small (≤ 300–400 LOC) so your reviewer hat stays sharp — Cisco/SmartBear data shows giant reviews miss bugs.
+- 175 · **Quản lý** — Finding 2 real gaps in your own work under C5 is a victory, not a failure — it prevents Leakage on defense day.
+- 175 · **Quản lý** — Tự bắt được 2 lỗi thật trên chính bài của mình dưới mũ C5 là chiến thắng, không phải thất bại — nó chặn Leakage ngay trước ngày bảo vệ.')
+
+### du-an-mot-minh-5-vai/s01/b6-raci-lich-tuan.mjs
+
+- 14 · **Môn** — One crucial question remains: how do you fit all five hats into one realistic student week without losing 40% of your brainpower to constant context switching — and how do you write an honest RACI matrix that passes both daily operations and formal SEP490/SWP391 grading?
+- 15 · **Môn** — Còn một câu hỏi sống còn: làm sao nhét đủ cả năm chiếc mũ vào một tuần học thực tế của sinh viên mà không đốt 40% sức não vào việc nhảy việc liên tục — và viết ma trận RACI thế nào để vừa vận hành gọn hằng ngày vừa trung thực tuyệt đối khi nộp hồ sơ SWP391/SEP490?
+- 26 · **Quản lý** — When you run a solo 5-role project, you MUST separate two different RACI tables to stay both disciplined AND 100% academically honest (see SEP490 Report 2 PMP §3):
+- 27 · **Quản lý** — Khi bạn vận hành dự án một mình 5 vai, bạn BẮT BUỘC tách rõ hai bảng RACI để vừa giữ kỷ luật vận hành vừa trung thực học thuật 100% (đúng hướng dẫn Report 2 PMP mục 3 của SEP490):')}
+- 41 · **Quản lý** — t('PR Merge to main, Release Tag (iter1..3) & Package
+- 41 · **Quản lý** — Merge PR vào main, Gắn tag (iter1..3) & Đóng gói'), 'A/R
+- 45 · **Quản lý** — ${note(t('Notice how every row obeys the two mathematical RACI laws: (1) every row has at least one R, and (2) every row has exact one A — nobody shares accountability, and C1 holds A on only 3 of 8 rows (37.5%, well below the 50% overload threshold).
+- 45 · **Quản lý** — Để ý mọi hàng đều tuân chặt hai định luật toán học của RACI: (1) hàng nào cũng có ít nhất một chữ R, và (2) hàng nào cũng có đúng một chữ A — không ai chung quyền chịu trách nhiệm cuối, và C1 chỉ giữ A ở 3/8 hàng (37,5%, dưới hẳn ngưỡng quá tải 50%).'))}
+- 55 · **Quản lý** — Báo cáo cuối, Gói phần mềm & Thuyết trình bảo vệ'), 'R', t('A (grading committee)
+- 68 · **Quản lý** — t('Tue (T3)
+- 68 · **Quản lý** — Thứ Ba (T3)'), `${mu('C5', en)} ${t('30m Critique Mon's C2 spec (overnight gap!)
+- 70 · **Cũ** — Slice #1 reaches Quality L2, verified & merged to main.
+- 70 · **Cũ** — Lát dọc #1 đạt Quality L2, nghiệm thu & merge vào main.')
+- 96 · **Môn** — Honest Role Logs (including exam weeks where you only logged 12 hours and transparently cut a P2 card) do two things: (1) they prove authentic, steady ownership to your grading committee, and (2) they act as an early burnout alarm when your weekly real hours creep above 30h or your C5 QA share drops below 15% of total time — Reports › Hours by role raises exactly these two alerts (QA &lt; 15% of the week, &gt; 30 h/week; thresholds in settings.roleAlert).
+- 97 · **Môn** — Nhật ký vai trung thực (kể cả những tuần thi bạn chỉ làm được 12 giờ và công khai cắt một thẻ P2) mang lại hai lợi ích lớn: (1) chứng minh quyền sở hữu thật, đều đặn trước hội đồng, và (2) đóng vai chuông báo cháy chống kiệt sức khi số giờ thật vượt quá 30 giờ/tuần hoặc tỷ trọng mũ C5 QA tụt xuống dưới 15% tổng thời gian — Reports › Hours by role bật đúng hai cảnh báo này (QA &lt; 15% giờ tuần, &gt; 30 giờ/tuần; ngưỡng ở settings.roleAlert).')}
+- 103 · **Quản lý** — `${mu('C1', en)}`, t('10–15% (~2–3h)
+- 103 · **Quản lý** — 10–15% (~2–3 giờ)
+- 104 · **Quản lý** — `${mu('C2', en)}`, t('15–20% (~3–4h)
+- 104 · **Quản lý** — 15–20% (~3–4 giờ)
+- 105 · **Quản lý** — `${mu('C3', en)}`, t('25–30% (~6–7h)
+- 105 · **Quản lý** — 25–30% (~6–7 giờ)
+- 106 · **Quản lý** — `${mu('C4', en)}`, t('20–25% (~5–6h)
+- 106 · **Quản lý** — 20–25% (~5–6 giờ)
+- 107 · **Quản lý** — `${mu('C5', en)}`, t('15–20% (~3–5h)
+- 107 · **Quản lý** — 15–20% (~3–5 giờ)
+- 107 · **Cũ** — Screens stuck at Quality L1; high Leakage at review.
+- 107 · **Cũ** — Màn hình kẹt ở Quality L1; Leakage cao lúc chấm.
+- 112 · **Quản lý** — I ran a 6+1 weekly time-box with single-hat 90-minute blocks (C1 10–15%, C2 15–20%, C3+C4 50–55%, C5 15–20%) and logged every block in a 2-minute Role Log on CT Work.
+- 112 · **Quản lý** — Em chạy lịch time-box 6+1 với các khối 90 phút chỉ đội một mũ (C1 10–15%, C2 15–20%, C3+C4 50–55%, C5 15–20%) và ghi 2 phút Nhật ký vai trên CT Work.
+- 116 · **Quản lý** — Lắp thẳng các module sàn TMĐT vào đúng RACI hai lớp và lịch 6+1 này: T2 (C2 viết spec Thanh toán + BR voucher), T3 (C3 viết transaction khoá tồn kho + Testcontainers), T4 (C4 dựng Giỏ hàng & Thanh toán đủ 4 trạng thái), T5 (C5 đánh test song song & số lượng âm), CN (C1 cập nhật Weekly Report + RAID rủi ro sandbox thanh toán).')
+- 138 · **Quản lý** — Log 2 minutes in your Role Log after every block so Sunday Weekly Reports and Project Tracking TimeLogs are 100% honest and effortless.
+- 138 · **Quản lý** — Ghi 2 phút Nhật ký vai sau mỗi phiên để Weekly Report Chủ nhật và TimeLogs của Project Tracking trung thực 100% mà không tốn sức.')
+
+### du-an-mot-minh-5-vai/s01/b7-lab.mjs
+
+- 5 · **Quản lý** — * trên 1 Req thật của Iteration 1, kèm gợi ý từng bậc, thang chấm Rubric 10 điểm & bảng tự chấm điền được.
+- 14 · **Quản lý** — Before you write a single feature line in Week 1, this 2.5–3 hour hands-on lab takes ONE real Iteration-1 requirement on CT Work (LF #2) and walks it through a complete five-hat dry run, locks your two-layer RACI and weekly time-box (reusing your Lesson 1.6 pages), enforces a real cooling-off gap + adversarial checklist, and grades your execution with a 10-point self-assessment rubric.
+- 15 · **Quản lý** — Trước khi gõ dòng code tính năng đầu tiên ở Tuần 1, bài lab thực hành 2,5–3 giờ này lấy ĐÚNG MỘT yêu cầu thật của Iteration 1 trên CT Work (LF #2) cho chạy thử trọn vòng năm chiếc mũ, chốt RACI hai lớp cùng lịch time-box tuần (dùng lại trang đã tạo ở Bài 1.6), chạy khoảng nghỉ làm nguội + checklist phản biện thật, và tự chấm bằng thang Rubric 10 điểm.')}
+- 26 · **Quản lý** — Thẻ Req mục tiêu: Chọn ĐÚNG MỘT màn hình cỡ Medium của Iteration 1 trong LF #2 — khuyến nghị: S14 Chi tiết phòng lab (Tạo/Sửa lab) hoặc S03 Đăng nhập (Xác thực + khoá sau 5 lần sai).
+- 52 · **Quản lý** — | | + score Self-Assessment Rubric (target &gt;= 8/10) |
+- 76 · **Quản lý** — | | + tự chấm Rubric 10 điểm (mục tiêu &gt;= 8/10) |
+- 85 · **Quản lý** — ${t('Audit both RACI layers: (a) Layer A (8 work packages × 5 hats C1–C5) — check mechanically that EVERY row has ≥ 1 R, EXACTLY ONE A, and no single hat holds &gt; 50% of As (C1 holds 3/8 = 37.5%); (b) Layer B (Honest Report 2 PMP table with Your Real Name + Student ID and Supervisor).
+- 85 · **Quản lý** — Soát kỹ hai lớp RACI: (a) Lớp A (8 gói việc × 5 mũ C1–C5) — kiểm cơ học từng hàng có ≥ 1 R, ĐÚNG MỘT A, và không mũ nào ôm &gt; 50% chữ A (C1 giữ 3/8 = 37,5%); (b) Lớp B (bảng trung thực cho Report 2 PMP chỉ gồm cột Tên thật + Mã SV và Supervisor).')}
+- 90 · **Quản lý** — Nhiệm vụ 2 — Đặc tả thẻ Req Iteration 1 đã chọn dưới mũ C2 (40–45 phút · Phiên A)
+- 92 · **Quản lý** — Mở thẻ Req Iteration 1 bạn chọn (vd S14 Lab detail hoặc S03 Login) trong board / backlog CT Work.')}
+- 111 · **Quản lý** — Nhiệm vụ 5 — Chốt cổng C1, Tổng kết Nhật ký vai & Tự chấm Rubric (15 phút · Phiên B)
+- 114 · **Quản lý** — ${t('Open 01-C1-Governance-Checklist (from Lesson 1.1), verify the card now meets Definition of Ready (DoR) for Week 1 coding, and paste your filled 10-Point Self-Assessment Rubric below into the bottom of 01-RACI-and-Weekly-Timebox.
+- 114 · **Quản lý** — Mở 01-C1-Governance-Checklist (từ Bài 1.1), xác nhận thẻ đã đạt Definition of Ready (DoR) để bắt đầu code ở Tuần 1, và dán Bảng tự chấm Rubric 10 điểm bên dưới (đã điền điểm thật) vào cuối trang 01-RACI-and-Weekly-Timebox.')}
+- 190 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 190 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 194 · **Quản lý** — RACI hai lớp & Trung thực'), '2', t('Layer A (5 hats) has ≥ 1 R & exactly 1 A per row (no hat &gt; 50% A); Layer B (Report 2) uses ONLY real Student + Supervisor columns.
+- 194 · **Quản lý** — Lớp A (5 mũ) có ≥ 1 R & đúng 1 A mỗi hàng (không mũ nào &gt; 50% A); Lớp B (Report 2) CHỈ dùng cột Sinh viên thật + Supervisor.'), '___ / 2
+- 212 · **Quản lý** — Your chosen Iteration-1 Req has C2 8-row Mini-Spec, C3 BE Contract, C4 4-State Plan, ≥ 2 real C5 review catches fixed by hand, 6 linked test cases in tests, and ≥ 5 honest Role Log rows covering all 5 hats (reusing your Lesson 1.6 doc), totalling ≥ 8/10 on the rubric.
+- 212 · **Quản lý** — Thẻ Req Iteration 1 bạn chọn có đủ Mini-Spec 8 dòng của C2, Hợp đồng BE C3, Kế hoạch 4 trạng thái C4, ≥ 2 lỗi thật do C5 bắt đã tự tay sửa, 6 test case liên kết trong tests và ≥ 5 dòng Nhật ký vai trung thực phủ đủ 5 mũ (dùng lại trang từ Bài 1.6), đạt ≥ 8/10 trên rubric.')
+- 224 · **Quản lý** — Score ≥ 8/10 on the rubric with zero honesty violations before taking Chapter 1 Quiz and entering Chapter 2 (Project Kickoff & Planning).
+- 224 · **Quản lý** — Đạt ≥ 8/10 trên rubric và không vi phạm trung thực trước khi làm Kiểm tra Chương 1 và bước sang Chương 2 (Khởi động & Lập kế hoạch).')
+- 235 · **Quản lý** — description: 'Bài lab thực hành Chương 1 trên CT Work LF #2: dựng RACI 2 lớp + lịch time-box 6+1 + Nhật ký vai, chạy thử trọn vòng 5 mũ (C1-&gt;C2-&gt;C3-&gt;C4-&gt;nghỉ làm nguội-&gt;C5+AI phản biện-&gt;C1) trên 1 Req Iteration 1, gợi ý từng bậc, rubric 10 điểm và bảng tự chấm.
+
+### du-an-mot-minh-5-vai/s01-nam-chiec-mu.mjs
+
+- 68 · **Cũ** — Vertical slicing aligns ownership with complete end-to-end user screens (UI + API + DB + Tests), delivering demoable slices from Iteration 1 and fair individual LOC scores.
+- 68 · **Cũ** — Chia dọc gắn quyền sở hữu với màn hình hoàn chỉnh đầu-cuối (UI + API + DB + Test), giao được lát cắt demo ngay từ Iteration 1 và tính điểm LOC cá nhân công bằng.
+- 82 · **Quản lý** — What is the difference between a Defect and a Leakage — and what does Ariane 5 Flight 501 (1996) teach hat C5 (QA)?
+- 82 · **Quản lý** — Defect khác Leakage ở điểm nào — và sự cố Ariane 5 Flight 501 (1996) dạy mũ C5 (QA) bài học gì?
+- 84 · **Quản lý** — Defect is internal, Leakage reaches reviewers, retest reused code at the new boundaries
+- 84 · **Quản lý** — Defect phát hiện nội bộ, Leakage lọt đến người đánh giá, kiểm lại code dùng chung ở biên mới
+- 85 · **Quản lý** — Defect affects the UI, Leakage affects the server, reuse the original test limits
+- 85 · **Quản lý** — Defect ảnh hưởng UI, Leakage ảnh hưởng server, dùng lại các mốc kiểm thử cũ
+- 86 · **Quản lý** — Defect means a code bug, Leakage means a design bug, test only new code
+- 86 · **Quản lý** — Defect là lỗi code, Leakage là lỗi thiết kế, chỉ kiểm thử code mới
+- 87 · **Quản lý** — Defect affects a single user, Leakage affects many users, focus on high traffic
+- 87 · **Quản lý** — Defect ảnh hưởng một người, Leakage ảnh hưởng nhiều người, tập trung tải cao
+- 90 · **Quản lý** — Honest Defect detection under C5 stops costly Leakage.
+- 90 · **Quản lý** — Bắt Defect trung thực dưới C5 chặn sạch Leakage đắt giá.
+- 115 · **Quản lý** — Under Lesson 1.5's Rule 4 ("AI as Adversarial Critic"), which way of using AI respects BOTH quality AND the 100% hand-coded rule?
+- 115 · **Quản lý** — Theo Luật 4 Bài 1.5 ("AI làm Người phản biện"), cách dùng AI nào vừa nâng chất lượng VỪA giữ đúng luật tự code tay 100%?
+- 123 · **Quản lý** — AI as an adversarial critic sharpens your C5 review hat while keeping 100% of code authorship and understanding in your own hands.
+- 123 · **Quản lý** — Dùng AI làm người phản biện làm sắc mũ review C5 trong khi vẫn giữ trọn 100% quyền tác giả code và sự am hiểu thật trong tay bạn.
+- 150 · **Quản lý** — description: 'Trọn bộ tư duy và quy trình vận hành năm chiếc mũ C1–C5 như doanh nghiệp: Leader/PM thật khác nhóm trưởng gom bài, BA diệt mơ hồ và chặn lỗ hổng BOLA từ SRS, Dev BE & FE chia miền dọc + hợp đồng API trước khi code, QA/Tester Shift-Left chống Leakage, luật đổi mũ & tách quyền không tự duyệt, RACI hai lớp trung thực + lịch tuần time-box 6+1 + Nhật ký vai, Lab diễn tập 5 mũ trên CT Work LF #2 và Kiểm tra 12 câu.
+- 164 · **Quản lý** — description: 'Mười hai câu hỏi tình huống bao trọn Chương 1: vai trò thật của C1 Leader/PM, bài học Sân bay Denver 1995, đặc tả C2 BA & lỗ hổng OWASP API1 BOLA, chia miền dọc vs chia tầng & OWASP A01, Defect vs Leakage & Ariane 5, kiểm giá trị biên nửa mở, tách biệt nhiệm vụ Barings Bank 1995, AI phản biện không viết hộ code, RACI hai lớp trung thực và time-box chống Attention Residue.
+
+### du-an-mot-minh-5-vai/s02/b1-charter-pham-vi.mjs
+
+- 2 · **Cũ** — * 2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm (dm5-2-1-charter-pham-vi).
+- 4 · **Cũ** — * Dai Clegg (Oracle, 1994) / DSDM MoSCoW; SEP490 Report 1 §5 (Limitations vs Exclusions); SWP391 MaxLOC & Quality L1/L2/L3.
+- 5 · **Cũ** — * Không lặp lý thuyết ưu tiên tổng quát của SWR302 10.1 hay cách tính LOC chi tiết của SWP391 0.2/4.3 — dẫn link và tập trung vào quy trình khoá phạm vi dưới mũ PM C1.
+- 12 · **Cũ** — ${t('2.1 — Project Charter & Scope: MoSCoW, MaxLOC & What NOT to Build
+- 12 · **Cũ** — 2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm')}
+- 14 · **Cũ** — Under hat C1 (PM), your very first job at kickoff is locking a one-page Project Charter & Scope Baseline: aligning business goals, MoSCoW priorities, SWP391 MaxLOC math, and a clear Out-of-Scope fence before a single screen is coded.
+- 15 · **Cũ** — Dưới mũ C1 (PM), việc đầu tiên của bạn lúc khởi động là khoá một bản Project Charter & Đường cơ sở Phạm vi (Scope Baseline) gọn trong một trang: gắn mục tiêu nghiệp vụ, thứ tự ưu tiên MoSCoW, phép toán MaxLOC của SWP391 và hàng rào Ngoài phạm vi trước khi gõ bất kỳ dòng code màn hình nào.')}
+- 19 · **Quản lý** — On Monday you tell the contractor "just build something nice and modern." In Week 3 your uncle visits and suggests adding a rooftop swimming pool; in Week 6 your cousin asks for an underground garage.
+- 19 · **Quản lý** — By Week 10 you have spent all 800 million, the roof is missing, and nobody can move in.
+- 20 · **Quản lý** — Thứ Hai bạn bảo nhà thầu "cứ xây cho đẹp và hiện đại là được." Tuần 3 ông chú ghé chơi gợi ý thêm hồ bơi sân thượng; Tuần 6 anh họ bảo làm thêm hầm để xe.
+- 20 · **Quản lý** — Tới Tuần 10 bạn đốt hết 800 triệu, nhà vẫn chưa lợp mái và không ai dọn vào ở được.
+- 30 · **Quản lý** — As PM, your practical rule is the 60–20–20 effort cap: Must-haves should consume at most 60% of your total estimated effort hours (measured in hours, NOT raw screen count!) so you still have headroom for Should/Could items, bug fixes, and unexpected delays.
+- 30 · **Quản lý** — Ở vai PM, luật thực chiến là trần nỗ lực 60–20–20: nhóm Must-have chỉ nên chiếm tối đa 60% tổng số giờ ước lượng (tính theo giờ làm, KHÔNG tính theo số màn hình!) để bạn còn khoảng thở cho Should/Could, sửa lỗi và các cú trễ bất ngờ.')}
+- 36 · **Môn** — On a 10-week SWP391 project, the exact same mechanism plays out in miniature: you keep adding "cool extras" (real-time chat, AI recommendations, PDF themes) in Week 5, and by Week 10 your core booking flow still crashes on duplicate requests.
+- 37 · **Môn** — Trên đồ án SWP391 10 tuần, đúng cơ chế đó diễn ra ở phiên bản thu nhỏ: Tuần 5 bạn hứng lên nhồi thêm "tính năng ngầu" (chat thời gian thực, gợi ý AI, giao diện nhiều theme), để rồi tới Tuần 10 luồng đặt phòng lõi vẫn sập khi hai người bấm đặt cùng lúc.')}
+- 46 · **Quản lý** — Step 3] Apply MoSCoW + 60/20/20 Cap (Must &lt;= 60% effort | Should 20% | Could 20% | Won't = 0%)
+- 49 · **Cũ** — Step 4] Size Against Budget / MaxLOC (Check screen count x S/M/C x Quality L2 vs cap)
+- 57 · **Quản lý** — ${t('Step 3 — Classify with MoSCoW and enforce the 60% Must-Have effort-hour ceiling: Notice that the 60% ceiling is calculated by estimated effort hours, NOT raw screen count: % Must hours = (Sum of Must estimated hours ÷ Total planned build hours) × 100% ≤ 60%.
+- 57 · **Quản lý** — If 85–95% of your hours are labelled Must have, you have zero safety valve when an exam week or nasty bug hits.
+- 57 · **Quản lý** — Fill the MoSCoW field on every card: CT Work then warns in the Backlog and in the sprint dialog whenever Must exceeds the cap (default 60%).
+- 57 · **Quản lý** — Bước 3 — Phân loại MoSCoW và ép trần 60% giờ ước cho Must-have: Lưu ý quan trọng: trần 60% tính theo giờ ước lượng, KHÔNG tính theo số lượng màn hình, theo công thức: % giờ Must = (Tổng giờ ước nhóm Must ÷ Tổng giờ kế hoạch) × 100% ≤ 60%.
+- 57 · **Quản lý** — Nếu 85–95% quỹ giờ đều gắn nhãn Must have, bạn hoàn toàn mất van xả áp khi dính tuần thi hoặc bug nặng.
+- 57 · **Quản lý** — Điền trường MoSCoW trên mọi thẻ: CT Work sẽ cảnh báo ngay ở Backlog và trong hộp thoại sprint khi nhóm Must vượt trần (mặc định 60%).')}
+- 58 · **Cũ** — ${t('Step 4 — Check scope size against MaxLOC, Quality L1/L2/L3 & Leakage (SWP391 reality check): For full LOC grading rules, review
+- 58 · **Cũ** — Bước 4 — So cỡ phạm vi với trần MaxLOC, mức Quality L1/L2/L3 & Leakage (phép thử thực tế SWP391): Để xem chi tiết công thức tính điểm LOC, đọc lại
+- 58 · **Cũ** — swp391-dieu-kien-qua-mon', t('SWP391 0.2 — Passing Rules & LOC
+- 58 · **Cũ** — SWP391 0.2 — Điều kiện qua môn & LOC'))}${t(' and
+- 58 · **Cũ** — swp391-4-complexity-loc-grade', t('SWP391 4.3 — Complexity & LOC Grading
+- 58 · **Cũ** — SWP391 4.3 — Định cỡ màn hình & điểm LOC'))}${t('.
+- 58 · **Cũ** — Two key SWP391 grading terms you must know right now: Quality L1 / L2 / L3 is the quality multiplier applied to each screen's base LOC (S = 60, M = 120, C = 240): L1 = 50% (happy path only — loses half your points), L2 = 75% (1 happy path + ≥ 3 unhappy/validation/auth cases — the minimum passing bar before starting a new screen), and L3 = 100% (complete, clean, polished).
+- 58 · **Cũ** — Leakage = a bug caught by your lecturer after you submit an iteration, which incurs point deductions and must be fixed first in the next iteration (unlike a self-caught Defect).
+- 58 · **Cũ** — Compare each role's screens against the lecturer's MaxLOC cap (typically 180 / 240 / 660 or 240 / 240 / 720 across Iter 1/2/3 — confirm in Week-1 Q&A!).
+- 58 · **Cũ** — Notice the trap: four sloppy L1 Medium screens earn 4 × 60 = 240 LOC, while just three clean L2 Medium screens earn 3 × 90 = 270 LOC with far fewer Leakages!
+- 58 · **Cũ** — Hai thuật ngữ chấm điểm SWP391 bạn cần nắm ngay từ bây giờ: Quality L1 / L2 / L3 là hệ số chất lượng nhân vào điểm LOC gốc của mỗi màn (S = 60, M = 120, C = 240), trong đó L1 = 50% (chỉ chạy đường thuận happy path — mất một nửa điểm), L2 = 75% (đủ 1 happy path + ≥ 3 ca lỗi/validate/phân quyền — sàn tối thiểu phải đạt trước khi sang màn mới), và L3 = 100% (trọn vẹn, sạch, hoàn thiện).
+- 58 · **Cũ** — Leakage = lỗi giảng viên tìm ra sau khi bạn nộp bài, bị trừ điểm và bắt buộc phải sửa đầu tiên ở iteration sau (khác với Defect là lỗi bạn tự bắt trước khi nộp).
+- 58 · **Cũ** — Đối chiếu số màn của từng vai với trần MaxLOC của lớp (thường là 180 / 240 / 660 hoặc 240 / 240 / 720 cho Iter 1/2/3 — hỏi chốt ở Q&A Tuần 1!).
+- 58 · **Cũ** — Nhìn kỹ cái bẫy: bốn màn Medium làm ẩu mức L1 chỉ được 4 × 60 = 240 LOC, trong khi chỉ ba màn Medium làm kỹ mức L2 được 3 × 90 = 270 LOC mà lại ít Leakage hơn hẳn!
+- 59 · **Cũ** — mu('C1', en)}${t(' to turn every unconfirmed assumption (stack exception, MaxLOC table, BR numbers) into a numbered Week-1 Q&A item for your lecturer.
+- 59 · **Cũ** — để biến mọi giả định chưa chốt (ngoại lệ stack, bảng MaxLOC, con số BR) thành mục Q&A đánh số ngay Tuần 1 gửi giảng viên.')}
+- 66 · **Quản lý** — 58.7%', t('≤ 60% cap!
+- 66 · **Quản lý** — Sample check: 88 / 150 = 58.7% ≤ 60% (Pass).
+- 66 · **Quản lý** — Trần ≤ 60%!
+- 66 · **Quản lý** — Tính mẫu: 88 / 150 = 58,7% ≤ 60% (Đạt).')
+- 67 · **Quản lý** — 24.0%', t('Built in Iter 2–3 if core stays green; defer individual screens if exams hit.
+- 67 · **Quản lý** — Làm ở Iter 2–3 nếu lõi xanh; dời từng màn nếu tuần thi căng.')
+- 68 · **Quản lý** — 17.3%', t('First items to cut/defer when a Critical-Path risk fires.
+- 69 · **Môn** — 0%', t('Strict Exclusion Wall — zero hours spent in SWP391 v1.
+- 82 · **Quản lý** — Features grouped by MoSCoW keeping Must ≤ 60% of estimated effort hours.
+- 82 · **Quản lý** — Danh sách tính năng chia MoSCoW giữ Must ≤ 60% giờ ước lượng.
+- 82 · **Quản lý** — Must (≤ 60% hours): Core WF0 Auth/Layout, WF1 Core Catalog, WF2 Core Conflict-free Booking + Approval + QR Check-in + Loan/Maint.
+- 82 · **Quản lý** — Should (~24%): S08, S12, S27, S29, S33, N3 + core WF3 Dashboards/Audit.
+- 82 · **Quản lý** — Could (~17%): S43, S47 PDF export, extra filters.
+- 82 · **Quản lý** — Must (≤ 60% giờ): WF0 Xác thực/Layout lõi, WF1 Danh mục lõi, WF2 Đặt lịch chống trùng + Duyệt + QR Check-in + Mượn/Bảo trì lõi.
+- 82 · **Quản lý** — Should (~24%): S08, S12, S27, S29, S33, N3 + WF3 Dashboard/Audit chính.
+- 82 · **Quản lý** — Could (~17%): S43, S47 xuất PDF, bộ lọc phụ.')
+- 84 · **Quản lý** — Loại trừ ở v1: Thanh toán/thu phí, đa cơ sở liên thông, app gốc iOS/Android, cảm biến IoT & trợ lý AI RAG v2 (dành cho SEP490 Tuần 11–20), Kubernetes, tự train ML.')
+- 85 · **Cũ** — Timeline, tech stack, capacity hours, LOC / quality floor.
+- 85 · **Cũ** — Thời hạn, công nghệ, quỹ giờ, sàn chất lượng / LOC.
+- 85 · **Cũ** — 10 weeks SWP391 (05/10→13/12/2026) · 6 work days + 1 rest day · 46 Reqs (S/M/C) all ≥ Quality L2 · Modular monolith (Spring Boot + React + PostgreSQL — pending Q&A #1 approval).
+- 85 · **Cũ** — 10 tuần SWP391 (05/10→13/12/2026) · 6 ngày làm + 1 ngày nghỉ · 46 Req (S/M/C) đều ≥ Quality L2 · Modular monolith (Spring Boot + React + PostgreSQL — chờ Q&A #1 duyệt).')
+- 86 · **Cũ** — Q&A #1: Approve PostgreSQL vs MySQL policy (fallback: MySQL UNIQUE + ADR) · Q&A #2: Confirm MaxLOC table (180/240/660 vs 240/240/720) · Q&A #3: Confirm BR-01..14 numbers.
+- 86 · **Cũ** — Q&A #1: Duyệt PostgreSQL so với chính sách MySQL (dự phòng: MySQL UNIQUE + ADR) · Q&A #2: Chốt bảng MaxLOC (180/240/660 hay 240/240/720) · Q&A #3: Chốt con số BR-01..14.')
+- 93 · **Quản lý** — Khoá chặt Charter và từ chối mọi endpoint nằm ngoài danh mục (trừ khi qua Change Request chính thức) giúp bề mặt tấn công luôn gọn, được kiểm kê và kiểm thử 100%.')}
+- 99 · **Quản lý** — Marking 90% of features as "Must have"
+- 99 · **Quản lý** — Gắn nhãn "Must have" cho 90% tính năng
+- 99 · **Quản lý** — Enforce the 60% Must-have effort cap; force-rank Should and Could items explicitly.
+- 99 · **Quản lý** — Giữ trần 60% giờ cho Must-have; xếp hạng rõ các thẻ Should và Could sẵn sàng dời.')
+- 101 · **Cũ** — Chasing huge screen counts at Quality L1
+- 101 · **Cũ** — Tham số lượng màn hình nhưng dừng ở Quality L1
+- 101 · **Cũ** — Lose 50% of LOC value and accumulate heavy Leakage penalties at grading.
+- 101 · **Cũ** — Mất một nửa điểm LOC gốc và ăn phạt Leakage nặng lúc chấm.
+- 101 · **Cũ** — Size scope so EVERY screen reaches Quality L2 (1 happy + ≥ 3 unhappy cases).
+- 101 · **Cũ** — Chốt cỡ phạm vi vừa đủ để MỌI màn đạt tối thiểu Quality L2 (1 happy + ≥ 3 unhappy).')
+- 102 · **Cũ** — Discover in Week 4 that the lecturer requires MySQL or a different MaxLOC cap → costly rework.
+- 102 · **Cũ** — Tới Tuần 4 thầy mới bảo bắt buộc MySQL hoặc trần MaxLOC khác → đập đi làm lại tốn công.
+- 103 · **Môn** — Kẻ vạch pha rõ ràng: v1 Core (FE-01..06, Tuần 1–10) vs v2 Mở rộng (FE-07..12, Tuần 11–20).')
+- 108 · **Quản lý** — Never say an impulsive "yes" or a rude "no." Thank them, log it as a candidate Change Request, inspect impact against the Charter and remaining effort, and present an explicit trade-off: "We can add X in Iteration 2 if we move Could-have item Y to Iteration 3, or we can schedule X for Phase 2 — which priority do you prefer?"
+- 108 · **Quản lý** — Cảm ơn góp ý, ghi lại thành Change Request ứng viên, phân tích tác động lên Charter và quỹ giờ còn lại, rồi đưa phương án đánh đổi rõ ràng: "Em có thể thêm X vào Iteration 2 nếu dời mục Could-have Y sang Iteration 3, hoặc xếp X vào Giai đoạn 2 — thầy/anh chọn phương án nào?"')
+- 109 · **Quản lý** — Apply MoSCoW with a ~60% budget ceiling for Must-haves so the core loop ships reliably with tests and security, while Should/Could items act as controlled scope buffers.
+- 109 · **Quản lý** — Áp dụng MoSCoW kèm trần ~60% quỹ giờ cho Must-have để vòng lõi luôn ra lò chắc chắn kèm test và bảo mật, còn nhóm Should/Could đóng vai trò bộ đệm phạm vi có kiểm soát.')
+- 114 · **Cũ** — Hold a 45-minute Kickoff Charter Workshop in Week 1 where all five teammates review the MoSCoW table and sign off on their vertical-slice LOC balance before showing it to the supervisor.
+- 114 · **Cũ** — Tổ chức buổi Workshop chốt Charter 45 phút ngay Tuần 1 để cả năm bạn cùng soát bảng MoSCoW và ký xác nhận cân bằng LOC miền dọc trước khi gửi giảng viên.
+- 119 · **Quản lý** — All 8 rows are completed, Must-haves stay ≤ 60% of estimated effort hours (formula shown), and Limitations (LI-1..3) are cleanly separated from Exclusions without overlap.
+- 119 · **Quản lý** — Điền đủ 8 dòng, nhóm Must-have giữ ≤ 60% tổng giờ ước lượng (có dòng tính rõ), và phần Giới hạn (LI-1..3) tách rạch ròi khỏi Loại trừ không trùng lặp.')
+- 120 · **Cũ** — t('Create (if missing) or verify your 3 Week-1 Q&A questions in CT Work School › Q&A (#1 PostgreSQL approval — check existing Q&A 1; #2 MaxLOC table & #3 BR-01..14 numbers — create new if missing).
+- 120 · **Cũ** — Tạo mới (nếu chưa có) hoặc kiểm tra đủ 3 câu hỏi Q&A Tuần 1 ở School › Q&A trên CT Work (#1 Duyệt PostgreSQL — kiểm mục Q&A 1 sẵn có; #2 Bảng MaxLOC & #3 Con số BR-01..14 — tạo mới nếu chưa có).
+- 128 · **Cũ** — MaxLOC & Quality L1/L2/L3', t('SWP391 per-iteration LOC ceiling and quality multiplier (L1 = 50% happy path only, L2 = 75% happy + ≥ 3 unhappy cases, L3 = 100% complete).
+- 128 · **Cũ** — Trần điểm LOC mỗi iteration của SWP391 và hệ số chất lượng (L1 = 50% chỉ luồng thuận, L2 = 75% luồng thuận + ≥ 3 ca lỗi, L3 = 100% hoàn thiện).')
+- 129 · **Cũ** — Leakage', t('A bug discovered by your lecturer after iteration submission — deducts points and must be fixed first in the next iteration.
+- 135 · **Quản lý** — Unfrozen scope killed the $170M FBI Virtual Case File (2005); use MoSCoW with a ~60% Must-have cap so Should/Could items act as safety valves.
+- 135 · **Quản lý** — Phạm vi không khoá đã giết chết dự án FBI Virtual Case File 170 triệu USD (2005); hãy dùng MoSCoW với trần ~60% Must-have để Should/Could làm van xả áp.')
+- 136 · **Cũ** — In SWP391, fewer screens at Quality L2 (75%) beat more screens stuck at Quality L1 (50%) in both LOC score and Leakage avoidance.
+- 136 · **Cũ** — Trong SWP391, ít màn hình hơn nhưng đạt Quality L2 (75%) luôn thắng nhiều màn hình dừng ở Quality L1 (50%) cả về điểm LOC lẫn chống Leakage.')
+- 137 · **Quản lý** — Tách rạch ròi Limitations với Exclusions và cấm chế endpoint ngoài phạm vi bảo vệ cả điểm bảo vệ lẫn an toàn API (OWASP API9).')
+- 144 · **Cũ** — title: '2.1 — Project Charter & Scope: MoSCoW, MaxLOC & What NOT to Build
+- 144 · **Cũ** — 2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm
+- 148 · **Cũ** — description: 'Cách mũ PM C1 khoá Project Charter & Đường cơ sở Phạm vi trước khi code: phân tầng MoSCoW trần 60%, phân biệt Limitations vs Exclusions cho Report 1 §5.2, phép toán MaxLOC & Quality L2 SWP391, bài học lịch sử FBI Virtual Case File (2005), góc bảo mật OWASP API9 Shadow API, mẫu Charter 1 trang dùng lại được + ví dụ LabFlow.
+
+### du-an-mot-minh-5-vai/s02/b2-wbs-ct-work.mjs
+
+- 3 · **Quản lý** — * Nguồn đã kiểm: PMI PMBOK Guide (WBS 100% Rule, Deliverable-oriented WBS); ISO/IEC 27001 Change Management traceability;
+- 14 · **Quản lý** — Between your high-level Charter and daily coding sits the Work Breakdown Structure (WBS) — the structured tree that decomposes 100% of your scope into countable, estimable, assignable deliverables, then maps cleanly into Epics, Req cards, and Role Tasks on CT Work.
+- 14 · **Quản lý** — In this lesson, you will learn the universal WBS 100% Rule, how to classify screen complexity objectively, and how LabFlow turns 46 Reqs into a synchronized board without losing a single deliverable.
+- 15 · **Quản lý** — Nằm giữa bản Charter tổng quan và công việc code hằng ngày là Work Breakdown Structure (WBS — Cấu trúc phân rã công việc): cái cây có kỷ luật chẻ 100% phạm vi thành những gói bàn giao đếm được, ước lượng được, giao chủ sở hữu được, rồi ánh xạ sạch sang Epic, thẻ Req và thẻ Việc theo vai trên CT Work.
+- 15 · **Quản lý** — Bài này dạy bạn Quy tắc 100% của WBS, cách phân loại độ phức tạp màn hình khách quan, và cách LabFlow biến 46 Req thành một bảng công việc đồng bộ không sót một đầu việc nào.')}
+- 19 · **Quản lý** — Imagine hiring a moving truck and giving the crew a single checklist item: "Move everything from Apartment A to Apartment B." Nobody knows how many boxes exist, who carries the fragile monitor, whether the kitchen knives were packed, or whether you are 30% or 90% done.
+- 20 · **Quản lý** — Hãy tưởng tượng bạn thuê xe chuyển nhà và đưa đội khuân vác đúng một dòng việc: "Chuyển hết đồ từ Căn hộ A sang Căn hộ B." Không ai biết có bao nhiêu thùng, ai ôm màn hình dễ vỡ, dao kéo bếp đã đóng chưa, hay tiến độ đang ở 30% hay 90%.
+- 22 · **Quản lý** — Definition: The WBS 100% Rule and Deliverable-Oriented Trees
+- 22 · **Quản lý** — Định nghĩa: Quy tắc 100% của WBS và Cây theo Sản phẩm bàn giao')}
+- 31 · **Quản lý** — ${t('The 100% Rule (Luật 100%): The WBS must include 100% of the work inside the approved Charter — not just UI screens, but ALSO non-UI background jobs (N1–N6), database migrations, CI/Docker setup, testing reports, Weekly Reports, and defense slides — and 0% of work outside the Charter.
+- 31 · **Quản lý** — Furthermore, the sum of child tasks under any parent node must equal 100% of that parent.
+- 31 · **Quản lý** — Quy tắc 100% (100% Rule): WBS phải chứa đủ 100% công việc nằm trong Charter đã chốt — không chỉ màn hình UI, mà CẢ các job chạy ngầm không giao diện (N1–N6), migration DB, dựng CI/Docker, báo cáo kiểm thử, Weekly Report và slide bảo vệ — và chứa 0% công việc nằm ngoài Charter.
+- 31 · **Quản lý** — Đồng thời, tổng các việc con dưới một nhánh cha phải bằng đúng 100% nhánh cha đó.')}
+- 32 · **Cũ** — Because you can ship and grade one completed Req, whereas "50% of Coding" is unshippable and earns 0 LOC!
+- 32 · **Cũ** — Vì bạn giao nộp và chấm điểm được một Req hoàn chỉnh, còn "50% công đoạn Code" không chạy được và nhận 0 điểm LOC!')}
+- 47 · **Cũ** — LEVEL 2 (Req Cards) Example: [Req] S22 Create Reservation Wizard (LOC Owner: C1 · Complex · Iter 2)
+- 52 · **Cũ** — +-- [Task 4 · C5 QA] Unit/Integration/Concurrency Tests + L2 Matrix
+- 56 · **Cũ** — Solo 5-Hat Clarification (Rule 1.5 — separation of duties): In solo mode, the Owner Hat on a Level-2 Req (e.g., C1 on S22) is purely the SWP391 LOC-accounting label showing which vertical slice owns that screen, whereas each Level-3 Task is executed under its functional role hat (C2 BA, C3 BE, C4 FE, C5 QA, C1 PM).
+- 57 · **Cũ** — Giải thích rõ cách chia mũ khi làm một mình (Luật 1.5 — người làm không tự duyệt): Khi làm solo, cột Owner Hat ở thẻ Req Cấp 2 (vd C1 trên S22) chỉ là nhãn tính điểm LOC miền dọc theo SWP391, còn từng việc con Cấp 3 do đúng mũ chuyên môn thực hiện (C2 BA, C3 BE, C4 FE, C5 QA, C1 PM).
+- 61 · **Cũ** — ${t('Step 2 — Keep Tracking Level* and SWP391 LOC S/M/C cleanly separated: Do NOT mix these two classification tables: (a) SEP490 Project Tracking Level* (used to compute Est.
+- 61 · **Cũ** — Bước 2 — Tách rõ hai bảng: Level* của Tracking và mức S/M/C tính LOC SWP391: Đừng trộn hai quy tắc này làm một: (a) Level* trong Excel Project Tracking (SEP490) dùng để tính cột Est.
+- 61 · **Cũ** — mu('C2', en)}${t(' to justify Tracking Level objectively. (b) SWP391 LOC complexity (S = 60 / M = 120 / C = 240) is finalized by your class lecturer — take the initial ratings from the LabFlow 46-screen table and confirm with your lecturer in Week-1 Q&A (for example, LabFlow marks S17 Equipment Detail as C even though it has ~8 fields, because the lecturer weighs extra logic like QR labels and training flags).
+- 61 · **Cũ** — đếm trường (ô nhập, dropdown, cột bảng) và giao dịch (tạo, sửa, lọc, duyệt, huỷ) để có cơ sở khách quan cho Tracking. (b) Độ phức tạp S/M/C tính LOC của SWP391 (60 / 120 / 240) do giảng viên lớp chốt — lấy mức ban đầu từ bảng 46 màn hình LabFlow và hỏi GV xác nhận ngay Tuần 1 (ví dụ bảng LabFlow xếp S17 Equipment Detail là C dù chỉ có khoảng 8 trường; mức LOC cuối cùng do GV quyết định).')}
+- 62 · **Cũ** — Remember the SWP391 Vertical-Slice Rule: one primary owner (C1–C5) holds the Req end-to-end; never split one screen's LOC across two people.
+- 62 · **Cũ** — Nhớ luật Miền dọc của SWP391: đúng một chủ sở hữu chính (C1–C5) ôm trọn Req đó từ đầu tới cuối; không bao giờ xé đôi điểm LOC một màn hình cho hai người.')}
+- 63 · **Quản lý** — ${t('Step 4 — Enforce strict CT Work labels & statuses: Use exactly five consistent labels matching class GitLab conventions: Req (one screen/function), Task (sub-work or doc/infra item), Q&A (question for lecturer — the question itself lives in School › Q&A), Defect (self-caught bug), and Leakage (bug caught by lecturer after submission — fixed first!).
+- 63 · **Quản lý** — Bước 4 — Khoá chặt hệ thống nhãn & trạng thái trên CT Work: Dùng đúng năm nhãn thống nhất khớp chuẩn GitLab của lớp: Req (một màn/chức năng), Task (việc con hoặc hồ sơ/hạ tầng), Q&A (câu hỏi gửi thầy — bản thân câu hỏi nằm ở School › Q&A), Defect (lỗi tự bắt), và Leakage (lỗi thầy bắt sau khi nộp — phải sửa đầu tiên!).
+- 70 · **Cũ** — Level* (Tracking) / LOC
+- 70 · **Cũ** — Level* (Tracking) / LOC
+- 70 · **Cũ** — Notes (LOC Owner + 5-Task CT Work)
+- 70 · **Cũ** — Ghi chú (Chủ LOC + 5 việc CT Work)')
+- 72 · **Cũ** — Medium (6f, 4 tx) · LOC M (confirm GV)
+- 72 · **Cũ** — Medium (6 trường, 4 GD) · LOC M (hỏi GV)'), '1.0 pd*
+- 72 · **Quản lý** — Iteration 1
+- 73 · **Cũ** — Medium (9f, 4 tx) · LOC M (confirm GV)
+- 73 · **Cũ** — Medium (9 trường, 4 GD) · LOC M (hỏi GV)'), '1.0 pd*
+- 73 · **Quản lý** — Iteration 1
+- 74 · **Cũ** — Complex (&gt;15f, 8+ tx) · LOC C (confirm GV)
+- 74 · **Cũ** — Complex (&gt;15 trường, 8+ GD) · LOC C (hỏi GV)'), '2.0 pds*
+- 74 · **Quản lý** — Iteration 2
+- 75 · **Cũ** — Medium/Complex (12f, 8 tx) · LOC C (confirm GV)
+- 75 · **Cũ** — Medium/Complex (12 trường, 8 GD) · LOC C (hỏi GV)'), '2.0 pds*
+- 75 · **Quản lý** — Iteration 2
+- 76 · **Cũ** — Medium (4 DB tx) · LOC M (confirm GV)
+- 76 · **Cũ** — Medium (4 GD DB) · LOC M (hỏi GV)'), '1.0 pd*
+- 76 · **Quản lý** — Iteration 3
+- 77 · **Quản lý** — Iteration 1
+- 85 · **Cũ** — Sum the planned LOC per hat (C1–C5) per iteration before starting Week 1.
+- 85 · **Quản lý** — If any role sits 30% heavier than the rest, move a whole screen to another role — never slice one screen in half!
+- 85 · **Cũ** — Cộng tổng điểm LOC dự kiến cho từng mũ (C1–C5) theo từng iteration trước khi vào Tuần 1.
+- 85 · **Quản lý** — Nếu vai nào nặng hơn phần còn lại 30%, hãy chuyển nguyên một màn hình sang vai khác — không bao giờ cắt đôi một màn!')}`)}
+- 96 · **Cũ** — Cannot map to screens, cannot grade individual LOC, stays "In Progress" for 4 weeks.
+- 96 · **Cũ** — Không nối được về màn hình, không chấm được LOC cá nhân, treo "In Progress" suốt 4 tuần.
+- 97 · **Quản lý** — Violates the 100% Rule; Weekly Reports, SRS, SDS, and jobs N1–N6 steal unbudgeted hours.
+- 97 · **Quản lý** — Vi phạm Quy tắc 100%; Weekly Report, SRS, SDS và các job N1–N6 âm thầm ăn lẹm giờ không có trong kế hoạch.
+- 99 · **Cũ** — Guessing Tracking Level or LOC complexity by feeling
+- 99 · **Cũ** — Đoán Level Tracking hoặc độ phức tạp LOC bằng cảm tính
+- 99 · **Cũ** — Tracking effort estimates drift wildly, or the lecturer downgrades an unconfirmed "Complex" screen at review → sudden LOC shortage.
+- 99 · **Cũ** — Số ngày công Tracking lệch xa thực tế, hoặc tới lúc chấm thầy hạ màn bạn tự khai "Complex" → tụt điểm LOC đột ngột.
+- 99 · **Cũ** — Count fields & transactions for Tracking Level* (≤7/≤3, ≤15/≤7, &gt;15/&gt;7), and confirm SWP391 LOC S/M/C ratings with your lecturer in Week-1 Q&A.
+- 99 · **Cũ** — Đếm trường & giao dịch cho Level* của Tracking (≤7/≤3, ≤15/≤7, &gt;15/&gt;7), và hỏi GV chốt riêng mức S/M/C tính LOC SWP391 ngay Tuần 1.')
+- 105 · **Quản lý** — I start with a deliverable-oriented WBS following the 100% Rule: Level 1 by business workflow/feature plus a governance track, Level 2 by vertical-slice screens and non-UI jobs (sized objectively by fields/transactions), and Level 3 by role tasks (Spec, BE, FE, QA, Docs).
+- 105 · **Quản lý** — Em dựng cây WBS theo sản phẩm bàn giao tuân thủ Quy tắc 100%: Cấp 1 theo luồng nghiệp vụ/tính năng cộng một nhánh quản trị, Cấp 2 là từng màn hình miền dọc và job Non-UI (định cỡ khách quan theo số trường/giao dịch), và Cấp 3 là các việc con theo vai (Spec, BE, FE, QA, Hồ sơ).
+- 106 · **Quản lý** — It means planning near-term work (Iteration 1) down to fine-grained daily tasks while keeping distant work (Iteration 3) at higher-level Epics/Reqs until earlier feedback arrives — avoiding wasted effort re-writing detailed cards that later change.
+- 106 · **Quản lý** — Đó là lập kế hoạch chi tiết tới từng việc nhỏ cho chặng gần (Iteration 1), còn chặng xa (Iteration 3) giữ ở mức Epic/Req cao hơn cho tới khi có phản hồi thật — tránh tốn công viết chi tiết hàng trăm thẻ rồi phải xoá sửa khi yêu cầu đổi.')
+- 111 · **Quản lý** — In Week 1 Planning, export the CT Work list to verify every teammate has balanced S/M/C counts and 100% name parity with the Excel Project Tracking WBS sheet.
+- 111 · **Quản lý** — Ngay buổi Planning Tuần 1, xuất danh sách từ CT Work để kiểm mọi thành viên có số lượng S/M/C cân bằng và trùng khớp 100% tên với sheet WBS của Excel Project Tracking.')
+- 116 · **Quản lý** — Lọc theo Epic/Workflow và rà soát toàn bộ Req Iteration 1 (S01–S19) để chắc mỗi Req đều có chủ sở hữu (C1–C5), nhãn độ phức tạp (S/M/C) và đủ chuỗi 5 việc.
+- 116 · **Quản lý** — 100% of Iteration-1 Reqs + your Governance/Docs tasks appear in the backlog with zero unassigned cards and consistent naming.
+- 116 · **Quản lý** — 100% Req Iteration 1 + các thẻ Quản trị/Hồ sơ đều có mặt trên backlog, không thẻ nào trống người phụ trách và tên gọi thống nhất.')
+- 117 · **Cũ** — t('Pick 3 LabFlow screens (e.g., S05 Change Password, S14 Lab Detail, S22 Create Reservation Wizard) and count their UI fields & transactions under hat C2 to justify their SEP490 Tracking Level* (≤7/≤3, ≤15/≤7, &gt;15/&gt;7) in CT Work docs, and flag their SWP391 LOC S/M/C rating for lecturer confirmation.
+- 117 · **Cũ** — Chọn 3 màn hình LabFlow (vd S05 Đổi mật khẩu, S14 Chi tiết lab, S22 Wizard đặt lịch) rồi đội mũ C2 đếm số trường UI & số giao dịch để chứng minh mức Level* trong Tracking (≤7/≤3, ≤15/≤7, &gt;15/&gt;7) trong docs CT Work, đồng thời ghi chú cần hỏi GV chốt mức LOC S/M/C của SWP391.
+- 117 · **Cũ** — Each of the 3 screens has an explicit Field count + Transaction count justifying Tracking Level*, kept clearly separate from lecturer-confirmed SWP391 LOC ratings.
+- 117 · **Cũ** — Mỗi màn trong 3 màn đều có số đếm Trường + số đếm Giao dịch chứng minh rõ Level* Tracking, tách bạch với mức LOC SWP391 chờ GV chốt.')
+- 121 · **Quản lý** — WBS (Work Breakdown Structure)', t('Hierarchical, deliverable-oriented decomposition of 100% of the work required to complete a project.
+- 121 · **Quản lý** — Cấu trúc phân cấp hướng sản phẩm bàn giao chia nhỏ 100% công việc cần làm để hoàn thành dự án.')
+- 122 · **Quản lý** — 100% Rule (Quy tắc 100%)', t('WBS principle stating the tree includes 100% of in-scope work (including docs, testing, infra) and 0% out-of-scope work.
+- 122 · **Quản lý** — Nguyên tắc WBS yêu cầu cái cây chứa đủ 100% việc trong phạm vi (kể cả hồ sơ, test, hạ tầng) và 0% việc ngoài phạm vi.')
+- 129 · **Quản lý** — Follow the WBS 100% Rule: include UI screens, Non-UI jobs, migrations, CI, testing, and reports (putting Docs in Excel Scope and UI/Non-UI/Function items in Excel WBS) — exclude everything outside the Charter.
+- 129 · **Quản lý** — Tuân thủ Quy tắc 100% của WBS: bao gồm màn hình UI, job Non-UI, migration, CI, kiểm thử và hồ sơ (đặt Hồ sơ ở sheet Scope, đặt Screen/Non-UI/Function ở sheet WBS) — loại sạch mọi thứ ngoài Charter.')
+- 131 · **Cũ** — Use Field + Transaction counts for Tracking Level* (≤7/≤3, ≤15/≤7, &gt;15/&gt;7), confirm SWP391 LOC S/M/C ratings with your lecturer, and enforce the Single-Name Rule.
+- 131 · **Cũ** — Dùng số Trường + Giao dịch cho Level* của Tracking (≤7/≤3, ≤15/≤7, &gt;15/&gt;7), hỏi GV chốt mức LOC S/M/C của SWP391 và giữ Luật Một Tên Duy Nhất.')
+- 143 · **Cũ** — description: 'Cách PM C1 dựng WBS theo Quy tắc 100% hướng sản phẩm bàn giao, áp dụng Luật Một Tên Duy Nhất, phân tách Level* Tracking (theo số trường/giao dịch) với mức LOC S/M/C SWP391 (hỏi GV chốt), ánh xạ 46 Req × 5 việc (608 thẻ) lên CT Work có review PR độc lập, góc tuân thủ kiểm toán ISO 27001 A.8.32 và bảng mẫu khớp Excel Tracking.
+
+### du-an-mot-minh-5-vai/s02/b3-uoc-luong-lich.mjs
+
+- 5 · **Môn** — * PERT 3-point estimation & Critical Path Method (CPM); SWP391 3-iteration gates + LabFlow AI 9 gates (G0, SWP-M1..M3, SWP-Final, SEP-M4..M6).
+- 21 · **Môn** — Người lập kế hoạch thật tính ngược từ mốc 18:00: tốc độ trung bình thực tế chỉ 60 km/h (10 tiếng), cộng 1 tiếng ăn/đổ xăng, cộng 1,5 tiếng dự phòng mưa/kẹt xe, VÀ nhìn ra ngay chuyện mua đồ ăn vặt làm lúc nào cũng được nhưng sửa phanh xe BẮT BUỘC xong trước khi lăn bánh vì nó nằm trên Đường găng (Critical Path).
+- 21 · **Môn** — Lập lịch phần mềm chạy theo đúng quy luật đó: tính ngược từ các mốc nộp bất di bất dịch, đếm giờ tập trung thật (không đếm kiểu ảo 16 tiếng/ngày), canh chặt Đường găng và cài sẵn bộ đệm công khai.')}
+- 34 · **Môn** — Bất kỳ việc nào trên Đường găng trễ 2 ngày thì cả mốc nộp trễ đúng 2 ngày.
+- 35 · **Môn** — ${t('Step 4 — Place Hard Gates AND Internal Early-Warning Gates: External lecturer deadlines (SWP-M1 15% Week 3, SWP-M2 20% Week 8, SWP-M3 25% Week 10, SWP-Final 40%) are Hard Gates.
+- 35 · **Môn** — Bước 4 — Đặt cả Cổng cứng (Hard Gate) LẪN Cổng cảnh báo nội bộ (Internal Gate): Hạn chấm của giảng viên (SWP-M1 15% Tuần 3, SWP-M2 20% Tuần 8, SWP-M3 25% Tuần 10, SWP-Final 40%) là Cổng cứng.
+- 36 · **Môn** — ${t('Step 5 — Reserve an explicit 15–20% Buffer + Feature Freeze: Put a named Hardening / Buffer block (at least 2–3 days before every iteration gate, and a full feature freeze in Week 9–10 before SWP-M3) directly onto the schedule.
+- 36 · **Quản lý** — Never pack tasks edge-to-edge to 100% capacity — a 100%-loaded schedule is mathematically guaranteed to miss its deadline.
+- 36 · **Môn** — Bước 5 — Cài sẵn 15–20% Bộ đệm (Buffer) + Khoá tính năng (Feature Freeze): Ghi hẳn một khối Gia cố / Dự phòng (Hardening / Buffer) (ít nhất 2–3 ngày trước mỗi mốc nộp, và khoá tính năng ở Tuần 9–10 trước SWP-M3) lên thẳng lịch.
+- 36 · **Quản lý** — Không bao giờ xếp lịch kín 100% công suất — một lịch xếp kín 100% chắc chắn về mặt toán học sẽ vỡ hạn.')}
+- 40 · **Môn** — CRITICAL PATH (Float = 0 — any delay here pushes SWP-M1 / SWP-M2 / SWP-M3!):
+- 41 · **Quản lý** — W1: Skeleton + DB] ==&gt; [W2: G0 Spike GiST] ==&gt; [W3: Auth+RBAC (M1)] ==&gt; [W4: Catalog+Avail
+- 43 · **Quản lý** — W10: Hardening (M3)] &lt;== [W8: Loan+Maint (M2)] &lt;== [W7: QR+NoShow] &lt;== [W5-6: Booking+Waitlist
+- 46 · **Quản lý** — W2: S08 Landing Page] ---&gt; (Float: +5 days before M1)
+- 47 · **Quản lý** — W6: S27 Waitlist Admin UI] ---&gt; (Moved safely to Iter 3)
+- 50 · **Quản lý** — Reusable Iteration & Gate Schedule Template (blank columns + LabFlow AI 10+10 roadmap)
+- 54 · **Quản lý** — Cổng & Trọng số
+- 54 · **Môn** — Exit Criteria (Pass Gate)
+- 56 · **Quản lý** — Iter 1 · Foundation
+- 56 · **Môn** — W1–W3 (05/10–25/10)
+- 56 · **Môn** — G0 (17/10)SWP-M1 (15%)', t('DB + Flyway, GiST concurrency spike, WF0 Auth + S07 Layout, WF1 first CRUD screens, SRS §1, SDS §1–2, Wireframes.
+- 56 · **Quản lý** — 2 parallel requests → 1 CONFIRMED; CI green; tag iter1 + DB script.
+- 56 · **Quản lý** — 2 request song song → 1 CONFIRMED; CI xanh; tag iter1 + script DB.')
+- 57 · **Quản lý** — Iter 2 · Core Flows
+- 57 · **Môn** — W4–W8 (26/10–29/11)
+- 57 · **Môn** — G1 (07/11)SWP-M2 (20%)', t('Catalog & Availability, S22 Reservation Wizard, Approval, Waitlist, QR Check-in, Loan/Return, Maintenance Kanban.
+- 57 · **Cũ** — 2/10/50 concurrency test green; WF1+WF2 happy + unhappy L2; tag iter2.
+- 57 · **Cũ** — Test đồng thời 2/10/50 xanh; WF1+WF2 đủ L2; tag iter2.')
+- 58 · **Quản lý** — Iter 3 · Hardening
+- 58 · **Môn** — W9–W10 (30/11–13/12)
+- 58 · **Môn** — SWP-M3 (25%)SWP-Final (40%)', t('WF3 Dashboards/Audit, N1–N3 jobs, 3-round System Test, UAT, Docker deploy, Final Release Doc, Slide Template7 + 3 rehearsals.
+- 58 · **Môn** — WF3 Dashboard/Audit, job N1–N3, System Test 3 vòng, UAT, deploy Docker, FRD, Slide Template7 + 3 buổi tổng duyệt.
+- 58 · **Môn** — 12 work days · Feature freeze Day 1 of W10 (zero new features!).
+- 58 · **Quản lý** — 12 ngày làm · Khoá tính năng đầu T10 (cấm thêm tính năng mới!).
+- 58 · **Cũ** — 0 P0/P1 bugs; backup/restore verified; 46 Reqs ≥ L2; tag iter3.
+- 58 · **Cũ** — 0 lỗi P0/P1; test backup/restore đạt; 46 Req ≥ L2; tag iter3.')
+- 59 · **Quản lý** — W11–W20 (14/12–21/02)
+- 59 · **Quản lý** — SEP-M4..M6(Pkg v1/v2/v3)', t('Vòng A IoT Metering (W11–13) · Vòng B RAG + Vision + Safety (W14–16) · Vòng C Eval + V&V + Report 7 (W17–20).
+- 59 · **Quản lý** — Vòng A IoT Metering (T11–13) · Vòng B RAG + Vision + An toàn (T14–16) · Vòng C Eval + V&V + Report 7 (T17–20).
+- 59 · **Quản lý** — All Reports 1–7 consistent; RTM 100%; tag v2.0-sep490-reference.
+- 59 · **Quản lý** — Report 1–7 khớp nhau; RTM 100%; tag v2.0-sep490-reference.')
+- 66 · **Môn** — Cài bắt buộc 2–3 ngày Bộ đệm Gia cố + Khoá tính năng (Feature Freeze) trước mỗi mốc nộp không phải lười biếng — đó là dây an toàn bảo mật, giữ cho bạn đủ thời gian bình tĩnh chạy kiểm tra OWASP, test mã 403 Forbidden cho các vai không có quyền và dựng thử sạch bằng docker compose up.')}
+- 73 · **Quản lý** — Putting the hardest unknown in Iteration 3
+- 73 · **Quản lý** — Đẩy bài toán kỹ thuật khó nhất xuống Iteration 3
+- 74 · **Quản lý** — Lock Feature Freeze 48–72h before M1/M2 and full Week 10 before M3: bug fixes & docs ONLY.
+- 74 · **Quản lý** — Khoá tính năng trước 48–72 giờ ở M1/M2 và trọn Tuần 10 ở M3: CHỈ sửa lỗi & hoàn thiện hồ sơ.')
+- 76 · **Quản lý** — Packing capacity to 100% with zero buffer
+- 76 · **Quản lý** — Xếp việc kín 100% quỹ giờ, không đệm
+- 76 · **Quản lý** — Cap planned work at 80–85% of real focus capacity; leave 15–20% explicitly as Buffer.
+- 76 · **Quản lý** — Chốt khối lượng kế hoạch ở 80–85% giờ tập trung thật; để công khai 15–20% làm Bộ đệm.')
+- 81 · **Quản lý** — t('"Your estimate turned out to be wrong by 40% mid-project.
+- 81 · **Quản lý** — "Ước lượng của bạn bị lệch tới 40% ở giữa dự án.
+- 81 · **Quản lý** — Third, protect quality and gates by communicating early with the stakeholder/PM with concrete options: cut/defer Could-have scope, absorb into the 15–20% buffer, or re-sequence non-critical tasks.
+- 81 · **Môn** — Thứ ba bảo vệ chất lượng và mốc nộp bằng cách báo sớm cho khách/PM kèm phương án cụ thể: cắt/dời mục Could-have, dùng bộ đệm 15–20% hoặc đảo thứ tự các việc ngoài Đường găng.')
+- 92 · **Môn** — Verify all 6 SWP391 gates (G0, SWP-M1, G1, SWP-M2, SWP-M3, SWP-Final) have exact calendar dates matching your semester — set them in Stages › Edit stage (planned start/end); the Timeline then draws each gate as a diamond that turns red when it is late.
+- 92 · **Môn** — Kiểm tra cả 6 gate SWP391 (G0, SWP-M1, G1, SWP-M2, SWP-M3, SWP-Final) đã có đúng ngày lịch khớp học kỳ thật của bạn — đặt ở Stages › Edit stage (ngày bắt đầu/kết thúc dự kiến); khi đó Timeline vẽ mỗi gate thành một hình thoi, chuyển đỏ khi trễ.
+- 92 · **Môn** — All gates appear in order on CT Work with explicit Feature Freeze dates marked 2–3 days before M1/M2 and Week 10 for M3.
+- 92 · **Môn** — Đủ các gate theo đúng thứ tự trên CT Work kèm ngày Khoá tính năng ghi rõ trước 2–3 ngày ở M1/M2 và trọn Tuần 10 cho M3.')
+- 93 · **Quản lý** — t('Run a 10-week Capacity Check in a new section of 02-Project-Charter-and-Scope: list your real available hours per week (W1–W10), mark exam/busy weeks, apply × 0.75 focus factor, and verify your planned hours stay ≤ 85% of real focus capacity.
+- 93 · **Quản lý** — Chạy một bảng Phép thử tải 10 tuần ngay trong trang 02-Project-Charter-and-Scope: liệt kê giờ thật từng tuần (T1–T10), đánh dấu tuần thi/tuần bận, nhân hệ số tập trung 0,75 và kiểm tổng giờ kế hoạch ≤ 85% năng lực thật.
+- 93 · **Quản lý** — Every week W1–W10 shows raw hours, focus hours, planned load, and a visible 15–20% buffer; zero week exceeds 100% load.
+- 93 · **Quản lý** — Đủ 10 dòng T1–T10 có giờ thô, giờ tập trung, tải kế hoạch và phần đệm 15–20% rõ ràng; không tuần nào vượt quá 100% tải.')
+- 98 · **Quản lý** — Công thức ước lượng có trọng số E = (O + 4M + P) / 6 kết hợp kịch bản Lạc quan, Khả dĩ nhất và Bi quan.')
+- 100 · **Môn** — Khoảng thời gian một việc ngoài Đường găng có thể trễ mà chưa làm ảnh hưởng mốc nộp dự án.')
+- 109 · **Quản lý** — Always reserve a 15–20% schedule buffer and enforce Feature Freeze before every gate to avoid crunch-time security and quality disasters.
+- 109 · **Môn** — Luôn chừa 15–20% bộ đệm và giữ kỷ luật Feature Freeze trước mỗi mốc nộp để tránh các đường tắt phá hỏng bảo mật và chất lượng.')
+- 120 · **Quản lý** — description: 'Cách PM C1 ước lượng & lập lịch thực tế cho 3 iteration: Ngụy biện Lập kế hoạch (Kahneman & Tversky 1979) & bài học Nhà hát Con Sò Sydney, Phép thử tải năng lực 6+1, PERT 3 điểm & hiệu chỉnh WBS 1 người, Đường găng (Critical Path), Cổng cứng vs Cổng nội bộ G0/G1, Bộ đệm 15–20% & Feature Freeze chống đường tắt bảo mật.
+
+### du-an-mot-minh-5-vai/s02/b4-quan-ly-rui-ro-raid.mjs
+
+- 5 · **Quản lý** — * OWASP Top 10 A01:2021 Broken Access Control & RAG Permission Leakage; LabFlow AI Risk Register & SEP490 Report 2 PMP §1.3.
+- 36 · **Quản lý** — Supervisor feedback in Weekly W11: "Missing secondary actor Email Service in Student UC diagram."
+- 36 · **Quản lý** — Góp ý của thầy ở Weekly W11: "Thiếu secondary actor Email Service trong sơ đồ UC Student."')
+- 37 · **Cũ** — Waiting on lecturer MaxLOC decision, MailTrap sandbox credentials, or ESP32 sensor hardware.
+- 37 · **Cũ** — Chờ thầy chốt bảng MaxLOC, tài khoản MailTrap sandbox, hoặc mạch cảm biến ESP32.')
+- 49 · **Quản lý** — Chấm điểm rủi ro: Ma trận 3×3 Xác suất × Tác động + Thang chấm H/M/L')}
+- 62 · **Quản lý** — How to score Low / Medium / High consistently (no guessing): Probability — Low (&lt; 20%, unlikely this semester), Medium (20–50%, plausible if unchecked), High (&gt; 50%, very likely without action).
+- 63 · **Quản lý** — Chú giải thang chấm Low / Medium / High (không chấm cảm tính): Xác suất (Prob) — Low (&lt; 20%, ít khả năng xảy ra trong kỳ), Medium (20–50%, dễ xảy ra nếu không phòng), High (&gt; 50%, gần như chắc chắn nếu không chặn).
+- 63 · **Môn** — Tác động (Impact) — Low (lệch &lt; 1 ngày, lỗi nhỏ), Medium (lệch 1–3 ngày hoặc phải dời 1 màn phụ), High (trễ Đường găng &gt; 3 ngày, vỡ mốc nộp, lộ bảo mật hoặc vi phạm liêm chính học thuật).
+- 71 · **Cũ** — R-01 Risk', t('Scope creep: Adding unchartered ideas mid-iteration delays core booking and drops screens to L1.
+- 71 · **Cũ** — Phình phạm vi: Thêm ý tưởng ngoài Charter giữa vòng làm trễ lõi đặt phòng và tụt chất lượng về L1.'), 'Med × High
+- 71 · **Quản lý** — Mitigate', t('Prevent: Lock MoSCoW (≤ 60% Must) + CR rule.
+- 71 · **Quản lý** — Ngừa: Khoá MoSCoW (Must ≤ 60%) + luật CR.
+- 73 · **Quản lý** — R-03 Risk', t('Permission leakage (API/QR/RAG): Student accesses another user's booking, Admin endpoint, or restricted lab manual.
+- 73 · **Quản lý** — Plan B: Block release until C5 leakage suite is 100% green.
+- 73 · **Quản lý** — Plan B: Chặn release tới khi bộ test C5 xanh 100%.'), 'C3 / C5
+- 73 · **Quản lý** — M1/M2/M3
+- 75 · **Quản lý** — W1 & W11
+- 78 · **Quản lý** — Plan B: Auto-fallback to read-only; core lab booking keeps running 100%.
+- 78 · **Quản lý** — Plan B: Tự hạ dự phòng chỉ đọc; lõi đặt phòng vẫn chạy 100%.'), 'C3
+- 85 · **Quản lý** — mu('C5', en)}${t(': (1) Broken Access Control / BOLA (OWASP A01 / API1) — a Student guessing reservation IDs or calling Lab Manager APIs; (2) QR Token Replay / Forgery — screenshotting a friend's QR code to fake check-in (mitigated by HMAC signing + TTL + atomic single-use UPDATE … WHERE used_at IS NULL); and (3) Prompt Injection & Cross-Role RAG Leakage (v2) — tricking the AI assistant into reciting Admin-only documents (mitigated by enforcing access filters at the database retrieval query, never trusting the LLM prompt alone).
+- 92 · **Quản lý** — Viết RAID ở Tuần 1 rồi bỏ xó tới Tuần 10
+- 95 · **Quản lý** — Include Academic Integrity (declare inherited code & AI log) and Permission Leakage right in your top 8 risks.
+- 100 · **Cũ** — Use a real tracked example (e.g., exam week or OJT cutting focus hours, or a concurrency/integration snag): state how you logged it in RAID upfront, the exact trigger that fired, the Plan B you executed (e.g., deferring a P2 report screen while keeping core booking at Quality L2), and the final on-time result.
+- 100 · **Cũ** — Kể một ví dụ thật đã theo dõi (vd tuần thi/OJT làm hụt giờ tập trung, hoặc trục trặc tích hợp): nêu cách bạn đã ghi vào RAID từ trước, ngưỡng kích hoạt nào đã bật, Phương án B bạn chạy (vd dời màn báo cáo P2 để giữ lõi đặt phòng đạt Quality L2) và kết quả về đích đúng hạn.')
+- 106 · **Môn** — Add a People Risk every real student team faces: R-Team "One teammate goes silent or falls behind before Milestone 2." Trigger: zero commits/updates for 48 hours.
+- 106 · **Môn** — Plan B: 1-on-1 check-in on Day 3, pair-debug session on Day 4, and honest escalation to supervisor by Day 7 rather than silently carrying them until Week 10.
+- 106 · **Môn** — Thêm ngay Rủi ro Con người mà mọi nhóm thật đều gặp: R-Team "Một thành viên im lặng hoặc tụt tiến độ trước Mốc 2." Ngưỡng: 48 giờ không commit/cập nhật.
+- 106 · **Môn** — Plan B: hỏi riêng 1-1 ở Ngày 3, ngồi gỡ cùng ở Ngày 4, và báo trung thực lên giảng viên ở Ngày 7 thay vì im lặng gánh hộ tới Tuần 10.')
+- 111 · **Cũ** — Enter at least 6 Risks, 3 Assumptions (starting with PostgreSQL approval, MaxLOC table, BR values), and 2 Dependencies (MailTrap setup, Lecturer Q&A turnaround) using the Cause→Effect + Trigger + Plan B (in the risk's "Plan B (contingency)" field) + Status + Due Date format.
+- 111 · **Cũ** — Nhập ít nhất 6 Rủi ro (Risk), 3 Giả định (Assumption) (bắt đầu từ duyệt PostgreSQL, bảng MaxLOC, số BR) và 2 Phụ thuộc (Dependency) (tài khoản MailTrap, thời gian thầy trả lời Q&A) theo đúng cấu trúc Nguyên nhân→Hậu quả + Ngưỡng + Plan B (ghi vào ô "Plan B (contingency)" của rủi ro) + Status + Hạn.
+- 126 · **Quản lý** — Put Security & Academic Integrity risks (permission leakage, QR replay, honest solo declaration) right inside RAID from Day 1.
+
+### du-an-mot-minh-5-vai/s02/b5-truyen-thong-quan-tri.mjs
+
+- 24 · **Quản lý** — In its landmark global survey Pulse of the Profession: The Essential Role of Communications (2013), the Project Management Institute (PMI) reported that ineffective communication was a primary contributor to project failure in roughly one-third of failed projects, and found that for every $1 billion invested in projects, $135 million is at risk — with 56% of that at-risk amount ($75 million per $1 billion) driven by ineffective communication.
+- 25 · **Quản lý** — Trong khảo sát toàn cầu nổi tiếng Pulse of the Profession: The Essential Role of Communications (2013), Viện Quản lý Dự án Mỹ (PMI) ghi nhận truyền thông kém hiệu quả là nguyên nhân chính gây thất bại ở khoảng một phần ba các dự án hỏng, và chỉ ra rằng cứ 1 tỷ USD đầu tư thì có 135 triệu USD gặp rủi ro, trong đó 56% (75 triệu USD) do truyền thông kém.
+- 33 · **Quản lý** — | (Final 40% — formal package, | (= Client + Sponsor + Approver:
+- 39 · **Quản lý** — | | Week 10/19 UAT via CT Work Portal)
+- 51 · **Cũ** — ${t('Level 2 — Red (Critical Path blocked &gt; 48h, gate at risk, or security incident): Escalate the SAME day with a concrete scope-trade proposal (e.g., cut P2 item to keep P0 booking at Quality L2).
+- 51 · **Cũ** — Bậc 2 — Đỏ (tắc Đường găng &gt; 48 giờ, nguy cơ vỡ gate, hoặc sự cố bảo mật): Báo ngay TRONG NGÀY kèm phương án đánh đổi phạm vi cụ thể (vd cắt mục P2 để giữ lõi đặt phòng đạt Quality L2).')}
+- 54 · **Quản lý** — Một Nguồn Sự Thật Duy Nhất cho Số liệu: Weekly Report, Project Tracking, dashboard CT Work và slide báo cáo thầy PHẢI kéo từ cùng một bộ số (số Req Done, giờ tập trung thật từ TimeLogs, số Defect/Leakage mở do
+- 67 · **Quản lý** — Prove exit criteria, collect Leakage/UAT sign-off.
+- 67 · **Quản lý** — Chứng minh tiêu chí qua cổng, ghi Leakage/duyệt UAT.
+- 67 · **Môn** — SWP-M1/M2/M3 · SEP-M4/M5/M6
+- 67 · **Môn** — SWP-M1/M2/M3 · SEP-M4/M5/M6
+- 90 · **Môn** — Nêu rõ độ lệch bằng con số (vd trễ 2 ngày do ca biên webhook thanh toán), xác nhận có chạm Đường găng không, đưa hai phương án đánh đổi rõ (dời một màn Could-have hay lùi mốc 2 ngày) và đề xuất phương án bảo vệ chất lượng.')
+- 102 · **Cũ** — t('Create a sample meeting entry in CT Work meetings titled W1 Kickoff & Q&A Review with Supervisor with an agenda covering your 3 Week-1 Q&A items (PostgreSQL, MaxLOC, BR-01..14).
+- 102 · **Cũ** — Tạo một phiên họp trong mục meetings trên CT Work mang tên W1 Kickoff & Q&A Review with Supervisor có sẵn agenda gồm 3 câu Q&A Tuần 1 (PostgreSQL, MaxLOC, BR-01..14).
+
+### du-an-mot-minh-5-vai/s02/b6-report1-report2.mjs
+
+- 25 · **Môn** — Bản tập dượt Tuần 1 SWP391 khác Bản nộp thật Tuần 11 SEP490:
+- 25 · **Môn** — Under LabFlow's 20-week roadmap, the official SEP490 Report 1, Project Tracking, and PMP are produced in Week 11 (15–18/12/2026), compressing the school's 14-week template into W11–W20.
+- 25 · **Môn** — In Week 1 of SWP391, you build a practice drill (v0.9) using your real 10-week SWP391 3-iteration calendar in sheet Scope (05/10→13/12/2026) — always check with your lecturer whether your SWP391 class requires Report 1 / PMP Word (most SWP391 classes require PT26 Project Tracking + SRS/SDS/ST; rehearsing the Report 1–2 shell now makes W11 effortless).
+- 25 · **Môn** — Notes about inheriting FE-01..06 from tag iter3 apply ONLY at W11 after iter3 actually exists!
+- 25 · **Môn** — Theo lộ trình 20 tuần của LabFlow, bộ hồ sơ SEP490 nộp thật (Report 1, Project Tracking, PMP) được lập ở Tuần 11 (15–18/12/2026), nén khung 14 tuần của trường vào W11–W20.
+- 25 · **Môn** — Ở Tuần 1 SWP391, bạn dựng bản tập dượt (v0.9) và ghi sheet Scope theo đúng ngày thật của 3 iteration trong 10 tuần SWP391 (05/10→13/12/2026) — hãy kiểm lại với GV xem lớp SWP391 có yêu cầu Report 1/2 hay không (thường SWP391 đòi PT26 Tracking + SRS/SDS/ST; tập dượt khung Report 1–2 sớm giúp bạn nhàn hẳn ở W11).
+- 25 · **Môn** — Phần khai báo kế thừa FE-01..06 từ tag iter3 CHỈ điền ở W11 sau khi tag iter3 đã tồn tại!')}`)}
+- 59 · **Quản lý** — III.4 Solution & Opportunity(4.1 Market · 4.2 Optimal · 4.3 Unique Value)', t('Realistic target market (pilot first!), 3–5 reasons tied to Fit-Gap Gaps, honest Unique Value + limitations (never claim "100% accurate AI").
+- 59 · **Quản lý** — Thị trường mục tiêu thực tế (thí điểm trước!), 3–5 lý do bám thẳng vào ô Gap của Fit-Gap, Giá trị riêng trung thực kèm giới hạn (không nổ "AI chính xác 100%").
+- 60 · **Môn** — In SWP391 v0.9 rehearsal, list v1 Core FE-01..06 + carry LI-1..3 & Exclusions from Lesson 2.1. [Do at SEP490 W11]: explicitly declare FE-01..06 = inherited LabFlow Core v1 (after tag iter3 exists in W10) vs FE-07..12 = new SEP490 scope, and add LI-4..5.
+- 60 · **Môn** — Ở bản tập dượt SWP391 v0.9, liệt kê v1 Core FE-01..06 + bê LI-1..3 & Loại trừ từ Bài 2.1. [Làm ở W11 SEP490]: ghi rõ FE-01..06 = lõi kế thừa từ SWP391 (sau khi đã có tag iter3 ở W10) vs FE-07..12 = phạm vi mới SEP490, và thêm LI-4..5.')
+- 73 · **Quản lý** — Configuration Management: 5.1 Document Management (repo docs/ + Drive + versioning), 5.2 Source Code Management (protected main, feature branches, PR+CI, release tags iter1/2/3 or v1.0/v2.0/v3.0, Flyway inside tag, zero secrets), 5.3 Tools & Infrastructures (ONLY tools you genuinely use — the jury may ask you to open them live!).
+- 73 · **Quản lý** — Configuration Management: 5.1 Document Management (repo docs/ + Drive + quy ước phiên bản), 5.2 Source Code Management (bảo vệ main, nhánh feature, PR+CI, tag phát hành iter1/2/3 hoặc v1.0/v2.0/v3.0, Flyway nằm trong tag, không secret), 5.3 Tools & Infrastructures (CHỈ ghi công cụ đang dùng thật — hội đồng có thể bảo mở xem trực tiếp!).')}
+- 78 · **Môn** — ${note(t('On CT Work: you do not have to type this workbook from your cards — export it from School › Tracking (choose variant SEP490 for the 6 sheets + RTM, or SWP391 for PT26), or via MCP export_file kind=project_tracking variant=SEP490.
+- 78 · **Môn** — Trên CT Work: bạn không phải gõ tay sổ này từ các thẻ — hãy xuất từ School › Tracking (chọn biến thể SEP490 cho 6 sheet + RTM, hoặc SWP391 cho PT26), hoặc qua MCP export_file kind=project_tracking variant=SEP490.
+- 82 · **Quản lý** — ${t('Trap 2 — Broken #REF! / #N/A summary formulas at the top of sheet WBS: Deleting sample rows breaks the top Iteration 1/2/3 summary cells.
+- 82 · **Quản lý** — Bẫy 2 — Ô tổng đầu sheet WBS bị lỗi #REF! / #N/A: Xoá dòng mẫu làm vỡ vùng tham chiếu các ô tổng Iteration 1/2/3.
+- 83 · **Quản lý** — =COUNTIF($I$7:$I$111, "Iteration 1")
+- 84 · **Quản lý** — =SUMIF($I$7:$I$111, "Iteration 1", $H$7:$H$111)
+- 97 · **Môn** — Report 1', t('Failing to distinguish inherited SWP391 Core vs. new SEP490 scope (applies at SEP490 W11).
+- 97 · **Môn** — Không tách rõ phần kế thừa SWP391 với phần mới SEP490 (áp dụng ở W11 SEP490).
+- 97 · **Môn** — At W11] Verify §5.1 explicitly tags inherited FE-01..06 + tag iter3 (in SWP391 W1, only v1 scope applies).
+- 97 · **Môn** — Làm ở W11] Kiểm §5.1 ghi rõ tính năng kế thừa FE-01..06 kèm tag iter3 (ở Tuần 1 SWP391 chỉ khai phạm vi v1).')
+- 99 · **Quản lý** — Put PMP §1.1 and Tracking Scope side-by-side: every row and total must match 100%.
+- 99 · **Quản lý** — Mở song song PMP §1.1 và Scope: từng dòng và số tổng phải khớp 100%.')
+- 109 · **Quản lý** — When students reuse a previous cohort's .docx or .xlsx file as a starting shell, two embarrassing failures happen constantly: (1) Template contamination — forgetting a header, footer, screenshot, or hidden Excel sheet containing the old team's apartment/clinic project name, triggering immediate academic-integrity scrutiny; and (2) Metadata & PII leakage — Word and Excel silently retain original Author, Last Modified By, tracked-change history, and personal phone/email strings inside XML properties.
+- 118 · **Quản lý** — In Report 2 §1.2 Project Objectives, add product metrics: 0 oversold orders under 50 concurrent checkouts and 100% webhook idempotency.
+- 118 · **Quản lý** — Ở Report 2 §1.2 Mục tiêu dự án, thêm chỉ số sản phẩm: 0 đơn bán lố tồn kho dưới 50 thanh toán đồng thời và 100% webhook idempotent.')
+- 124 · **Môn** — t('Under hat C1 (Purple), prepare the blank clean shell of Report 2 Project Tracking (6 sheets: Scope, WBS, Q&A, TimeLogs, Defects, Issues) as your SWP391 practice drill (official SEP490 submission happens in W11, 15–18/12/2026; check with your lecturer what templates SWP391 requires).
+- 124 · **Môn** — Dưới mũ C1 (Tím), dựng vỏ sạch cho Report 2 Project Tracking (đủ 6 sheet: Scope, WBS, Q&A, TimeLogs, Defects, Issues) dưới dạng bản tập dượt cho SWP391 (bản nộp thật SEP490 làm ở W11, 15–18/12/2026; kiểm lại với GV xem SWP391 yêu cầu mẫu nào).
+- 125 · **Quản lý** — t('Under hat C2 (Sky Blue) + C1 (Purple), draft the v0.9 practice skeleton of Report 1 (with Record of Changes, honest solo 1.3 Team, 3 existing solutions + Fit-Gap, and v1 FE-xx/LI-x — leaving iter3 inheritance notes for W11!) and Report 2 PMP (§1.1 matching Scope 100%, honest 2-column RACI, and real tools in §5.3), then audit both with the 10-point Red-Pen table under hat C5.
+- 125 · **Quản lý** — Dưới mũ C2 (Xanh dương) + C1 (Tím), dựng khung bản tập dượt v0.9 cho Report 1 (đủ Record of Changes, bảng 1.3 Team solo trung thực, 3 giải pháp + Fit-Gap, FE-xx/LI-x của v1 — phần kế thừa iter3 để ghi ở W11!) và Report 2 PMP (§1.1 khớp Scope 100%, RACI 2 cột trung thực, công cụ thật ở §5.3), rồi đội mũ C5 soát theo bảng 10 lỗi Bút đỏ.
+- 132 · **Quản lý** — Work Package', t('Deliverable-level line item in Tracking Scope and PMP §1.1 (e.g., Report 1, SRS v0.9, Code Package Iter 1).
+- 132 · **Quản lý** — Đầu việc ở mức gói bàn giao trong sheet Scope và PMP §1.1 (vd Report 1, SRS v0.9, Gói code Iter 1).')
+- 137 · **Quản lý** — Always build Report 2 Project Tracking (Excel) BEFORE Report 2 PMP (Word) so §1.1 Effort/Deadlines and §1.2 Actual metrics stay 100% synchronized.
+- 137 · **Quản lý** — Luôn dựng Report 2 Project Tracking (Excel) TRƯỚC Report 2 PMP (Word) để §1.1 Effort/Deadline và §1.2 số Actual khớp 100%.')
+
+### du-an-mot-minh-5-vai/s02/b7-lab.mjs
+
+- 4 · **Quản lý** — * kiểm chứng chéo dưới mũ C2 (BA) và C5 (QA) theo 5 nhiệm vụ có thứ tự, kèm gợi ý từng bậc, Rubric 10 điểm và bảng tự chấm.
+- 13 · **Cũ** — In this hands-on PM kickoff lab (2–3 sessions, roughly 4–6 hours total), you put on hat C1 (Purple) inside CT Work (LF #2) to assemble your real, synchronized kickoff baseline: a signed 1-page Charter + MoSCoW (≤ 60% Must hours) + MaxLOC sanity check, an audited WBS & 5-task Iteration-1 backlog, a Critical-Path schedule with an honest 10-week Capacity Check & Feature Freeze dates, a live 11-item RAID register + Communication Plan, and clean, formula-repaired Report 1 & Report 2 practice shells checked by hat C5 (Red).
+- 14 · **Cũ** — Trong bài lab khởi động thực hành (2–3 buổi, tổng khoảng 4–6 giờ) này, bạn đội mũ C1 (Tím) ngay trên CT Work (LF #2) để lắp trọn đường cơ sở khởi động đồng bộ thật: bản Charter 1 trang + MoSCoW (Must ≤ 60% giờ) + soát MaxLOC, cây WBS & backlog 5 việc Iteration 1 đã kiểm toán, lịch Đường găng kèm Phép thử tải 10 tuần & mốc Feature Freeze, sổ RAID sống 11 mục + Kế hoạch Truyền thông, và bộ vỏ tập dượt Report 1 & Report 2 sạch lỗi công thức, được soát chéo dưới mũ C5 (Đỏ).')}
+- 29 · **Quản lý** — Task 1 · C1 -&gt; C2] 02-Project-Charter-and-Scope (MoSCoW &lt;=60% Must hours, LI-x, Exclusions, Q&A #1-3)
+- 32 · **Cũ** — Task 2 · C1 -&gt; C2] Audit WBS & CT Work backlog (Iter-1 Reqs, Single-Name, Tracking Level vs LOC S/M/C)
+- 35 · **Quản lý** — Task 3 · C1] Timeline Gates (G0..M3) + Critical Path + 10-Week Capacity Check (&lt;=85% load)
+- 49 · **Quản lý** — ${t('Task 1 — Lock your Charter, 60% MoSCoW Cap & Week-1 Q&A Items (~45 min)
+- 49 · **Quản lý** — Nhiệm vụ 1 — Khoá Project Charter, Trần MoSCoW 60% & Mục Q&A Tuần 1 (~45 phút)
+- 52 · **Môn** — Bài 2.1'))}${t(': lock Project Code LabFlow, write a sharp 1-sentence Problem-Outcome statement, classify v1 features so Must ≤ 60% of estimated effort hours (show the hour formula, moving secondary screens like S27, S29, S33, S47 to Should/Could), keep LI-1..3 Limitations (single campus, responsive web SPA, MailTrap sandbox) cleanly separated from Exclusions (online payment/billing, cross-campus federation, native iOS/Android apps, v2 IoT/AI, Kubernetes, custom ML training), and declare the v1 (SWP391) vs v2 (SEP490) phase fence.
+- 52 · **Môn** — : khoá mã dự án LabFlow, viết 1 câu Vấn đề–Kết quả sắc gọn, phân tầng tính năng v1 giữ Must ≤ 60% tổng giờ ước lượng (có dòng tính công thức, đưa các màn phụ như S27, S29, S33, S47 xuống Should/Could), giữ Giới hạn LI-1..3 (một cơ sở, web responsive, MailTrap sandbox) tách sạch khỏi Loại trừ (thanh toán, đa cơ sở liên thông, app gốc iOS/Android, IoT/AI v2, Kubernetes, tự train ML), và kẻ rõ vạch v1 (SWP391) vs v2 (SEP490).')}
+- 53 · **Cũ** — ${t('Switch briefly to Sky Blue (C2) to verify every FE-xx maps to at least one real Pain Point (PP-xx), then create (if missing) or verify 3 Open Q&A questions in LF #2 School › Q&A (#1 PostgreSQL approval — check existing Q&A 1; #2 MaxLOC table & #3 BR-01..14 numbers — create new if missing).
+- 53 · **Cũ** — Chuyển nhanh sang Xanh dương (C2) soát từng FE-xx đều nối về ít nhất một Pain Point (PP-xx) thật, rồi tạo mới (nếu chưa có) hoặc kiểm tra đủ 3 câu hỏi Q&A đang Open ở School › Q&A của LF #2 (#1 Duyệt PostgreSQL — kiểm mục Q&A 1 sẵn có; #2 Bảng MaxLOC & #3 Số BR-01..14 — tạo mới nếu chưa có).
+- 56 · **Cũ** — SWP391 LOC Sizing (~45–60 min)
+- 56 · **Cũ** — Nhiệm vụ 2 — Kiểm toán WBS, Luật Một Tên Duy Nhất & Phân biệt Level Tracking vs LOC SWP391 (~45–60 phút)
+- 58 · **Cũ** — Confirm: (a) every Req has ONE clear LOC owner hat (C1–C5), (b) Non-UI jobs (N1–N4, N6) and Report 1–2 tasks are explicitly tracked (100% Rule, keeping Docs in Governance Epic / Excel Scope and UI/Non-UI/Function in Excel WBS), and (c) every card follows the 5-label taxonomy (Req, Task, Q&A, Defect, Leakage).
+- 58 · **Quản lý** — Lọc các thẻ Iteration 1 (S01–S19) cộng các thẻ Quản trị/Hồ sơ.
+- 58 · **Cũ** — Xác nhận: (a) mỗi Req có đúng MỘT mũ chủ LOC (C1–C5), (b) job Non-UI (N1–N4, N6) và thẻ viết Report 1–2 đều nằm trên bảng (Quy tắc 100%, giữ Hồ sơ ở Epic Quản trị / sheet Scope còn Screen/Non-UI/Function ở sheet WBS), và (c) mọi thẻ dùng đúng bộ 5 nhãn (Req, Task, Q&A, Defect, Leakage).')}
+- 59 · **Cũ** — ${t('Under C2, pick 4 functions across different buckets (recommended: S05 Change Password, S14 Lab Detail, S22 Create Reservation Wizard, and N1 No-show Job [Non-UI]) and document in a table at the bottom of 02-Project-Charter-and-Scope: (a) their Field + Transaction count justifying SEP490 Tracking Level* (≤7/≤3 Simple, ≤15/≤7 Medium, &gt;15/&gt;7 Complex), and (b) their SWP391 LOC S/M/C rating from LabFlow's 46-screen table marked "confirm with lecturer".
+- 59 · **Cũ** — Dưới mũ C2, chọn 4 chức năng thuộc các nhóm khác nhau (gợi ý: S05 Đổi mật khẩu, S14 Chi tiết lab, S22 Wizard đặt lịch, và N1 Job No-show [Non-UI]) rồi ghi vào bảng cuối trang 02-Project-Charter-and-Scope hai cột riêng: (a) số Trường + số Giao dịch để chốt Level* của Tracking (≤7/≤3 Simple, ≤15/≤7 Medium, &gt;15/&gt;7 Complex), và (b) mức LOC S/M/C SWP391 lấy theo bảng LabFlow kèm ghi chú "hỏi GV chốt".')}
+- 60 · **Cũ** — ${t('Compute planned Iter-1 LOC per hat at Quality L2 (75%: S=45, M=90, C=180) using the LabFlow table (pending lecturer confirmation) and verify no single hat is severely overloaded compared to the others.
+- 60 · **Cũ** — Tính tổng điểm LOC dự kiến Iteration 1 cho từng mũ ở mức Quality L2 (75%: S=45, M=90, C=180) theo bảng LabFlow (chờ GV chốt) và kiểm không có mũ nào bị lệch tải quá nặng so với các mũ còn lại.')}
+- 65 · **Môn** — Verify all 6 SWP391 gates (G0, SWP-M1, G1, SWP-M2, SWP-M3, SWP-Final) align with your actual semester calendar (planned start/end in Stages › Edit stage; late gates show as red diamonds on the Timeline).
+- 65 · **Môn** — Mark explicit Feature Freeze dates 48–72h before M1/M2 and Day 1 of Week 10 for M3.
+- 65 · **Môn** — Kiểm cả 6 cổng SWP391 (G0, SWP-M1, G1, SWP-M2, SWP-M3, SWP-Final) khớp đúng lịch học kỳ thật của bạn (ngày bắt đầu/kết thúc dự kiến ở Stages › Edit stage; gate trễ hiện hình thoi đỏ trên Timeline).
+- 65 · **Môn** — Đánh dấu rõ mốc Feature Freeze trước 48–72 giờ ở M1/M2 và đầu Tuần 10 cho M3.')}
+- 67 · **Quản lý** — ${t('Complete a 10-row Weekly Capacity Check (W1–W10) in 02-Project-Charter-and-Scope: Raw Hours → × 0.75 Focus Hours → Planned Load → Buffer % (must be ≥ 15% every week, with real exam/holiday weeks subtracted!).
+- 67 · **Quản lý** — Điền bảng Phép thử tải 10 tuần (T1–T10) trong 02-Project-Charter-and-Scope: Giờ thô → × 0,75 Giờ tập trung → Tải kế hoạch → % Dự phòng (bắt buộc ≥ 15% mỗi tuần, đã trừ tuần thi/nghỉ thật!).')}
+- 72 · **Cũ** — ${t('Open CT Work raid and populate at least 11 live items: ≥ 6 Risks (including Scope Creep, Solo Burnout, Permission Leakage OWASP A01, Academic Integrity, OJT Overlap from W14, Slow Spring Spike), ≥ 3 Assumptions (PostgreSQL, MaxLOC, BR numbers), and ≥ 2 Dependencies (Lecturer Q&A, MailTrap).
+- 72 · **Cũ** — Mở trang raid trên CT Work và điền ít nhất 11 mục sống: ≥ 6 Rủi ro (gồm Phình phạm vi, Kiệt sức solo, Lộ quyền OWASP A01, Liêm chính học thuật, Trùng lịch OJT từ T14, Học Spring chậm), ≥ 3 Giả định (PostgreSQL, MaxLOC, số BR), và ≥ 2 Phụ thuộc (Q&A thầy, MailTrap).
+- 77 · **Môn** — ${t('Scope note: This Task is your SWP391 Week-1 practice drill (check with your lecturer whether SWP391 requires Report 1/PMP; official SEP490 submission happens in W11, 15–18/12/2026).
+- 77 · **Môn** — Fill Scope with your real 10-week SWP391 3-iteration dates (05/10→13/12/2026) and do NOT add W11 iter3 inheritance notes yet.
+- 77 · **Môn** — Lưu ý mốc nộp: Nhiệm vụ này là bản tập dượt v0.9 cho SWP391 (kiểm lại với GV xem lớp SWP391 có đòi Report 1/2 không; bản nộp thật SEP490 làm ở W11, 15–18/12/2026).
+- 77 · **Môn** — Sheet Scope ghi theo ngày thật của 3 iteration trong 10 tuần SWP391 (05/10→13/12/2026) và chưa ghi phần kế thừa tag iter3 (phần đó làm ở W11).')}
+- 80 · **Quản lý** — Dựng khung bản tập dượt sạch v0.9 cho Report 1 (Record of Changes, Definition & Acronyms, 1.3 Team solo trung thực, khung 3 đối thủ + Fit-Gap, FE-xx & LI-x của v1) và Report 2 PMP (§1.1 khớp 100% sheet Scope, ≥ 8 chỉ số đo được ở §1.2, ≥ 6 rủi ro từ RAID ở §1.3, RACI 2 cột trung thực ở §3, Ma trận truyền thông ở §4, công cụ thật ở §5.3).')}
+- 81 · **Quản lý** — Fix at least 2 real inconsistencies/leftovers you find, then record your score in the Rubric below inside 02-Project-Charter-and-Scope.
+- 81 · **Quản lý** — Sửa sạch ít nhất 2 chỗ lệch hoặc sót bạn bắt được, rồi ghi điểm tự chấm theo Rubric bên dưới vào cuối trang 02-Project-Charter-and-Scope.')}
+- 88 · **Quản lý** — W1 | 05/10-11/10 | Setup + normal class| 24h | 18.0h | 14.5h | 19.4% OK
+- 89 · **Quản lý** — W2 | 12/10-18/10 | G0 Spike GiST | 24h | 18.0h | 15.0h | 16.7% OK
+- 90 · **Quản lý** — W6 | 09/11-15/11 | 2 Midterm exams! | 14h | 10.5h | 8.5h | 19.0% OK (cut P2!)`)}
+- 92 · **Quản lý** — Kiểm ô SUMIF Iteration 1 ở WBS == dòng 4.1.2 Code Package ở Scope.')}`)}
+- 94 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 94 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 98 · **Quản lý** — Charter, MoSCoW & Rào Loại trừ'), '2', t('8-row Charter + MoSCoW hour table complete in CT Work docs; Must ≤ 60% of estimated hours; Limitations (LI-x) separated from Exclusions without overlap; 3 Week-1 Q&A items fill all 4 template fields (Question / Option A / Option B / Due Date).
+- 98 · **Quản lý** — Đủ 8 dòng Charter + bảng giờ ước MoSCoW trong docs CT Work; Must ≤ 60% tổng giờ ước; tách sạch LI-x với Loại trừ không trùng lặp; đủ 3 mục Q&A Tuần 1 điền đủ 4 mục (Câu hỏi / Phương án A / Phương án B / Hạn).'), '___ / 2
+- 99 · **Quản lý** — WBS 100% Rule & Sizing Parity
+- 99 · **Cũ** — WBS Quy tắc 100% & Khớp cỡ Tracking/LOC'), '2', t('Iter-1 Reqs + Non-UI jobs + Docs tracked on CT Work; Single-Name parity with Excel WBS (Screen/Non-UI/Function only; Docs in Scope); 4 functions show Field + Tx counts for Tracking Level* separated from lecturer-confirmed SWP391 LOC S/M/C.
+- 99 · **Cũ** — Đủ Req Iter 1 + job Non-UI + Hồ sơ trên CT Work; tên khớp 1-1 với Excel WBS (chỉ Screen/Non-UI/Function; Hồ sơ nằm ở Scope); 4 chức năng có số đếm Trường + Giao dịch cho Level* Tracking, tách bạch mức LOC SWP391 chờ GV chốt.'), '___ / 2
+- 100 · **Môn** — Đường găng, Gate & Phép thử tải'), '2', t('All 6 SWP391 gates dated on CT Work timeline with Feature Freeze; Critical Path tagged Highest; 10-week Capacity Check shows ≥ 15% buffer every week.
+- 100 · **Môn** — Đủ 6 gate SWP391 có ngày trên timeline kèm Feature Freeze; Đường găng gắn Highest; Phép thử tải 10 tuần giữ đệm ≥ 15% mọi tuần.'), '___ / 2
+- 102 · **Môn** — Bản tập dượt Report 1–2 sạch & C5 Soát chéo'), '2', t('Tracking Excel Traps 1 & 2 fixed (0 #REF!, numeric Actual Effort, real 3-iter SWP391 dates in Scope); PMP §1.1 matches Scope 100%; honest solo Team/RACI; C5 passed applicable Red-Pen checks + Document Inspector.
+- 102 · **Môn** — Sửa sạch Bẫy 1 & 2 ở Tracking Excel (0 #REF!, Actual Effort nhập số, Scope dùng ngày thật 3 iter SWP391); PMP §1.1 khớp Scope 100%; Team/RACI solo trung thực; C5 qua đủ điểm Bút đỏ + Document Inspector.'), '___ / 2
+- 116 · **Quản lý** — t('Finish all 5 Lab Tasks in CT Work (LF #2) and your local docs/ folder, complete the 10-Point Self-Assessment Rubric (target ≥ 8/10), and paste the completed score table into 02-Project-Charter-and-Scope.
+- 116 · **Quản lý** — Hoàn tất trọn 5 Nhiệm vụ Lab trên CT Work (LF #2) và thư mục docs/ của bạn, chấm xong Bảng Rubric 10 điểm (mục tiêu ≥ 8/10) và dán bảng điểm đã điền vào cuối trang 02-Project-Charter-and-Scope.
+- 126 · **Quản lý** — Do not start coding Iteration 1 until your 5-part Kickoff Baseline (Charter, WBS, Capacity/Gates, RAID/Comms, and clean Report 1–2 shells) is locked on CT Work.
+- 126 · **Quản lý** — Đừng lao vào code Iteration 1 khi chưa khoá xong 5 mảnh ghép Khởi động (Charter, WBS, Thử tải/Gate, RAID/Truyền thông và vỏ sạch Report 1–2) trên CT Work.')
+- 127 · **Quản lý** — Always repair Tracking Excel BEFORE populating PMP Word so Effort, Deadlines, and WBS counts stay 100% synchronized.
+- 127 · **Quản lý** — Luôn sửa sạch Excel Tracking TRƯỚC khi điền PMP Word để Effort, Deadline và số lượng WBS khớp 100%.')
+- 139 · **Cũ** — description: 'Bài lab thực hành Chương 2 trên CT Work LF #2 (2–3 buổi, 4–6 giờ): đóng gói trọn đường cơ sở khởi động dưới mũ PM C1 (Charter + MoSCoW ≤ 60% giờ + Q&A, kiểm toán WBS & phân biệt Level Tracking vs LOC SWP391, Lịch Đường găng + Phép thử tải 10 tuần, sổ RAID ≥ 11 mục đủ Status/Hạn + Kế hoạch Truyền thông, sửa bẫy Excel Tracking & dựng bản tập dượt Report 1–2 v0.9) kèm C5 soát Bút đỏ, gợi ý từng bậc và Rubric 10 điểm.
+
+### du-an-mot-minh-5-vai/s02-khoi-dong-ke-hoach.mjs
+
+- 24 · **Quản lý** — Locking a 1-page Charter + ≤ 60% Must-have hour cap + explicit Exclusions prevents scope collapse.
+- 24 · **Quản lý** — Khoá Charter 1 trang + trần ≤ 60% giờ Must-have + mục Loại trừ rõ ràng giúp chặn vỡ phạm vi.
+- 27 · **Cũ** — A Medium screen is worth 120 LOC.
+- 27 · **Quản lý** — Compare four screens at L1 (50%) with three at L2 (75%).
+- 27 · **Cũ** — Một màn Medium có giá trị 120 LOC.
+- 27 · **Quản lý** — So sánh bốn màn L1 (50%) với ba màn L2 (75%).
+- 27 · **Cũ** — Kế hoạch nào đạt nhiều LOC hơn và được bao nhiêu?
+- 29 · **Cũ** — Four L1 screens earn 480 LOC
+- 29 · **Cũ** — Bốn màn L1 đạt 480 LOC
+- 30 · **Cũ** — Three L2 screens earn 270 LOC
+- 30 · **Cũ** — Ba màn L2 đạt 270 LOC
+- 31 · **Cũ** — Three L2 screens earn 180 LOC
+- 31 · **Cũ** — Ba màn L2 đạt 180 LOC
+- 32 · **Cũ** — Four L1 screens earn 360 LOC
+- 32 · **Cũ** — Bốn màn L1 đạt 360 LOC
+- 35 · **Cũ** — Smaller, deeper scope at Quality L2 (75%: 1 happy + ≥ 3 unhappy cases) yields MORE LOC points and far fewer Leakages (bugs found by the lecturer after submission that deduct points and must be fixed first) than bloated L1 screens.
+- 35 · **Cũ** — Phạm vi gọn hơn nhưng đạt sâu Quality L2 (75%: 1 happy + ≥ 3 unhappy case) mang lại NHIỀU điểm LOC hơn và ít Leakage hơn hẳn (lỗi GV tìm ra sau khi nộp, bị trừ điểm và phải sửa trước) so với ôm nhiều màn L1 làm dở.
+- 38 · **Môn** — Which WBS structure obeys BOTH the PMI 100% Rule AND SWP391 Vertical-Slice grading?
+- 38 · **Môn** — Cấu trúc WBS nào tuân thủ ĐỒNG THỜI cả Quy tắc 100% của PMI lẫn luật chấm Miền dọc của SWP391?
+- 42 · **Cũ** — Group each screen by layer and assign separate LOC owners to its frontend and backend
+- 42 · **Cũ** — Chia mỗi màn theo tầng và giao LOC riêng cho frontend và backend
+- 46 · **Cũ** — A deliverable-oriented WBS covers 100% of in-scope work (screens, Non-UI jobs N1–N6, docs, CI, tests) and assigns each Req vertically to one LOC owner under the Single-Name Rule, with independent cross-hat review.
+- 46 · **Cũ** — WBS hướng sản phẩm bàn giao phủ đủ 100% việc trong phạm vi (màn hình, job Non-UI N1–N6, hồ sơ, CI, test) và giao dọc từng Req cho một chủ LOC theo Luật Một Tên Duy Nhất, kèm review chéo độc lập.
+- 53 · **Cũ** — It increases the LOC score for every ticket
+- 53 · **Cũ** — Nó tăng điểm LOC cho mỗi ticket
+- 60 · **Quản lý** — You estimate 24 raw study hours in Week 4 (with a 0.75 focus factor) and want a healthy 15–20% schedule buffer.
+- 60 · **Quản lý** — Bạn có 24 giờ học thô ở Tuần 4 (hệ số tập trung 0,75) và muốn giữ bộ đệm 15–20% lành mạnh.
+- 68 · **Quản lý** — 24 raw hours × 0.75 = 18 real focus hours; loading at 80–85% (~14.5–15h) leaves a real 15–20% buffer against Planning Fallacy and unexpected debugging while keeping Sunday as a light review (≤ 1h) and rest day.
+- 68 · **Quản lý** — 24 giờ thô × 0,75 = 18 giờ tập trung thật; xếp tải 80–85% (~14,5–15 giờ) chừa ra đúng 15–20% bộ đệm chống Ngụy biện Lập kế hoạch và lỗi phát sinh mà vẫn giữ Chủ nhật là ngày review nhẹ (≤ 1 giờ) và nghỉ ngơi phần còn lại.
+- 79 · **Môn** — Kéo rủi ro kỹ thuật lên Cổng G0 tránh cảnh đập đi xây lại kiểu Nhà hát Sydney, và nắm rõ Đường găng giúp bạn biết cú trễ nào thật sự đe doạ mốc nộp.
+- 82 · **Quản lý** — Trong sổ RAID, giảng viên CHƯA xác nhận có cho dùng PostgreSQL thay MySQL hay không, còn trong góp ý Tuần 11 thầy ghi "Thiếu Email Service trong sơ đồ UC Student." Bạn phân loại hai mục này thế nào?
+- 86 · **Quản lý** — Both are Risks that you can ignore until Week 10
+- 86 · **Quản lý** — Cả hai đều là Rủi ro có thể mặc kệ tới Tuần 10
+- 93 · **Quản lý** — Vào thứ Tư Tuần 5, bạn nhận ra một bug nặng + lịch thi giữa kỳ sẽ làm Đường găng Iteration 2 trễ 2 ngày.
+- 128 · **Cũ** — description: 'Trọn bộ kỹ năng khởi động & lập kế hoạch dự án dưới mũ PM (C1): Project Charter & khoá phạm vi (MoSCoW trần 60% giờ, MaxLOC/Quality L2, Limitations vs Exclusions, OWASP API9 Shadow API), dựng WBS theo Quy tắc 100% & ánh xạ 46 Req × 5 việc lên CT Work, ước lượng & lập lịch 3 iteration (PERT, Phép thử tải, Đường găng, Gate G0/M1–M3, Bộ đệm & Feature Freeze), quản lý rủi ro RAID sống từ Ngày 1, kế hoạch truyền thông & quản trị (GV = Khách hàng/Nhà tài trợ), viết chuẩn Report 1 & Report 2 (PMP + Tracking 6 sheet kèm sửa 3 bẫy mẫu & 10 lỗi bút đỏ), Lab khởi động trên CT Work LF #2 và Kiểm tra 10 câu.
+- 142 · **Cũ** — description: 'Mười câu hỏi tình huống bao trọn Chương 2: bài học FBI Virtual Case File 2005, phép toán MaxLOC & Quality L2 + Leakage, WBS Quy tắc 100% & ISO 27001 A.8.32 truy vết thay đổi, Phép thử tải & Đường găng + Gate G0, phân loại RAID (TSB Bank 2018), Thang leo thang truyền thông, thứ tự dựng Tracking → PMP + sửa bẫy Excel và soát Bút đỏ C5.
+
+### du-an-mot-minh-5-vai/s03/b1-nhip-ngay.mjs
+
+- 19 · **Quản lý** — In a landmark global study across eight hospitals published in the New England Journal of Medicine (Haynes et al., 2009 — later popularized in Atul Gawande's The Checklist Manifesto, 2009), introducing a simple two-minute WHO Surgical Safety Checklist reduced inpatient surgical deaths by 47% (from 1.5% to 0.8%) and major complications by 36%.
+- 20 · **Quản lý** — Trong một nghiên cứu quy mô lớn tại tám bệnh viện đăng trên tạp chí y khoa New England Journal of Medicine (Haynes cùng cộng sự, 2009 — sau đó được Atul Gawande kể lại trong cuốn The Checklist Manifesto, 2009), việc áp dụng Bảng kiểm An toàn Phẫu thuật của WHO chỉ mất hai phút đã giúp giảm tỷ lệ tử vong sau mổ tới 47% (từ 1,5% xuống 0,8%) và giảm biến chứng nặng 36%.
+- 43 · **Cũ** — mu('C5', en)} ${t('test and close yesterday's PR in 20 minutes?), then 2_Doing (In Progress) (push an 80% screen over the finish line to Quality L2), and ONLY pull from 1_To Do if your WIP count drops below the limit.
+- 43 · **Cũ** — Finishing 1 card creates real LOC and zero context-switching waste; starting 3 cards creates zero LOC.
+- 43 · **Cũ** — có thể test và đóng PR hôm qua trong 20 phút không?), rồi tới 2_Doing (In Progress) (đẩy màn 80% cán đích Quality L2), và CHỈ kéo từ 1_To Do khi số WIP tụt xuống dưới trần.
+- 43 · **Cũ** — Làm xong 1 thẻ tạo ra điểm LOC thật và không lãng phí chuyển ngữ cảnh; mở 3 thẻ dở dang tạo ra đúng 0 điểm LOC.')}`)}
+- 66 · **Cũ** — Done', t('ONLY hat C5 (or C1 Maintainer after CI green) closes the card once DoD and Quality L2 pass.
+- 66 · **Cũ** — CHỈ mũ C5 (hoặc C1 Maintainer sau khi CI xanh) mới đóng thẻ khi DoD và Quality L2 đạt.
+- 71 · **Quản lý** — Những dòng 8.0h đều tăm tắp mỗi ngày tố cáo ngay kiểu "tối Chủ nhật mới điền cho đủ"; còn các dòng thật 2.5h, 3.5h, 1.5h khớp từng commit là bằng chứng đanh thép nhất rằng bạn tự làm 100%!')}
+- 76 · **Môn** — Chạm mốc 2 giờ kẹt (Hết timebox): DỪNG đâm đầu sửa mù!
+- 81 · **Cũ** — Note on vertical slicing: in SWP391, each screen has ONE full-stack vertical owner (e.g., S22 belongs to C1, S24 to C3, S14 to C2 — never split one screen's LOC across backend/frontend teammates); when working solo, C3 (BE) and C4 (FE) are simply two focus modes of the same screen owner:
+- 81 · **Cũ** — Lưu ý về chia miền dọc: trong SWP391, mỗi màn hình có ĐÚNG MỘT chủ full-stack (vd S22 của C1, S24 của C3, S14 của C2 — không tách BE/FE giữa hai người để chia LOC); khi làm solo, C3 (BE) và C4 (FE) chỉ là hai chế độ mũ của cùng một chủ màn hình:')}
+- 96 · **Quản lý** — Two real-world risks hide inside everyday worklogs and blocker comments: (1) Secret leakage while asking for help — when a developer hits a 2-hour blocker and pastes a full stack trace, Spring Boot startup log, or docker-compose.yml snippet into a CT Work blocker comment or chat, database passwords, JWT signing keys, and MailTrap tokens often slip straight into permanent ticket history (see
+- 105 · **Môn** — Ăn sạch bộ đệm sprint và ép cắt tính năng hoảng loạn sát mốc nộp.
+- 106 · **Cũ** — Skips C5 unhappy-case testing → Leakage at lecturer review → drops Quality from L2 to L1.
+- 106 · **Cũ** — Bỏ qua bước C5 test ca lỗi → dính Leakage lúc thầy chấm → tụt Quality từ L2 xuống L1.
+- 137 · **Cũ** — Always walk the board right-to-left and cap personal WIP at ≤ 2 cards so screens actually reach Quality L2 and Done.
+- 137 · **Cũ** — Luôn đi bảng từ phải sang trái và giữ trần WIP cá nhân ≤ 2 thẻ để màn hình thật sự cán đích Quality L2 và Done.')
+
+### du-an-mot-minh-5-vai/s03/b2-nhip-tuan-weekly-report.mjs
+
+- 14 · **Môn** — Know the two official reporting formats clearly so you never mix them up: during SWP391 (Weeks 1–10) you submit PT26 (Project Tracking with sheets Use Cases + Product), Template6 (Weekly Report — confirm the exact column format with your lecturer), and Template5 (AI Usage); starting in SEP490 (Weeks 11–20) you step up to the full enterprise 6-sheet Project Tracking.xlsx and a single multi-sheet 5-block Weekly Report.xlsx (Blocks I–V).
+- 15 · **Môn** — Hãy phân biệt rõ hai bộ mẫu để không gắn nhầm: ở SWP391 (Tuần 1–10) bạn nộp PT26 (Project Tracking gồm sheet Use Cases + Product), Template6 (Weekly Report — hỏi giảng viên khung cột cụ thể của lớp) và Template5 (AI Usage); còn từ SEP490 (Tuần 11–20) trở đi bạn nâng lên trọn bộ Project Tracking.xlsx 6 sheet và một file Weekly Report.xlsx nhiều sheet gồm 5 khối I–V.
+- 23 · **Môn** — For the detailed column definitions of SWP391's Template5/Template6 and Project Tracking workbook, cross-reference
+- 23 · **Môn** — Để xem chi tiết từng cột của bộ mẫu SWP391 (Template5/6 và Tracking), xem thêm
+- 32 · **Môn** — - SWP391 (W1-10) : update PT26 (Use Cases + Product, export: School › Tracking)
+- 33 · **Quản lý** — - SEP490 (W11+) : update all 6 sheets (TimeLogs, Scope, WBS, Q&A, Defects, Issues)
+- 38 · **Môn** — - SWP391 (W1-10) : fill Template6 (ask lecturer for exact column format) + Template5 AI Usage
+- 39 · **Quản lý** — - SEP490 (W11+) : add 1 new sheet "Week N" with 5 mandatory blocks (I..V)
+- 52 · **Môn** — PT26 (sheets Use Cases + Product — exported from CT Work School › Tracking, variant SWP391)
+- 52 · **Môn** — PT26 (sheet Use Cases + Product — xuất từ CT Work School › Tracking, chọn biến thể SWP391)
+- 52 · **Môn** — Template6 (plus Template5 AI Usage Report every week)
+- 52 · **Môn** — Template6 (kèm Template5 AI Usage Report mỗi tuần)
+- 52 · **Môn** — Ask your lecturer for Template6's exact columns — do NOT assume Template6 uses SEP490's 5 blocks I–V.
+- 52 · **Môn** — Hỏi giảng viên khung cột của Template6 — không tự mặc định Template6 có 5 khối I–V của SEP490.')
+- 53 · **Quản lý** — SEP490 (Tuần 11–20) / Doanh nghiệp
+- 53 · **Quản lý** — Không sửa đè sheet tuần cũ; mọi con số phải khớp 100% với 6 sheet Tracking.')
+- 56 · **Quản lý** — ${t('Below is the exact SEP490 / Enterprise 5-block Weekly Report structure (starting officially in W11 of LabFlow, and also great to rehearse early on a separate practice file).
+- 56 · **Quản lý** — Keep one single Excel workbook (e.g., SEP490__Weekly Report.xlsx) and add one new sheet per week (Week 11…Week 20 — ask your lecturer which week numbering they prefer; never delete or overwrite past sheets!):
+- 56 · **Quản lý** — Dưới đây là khung Weekly Report 5 khối chuẩn SEP490 / Doanh nghiệp (áp dụng chính thức từ Tuần 11 của LabFlow, và rất đáng diễn tập sớm trên bản thực hành riêng).
+- 56 · **Quản lý** — Giữ duy nhất một file Excel (vd SEP490__Weekly Report.xlsx) và thêm mỗi tuần một sheet mới (Week 11…Week 20 — hỏi thầy thích đánh số theo lịch lớp hay lịch LabFlow; tuyệt đối không xoá hay sửa đè sheet tuần cũ!):')}
+- 66 · **Quản lý** — Leave Grade blank or self-assess strictly according to your lecturer's grading scale — never invent your own scale.
+- 66 · **Quản lý** — Để trống hoặc tự đánh giá theo đúng thang điểm thầy hướng dẫn — không tự đặt thang điểm.'), '1 · ·
+- 70 · **Quản lý** — Synchronizing All 6 Sheets of SEP490 Project Tracking Every Week (W11+ / Enterprise)
+- 70 · **Quản lý** — Đồng bộ đủ 6 sheet của Project Tracking SEP490 mỗi tuần (Từ Tuần 11 / Doanh nghiệp)
+- 71 · **Môn** — ${t('In SWP391 (Weeks 1–10), you keep PT26 (Use Cases + Product) in sync with CT Work every Sunday.
+- 71 · **Môn** — From SEP490 (Week 11+) onward, a classic mistake lecturers catch immediately is submitting a shiny Weekly Report while the 6-sheet Project Tracking still looks frozen from W11.
+- 71 · **Môn** — Ở SWP391 (Tuần 1–10), bạn giữ file PT26 (Use Cases + Product) khớp CT Work mỗi Chủ nhật.
+- 71 · **Môn** — Từ SEP490 (Tuần 11+) trở đi, một lỗi kinh điển thầy bắt ngay lập tức là nộp Weekly Report bóng bẩy trong khi file Project Tracking 6 sheet vẫn đứng yên từ Tuần 11.
+- 77 · **Quản lý** — LF-37; a DF-xx title prefix is optional) so test cases and RTM can reference it; mark lecturer-found bugs with the Leakage flag on the card Defect panel and Leakage in Notes.
+- 77 · **Quản lý** — Defects: ghi mọi lỗi tìm ra khi review (Activity = Review) hay test (UT/IT/ST/AT), mở đầu mô tả bằng mã thẻ Bug (vd LF-37; tiền tố DF-xx ở tiêu đề là tuỳ chọn) để test case và RTM trỏ tới được; lỗi thầy phát hiện thì bật cờ Leakage ở khung Defect của thẻ và ghi Leakage ở Notes.')}
+- 91 · **Môn** — Always keep your Weekly Report, Git log, and AI Usage Report (Template5) 100% factual. (2) Data hygiene in shared Excel/LMS files — remember that Weekly Reports and Tracking workbooks are uploaded to shared class folders or emailed externally.
+- 92 · **Môn** — Luôn giữ Weekly Report, Git log và AI Usage Report (Template5) đúng 100% sự thật. (2) Vệ sinh dữ liệu trong file Excel nộp lên LMS — nhớ rằng Weekly Report và Tracking được tải lên thư mục lớp dùng chung hoặc gửi qua email.
+- 100 · **Quản lý** — Zero verifiable output — impossible to know if 10% or 100% is done.
+- 100 · **Quản lý** — Không có đầu ra kiểm chứng được — không biết xong 10% hay 100%.
+- 109 · **Quản lý** — Scannable, evidence-backed, and contradiction-free: completed items tied to exact deliverables/tags, honest open issues with proposed actions, concrete next-week deadlines, and numbers that reconcile 100% with the tracking board and timesheets.
+- 109 · **Quản lý** — Đọc lướt hiểu ngay, có bằng chứng và không mâu thuẫn: việc đã xong gắn đúng sản phẩm/tag, vấn đề mở trung thực kèm hướng xử lý, kế hoạch tuần sau có ngày cụ thể và mọi con số khớp 100% với bảng việc và bảng công.')
+- 119 · **Môn** — t('Under hat C1 (Purple), prepare the right workbook for your current stage: during SWP391 (W1–W10), set up PT26 (Use Cases + Product) + Template6 (confirm exact columns with your lecturer) + Template5 AI Usage; for SEP490 (W11+) — or on a separate practice file right now — prepare SEP490__Weekly Report.xlsx with all 5 blocks I–V ("Matters" typo fixed, Wrap Text on, exact Mon–Sun dates).
+- 119 · **Môn** — Dưới mũ C1 (Tím), chuẩn bị đúng bộ file theo giai đoạn hiện tại: ở SWP391 (W1–W10), lập PT26 (Use Cases + Product) + Template6 (hỏi thầy khung cột cụ thể) + Template5 AI Usage; ở SEP490 (W11+) — hoặc lập bản thực hành riêng ngay từ bây giờ — chuẩn bị SEP490__Weekly Report.xlsx đủ 5 khối I–V (đã sửa chữ "Matters", bật Wrap Text, đúng khoảng ngày T2–CN).
+- 120 · **Môn** — t('Run one full 60-minute Sunday Closing on LF #2: reconcile CT Work → your Tracking workbook (PT26 in SWP391 or 6-sheet Tracking in SEP490) → Weekly Report (testing CT Work's draft if desired), then switch to hat C5 (Red) to verify all 6 red-pen checks above before archiving.
+- 120 · **Môn** — Chạy trọn một vòng Chốt tuần Chủ nhật 60 phút trên LF #2: đối khớp CT Work → file Tracking (PT26 ở SWP391 hoặc 6 sheet ở SEP490) → Weekly Report (thử nháp báo cáo tuần trên CT Work nếu muốn), rồi đổi mũ C5 (Đỏ) soát đủ 6 lỗi bút đỏ ở trên trước khi lưu.
+- 120 · **Quản lý** — Every number in your Weekly Report reconciles 100% with Project Tracking and CT Work.
+- 120 · **Quản lý** — Mọi con số trong Weekly Report khớp 100% với Project Tracking và CT Work.')
+- 127 · **Quản lý** — Leakage vs.
+- 127 · **Quản lý** — Defect', t('Defect = bug caught internally by your own review/testing (healthy); Leakage = bug escaped to lecturer/customer after submission (penalized).
+- 127 · **Cũ** — Defect = lỗi tự phát hiện qua review/test nội bộ (lành mạnh); Leakage = lỗi lọt tới tay thầy/khách sau khi nộp (bị trừ điểm).')
+- 128 · **Môn** — AI Usage Report (Template5)', t('Weekly transparent log recording where AI helped (concepts, review, drafting) while proving you wrote and verified the code yourself.
+- 132 · **Môn** — Keep SWP391 and SEP490 templates distinct: SWP391 uses PT26 (Use Cases + Product) + Template6 (confirm columns with lecturer) + Template5; SEP490 (W11+) uses 6-sheet Tracking + 5-block Weekly Report (I–V).
+- 132 · **Môn** — Tách rõ hai bộ mẫu: SWP391 dùng PT26 (Use Cases + Product) + Template6 (hỏi GV khung cột) + Template5; SEP490 (từ W11) dùng Tracking 6 sheet + Weekly Report 5 khối (I–V).')
+- 146 · **Môn** — description: 'Quy trình Chốt tuần Chủ nhật 60 phút tách rõ hai bản SWP391 (PT26 + Template6) và SEP490 từ W11 (6 sheet Project Tracking + Weekly Report 5 khối I–V); bài học đối soát NASA Mars Climate Orbiter (1999); cách dùng weekly_report_generate có kiểm chứng; điều hành buổi review giảng viên theo Luật Chuyển hoá 2 giờ và 6 lỗi bút đỏ cần chặn.
+
+### du-an-mot-minh-5-vai/s03/b3-bao-cao-rag-dashboard.mjs
+
+- 5 · **Cũ** — * Dẫn link agile-teamwork (agl-1-3-kanban, agl-1-5-lab), huong-dan-ct-work (ctw-08-bao-cao-dong-gop), SWP391 (swp391-4-complexity-loc-grade), không viết trùng.
+- 14 · **Quản lý** — Ask ten student teams how their project is going in Week 6 and nine will answer: "Around 80–90% done!" Then Week 10 arrives and half the screens still crash on empty inputs.
+- 15 · **Quản lý** — Hỏi mười nhóm sinh viên ở Tuần 6 xem đồ án tới đâu rồi, chín nhóm sẽ trả lời: "Chắc xong tầm 80–90% rồi ạ!" Thế rồi tới Tuần 10 nửa số màn hình vẫn sập khi nhập ô trống.
+- 15 · **Quản lý** — Trong kỹ nghệ phần mềm, ảo giác đó nổi tiếng với tên Quy luật 90–90 của Tom Cargill (Bell Labs, được Jon Bentley trích trên tạp chí Communications of the ACM, 1985): "90% code đầu tiên ngốn 90% thời gian phát triển. 10% còn lại ngốn thêm 90% thời gian nữa." PM ở doanh nghiệp không bao giờ báo cáo bằng cảm giác — họ báo cáo bằng số đo khách quan: trạng thái RAG theo ngưỡng rõ (loại bỏ kiểu "báo cáo dưa hấu"), % hoàn thành tính theo cổng của từng Req/màn hình, và ba biểu đồ trên CT Work (Burndown/Burnup, Velocity và Cumulative Flow Diagram — CFD) để đọc số rồi ra quyết định ngay.')}
+- 28 · **Quản lý** — Critical Path on time; sprint buffer ≥ 15%; all gate dates intact.
+- 28 · **Quản lý** — Đường găng đúng hạn; bộ đệm sprint ≥ 15%; mọi mốc gate an toàn.
+- 28 · **Quản lý** — Critical Path slipped 1–2 days OR buffer dropped to 5–14%; recovery plan within sprint possible.
+- 28 · **Quản lý** — Đường găng trễ 1–2 ngày HOẶC bộ đệm tụt còn 5–14%; còn cứu được trong sprint.
+- 29 · **Quản lý** — 0 unapproved scope additions; Must-have screens ≤ 65% capacity.
+- 29 · **Quản lý** — 0 yêu cầu chèn ngang chưa duyệt; nhóm Must-have ≤ 65% công suất.
+- 29 · **Quản lý** — Scope creep &gt; 10% unapproved OR Must-have core screen threatened.
+- 29 · **Quản lý** — Phình phạm vi &gt; 10% chưa duyệt HOẶC màn hình Must-have lõi bị đe doạ.')
+- 30 · **Cũ** — CI green; 0 open P0/P1 defects; 0 unresolved Leakages; screens reaching Quality L2.
+- 30 · **Cũ** — CI xanh; 0 lỗi P0/P1 mở; 0 Leakage tồn đọng; màn hình đạt Quality L2.
+- 30 · **Cũ** — CI broken &gt; 24h, any P0 security/concurrency bug, or screens stuck at L1 near Feature Freeze.
+- 30 · **Cũ** — CI đỏ quá 24 giờ, có lỗi P0 bảo mật/chống trùng, hoặc màn kẹt L1 sát Feature Freeze.')
+- 31 · **Quản lý** — Actual focus hours within ≤ 15% of plan (deficit ≤ 15%); Sunday rest preserved.
+- 31 · **Quản lý** — Giờ tập trung thật hụt ≤ 15% so với kế hoạch; vẫn giữ ngày nghỉ Chủ nhật.
+- 31 · **Quản lý** — Focus hours 15–35% below plan in a single week (exam week / OJT spike) OR WIP &gt; 2 for 3 days.
+- 31 · **Quản lý** — Giờ thật hụt 15–35% trong một tuần (tuần thi / OJT dồn) HOẶC WIP &gt; 2 suốt 3 ngày.
+- 31 · **Quản lý** — Focus hours &gt; 35% below plan in any week, OR &gt; 25% below plan for 2 consecutive weeks, OR burnout signs (skipping sleep/rest).
+- 31 · **Quản lý** — Giờ thật hụt &gt; 35% trong một tuần, HOẶC hụt &gt; 25% hai tuần liên tiếp, HOẶC có dấu hiệu kiệt sức (bỏ ngủ/nghỉ).')
+- 34 · **Quản lý** — Trên CT Work: Dashboard › Add widget › "Project RAG" chấm đúng bốn chiều này (tiến độ · phạm vi · chất lượng · công sức), tô màu tổng theo chiều tệ nhất và hiện % hoàn thành có trọng số ở mục 2.
+- 36 · **Quản lý** — Computing Honest "% Complete" by Req/Screen (Eliminating Fake 85%)
+- 36 · **Quản lý** — Tính "% hoàn thành" trung thực theo từng Req/màn hình (Loại bỏ con số 85% ảo)
+- 37 · **Quản lý** — ${t('Never let anyone write "S22 Create Reservation is 80% done" because they drew a React form without backend validation or concurrency tests.
+- 37 · **Quản lý** — Đừng bao giờ để ai ghi "S22 Tạo đặt lịch xong 80%" chỉ vì mới vẽ xong form React mà chưa có validate backend hay test chống trùng.
+- 37 · **Cũ** — Hãy dùng Trọng số theo Chặng đạt được (Earned-Stage Weights) gắn thẳng vào trạng thái kiểm chứng được trên WBS/CT Work (và đối chiếu luật LOC ở
+- 37 · **Cũ** — swp391-4-complexity-loc-grade', t('SWP391 4.3 — Complexity & LOC Grade
+- 37 · **Cũ** — SWP391 4.3 — Định cỡ & điểm LOC'))}):
+- 39 · **Quản lý** — Planned = 0% (listed in WBS/backlog, no approved spec yet)
+- 40 · **Quản lý** — Analyzed = 20% (UC spec + BRs + wireframe confirmed by lecturer / C2 done)
+- 41 · **Quản lý** — Coded = 50% (BE + FE implemented, unit tests pass, PR opened — still only 50%, NOT 90%!)
+- 42 · **Cũ** — Integrated = 75% (merged to main, CI green, integration tests pass, happy + 3 unhappy cases verified — SWP391 Quality L2 achieved!)
+- 43 · **Quản lý** — Tested (Done) = 100% (C5 System Test passed, Evidence linked, SRS/SDS/RTM updated, card closed)
+- 45 · **Cũ** — Effort (SEP490) or Complexity LOC (S=60, M=120, C=240 in SWP391).
+- 45 · **Quản lý** — Example on LabFlow Iter 1: if 10 Medium screens are Tested (100%), 4 Medium screens are Coded (50%), and 2 Complex screens are Analyzed (20%), your weighted progress is (10×120×1.0 + 4×120×0.5 + 2×240×0.2) / (14×120 + 2×240) = 1536 / 2160 = 71.1% — impossible to fake!
+- 45 · **Quản lý** — Công thức có trọng số (dùng cho mọi dự án): % Hoàn thành = SUM(Trọng_số_Req × %_Chặng) / SUM(Trọng_số_Req), trong đó Trọng_số_Req là Est.
+- 45 · **Cũ** — Effort trên WBS (SEP490) hoặc điểm Complexity LOC (S=60, M=120, C=240 ở SWP391).
+- 45 · **Quản lý** — Ví dụ trên LabFlow Iter 1: nếu 10 màn Medium đã Tested (100%), 4 màn Medium đang Coded (50%) và 2 màn Complex mới Analyzed (20%), tiến độ thực có trọng số là (10×120×1,0 + 4×120×0,5 + 2×240×0,2) / (14×120 + 2×240) = 1536 / 2160 = 71,1% — không thể nói dối được!')}
+- 64 · **Dòng mã** — Total Done output (LOC / points / pds) completed per finished sprint — distinct from input capacity (focus hours).
+- 64 · **Cũ** — Tổng khối lượng thật sự Done (LOC / điểm / pds) sau mỗi sprint hoàn tất — tách biệt với công suất đầu vào (giờ tập trung).
+- 64 · **Cũ** — Steady band across 3 sprints (e.g., 300 → 330 → 360 Done LOC/week at ~14–15 focus h/week).
+- 64 · **Dòng mã** — Ổn định quanh một dải qua 3 sprint (vd 300 → 330 → 360 LOC Done/tuần ở mức công suất ~14–15h/tuần).
+- 66 · **Quản lý** — Leakage Ratio
+- 66 · **Quản lý** — Leakage
+- 66 · **Quản lý** — Nhiều Defect nội bộ được bắt & đóng sớm; 0–1 Leakage tại gate.
+- 66 · **Quản lý** — 0 Defect nội bộ + nhiều Leakage lúc demo: kiểm thử qua loa kiểu "đóng dấu cho xong".
+- 76 · **Quản lý** — RAG tổng & Xu hướng'), '🟢 / 🟡 / 🔴 · ↑ Improving / → Stable / ↓ Declining', t('🟡 AMBER (→ Stable) — Schedule Amber (buffer 9% due to S22 concurrency debugging); Scope/Quality/Effort Green.
+- 76 · **Quản lý** — 🟡 VÀNG (→ Ổn định) — Tiến độ Vàng (đệm còn 9% do gỡ lỗi concurrency S22); Phạm vi/Chất lượng/Công sức Xanh.')
+- 77 · **Cũ** — % Hoàn thành có trọng số'), 'X% of current Iteration · Y / Z Reqs at Quality L2', t('58.3% of Iter 2 (7/14 Reqs at Quality L2; S22 Coded + 50-thread test green, awaiting step-3 wizard UI in FE mode under vertical owner C1).
+- 77 · **Cũ** — 58,3% của Iter 2 (7/14 Req đạt Quality L2; S22 đã Coded + test 50 luồng xanh, chờ giao diện bước 3 wizard ở chế độ FE của chủ màn C1).')
+- 78 · **Cũ** — Tín hiệu biểu đồ dẫn dắt'), 'Burndown gap · CFD bottleneck · 3-sprint Velocity & capacity', t('Burndown 1.5 days above ideal; CFD 3_Done (In Review) band = 3 cards (slight C5 queue); Velocity: 360 Done LOC/wk (3 weeks: 300 → 330 → 360); input capacity 14.5 focus h/wk.
+- 78 · **Cũ** — Burndown nằm trên đường lý tưởng 1,5 ngày; dải 3_Done (In Review) trên CFD có 3 thẻ (hơi dồn ở C5); Velocity: 360 LOC Done/tuần (3 tuần: 300 → 330 → 360); công suất đầu vào 14,5h/tuần.')
+- 79 · **Cũ** — Rủi ro số 1 / Cần chốt'), '1 sentence + decision/date needed from Sponsor', t('Week-6 midterm cuts 6h → propose deferring optional Iter-2 enhancements (S20 advanced filters & S21 interactive weekly calendar grid) to Iter 3 to protect S22/S24 Quality L2 (confirm by Mon 09/11).
+- 79 · **Cũ** — Thi giữa kỳ Tuần 6 giảm 6h → đề xuất dời phần phụ của Iter 2 (lọc nâng cao S20 & lưới lịch tuần S21) sang Iter 3 để bảo vệ Quality L2 cho S22/S24 (xin thầy chốt trước T2 09/11).')
+- 86 · **Quản lý** — mu('C5', en)}${t(', always pair speed metrics (Burndown/Velocity) with hard quality & security counter-metrics (CI pass rate, Leakage count, unauthorized-API test suite).
+- 86 · **Quản lý** — hãy luôn ghép cặp chỉ số tốc độ (Burndown/Velocity) với chỉ số đối trọng về chất lượng & bảo mật (tỷ lệ CI xanh, số Leakage, bộ test gọi API trái quyền).
+- 93 · **Quản lý** — Counting "Coded" as 90% done
+- 93 · **Quản lý** — Tính thẻ mới "Coded" là xong 90%
+- 93 · **Quản lý** — Cap Coded at 50% and reserve 100% strictly for C5-verified Tested/Done.
+- 93 · **Quản lý** — Khoá trần Coded ở 50% và chỉ cho 100% khi C5 đã kiểm chứng Tested/Done.')
+- 95 · **Cũ** — Use Velocity ONLY for capacity forecasting, paired with Quality L2 & Leakage counts.
+- 95 · **Cũ** — CHỈ dùng Velocity để dự báo công suất sprint tới, luôn kẹp kèm Quality L2 và số Leakage.')
+- 106 · **Quản lý** — Thẻ báo cáo điều hành của bạn báo % hoàn thành có trọng số theo luồng người bán/người mua (Danh mục, Giỏ/Thanh toán, Webhook, Giao nhận) và ghép cặp Velocity với chỉ số chất lượng cứng: 0 ca bán âm tồn kho khi 50 người mua cùng món cuối cùng.')
+- 113 · **Quản lý** — Thêm mục Thẻ Báo cáo Trạng thái Tuần vào trang CT Work 02-Communication-and-Governance-Plan (hoặc trang tuần), tự tính % hoàn thành có trọng số hiện tại theo công thức 0/20/50/75/100, và gắn nhãn RAG trung thực căn cứ đúng bảng ngưỡng Mục 1.
+- 113 · **Quản lý** — Thẻ trạng thái ghi rõ phần trăm có trọng số, màu RAG khách quan (khớp chiều tệ nhất) và 1 hành động PM cụ thể.')
+- 125 · **Quản lý** — Avoid the Ninety-Ninety illusion with Earned-Stage Weights (0/20/50/75/100): a coded screen without integration & unhappy-case tests is only 50% done.
+- 125 · **Quản lý** — Tránh ảo giác 90–90 bằng Trọng số theo Chặng (0/20/50/75/100): một màn mới code xong chưa tích hợp & chưa test ca lỗi chỉ mới đạt 50%.')
+- 128 · **Quản lý** — Luôn ghép cặp chỉ số tốc độ với chỉ số đối trọng về chất lượng & bảo mật (CI xanh, Leakage, test RBAC) để chặn Quy luật Goodhart.')
+- 130 · **Cũ** — swp391-4-complexity-loc-grade
+- 130 · **Cũ** — SWP391 4.3 — LOC & Quality')} · ${dm('dm5-2-3-uoc-luong-lich', t('Lesson 2.3 — Estimation & Schedule
+- 139 · **Quản lý** — description: 'Báo cáo trạng thái bằng số liệu thay cảm giác: tránh Quy luật 90–90 (Bell Labs 1985), loại bỏ Báo cáo Dưa hấu và rút bài học giám sát từ GAO-14-694 (7/2014), bảng ngưỡng RAG 4 chiều liền mạch, công thức % hoàn thành có trọng số 0/20/50/75/100 theo Req/màn, đọc Burndown/Velocity/CFD trên CT Work và chặn Quy luật Goodhart (1975 / Strathern 1997).
+
+### du-an-mot-minh-5-vai/s03/b4-xu-ly-tre-escalation.mjs
+
+- 13 · **Cũ** — One day at a time." This lesson gives you the complete enterprise Slip Recovery Protocol: five early-warning triggers, four recovery levers (and the two high-risk traps you must NEVER fall into), how to execute a controlled MoSCoW/LOC scope cut, and how to escalate honestly with options ready.
+- 14 · **Cũ** — Từng ngày một." Bài này trang bị cho bạn Quy trình Cứu trễ chuẩn doanh nghiệp: năm tín hiệu cảnh báo sớm, bốn đòn bẩy phục hồi (và hai bẫy nguy hiểm TUYỆT ĐỐI phải tránh), cách cắt phạm vi MoSCoW/LOC có kiểm soát, và cách leo thang báo cáo trung thực kèm sẵn phương án.')}
+- 22 · **Môn** — ${t('Never wait until the night before SWP-M1/M2/M3 to realize you are behind.
+- 22 · **Môn** — Đừng bao giờ đợi tới đêm trước ngày chấm SWP-M1/M2/M3 mới giật mình thấy không kịp.
+- 25 · **Quản lý** — ${t('Weekly focus-hour deficit ≥ 20% (crossing into Lesson 3.3's 15–35% Amber band): by Wednesday night you logged only 6h instead of your planned 8h (25% short) due to midterms, illness, or OJT tasks.
+- 25 · **Quản lý** — Hụt giờ tập trung tuần ≥ 20% (đi vào vùng Vàng 15–35% của Bài 3.3): tới tối thứ Tư bạn mới ghi được 6h thay vì 8h kế hoạch (hụt 25%) do lịch thi, ốm hoặc việc OJT dồn.')}
+- 26 · **Quản lý** — ${t('Buffer burned below 15% (matching Lesson 3.3 Schedule Amber 5–14%): your planned 15–20% contingency buffer from
+- 26 · **Quản lý** — Bộ đệm bị đốt xuống dưới 15% (khớp ngưỡng Tiến độ Vàng 5–14% ở Bài 3.3): quỹ đệm 15–20% dự phòng từ
+- 26 · **Quản lý** — Bài 2.3'))}${t(' has dropped below 15% with &gt; 40% of the sprint still ahead.
+- 26 · **Quản lý** — đã tụt dưới 15% trong khi vẫn còn hơn 40% chặng sprint phía trước.')}
+- 42 · **Cũ** — Lever 1: DE-SCOPE Could-have -&gt; Should-have (MoSCoW bottom-up, NEVER cut Quality L2!)
+- 44 · **Quản lý** — Lever 3: RE-SEQUENCE (pause non-critical cards, swarm 100% on Critical Path + C5 Review)
+- 53 · **Cũ** — In Iter 2, defer optional sub-features (e.g., advanced filters on S20, interactive weekly calendar grid on S21) or non-core Iter-2 screen S12 (M, 120 LOC) to Iter 3 so Must-have S22 & S24 reach Quality L2. (In Iter 3, defer Could-have S47 or S27 to vNext.)
+- 53 · **Cũ** — Ở Iter 2, dời phần phụ của màn (vd lọc nâng cao S20, lưới lịch tuần S21) hoặc màn phụ Iter 2 S12 (M, 120 LOC) sang Iter 3 để Must-have S22 & S24 đạt chuẩn Quality L2. (Ở Iter 3, dời Could-have S47 hoặc S27 sang vNext.)
+- 53 · **Quản lý** — First move whenever focus hours drop 15–35%.
+- 53 · **Quản lý** — Nước đi đầu tiên mỗi khi hụt 15–35% quỹ giờ.')
+- 54 · **Quản lý** — Keep S21 with a clean daily slot-list view instead of a complex interactive weekly calendar grid (or keep S42 as table + CSV instead of multi-chart PDF in Iter 3); in SEP490 keep core booking 100% live while AI switches to read-only fallback.
+- 54 · **Quản lý** — Giữ S21 ở dạng bảng danh sách khung giờ theo ngày sạch gọn thay vì lưới lịch tuần tương tác phức tạp (hoặc giữ S42 xuất bảng + CSV thay vì PDF nhiều biểu đồ ở Iter 3); ở SEP490 giữ lõi đặt lab 100% sống còn AI lùi về chế độ đọc dự phòng.
+- 57 · **Cũ** — Dropping unhappy cases cuts SWP391 LOC by one-third (L2 75% → L1 50%) AND causes Leakages that get penalized and must be fixed first next iteration!
+- 57 · **Cũ** — Bỏ unhappy case làm mất ngay một phần ba điểm LOC SWP391 (L2 75% → L1 50%) VÀ sinh Leakage bị trừ điểm lại còn phải sửa đầu tiên ở iteration sau!
+- 57 · **Cũ** — Quality L2 is non-negotiable.
+- 57 · **Cũ** — Quality L2 là vạch đỏ bất khả xâm phạm.')
+- 63 · **Cũ** — Check the exact SWP391 LOC math (see
+- 63 · **Cũ** — Nhìn phép tính LOC thật của SWP391 (xem thêm
+- 65 · **Cũ** — ${t('Panic Squeeze (keep all 4 Medium screens, skip unhappy tests): 4 screens × 120 × 50% (L1) = 240 LOC, plus 4 Leakages at review that drag your package score down.
+- 65 · **Cũ** — Cố nhồi trong hoảng loạn (giữ đủ 4 màn Medium, bỏ test ca lỗi): 4 màn × 120 × 50% (L1) = 240 LOC, cộng thêm 4 lỗi Leakage lúc demo kéo tụt điểm gói nộp.')}
+- 66 · **Cũ** — ${t('Controlled Cut (defer 1 Could-have screen cleanly, finish 3 Must-have screens at L2/L3): 3 screens × 120 × 75% (L2) = 270 LOC (or 360 LOC at L3!), ZERO Leakages, clean demo, and an impressed lecturer who sees mature PM discipline.
+- 66 · **Cũ** — Cắt có kiểm soát (dời gọn 1 màn Could-have, làm sạch 3 màn Must-have đạt L2/L3): 3 màn × 120 × 75% (L2) = 270 LOC (hoặc 360 LOC nếu đạt L3!), KHÔNG Leakage, demo mượt và ghi điểm kỷ luật PM trước giảng viên.')}
+- 76 · **Quản lý** — Trạng thái & Sự thật'), 'RAG color + exact gap in days/hours + root cause (facts, zero excuses).', t('🟡 [AMBER — LabFlow AI Iter 2] As of Wed 11/11, Iter 2 is 1.5 days behind (~6 focus hours short) due to two midterm exams this week plus extra debugging on PostgreSQL 23P01 concurrency mapping in S22.
+- 76 · **Quản lý** — 🟡 [CỜ VÀNG — LabFlow AI Iter 2] Tính tới T4 11/11, Iter 2 đang chậm 1,5 ngày (hụt ~6h tập trung) do tuần này có hai môn thi giữa kỳ và phát sinh gỡ lỗi ánh xạ 23P01 chống trùng trên S22.')
+- 77 · **Cũ** — Tác động cụ thể'), 'Which Critical Path cards, gates, or Quality levels are affected.', t('Core booking (S22) and concurrency tests are now green, so Gate SWP-M2 (29/11) is NOT threatened IF we trim optional Iter-2 scope; keeping everything risks dropping S24/S26 to Quality L1.
+- 77 · **Cũ** — Lõi đặt lịch (S22) và test chống trùng đã xanh, nên mốc SWP-M2 (29/11) KHÔNG bị vỡ NẾU cắt gọn phần phụ của Iter 2; cố giữ hết sẽ có nguy cơ đẩy S24/S26 tụt về Quality L1.')
+- 78 · **Cũ** — Phương án A (Đề xuất)'), 'Protect Must-have Quality L2 + Gate date by deferring optional/non-core items.', t('Option A (Recommended): Defer optional Iter-2 enhancements (S20 advanced multi-criteria filters & S21 interactive weekly calendar grid — or non-core screen S12 Role Permission View, M = 120 LOC, since roles can still be assigned in S11) to Iter 3; deliver all core WF1/WF2 screens at full Quality L2 on 29/11.
+- 78 · **Cũ** — Phương án A (Đề xuất): Dời phần phụ của Iter 2 (lọc nâng cao S20 & lưới lịch tuần tương tác S21 — hoặc màn phụ S12 Phân quyền chi tiết, M = 120 LOC, vì Admin vẫn gán role được trong S11) sang Iter 3; giao trọn các màn lõi WF1/WF2 đạt đủ Quality L2 đúng ngày 29/11.')
+- 79 · **Quản lý** — Phương án B (Thay thế)'), 'Keep full scope with explicit trade-off (e.g., graceful degradation or shifted internal gate).', t('Option B: Keep S21 in Iter 2 as a simple daily slot-list view (~2h) instead of an interactive weekly calendar grid, still keeping the 29/11 deadline.
+- 79 · **Quản lý** — Phương án B: Giữ S21 ở Iter 2 dưới dạng bảng khung giờ theo ngày gọn (~2h) thay vì lưới lịch tuần tương tác, vẫn giữ hạn 29/11.')
+- 86 · **Quản lý** — Remember: cutting an optional screen loses 0% trust; shipping a security shortcut under deadline panic can fail your entire defense or breach a real company!
+- 94 · **Cũ** — Creates Leakage spirals, broken SRS/SDS parity, and L1 LOC penalties.
+- 94 · **Cũ** — Tạo vòng xoáy Leakage, lệch SRS/SDS và bị phạt tụt LOC về L1.
+- 94 · **Cũ** — Lock Quality L2 + DoD as non-negotiable; cut bottom of MoSCoW first.
+- 94 · **Cũ** — Khoá cứng Quality L2 + DoD bất khả xâm phạm; luôn cắt từ đáy MoSCoW lên.')
+- 96 · **Quản lý** — At demo the lecturer asks "Where is S12 / the S21 calendar?" because WBS still claims it is Planned for Iter 2.
+- 96 · **Quản lý** — Tới buổi demo thầy hỏi "S12 / lịch tuần S21 đâu?" vì WBS vẫn ghi Planned ở Iter 2.
+- 97 · **Quản lý** — The exact same underestimation repeats in Iter 2 and Iter 3.
+- 97 · **Quản lý** — Đúng lỗi ước lượng cũ lặp lại y nguyên ở Iter 2 và Iter 3.
+- 102 · **Quản lý** — Dùng khung STAR: nêu tín hiệu khách quan giúp bạn phát hiện trễ sớm (burndown thứ Tư giữa sprint + hụt giờ tập trung), giải thích cách bạn bảo vệ chất lượng Đường găng thay vì bỏ test, mô tả tin nhắn leo thang kèm 2 phương án gửi bên liên quan (dời một mục Could-have), và chốt kết quả (đạt mốc đúng hạn, 0 Leakage và chỉnh lại công suất sprint sau).')
+- 107 · **Môn** — If payment-gateway sandbox integration slips 3 days before Milestone 2, you NEVER disable stock-lock checks or server-side price validation!
+- 107 · **Cũ** — Instead you propose Option A: defer Could-have Seller Coupon Builder or Product Review Photos to Iter 3 while shipping 100% atomic, secure checkout at Quality L2.
+- 107 · **Môn** — Nếu tích hợp sandbox cổng thanh toán trễ 3 ngày trước Mốc 2, bạn TUYỆT ĐỐI không tắt kiểm tồn kho hay kiểm giá phía server!
+- 107 · **Cũ** — Thay vào đó bạn đề xuất Phương án A: dời Could-have Tạo mã giảm giá shop hoặc Ảnh đánh giá sản phẩm sang Iter 3 để giao luồng thanh toán nguyên tử, an toàn đạt trọn Quality L2.')
+- 108 · **Cũ** — Agile Teamwork 6.5')+t('), rebalances non-LOC shared tasks (test docs, deployment scripts) to free teammates, and sends a unified 2-option scope trade to the lecturer without throwing anyone under the bus.
+- 108 · **Cũ** — ), chia bớt việc chung không dính LOC (tài liệu test, script deploy) cho các bạn còn dư giờ, và gửi phương án đánh đổi 2 lựa chọn thống nhất lên giảng viên mà không đổ lỗi cá nhân.')
+- 113 · **Quản lý** — t('Under hat C1 (Purple), open CT Work (LF #2) → docs → 02-Project-Charter-and-Scope and add a Pre-Approved De-Scope Priority List grouped by Iteration (for Iter 2: optional enhancements on S20/S21 or S12 → Iter 3; for Iter 3: Could-have screens S47, S27, S43 → vNext).
+- 113 · **Quản lý** — Dưới mũ C1 (Tím), mở CT Work (LF #2) → docs → 02-Project-Charter-and-Scope và thêm mục Danh sách Ưu tiên Cắt giảm Chốt trước chia theo Iteration (với Iter 2: phần phụ của S20/S21 hoặc màn S12 → dời sang Iter 3; với Iter 3: các màn Could-have S47, S27, S43 → dời sang vNext).
+- 113 · **Cũ** — Your cut order is agreed calmly BEFORE stress hits, protecting every P0 Critical Path screen and Quality L2.
+- 113 · **Cũ** — Thứ tự cắt giảm được chốt sẵn lúc bình tĩnh TRƯỚC khi áp lực ập tới, bảo vệ trọn mọi màn Đường găng P0 và Quality L2.')
+- 114 · **Quản lý** — t('Draft a reusable 5-part Amber Escalation Template inside 02-Communication-and-Governance-Plan and rehearse filling it once for a realistic LabFlow scenario (e.g., Week-14 OJT reduces weekday hours by 35%).
+- 114 · **Quản lý** — Lưu sẵn khung Tin nhắn Escalation Cờ Vàng 5 phần vào trang 02-Communication-and-Governance-Plan và tập điền thử một lần cho tình huống thật của LabFlow (vd OJT Tuần 14 cắt 35% giờ ngày thường).
+- 119 · **Cũ** — Controlled De-scoping (Cắt phạm vi có kiểm soát)', t('Deliberately deferring lower-priority (Could/Should) items with Sponsor approval to protect core scope, deadline, and Quality L2.
+- 119 · **Cũ** — Chủ động dời các mục ưu tiên thấp (Could/Should) có duyệt của Nhà tài trợ để bảo vệ lõi, hạn nộp và Quality L2.')
+- 121 · **Quản lý** — Early Warning Trigger (Tín hiệu cảnh báo sớm)', t('Objective mid-sprint metric (stale Critical Path card &gt; 48h, focus deficit ≥ 20%, buffer &lt; 15%) that fires days before a gate breaks.
+- 121 · **Quản lý** — Chỉ số khách quan giữa sprint (thẻ Đường găng đứng yên &gt; 48h, hụt giờ ≥ 20%, đệm &lt; 15%) báo động nhiều ngày trước khi vỡ mốc.')
+- 140 · **Cũ** — description: 'Quy trình Cứu trễ chuẩn doanh nghiệp: 5 tín hiệu cảnh báo sớm giữa tuần (Fred Brooks 1975), bài học Sân bay Denver (GAO/RCED-95-35BR, 1/1995), 4 đòn bẩy phục hồi an toàn vs 2 bẫy nguy hiểm (cắt test / thức trắng đêm), phép tính LOC khi cắt phạm vi, mẫu tin nhắn Escalation Hourensou 5 phần và bẫy tắt bảo mật lúc cuống hạn.
+
+### du-an-mot-minh-5-vai/s03/b5-quan-ly-thay-doi-cr.mjs
+
+- 37 · **Cũ** — Score impact across: BR/UC -&gt; UI -&gt; DB/Flyway -&gt; API/Code -&gt; Tests -&gt; Schedule/LOC
+- 62 · **Quản lý** — Requested & APPROVED by Lecturer in W4 Review (30/10/2026); Record of Changes logged 01/11/2026; implementation absorbed inside Week-5 buffer (02–08/11, buffer stays 16% ≥ 15%).
+- 62 · **Quản lý** — Yêu cầu & ĐƯỢC GV DUYỆT tại Review W4 (30/10/2026); ghi Record of Changes ngày 01/11/2026; phần code nằm gọn trong bộ đệm Tuần 5 (02–08/11, đệm còn 16% ≥ 15%).')
+- 73 · **Môn** — Theo 00-TONG-QUAN.md, chỉ tăng số v1.x ở các mốc nộp theo lịch; sửa nhỏ giữa hai mốc thì giữ nguyên số phiên bản, chỉ thêm dòng có ngày: 01/11/2026 | M | CuongHN | (v1.0, giữ số phiên bản) — Sửa BR-06 (30→20 chỗ) & BR-07 (2h→4h) theo CR-01 / góp ý thầy W4 (30/10).')}
+- 89 · **Quản lý** — Put cool new ideas in Backlog for Iter 3 / v2 — never slip them into an active sprint without a CR.
+- 89 · **Quản lý** — Đẩy mọi ý hay mới nảy vào Backlog cho Iter 3 / v2 — không tự nhét vào sprint đang chạy.')
+
+### du-an-mot-minh-5-vai/s03/b6-hop-bien-ban-action-item.mjs
+
+- 18 · **Quản lý** — They never skip watching the tape because "I already swam it — I know how it felt." Feelings lie; recorded data and written action items create steady 1% improvement every single week.
+- 19 · **Quản lý** — Cảm giác luôn đánh lừa; chỉ dữ liệu ghi lại và đầu việc có hạn chót mới tạo ra sự tiến bộ 1% đều đặn mỗi tuần.')}
+- 26 · **Quản lý** — Out : 1-sentence Sprint Goal + Committed Cards (&lt;=85% capacity) + Test Needs
+- 43 · **Quản lý** — 1-sentence testable Sprint Goal + Committed Sprint Backlog (≤ 85% capacity) + MoM in meetings.
+- 43 · **Quản lý** — Sprint Goal 1 câu kiểm chứng được + Sprint Backlog cam kết (≤ 85% công suất) + Biên bản ở meetings.')
+- 45 · **Quản lý** — Leakage count, previous Retro's action check.
+- 45 · **Quản lý** — Đọc số liệu thật TRƯỚC: TimeLogs kế hoạch vs thực tế, dạng Burndown/CFD, sổ Blocker, Defect vs Leakage, kiểm kết quả Action tuần trước.
+- 54 · **Quản lý** — Đọc 4 con số khách quan trước khi nêu cảm nhận (5 phút): (a) Giờ tập trung: Kế hoạch vs Thực tế; (b) WIP & thẻ trượt sang tuần sau; (c) Thời gian Blocker lâu nhất (có tuân luật 2h không?); (d) Defect vs Leakage (mũ C5 có bắt lỗi trước thầy không?).
+- 70 · **Quản lý** — (1) 5p Demo sống S13/S14 Phòng lab & S18 Lịch mở cửa · (2) 7p Chốt Q&A #4–#5 · (3) 5p Soát kế hoạch Iter 2 · (4) 3p Chốt Action Item.')
+- 88 · **Quản lý** — Rule: 80% live working software on seeded DB; slides only for 1-minute context.
+- 88 · **Quản lý** — Luật cứng: 80% thời lượng demo phần mềm chạy thật trên DB seed; slide chỉ để mở khung 1 phút.')
+
+### du-an-mot-minh-5-vai/s03/b7-lab.mjs
+
+- 14 · **Quản lý** — Trong bài lab thực hành mô phỏng 90–120 phút này trên CT Work (LF #2), bạn sẽ chạy trọn một tuần vận hành cao điểm giữa Iteration qua đủ năm chiếc mũ: đi bảng & log work hằng ngày, đọc dashboard/RAG & % hoàn thành có trọng số, xử lý cú trễ có kiểm soát + Change Request 6 chiều (CR-01), Chốt tuần Chủ nhật đồng bộ Project Tracking.xlsx + Weekly Report.xlsx, và kết thúc bằng buổi Review/Retro dựa trên dữ liệu được soát chéo dưới mũ C5 (Đỏ).')}
+- 24 · **Môn** — ${t('Hypothetical Week X Scenario (for Rehearsal Mode — 12.5h is a SAMPLE FIGURE only): Imagine a hypothetical high-pressure Week X of Iter 2 (targeting SWP-M2).
+- 24 · **Môn** — Your weekly focus capacity dropped from 18h to 12.5h (sample figure, 30.6% deficit) because of two midterm exams, you hit a 2.5-hour blocker on PostgreSQL exclusion-constraint 23P01 → HTTP 409 error mapping, AND during the week's lecturer review your lecturer requests a hypothetical change (CR-DRILL-01, modeled after CR-01 in Lesson 3.5: tighten BR-07 2h → 4h and BR-06 30 → 20 seats).
+- 24 · **Môn** — Bối cảnh Tuần X giả định (cho Chế độ Diễn tập — 12,5h chỉ là SỐ MẪU): Giả sử bạn đang ở một Tuần X giả định cao điểm giữa Iter 2 (hướng tới SWP-M2).
+- 24 · **Môn** — Quỹ giờ tập trung tuần tụt từ 18h xuống còn 12,5h (số mẫu, hụt 30,6%) do hai môn thi giữa kỳ, bạn kẹt 2,5 giờ ở lỗi ánh xạ 23P01 → HTTP 409 trên PostgreSQL, ĐỒNG THỜI trong buổi review tuần giảng viên nêu một yêu cầu thay đổi giả định (CR-DRILL-01, phỏng theo CR-01 của Bài 3.5: siết BR-07 2h → 4h và BR-06 30 → 20 chỗ).')}
+- 25 · **Môn** — SEP490): During SWP391 (Weeks 1–10), real class submissions use PT26 (Use Cases + Product) and Template6 (confirm columns with your lecturer).
+- 25 · **Môn** — In Task 4 below, you rehearse the full SEP490 6-sheet Project Tracking + 5-block Weekly Report framework on your separate LAB-DRILL copy so you master the enterprise format before W11 (or apply the same reconciliation steps to your live SWP391 PT26 + Template6!).
+- 25 · **Môn** — SEP490): Trong SWP391 (Tuần 1–10), hồ sơ nộp thật dùng PT26 (sheet Use Cases + Product) và Template6 (hỏi GV khung cột).
+- 25 · **Môn** — Ở Nhiệm vụ 4 dưới đây, bạn diễn tập trọn khung SEP490 (Project Tracking 6 sheet + Weekly Report 5 khối I–V) trên bản sao LAB-DIỄN TẬP để thuần thục chuẩn doanh nghiệp trước Tuần 11 (hoặc áp cùng bước đối soát đó lên bản PT26 + Template6 thật của SWP391!).')}
+- 40 · **Môn** — Task 4 · C1/C4] 60-Min Sunday Closing -&gt; Rehearse SEP490 6-Sheet Tracking + 5-Block Weekly (or live SWP391 PT26/T6)
+- 57 · **Quản lý** — Nhiệm vụ 2 — Đọc Dashboard CT Work, Tính % Hoàn thành có trọng số & Chấm đủ 4 chiều RAG (15 phút)
+- 62 · **Quản lý** — Critical Path card S22 slipped 1 day; sprint buffer down to 10% (still recoverable within Iter 2).
+- 62 · **Quản lý** — Thẻ Đường găng S22 trễ 1 ngày; bộ đệm sprint tụt còn 10% (còn cứu được trong Iter 2).
+- 62 · **Quản lý** — Compare with 5–14% Amber band → Score it!
+- 62 · **Quản lý** — So với ngưỡng Vàng 5–14% → Tự chấm!')
+- 63 · **Quản lý** — 0 unapproved scope additions; Must-have screens = 60% capacity; CR-DRILL-01 logged and decided within 24h.
+- 63 · **Quản lý** — 0 yêu cầu chèn ngang chưa duyệt; nhóm Must-have chiếm 60% công suất; CR-DRILL-01 được ghi và chốt trong 24h.
+- 64 · **Cũ** — CI green; 0 open P0/P1 defects; 0 unresolved Leakages; completed Reqs verified at Quality L2 by C5.
+- 64 · **Cũ** — CI xanh; 0 lỗi P0/P1 mở; 0 Leakage tồn đọng; các Req đã đóng đều đạt Quality L2 qua C5.
+- 65 · **Quản lý** — 12.5h sample focus vs. 18.0h planned (30.6% deficit, single midterm week); Sunday rest preserved.
+- 65 · **Quản lý** — Số mẫu 12,5h so với 18,0h kế hoạch (hụt 30,6% trong 1 tuần thi); vẫn giữ nghỉ Chủ nhật.
+- 65 · **Quản lý** — Compare with seamless 15–35% Amber band → Score it!
+- 65 · **Quản lý** — So với ngưỡng liền mạch Vàng 15–35% → Tự chấm!')
+- 70 · **Quản lý** — : (a) tự tính % Hoàn thành có trọng số cho 6 Req Iter 2 (thật hoặc theo Gợi ý 1) bằng trọng số chặng 0 / 20 / 50 / 75 / 100; (b) chấm đủ 4 chiều RAG bằng số thật của bạn (hoặc Bảng mẫu trên); và (c) chốt RAG tổng bằng đúng chiều TỆ NHẤT (với bảng mẫu Tuần X, cả Tiến độ và Công sức đều Vàng → RAG tổng bắt buộc ra 🟡 VÀNG — KHÔNG báo cáo dưa hấu tô Xanh!).
+- 77 · **Cũ** — Bài 3.4'))}${t(', draft a 5-Part Honest Escalation Message recommending Option A — deferring optional Iter-2 scope (e.g., advanced multi-criteria filters on S20 + interactive weekly calendar grid on S21, or non-core Iter-2 screen S12 Role Permission View, M = 120 LOC) to Iter 3 so Must-have S22/S24 + CR hit full Quality L2 on time (remember: S47 and S27 are already in Iter 3, so cutting them would NOT free Iter-2 hours!) — and Option B (graceful degradation: simple daily slot-list table on S21), with ZERO cuts to testing or RBAC security.
+- 77 · **Cũ** — hãy soạn trọn Tin nhắn Escalation Trung thực 5 phần đề xuất Phương án A — dời phần phụ của chính Iter 2 (vd lọc nâng cao trên S20 + lưới lịch tuần tương tác trên S21, hoặc màn phụ Iter 2 là S12 Phân quyền chi tiết, M = 120 LOC) sang Iter 3 để Must-have S22/S24 + CR đạt đủ Quality L2 đúng hạn (nhớ: S47 và S27 vốn đã nằm ở Iter 3 nên cắt chúng không giải phóng giờ nào của Iter 2!) — và Phương án B (hạ cấp mượt: giữ bảng danh sách slot theo ngày trên S21), TUYỆT ĐỐI không cắt kiểm thử hay phân quyền RBAC.')}
+- 81 · **Môn** — ${t('Task 4 — Run the 60-Minute Sunday Closing: Rehearse SEP490 6-Sheet Tracking + 5-Block Weekly Report (or Live SWP391 PT26/Template6) (25 min)
+- 81 · **Môn** — Nhiệm vụ 4 — Chạy Chốt tuần Chủ nhật 60 phút: Diễn tập khung SEP490 (Tracking 6 sheet + Weekly 5 khối) hoặc cập nhật SWP391 PT26/Template6 (25 phút)
+- 83 · **Môn** — Bài 3.2'))}${t(': append your real daily entries into TimeLogs (or the 12.5h sample entries ONLY on the LAB-DRILL copy — ensuring TimeLogs total == Daily Log total); confirm Scope Actual Effort auto-computes cleanly (=SUMIF(…)/8); update WBS statuses (noting the deferred Iter-2 item in Notes); close 1 Q&A into a BR-xx; log 1 defect by its Bug card key (LF-n) in Defects; and mirror the CR/midterm adjustment in Issues. (If currently in SWP391 W1–W10, also keep your real PT26 Use Cases + Product sheets in sync!)
+- 83 · **Môn** — : chép các dòng giờ thật của tuần vào TimeLogs (hoặc số mẫu 12,5h CHỈ trên bản sao LAB-DIỄN TẬP — bảo đảm tổng TimeLogs == tổng Daily Log); kiểm ô Actual Effort ở Scope tự cộng chuẩn (=SUMIF(…)/8); cập nhật trạng thái WBS (kèm ghi chú dời phần phụ Iter 2 ở Notes); đóng 1 câu Q&A sang BR-xx; ghi 1 lỗi theo mã thẻ Bug (LF-n) vào Defects; và phản ánh CR/điều chỉnh lịch thi vào Issues. (Nếu đang ở SWP391 W1–W10, đồng thời giữ file PT26 thật với 2 sheet Use Cases + Product luôn khớp!)')}
+- 84 · **Môn** — Personal Grade honest 1 solo row). (For live SWP391 submissions, fill Template6 using the column format confirmed with your lecturer.)
+- 84 · **Môn** — Personal Grade 1 dòng solo trung thực). (Khi nộp thật ở SWP391, điền vào Template6 theo đúng khung cột đã hỏi GV.)')}
+- 85 · **Môn** — ${t('Add 1 honest weekly entry to your AI Usage Report (Template5) — kept in CT Work School › AI usage (AI reviews add their rows automatically; you fill the Decision column) — noting any conceptual/drafting help AI gave you this week while confirming 100% hand-written code.
+- 85 · **Môn** — Ghi thêm 1 dòng trung thực cho tuần này vào AI Usage Report (Template5) — giữ ở CT Work School › AI usage (lượt AI review tự thêm dòng; bạn điền cột Decision) — nêu rõ các phần giải thích/nháp AI hỗ trợ trong tuần và khẳng định tự code tay 100%.')}
+- 91 · **Quản lý** — Mở retros trên CT Work và hoàn thành Retro Dữ liệu: dán 4 con số thật của bạn lên đầu (hoặc trên bản diễn tập là số mẫu: 12,5h/18h tập trung, 1 blocker 2,5h, 0 Leakage, 1 CR đã xử lý), điền Start/Stop/Keep, và chuyển TỐI ĐA 2 Action Item kiểm chứng được thành thẻ trong Sprint Backlog tuần tới.')}
+- 92 · **Quản lý** — Record your score in the 10-Point Rubric below — and if you ran Mode B (Rehearsal), delete or archive all LAB-DRILL copies/cards afterward so your live LF #2 records remain 100% authentic!
+- 92 · **Quản lý** — Chấm điểm vào Bảng Rubric 10 điểm bên dưới — và nếu bạn chạy Chế độ B (Diễn tập), xoá hoặc lưu trữ riêng toàn bộ bản sao/thẻ LAB-DIỄN TẬP sau khi xong lab để hồ sơ LF #2 thật luôn trung thực 100%!')}
+- 96 · **Quản lý** — Gợi ý 1 — Bảng mẫu tính % Hoàn thành có trọng số cho Nhiệm vụ 2'), `
+- 97 · **Cũ** — ${out(`Req ID | Screen Name | Weight (LOC) | Stage | Stage % | Earned LOC
+- 99 · **Quản lý** — S20 | Catalog Availability | 120 (M) | Tested | 100% | 120.0
+- 100 · **Quản lý** — S21 | Lab Weekly Calendar | 120 (M) | Tested | 100% | 120.0
+- 101 · **Quản lý** — S22 | Create Reservation Wiz | 240 (C) | Integrated | 75% | 180.0
+- 102 · **Quản lý** — S23 | My Reservations | 120 (M) | Coded | 50% | 60.0
+- 103 · **Quản lý** — S24 | Cancel / Reschedule | 240 (C) | Analyzed | 20% | 48.0
+- 104 · **Quản lý** — S25 | Approval Queue | 120 (M) | Planned | 0% | 0.0
+- 106 · **Quản lý** — TOTAL | 6 Reqs (Sample Slice) | 960 | Weighted % = 528 / 960 = 55.0%`)}
+- 108 · **Quản lý** — Phần phụ Iter 2 được dời (vd lọc nâng cao S20 / lưới lịch tuần S21 hoặc màn S12) hiện nhất quán là đã dời trên Escalation Phương án A, WBS, Issues và Khối II Weekly.5.
+- 110 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 110 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 115 · **Quản lý** — Dashboard khách quan, % Trọng số & RAG'), '2', t('CT Work reports checked; exact 0/20/50/75/100 weighted % calculated; all 4 RAG dimensions scored honestly from real or sample telemetry with overall RAG = worst dimension (zero watermelon reporting).
+- 115 · **Quản lý** — Đã đọc báo cáo CT Work; tính đúng % trọng số 0/20/50/75/100; chấm đủ 4 chiều RAG trung thực từ số liệu thật hoặc bảng mẫu với RAG tổng = chiều tệ nhất (không báo cáo dưa hấu).'), '___ / 2
+- 116 · **Cũ** — Cứu trễ có kiểm soát, CR & Lan truyền Baseline'), '2', t('CR has all 6 Impact Analysis dimensions in CT Work changes; 5-part Escalation defers valid Iter-2 optional scope while protecting Quality L2 & RBAC; SRS Record of Changes (M, version kept between milestones) & RTM updated.
+- 116 · **Cũ** — Phiếu CR đủ 6 chiều Phân tích ảnh hưởng trong changes; Escalation 5 phần dời đúng phần phụ của Iter 2, bảo vệ Quality L2 & RBAC; đã cập nhật Record of Changes (M, giữ số phiên bản giữa hai mốc) & RTM.'), '___ / 2
+- 117 · **Môn** — Chốt tuần Chủ nhật: Diễn tập SEP490 / Đồng bộ SWP391 + Weekly Report'), '2', t('All 6 SEP490 drill Tracking sheets (and/or live SWP391 PT26) updated cleanly (0 #REF!, numeric Actual Effort); new Weekly sheet has all 5 blocks I–V ("Matters" fixed, Date deadlines, evidence in Notes) + AI Usage log.
+- 117 · **Môn** — Cập nhật sạch đủ 6 sheet Tracking diễn tập SEP490 (và/hoặc PT26 SWP391 thật, 0 #REF!, Actual Effort dạng số); sheet Weekly mới đủ 5 khối I–V (sửa "Matters", Deadline kiểu Date, Notes có bằng chứng) + AI Usage log.'), '___ / 2
+- 126 · **Cũ** — Run this exact 5-task operating drill on Week 5 of an e-commerce project: Blocked = VNPay sandbox signature mismatch; CR-01 = restrict buyer order cancellation after PACKED; Controlled De-scope = defer Seller Coupon Builder while protecting atomic stock-safe checkout at Quality L2; Sunday Closing & Data-Driven Retro identical.
+- 126 · **Cũ** — Chạy y nguyên bài tập vận hành 5 nhiệm vụ này cho Tuần 5 sàn TMĐT: Blocked = lệch chữ ký sandbox VNPay; CR-01 = cấm người mua huỷ đơn sau trạng thái PACKED; Cắt giảm có kiểm soát = dời Tạo mã giảm giá shop để giữ thanh toán an toàn tồn kho ở Quality L2; Chốt tuần & Retro dữ liệu giống hệt.')
+- 132 · **Quản lý** — t('Finish all 5 Lab Tasks on CT Work (LF #2) and your local docs/reports/ folder (using real hours in Mode A OR a clearly marked LAB-DRILL copy deleted afterward in Mode B), complete the 10-Point Self-Assessment Rubric (target ≥ 8/10), and paste your scored table at the bottom of your Operating Pack doc.
+- 132 · **Quản lý** — Hoàn tất trọn 5 Nhiệm vụ Lab trên CT Work (LF #2) và thư mục docs/reports/ của bạn (dùng giờ thật ở Chế độ A HOẶC bản sao ghi rõ LAB-DIỄN TẬP xoá sau lab ở Chế độ B), chấm xong Bảng Rubric 10 điểm (mục tiêu ≥ 8/10) và dán bảng điểm đã điền vào cuối trang Operating Pack.
+- 143 · **Cũ** — Daily logs fed truthful TimeLogs; CT Work dashboards exposed an Amber slip; CR-01 + Controlled De-scoping protected Quality L2 and RBAC security without panic cuts.
+- 143 · **Cũ** — Nhật ký ngày nuôi TimeLogs trung thực; dashboard CT Work lộ rõ cờ Vàng; CR-01 + Cắt phạm vi có kiểm soát bảo vệ trọn Quality L2 và bảo mật RBAC không cắt ẩu.')
+- 156 · **Môn** — description: 'Bài lab thực hành 90–120 phút chạy trọn một tuần vận hành trên CT Work LF #2 (dùng giờ thật của tuần hoặc bản sao riêng LAB-DIỄN TẬP xoá sau lab, số mẫu 12,5h): 3 vòng Daily + Worklog + Blocker, đọc Dashboard/RAG 4 chiều + % trọng số, xử lý cú trễ + Change Request + cập nhật SRS/RTM, diễn tập Chốt tuần khung SEP490 (Tracking 6 sheet + Weekly 5 khối) / đồng bộ SWP391 (PT26 + Template6), Biên bản MoM + Retro dữ liệu và C5 kiểm toán chéo (Rubric 10 điểm).
+
+### du-an-mot-minh-5-vai/s03-nhip-van-hanh-bao-cao.mjs
+
+- 38 · **Quản lý** — Under the SEP490 / enterprise reporting framework (from W11 onward), what is the correct weekly order during your 60-minute Sunday Closing, and how should you treat drafts from CT Work weekly_report_generate?
+- 38 · **Quản lý** — Theo khung báo cáo SEP490 / doanh nghiệp (từ Tuần 11 trở đi), thứ tự đúng trong buổi Chốt tuần Chủ nhật 60 phút là gì, và bạn nên đối xử thế nào với bản nháp từ weekly_report_generate của CT Work?
+- 71 · **Cũ** — Under Earned-Stage Weights (0/20/50/75/100) for honest % Complete, you finished coding S22 Create Reservation (Complex, 240 LOC) and its unit tests pass, but you have NOT yet merged, run integration/concurrency tests, or verified 3 unhappy cases.
+- 71 · **Cũ** — Theo Trọng số theo Chặng (0/20/50/75/100) để tính % hoàn thành trung thực, bạn đã code xong S22 Đặt lịch (Complex, 240 LOC) và unit test xanh, nhưng CHƯA merge, chưa chạy test tích hợp/đồng thời và chưa kiểm 3 unhappy case.
+- 73 · **Quản lý** — 95% because most of the effort went into writing the implementation
+- 73 · **Quản lý** — 95% vì phần lớn công sức đã dành cho viết code
+- 74 · **Quản lý** — 50% because coding is complete but testing remains
+- 74 · **Quản lý** — 50% vì đã code xong nhưng còn kiểm thử
+- 75 · **Quản lý** — 100% because the code compiles locally
+- 75 · **Quản lý** — 100% vì code biên dịch được trên máy
+- 76 · **Quản lý** — 20% because only the design is finished
+- 76 · **Quản lý** — 20% vì mới hoàn thành thiết kế
+- 79 · **Quản lý** — Capping Coded at 50% avoids Tom Cargill's Ninety-Ninety Rule illusion; only C5-verified Tested/Done with updated docs counts as 100%.
+- 79 · **Quản lý** — Khoá trần Coded ở 50% tránh ảo giác Quy luật 90–90 của Tom Cargill; chỉ khi C5 xác nhận Tested/Done kèm cập nhật hồ sơ mới được tính 100%.
+- 93 · **Môn** — Midterms cut your Iter-2 Week-6 focus hours by 30%.
+- 93 · **Môn** — Lịch thi giữa kỳ cắt 30% quỹ giờ tập trung Tuần 6 (Iter 2) của bạn.
+- 96 · **Môn** — An toàn: làm xuyên đêm, rủi ro: báo thiếu giờ trước mốc nộp
+- 101 · **Cũ** — Deferring optional Iter-2 scope protects Quality L2 (higher LOC + zero Leakages) and preserves RBAC security, whereas cutting tests/auth or sleep triggers Leakage spirals and OWASP A01 / API5 holes.
+- 101 · **Cũ** — Dời phần phụ của Iter 2 bảo vệ trọn Quality L2 (điểm LOC cao hơn + 0 Leakage) và giữ nguyên bảo mật RBAC, còn cắt test/phân quyền hay cắt ngủ dẫn tới vòng xoáy Leakage và lỗ hổng OWASP A01 / API5.
+- 123 · **Quản lý** — Updating SRS Record of Changes (A/M/D), tracing affected tests via RTM, and running targeted C5 regression keeps code, docs, and security controls 100% aligned.
+- 123 · **Quản lý** — Cập nhật Record of Changes (A/M/D), tra đủ test bị ảnh hưởng qua RTM và chạy hồi quy dưới mũ C5 giữ code, hồ sơ và kiểm soát bảo mật khớp 100%.
+- 150 · **Môn** — description: 'Vận hành dự án xuyên suốt theo nhịp doanh nghiệp trên CT Work (LF #2): Nhịp ngày 15 phút (đi bảng từ phải sang trái, bảng đối chiếu cột CT Work, WIP ≤ 2, Solo Standup 5 dòng, log giờ tập trung thật 0,5h, quy tắc Blocker 2h/24h); Nhịp tuần Chốt Chủ nhật 60 phút tách rõ SWP391 (PT26 + Template6) và SEP490 từ W11 (Project Tracking 6 sheet + Weekly Report 5 khối I–V) + Luật Chuyển hoá 2 giờ sau review GV; Báo cáo trạng thái bằng số liệu (RAG 4 chiều loại bỏ Báo cáo Dưa hấu, % trọng số 0/20/50/75/100 tránh Quy luật 90–90, đọc Burndown/Velocity/CFD & chặn Goodhart); Xử lý khi trễ (5 tín hiệu sớm, 4 đòn bẩy an toàn vs 2 bẫy nguy hiểm, Escalation Hourensou 5 phần); Quản lý thay đổi CR (Phân tích ảnh hưởng 6 chiều, Baseline Ripple vào SRS Record of Changes & RTM, tinh thần ISO 27001 A.8.32); Họp Planning/Review/Retro dữ liệu & Biên bản MoM 6 phần; Lab vận hành trọn tuần và Kiểm tra 12 câu.
+- 164 · **Quản lý** — description: 'Mười hai câu hỏi tình huống bao trọn Chương 3: đi bảng từ phải sang trái & WIP, quy tắc Blocker 2h/24h & vệ sinh log, Chốt tuần Chủ nhật & kiểm chứng weekly_report_generate, Luật Chuyển hoá 2 giờ, RAG tổng chống Báo cáo Dưa hấu, % trọng số 0/20/50/75/100 chống Quy luật 90–90, đọc tắc cổ chai CFD, cứu trễ an toàn vs bẫy tắt bảo mật/test, bài học Ariane 5 & Phân tích ảnh hưởng 6 chiều + RTM, Retro dựa trên dữ liệu và vệ sinh ghi hình cuộc họp.
+
+### du-an-mot-minh-5-vai/s04/b1-khoi-goi-yeu-cau.mjs
+
+- 31 · **Môn** — The lesson for your 10-week SWP391 project is identical on a smaller scale: every unspoken assumption left unasked in Week 1 explodes as rework in Week 8.
+- 32 · **Môn** — Bài học cho đồ án 10 tuần SWP391 y hệt ở quy mô nhỏ hơn: mọi giả định bạn ngại hỏi ở Tuần 1 sẽ nổ thành đập đi làm lại ở Tuần 8.')}`)}
+- 66 · **Quản lý** — Vẽ bản đồ ai giữ sự thật nào (ai trả tiền/chấm điểm = Nhà tài trợ/GV; ai thao tác hằng ngày = Người dùng cuối/Lab Staff; ai đặt luật = Lab Manager/Admin).
+- 141 · **Cũ** — Prepare 3–5 closed Q&A items beforehand (starting with QA-01 stack approval, MaxLOC table, and the 14 proposed BR-01..14).
+- 141 · **Cũ** — Soạn sẵn 3–5 mục Q&A dạng câu hỏi đóng trước giờ lên lớp (bắt đầu từ QA-01 xin duyệt tech stack, bảng MaxLOC và 14 BR-01..14 đề xuất).
+- 143 · **Quản lý** — Do NOT list requirements for me — only answer the exact questions I ask, and push back if my questions are vague." You practice real questioning muscles while keeping 100% ownership of the spec.
+- 143 · **Quản lý** — KHÔNG tự liệt kê yêu cầu hộ — chỉ trả lời đúng câu mình hỏi, và vặn lại nếu mình hỏi chung chung." Bạn luyện được cơ bắp đặt câu hỏi thật trong khi vẫn làm chủ 100% bản đặc tả.')}
+- 154 · **Cũ** — ${t('Gold-plating (inventing features nobody asked for): Adding "social chat feed" or "gamification badges" on your own wastes Week 5–7 and dilutes your Must-have LOC quality.
+- 154 · **Cũ** — Mạ vàng thừa thãi (tự bịa tính năng không ai yêu cầu): Tự thêm "bảng tin mạng xã hội" hay "huy hiệu tích điểm" đốt sạch Tuần 5–7 và kéo tụt chất lượng LOC của màn Must-have.
+- 162 · **Môn** — Câu hỏi đóng kèm đề xuất cụ thể ("Phương án A: mốc 2 giờ [Khuyến nghị] hay Phương án B: 24 giờ") chỉ tốn 10 giây để gật, chứng tỏ mình hiểu nghiệp vụ, và tạo dấu vết văn bản không thể hiểu nhầm.')
+- 173 · **Cũ** — t('Create at least 5 closed-question Q&A items (QA-01..05 covering stack approval, MaxLOC, cancellation cutoff, student quota, and check-in/no-show rules) in CT Work School › Q&A AND mirror them into the Q&A sheet of Project Tracking.xlsx.
+- 173 · **Cũ** — Tạo ít nhất 5 mục Q&A dạng câu hỏi đóng có đề xuất (QA-01..05 gồm duyệt tech stack, bảng MaxLOC, hạn huỷ, hạn mức sinh viên và cửa sổ check-in/no-show) trong School › Q&A trên CT Work VÀ ghi đồng bộ vào sheet Q&A của Project Tracking.xlsx.
+
+### du-an-mot-minh-5-vai/s04/b2-use-case-dac-ta.mjs
+
+- 233 · **Quản lý** — t('Under Sky Blue (C2 BA) on CT Work (LF #2), open requirements (or spec) and enter/verify the Master UC List for Iteration 1 + Iteration 2 core booking (at least 10 UCs) using exact UC-xx IDs and Verb + Noun names matching
+- 233 · **Quản lý** — Dưới profile Xanh dương (C2 BA) trên CT Work (LF #2), mở trang requirements (hoặc spec) và nhập/đối chiếu Danh sách UC tổng cho Iteration 1 + lõi đặt lịch Iteration 2 (ít nhất 10 UC) dùng đúng mã UC-xx và tên dạng Động từ + Tân ngữ khớp với ')+lf(t('Use Cases & 46 Screens
+
+### du-an-mot-minh-5-vai/s04/b3-business-rule-du-lieu.mjs
+
+- 123 · **Quản lý** — Goal : 0 unauthorized 2xx responses (100% blocked with HTTP 401/403/404).
+- 135 · **Quản lý** — Goal : 0 phản hồi 2xx trái phép (100% bị chặn bằng HTTP 401/403/404).
+
+### du-an-mot-minh-5-vai/s04/b4-screen-flow-wireframe.mjs
+
+- 20 · **Môn** — In SWP391/SEP490, the lecturer rule is blunt: "Wireframe confirmed by the lecturer BEFORE coding." When you show a rough Figma wireframe in Week 2 and the lecturer says "Add an approval-reason box and merge Create/Edit into one form", you fix it in 5 minutes — instead of ripping apart 6 React files and 2 DTOs the night before Iteration 1 submission.
+- 21 · **Môn** — Trong SWP391/SEP490, luật thầy rất rõ: "Wireframe phải được giảng viên xác nhận TRƯỚC khi code." Khi bạn đưa wireframe Figma ngay Tuần 2 và thầy góp ý "Thêm ô lý do từ chối và gộp form Create/Update làm một", bạn sửa trong 5 phút — thay vì phải đập đi viết lại 6 file React và 2 DTO ngay đêm trước hạn nộp Iteration 1.')}
+- 179 · **Quản lý** — Dưới profile Xanh dương (C2 BA) trên CT Work (LF #2), mở requirements (hoặc wiegers) và soát Ma trận Phân quyền Màn hình cho toàn bộ màn Iteration 1 + lõi Iteration 2 (ít nhất 15 màn × 6 vai), kèm dòng ghi chú bắt buộc chặn 403 ở Backend ngay bên dưới.
+
+### du-an-mot-minh-5-vai/s04/b5-user-story-ac.mjs
+
+- 16 · **Quản lý** — A 60-page SRS Word document is great for formal baseline sign-off and university grading — but nobody codes directly from a 60-page Word file on a Tuesday morning.
+- 16 · **Cũ** — This lesson teaches hat C2 (BA) how to slice Use Cases into vertical, INVEST-compliant User Stories (matching SWP391's vertical LOC rule!), write positive + unhappy + security Given/When/Then scenarios, and keep SRS and CT Work cards 100% synchronized.
+- 17 · **Quản lý** — Một file Word SRS dài 60 trang rất cần để chốt đường cơ sở và nộp chấm điểm — nhưng sáng thứ Ba không ai ngồi mở file Word 60 trang ra để code từng dòng.
+- 17 · **Cũ** — Bài này dạy mũ C2 (BA) cách cắt Use Case thành các User Story theo lát cắt dọc đạt chuẩn INVEST (khớp luật chấm LOC theo màn hình SWP391!), viết đủ kịch bản thành công + ca lỗi + bảo mật bằng Given/When/Then, và giữ SRS với thẻ CT Work khớp nhau 100%.')}
+- 46 · **Cũ** — ${t('Step 1 — Slice Vertically Using SPIDR (Spikes, Paths, Interfaces, Data, Rules — never horizontally by tech layer!): If a complex Use Case (like UC-12 Create Reservation, Complex 240 LOC) is too big for one 2-day ticket, split it vertically along Mike Cohn's 5 SPIDR levers: Spikes (short time-boxed research, e.g., Postgres exclusion constraint POC), Paths (instant confirm first, approval-required path second), Interfaces (basic form first, calendar picker second), Data (lab-only first, lab + equipment bundle second), or Rules (core overlap check first, quota/blackout second).
+- 46 · **Cũ** — Bước 1 — Cắt lát dọc theo SPIDR (Spikes, Paths, Interfaces, Data, Rules — tuyệt đối không cắt ngang theo tầng công nghệ!): Nếu một Use Case phức tạp (như UC-12 Create Reservation, mức C = 240 LOC) quá lớn cho một thẻ 2 ngày, hãy tách dọc bằng 5 đòn bẩy SPIDR của Mike Cohn: Spikes (thăm dò kỹ thuật ngắn có khung giờ, vd thử nghiệm exclusion constraint Postgres), Paths (luồng nhánh: xác nhận ngay trước, nhánh chờ duyệt sau), Interfaces (giao diện đơn giản trước, lịch trực quan sau), Data (dữ liệu: chỉ đặt phòng trước, đặt kèm thiết bị sau), hoặc Rules (luật: chống trùng lõi trước, hạn mức/blackout sau).
+- 49 · **Cũ** — ${t('Step 4 — Use the Recommended "1 + 3 + 1" AC Design Checklist (Supporting Quality L2 Preparation): Remember LabFlow's LOC rule: stopping at happy path = Quality L1 (50% LOC), while L2 (75% LOC) requires unhappy cases — always confirm your lecturer's exact L2/L3 grading criteria.
+- 49 · **Cũ** — As a suggested AC design checklist (not an official SWP391 regulation, and writing 5 ACs alone does not automatically guarantee L2 without matching implementation and tests), aim for at least: 1 Happy Path + 3 Unhappy Paths (blank/whitespace input · boundary/invalid range · conflict/wrong state) + 1 Security/Permission Abuse Path (wrong role or another user's ID → 403/404) on every Req card.
+- 49 · **Cũ** — Bước 4 — Dùng checklist đề xuất "1 + 3 + 1" khi thiết kế AC (hỗ trợ chuẩn bị mục tiêu Quality L2): Nhớ luật LOC của LabFlow: dừng ở happy path = Quality L1 (50% LOC), còn L2 (75% LOC) yêu cầu có unhappy case — hãy xác nhận tiêu chí chấm L2/L3 cụ thể với giảng viên.
+- 49 · **Cũ** — Đây là checklist đề xuất để thiết kế AC (không phải quy định bắt buộc của SWP391, và bản thân 5 AC không tự bảo đảm màn hình đạt L2 nếu code và test chưa đáp ứng): gợi ý mỗi thẻ Req nên phủ tối thiểu 1 Luồng chính (Happy) + 3 Ca lỗi (Unhappy) (ô trống/toàn dấu cách · sai biên/ngoài miền · trùng lịch/sai trạng thái) + 1 Ca bảo mật/lạm dụng quyền (sai role hoặc sửa ID người khác → 403/404).')}
+- 57 · **Cũ** — HAT OWNER : C1 (Vertical Slice) | Complex (240 LOC) | Target Quality: &gt;= L2
+- 112 · **Cũ** — CHỦ LÁT CẮT : C1 (Vertical Slice) | Độ phức tạp C (240 LOC) | Mục tiêu chất lượng: &gt;= L2
+- 169 · **Quản lý** — Security bugs happen when security is treated as a separate "Week 10 hardening task" instead of a per-story Acceptance Criterion.
+- 170 · **Quản lý** — Lỗ hổng bảo mật sinh ra khi người ta xem bảo mật là một "việc làm thêm ở Tuần 10" thay vì một Tiêu chí chấp nhận trên từng thẻ.
+- 175 · **Cũ** — ${t('Horizontal tech-layer stories ("Create Reservation JPA Entity & Repo"): Earns 0 user value and 0 SWP391 LOC until wired end-to-end.
+- 175 · **Cũ** — Viết story cắt ngang theo tầng kỹ thuật ("Tạo Entity & Repo Reservation"): Không tạo giá trị cho người dùng và không ra điểm LOC SWP391 cho tới khi nối đủ đầu-cuối.
+- 192 · **Quản lý** — t('Under Sky Blue (C2 BA) on CT Work (LF #2), pick 3 real Req cards from your Iteration 1 & Iteration 2 backlog (e.g., S14 Lab Detail, S22 Create Reservation, S25 Approval Queue) and rewrite their descriptions using the User Story + "1 + 3 + 1" Given/When/Then AC Template.
+- 192 · **Quản lý** — Dưới profile Xanh dương (C2 BA) trên CT Work (LF #2), chọn 3 thẻ Req thật trong backlog Iteration 1 & Iteration 2 (vd S14 Chi tiết phòng lab, S22 Tạo đặt lịch, S25 Hàng chờ duyệt) và viết lại mô tả thẻ theo đúng Mẫu User Story + Bộ AC "1 + 3 + 1" Given/When/Then.
+- 206 · **Cũ** — Always slice vertically (DB + API + UI + Test) — horizontal technical layers hide integration disasters (BBC DMI lesson) and earn 0 SWP391 LOC until connected.
+- 206 · **Cũ** — Luôn cắt lát dọc (DB + API + UI + Test) — cắt ngang theo tầng che giấu thảm hoạ tích hợp (bài học BBC DMI) và nhận 0 điểm LOC SWP391 cho tới khi nối thông.')
+- 207 · **Cũ** — Use the recommended "1 Happy + 3 Unhappy + 1 Security Abuse" Given/When/Then checklist on every Req card to systematically cover unhappy and OWASP abuse cases from Day 1 (confirm exact L2/L3 grading criteria with your lecturer).
+- 207 · **Cũ** — Dùng checklist đề xuất "1 Happy + 3 Unhappy + 1 Bảo mật" dạng Given/When/Then trên mỗi thẻ Req để phủ bài bản ca lỗi và bảo mật OWASP từ Ngày 1 (xác nhận tiêu chí chấm L2/L3 cụ thể với giảng viên).')
+- 219 · **Cũ** — description: 'Cách nối đặc tả Use Case sang User Story lát cắt dọc chuẩn INVEST (SPIDR) và Tiêu chí chấp nhận Given/When/Then (BDD) trên CT Work: bài học BBC DMI (NAO Memorandum 01/2014 & PAC Report HC 985 04/2014), checklist đề xuất "1 Happy + 3 Unhappy + 1 Security Abuse" hỗ trợ phủ ca lỗi và bảo mật (xác nhận tiêu chí L2 với giảng viên), mẫu thẻ CT Work chuẩn dùng lại cho mọi đề tài.
+
+### du-an-mot-minh-5-vai/s04/b6-report3-srs-rtm.mjs
+
+- 6 · **Môn** — * Không lặp lại mẫu SWP391 Template1 từng mục (swp391-2-4-srs-template) hay lý thuyết RTM (swr302-7-2-traceability) — dẫn link và dạy cách vận hành SRS theo vòng + dựng RTM sống cho LabFlow & mọi đề tài.
+- 25 · **Môn** — For the academic IEEE 830 / 29148 concepts and SWP391 Template1 walkthrough, see
+- 26 · **Môn** — Để xem thêm phần lý thuyết chuẩn IEEE 830 / 29148 và khung mẫu SWP391 Template1 trên lớp, đọc kèm
+- 26 · **Môn** — swp391-2-4-srs-template', t('SWP391 2.4 — SRS Template1 section by section
+- 26 · **Môn** — SWP391 2.4 — Mẫu SRS Template1 từng mục'))} ${t('and
+- 40 · **Môn** — SEP490 v2 (W11–W20: Core inherited + AIoT)
+- 40 · **Môn** — Lộ trình SEP490 v2 (W11–W20: Core kế thừa + AIoT)
+- 42 · **Quản lý** — v0.9', t('Draft & review: W2 (before Iter 1 coding).
+- 42 · **Quản lý** — Viết & duyệt: T2 (trước khi code Iter 1).
+- 42 · **Quản lý** — Draft & submit: W11 (17/12/2026).
+- 42 · **Quản lý** — Viết & nộp: T11 (17/12/2026).
+- 43 · **Môn** — v1.0', t('Draft & mockup approval: start of Iter 1 (W2–W3) → Baseline submit: W3 (SWP-M1) — §1 + WF0 & first WF1 screens.
+- 43 · **Môn** — Viết & duyệt mockup: đầu Iter 1 (T2–T3) → Nộp baseline: T3 (SWP-M1) — §1 + WF0 & màn đầu WF1.
+- 43 · **Môn** — Draft & submit: W12 (24/12/2026) — Detailed §2–5 for Vòng A / Iter 1 (IoT metering + Knowledge Base) + priority inherited Core UCs (UC-12, UC-20).
+- 43 · **Quản lý** — Viết & nộp: T12 (24/12/2026) — Chi tiết §2–5 cho Vòng A / Iter 1 (IoT metering + Knowledge Base) + các UC Core kế thừa trọng tâm (UC-12, UC-20).
+- 43 · **Môn** — Fix §1 feedback + add complete §2 UC Specs (7-row), §3 UI Specs (4-part + Figma), initial §4 NFR (Planguage) & §5 BR/SM for Iteration 1.24/12/2026 | A | CuongHN | v1.0 — Added §2–5 specs for Iteration 1
+- 43 · **Môn** — Sửa góp ý §1 + bổ sung trọn §2 Đặc tả UC (7 dòng), §3 Đặc tả UI (4 phần + Figma), §4 NFR bản đầu & §5 BR/SM cho Iteration 1.24/12/2026 | A | CuongHN | v1.0 — Added §2–5 specs for Iteration 1')
+- 44 · **Môn** — v1.1', t('Draft & mockup approval: start of Iter 2 (W4, BEFORE coding WF1/WF2 booking, waitlist, check-in, loan, maintenance) → Baseline submit: W8 (SWP-M2).
+- 44 · **Môn** — Viết & duyệt mockup: đầu Iter 2 (T4, TRƯỚC khi code WF1/WF2 đặt lịch, waitlist, check-in, mượn-trả, bảo trì) → Nộp baseline: T8 (SWP-M2).
+- 44 · **Môn** — Draft & submit: W13 (01/01/2027) — end of Vòng A, BEFORE Vòng B / Iter 2 starts at W14: detailed §2–5 for Vòng B (RAG + citations, Vision, Safety Quiz & Competency Gating) + Vòng A fixes.
+- 44 · **Quản lý** — Viết & nộp: T13 (01/01/2027) — cuối Vòng A, TRƯỚC KHI Vòng B / Iter 2 bắt đầu ở T14: chi tiết §2–5 cho Vòng B (RAG có trích dẫn, Vision, Safety Quiz & Cổng an toàn) + sửa lỗi Vòng A.
+- 44 · **Môn** — Always write & confirm specs + mockups before coding the next iteration; log any Iter 1 rule edits as M rows.01/01/2027 | A/M | CuongHN | v1.1 — Added Iter 2 specs; modified BR-07 per CR-01
+- 44 · **Quản lý** — Luôn viết & duyệt đặc tả + mockup trước khi code vòng mới; ghi mọi chỉnh sửa luật của vòng trước bằng dòng mã M.01/01/2027 | A/M | CuongHN | v1.1 — Added Iter 2 specs; modified BR-07 per CR-01')
+- 45 · **Môn** — v1.2 (+v1.3)', t('Draft & mockup approval: start of Iter 3 (W8–W9, BEFORE coding WF3 dashboards/reports) → Final baseline: W10 (SWP-M3).
+- 45 · **Môn** — Viết & duyệt mockup: đầu Iter 3 (T8–T9, TRƯỚC khi code WF3 dashboard/báo cáo) → Chốt cuối: T10 (SWP-M3).
+- 45 · **Môn** — Draft & submit: W16 (22/01/2027) — end of Vòng B, BEFORE Vòng C / Iter 3 starts at W17 (Telemetry Assistant, Anomaly, AI Evaluation) + optional v1.3 in W19 after System Test.
+- 45 · **Quản lý** — Viết & nộp: T16 (22/01/2027) — cuối Vòng B, TRƯỚC KHI Vòng C / Iter 3 bắt đầu ở T17 (Telemetry Assistant, Anomaly, AI Evaluation) + tuỳ chọn v1.3 ở T19 sau System Test.
+- 45 · **Môn** — Add Iteration 3 specs, update §4 NFRs with real measured numbers from Report 5, and freeze 100% matching code before merging into Report 7.22/01/2027 | A/M | CuongHN | v1.2 — Added Iter 3 specs; updated §4 NFR results
+- 45 · **Môn** — Thêm đặc tả Iteration 3, cập nhật §4 NFR bằng số đo thật từ Report 5, và chốt khớp 100% với code trước khi gộp vào Report 7.22/01/2027 | A/M | CuongHN | v1.2 — Added Iter 3 specs; updated §4 NFR results')
+- 86 · **Quản lý** — Iter 2
+- 87 · **Quản lý** — Iter 2
+- 87 · **Môn** — Kiểm mốc 2h (SM-13)')
+- 88 · **Quản lý** — Iter 2
+- 89 · **Quản lý** — Iter 3
+- 121 · **Quản lý** — Putting every Security NFR (password hashing, RBAC 0-leakage, QR single-use HMAC, no stack-trace exposure) into RTM Table 3 forces real verification before release. (2) PII Baked Permanently Into SRS/Report 7 PDFs: once you paste a screenshot showing a classmate's real email, student ID, phone number, or an API key into Word and submit the PDF to the LMS, that private data lives forever in archive folders.
+- 121 · **Quản lý** — Rule: 100% synthetic seed data in every SRS figure and mockup.
+- 122 · **Quản lý** — Luật cứng: 100% dữ liệu seed giả trong mọi hình vẽ và mockup của SRS.')}
+- 146 · **Quản lý** — t('Add the 7th sheet named RTM to the END of your Project Tracking.xlsx with all 3 tables (14-column Main UC Table A..N seeded with ≥ 10 Iteration 1–2 UCs, 7-column BR → Test table with BR-01..18, and 6-column NFR → Measurement table with ≥ 3 Planguage NFRs) plus the two COUNTIFS self-policing formulas.
+- 146 · **Quản lý** — Thêm sheet thứ 7 mang tên RTM vào CUỐI file Project Tracking.xlsx gồm đủ 3 bảng (Bảng UC chính đủ 14 cột rời A..N có ≥ 10 UC của Iter 1–2, Bảng BR → Test 7 cột với BR-01..18, và Bảng NFR → Đo lường 6 cột với ≥ 3 NFR Planguage) kèm hai công thức COUNTIFS tự kiểm.
+- 146 · **Quản lý** — Every UC ID & name matches SRS §1.3.2 and WBS 100%; 6 official Tracking sheets remain untouched; both COUNTIFS formulas return 0.
+- 146 · **Quản lý** — Mọi mã và tên UC khớp 100% giữa SRS §1.3.2 và WBS; 6 sheet mẫu gốc của Tracking còn nguyên vẹn; cả hai công thức COUNTIFS đều trả về 0.')
+- 158 · **Quản lý** — Grow Report 3 SRS incrementally (v0.9 full §1 Overall → v1.0 Iter 1 details → v1.1 Iter 2 → v1.2 Iter 3 + real NFR numbers) while keeping exact H1–H5 template headings and Record of Changes.
+- 158 · **Quản lý** — Nuôi Report 3 SRS dần theo vòng (v0.9 trọn §1 Tổng thể → v1.0 chi tiết Iter 1 → v1.1 Iter 2 → v1.2 Iter 3 + số đo NFR thật), giữ nguyên khung H1–H5 và bảng Record of Changes.')
+
+### du-an-mot-minh-5-vai/s04/b7-review-cheo-yeu-cau.mjs
+
+- 32 · **Quản lý** — ${t('Michael Fagan (IBM Systems Journal, 1976): Pioneered formal Design and Code Inspections at IBM, demonstrating that structured checklist-based peer inspections catch 60%+ of defects before a program ever executes, cutting total rework dramatically.
+- 32 · **Quản lý** — Michael Fagan (IBM Systems Journal, 1976): Người khai sinh quy trình Inspection (thẩm định chính thức) tại IBM, chứng minh rằng soi chéo có checklist bắt được trên 60% lỗi ngay trước khi chương trình chạy thử, cắt giảm mạnh công sức làm lại.')}
+- 49 · **Cũ** — C1 · PM] Definition of Ready Gate: Scope / LOC / MaxLOC / Effort fits Sprint?
+- 63 · **Cũ** — C1 · PM] Cổng Definition of Ready: Phạm vi / LOC / MaxLOC / Công sức có vừa Sprint?
+- 80 · **Quản lý** — Cross-Document Consistency: Do UC names, BRs, SMs, Postconditions, and AC match 100%?
+- 80 · **Quản lý** — Nhất quán chéo tài liệu: Tên UC, mã BR, SM, Postcondition và AC có khớp 100% không?
+- 81 · **Cũ** — Fits Iteration MoSCoW + MaxLOC plan; Q&A closed or explicitly flagged; mockup approved.
+- 81 · **Cũ** — Khớp MoSCoW + MaxLOC của Iteration; Q&A đã đóng hoặc gắn cờ rõ; mockup đã duyệt.
+- 141 · **Quản lý** — Every review comment becomes live evidence of real teamwork for the 20% Team grade!
+- 141 · **Quản lý** — Từng bình luận review đó chính là bằng chứng làm việc nhóm thật cho 20% điểm Team!')
+- 142 · **Quản lý** — Formal Requirement Inspection follows IEEE 1028 / Fagan Inspection with a Moderator, Author (BA), Dev Lead, QA Lead, and Scribe logging defects in a formal Review Record Excel sheet (Defect Type: Missing / Ambiguous / Incorrect / Inconsistent; Severity: Major / Minor) — specs cannot exit the Requirement Gate until 100% of Major defects are closed.
+- 152 · **Quản lý** — Fagan Inspection (Thẩm định Fagan)', t('Structured, checklist-driven peer inspection introduced by Michael Fagan (IBM, 1976) that catches 60%+ defects before code execution.
+- 152 · **Quản lý** — Quy trình thẩm định đồng cấp có cấu trúc và checklist do Michael Fagan đề xuất (IBM, 1976), bắt trên 60% lỗi trước khi chạy code.')
+- 159 · **Quản lý** — Inspecting requirements before coding yields up to 100x rework savings (Boehm & Basili, 2001) and catches 60%+ defects early (Fagan, 1976).
+- 159 · **Quản lý** — Review yêu cầu trước khi code tiết kiệm tới 100 lần công sửa lỗi sau phát hành (Boehm & Basili, 2001) và bắt sớm trên 60% lỗi (Fagan, 1976).')
+
+### du-an-mot-minh-5-vai/s04/b8-lab.mjs
+
+- 4 · **Quản lý** — * kèm gợi ý từng bậc, bảng Rubric tự chấm 10 điểm và thử thách nâng cao.
+- 23 · **Cũ** — Bản đồ LabFlow AI'))}${t('): Two interlocking core screens & Use Cases — S22 / UC-12 Create Reservation (Student/Lecturer, Complex 240 LOC) and S25 / UC-20 Approve Reservation Request (Lab Manager/Lecturer, Medium 120 LOC) — plus their shared non-UI partner N4 Email Outbox Sender.
+- 23 · **Cũ** — ): Hai màn hình & Use Case lõi móc xích chặt với nhau — S22 / UC-12 Create Reservation (Student/Lecturer, Complex 240 LOC) và S25 / UC-20 Approve Reservation Request (Lab Manager/Lecturer, Medium 120 LOC) — cộng dịch vụ nền dùng chung N4 Email Outbox Sender.')}
+- 46 · **Quản lý** — + STRIDE-lite) -&gt; Fix Defects / Verify Clean Pass -&gt; Score &gt;= 8/10 Rubric!`, ` [Nhiệm vụ 1 · C2] Bản ghi Phỏng vấn (ELIC-01) + 5 Q&A đóng (đúng 8 cột Excel) -&gt; Nối mã BR
+- 63 · **Quản lý** — + STRIDE-lite) -&gt; Sửa lỗi / Chứng minh đạt -&gt; Chấm Rubric &gt;= 8/10!`)}
+- 76 · **Quản lý** — Explicitly connect Secondary Actor Email Service, include concurrency exceptions (8E1 on UC-12; 6E1 & 6E2 on UC-20), and verify ZERO "System ...", ZERO BR/SM inside Postconditions, and 100% valid nA/nE1 step pointers!
+- 76 · **Quản lý** — Mở trang requirements / spec trên CT Work và tự viết trọn vẹn HAI Đặc tả Use Case 7 dòng bằng văn phong của bạn: UC-12 Create Reservation và UC-20 Approve Reservation Request: nối rõ Secondary Actor Email Service, viết đủ ngoại lệ đồng thời (8E1 ở UC-12; 6E1 & 6E2 ở UC-20), và tự kiểm 0 chữ "System ...", 0 mã BR/SM trong Postcondition, 100% mã bước nA/nE1 khớp bước thật!')}
+- 121 · **Quản lý** — Gợi ý 2 — Phép soát mã chéo trong 1 phút trước khi chấm Rubric'), `${t('Run this exact 4-way ID check across your Requirements Pack:1.
+- 151 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 151 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 173 · **Quản lý** — t('Complete all 5 Tasks on CT Work (LF #2) and your local docs/ + Project Tracking.xlsx, score yourself honestly on the 10-Point Rubric (target ≥ 8/10), and paste the completed scorecard at the bottom of 04-BA-Requirements-Pack.
+- 173 · **Quản lý** — Hoàn tất đủ 5 Nhiệm vụ trên CT Work (LF #2) cùng thư mục docs/ + Project Tracking.xlsx của bạn, tự chấm trung thực vào Bảng Rubric 10 điểm (mục tiêu ≥ 8/10) và dán bảng điểm đã chấm vào cuối trang 04-BA-Requirements-Pack.
+- 178 · **Quản lý** — Cross-ID Consistency (Nhất quán mã chéo)', t('100% matching UC-xx, BR-xx, SM-xx, Screen IDs, and names across SRS, CT Work cards, WBS, and RTM with zero orphans or ghosts.
+- 178 · **Quản lý** — Khớp 100% mọi mã UC-xx, BR-xx, SM-xx, mã màn hình và tên gọi xuyên suốt SRS, thẻ CT Work, WBS và RTM mà không có mã mồ côi hay mã ma.')
+- 197 · **Quản lý** — description: 'Bài lab thực hành 120 phút trên CT Work LF #2 dựng trọn Bộ Hồ sơ Yêu cầu cho lát cắt lõi S22 Create Reservation & S25 Approval Queue: Bản ghi phỏng vấn + 5 Q&A đóng, Main Workflow + 2 Đặc tả UC 7 dòng, BR song ngữ/SM riêng từng trường/Data Dict/NFR Planguage, Ma trận phân quyền + 2 Mockup 5 trạng thái + 2 thẻ AC "1+3+1", SRS v0.9 + RTM 3 bảng + Review chéo 3 mũ (Rubric 10 điểm).
+
+### du-an-mot-minh-5-vai/s04-yeu-cau-ba.mjs
+
+- 105 · **Cũ** — To systematically cover unhappy cases (supporting Quality L2 preparation — confirm exact grading criteria with your lecturer) AND catch OWASP bugs early on every LabFlow Req card, which recommended Given/When/Then AC checklist should hat C2 use?
+- 105 · **Cũ** — Để phủ bài bản các ca lỗi (hỗ trợ chuẩn bị mục tiêu Quality L2 — xác nhận tiêu chí chấm cụ thể với giảng viên) VÀ chặn lỗ hổng OWASP sớm trên mỗi thẻ Req LabFlow, mũ C2 nên dùng checklist thiết kế AC Given/When/Then đề xuất nào?
+- 113 · **Cũ** — The "1 + 3 + 1" Given/When/Then list is a recommended AC design checklist (not a SWP391 rule or automatic L2 guarantee) that helps build happy, unhappy, and Evil security scenarios into every ticket from Day 1; always confirm L2 criteria with your lecturer.
+- 113 · **Cũ** — Bộ "1 + 3 + 1" Given/When/Then là checklist đề xuất để thiết kế AC (không phải quy định SWP391 hay bảo đảm tự động đạt L2), giúp đưa đủ kịch bản đẹp, ca lỗi và bảo mật vào từng thẻ từ Ngày 1; luôn xác nhận tiêu chí chấm L2 với giảng viên.
+
+### du-an-mot-minh-5-vai/s05/b1-chon-kien-truc.mjs
+
+- 7 · **Quản lý** — * Marcin Kolny, "Scaling up the Prime Video audio/video monitoring service and reducing costs by 90%", Prime Video Tech Blog (3/2023);
+- 23 · **Quản lý** — Option 1 (Big Ball of Mud Monolith): throw meat, vegetables, desserts, and dirty dishes onto ONE giant messy table — fast on Day 1, total chaos by Week 3.
+- 46 · **Quản lý** — When ONE person (or ONE 5-student team) splits an app into 8 microservices, there are no 8 teams to benefit from autonomy — you pay 100% of the distributed-systems tax for 0% of the organizational payoff.
+- 47 · **Quản lý** — Khi MỘT người (hoặc MỘT nhóm 5 sinh viên) xé ứng dụng thành 8 microservice, bạn chẳng có 8 đội nào để hưởng lợi tự chủ — bạn gánh 100% thuế hệ thống phân tán để đổi lấy 0% lợi ích tổ chức.')}
+- 56 · **Quản lý** — ${t('Amazon Prime Video Audio/Video Monitoring Service (2023) — 90% cost drop by consolidating ONE monitoring pipeline to a monolith:
+- 56 · **Quản lý** — Dịch vụ giám sát audio/video của Amazon Prime Video (2023) — giảm 90% chi phí khi gộp MỘT công cụ giám sát về monolith:
+- 56 · **Quản lý** — In March 2023, Prime Video senior engineer Marcin Kolny published "Scaling up the Prime Video audio/video monitoring service and reducing costs by 90%" (Prime Video Tech Blog).
+- 56 · **Quản lý** — Moving those components into a single monolithic process (still cleanly modularized in code) eliminated network serialization overhead and cut infrastructure costs by over 90%.
+- 56 · **Quản lý** — Tháng 3/2023, kỹ sư cấp cao Marcin Kolny của Prime Video đăng bài "Scaling up the Prime Video audio/video monitoring service and reducing costs by 90%" (Prime Video Tech Blog).
+- 56 · **Quản lý** — Khi họ gộp các thành phần đó vào MỘT tiến trình đơn khối (vẫn giữ ranh giới module sạch trong code), chi phí tuần tự hoá qua mạng biến mất và hoá đơn hạ tầng giảm hơn 90%.
+- 132 · **Môn** — Spending 3 weeks debugging Kubernetes/Eureka/Kafka means failing to ship WF2 core screens — and SWP391 grading rewards working, well-tested screens and solid defense, never unused infrastructure buzzwords.
+- 132 · **Môn** — Đốt 3 tuần sửa lỗi Kubernetes/Eureka/Kafka đồng nghĩa không giao kịp luồng lõi WF2 — mà hội đồng SWP391 chấm điểm trên sản phẩm chạy thật, test thật và lập luận vững, không chấm điểm theo độ "kêu" của từ khoá hạ tầng.')}
+- 133 · **Quản lý** — ${t('Clean seam for v2 (SEP490 IoT & AI): Keeping iot, knowledge, and assistant as isolated modules behind interfaces (and routing external LLM calls through a timeout/circuit-breaker gateway) means if the AI service crashes or later moves to a Python microservice, core lab booking keeps running with 0% downtime.
+- 133 · **Quản lý** — Đường cắt sạch sẵn cho v2 (IoT & AI ở SEP490): Giữ iot, knowledge và assistant làm các module tách biệt sau interface (và đi qua gateway có timeout/circuit breaker cho LLM) giúp nếu dịch vụ AI sập hay sau này tách sang một dịch vụ Python riêng, lõi đặt phòng lab vẫn chạy bình thường với 0% gián đoạn.')}
+
+### du-an-mot-minh-5-vai/s05/b2-modular-monolith.mjs
+
+- 122 · **Quản lý** — Both are valid — choose ONE option in your Module Map and keep your Package Diagram and actual folders 100% identical!
+- 123 · **Quản lý** — Cả hai cách đều hợp lệ — hãy chốt MỘT phương án trong Bản đồ Module và giữ Sơ đồ gói khớp 100% thư mục code thật!')}
+
+### du-an-mot-minh-5-vai/s05/b3-thiet-ke-csdl.mjs
+
+- 152 · **Quản lý** — Column names, nullability, PK/FK/UN/NN marks, and enum values match your Flyway SQL 100%.
+- 152 · **Quản lý** — Tên cột, quyền null, đánh dấu PK/FK/UN/NN và giá trị enum khớp 100% với file Flyway SQL.')
+- 167 · **Quản lý** — Always keep Report 4 SDS §1.3 7-column tables synchronized 100% with your Flyway SQL files and prove concurrency on real PostgreSQL via Testcontainers.
+- 167 · **Quản lý** — Luôn đồng bộ 100% bảng 7 cột Report 4 SDS §1.3 với file Flyway SQL và chứng minh đồng thời trên PostgreSQL thật bằng Testcontainers.')
+
+### du-an-mot-minh-5-vai/s05/b4-hop-dong-api-openapi.mjs
+
+- 156 · **Quản lý** — 100% alignment between SRS §5.2, OpenAPI examples, and Report 4 SDS §4.6.
+- 156 · **Quản lý** — Khớp 100% giữa SRS §5.2, ví dụ OpenAPI và Report 4 SDS §4.6.')
+
+### du-an-mot-minh-5-vai/s05/b6-sequence-state-diagram.mjs
+
+- 6 · **Quản lý** — * Không lặp ký pháp UML cơ bản ở SWD392 — dẫn link và dạy cách vẽ Sequence & State Diagram thực chiến khớp 100% code và vượt mọi câu vặn hội đồng.
+- 15 · **Quản lý** — Under hat C3 (Dev BE Lead), you learn to draw code-accurate diagrams as PlantUML text in Git BEFORE coding core flows — and keep them 100% synced in every commit.
+- 38 · **Quản lý** — ${t('Names MUST match real code 100%: Every participant (ReservationController, ReservationService, ReservationRepository) and method signature (create(req, user, key)) must match the exact Java class and method names at your release tag.
+- 38 · **Quản lý** — Tên lớp & hàm PHẢI khớp code thật 100%: Mọi participant (ReservationController, ReservationService, ReservationRepository) và tên phương thức (create(req, user, key)) phải giống hệt code Java tại tag phát hành.')}
+- 95 · **Quản lý** — BR-06 approval, BR-07 cancel window, BR-08 check-in, BR-09 no-show; decide explicitly in SRS whether PENDING_APPROVAL → CANCELLED is allowed and keep your matrix and Java enum 100% consistent!):
+- 95 · **Quản lý** — (gợi ý: gắn đúng mã BR-xx đã chốt ở SRS Chương 4 — vd BR-06 cần duyệt, BR-07 hạn huỷ, BR-08 cửa sổ check-in, BR-09 no-show, còn rejectReason ghi đúng số BR-xx bạn đặt ở Chương 4; quyết định rõ có cho phép PENDING_APPROVAL → CANCELLED không để ma trận và enum Java khớp nhau 100%!):')}
+- 105 · **Quản lý** — ${t('Clean Java Domain Pattern (E-commerce OrderStatus example, ≤ 20 lines — matches the matrix above 100%): Put transition guards directly on your Entity/Enum so no service or controller can ever sneak around the state machine:
+- 105 · **Quản lý** — Mẫu Java gọn sạch trong Entity (ví dụ OrderStatus sàn TMĐT, ≤ 20 dòng — khớp 100% ma trận ở trên): Đặt chốt canh chuyển trạng thái ngay trong Entity/Enum để không service hay controller nào đi vòng qua máy trạng thái được:')}
+- 133 · **Quản lý** — ${t('Drawing diagrams ONLY in Week 10 to fill Report 4: Diagrams become rushed fiction that contradicts real code.
+- 133 · **Quản lý** — Đợi tới Tuần 10 mới vẽ bù cho đủ Report 4: Sơ đồ trở thành truyện hư cấu vẽ vội lệch hẳn code thật.
+- 147 · **Quản lý** — Agile Teamwork 9.3 — Đọc tài liệu BD/DD')) + t(') and pair state transition tables directly with QA's State Transition Testing (SWT301) to prove 100% coverage of both valid AND invalid transitions.
+- 147 · **Quản lý** — ) và nối thẳng Bảng Chuyển trạng thái với kỹ thuật State Transition Testing của QA (SWT301) để chứng minh phủ 100% cả bước chuyển hợp lệ LẪN bước chuyển bị cấm.')
+- 152 · **Quản lý** — t('Complete the State Transition Matrix first for LabFlow's 2 core slice entities (Reservation and MaintenanceTicket — matching Lab 5.8, then extend to WaitlistEntry and Loan in Iteration 2/3) in CT Work docs — explicitly noting every Guard Condition, Atomic Side-Effect, and at least 3 forbidden illegal transitions for C5 QA to test.
+- 152 · **Quản lý** — Hoàn thiện trước Ma trận Chuyển trạng thái cho 2 thực thể lõi của lát cắt hiện tại (Reservation và MaintenanceTicket — khớp đúng Lab 5.8, rồi mở rộng sang WaitlistEntry và Loan ở Iteration 2/3) trong docs của CT Work — ghi rõ Điều kiện canh, Hệ quả nguyên tử và ít nhất 3 bước chuyển bị cấm để C5 QA viết test.
+- 152 · **Quản lý** — Zero missing resource-release side-effects on terminal states; BR-13 (separate verifier on Maintenance Ticket) is explicitly enforced as a guard; matrix and enum transitions match 100%.
+- 152 · **Quản lý** — Không sót bước nhả tài nguyên ở các trạng thái kết thúc; BR-13 (người duyệt khác người sửa ở Maintenance Ticket) được ghi tường minh trong điều kiện canh; ma trận và enum khớp nhau 100%.')
+- 165 · **Quản lý** — Every examiner-proof Sequence Diagram stays ≤ 10 lifelines, matches Java class/method names 100%, marks @Transactional and Outbox boundaries, and includes critical alt/else error branches (409, 403, timeout/fallback).
+- 165 · **Quản lý** — Mọi Sequence Diagram chuẩn bảo vệ giữ ≤ 10 lifeline, khớp 100% tên lớp/hàm Java, ghi rõ @Transactional và Outbox, và lộ đủ nhánh lỗi alt/else trọng yếu (409, 403, timeout/fallback).')
+
+### du-an-mot-minh-5-vai/s05/b7-report4-sds-review.mjs
+
+- 29 · **Môn** — For the basic SWP391 SDS Template2 walkthrough ("Apply Job") and UML-to-Report-4 mapping details, review
+- 30 · **Môn** — Để xem thêm ví dụ mẫu Template2 SDS của SWP391 ("Apply Job") và cách đặt sơ đồ vào Report 3/4, xem
+- 30 · **Môn** — swp391-3-sds-document', t('SWP391 3.5 — Writing SDS (Template2)
+- 30 · **Môn** — SWP391 3.5 — Viết tài liệu SDS (Template2)'))}${t(' and
+
+### du-an-mot-minh-5-vai/s05/b8-lab.mjs
+
+- 4 · **Quản lý** — * kèm gợi ý từng bậc, bảng Rubric tự chấm 10 điểm và thử thách nâng cao.
+- 18 · **Quản lý** — This 120-minute hands-on lab (active work, excluding the cooling-off break) guarantees your Backend, Database, API, Frontend, and Security blueprints agree 100% BEFORE Chapter 6 coding begins.
+- 19 · **Quản lý** — Bài lab thực hành 120 phút làm việc thực (chưa tính thời gian nghỉ để đầu óc nguội) này đảm bảo toàn bộ thiết kế Backend, CSDL, API, Frontend và Bảo mật của bạn khớp nhau 100% TRƯỚC KHI bắt tay vào code Chương 6.')}
+- 94 · **Quản lý** — ${t('Complete the State Transition Matrix for LabFlow's 2 core slice entities: Reservation + MaintenanceTicket (matching Lesson 5.6; you will extend the same template to WaitlistEntry and Loan in Iteration 2/3) — explicitly listing Guard Conditions, Atomic Side-Effects releasing active = false, and ≥ 3 forbidden transitions returning 409.
+- 94 · **Quản lý** — Hoàn thiện Ma trận Chuyển trạng thái cho 2 thực thể lõi của lát cắt hiện tại: Reservation + MaintenanceTicket (khớp Bài 5.6; bạn sẽ mở rộng cùng mẫu sang WaitlistEntry và Loan ở Iteration 2/3) — ghi rõ Điều kiện canh, Hệ quả nguyên tử nhả active = false và ≥ 3 bước chuyển bị cấm trả 409.
+- 106 · **Quản lý** — Module boundary leakage (C3/C5): Does any class diagram or dependency arrow reach directly into another module's internal repository/entity instead of going through its public Facade or Domain Event?3.
+- 108 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 108 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 113 · **Quản lý** — CSDL Vật lý §1.3 & Bằng chứng Postgres 23P01 thật'), '2', t('Unified USERS table; 7-column §1.3 tables match SQL 100%; live Postgres 16 test proves overlap → 23P01, adjacent [09,11)/[11,13) → OK, and cancelled slot reusable.
+- 113 · **Quản lý** — Bảng USERS thống nhất; bảng 7 cột §1.3 khớp SQL 100%; chạy thử trên Postgres 16 thật chứng minh trùng → 23P01, liền kề [09,11)/[11,13) → OK, huỷ xong đặt lại được.'), '___ / 2
+- 121 · **Quản lý** — Author seq-uc40-ask-lab-assistant.puml for LabFlow v2's RAG pipeline showing: (1) AccessScopeResolver applying permission filter WHERE scope_id = ANY(?) INSIDE PostgreSQL pgvector BEFORE top-k ranking, (2) NO_ANSWER (SM-40) when similarity falls below threshold BR-33, and (3) LlmGateway timeout/circuit-breaker FALLBACK returning source passages while core lab booking stays 100% online!
+- 121 · **Quản lý** — Viết thêm seq-uc40-ask-lab-assistant.puml cho đường ống RAG của LabFlow v2 thể hiện đủ: (1) AccessScopeResolver áp bộ lọc quyền WHERE scope_id = ANY(?) NGAY TRONG câu SQL pgvector TRƯỚC khi xếp hạng top-k, (2) nhánh NO_ANSWER (SM-40) khi điểm tương đồng dưới ngưỡng BR-33, và (3) nhánh FALLBACK khi LlmGateway timeout/mở circuit breaker trả đoạn trích gốc trong khi lõi đặt phòng vẫn chạy 100%!')}`)}
+- 125 · **Quản lý** — Biến bài lab này thành Tuần 3 Chốt Kiến trúc & Thiết kế của cả nhóm: Thứ Hai C1+C3 chốt ADR-001/002 + Bản đồ Module + Flyway V1; tới tối Thứ Năm mỗi bạn hoàn tất OpenAPI, Cây Component FE và PlantUML Class/Sequence cho đúng lát cắt của mình; chiều Thứ Sáu cả 5 người review chéo bản nháp SDS trên CT Work reviews trước khi bất kỳ ai gõ dòng controller đầu tiên.')
+- 130 · **Quản lý** — t('Complete all 5 Tasks on CT Work (LF #2) and your local repo (docs/adr/, docs/api/, docs/diagrams/sds/, Project Tracking.xlsx), prove the live PostgreSQL 23P01 test, score yourself honestly on the 10-Point Rubric (target ≥ 8/10), and paste the scorecard at the bottom of 05-System-Design-Pack.
+- 130 · **Quản lý** — Hoàn tất trọn vẹn 5 Nhiệm vụ trên CT Work (LF #2) và repo cục bộ (docs/adr/, docs/api/, docs/diagrams/sds/, Project Tracking.xlsx), chạy chứng minh lỗi 23P01 trên PostgreSQL thật, tự chấm trung thực vào Bảng Rubric 10 điểm (mục tiêu ≥ 8/10) và dán bảng điểm vào cuối trang 05-System-Design-Pack.
+- 154 · **Quản lý** — description: 'Bài lab thực hành 120 phút làm việc thực (chưa tính nghỉ) trên CT Work LF #2 & repo dựng trọn Bộ Hồ sơ Thiết kế cho lát cắt lõi S22 Create Reservation & S25 Approval Queue: ADR-001/002 + Bản đồ Module 5 Nguyên tắc, Bảng CSDL 7 cột §1.3 + lệnh Docker chạy thử lỗi 23P01 trên Postgres 16 thật, OpenAPI 3.1 + Kiến trúc Frontend 4 nhóm State, 3 sơ đồ PlantUML (kèm công cụ biên dịch) + Ma trận trạng thái 2 thực thể lõi, Bản nháp Report 4 SDS + đồng bộ RTM + Design Review chéo 3 mũ & 6 chữ STRIDE (Rubric 10 điểm).
+
+### du-an-mot-minh-5-vai/s06/b1-repo-cau-truc-readme.mjs
+
+- 39 · **Quản lý** — ${t('For a 1-person (5-role) or 5-student capstone with one backend, one frontend, one database, and one release package, a single monorepo (backend/ + frontend/ + database/ + docs/ + docker-compose.yml) beats splitting into two repos: one Git tag (iter1, iter2, iter3) freezes the exact matching backend, frontend, migration, and docs together; one PR can deliver a full vertical slice without version drift; and your Software Package matches a single commit SHA.
+- 39 · **Quản lý** — Với đồ án 1 người (5 vai) hoặc nhóm 5 sinh viên có một backend, một frontend, một CSDL và một gói nộp, dùng một kho chung (monorepo) gồm backend/ + frontend/ + database/ + docs/ + docker-compose.yml vượt trội hơn tách hai repo: đúng một tag Git (iter1, iter2, iter3) đóng băng trọn bộ backend, frontend, migration và tài liệu khớp nhau; một PR giao trọn lát cắt dọc mà không lệch phiên bản; và Software Package trỏ về đúng một commit SHA duy nhất.')}
+- 95 · **Quản lý** — /-; tag theo mốc/SemVer'), 'feat/lf-22-reservation-wizard, iter1
+- 104 · **Quản lý** — &gt; Mode note (if solo 5-role): 1 developer operating 5 roles (C1–C5) transparently; 100% hand-coded.
+
+### du-an-mot-minh-5-vai/s06/b2-git-flow-mot-nguoi.mjs
+
+- 15 · **Quản lý** — When nobody else is pushing to your repository, pushing straight to main with messages like "update" and "fix bug 2" feels faster — until you break a working flow two days before Iteration 2, cannot trace which commit touched a business rule, or face a defense panel looking at an unreadable commit graph.
+- 16 · **Quản lý** — Khi chẳng có ai khác cùng push vào kho mã, việc đẩy thẳng lên main với lời nhắn "update" hay "fix bug 2" có vẻ rất nhanh — cho tới lúc bạn làm hỏng luồng đang chạy chỉ hai ngày trước mốc Iteration 2, không tra nổi commit nào đã đụng vào một business rule, hoặc ngồi trước hội đồng nhìn vào lịch sử commit rối mù.
+- 55 · **Quản lý** — Move CT Work card -&gt; "Done" (at Milestone end: C1 tags iter1 / iter2 / iter3)
+- 66 · **Môn** — Tag các mốc nộp
+- 66 · **Môn** — Annotated tag (git tag -a) trên commit main xanh; không bao giờ dời tag đã nộp'), 'iter1, iter2, iter3, v1.0-swp391-reference', t('Immutable proof matching Software Package & video demo (see
+- 92 · **Môn** — - [ ] 100% hand-coded (AI used strictly as reviewer/mentor, logged in Template5)
+- 150 · **Môn** — Đối tượng tag đầy đủ trong Git (git tag -a) lưu người tạo, ngày và ghi chú — điểm neo bất biến cho mốc nộp và Software Package.')
+- 157 · **Quản lý** — Stay 100% honest: run 5-person Git discipline under ONE real GitHub identity — never forge fake team accounts.
+- 157 · **Quản lý** — Giữ trung thực 100%: vận hành kỷ luật Git như 5 người dưới ĐÚNG MỘT danh tính GitHub thật — tuyệt đối không tạo tài khoản nhóm giả.')
+
+### du-an-mot-minh-5-vai/s06/b3-ci-toi-thieu-dod.mjs
+
+- 38 · **Quản lý** — 🤖 CI Robot (from Iteration 2)
+- 38 · **Quản lý** — 🤖 Máy CI (từ Iteration 2)
+- 119 · **Quản lý** — Minimal CI expands into full CI/CD Quality Gates: SonarQube static analysis (blocking PRs with new Critical code smells or coverage &lt; 80% on new code), SAST/dependency vulnerability scanners (Snyk/Trivy/Dependabot), Docker image build + SBOM signing, and automated deployment to Dev/Staging environments after merge.
+- 119 · **Quản lý** — CI tối thiểu mở rộng thành Cổng Chất Lượng CI/CD đầy đủ: phân tích tĩnh SonarQube (chặn PR có lỗi nghiêm trọng mới hoặc độ phủ mã mới &lt; 80%), máy quét lỗ hổng thư viện/SAST (Snyk/Trivy/Dependabot), dựng ảnh Docker + ký SBOM và tự động triển khai lên môi trường Dev/Staging sau khi merge.')
+
+### du-an-mot-minh-5-vai/s06/b4-docker-compose-seed-env.mjs
+
+- 16 · **Quản lý** — Bài này dạy bạn biến toàn bộ môi trường lập trình thành một lệnh dựng sạch, tái lập 100% bằng Docker Compose, tập lệnh dữ liệu mẫu (seed) chạy lại an toàn và tách cấu hình theo môi trường (Twelve-Factor Nguyên tắc III & X) — dùng lại được cho mọi đề tài và áp mẫu trên LabFlow AI.')}
+- 90 · **Môn** — bắt buộc chạy trước mỗi mốc nộp (lưu ý: bọc psql trong nháy đơn sh -c để $POSTGRES_USER và $POSTGRES_DB được mở rộng ngay bên trong container, tránh lỗi rỗng biến khi shell máy chủ chưa export .env):')}
+- 117 · **Quản lý** — We follow Twelve-Factor parity: Docker Compose pins exact PostgreSQL 16 with a healthcheck and localhost-only port binding, Flyway owns 100% of schema migrations with Hibernate set to validate, all credentials live in environment variables documented in .env.example, and an idempotent dev-seed script using relative dates (CURRENT_DATE) creates realistic fake demo accounts per role — verified before every milestone with docker compose down -v followed by a fresh boot.
+- 117 · **Quản lý** — Em áp dụng chuẩn Twelve-Factor: Docker Compose ghim đúng PostgreSQL 16 kèm healthcheck và chỉ mở cổng trên localhost, Flyway nắm 100% migration với Hibernate đặt chế độ validate, mọi bí mật nằm trong biến môi trường khai báo ở .env.example, và một script seed idempotent dùng ngày tương đối (CURRENT_DATE) tạo sẵn bộ tài khoản demo giả theo từng vai — được diễn tập trước mỗi mốc bằng lệnh xoá trắng volume rồi dựng lại từ đầu.')
+- 142 · **Môn** — Diễn tập docker compose down -v → dựng sạch → chạy seed hai lần trước mọi mốc nộp để ngày demo không bao giờ gặp bất ngờ.')
+
+### du-an-mot-minh-5-vai/s06/b5-tu-review-code-ai.mjs
+
+- 50 · **Quản lý** — Spend 100% of your brain on what machines cannot understand:
+- 50 · **Quản lý** — Dành trọn 100% trí não cho những thứ máy không tự hiểu được:')}
+- 63 · **Quản lý** — To enforce the 100% hand-coded mentor law (
+- 63 · **Quản lý** — Để giữ tuyệt đối luật tự code tay 100% (
+- 63 · **Môn** — CT Work helps you stay in the Green Zone: tick "Critic only" when you start a CuongMini code review (mentor mode — no code is written, every suggestion comes back as a guiding question; make it the project default with settings.aiReviewMode = critic), and every AI review automatically adds a row to the AI Usage log (School › AI usage), where you fill the Decision column (Accepted / Partly / Rejected) — the export writes it at the start of Template5's "Student's Validation / Modification" column:
+- 63 · **Môn** — CT Work giúp bạn ở yên trong Vùng Xanh: tick "Critic only" khi bắt đầu CuongMini review code (chế độ mentor — không viết code, mọi gợi ý trả về dạng câu hỏi dẫn dắt; đặt làm mặc định dự án bằng settings.aiReviewMode = critic), và mỗi lượt AI review tự thêm một dòng vào AI Usage log (School › AI usage), nơi bạn điền cột Decision (Accepted / Partly / Rejected) — file xuất ghi giá trị này ở đầu cột "Student's Validation / Modification" của Template5:')}
+- 70 · **Môn** — Hiding AI review usage — remember to log your weekly AI critic sessions honestly in SWP391 AI Usage Report (Template5) (see
+- 70 · **Môn** — Giấu việc nhờ AI phản biện — luôn ghi nhận trung thực các phiên nhờ AI review vào AI Usage Report (Template5) mỗi tuần (xem ')+ac('software-development-project
+- 86 · **Môn** — - Logged in Template5 AI Usage Report? [ ] Yes (Role: Code Critic only)
+- 118 · **Môn** — AI Usage Report (Template5)', t('Weekly SWP391 disclosure log documenting honestly where AI was used (e.g., review critic, concept Q&A) and confirming code authorship.
+- 124 · **Môn** — Always run "My Eyes First, AI Second": use CT Work AI review strictly as an X-ray critic (never ghostwriting), watch out for Stanford's false-confidence trap (ACM CCS 2023), and log honestly in Template5.
+- 124 · **Môn** — Luôn áp dụng "Mắt mình soi trước, AI soi sau": dùng AI review trên CT Work đúng vai máy chụp X-quang (cấm viết hộ), cảnh giác bẫy tự tin ảo (Stanford ACM CCS 2023) và khai báo trung thực trong Template5.')
+
+### du-an-mot-minh-5-vai/s06/b6-lab.mjs
+
+- 5 · **Quản lý** — * có Bài test cố tình làm ĐỎ + khoảng nghỉ làm nguội + Tự Review 4 lượt + AI Critic không viết hộ, kèm Rubric 10 điểm.
+- 14 · **Quản lý** — This two-session hands-on lab (150–180 minutes across two days) walks you step by step through commissioning your real LabFlow repository (or any chosen project) and grading it against a strict 10-point Rubric.
+- 15 · **Quản lý** — Bài lab thực hành hai phiên (150–180 phút trải qua hai ngày) này dẫn bạn từng bước nghiệm thu kho mã thật của LabFlow (hoặc bất kỳ đề tài nào bạn chọn) và tự chấm bằng thang Rubric 10 điểm khắt khe.')}
+- 19 · **Quản lý** — In this lab, you are pressure-testing your engineering foundation on ONE small walking-skeleton ticket (e.g., Healthcheck + first Building/Lab lookup endpoint or your chosen starter card) before scaling up to Iteration 1.
+- 20 · **Quản lý** — Trong bài lab này, bạn đang thử áp toàn bộ nền kỹ thuật trên ĐÚNG MỘT thẻ khung sườn nhỏ (vd API Healthcheck + màn tra cứu đầu tiên hoặc thẻ khởi động của bạn) trước khi tăng tốc vào Iteration 1.')}
+- 24 · **Quản lý** — Session B (75–90 min) executes the Clean-Machine README test, double seed check, the 4-Pass Self-Review + AI Critic check (zero ghostwriting), hand-coded fixes, C1 merge, and Rubric self-grading.
+- 24 · **Quản lý** — Phiên B (75–90 phút) chạy bài test README máy sạch, kiểm seed hai lần, Tự Review 4 Lượt + AI phản biện (cấm viết hộ), tự gõ tay bản sửa, C1 merge và tự chấm Rubric.')}
+- 28 · **Quản lý** — ${t('100% hand-coded law: Type every config file, SQL line, and starter endpoint yourself — use this lab's checklists and hints strictly as guides, never copying complete LabFlow solutions.
+- 28 · **Quản lý** — Luật tự code tay 100%: Tự tay gõ mọi tệp cấu hình, câu SQL và endpoint khung — chỉ dùng checklist và gợi ý của bài lab để tự kiểm chứng, không sao chép code hoàn chỉnh của LabFlow.')}
+- 57 · **Môn** — | [Task 6 · C1 Purple] Verify CI GREEN + Evidence on CT Work card + Template5|
+- 58 · **Quản lý** — | | -&gt; Squash & Merge PR -&gt; Card to Done -&gt; Score Rubric |
+- 87 · **Quản lý** — Trên CT Work LF #2, chọn một thẻ Foundation/khởi động Iteration 1 thật (ghi đúng mã LF-xx) và kéo sang In Progress.
+- 99 · **Quản lý** — ${t('Task 6 — C1 Maintainer Sign-Off, Merge, Evidence & Rubric Self-Score (15 min · Session B)
+- 99 · **Quản lý** — Nhiệm vụ 6 — C1 Maintainer Chốt Cổng, Merge, Evidence & Tự chấm Rubric (15 phút · Phiên B)
+- 102 · **Quản lý** — ${t('Execute Squash and merge on GitHub (confirming the PR title follows Conventional Commits with LF-xx), auto-delete the feature branch, move the CT Work card to Done, and record your honest Rubric score below inside CT Work docs (page 06-Engineering-Foundation-Audit).
+- 102 · **Quản lý** — Bấm Squash and merge trên GitHub (kiểm tiêu đề PR theo Conventional Commits có mã LF-xx), xoá nhánh tính năng, kéo thẻ CT Work sang Done, và ghi bảng điểm Rubric tự chấm trung thực bên dưới vào trang 06-Engineering-Foundation-Audit trong docs của CT Work.')}
+- 121 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 121 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 129 · **Môn** — Real ≥ 1h/overnight gap between Session A & B; manual 4-pass record completed BEFORE AI critic; zero AI-ghostwritten code; logged honestly in Template5; Squash-Merged by C1.
+- 129 · **Môn** — Khoảng nghỉ thật ≥ 1 giờ/qua đêm giữa Phiên A & B; hoàn tất bản soi 4 lượt bằng mắt TRƯỚC AI phản biện; 0 dòng code AI viết hộ; khai báo Template5; C1 Squash & Merge gọn.
+- 129 · **Môn** — Self-review + AI critic completed with hand-coded fixes, but cooling-off gap was skipped OR review notes missed 1–2 of the 4 passes / Template5 entry.
+- 129 · **Môn** — Có tự review + AI phản biện và tự gõ tay bản sửa, nhưng bỏ qua khoảng nghỉ làm nguội HOẶC ghi chép thiếu 1–2 lượt / chưa ghi Template5.
+- 143 · **Quản lý** — t('Complete Tasks 1–6 across Session A and Session B (respecting the ≥ 1h / overnight gap) on your real LabFlow GitHub repository and CT Work LF #2, then record your self-graded Rubric (≥ 8/10) in CT Work docs/06-Engineering-Foundation-Audit.
+- 143 · **Quản lý** — Hoàn tất Nhiệm vụ 1–6 qua Phiên A và Phiên B (giữ đúng khoảng nghỉ ≥ 1 giờ / qua đêm) trên kho GitHub thật của LabFlow và CT Work LF #2, rồi lưu bảng tự chấm Rubric (≥ 8/10) trong trang docs/06-Engineering-Foundation-Audit trên CT Work.
+- 143 · **Quản lý** — Your first ticket PR is Squash-Merged into protected main with green CI, Red-to-Green gate evidence, clean-machine double-seed verification, 4-pass + AI critic record, and Rubric score ≥ 8/10.
+- 143 · **Quản lý** — PR thẻ đầu tiên của bạn đã được Squash & Merge vào nhánh main có khoá bảo vệ kèm CI xanh, bằng chứng cổng Đỏ→Xanh, xác nhận máy sạch + seed hai lần, biên bản soi 4 lượt + AI phản biện và điểm Rubric ≥ 8/10.')
+- 155 · **Quản lý** — Keep Session A and Session B separated by a genuine cooling-off gap, run your 4-pass manual review before AI critic, and reach ≥ 8/10 on the Rubric before starting Chapter 7 (Iteration 1).
+- 155 · **Quản lý** — Giữ Phiên A và Phiên B cách nhau bằng khoảng nghỉ làm nguội thật, soi tay 4 lượt trước khi bấm AI phản biện và đạt ≥ 8/10 trên Rubric trước khi bước sang Chương 7 (Iteration 1).')
+- 166 · **Quản lý** — description: 'Bài lab nghiệm thu Chương 6 hai phiên trên CT Work LF #2 + GitHub: dựng khung repo vệ sinh, Docker Compose + Postgres 16 + seed idempotent, CI tối thiểu + khoá nhánh main cấm admin vượt, Bài test cố tình làm ĐỎ, kiểm thử máy sạch, Tự Review 4 lượt + AI phản biện và thang chấm Rubric 10 điểm.
+
+### du-an-mot-minh-5-vai/s06-nen-ky-thuat.mjs
+
+- 32 · **Cũ** — It increases the LOC value of each screen
+- 32 · **Cũ** — Nó tăng giá trị LOC của từng màn
+- 145 · **Quản lý** — Catching BOLA in Pass 2 before merge prevents critical security leakage.
+- 168 · **Quản lý** — Aim for at least 10/12 before moving on to Chapter 7 (Iteration 1 End-to-End).
+- 173 · **Quản lý** — Hãy đặt mục tiêu đạt tối thiểu 10/12 trước khi bước sang Chương 7 (Iteration 1 từ đầu tới cuối).
+
+### du-an-mot-minh-5-vai/s07/b1-sprint-planning.mjs
+
+- 3 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn).
+- 15 · **Quản lý** — Many student capstones silently derail right before coding begins: they enter Iteration 1 with a wish list instead of a capacity-checked Sprint Plan.
+- 16 · **Quản lý** — Nguyên nhân là vào Iteration 1 bằng danh sách ước muốn thay vì kế hoạch kiểm sức chứa.
+- 20 · **Cũ** — In Iteration 1, your calendar hours and SWP391 MaxLOC cap are your 7 kg scale.
+- 20 · **Cũ** — Over-packing a sprint does not make you finish more — it leaves you with eight half-baked screens stuck at Quality L1 (50% credit) and zero demoable flows.
+- 21 · **Cũ** — Ở Iteration 1, số giờ thật mỗi tuần và trần MaxLOC là chiếc cân 7 kg đó.
+- 21 · **Quản lý** — Nhồi quá tải sprint chỉ khiến bạn ôm nhiều màn dở dang ở mức L1 (mất nửa điểm) mà không có luồng nào demo trọn vẹn.')}
+- 29 · **Môn** — Here we zoom into the exact 5-step solo-5-role Sprint Planning protocol you run before Iteration 1 begins.
+- 29 · **Môn** — Tại đây ta đi thẳng vào quy trình Sprint Planning 5 bước cho công ty một người 5 vai mà bạn chạy trước khi Iteration 1 mở màn.')}
+- 33 · **Quản lý** — (Available days x Focus hours/day x 0.75 buffer) -&gt; NEVER 100%!
+- 41 · **Quản lý** — ("By end of Iter 1, a user can X, Y, Z end-to-end on clean DB")
+- 45 · **Cũ** — (Priority P0/P1 first -&gt; Target L2 quality -&gt; Committed Hrs &lt;= 75% cap & check MaxLOC)
+- 54 · **Quản lý** — Never plan for 100% of your calendar hours.
+- 54 · **Quản lý** — Subtract lectures, exams, OJT shifts, rest day (Day 7), and reserve 25% buffer for unexpected debugging, lecturer review fixes, and closing documentation.
+- 54 · **Quản lý** — Example formula: if you have 6 working days/week × 4 focused hours/day = 24 raw hours/week, your plannable capacity is 24 × 0.75 = 18 hours/week (about 54 hours for a 3-week Iteration 1, or ~6.75 person-days at 8h/pd).
+- 55 · **Quản lý** — Tuyệt đối không lập kế hoạch kín 100% quỹ giờ trên lịch.
+- 55 · **Quản lý** — Hãy trừ giờ lên lớp, thi cử, ca làm OJT, ngày nghỉ (Ngày 7) và giữ lại 25% dự phòng cho gỡ lỗi phát sinh, sửa góp ý giảng viên và làm hồ sơ cuối vòng.
+- 55 · **Quản lý** — Công thức mẫu: nếu bạn có 6 ngày làm/tuần × 4 giờ tập trung/ngày = 24 giờ thô/tuần, thì sức chứa được phép lập kế hoạch là 24 × 0,75 = 18 giờ/tuần (khoảng 54 giờ cho một Iteration 1 dài 3 tuần, tức ~6,75 ngày công tính theo 8 giờ/ngày).
+- 64 · **Cũ** — A strong Sprint Goal states the exact deliverable capability and milestone artifacts due on Demo Day: "By SWP-M1 (25/10): registration, login, backend RBAC, shared layout, and Building/Lab management (S13/S14) run at Quality L2 on a clean Docker database; SRS §1, SDS §1–2, and wireframes are approved; repo is tagged iter1." Notice that Equipment screens (S16/S17) belong to Week 4 (starting 26/10) in LabFlow's roadmap, so we treat them as P2 stretch — if time runs tight in Week 3, you immediately know what stays out without breaking the Sprint Goal.
+- 65 · **Cũ** — Một Sprint Goal tốt nêu rõ năng lực chạy thật và hồ sơ mốc cần giao vào ngày Demo: "Tới mốc SWP-M1 (25/10): đăng ký, đăng nhập, RBAC backend, layout chung và quản lý Lab/Building (S13/S14) chạy đạt Quality L2 trên CSDL Docker sạch; SRS §1, SDS §1–2 và wireframe đã được duyệt; repo gắn tag iter1." Chú ý rằng các màn Thiết bị (S16/S17) thuộc Tuần 4 (từ 26/10) theo lộ trình LabFlow, nên ta xếp thành P2 dự phòng — nếu Tuần 3 căng giờ, bạn biết ngay phần nào để lại mà không vỡ Sprint Goal.')}
+- 67 · **Cũ** — ${t('Step 4 & Step 5 — Select Complete Screens (Vertical Slices) + Check MaxLOC + Slice into 5 Hat Tasks
+- 67 · **Cũ** — Bước 4 & Bước 5 — Chọn làm trọn từng màn + Kiểm MaxLOC + Chẻ 5 việc theo mũ vai
+- 69 · **Cũ** — swp391-4-complexity-loc-grade
+- 69 · **Cũ** — SWP391 4.3 — LOC & Quality
+- 69 · **Cũ** — : every screen must reach Quality L2 (75% LOC — happy + unhappy cases) before opening a new screen.
+- 69 · **Cũ** — What is MaxLOC?
+- 69 · **Cũ** — In SWP391, LOC is NOT raw code lines — it is complexity credit per screen (S = 60, M = 120, C = 240) multiplied by quality (L1 = 50%, L2 = 75%, L3 = 100%), compared against your iteration ceiling (e.g., 180/240/660 or 240/240/720 — ask your lecturer which MaxLOC table applies and log the answer in Q&A).
+- 69 · **Cũ** — : mọi màn hình phải đạt Quality L2 (75% LOC — đủ happy + unhappy case) trước khi mở màn mới.
+- 69 · **Cũ** — MaxLOC là gì?
+- 69 · **Cũ** — Trong SWP391, LOC không phải số dòng code thật mà là điểm quy đổi độ phức tạp (S = 60, M = 120, C = 240) nhân hệ số chất lượng (L1 = 50%, L2 = 75%, L3 = 100%), so với trần điểm mỗi vòng (vd bảng 180/240/660 hay 240/240/720 — hãy hỏi giảng viên bảng nào áp dụng và ghi vào Q&A).
+- 71 · **Quản lý** — Fillable Sprint Planning Sheet (reusable blank template + LabFlow Iteration 1 worked rows)
+- 71 · **Quản lý** — Bảng Sprint Planning điền được (mẫu trống dùng lại được + ví dụ Iteration 1 của LabFlow)')}
+- 73 · **Cũ** — Effort (hrs / LOC)
+- 73 · **Cũ** — Ước lượng (giờ / LOC)
+- 75 · **Cũ** — __ hrs · __ LOC (L2=__)
+- 75 · **Cũ** — __ giờ · __ LOC (L2=__)
+- 76 · **Cũ** — WF0 · S (60)', `${mu('C1', en)}`, t('6 hrs · 60 LOC (L2=45)
+- 76 · **Cũ** — 6 giờ · 60 LOC (L2=45)
+- 77 · **Cũ** — WF0 · M (120)', `${mu('C1', en)}`, t('10 hrs · 120 LOC (L2=90)
+- 77 · **Cũ** — 10 giờ · 120 LOC (L2=90)
+- 78 · **Cũ** — WF0 · M (120)', `${mu('C3', en)}`, t('10 hrs · 120 LOC (L2=90)
+- 78 · **Cũ** — 10 giờ · 120 LOC (L2=90)
+- 79 · **Cũ** — WF1 · M+M (240)', `${mu('C2', en)}`, t('14 hrs · 240 LOC (L2=180)
+- 79 · **Cũ** — 14 giờ · 240 LOC (L2=180)
+- 80 · **Cũ** — WF1 · M+C (360)', `${mu('C4', en)}`, t('16 hrs · 360 LOC — excluded from total
+- 80 · **Cũ** — 16 giờ · 360 LOC — dự phòng, không tính vào tổng
+- 81 · **Quản lý** — t('TOTAL COMMITTED (P0+P1)[Template: 75% Capacity = __h
+- 81 · **Quản lý** — TỔNG CAM KẾT (P0+P1)[Mẫu: Sức chứa 75% = __h]'), 'P0 + P1', t('5 screens committed
+- 81 · **Quản lý** — 75% Cap = 54 hrs(18h × 3 wks)
+- 81 · **Quản lý** — Trần 75% = 54 giờ(18h × 3 tuần)
+- 81 · **Cũ** — 40 hrs ≤ 54 hrs ✅540 LOC (L2 = 405)MaxLOC: ask lecturer, log in Q&A
+- 81 · **Cũ** — 40 giờ ≤ 54 giờ ✅540 LOC (L2 = 405)MaxLOC: hỏi GV, ghi vào Q&A
+- 81 · **Quản lý** — 14h headroom reserved inside the 54h cap for SRS §1, SDS §1–2, wireframe fixes, and tag iter1 closing.
+- 81 · **Quản lý** — Còn dư 14 giờ trong trần 54 giờ cho SRS §1, SDS §1–2, sửa wireframe và đóng tag iter1.
+- 84 · **Môn** — Theo lộ trình LabFlow (xem ')+lf('46 màn hình và ai làm màn nào')+t('), Week 3 up to SWP-M1 (25/10) focuses on Identity/RBAC (WF0), shared layout, Building/Lab management (S13/S14), SRS §1, SDS §1–2, approved wireframes, and tag iter1, while Equipment (S16/S17) begins in Week 4 (26/10).
+- 84 · **Cũ** — Keep S16/S17 as P2 stretch excluded from your committed total so Total Committed Hours stays strictly ≤ 54h, and confirm your MaxLOC table with your lecturer in Week 1 (log in Q&A).
+- 84 · **Môn** — ), Tuần 3 trước mốc SWP-M1 (25/10) tập trung vào Đăng nhập/RBAC (WF0), layout chung, quản lý Building/Lab (S13/S14), SRS §1, SDS §1–2, wireframe đã duyệt và tag iter1; còn Thiết bị (S16/S17) sang Tuần 4 (26/10).
+- 84 · **Cũ** — Hãy để S16/S17 ở dòng P2 dự phòng không tính vào tổng để tổng giờ cam kết luôn ≤ 54h, và hỏi GV bảng MaxLOC ngay Tuần 1 (ghi vào Q&A).'))}
+- 88 · **Môn** — ${t('Open backlog (under C1 Purple): Filter by Iteration 1 / milestone SWP-M1.
+- 88 · **Môn** — Mở trang backlog (mũ Tím C1): Lọc theo Iteration 1 / mốc SWP-M1.
+- 90 · **Quản lý** — ${t('Create Sprint & paste Sprint Goal: Name it clearly (e.g., Iter 1 · W03 — WF0 Auth & Core Catalog), set exact Start/End dates, write the 1-sentence Sprint Goal, and check total estimated hours against your 75% capacity ceiling — the sprint dialog shows estimate vs. focused capacity, the "N issues not Ready" count and a warning if Must-have items exceed the MoSCoW cap (default 60%).
+- 90 · **Quản lý** — Tạo Sprint & dán Sprint Goal: Đặt tên rõ (vd Iter 1 · W03 — WF0 Auth & Danh mục lõi), chọn đúng ngày bắt đầu/kết thúc, điền câu Sprint Goal 1 câu, và so tổng giờ ước lượng với trần sức chứa 75% — hộp thoại sprint hiện ước lượng so với sức chứa đã nhân hệ số, số "N issues not Ready" và cảnh báo nếu nhóm Must vượt trần MoSCoW (mặc định 60%).
+- 91 · **Cũ** — ${t('Check 5 sub-tasks & WIP rule: Ensure each pulled Req has its 5 role sub-tasks (BA, BE, FE, QA, PM) visible on board, and enforce WIP ≤ 2 cards In Progress at any moment so you finish one screen to L2 before opening the next.
+- 91 · **Cũ** — Kiểm 5 việc con & tránh ôm nhiều việc cùng lúc: Bảo đảm mỗi Req kéo vào đều có đủ 5 việc con theo vai (BA, BE, FE, QA, PM) trên board, và giữ cứng giới hạn WIP ≤ 2 thẻ đang làm để làm trọn từng màn đạt L2 rồi mới mở màn tiếp.')}
+- 94 · **Quản lý** — 🕵️ ${t('The security & hacker angle: why deferring Auth/RBAC out of Iteration 1 creates permanent backdoors
+- 94 · **Quản lý** — Góc bảo mật & hacker: vì sao đẩy Auth/RBAC ra khỏi Iteration 1 tạo ra cửa hậu vĩnh viễn')}
+- 96 · **Quản lý** — A classic student mistake during Sprint 1 Planning is saying: "Let's skip Login and RBAC this sprint and build 8 flashy CRUD screens first; we'll bolt Security on in Iteration 3." Attackers love systems where authorization was bolted on late!
+- 96 · **Quản lý** — Putting WF0 Auth + RBAC + Shared Route Guard in Iteration 1 guarantees every future screen inherits security by default.
+- 97 · **Quản lý** — Một sai lầm kinh điển của sinh viên lúc lập Sprint 1 là tặc lưỡi: "Thôi bỏ qua Login và phân quyền ở sprint này, code trước 8 màn CRUD cho hoành tráng rồi tới Iteration 3 mới lắp Bảo mật sau." Kẻ tấn công cực thích những hệ thống lắp phân quyền vào phút chót!
+- 97 · **Quản lý** — Đưa WF0 Xác thực + RBAC + Route Guard chung ngay vào Iteration 1 bảo đảm mọi màn hình xây sau đều thừa hưởng lớp bảo vệ mặc định.')}
+- 101 · **Quản lý** — ${t('Planning at 100% capacity with zero buffer: One bad Maven dependency or lecturer change blows up the whole sprint.
+- 101 · **Quản lý** — Fix: Cap planned work at 75% of real focus hours.
+- 101 · **Quản lý** — Lập kế hoạch kín 100% quỹ giờ không dự phòng: Chỉ cần một lỗi thư viện Maven hay một góp ý của thầy là vỡ toàn bộ sprint.
+- 101 · **Quản lý** — Cách tránh: Chặn trần khối lượng ở mức 75% số giờ tập trung thật.')}
+- 103 · **Quản lý** — ${t('Slicing horizontally ("Week 1 all DB, Week 2 all BE, Week 3 all FE"): By Day 18 nothing integrates and you have zero demoable screens.
+- 103 · **Quản lý** — Chia việc theo từng tầng rời ("Tuần 1 làm hết DB, Tuần 2 làm hết BE, Tuần 3 làm hết FE"): Tới Ngày 18 chẳng có gì ghép được với nhau và bạn không có nổi một màn demo.
+- 104 · **Cũ** — ${t('Packing 10 screens at L1 instead of 5 screens at L2/L3: Violates SWP391 quality grading and leaves ugly edge-case crashes during live demo.
+- 104 · **Cũ** — Fix: Plan fewer Reqs, finish every single one to L2+.
+- 104 · **Cũ** — Nhồi 10 màn mức L1 thay vì 5 màn mức L2/L3: Vi phạm luật chấm chất lượng SWP391 và khiến demo trực tiếp sập liên tục ở ca lỗi.
+- 104 · **Cũ** — Cách tránh: Chọn ít Req hơn nhưng chốt sạch từng màn đạt L2+.')}
+- 108 · **Quản lý** — I start with bottom-up capacity planning: count realistic focus hours minus lectures/rest day, apply a 25% buffer for unknowns and review fixes, pick a single cohesive Sprint Goal anchored on Auth/RBAC plus 1–2 core complete screens, verify Definition of Ready on every card, and cap WIP at 2 so we deliver complete, tested increments rather than half-done features — then use Sprint 1 actual hours to calibrate Sprint 2.
+- 108 · **Quản lý** — Em bắt đầu bằng tính sức chứa từ dưới lên: đếm số giờ tập trung thật sau khi trừ lịch học và ngày nghỉ, trừ tiếp 25% dự phòng cho rủi ro và sửa review.
+- 112 · **Quản lý** — Apply the exact 5-step plan: Iteration 1 Sprint Goal becomes "Buyers, Sellers, and Admin can register/login with RBAC, and Sellers can create/publish products with validated price (BigDecimal) and stock count." Never postpone Seller vs Buyer RBAC to Iteration 2 — otherwise any Buyer could edit another Seller's product price!
+- 112 · **Quản lý** — Áp đúng quy trình 5 bước: Sprint Goal Iteration 1 sẽ là "Người mua, Người bán và Admin đăng ký/đăng nhập có phân quyền RBAC, và Người bán tạo/đăng được sản phẩm với giá (BigDecimal) và tồn kho có kiểm tra hợp lệ." Không bao giờ đẩy phân quyền Seller/Buyer sang Iteration 2 — nếu không người mua có thể gọi API sửa giá của người bán khác!')
+- 118 · **Quản lý** — t('Under hats C1 + C2, run a 45-minute Sprint Planning session on CT Work LF #2 (backlog + board) for Iteration 1: calculate your 75% focus-hour capacity, write ONE testable Sprint Goal, pull your P0 WF0 + core WF1 Reqs that pass DoR, and confirm every pulled Req has 5 role sub-tasks (BA, BE, FE, QA, PM).
+- 118 · **Quản lý** — Dưới mũ C1 + C2, chạy một phiên Sprint Planning 45 phút trên CT Work LF #2 (backlog + board) cho Iteration 1: tính sức chứa ở mức 75% giờ tập trung, viết ĐÚNG MỘT Sprint Goal kiểm chứng được, kéo các Req P0 thuộc WF0 + WF1 lõi đã đạt DoR, và kiểm tra mỗi Req đều có đủ 5 việc con cho 5 vai (BA, BE, FE, QA, PM).
+- 118 · **Quản lý** — Sprint 1 is started on CT Work with a concrete Sprint Goal, total estimated hours ≤ 75% capacity, zero un-approved wireframe Reqs pulled, and dependency order locked (S07/S03 at the top).
+- 118 · **Quản lý** — Sprint 1 đã bấm Start trên CT Work với Sprint Goal cụ thể, tổng giờ ước lượng ≤ 75% sức chứa, không có Req nào thiếu wireframe duyệt lọt vào, và thứ tự phụ thuộc đã khoá chuẩn (S07/S03 ở trên cùng).')
+- 123 · **Quản lý** — Capacity (Sức chứa thực tế)', t('Net focus hours available for project work after subtracting classes, rest days, and a 20–25% buffer for unknowns.
+- 123 · **Quản lý** — Số giờ tập trung ròng dành cho dự án sau khi trừ lịch học, ngày nghỉ và 20–25% dự phòng rủi ro.')
+- 126 · **Cũ** — WIP Limit (Tránh ôm nhiều việc cùng lúc)', t('Maximum number of cards allowed in "In Progress" simultaneously (≤ 2 for solo) to stop multitasking and guarantee Quality L2.
+- 126 · **Cũ** — Số thẻ tối đa được phép nằm ở cột "Đang làm" cùng lúc (≤ 2 khi làm một mình) để tránh ôm nhiều việc cùng lúc và giữ chất lượng L2.')
+- 130 · **Quản lý** — Always calculate honest 75% focus-hour capacity BEFORE selecting backlog items — never pack a sprint to 100%.
+- 130 · **Quản lý** — Luôn tính sức chứa thật ở mức 75% giờ tập trung TRƯỚC KHI chọn thẻ backlog — không bao giờ nhồi sprint kín 100%.')
+- 131 · **Quản lý** — Write ONE verifiable Sprint Goal centered on runnable end-to-end value (putting Auth/RBAC first in Iteration 1) instead of a raw list of screen IDs.
+- 131 · **Quản lý** — Viết ĐÚNG MỘT Sprint Goal kiểm chứng được xoay quanh giá trị chạy thật và hồ sơ mốc (đưa Auth/RBAC lên đầu Iteration 1) thay vì liệt kê khô cứng mã màn hình.')
+- 132 · **Cũ** — Enforce Definition of Ready (DoR) and build complete screens: finish fewer screens to solid Quality L2/L3 rather than ten screens stuck at L1.
+- 132 · **Cũ** — Siết Definition of Ready (DoR) và làm trọn từng màn: chọn ít màn hơn nhưng chốt chắc Quality L2/L3 thay vì ôm mười màn kẹt ở L1.')
+- 135 · **Cũ** — swp391-4-complexity-loc-grade
+- 135 · **Cũ** — SWP391 4.3 — Complexity & LOC')}. ${t('Next:
+- 144 · **Quản lý** — description: 'Quy trình Sprint Planning 5 bước chuẩn doanh nghiệp cho Iteration 1: tính sức chứa 75% giờ thật, kiểm Definition of Ready, viết 1 Sprint Goal kiểm chứng được, ưu tiên Auth/RBAC để tránh lỗ hổng bảo mật, chia mỗi Req miền dọc thành 5 việc theo mũ trên CT Work LF #2 (kèm bài học FBI VCF 2005 & Scrum Guide 2020).
+
+### du-an-mot-minh-5-vai/s07/b2-mot-req-qua-5-vai.mjs
+
+- 3 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn).
+- 62 · **Cũ** — C1 merges PR #15 into protected main, updates WBS/Tracking S03 → Coded (L2+), marks LF-xx Done; C2 updates RTM row UC-02 and C5 verifies.
+- 62 · **Cũ** — C1 merge PR #15 vào nhánh main khoá bảo vệ, cập nhật WBS/Tracking S03 → Coded (L2+), kéo LF-xx sang Done; C2 cập nhật dòng RTM UC-02 và C5 soát lại.
+- 69 · **Cũ** — Bài 1.3'))}${t('), each person owns complete end-to-end screens (vertical slices) for LOC grading (e.g., on LabFlow, account C2 owns S13/S14, account C4 owns S16/S17).
+- 69 · **Cũ** — ), mỗi người làm trọn từng màn hình để tính điểm LOC (vd trên LabFlow, tài khoản C2 phụ trách S13/S14, C4 phụ trách S16/S17).
+- 106 · **Quản lý** — Chọn Req số 1 của Iteration 1 trên CT Work LF #2 (vd S03 Login hoặc S07 Common Layout) và cho thẻ đi nghiêm túc qua đủ 5 cổng bằng cách đổi vai đang đóng (Alt+2 → Alt+3 → Alt+4 → nghỉ qua đêm → Alt+5 C5 QA, hoặc mỗi vai một phiên CuongMini: cuongmini --vai C5 test ≥3 unhappy case → C1 Merge & Done), dán đủ Nhật ký Bàn giao vào bình luận thẻ.
+- 113 · **Quản lý** — Defect vs Leakage', t('A Defect is caught internally by your QA hat before submission; a Leakage escapes to the lecturer/user after submission and costs marks.
+- 113 · **Cũ** — Defect là lỗi do mũ QA tự bắt được trước khi nộp; Leakage là lỗi lọt ra tới giảng viên/người dùng sau khi nộp và bị trừ điểm.')
+
+### du-an-mot-minh-5-vai/s07/b3-theo-doi-giua-iteration.mjs
+
+- 3 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn).
+- 15 · **Cũ** — Instead, they run a 15-minute Mid-Iteration Check using Burndown, WIP count, and RAG status — steering early while there is still runway to land at Quality L2.
+- 16 · **Quản lý** — Không có kế hoạch nào giữ nguyên 100% khi chạm code thật.
+- 16 · **Cũ** — Nhờ vậy bạn vẫn hạ cánh an toàn ở mức Quality L2.')}
+- 27 · **Môn** — Định luật Brooks (Fred Brooks, The Mythical Man-Month, Chương 2, 1975): "Thêm người vào một dự án phần mềm đang trễ sẽ làm nó trễ thêm." Trong đồ án nhóm thật (SEP490) hay dự án công ty, nhét thêm người vào việc đang trễ ở phút chót chỉ làm tốn thêm thời gian bàn giao và trao đổi, khiến mốc nộp càng chậm hơn.')}
+- 30 · **Quản lý** — Below is how you diagnose Burndown patterns and act at the exact midpoint of Iteration 1.
+- 30 · **Quản lý** — Dưới đây là cách bạn đọc bệnh biểu đồ Burndown và ra quyết định ngay điểm giữa Iteration 1.')}
+- 48 · **Quản lý** — LabFlow Iteration 1 Example
+- 48 · **Quản lý** — Ví dụ Iteration 1 trên LabFlow')
+- 50 · **Quản lý** — t('Remaining work within ±15% of ideal line; ≥1 Req already Done; WIP ≤ 2
+- 50 · **Quản lý** — Việc còn lại lệch ≤ ±15% đường chuẩn; đã có ≥1 Req Done; WIP ≤ 2'), '🟢 Green', t('Flow is healthy; estimates match real velocity.
+- 50 · **Cũ** — Finish remaining L2 tests and start early doc sync.
+- 50 · **Cũ** — Chốt sạch test L2 còn lại và đồng bộ sớm tài liệu.
+- 50 · **Quản lý** — Day 17 (Week 3): S07 Done, S03 in QA Review.
+- 50 · **Quản lý** — Ngày 17 (tuần 3): S07 đã Done, S03 đang ở QA Review.')
+- 52 · **Quản lý** — Lecturer asked for extra audit column on S10 → added 2h task, moved stretch screen S18 blackout polish to Iter 2.
+- 52 · **Quản lý** — Thầy yêu cầu thêm cột audit ở S10 → thêm việc 2h, đẩy phần làm đẹp S18 sang Iter 2.')
+- 53 · **Quản lý** — t('Stalled / Blocked &gt; 24 hours on a technical error OR remaining work &gt; 30% above ideal line (Shape D)
+- 53 · **Quản lý** — Tắc / Blocked &gt; 24 giờ ở lỗi kỹ thuật HOẶC việc còn lại vượt &gt; 30% đường chuẩn (Dáng D)'), '🔴 Red', t('Stuck in debugging rabbit hole, WIP explosion (4 cards open), or external life event (exam/OJT).
+- 53 · **Cũ** — De-scope stretch P2 Reqs NOW to protect Quality L2 on core Sprint Goal.4.
+- 53 · **Cũ** — Cắt ngay Req P2 dự phòng để giữ Quality L2 cho Sprint Goal lõi.4.
+- 53 · **Cũ** — Spring Security CORS + JWT cookie blocked S03 for 1.5 days → flagged Blocked, asked mentor, switched to clean Vite proxy, kept S16/S17 equipment in Week 4 so WF0 hits L2 on time.
+- 53 · **Cũ** — Lỗi CORS + JWT chặn S03 mất 1,5 ngày → bật cờ Blocked, hỏi mentor, chuyển sang Vite proxy sạch, giữ S16/S17 ở Tuần 4 để WF0 đạt L2 đúng hạn.')
+- 61 · **Cũ** — Finishing 1 card from 80% → 100% yields real L2 credit; pushing 4 cards from 20% → 40% yields 0% credit.
+- 61 · **Cũ** — Đẩy 1 thẻ từ 80% → 100% mang lại điểm L2 thật; đẩy 4 thẻ từ 20% → 40% chỉ mang về 0% điểm.')}
+- 62 · **Quản lý** — ${t('Step 2 — Cut P2 / Stretch Scope cleanly (Controlled De-scoping): Move low-priority screens out of Iteration 1 into Iteration 2 Backlog, record the reason in Project Tracking Issues + Scope Notes, and protect your core Sprint Goal.
+- 62 · **Quản lý** — Bước 2 — Cắt bớt phần dự phòng P2 có kiểm soát: Đẩy các màn ít ưu tiên từ Iteration 1 sang Backlog Iteration 2, ghi rõ lý do vào sheet Issues + cột Notes của Scope trong Project Tracking để bảo vệ trọn vẹn Sprint Goal lõi.')}
+- 64 · **Cũ** — ${t('Step 4 — NEVER cut Quality L2, Tests, or Sleep: Remember LabFlow's risk register: "Cut P2 before cutting sleep." Dropping unhappy cases halves your SWP391 LOC score (L1 = 50%), and skipping tests turns Iteration 2 into a debugging swamp.
+- 64 · **Cũ** — Bước 4 — TUYỆT ĐỐI không cắt Quality L2, Test hay Giấc ngủ: Nhớ sổ rủi ro LabFlow: "Cắt P2 trước khi cắt ngủ." Bỏ unhappy case làm bạn mất ngay một nửa điểm LOC SWP391 (L1 = 50%), còn bỏ test biến Iteration 2 thành đầm lầy sửa lỗi.')}
+- 84 · **Quản lý** — t('"Halfway through a 2-week sprint, your Burndown chart is flat and you realize you will miss 30% of the sprint backlog.
+- 84 · **Quản lý** — "Đi được nửa sprint 2 tuần, biểu đồ Burndown đi ngang và bạn nhận ra mình sẽ lỡ 30% backlog của sprint.
+- 84 · **Cũ** — Third, I freeze WIP to finish the highest-priority cards tied to the Sprint Goal to full Definition of Done, propose de-scoping lower-priority P2 items back to the backlog with the PO/lecturer, and never trade away automated tests, security checks, or Quality L2 to hit a vanity card count.
+- 84 · **Cũ** — Thứ ba em đóng băng WIP để chốt sạch các thẻ ưu tiên cao gắn với Sprint Goal đạt đủ Definition of Done, đề xuất với PO/giảng viên đẩy bớt mục P2 ít ưu tiên về backlog, và tuyệt đối không đánh đổi test tự động, kiểm tra bảo mật hay Quality L2 để chạy theo số lượng thẻ ảo.')
+- 88 · **Cũ** — If payment-gateway sandbox integration stalls at midpoint of Iteration 2, flag Blocked, keep core Cart + Order state machine + Stock Locking shipping to L2, and move optional "Voucher discount stacking" (P2) out of the sprint rather than shipping a buggy checkout with race conditions.
+- 88 · **Cũ** — Nếu tích hợp cổng thanh toán thử nghiệm bị tắc ở giữa Iteration 2, hãy bật cờ Blocked, giữ chắc lõi Giỏ hàng + State Machine Đơn hàng + Khoá tồn kho đạt L2, và đẩy tính năng phụ "Cộng dồn nhiều mã giảm giá" (P2) ra khỏi sprint thay vì giao một luồng thanh toán lỗi tranh chấp tồn kho.')
+- 89 · **Quản lý** — If Member 4 has zero commits and a flat Burndown by Day 4, C1 Leader immediately pairs with them or re-balances a screen — instead of finding out on Saturday night that 20% of the demo does not exist (see
+- 89 · **Quản lý** — Nếu Bạn 4 có 0 commit và Burndown phẳng lì tới Ngày 4, Nhóm trưởng C1 lập tức ghép cặp hỗ trợ hoặc cân lại màn hình — thay vì tối Thứ Bảy mới tá hoả thấy 20% bài demo không tồn tại (xem ')+cs('agile-teamwork
+- 94 · **Quản lý** — t('At the exact midpoint of your Iteration 1 sprint on CT Work LF #2, open reports / dashboards and your Daily log, fill out the 15-Minute Mid-Iteration Health Check Card, classify your Burndown shape + RAG status honestly, and execute at least one concrete steering action (split a card, enforce WIP ≤ 2, or record a controlled de-scope in Issues).
+- 94 · **Quản lý** — Đúng điểm giữa sprint Iteration 1 trên CT Work LF #2, mở trang reports / dashboards cùng thẻ Daily log, điền đủ Phiếu Soát Sức Khoẻ Giữa Vòng 15 phút, phân loại trung thực dáng Burndown + mức RAG, và thực hiện ít nhất một hành động bẻ lái cụ thể (chẻ thẻ quá to, siết WIP ≤ 2, hoặc ghi nhận cắt phạm vi P2 có kiểm soát vào Issues).
+- 109 · **Cũ** — When behind, follow the priority queue: avoid multitasking (WIP ≤ 2) and cut P2 stretch scope FIRST — never cut Quality L2, security checks, automated tests, or sleep.
+- 109 · **Cũ** — Khi chậm tiến độ, đi đúng thứ tự xếp hàng khi trễ: tránh ôm nhiều việc cùng lúc (WIP ≤ 2) và cắt P2 dự phòng TRƯỚC — tuyệt đối không cắt Quality L2, kiểm tra bảo mật, test tự động hay giấc ngủ.')
+- 120 · **Cũ** — description: 'Theo dõi giữa iteration bằng dữ liệu thật: đọc 4 dáng biểu đồ Burndown (Khoẻ, Đi ngang, Phình phạm vi, Tắc), bài học HealthCare.gov (GAO-14-694) & Brooks (1975), ma trận chẩn đoán RAG + cách xử lý trong ngày, thứ tự xếp hàng khi trễ giữ vững Quality L2 và phiếu soát sức khoẻ 15 phút.
+
+### du-an-mot-minh-5-vai/s07/b4-demo-review-giang-vien.mjs
+
+- 3 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn).
+- 15 · **Môn** — Trong SWP391/SEP490, giảng viên vừa là khách hàng vừa là người chấm điểm.
+- 19 · **Quản lý** — Your Iteration 1 Demo is a 10-minute structured tasting of working software — smooth, honest about unfinished items, and hungry for actionable feedback.
+- 20 · **Quản lý** — Buổi Demo Iteration 1 của bạn cũng là một buổi thử món 10 phút có kịch bản: chạy mượt, nói thật chỗ chưa xong và ghi đủ góp ý để làm tốt hơn ở vòng sau.')}
+- 39 · **Quản lý** — Phase 2 (During Review) — Fillable Timed Demo Script (Reusable + LabFlow Iter 1 Example)
+- 39 · **Quản lý** — Pha 2 (Trong buổi Review) — Kịch bản Demo bấm giờ điền được (Mẫu trống + Ví dụ LabFlow Iter 1)')}
+- 41 · **Môn** — LabFlow Iteration 1 Script (SWP-M1)
+- 41 · **Môn** — Kịch bản Iteration 1 của LabFlow (SWP-M1)
+- 43 · **Quản lý** — State Iter 1 Goal (WF0 Auth + Building/Lab S13/S14 + SRS §1/SDS §1–2 + tag iter1); note solo 5-hat process and P2 Equipment (S16/S17) scheduled for Week 4.
+- 43 · **Quản lý** — Nêu Sprint Goal Iter 1 (WF0 Auth + Lab/Building S13/S14 + SRS §1/SDS §1–2 + tag iter1); nói rõ quy trình 1 người 5 vai và mục P2 Thiết bị (S16/S17) xếp sang Tuần 4.
+- 45 · **Cũ** — Unhappy Paths & Security Proof (Quality L2!)
+- 45 · **Cũ** — Các Unhappy Path & Bằng chứng Bảo mật (Quality L2!)
+- 45 · **Cũ** — Proves Quality L2–L3 and real backend authorization — huge points!
+- 45 · **Cũ** — Chứng minh Quality L2–L3 và phân quyền backend thật — ghi điểm cực mạnh!')
+- 52 · **Quản lý** — Record raw notes live inside CT Work meetings (under a meeting page like Iter 1 Review — 25/10), then within 24 hours classify EVERY single remark into one of four buckets and route it across CT Work + Project Tracking + Weekly Report:
+- 52 · **Quản lý** — Ghi thô trực tiếp trong trang meetings của CT Work (vd cuộc họp Review Iter 1 — 25/10), rồi trong vòng 24 giờ phân loại MỌI câu góp ý vào đúng một trong bốn giỏ và rải đồng bộ sang CT Work + Project Tracking + Weekly Report:')}
+- 56 · **Quản lý** — Product Bug / Missed AC ------&gt; CT Work [Leakage/Defect] + Tracking [Defects: LF-n
+- 57 · **Quản lý** — | (Priority #1 in Iteration 2!)
+- 61 · **Quản lý** — New / Changed Requirement ----&gt; CT Work [changes (CR)] -&gt; Impact Analysis -&gt; Backlog Iter 2
+- 69 · **Quản lý** — Create Task card (C2 BA, due Day 2 of Iter 2).
+- 69 · **Quản lý** — Tạo thẻ Task (C2 BA, hạn Ngày 2 Iter 2).
+- 70 · **Quản lý** — Leakage (Bug)
+- 70 · **Quản lý** — Leakage (Lỗi lọt)
+- 70 · **Quản lý** — Create Leakage card (Highest, C2/C3 fix FIRST in Iter 2) + add regression test.
+- 70 · **Quản lý** — Tạo thẻ Leakage (Highest, C2/C3 sửa ĐẦU TIÊN ở Iter 2) + thêm test hồi quy.
+- 70 · **Quản lý** — Log the Bug key LF-n (Notes: Leakage) in Tracking Defects + Weekly Report Sec II.
+- 70 · **Quản lý** — Ghi mã thẻ Bug LF-n (Notes: Leakage) vào Tracking Defects + Weekly Report mục II.')
+- 72 · **Quản lý** — t('"Can you also export Lab List to PDF in Iteration 2?"
+- 72 · **Quản lý** — "Sang Iteration 2 làm thêm nút xuất danh sách phòng Lab ra PDF được không?"
+- 72 · **Cũ** — Log in changes (C1 PM evaluates hours/LOC impact before accepting into Iter 2).
+- 72 · **Cũ** — Ghi vào trang changes (C1 PM phân tích ảnh hưởng giờ/LOC rồi mới quyết nhận vào Iter 2).
+- 83 · **Quản lý** — Say calmly: "Good catch — let me log that as a Leakage bug and reproduce it right after class; meanwhile let me show the verified flow / backup video."
+- 83 · **Quản lý** — Nói bình tĩnh: "Dạ em ghi nhận ngay lỗi Leakage này để tái hiện và sửa ngay sau buổi học; tạm thời em xin tiếp tục luồng đã kiểm / video dự phòng ạ."')}
+- 84 · **Quản lý** — ${t('Promising every new feature on the spot ("Yes, I'll add 5 more screens this week!"): That destroys Iteration 2 capacity.
+- 84 · **Quản lý** — Always reply: "I've logged that as a Change Request — let me check impact against our Iteration 2 capacity and confirm with you on CT Work."
+- 84 · **Quản lý** — Hứa bừa mọi tính năng mới ngay tại chỗ ("Dạ tuần này em làm thêm luôn 5 màn nữa!"): Sẽ phá nát sức chứa Iteration 2.
+- 84 · **Quản lý** — Luôn trả lời: "Em đã ghi nhận thành Change Request — em xin kiểm tra lại ảnh hưởng lên quỹ giờ Iteration 2 rồi xác nhận với thầy trên CT Work ạ."')}
+- 85 · **Quản lý** — ${t('Leaving feedback trapped in messy notebook scribbles: If a lecturer comment does not become a CT Work card + Tracking row within 24 hours, you WILL forget it before Iteration 2 Review.
+- 85 · **Quản lý** — Để góp ý nằm chết trong sổ tay gạch xoá: Nếu một góp ý của giảng viên không biến thành thẻ CT Work + dòng Tracking trong vòng 24 giờ, bạn CHẮC CHẮN sẽ quên sạch trước buổi Review Iteration 2.')}
+- 99 · **Quản lý** — t('Before your Iteration 1 Review, freeze green main, reset clean seed data, record a 3–5 min Plan B backup video, create the review meeting in CT Work LF #2 (meetings) with your timed 5-beat script, and after the session (or a simulated self-review + mentor critique) triage EVERY piece of feedback within 24 hours into CT Work cards + Project Tracking + Weekly Report Section II.
+- 99 · **Quản lý** — Trước buổi Review Iteration 1, khoá nhánh main xanh, reset dữ liệu seed sạch, quay video Phương án B dài 3–5 phút, tạo cuộc họp review trong CT Work LF #2 (meetings) kèm kịch bản 5 nhịp bấm giờ, và sau buổi review (hoặc buổi tự review + nhờ mentor góp ý) phân loại MỌI góp ý trong vòng 24 giờ thành thẻ CT Work + Project Tracking + Weekly Report mục II.
+- 99 · **Quản lý** — Meeting minutes saved in CT Work meetings, backup video playable offline, and 100% of feedback items converted into linked Leakage/Task/Q&A/CR items with due dates.
+- 99 · **Quản lý** — Biên bản họp đã lưu trong meetings của CT Work, video dự phòng mở được ngoại tuyến, và 100% góp ý đã biến thành thẻ Leakage/Task/Q&A/CR có gắn hạn xử lý.')
+- 105 · **Quản lý** — Feedback Triage (Phân loại góp ý)', t('Sorting raw review remarks within 24 hours into four clear tracks: Leakage/Defect, Q&A/BR, Change Request, or Document/Process Issue.
+- 105 · **Quản lý** — Phân loại các câu góp ý thô trong vòng 24 giờ vào bốn đường rõ ràng: Leakage/Defect, Q&A/BR, Change Request hoặc Issue tài liệu/quy trình.')
+- 112 · **Cũ** — Follow a timed 5-beat script that explicitly showcases unhappy cases & backend RBAC (Quality L2) — not just happy clicks.
+- 112 · **Cũ** — Đi theo kịch bản 5 nhịp bấm giờ có chủ đích trình diễn các unhappy case & phân quyền backend (Quality L2) — không chỉ bấm đường đúng.')
+- 113 · **Quản lý** — Stay non-defensive, never over-promise new features on the spot, and triage 100% of feedback within 24 hours across CT Work meetings/cards, Project Tracking, and Weekly Report Section II.
+- 113 · **Quản lý** — Giữ thái độ cầu thị không cãi lại, không hứa bừa tính năng mới tại chỗ, và phân loại 100% góp ý trong 24 giờ xuyên suốt meetings/thẻ CT Work, Project Tracking và Weekly Report mục II.')
+- 124 · **Cũ** — description: 'Quy trình Demo & Review với giảng viên gồm 3 pha: khoá bản từ tối hôm trước + phương án B (bài học COMDEX 1998), kịch bản demo bấm giờ 5 nhịp trình diễn đủ Quality L2 & bảo mật, phòng lộ bí mật khi chia sẻ màn hình và đường ống phân loại 100% góp ý thành thẻ trong 24 giờ.
+
+### du-an-mot-minh-5-vai/s07/b5-retro-mot-nguoi.mjs
+
+- 3 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn).
+- 15 · **Quản lý** — When they do reflect, it usually turns into pure emotion like "I need to try harder." "Trying harder" changes zero habits, so Iteration 2 hits the exact same traps.
+- 16 · **Quản lý** — Câu đó không sửa thói quen nào, nên Iteration 2 vẫn vấp lỗi cũ.
+- 37 · **Quản lý** — Where did Defects/Leakage enter?
+- 45 · **Quản lý** — Each experiment = [Exact Rule] + [Owner Hat] + [How we measure in Iter 2
+- 46 · **Quản lý** — -&gt; Pin to top of Iter 2 Sprint Planning!
+- 48 · **Quản lý** — The 7 Hard Metrics Table (Fillable Template + Illustrative LabFlow Iteration 1 Data)
+- 48 · **Quản lý** — Bảng 7 Chỉ Số Cứng (Mẫu điền được + Dữ liệu giả định minh hoạ cho LabFlow Iteration 1)')}
+- 52 · **Quản lý** — Illustrative LabFlow Iter 1 Example
+- 52 · **Quản lý** — Ví dụ giả định LabFlow Iter 1
+- 54 · **Quản lý** — CT Work reports / WBS'), '≥ 85%', t('5 / 7 Reqs Done (71%); 2 stretched to Iter 2
+- 54 · **Quản lý** — 5 / 7 Req Done (71%); dời 2 màn sang Iter 2
+- 54 · **Quản lý** — Iter 1 capacity was over-estimated by ~25% — lower Iter 2 planned load.
+- 54 · **Quản lý** — Đã ước lượng quá tay ~25% sức chứa ở Iter 1 — cần giảm tải lập kế hoạch Iter 2.')
+- 55 · **Quản lý** — Apply a 1.3× multiplier on unfamiliar BE/integration tasks in Iter 2.
+- 55 · **Quản lý** — Nhân hệ số 1,3× cho các việc BE/tích hợp mới mẻ ở Iter 2.')
+- 56 · **Quản lý** — Quality Ratio(Internal Defects vs Lecturer Leakage)
+- 56 · **Quản lý** — Tỷ lệ chất lượng(Defect tự bắt vs Leakage GV bắt)
+- 56 · **Quản lý** — CT Work Defects / Leakage
+- 56 · **Quản lý** — CT Work Defects / Leakage
+- 56 · **Quản lý** — Leakage = 0 (or declining)
+- 56 · **Quản lý** — Leakage = 0 (hoặc giảm dần)
+- 56 · **Quản lý** — 8 Internal Defects caught by C5; 2 Leakage caught by Lecturer (whitespace search 500 + missing secondary actor)
+- 56 · **Quản lý** — C5 tự bắt 8 Defect; 2 Leakage do GV bắt (tìm khoảng trắng ra 500 + thiếu secondary actor)
+- 57 · **Quản lý** — Lịch sử GitHub Actions'), '≥ 75%', t('4 / 7 PRs green on push #1 (57%) — 3 failed ESLint/checkstyle
+- 57 · **Quản lý** — 4 / 7 PR xanh ngay lần push 1 (57%) — 3 lần trượt ESLint/checkstyle
+- 58 · **Quản lý** — 100% ≥ 1h gap; ≤ 400 lines
+- 58 · **Quản lý** — 100% nghỉ ≥ 1h; ≤ 400 dòng
+- 59 · **Quản lý** — TimeLogs (Type = Updating)'), '≤ 15% total hrs', t('11h / 64h (17%) — 6h re-building form after wireframe feedback
+- 59 · **Quản lý** — 11h / 64h (17%) — mất 6h sửa form sau khi GV góp ý wireframe
+- 60 · **Quản lý** — Enforce 12-hour Demo Freeze before Iter 2 Review to kill late-night rush.
+- 60 · **Quản lý** — Áp luật khoá bản Demo trước 12 giờ cho Iter 2 để xoá cảnh chạy đêm.')
+- 67 · **Quản lý** — ${t('Symptom: Lecturer caught a 500 error on whitespace search in S13 (Leakage #1) and 3 PRs failed CI on push #1.
+- 67 · **Quản lý** — Triệu chứng: Giảng viên bắt lỗi 500 khi gõ toàn dấu cách ở ô tìm kiếm S13 (Leakage #1) và 3 PR bị CI đỏ ngay lần push đầu.')}
+- 71 · **Quản lý** — Success metric in Iter 2: 0 whitespace Leakage bugs.Experiment #2 [C3/C4 Dev]: Run one local pre-push check (./mvnw test + npm run lint && npm run build) before every git push.
+- 71 · **Quản lý** — Success metric in Iter 2: First-Pass CI Green Rate ≥ 85%.
+- 71 · **Quản lý** — Thước đo đạt ở Iter 2: 0 lỗi Leakage dấu cách.Thử nghiệm #2 [C3/C4 Dev]: Chạy bộ kiểm cục bộ (./mvnw test + npm run lint && npm run build) trước mọi lệnh git push.
+- 71 · **Quản lý** — Thước đo đạt ở Iter 2: Tỷ lệ CI Xanh ngay lượt đầu ≥ 85%.')}
+- 77 · **Quản lý** — - Defects (internal): ___ | Leakage (external): ___ | CI 1st-Pass Green: ___%
+- 91 · **Quản lý** — Most vulnerabilities repeat in patterns inside a codebase: if you forgot an ownership check on S06 Profile in Iteration 1, you are very likely to forget it again on S24 Cancel Reservation in Iteration 2 unless your retrospective turns that near-miss into an automated guardrail (a unit test pattern, a Spring Security annotation rule, or a PR checklist item).
+- 92 · **Quản lý** — Phần lớn lỗ hổng bảo mật lặp lại theo khuôn mẫu trong cùng một codebase: nếu bạn quên kiểm quyền sở hữu ở màn S06 Profile tại Iteration 1, xác suất rất cao bạn sẽ quên lần nữa ở màn S24 Huỷ đặt phòng tại Iteration 2 trừ khi buổi retro biến cú suýt hớ đó thành hàng rào tự động (một mẫu unit test, một quy tắc annotation Spring Security, hay một ô tích trên mẫu PR).
+- 98 · **Quản lý** — ${t('Skipping Retro when an iteration went well: Even in a 100%-green sprint, record WHAT made it smooth (e.g., splitting BE/FE PRs early) so you consciously repeat it when Iteration 2 gets harder.
+- 98 · **Quản lý** — Bỏ Retro khi một vòng chạy êm đẹp: Kể cả trong sprint xanh 100%, hãy ghi lại ĐIỀU GÌ làm nó mượt (vd tách sớm PR BE/FE) để chủ động lặp lại khi Iteration 2 khó hơn gấp đôi.')}
+- 102 · **Quản lý** — Template — replace with your real numbers] After Iteration 1 of my project, my CT Work retro metrics showed two clear bottlenecks: __% of hours went to rework from coding before wireframes were approved, and my first-pass CI green rate was only __% because I skipped local lint/test checks.
+- 102 · **Quản lý** — Instead of writing vague resolutions, I locked two concrete process rules: enforce wireframe approval in Definition of Ready and run local lint+test before every push — then tracked both metrics directly in CT Work during Iteration 2 to verify whether the changes worked.
+- 102 · **Quản lý** — Mẫu — thay bằng số thật của bạn] Sau Iteration 1 của dự án, số đo retro trên CT Work cho thấy hai điểm nghẽn rõ ràng: __% thời gian bị mất cho làm lại vì code trước khi wireframe được chốt, và tỷ lệ CI xanh ngay lượt đầu chỉ đạt __% do quên chạy lint/test cục bộ.
+- 102 · **Quản lý** — Thay vì ghi mục tiêu chung chung, em chốt đúng hai luật quy trình: siết duyệt wireframe trong Definition of Ready và chạy lint+test dưới máy trước mỗi lệnh push — rồi theo dõi lại đúng hai chỉ số này trên CT Work ở Iteration 2 để kiểm chứng hiệu quả.')
+- 106 · **Quản lý** — Pull the exact 7 metrics after Iteration 1 of your marketplace.
+- 106 · **Quản lý** — If your retro exposes recurring floating-point rounding or currency-display bugs, your Experiment #1 becomes adding a Checkstyle/ESLint ban on double in pricing packages + a BigDecimal unit-test template for Iteration 2.
+- 106 · **Quản lý** — Rút đúng 7 chỉ số này sau Iteration 1 của sàn TMĐT.
+- 106 · **Quản lý** — Nếu retro phơi bày lỗi làm tròn số thực hay hiển thị tiền tệ lặp đi lặp lại, Thử nghiệm #1 của bạn sẽ là thêm luật Checkstyle/ESLint cấm dùng double trong package tính giá + mẫu unit test BigDecimal cho Iteration 2.')
+- 112 · **Quản lý** — t('On Day 7 at the end of Iteration 1, open CT Work LF #2 → retros, populate all 7 hard metrics from your REAL TimeLogs/Defects/GitHub Actions, run 5 Whys on your #1 bottleneck, complete the 2-minute Security Retro Check, and pin at most 2 measurable Process Experiments to the top of your Iteration 2 Backlog.
+- 112 · **Quản lý** — Vào Ngày 7 cuối Iteration 1, mở CT Work LF #2 → retros, điền đủ 7 chỉ số cứng từ TimeLogs/Defects/GitHub Actions THẬT của bạn, chạy 5 Whys cho nút thắt số 1, hoàn tất câu hỏi Kiểm Bảo Mật 2 phút và ghim tối đa 2 Thử nghiệm Quy trình đo được lên đầu Backlog Iteration 2.
+- 112 · **Quản lý** — A saved Retro board on CT Work containing real sprint metrics (zero fabricated numbers), 1 blameless root-cause chain, and 1–2 concrete experiments with pass metrics and check dates for Iteration 2.
+- 112 · **Quản lý** — Một bảng Retro lưu trên CT Work chứa số liệu thật (không bịa số), 1 chuỗi nguyên nhân gốc không đổ lỗi và 1–2 thử nghiệm cụ thể có thước đo đạt cùng ngày kiểm nghiệm cho Iteration 2.')
+- 119 · **Quản lý** — Defect Removal Efficiency (DRE)', t('Percentage of bugs caught internally BEFORE release/submission: Internal Defects ÷ (Internal Defects + External Leakage).
+- 119 · **Quản lý** — Tỷ lệ lỗi bắt được nội bộ TRƯỚC KHI phát hành/nộp bài: Lỗi nội bộ ÷ (Lỗi nội bộ + Leakage bên ngoài).
+- 124 · **Quản lý** — Never skip Retrospective just because you are solo — without data-driven reflection, you repeat the exact same Iteration 1 mistakes in Iteration 2.
+- 124 · **Quản lý** — Đừng bỏ Retro chỉ vì bạn làm một mình — không soi lại bằng dữ liệu, bạn sẽ vấp đúng lỗi của Iteration 1 lặp lại ở Iteration 2.')
+- 125 · **Quản lý** — Always pull the 7 Hard Metrics first (Commitment, Est vs Actual, Defects vs Leakage, CI Green Rate, PR Hygiene, Rework, Burnout) before writing opinions.
+- 125 · **Quản lý** — Luôn rút 7 Chỉ Số Cứng trước (Độ tin cậy cam kết, Ước lượng vs Thực tế, Defect vs Leakage, Tỷ lệ CI xanh, Vệ sinh PR, Giờ làm lại, Sức bền) trước khi viết cảm nhận.')
+- 127 · **Quản lý** — Lock at most 2 concrete, measurable Process Experiments and review them at the start of Iteration 2 Retro.
+- 127 · **Quản lý** — Chốt tối đa 2 Thử nghiệm Quy trình cụ thể, đo được và kiểm lại kết quả ngay đầu buổi Retro của Iteration 2.')
+
+### du-an-mot-minh-5-vai/s07/b6-dong-iteration-package-rtm.mjs
+
+- 3 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn).
+- 16 · **Quản lý** — Bài này dẫn bạn từng bước đóng Iteration 1 gọn gàng.')}
+- 28 · **Môn** — SWP391 Iteration 1 Checklist')} · ${cs('git
+- 32 · **Môn** — SWP391 Iter 1 (25/10): tag "iter1" + DB scripts in commit
+- 53 · **Quản lý** — Cut an annotated Git tag (git tag -a) strictly on a CI-green commit on main, and NEVER move or delete a tag once submitted (if a bug is fixed afterward, cut a patch tag like iter1-fix1 or v1.0.1 and log it in Release Notes).
+- 53 · **Quản lý** — Hãy đóng một annotated Git tag (git tag -a) đúng trên commit main đã CI xanh, và KHÔNG BAO GIỜ dời hay xoá tag đã nộp (nếu cần sửa sau đó, tạo tag vá mới như iter1-fix1 hay v1.0.1 và ghi rõ vào Release Notes).
+- 55 · **Môn** — ${t('SWP391 Iteration 1 Submission (25/10, Week 3): Tag iter1 with DB migration/seed scripts inside the tagged commit + SRS §1, SDS §1–2, Tracking, Weekly Report packaged cleanly in LabFlow_Iter1_Package/.
+- 55 · **Môn** — Bản nộp Iteration 1 (SWP391, 25/10 — Tuần 3): Tag iter1 có đủ script DB bên trong commit gắn tag + SRS §1, SDS §1–2, Tracking, Weekly Report đóng gói gọn trong thư mục LabFlow_Iter1_Package/.')}
+- 63 · **Môn** — Create immutable annotated tag for SWP391 Iter 1 (25/10); use v1.0 later for SEP490 Package v1 (02/01/2027)
+- 64 · **Môn** — git tag -a iter1 -m "SWP391 Iteration 1 (SWP-M1) — WF0 Auth + RBAC + Building/Lab + SRS §1/SDS §1-2"
+- 65 · **Quản lý** — git push origin iter1
+- 68 · **Quản lý** — git archive --format=zip --prefix=labflow-iter1/ iter1 -o labflow-source-iter1.zip`)}
+- 70 · **Môn** — ${t('Clean Release Package Folder Layout (use LabFlow_Iter1_Package/ for SWP391 Iter 1; reuse the same structure for SEP490 Package_v1/ later):
+- 70 · **Môn** — Cấu trúc thư mục gói nộp sạch (dùng LabFlow_Iter1_Package/ cho SWP391 Iter 1; sau này áp lại cho Package_v1/ ở SEP490):')}
+- 72 · **Quản lý** — 01_Documents/ SRS (§1 for Iter 1), SDS (§1-2 for Iter 1), Test xlsx, Project Tracking.xlsx, Weekly Report.xlsx
+- 81 · **Môn** — ${note(t('Tip on CT Work: Open CT Work releases to create Release iter1 (for SWP391 Iter 1) or later v1.0 (for SEP490 Package v1), attach the Git tag link, paste your RELEASE_NOTES.md, and link every completed Iteration 1 card so your release history lives permanently alongside your project board.
+- 81 · **Môn** — Mẹo trên CT Work: Mở trang releases trên CT Work để tạo bản phát hành iter1 (cho SWP391 Iter 1) hoặc sau này v1.0 (cho SEP490 Package v1), gắn link Git tag, dán RELEASE_NOTES.md và liên kết toàn bộ thẻ đã Done của Iteration 1 để lịch sử phát hành lưu vĩnh viễn cạnh bảng việc.'))}
+- 88 · **Môn** — Effort (pds) · In Charge · Deadline · Status · Actual Effort (pds) · Notes', t('For SWP391 Iter 1 (25/10), mark the Iteration 1 deliverable rows → Completed (keep SEP490's Software Package Version 1 row for its 02/01/2027 milestone!); compute numeric Actual Effort = SUMIF(TimeLogs) / 8.
+- 88 · **Môn** — Ở SWP391 Iter 1 (25/10), chuyển các gói Iteration 1 → Completed (riêng dòng Software Package Version 1 thuộc mốc SEP490 ngày 02/01/2027!); điền SỐ Actual Effort = SUMIF(TimeLogs) / 8.
+- 92 · **Quản lý** — LF-37 (for RTM & Release Notes linkage; a DF-xx title prefix is optional); mark fixed bugs Closed; flag lecturer-found bugs as Leakage in Notes.
+- 92 · **Quản lý** — Mở đầu mô tả mỗi lỗi bằng mã thẻ Bug, vd LF-37 (để nối RTM & Release Notes; tiền tố DF-xx ở tiêu đề là tuỳ chọn); đóng lỗi đã sửa sang Closed; đánh dấu Leakage ở cột Notes nếu GV bắt ra.
+- 104 · **Quản lý** — Iter 1
+- 105 · **Quản lý** — Iter 1
+- 106 · **Quản lý** — Iter 1
+- 107 · **Quản lý** — Iter 1 (W4)
+- 108 · **Quản lý** — (Iter 2)
+- 108 · **Quản lý** — (Iter 2)
+- 108 · **Quản lý** — (Iter 2)
+- 108 · **Quản lý** — (Iter 2)
+- 108 · **Quản lý** — (Iter 2)
+- 108 · **Quản lý** — Iter 2
+- 114 · **Môn** — ${t('One single Excel workbook for the whole semester — add ONE new sheet per week (Week 1, Week 2, Week 3…; never overwrite past sheets, and ALWAYS update the Week dd/mm/yyyy-dd/mm/yyyy header date!).
+- 114 · **Môn** — Giữ đúng MỘT file Excel cho cả học kỳ — mỗi tuần thêm MỘT sheet mới (Week 1, Week 2, Week 3…; không sửa đè sheet cũ và LUÔN cập nhật dòng ngày Week dd/mm/yyyy-dd/mm/yyyy ở đầu trang!).
+- 120 · **Quản lý** — Personal Grade: Fill strictly per your lecturer's grading guideline (leave blank or self-assess only if instructed).
+- 124 · **Quản lý** — ${out(`[CROSS-CONSISTENCY AUDIT — Iteration 1 Closing
+- 125 · **Môn** — Git tag (SWP391: iter1; SEP490 later: v1.0) points to GREEN CI on main; SHA matches SOURCE.md & RELEASE_NOTES.md
+- 128 · **Quản lý** — Tracking Scope (C1 PM): Iter 1 deliverables = Completed + numeric Actual Effort (=SUMIF(TimeLogs)/8)
+- 131 · **Môn** — Weekly AI Usage Report (Template5) logged honestly (mentor/critic prompts only, 100% hand-coded)`)}
+- 143 · **Môn** — Tag iter1 (for SWP391) or v1.0 (for SEP490 Package v1) on your E-commerce repo, pack EC_Iter1_Package.zip with clean synthetic seller/product seed data (zero real credit card or phone numbers!), map UC-01..UC-06 across all 14 RTM columns, and confirm your Weekly Report matches your Tracking Scope numeric effort.
+- 143 · **Môn** — Đóng tag iter1 (cho SWP391) hoặc v1.0 (cho Package v1 ở SEP490) trên kho sàn TMĐT, đóng gói EC_Iter1_Package.zip kèm dữ liệu seed giả sạch (không số thẻ hay số điện thoại thật!), điền đủ 14 cột sheet RTM cho UC-01..UC-06, và đối chiếu Weekly Report khớp số effort trong Scope.')
+- 149 · **Môn** — t('Close Iteration 1 (SWP391 25/10) on your LabFlow repo and CT Work LF #2 by executing all 5 closing steps in order: (1) push annotated tag iter1 on CI-green main & create release in CT Work releases with honest RELEASE_NOTES.md; (2) build & clean-machine test LabFlow_Iter1_Package with tracked-file + content secret scan; (3) under C1 PM, update all 6 sheets of Project Tracking (numeric Actual Effort!); (4) under C2 BA (audited by C5 QA), fill the 14-column RTM sheet for Iteration 1 UCs/BRs with zero blanks on Coded rows; (5) under C1 PM, publish the week's sheet in Weekly Report and pass the 7-point Cross-Consistency Audit.
+- 149 · **Môn** — Đóng trọn Iteration 1 (SWP391, 25/10) trên kho LabFlow và CT Work LF #2 theo đúng 5 bước: (1) đẩy annotated tag iter1 trên main CI xanh & tạo release trong releases CT Work kèm RELEASE_NOTES.md trung thực; (2) đóng gói & test máy sạch LabFlow_Iter1_Package kèm kiểm file đã commit và quét bí mật trong nội dung; (3) dưới mũ C1 PM, cập nhật đủ 6 sheet Project Tracking (Actual Effort là SỐ!); (4) dưới mũ C2 BA (C5 QA soát), điền sheet RTM đủ 14 cột không để trống ô nào ở dòng Coded; (5) dưới mũ C1 PM, hoàn thiện Weekly Report và vượt qua Bài Soát Khớp Chéo 7 mục.
+- 149 · **Quản lý** — Tag iter1 live on GitHub, LabFlow_Iter1_Package boots on empty DB in ≤ 10 steps, zero secret/junk files in archive or file contents, 100% cross-consistency across CT Work, Tracking, 14-column RTM, Weekly Report, and Release Notes.
+- 149 · **Quản lý** — Tag iter1 đã lên GitHub, LabFlow_Iter1_Package chạy sạch trên DB trống trong ≤ 10 bước, 0 bí mật/rác trong danh sách lẫn nội dung file, khớp chéo 100% giữa CT Work, Tracking, RTM 14 cột, Weekly Report và Release Notes.')
+- 153 · **Môn** — Software Package (Gói phần mềm bàn giao)', t('A self-contained, reproducible release bundle (docs, source reference/archive, build config, DB migrations + seed, test evidence, README_RUN, Release Notes) anchored to one immutable Git tag (LabFlow_Iter1_Package for SWP391 Iter 1; Package v1 for SEP490 02/01/2027).
+- 153 · **Môn** — Bộ bàn giao tự đủ, chạy tái lập được (tài liệu, mã nguồn/tag, cấu hình build, migration + seed DB, bằng chứng test, README_RUN, Release Notes) neo vào đúng một Git tag bất biến (LabFlow_Iter1_Package cho SWP391 Iter 1; Package v1 cho SEP490 ngày 02/01/2027).')
+- 161 · **Môn** — Always anchor Iteration Close to an immutable annotated Git tag on CI-green main — separate SWP391 Iter 1 (25/10, tag iter1) from SEP490 Package v1 (02/01/2027, tag v1.0).
+- 161 · **Môn** — Luôn neo bước Đóng Iteration vào một annotated Git tag bất biến trên main CI xanh — tách rõ SWP391 Iter 1 (25/10, tag iter1) với SEP490 Package v1 (02/01/2027, tag v1.0).')
+- 166 · **Môn** — dm('dm5-7-lab', t('7.7 — Lab: Execute One Complete Iteration 1 Reference Cycle on CT Work LF #2
+- 166 · **Môn** — 7.7 — Lab: Chạy trọn một vòng Iteration 1 chuẩn trên CT Work LF #2'))}.
+- 175 · **Môn** — description: 'Đóng trọn Iteration 1 theo đường ống 5 sản phẩm chuẩn doanh nghiệp & mẫu FPT: tách rõ SWP391 Iter 1 (tag iter1, LabFlow_Iter1_Package) với SEP490 Package v1 (02/01/2027, tag v1.0), quét bí mật tên lẫn nội dung + SHA-256 (bài học Mars Climate Orbiter 1999), cập nhật đủ 6 sheet Project Tracking (C1), ma trận RTM 14 cột (C2 cập nhật, C5 soát) và Weekly Report khớp chéo 100%.
+
+### du-an-mot-minh-5-vai/s07/b7-lab.mjs
+
+- 2 · **Quản lý** — * 7.7 — Lab: Chạy trọn một vòng Iteration 1 chuẩn trên CT Work LF #2 (dm5-7-lab).
+- 5 · **Quản lý** — * Retro dữ liệu → Đóng vòng: Tag + Package v1 + Tracking + RTM + Weekly Report), kèm gợi ý từng bậc & Rubric 10 điểm.
+- 12 · **Quản lý** — ${t('7.7 — Lab: Execute One Complete Iteration 1 Reference Cycle on CT Work LF #2
+- 12 · **Quản lý** — 7.7 — Lab: Chạy trọn một vòng Iteration 1 chuẩn trên CT Work LF #2')}
+- 14 · **Quản lý** — This hands-on lab runs inside your real Iteration 1 on CT Work LF #2, your GitHub repo, and your Tracking / RTM / Weekly spreadsheets.
+- 14 · **Quản lý** — By the end, you turn a prioritized Req into a clean tagged LabFlow_Iter1_Package and grade yourself on a 10-point Rubric.
+- 15 · **Quản lý** — Bài lab này chạy ngay trong Iteration 1 thật trên CT Work LF #2 và GitHub.
+- 19 · **Môn** — Iteration 1 is your Reference Cycle for the entire 10-week SWP391 / 20-week SEP490 journey: once you nail this exact 6-stage loop cleanly in Chapter 7, Iteration 2 (Chapter 8) and Iteration 3 (Chapter 10) become smooth, predictable repetitions at higher complexity.
+- 20 · **Môn** — Iteration 1 là vòng mẫu chuẩn cho cả chặng đường SWP391 / SEP490.
+- 20 · **Môn** — Làm mượt vòng 6 chặng này ở Chương 7 thì Iteration 2 và Iteration 3 sẽ trôi chảy và dễ kiểm soát hơn nhiều.')}
+- 25 · **Quản lý** — ${t('Required Mode — Real Iteration 1 (≥ 5 days, ~10–14 hours total): This lab MUST run alongside your real Iteration 1 across at least 5 working days so you have genuine multi-day Burndown data (Task 3), real 7-metric Retro logs (Task 5), realistic coding time for a full Req (matching Lesson 7.1's 10h estimate for S03 Login), and a clean 90–120 min closing window (Task 6).
+- 25 · **Quản lý** — Chế độ bắt buộc — Chạy song song Iteration 1 thật (≥ 5 ngày, tổng ~10–14 giờ): Lab cần chạy ngay trong Iteration 1 thật kéo dài tối thiểu 5 ngày làm việc.
+- 26 · **Quản lý** — ${t('Optional Practice Mode — 2-Day Dry Run (~4.5–5.5 hours across 2 days): If you want to rehearse the workflow before Iteration 1 begins, pick a Req you already coded in Chapter 6 (or a tiny vertical slice) for Task 2.
+- 26 · **Quản lý** — Because a 2-day dry run has NO real multi-day Burndown or real 7-metric Retro data, practice Tasks 3 & 5 ONLY on clearly labeled [SIMULATION SAMPLE] data (never mix into real Tracking!), and Criteria 3 & 5 are excluded from the dry-run pass score (dry-run pass: ≥ 6.0 / 7.5; full 10-point pass ≥ 8.0 / 10 requires real Iteration 1 of ≥ 5 days).
+- 26 · **Quản lý** — Chế độ luyện tập tuỳ chọn — Chạy thử 2 ngày (mô phỏng, ~4,5–5,5 giờ qua 2 ngày): Nếu muốn tập dượt quy trình trước khi vào Iteration 1 thật, hãy chọn một Req đã code xong ở Chương 6 cho Nhiệm vụ 2.
+- 26 · **Quản lý** — Vì chạy thử 2 ngày không có dữ liệu Burndown hay 7 chỉ số Retro thật, ở Nhiệm vụ 3 và 5 chỉ dùng dữ liệu mẫu gắn nhãn rõ [DỮ LIỆU MẪU MÔ PHỎNG] (không trộn vào Tracking thật), và bỏ Tiêu chí 3 và 5 khỏi điểm đạt (chạy thử đạt ≥ 6,0 / 7,5; điểm đạt đầy đủ ≥ 8,0 / 10 bắt buộc chạy trong Iteration 1 thật ≥ 5 ngày).')}
+- 27 · **Quản lý** — ${t('100% hand-coded & zero-fabrication law: Type every line of feature code, test, and config yourself.
+- 27 · **Quản lý** — Luật tự code tay 100% & không bịa số: Tự tay gõ mọi dòng code tính năng, test và cấu hình.
+- 32 · **Quản lý** — | (75% capacity check + 1 Sprint Goal + DoR + 5 hat sub-tasks)
+- 34 · **Quản lý** — STAGE 2 [C2-&gt;C3-&gt;C4 -&gt; GAP -&gt; C5 -&gt; C1] Walk 1 Real Iter-1 Req End-to-End (Real Iter 1: 6-10h; or Ch.6 Req: 90-120 min)
+- 41 · **Quản lý** — | (Clean seed + Plan B MP4 + CT Work "meetings" -&gt; Leakage/Q&A/CR/Task)
+- 46 · **Quản lý** — STAGE 6 [C1+C2+C5] Close Iteration 1 Cleanly (90-120 min)
+- 47 · **Quản lý** — (Annotated Tag iter1 + LabFlow_Iter1_Package Clean-Machine Test & Secret Scan
+- 54 · **Quản lý** — Calculate your honest 75% focus-hour capacity for Iteration 1 and write it in a Planning note in docs/07-Iter1-Plan.
+- 54 · **Quản lý** — Tính trung thực sức chứa 75% giờ tập trung của bạn cho Iteration 1 và ghi vào trang docs/07-Iter1-Plan.')}
+- 55 · **Quản lý** — Chuyển sang Xanh C2: kiểm Definition of Ready (đặc tả UC + Business Rule + 1 happy & ≥3 unhappy AC + link wireframe) cho các Req đầu của Iteration 1 (vd S07, S03 Login, S01 Register, S13/S14 Lab CRUD; giữ Thiết bị S16/S17 ở dòng P2 dự phòng cho Tuần 4).
+- 56 · **Quản lý** — ${t('Under C1, create Sprint 1 with ONE testable Sprint Goal (including SRS §1, SDS §1–2, approved wireframes, and tag iter1), confirm total committed hours ≤ 75% capacity, ensure every pulled Req has 5 role sub-tasks (BA, BE, FE, QA, PM), and press Start Sprint.
+- 56 · **Quản lý** — Dưới mũ C1, tạo Sprint 1 với ĐÚNG MỘT Sprint Goal kiểm chứng được (gồm cả SRS §1, SDS §1–2, wireframe duyệt và tag iter1), xác nhận tổng giờ cam kết ≤ 75% sức chứa, kiểm đủ 5 việc con theo vai cho mỗi Req rồi bấm Start Sprint.')}
+- 59 · **Quản lý** — ${t('Task 2 — Walk ONE Real Iteration-1 Req Through All 5 Hats (Real Iter 1: ~6–10 hrs across Days 1–3; or Ch. 6 Req: 90–120 min)
+- 59 · **Quản lý** — Nhiệm vụ 2 — Đưa ĐÚNG MỘT Req thật của Iteration 1 đi trọn qua 5 mũ (Iter 1 thật: ~6–10 giờ qua Ngày 1–3; hoặc Req đã code Chương 6: 90–120 phút)
+- 61 · **Quản lý** — Chọn ĐÚNG MỘT Req ưu tiên cao của Iteration 1 (vd tự code tay S03 Login qua Ngày 1–3 khớp mức ước lượng 10 giờ ở Bài 7.1, hoặc chọn Req đã code xong ở Chương 6 nếu đang chạy thử).
+- 67 · **Quản lý** — ${t('Task 3 — Execute the Mid-Iteration Health Check (15–20 min · Real Iter 1 Day 3+)
+- 67 · **Quản lý** — Nhiệm vụ 3 — Chạy buổi Soát Sức Khoẻ Giữa Vòng (15–20 phút · Ngày 3+ của Iter 1 thật)
+- 69 · **Quản lý** — ${t('In Real Iteration 1 (≥ 5 days): Open CT Work reports / dashboards and your Daily log.
+- 69 · **Quản lý** — Trong Iteration 1 thật (≥ 5 ngày): Mở trang reports / dashboards và thẻ Daily log trên CT Work.
+- 70 · **Quản lý** — ${t('Fill out the Mid-Iteration Health Check Card (Lesson 7.3) in CT Work docs/07-Iter1-MidCheck with honest Burndown shape + RAG status (Green/Amber/Red) + at least one concrete steering action following the priority queue (Lesson 7.3).
+- 70 · **Quản lý** — Điền đủ Phiếu Soát Sức Khoẻ Giữa Vòng (Bài 7.3) vào trang docs/07-Iter1-MidCheck trên CT Work với dáng Burndown + mức RAG trung thực (Xanh/Vàng/Đỏ) + ít nhất một hành động xử lý theo đúng thứ tự xếp hàng khi trễ (Bài 7.3).')}
+- 76 · **Quản lý** — ${t('Create a review meeting in CT Work meetings (Iter 1 Review).
+- 76 · **Quản lý** — Record real lecturer feedback (or if rehearsing before class, invite a peer/mentor to critique your 5-minute demo and log at least 3 concrete feedback items spanning at least 2 buckets: Leakage/Defect, Q&A, CR, or Doc Issue).
+- 76 · **Quản lý** — Convert 100% of items into linked CT Work cards + Tracking rows within 24 hours.
+- 76 · **Quản lý** — Tạo cuộc họp review trong trang meetings của CT Work (Review Iter 1).
+- 76 · **Quản lý** — Ghi lại góp ý thật của giảng viên (hoặc nếu tập trước buổi lên lớp, nhờ bạn/mentor góp ý bản demo 5 phút và ghi ít nhất 3 góp ý cụ thể thuộc tối thiểu 2 giỏ: Leakage/Defect, Q&A, CR hoặc Doc Issue).
+- 76 · **Quản lý** — Chuyển 100% góp ý thành thẻ CT Work gắn hạn + dòng Tracking trong 24 giờ.')}
+- 79 · **Quản lý** — ${t('Task 5 — Run the Data-First Solo Retrospective (30 min · Real Iter 1 End)
+- 79 · **Quản lý** — Nhiệm vụ 5 — Chạy Retro Dữ Liệu Một Người (30 phút · Cuối Iter 1 thật)
+- 81 · **Quản lý** — ${t('In Real Iteration 1 (≥ 5 days): Open CT Work retros and populate ALL 7 Hard Metrics from Lesson 7.5 using your real sprint numbers (zero guessed or fabricated metrics). (In optional 2-day dry-run mode: practice on clearly labeled [SIMULATION SAMPLE] metrics only — Criterion 5 is excluded from dry-run pass.)
+- 81 · **Quản lý** — Trong Iteration 1 thật (≥ 5 ngày): Mở trang retros trên CT Work và điền ĐỦ 7 Chỉ Số Cứng của Bài 7.5 từ số liệu thật của sprint (tuyệt đối không đoán hay bịa số). (Nếu đang chạy thử 2 ngày: chỉ tập trên dữ liệu mẫu gắn nhãn [DỮ LIỆU MẪU MÔ PHỎNG] — bỏ Tiêu chí 5 khỏi điểm đạt chạy thử.)')}
+- 82 · **Quản lý** — ${t('Run a blameless 5 Whys on your #1 bottleneck, answer the 2-minute Security Retro Check, and lock 1–2 measurable Process Experiments (owner hat + exact pass metric + check date) pinned at the top of Iteration 2.
+- 82 · **Quản lý** — Chạy 5 Whys không đổ lỗi cho nút thắt số 1, trả lời câu Kiểm Bảo Mật 2 phút, và chốt 1–2 Thử nghiệm Quy trình đo được (mũ phụ trách + thước đo đạt + ngày kiểm) ghim lên đầu Iteration 2.')}
+- 85 · **Quản lý** — ${t('Task 6 — Close Iteration 1: Tag, Clean Package, Tracking, 14-Col RTM & Weekly Report (90–120 min)
+- 85 · **Quản lý** — Nhiệm vụ 6 — Đóng Iteration 1: Tag, Gói Nộp Sạch, Tracking, RTM 14 cột & Weekly Report (90–120 phút)
+- 87 · **Môn** — ${t('Under C1 PM: confirm CI is GREEN on main, create and push annotated tag iter1 (for SWP391 Iter 1; note SEP490 Package v1 uses v1.0 later on 02/01/2027), and create the corresponding release in CT Work releases with honest RELEASE_NOTES.md (listing real FE/UC/DF codes and Known Issues).
+- 87 · **Môn** — Dưới mũ C1 PM: xác nhận CI XANH trên main, tạo và đẩy annotated tag iter1 (cho SWP391 Iter 1; lưu ý Package v1 của SEP490 dùng v1.0 vào 02/01/2027), và tạo bản phát hành tương ứng trong trang releases trên CT Work kèm RELEASE_NOTES.md trung thực (đủ mã FE/UC/DF thật và Known Issues).')}
+- 88 · **Quản lý** — ${t('Assemble LabFlow_Iter1_Package/ using git archive, run BOTH a tracked-file check (git ls-files) AND a content secret scan (gitleaks or grep -rIE) so zero secrets/.env/node_modules//target//real PII exist inside file names OR file contents, generate SHA256SUMS, and execute a Clean-Machine Smoke Test (unzip into /tmp/pkg-iter1-check → boot empty DB using ONLY README_RUN.md).
+- 88 · **Quản lý** — Đóng gói thư mục LabFlow_Iter1_Package/ bằng git archive, chạy CẢ kiểm file đã commit (git ls-files) LẪN quét bí mật trong nội dung (gitleaks hoặc grep -rIE) để bảo đảm 0 bí mật/.env/node_modules//target//PII thật trong cả tên file lẫn nội dung, sinh SHA256SUMS và chạy Bài Test Máy Sạch (giải nén vào /tmp/pkg-iter1-check → dựng DB trống chỉ làm theo README_RUN.md).')}
+- 89 · **Môn** — ${t('Under C1 PM, update all 6 Project Tracking sheets (numeric Actual Effort!), publish this week's 5-block sheet in Weekly Report, and log your honest AI Usage Report (Template5).
+- 89 · **Môn** — Dưới mũ C1 PM, cập nhật đủ 6 sheet Project Tracking (Actual Effort là SỐ!), hoàn thiện sheet tuần đủ 5 khối trong Weekly Report và ghi AI Usage Report (Template5) trung thực.
+- 95 · **Quản lý** — git show --no-patch iter1
+- 101 · **Quản lý** — unzip -l labflow-source-iter1.zip | grep -E "(\\.env$|node_modules/|target/|\\.DS_Store|\\.pem$)" || echo "PACKAGE FILENAMES CLEAN"
+- 104 · **Quản lý** — # gitleaks detect --no-git -s /tmp/pkg-iter1-check
+- 105 · **Quản lý** — grep -rIE "(password|api[_-]?key|secret|private_key)[[:space:]]*[:=]" /tmp/pkg-iter1-check | grep -v "example\\|placeholder\\|CHANGE_ME" || echo "CONTENT SCAN CLEAN"
+- 110 · **Quản lý** — Gợi ý 2 — Công thức ở sheet Scope & WBS báo lỗi #REF! hoặc không cho nhập số vào ô Actual Effort!'), `${t('This is a known quirk in the standard FPT Project Tracking template (see Lesson 7.6): (1) Select column G (Actual Effort) on sheet Scope → Data → Data Validation → Clear All so Excel accepts numeric person-days instead of forcing the Status text dropdown; then enter =SUMIF(TimeLogs!$H:$H, B3, TimeLogs!$D:$D)/8. (2) At the top of sheet WBS, replace broken #REF! cells with =COUNTIF($I$7:$I$111,"Iteration 1") and =SUMIF($I$7:$I$111,"Iteration 1",$H$7:$H$111).
+- 110 · **Quản lý** — Đây là lỗi sẵn có trong file mẫu Project Tracking chuẩn FPT (xem Bài 7.6): (1) Bôi đen cột G (Actual Effort) ở sheet Scope → Data → Data Validation → Clear All để Excel nhận số ngày công thay vì ép dropdown chữ Status; sau đó nhập =SUMIF(TimeLogs!$H:$H, B3, TimeLogs!$D:$D)/8. (2) Ở đầu sheet WBS, thay các ô #REF! bằng =COUNTIF($I$7:$I$111,"Iteration 1") và =SUMIF($I$7:$I$111,"Iteration 1",$H$7:$H$111).')}`)}
+- 112 · **Quản lý** — ${t('Grading Rubric (10 points for Real Iter 1 ≥ 5 days; 7.5 points for 2-Day Dry Run) & Self-Assessment
+- 112 · **Quản lý** — Thang chấm Rubric (10 điểm cho Iter 1 thật ≥ 5 ngày; 7,5 điểm cho Chạy thử 2 ngày) & Bảng tự chấm')}
+- 116 · **Quản lý** — Sprint Planning kiểm sức chứa'), '1.5', t('Honest 75% capacity calculated; 1 testable Sprint Goal written (with SRS §1, SDS §1–2, tag iter1); committed hours ≤ 75% cap; all pulled Reqs pass DoR and carry 5 role sub-tasks on CT Work backlog.
+- 116 · **Quản lý** — Tính sức chứa 75% trung thực; viết 1 Sprint Goal kiểm chứng được (đủ SRS §1, SDS §1–2, tag iter1); tổng giờ cam kết ≤ 75%; mọi Req kéo vào đạt DoR và có đủ 5 việc con trên backlog CT Work.'), '___ / 1.5
+- 117 · **Cũ** — Full 5-Hat Req Execution (L2+)
+- 117 · **Cũ** — Chạy trọn 1 Req qua 5 mũ (L2+)'), '2.5', t('1 real Iter-1 Req (or Ch.6 Req in dry-run) walked strictly C2→C3→C4→[overnight gap]→C5 (4-pass check + 1 happy & ≥3 unhappy cases + anti-enum)→C1 Squash-Merge; green CI; hand-coded 100%.
+- 117 · **Quản lý** — 1 Req thật (hoặc Req Chương 6 nếu chạy thử) đi nghiêm túc C2→C3→C4→[nghỉ qua đêm]→C5 (kiểm 4 lượt + 1 happy & ≥3 unhappy + chống dò tài khoản)→C1 Squash & Merge; CI xanh; tự code tay 100%.'), '___ / 2.5
+- 118 · **Quản lý** — Mid-Iteration Health Check & Steering(Real Iter 1 ≥ 5 days ONLY; excluded in 2-day dry run)
+- 118 · **Quản lý** — Soát giữa vòng & Xử lý lệch(CHỈ chấm khi chạy Iter 1 thật ≥ 5 ngày; bỏ khỏi chạy thử 2 ngày)'), '1.5', t('Real multi-day Burndown shape + honest RAG logged in CT Work; WIP ≤ 2 enforced; concrete steering action executed (zero Watermelon Reporting).
+- 120 · **Quản lý** — Data-First Solo Retro(Real Iter 1 ≥ 5 days ONLY; excluded in 2-day dry run)
+- 120 · **Quản lý** — Retro Dữ Liệu Một Người(CHỈ chấm khi chạy Iter 1 thật ≥ 5 ngày; bỏ khỏi chạy thử 2 ngày)'), '1.0', t('All 7 real metrics populated on CT Work retros; blameless 5 Whys + Security check done; 1–2 measurable experiments pinned for Iteration 2.
+- 120 · **Quản lý** — Điền đủ 7 chỉ số thật trên retros CT Work; chạy 5 Whys không đổ lỗi + kiểm bảo mật; ghim 1–2 thử nghiệm đo được cho Iteration 2.'), '___ / 1.0
+- 121 · **Môn** — Đóng gói sạch, Tracking, RTM 14 cột & Weekly khớp chéo'), '2.0', t('Immutable annotated tag iter1 on CI-green main; Clean-Machine LabFlow_Iter1_Package passes with tracked-file + content secret scan clean; C1 6 Tracking sheets & Weekly Report + C2/C5 14-column RTM (0 blanks on Coded rows) + Template5 match 100%.
+- 121 · **Môn** — Annotated tag iter1 bất biến trên main CI xanh; LabFlow_Iter1_Package chạy sạch máy và qua cả kiểm file lẫn quét nội dung bí mật; 6 sheet Tracking & Weekly Report (C1) + RTM 14 cột (C2/C5, 0 ô trống dòng Coded) + Template5 khớp 100%.'), '___ / 2.0
+- 122 · **Quản lý** — TỔNG CỘNG'), '10(7.5 dry-run)', t('Real Iter 1 (≥ 5 days) Pass: ≥ 8.0/10 · 2-Day Dry Run Pass: ≥ 6.0/7.5 (Criteria 3 & 5 excluded) — AND zero integrity violations (no fabricated metrics/hours, no committed/zipped .env or leaked keys, no self-merging without cooling-off gap, no AI-written code).
+- 122 · **Quản lý** — Đạt Iter 1 thật (≥ 5 ngày): ≥ 8,0/10 · Đạt Chạy thử 2 ngày: ≥ 6,0/7,5 (bỏ Tiêu chí 3 & 5) — VÀ không vi phạm liêm chính (không bịa số đo/giờ làm, không lọt .env/khoá bí mật vào repo hay gói, không tự merge bỏ khoảng nghỉ, không chép code AI).'), '___ / 10
+- 126 · **Quản lý** — Thử thách thêm (tuỳ chọn — nhắm 9+ khi bảo vệ)')} — ${t('Add Excel Conditional Formatting on your RTM sheet so any row where Status is Coded or Tested and SDS §, Unit Test, or Integration Test is blank automatically lights up bright red — turning your spreadsheet into an automated grading detector before every submission!
+- 126 · **Môn** — Cài Conditional Formatting trên sheet RTM trong Excel để bất kỳ dòng nào có Status là Coded hoặc Tested mà cột SDS §, Unit Test hoặc Integration Test bị trống đều tự động tô đỏ rực — biến bảng tính thành máy dò lỗi hồ sơ tự động trước mọi mốc nộp!')}`)}
+- 129 · **Quản lý** — Run this exact 6-stage Reference Cycle across your real Iteration 1 (≥ 5 days) on your E-commerce repo: pull Buyer/Seller Auth + Create Product into Sprint 1, walk EC-08 Create Product through all 5 hats, rehearse a 5-beat demo showing 403 Buyer-blocked & negative-price rejection, and close with tag iter1 + clean EC_Iter1_Package.zip + synced 14-column RTM.
+- 129 · **Quản lý** — Chạy đúng Vòng Mẫu Chuẩn 6 chặng này ngay trong Iteration 1 thật (≥ 5 ngày) trên kho sàn TMĐT: kéo Auth Người mua/Người bán + Tạo sản phẩm vào Sprint 1, cho thẻ EC-08 Tạo sản phẩm đi trọn qua 5 mũ, tập demo 5 nhịp trình diễn chặn Buyer 403 & từ chối giá âm, rồi đóng vòng với tag iter1 + gói EC_Iter1_Package.zip sạch + RTM 14 cột khớp chéo.')
+- 130 · **Quản lý** — Use this exact lab as your team's Iteration 1 Dry Run: all 5 members plan together in Task 1, cross-review each other's PRs in Task 2, hold a 15-min Wednesday Burndown check in Task 3, rehearse a 15-min team demo in Task 4, run an anonymous CT Work Retro in Task 5, and divide Task 6's five closing deliverables cleanly among C1–C5.
+- 130 · **Quản lý** — Dùng chính bài lab này làm Chạy Nháp Iteration 1 cho cả nhóm: cả 5 bạn cùng Planning ở Nhiệm vụ 1, review chéo PR của nhau ở Nhiệm vụ 2, họp soát Burndown 15 phút tối Thứ Tư ở Nhiệm vụ 3, tập demo nhóm 15 phút ở Nhiệm vụ 4, chạy Retro ẩn danh trên CT Work ở Nhiệm vụ 5 và chia gọn 5 hồ sơ đóng vòng ở Nhiệm vụ 6 cho C1–C5.')
+- 135 · **Quản lý** — t('Execute Tasks 1–6 inside your real Iteration 1 (≥ 5 days, ~10–14 hours total) on your LabFlow repository, CT Work LF #2, and Project Tracking / 14-column RTM / Weekly Report files (preserving the overnight Dev→QA Cooling-Off Gap), then log your honest Rubric score (≥ 8/10) in CT Work docs/07-Iter1-Close-Audit.
+- 135 · **Quản lý** — Thực hiện Nhiệm vụ 1–6 ngay trong Iteration 1 thật (≥ 5 ngày, tổng ~10–14 giờ) trên kho GitHub LabFlow, CT Work LF #2 và bộ file Project Tracking / RTM 14 cột / Weekly Report (giữ nghiêm khoảng nghỉ qua đêm giữa Dev và QA), rồi ghi bảng tự chấm Rubric trung thực (≥ 8/10) vào trang docs/07-Iter1-Close-Audit trên CT Work.
+- 135 · **Cũ** — Iteration 1 Reference Cycle closed cleanly: tagged iter1 on CI-green main, verified LabFlow_Iter1_Package on clean DB + clean secret/content scan, ≥ 1 Req finished at L2+ through all 5 hats, Plan B MP4 saved, real 7-metric Retro with ≤ 2 experiments saved, and Tracking + 14-column RTM + Weekly Report 100% consistent with Rubric ≥ 8/10.
+- 135 · **Cũ** — Vòng Mẫu Chuẩn Iteration 1 đã khép lại sạch sẽ: có tag iter1 trên main CI xanh, LabFlow_Iter1_Package kiểm sạch trên DB trống và qua quét tên/nội dung bí mật, ≥ 1 Req xong mức L2+ qua đủ 5 mũ, có video MP4 Phương án B, có Retro 7 chỉ số thật với ≤ 2 thử nghiệm, và Tracking + RTM 14 cột + Weekly Report khớp 100% đạt Rubric ≥ 8/10.')
+- 146 · **Cũ** — Every stage feeds the next: Sprint Planning sets capacity → 5-Hat Handoffs protect L2 quality → Mid-Check prevents surprises → Demo Triage feeds Iteration 2 → Data-First Retro upgrades your process → Closing locks one consistent release package.
+- 146 · **Cũ** — Mỗi chặng nuôi chặng kế tiếp: Sprint Planning chốt sức chứa → Bàn giao 5 mũ giữ chất lượng L2 → Soát giữa vòng chặn bất ngờ → Phân loại góp ý Demo nuôi Iteration 2 → Retro dữ liệu nâng cấp quy trình → Đóng vòng khoá trọn một bộ bàn giao nhất quán.')
+- 147 · **Quản lý** — Score ≥ 8/10 honestly on the Rubric in real Iteration 1 (≥ 5 days) with zero integrity violations before moving on to Chapter 8 (Iteration 2: Core Flows & Mid-Flight Changes).
+- 147 · **Quản lý** — Hãy đạt trung thực ≥ 8/10 trên Rubric trong Iteration 1 thật (≥ 5 ngày) mà không vi phạm quy tắc liêm chính nào trước khi bước sang Chương 8 (Iteration 2: Luồng lõi & Thay đổi giữa chừng).')
+- 154 · **Quản lý** — title: '7.7 — Lab: Execute One Complete Iteration 1 Reference Cycle on CT Work LF #2
+- 154 · **Quản lý** — 7.7 — Lab: Chạy trọn một vòng Iteration 1 chuẩn trên CT Work LF #2
+- 158 · **Quản lý** — description: 'Bài lab tổng hợp Chương 7 chạy song song Iteration 1 thật (≥ 5 ngày, 10–14 giờ) trên CT Work LF #2 + GitHub + bộ hồ sơ Tracking/RTM 14 cột/Weekly: Planning kiểm sức chứa, đưa 1 Req đi qua đủ 5 mũ, Soát Burndown giữa vòng, Khoá Demo + Phương án B + Triage góp ý, Retro dữ liệu và Đóng gói LabFlow_Iter1_Package có tag + quét bí mật kèm Rubric 10 điểm.
+
+### du-an-mot-minh-5-vai/s07-iteration-1.mjs
+
+- 2 · **Quản lý** — * Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn) (khoá "Đồ án một mình đóng 5 vai" — du-an-mot-minh-5-vai).
+- 3 · **Quản lý** — * Gồm 6 bài kiến thức (7.1–7.6), 1 bài Lab chạy trọn vòng mẫu chuẩn Iteration 1 trên CT Work LF #2 (7.7, dm5-7-lab)
+- 17 · **Quản lý** — Why is deferring Authentication & RBAC (WF0) until Iteration 3 while building 10 CRUD screens in Iteration 1 a severe security & planning trap?
+- 17 · **Quản lý** — Vì sao việc đẩy Xác thực & Phân quyền RBAC (WF0) sang Iteration 3 trong khi code trước 10 màn CRUD ở Iteration 1 là một cái bẫy bảo mật và lập kế hoạch nghiêm trọng?
+- 25 · **Quản lý** — Putting WF0 Auth + RBAC + shared Route Guard in Iteration 1 ensures every subsequent screen inherits authorization checks by default.
+- 25 · **Quản lý** — Đưa WF0 Auth + RBAC + Route Guard chung ngay vào Iteration 1 bảo đảm mọi màn hình xây sau đều thừa hưởng lớp bảo vệ mặc định.
+- 50 · **Quản lý** — Halfway through Iteration 1, your CT Work Burndown chart has been completely FLAT for 4 days even though you coded 16 hours.
+- 50 · **Quản lý** — Đi được nửa Iteration 1, biểu đồ Burndown trên CT Work của bạn đi NGANG hoàn toàn suốt 4 ngày dù bạn đã code 16 giờ.
+- 72 · **Quản lý** — To prevent both a COMDEX-1998-style live crash AND accidental secret leaks during your Iteration 1 Lecturer Demo, which preparation combo is mandatory?
+- 72 · **Quản lý** — Để phòng cả cú sập demo trực tiếp kiểu COMDEX 1998 LẪN tai nạn lộ bí mật khi trình diễn Iteration 1 trước giảng viên, tổ hợp chuẩn bị nào là bắt buộc?
+- 83 · **Quản lý** — During Iteration 1 Review, your lecturer spots a 500 crash on whitespace search AND asks if you can add PDF export in Iteration 2.
+- 83 · **Quản lý** — Trong buổi Review Iteration 1, giảng viên bắt ra lỗi 500 khi tìm kiếm toàn dấu cách VÀ hỏi bạn có thể thêm tính năng xuất PDF ở Iteration 2 không.
+- 88 · **Quản lý** — Log the crash as Leakage for priority repair and the PDF export as a change request
+- 88 · **Quản lý** — Ghi lỗi sập là Leakage cần sửa ưu tiên và xuất PDF là yêu cầu thay đổi
+- 91 · **Quản lý** — Lecturer-found bugs are Leakage (fix first!), while new features are Change Requests needing impact analysis, both recorded across CT Work, Tracking, and Weekly Report Section II.
+- 91 · **Quản lý** — Lỗi giảng viên tìm ra là Leakage (sửa đầu tiên!), còn tính năng mới là Change Request cần đánh giá tác động, cả hai đều ghi đồng bộ lên CT Work, Tracking và Weekly Report mục II.
+- 105 · **Quản lý** — While updating the 6-sheet Project Tracking Excel workbook at Iteration 1 Close, what classic template trap must you fix on the Scope sheet, and how should TimeLogs be filled?
+- 105 · **Quản lý** — Khi cập nhật file Excel Project Tracking 6 sheet lúc đóng Iteration 1, bạn phải gỡ cái bẫy mẫu kinh điển nào ở sheet Scope, và sheet TimeLogs phải được điền thế nào?
+- 109 · **Quản lý** — Xoá bớt sheet Q&A và Defects nếu có ít hơn năm dòng để file Excel gọn nhẹ hơn cho giảng viên chấm điểm
+- 116 · **Quản lý** — While auditing your 14-column RTM at Iteration 1 Close, you see two rows with blank cells: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) has blank SDS § & Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, Iter 1) has blank SDS § & Unit Test.
+- 116 · **Quản lý** — Khi soát bảng RTM 14 cột cuối Iteration 1, bạn thấy hai dòng có ô trống: (A) UC-12 "Create Reservation" (Status = Planned, Iter 2) trống cột SDS § & Unit Test; (B) UC-05 "Manage Labs" (Status = Coded, Iter 1) trống cột SDS § & Unit Test.
+- 128 · **Quản lý** — title: 'Chapter 7 — Iteration 1 End-to-End (The Reference Cycle)
+- 128 · **Quản lý** — Chương 7 — Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn)
+- 129 · **Quản lý** — description: 'Vận hành trọn một vòng Iteration 1 chuẩn như công ty thật cho dự án một mình 5 vai: Sprint Planning kiểm sức chứa 75% & ưu tiên Auth/RBAC, đưa 1 Req đi trọn qua 5 mũ bàn giao tách quyền, theo dõi Burndown & xử lý lệch giữa vòng không Báo cáo Dưa Hấu, khoá bản Demo & phân loại góp ý thành thẻ trong 24h, Retro dữ liệu một người, đóng vòng với Git tag iter1 + gói nộp sạch + Project Tracking 6 sheet + RTM 14 cột + Weekly Report, kèm Lab chạy song song Iteration 1 thật và Kiểm tra 10 câu.
+- 143 · **Quản lý** — description: 'Mười câu hỏi tình huống bao trọn Chương 7: ưu tiên Auth/RBAC, bài học Therac-25 (1993) & lỗi User Enumeration (kể cả mã 423), đọc dáng Burndown & tránh Báo cáo Dưa Hấu, khoá Demo + Phương án B (COMDEX 1998) & phân loại Leakage vs CR, Retro dữ liệu Google SRE & 5 Whys, sửa bẫy Actual Effort trên Project Tracking và soát lỗ hổng RTM 14 cột.
+- 147 · **Quản lý** — 7.8 — Check your mastery of Iteration 1 End-to-End (The Reference Cycle)
+- 148 · **Quản lý** — Aim for at least 8/10 before moving on to Chapter 8 (Iteration 2: Core Flows & Mid-Flight Changes).
+- 152 · **Quản lý** — 7.8 — Kiểm tra độ nắm vững Iteration 1 từ đầu tới cuối (vòng mẫu chuẩn)
+- 153 · **Quản lý** — Hãy đặt mục tiêu đạt tối thiểu 8/10 trước khi bước sang Chương 8 (Iteration 2: Luồng lõi & Thay đổi giữa chừng).
+
+### du-an-mot-minh-5-vai/s08/b1-uu-tien-luong-loi-rui-ro.mjs
+
+- 3 · **Quản lý** — * Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng.
+- 15 · **Quản lý** — Iteration 1 proved your foundation works: users can sign in, RBAC guards your routes, and master-data CRUD runs cleanly on Docker PostgreSQL.
+- 15 · **Quản lý** — Now you enter Iteration 2 — the make-or-break heart of any software project.
+- 15 · **Quản lý** — Most student teams spend the first two weeks of Iteration 2 polishing easy profile screens and pretty dashboards, leaving the hardest business transaction for the last 48 hours before Demo Day — and watch everything explode under load.
+- 16 · **Quản lý** — Iteration 1 đã chứng minh phần nền chạy ổn: người dùng đăng nhập được, RBAC bảo vệ route và CRUD danh mục chạy sạch trên PostgreSQL Docker.
+- 16 · **Quản lý** — Giờ bạn bước vào Iteration 2 — trái tim quyết định sống còn của mọi dự án phần mềm.
+- 16 · **Quản lý** — Đa số nhóm sinh viên dành hai tuần đầu Iteration 2 để trau chuốt mấy màn hồ sơ dễ và biểu đồ đẹp mắt, đẩy giao dịch nghiệp vụ khó nhất xuống 48 giờ cuối trước ngày Demo — để rồi chứng kiến cả hệ thống vỡ tung khi bấm thử.
+- 20 · **Môn** — If you discover it fails two nights before the SWP-M2 demo, you are trapped.
+- 21 · **Môn** — Nếu tới sát đêm trước ngày chấm SWP-M2 bạn mới phát hiện nó sập, bạn hoàn toàn hết đường lui.')}
+- 29 · **Quản lý** — Here we focus on the 5-role project management & engineering sequence to retire your hardest Iteration 2 risks in the first half of the iteration.
+- 29 · **Quản lý** — Tại đây ta tập trung vào trình tự quản trị và kỹ thuật 5 vai để tiêu diệt những rủi ro khó nhất của Iteration 2 ngay trong nửa đầu vòng lặp.')}
+- 33 · **Quản lý** — Before writing a single Iteration 2 ticket, score every candidate feature along two axes — Business Core Value (1–5) and Technical Risk / Blast Radius (1–5) — then sequence your 5-week Iteration 2 (Weeks 4–8 on LabFlow) strictly into three priority waves:
+- 34 · **Quản lý** — Trước khi mở một thẻ code nào của Iteration 2, hãy chấm mọi tính năng ứng viên theo hai trục — Giá Trị Nghiệp Vụ Lõi (1–5) và Rủi Ro Kỹ Thuật / Bán Kính Sát Thương (1–5) — rồi chia 5 tuần Iteration 2 (Tuần 4–8 trên LabFlow) thành đúng ba đợt ưu tiên tuần tự:')}
+- 43 · **Cũ** — Loan/Return, Maintenance) onto the proven engine; hit Quality L2
+- 46 · **Môn** — WAVE 3 (Weeks 7-8, SWP-M2: 29/11) [P2: MED VALUE + LOW RISK] --&gt; SUPPORTING SCREENS & BUFFER
+- 55 · **Cũ** — Mượn/Trả, Bảo trì) lên lõi đã chứng minh; đạt chuẩn Quality L2
+- 58 · **Môn** — ĐỢT 3 (Tuần 7–8, SWP-M2: 29/11) [P2: GIÁ TRỊ TB + RỦI RO THẤP] --&gt; MÀN HỖ TRỢ & VÙNG ĐỆM
+- 87 · **Quản lý** — Fillable Risk-First Sequencing Matrix (blank reusable template + LabFlow Iteration 2 worked rows)
+- 87 · **Quản lý** — Bảng Xếp Thứ Tự Rủi-Ro-Đi-Trước điền được (mẫu trống dùng lại được + ví dụ Iteration 2 của LabFlow)')}
+- 97 · **Quản lý** — 1 / 5', t('Wave 3 (W7–W8) · P2 ·
+- 97 · **Quản lý** — Đợt 3 (T7–T8) · P2 · ') + mu('C5', en) + ' ' + mu('C4', en), t('Admin-only view (403 for non-Admin); safe buffer candidate if Wave 1/2 hits unexpected bugs.
+- 100 · **Quản lý** — và ')+lf('46 màn hình và ai làm màn nào')+t(' for the exact ERD columns (tstzrange, reservation_items.active) and full Iter 2 screen list.
+- 100 · **Quản lý** — để xem chi tiết cột ERD (tstzrange, reservation_items.active) và danh sách đủ màn Iter 2.
+- 108 · **Quản lý** — ${t('Attack on E-commerce (real-world parallel): Coupon-code race attacks (redeeming a single-use 50% voucher 15 times simultaneously) or negative-inventory overselling — documented repeatedly in public bug-bounty disclosures (PortSwigger Research, "Smashing the State Machine", Black Hat USA 2023).
+- 108 · **Quản lý** — Tấn công vào sàn TMĐT (thực tế ngoài đời): Tấn công tranh chấp mã giảm giá (dùng cùng lúc 1 mã giảm 50% dùng một lần tới 15 lần) hoặc bán âm tồn kho — được tài liệu hoá dày đặc trong các báo cáo bảo mật công khai (nghiên cứu "Smashing the State Machine" của PortSwigger tại Black Hat USA 2023).')}
+- 112 · **Quản lý** — Four common Iteration 2 prioritization traps — and how to avoid them
+- 112 · **Quản lý** — Bốn cái bẫy ưu tiên Iteration 2 hay gặp — và cách tránh')}
+- 117 · **Cũ** — ${t('Ignoring Leakage bugs from Iteration 1 while chasing new WF2 screens: Unfixed Leakage bugs bleed points at SWP-M2.
+- 117 · **Môn** — Fix: Clear every Iteration 1 Leakage ticket at the start of Week 4 BEFORE starting Wave 1.
+- 117 · **Cũ** — Bỏ mặc lỗi Leakage của Iteration 1 để lao vào code màn WF2 mới: Lỗi Leakage chưa vá sẽ bị trừ điểm nặng ở SWP-M2.
+- 117 · **Môn** — Cách tránh: Quét sạch mọi thẻ Leakage từ Iteration 1 ngay đầu Tuần 4 TRƯỚC KHI chạy Đợt 1.')}
+- 131 · **Môn** — t('Under hats C1 + C2, open CT Work LF #2 → backlog (filter SWP-M2 / Iteration 2).
+- 131 · **Môn** — Clear any remaining Iteration 1 Leakage cards at the very top, then tag/order every Iteration 2 Req into Wave 1 (W4–W5, P0) (S20, S21, S22, N6), Wave 2 (W5–W7, P1) (S24, S25, S26, S28, S30–S32, S34–S35, N4), and Wave 3 (W7–W8, P2) (S12 & polish), and record Gate G1 (07/11) criteria in docs/08-Iter2-RiskPlan.
+- 131 · **Môn** — Dưới mũ C1 + C2, mở CT Work LF #2 → backlog (lọc SWP-M2 / Iteration 2).
+- 131 · **Môn** — Đẩy mọi thẻ Leakage còn sót của Iteration 1 lên trên cùng, rồi gắn thứ tự cho mọi Req Iteration 2 thành Đợt 1 (T4–T5, P0) (S20, S21, S22, N6), Đợt 2 (T5–T7, P1) (S24, S25, S26, S28, S30–S32, S34–S35, N4) và Đợt 3 (T7–T8, P2) (S12 & trau chuốt), đồng thời ghi tiêu chí Gate G1 (07/11) vào trang docs/08-Iter2-RiskPlan.
+- 131 · **Môn** — Iteration 2 backlog is strictly risk-ordered on CT Work, Gate G1 (50 concurrent requests on real PostgreSQL Testcontainers with btree_gist → 1 CONFIRMED + 49 409) is explicitly linked as a blocker before Wave 2, and zero Wave 3 polish cards sit ahead of S22.
+- 131 · **Môn** — Backlog Iteration 2 đã xếp chặt theo rủi ro trên CT Work, Gate G1 (50 request đồng thời trên PostgreSQL Testcontainers thật có btree_gist → 1 CONFIRMED + 49 409) được gắn rõ làm điều kiện chặn trước Đợt 2, và không có thẻ trau chuốt Đợt 3 nào nằm trên S22.')
+- 143 · **Quản lý** — Never start Iteration 2 with easy screens: follow Wave 1 (W4–W5, P0 Core Engine & Invariants) → Wave 2 (W5–W7, P1 Connected Core Workflows) → Wave 3 (W7–W8, P2 Low-Risk Polish Buffer).
+- 143 · **Quản lý** — Không bao giờ mở màn Iteration 2 bằng các màn dễ: đi chặt theo Đợt 1 (T4–T5, P0 Lõi & Bất biến) → Đợt 2 (T5–T7, P1 Luồng lõi liên kết) → Đợt 3 (T7–T8, P2 Đệm trau chuốt rủi ro thấp).')
+- 146 · **Quản lý** — Clear all Iteration 1 Leakage bugs at the start of Week 4 before writing new feature code.
+- 146 · **Quản lý** — Dọn sạch mọi lỗi Leakage từ Iteration 1 ngay đầu Tuần 4 trước khi viết tính năng mới.')
+- 148 · **Môn** — swp391-moc-3', t('SWP391 Milestone 3 — Iteration 2
+- 148 · **Môn** — SWP391 Mốc 3 — Iteration 2'))} · ${ac('software-requirements
+- 157 · **Quản lý** — description: 'Quy trình xếp thứ tự rủi ro đi trước (Risk-First Sequencing) cho Iteration 2 (Tuần 4–8): mô hình 3 đợt ưu tiên P0/P1/P2 (Đợt 1 T4–T5 Gate G1 07/11 → Đợt 2 T5–T7 → Đợt 3 T7–T8), nguyên tắc Boehm Spiral (1988), bài học kiểm chứng tự động triển khai Knight Capital (2012), chống tranh chấp TOCTOU (CWE-362) bằng btree_gist + SQLSTATE 23P01 + Testcontainers 2/10/50 trên LabFlow AI.
+
+### du-an-mot-minh-5-vai/s08/b2-tich-hop-be-fe-hop-dong-cors.mjs
+
+- 3 · **Quản lý** — * Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng.
+- 15 · **Quản lý** — Then you plug React into Spring Boot for the first time in Iteration 2 — and the browser console erupts in red: "Blocked by CORS policy," "401 Unauthorized," "Cannot read properties of undefined," and booking times shifted by 7 hours!
+- 16 · **Quản lý** — Rồi bạn cắm React vào Spring Boot lần đầu ở Iteration 2 — và console trình duyệt nổ đỏ rực: "Blocked by CORS policy", "401 Unauthorized", "Cannot read properties of undefined", còn giờ đặt phòng thì lệch hẳn 7 tiếng!
+- 110 · **Môn** — ${t('Waiting until Week 7 to plug FE into real BE ("Big Bang Integration"): Ten tiny mismatches pile up at once and eat 3 full days right before SWP-M2.
+- 110 · **Môn** — Chờ tới Tuần 7 mới cắm FE vào BE thật ("Tích hợp Big Bang"): Mười lệch pha nhỏ chồng chất cùng lúc nuốt trọn 3 ngày sát mốc SWP-M2.
+- 126 · **Quản lý** — t('Under hats C3 + C4, pick ONE core Iteration 2 API endpoint (recommended: POST /api/v1/reservations for S22 or GET /api/v1/availability for S20), freeze its request/response/error contract in docs/openapi.yaml, wire React to the REAL local Spring Boot backend via Vite proxy (no CORS *), verify 201/400/401/403/409 in DevTools Network tab, and log any fixed mismatches in CT Work docs/08-Iter2-Integration.
+- 126 · **Quản lý** — Dưới mũ C3 + C4, chọn ĐÚNG MỘT endpoint lõi của Iteration 2 (khuyên dùng: POST /api/v1/reservations của S22 hoặc GET /api/v1/availability của S20), khoá hợp đồng đầu vào/đầu ra/mã lỗi vào docs/openapi.yaml, nối React vào Spring Boot thật dưới máy qua Vite proxy (không mở CORS *), kiểm đủ 201/400/401/403/409 trên tab Network của DevTools và ghi các lệch pha đã xử lý vào trang docs/08-Iter2-Integration trên CT Work.
+- 126 · **Quản lý** — Frontend calls real backend cleanly with zero CORS errors, invalid input renders field-level 400 errors, overlapping slot renders 409 + Waitlist prompt, timestamps store UTC and display Asia/Ho_Chi_Minh accurately, and OpenAPI matches live JSON 100%.
+- 126 · **Quản lý** — Frontend gọi backend thật trơn tru không lỗi CORS, nhập sai hiện lỗi 400 đúng từng ô, trùng giờ hiện lỗi 409 kèm gợi ý Waitlist, ngày giờ lưu UTC và hiển thị đúng Asia/Ho_Chi_Minh, và file OpenAPI khớp 100% với JSON chạy thật.')
+
+### du-an-mot-minh-5-vai/s08/b3-change-request-giua-iteration.mjs
+
+- 3 · **Quản lý** — * Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng.
+- 15 · **Quản lý** — It is Wednesday of Week 6 — right in the middle of Iteration 2.
+- 16 · **Quản lý** — Thứ Tư Tuần 6 — ngay giữa lòng Iteration 2.
+- 28 · **Quản lý** — Now let's run the exact 5-step solo-5-role CR protocol on CT Work — including how to keep SRS, SDS, Project Tracking, and RTM 100% synced so the defense committee cannot catch a single contradiction.
+- 28 · **Quản lý** — Giờ hãy chạy quy trình xử lý CR 5 bước trên CT Work cho công ty một người 5 vai — kèm cách đồng bộ 100% SRS, SDS, Project Tracking và RTM để hội đồng bảo vệ không bắt được bất kỳ điểm vênh nào.')}
+- 38 · **Cũ** — Schedule & Capacity (hours / LOC)
+- 61 · **Cũ** — Tiến độ & Quỹ giờ (giờ / LOC)
+- 89 · **Môn** — ~24 hours (exceeds remaining Iter 2 capacity and threatens SWP-M2 core WF2!).
+- 89 · **Môn** — ~24 giờ (vượt sạch quỹ giờ còn lại của Iter 2 và đe doạ lõi WF2 mốc SWP-M2!).')
+- 91 · **Quản lý** — High — students could call POST /reservations directly to bypass UI quiz check, or forge quiz submission score → needs server-side grading + audit_logs.
+- 92 · **Quản lý** — ✅ ACCEPT in Iter 2 (1h fits inside an illustrative 20–25% sprint buffer — confirm your team's buffer policy with your supervisor; zero scope cut needed).
+- 92 · **Quản lý** — ✅ CHẤP NHẬN ngay Iter 2 (1 giờ nằm gọn trong quỹ đệm dự phòng minh hoạ 20–25% của sprint — hỏi lại GV/nhóm mức đệm thực tế; không cần cắt màn nào).
+- 92 · **Quản lý** — ⏭ DEFER full 24h quiz module to Phase 2 (SEP490 W16); optional interim compromise in Iter 2 (~1.5h, separate from CR-01a's 1h): keep existing boolean flag equipment.requires_training + manual Staff check (already in ERD!).
+- 92 · **Quản lý** — ⏭ DỜI phân hệ quiz 24 giờ sang Giai đoạn 2 (SEP490 T16); giải pháp trung gian tuỳ chọn ở Iter 2 (~1,5 giờ, tính riêng với 1 giờ của CR-01a): tận dụng sẵn cờ boolean equipment.requires_training + kiểm tra xác nhận Staff (đã có trong ERD!).')
+- 103 · **Quản lý** — ${t('Project Tracking Excel: Log the lecturer's decision in sheet Q&A (Closed → BR-08) and sheet Issues (Closed, referencing CR-01a/b); if any screen was swapped out, change its WBS Planned column from Iteration 2 to Iteration 3 and explain in Scope → Notes.
+- 103 · **Quản lý** — File Excel Project Tracking: Ghi quyết định của thầy vào sheet Q&A (Closed → BR-08) và sheet Issues (Closed, dẫn mã CR-01a/b); nếu có màn nào bị đổi ra, đổi cột Planned ở sheet WBS từ Iteration 2 sang Iteration 3 và giải thích ở Scope → Notes.')}
+- 115 · **Cũ** — ${t('Saying "Yes" to everything immediately to look polite ("Gold Plating / Yes-Man"): You silently overload the sprint by 40%, fail Quality L2 on core screens, and disappoint the lecturer far more on Demo Day.
+- 115 · **Cũ** — Gật đầu "Dạ làm hết" ngay lập tức cho lịch sự: Bạn tự nhồi quá tải 40% sprint, làm rớt Quality L2 ở các màn lõi và khiến thầy thất vọng nặng hơn nhiều vào ngày Demo.
+- 116 · **Quản lý** — ${t('Treating a bundled request as All-or-Nothing: Rejecting an entire request when 20% of it is cheap and super valuable.
+- 116 · **Quản lý** — Coi yêu cầu gộp là "Nhận hết hoặc Bỏ hết": Từ chối cả chùm khi 20% trong đó rất rẻ và giá trị cao.
+- 118 · **Quản lý** — ${t('Confusing a Bug/Leakage with a Change Request: Trying to push a genuine bug ("my booking lets negative hours pass") into a CR to defer it!
+- 118 · **Quản lý** — Fix: Broken behavior against approved SRS = Defect/Leakage (fix immediately); new/modified behavior beyond approved SRS = Change Request.
+- 118 · **Quản lý** — Nhầm giữa Lỗi (Defect/Leakage) với Yêu cầu thay đổi (CR): Cố nhét một lỗi thật ("đặt lịch nhận số giờ âm") thành CR để xin hoãn!
+- 118 · **Quản lý** — Cách tránh: Sai so với SRS đã duyệt = Defect/Leakage (sửa ngay); hành vi mới/khác ngoài SRS đã duyệt = Change Request.')}
+- 126 · **Quản lý** — Mid-Iteration 2, the client asks: "Add Flash Sale countdown vouchers with tiered discounts across multiple shops." Run the exact CR protocol: split simple flat percentage coupon (CR-01a, 3h) from multi-shop Flash Sale concurrency engine (CR-01b, 25h + race-condition risk), recommend shipping flat coupon now and deferring Flash Sale to Iteration 3 (or trading off Seller Analytics dashboard).
+- 126 · **Quản lý** — Giữa Iteration 2, khách yêu cầu: "Thêm Flash Sale đếm ngược kèm mã giảm giá nhiều tầng liên cửa hàng." Chạy đúng quy trình CR: tách mã giảm phần trăm đơn giản (CR-01a, 3 giờ) khỏi lõi Flash Sale đồng thời liên shop (CR-01b, 25 giờ + rủi ro tranh chấp), đề xuất làm mã giảm đơn giản ngay và dời Flash Sale sang Iteration 3 (hoặc đổi ngang với màn thống kê người bán).')
+- 132 · **Quản lý** — Mô phỏng một yêu cầu đổi giữa Iteration 2 của giảng viên trên CT Work LF #2 → changes: ghi yêu cầu thành CR-01 rồi bấm Split để tách ra CR-01a (chỉnh luật/cấu hình nhỏ như BR-08 15→10 phút, ~1 giờ) và CR-01b (thêm phạm vi lớn như cổng Quiz An Toàn, ~24 giờ), điền đủ phần phân tích ảnh hưởng 6 chiều có cấu trúc và các phương án A/B/C trên từng trang CR, ghi Quyết định Đánh đổi chính thức vào approvals và hoàn tất Đồng bộ nền 5 điểm TRƯỚC KHI merge PR của CR: (1) CT Work changes/approvals + Thẻ thực thi, (2) Report 3 SRS Record of Changes (ghi mã CR + ngày duyệt) & BR/UC (+ SDS nếu đổi), (3) Project Tracking Q&A/Issues/WBS, (4) RTM, và (5) Weekly Report (Mục II).
+- 132 · **Quản lý** — Both CR-01a and CR-01b exist in CT Work changes with quantified hours/risks/security impact, a documented decision (Accept vs Defer/Trade-off), and all 5 baseline points synced 100% consistently before merging the CR PR.
+- 132 · **Quản lý** — Cả CR-01a và CR-01b đều nằm trong trang changes CT Work với số giờ/rủi ro/ảnh hưởng bảo mật rõ ràng, có quyết định văn bản (Chấp nhận vs Dời/Đổi phạm vi) và đủ 5 điểm nền cập nhật khớp 100% trước khi merge PR của CR.')
+- 158 · **Quản lý** — description: 'Quy trình xử lý Change Request (CR) 5 bước giữa Iteration 2: tách yêu cầu gộp thành CR nguyên tử, Phân tích ảnh hưởng 6 chiều qua 5 mũ, lập 3 phương án đánh đổi trình GV, đồng bộ SRS Record of Changes + Project Tracking + RTM, bài học Sân bay Denver (1994) và rủi ro bảo mật của vá nóng không phiếu CR.
+
+### du-an-mot-minh-5-vai/s08/b4-no-ky-thuat-ghi-do-tra.mjs
+
+- 3 · **Quản lý** — * Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng.
+- 17 · **Môn** — By Week 6 of Iteration 2, pressure is real.
+- 17 · **Môn** — Suddenly a quiet voice in your head whispers: "Just copy-paste this 90-line validation block for now, cram the entire 350-line wizard into one React file, leave a // TODO: fix later, and clean it up after SWP-M2!" Sometimes a conscious shortcut IS smart engineering; most of the time, unrecorded shortcuts compound into an unmaintainable swamp that collapses right before Final Defense.
+- 18 · **Môn** — Tới Tuần 6 của Iteration 2, áp lực là có thật.
+- 18 · **Môn** — Bỗng có giọng nói khẽ thì thầm trong đầu: "Thôi copy-paste tạm đoạn validate 90 dòng này đi, nhồi cả wizard 350 dòng vào một file React, để một dòng // TODO: sửa sau rồi qua mốc SWP-M2 dọn!" Đôi khi một đường tắt có chủ đích ĐÚNG LÀ kỹ thuật khôn ngoan; nhưng phần lớn thời gian, những đường tắt không ghi sổ sẽ sinh lãi kép thành một đầm lầy không sửa nổi và sập ngay trước buổi Bảo vệ cuối kỳ.
+- 22 · **Quản lý** — Swiping five credit cards carelessly without tracking the bills until 30% compound interest swallows your entire income is bankruptcy.
+- 23 · **Quản lý** — Còn quẹt bừa năm thẻ tín dụng không ghi chép gì tới khi lãi kép 30% nuốt sạch cả thu nhập là phá sản.
+- 33 · **Quản lý** — | tests / RBAC!" | log TD-01 and split it in Week 7's 15% debt slot."
+- 41 · **Quản lý** — (Deliberate)| viết test / kiểm tra RBAC đâu!" | ghi thẻ TD-01 rồi tách gọn ở quỹ 15% nợ Tuần 7."
+- 57 · **Quản lý** — Track 4 concrete interest signals every Sunday Retro: (a) Rework % (hours spent fixing bugs in old code ÷ total hours — alarm if &gt; 20%); (b) Defect Hotspot (any file/module generating ≥ 3 defects across 2 weeks); (c) Static Analysis warnings (Checkstyle / ESLint / SonarQube counts); (d) Flaky or slow CI tests (tests failing randomly or slowing every PR beyond 5 minutes).
+- 57 · **Quản lý** — Hãy theo dõi 4 tín hiệu tiền lãi cụ thể mỗi Retro Chủ nhật: (a) Tỷ lệ làm lại — Rework % (giờ sửa lỗi code cũ ÷ tổng giờ — báo động nếu &gt; 20%); (b) Điểm nóng lỗi — Defect Hotspot (file/module phát sinh ≥ 3 lỗi trong 2 tuần); (c) Cảnh báo phân tích tĩnh (số lỗi Checkstyle / ESLint / SonarQube); (d) Test CI chập chờn hoặc chậm (test lúc xanh lúc đỏ hoặc kéo dài mỗi PR quá 5 phút).')}
+- 59 · **Quản lý** — ${t('Step 4 — Pay Down on Schedule (The 15–20% Rule + Green-Test Shield) (
+- 59 · **Quản lý** — Bước 4 — Trả Nợ Đúng Lịch (Luật 15–20% + Khiên Test Xanh) (
+- 59 · **Quản lý** — mu('C1', en)} ${mu('C3', en)} ${mu('C4', en)}${t('): Reserve 15–20% of every Iteration's capacity (about 2.5–3.5 hours/week in a solo 18h/week sprint) specifically to close high-interest TD-xx tickets — prioritizing hotspots you are about to modify next.
+- 59 · **Quản lý** — ): Dành cứng 15–20% sức chứa mỗi Iteration (khoảng 2,5–3,5 giờ/tuần trong sprint 18 giờ/tuần) chỉ để đóng các thẻ TD-xx lãi suất cao — ưu tiên đúng các điểm nóng bạn sắp phải chạm vào.
+- 62 · **Quản lý** — Fillable Technical Debt Register (Prudent Debt ONLY — blank template + LabFlow Iteration 2 worked rows)
+- 62 · **Quản lý** — Sổ Theo Dõi Nợ Kỹ Thuật điền được (CHỈ ghi Nợ Thận Trọng — mẫu trống + ví dụ Iteration 2 của LabFlow)')}
+- 86 · **Quản lý** — ${t('"We'll do a whole Refactor Sprint in Week 10": Week 10 is System Testing, Deploy, and Final Release — there is NEVER time for a giant refactor then, and changing core architecture in Week 10 breaks everything!
+- 86 · **Quản lý** — Fix: Pay 15–20% every single week continuously.
+- 86 · **Quản lý** — "Chờ tới Tuần 10 dành hẳn một Sprint Refactor": Tuần 10 là kiểm thử hệ thống, triển khai và đóng gói cuối — KHÔNG BAO GIỜ có thời gian refactor lớn lúc đó, và sửa kiến trúc lõi ở Tuần 10 sẽ làm gãy dây chuyền mọi thứ!
+- 86 · **Quản lý** — Cách tránh: Trả đều 15–20% mỗi tuần liên tục.')}
+- 88 · **Cũ** — ${t('Calling reckless laziness "Prudent Technical Debt": Skipping unhappy-case tests or RBAC because "it's faster" is NOT debt — it is defective work that drops the screen from L2 (75%) down to L1 (50%), costing you one-third of that screen's L2 LOC points (and half compared to L3).
+- 88 · **Quản lý** — Gọi sự cẩu thả là "Nợ Kỹ Thuật Thận Trọng": Bỏ qua test unhappy case hay RBAC vì "cho nhanh" KHÔNG phải nợ kỹ thuật — đó là hàng lỗi khiến màn đó rớt từ L2 (75%) xuống L1 (50%), mất ngay một phần ba điểm L2 của màn đó (và một nửa so với L3).
+- 92 · **Quản lý** — When a prudent shortcut genuinely protects a milestone, I log a TD-xx ticket linked via TODO(TD-xx) in code, measure its real interest (rework hours, defect hotspots, linter/CI drag), and reserve a steady 15–20% capacity budget each sprint to pay down the highest-interest hotspots first — always behind green tests in separate refactor PRs so we never hit a Netscape-style rewrite wall.
+- 92 · **Quản lý** — Khi một đường tắt thận trọng thật sự giúp giữ mốc, em ghi thẻ TD-xx gắn mã TODO(TD-xx) trong code, đo tiền lãi thật (giờ làm lại, điểm nóng lỗi, cảnh báo tĩnh/CI chậm) và dành đều 15–20% sức chứa mỗi sprint để trả dần các điểm nóng lãi cao nhất — luôn chạy dưới lớp bảo vệ test xanh trong PR refactor riêng để không bao giờ rơi vào bức tường viết lại kiểu Netscape.')
+- 96 · **Quản lý** — Acceptable prudent debt in Iter 2: hardcoding one flat shipping fee (30,000 VND) while wiring Checkout + Stock deduction, logged as TD-01 to swap with the Shipping Provider calculator in Iter 3.
+- 96 · **Quản lý** — Nợ thận trọng chấp nhận được ở Iter 2: gõ cứng phí vận chuyển đồng giá (30.000đ) khi dựng Checkout + Trừ kho, ghi thẻ TD-01 để thay bằng bộ tính cước vận chuyển ở Iter 3.
+- 97 · **Quản lý** — Every member picks at least ONE small TD-xx card (~1–2 hours) inside their own vertical slice each sprint so nobody dumps all cleanup onto the Leader in Week 10.
+- 97 · **Quản lý** — Mỗi thành viên nhận ít nhất MỘT thẻ TD-xx nhỏ (~1–2 giờ) trong chính miền dọc của mình mỗi sprint để không ai dồn hết rác sang Leader vào Tuần 10.')
+- 98 · **Quản lý** — Enterprise pipelines wire SonarQube Quality Gates directly into CI/CD — reporting Maintainability Rating (A–E), Security Hotspots, Coverage %, and estimated Debt Remediation Days on every Pull Request, with dedicated 15–20% Tech-Enabler capacity negotiated explicitly with the Client PO every quarter.
+- 98 · **Quản lý** — Pipeline doanh nghiệp gắn thẳng SonarQube Quality Gate vào CI/CD — đo điểm Bảo trì (A–E), Security Hotspots, độ phủ % và số ngày công trả nợ ước tính trên từng Pull Request, kèm 15–20% ngân sách Tech-Enabler được đàm phán minh bạch với PO khách hàng mỗi quý.')
+- 116 · **Quản lý** — Measure debt interest objectively via Rework %, Defect Hotspots, Static Analysis warnings, and Flaky CI — then reserve 15–20% capacity every sprint to pay down top hotspots.
+- 116 · **Quản lý** — Đo tiền lãi khách quan qua Rework %, Điểm nóng lỗi, Cảnh báo phân tích tĩnh và CI chập chờn — rồi dành đều 15–20% sức chứa mỗi sprint để trả dần điểm nóng lãi cao nhất.')
+- 128 · **Quản lý** — description: 'Quản trị Nợ Kỹ Thuật 4 bước (Ghi sổ không TODO mồ côi → Đo lãi bằng Rework % & điểm nóng lỗi → Phân loại Góc Phần Tư Fowler → Trả đều 15–20% mỗi sprint), bài học rủi ro viết lại Netscape 6 (1998–2000) & Equifax CVE-2017-5638 (2017) về Nợ Bảo Mật P0 cấm khất, kèm Sổ Nợ Kỹ Thuật điền được cho LabFlow AI.
+
+### du-an-mot-minh-5-vai/s08/b5-nghen-vai-can-tai-wip-cat-pham-vi.mjs
+
+- 3 · **Quản lý** — * Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng.
+- 16 · **Môn** — It is Thursday of Week 7, ten days before SWP-M2.
+- 17 · **Môn** — Thứ Năm Tuần 7, còn mười ngày nữa tới mốc chấm SWP-M2.
+- 31 · **Quản lý** — Now let's build the 5-Step Bottleneck Rebalancing Playbook specifically when one of your 5 roles jams in Iteration 2.
+- 31 · **Quản lý** — Giờ ta dựng Sổ Tay Cân Tải Gỡ Nghẽn 5 Bước chuyên trị tình huống một trong 5 vai bị tắc trong Iteration 2.
+- 64 · **Quản lý** — LabFlow Iteration 2 Action Example
+- 64 · **Quản lý** — Ví dụ hành động trên LabFlow Iter 2')
+- 67 · **Cũ** — Pause S30/S31 coding on Fri–Sat; verify & merge S20, S21, S24, S25, S26 cleanly to L2 first so SWP-M2 core is banked!
+- 67 · **Cũ** — Tạm dừng code S30/S31 trong T6–T7; kiểm và merge sạch S20, S21, S24, S25, S26 đạt L2 trước để giữ chắc lõi SWP-M2!')
+- 68 · **Dòng mã** — Split giant BE cards into thin vertical API slices (&lt; 250 LOC); freeze secondary backend refactors.
+- 68 · **Quản lý** — Shift C4 FE time into writing MSW mocks/UI states from frozen OpenAPI, OR move 60% solo focus to C3 BE until Gate G1 passes.
+- 68 · **Quản lý** — Chuyển giờ C4 FE sang dựng UI/trạng thái từ OpenAPI đã chốt, HOẶC dồn 60% giờ solo cho C3 BE tới khi qua Gate G1.
+- 76 · **Môn** — When WIP reduction and calendar rebalancing STILL leave a genuine shortfall before a fixed milestone (like SWP-M2 on Week 8), you MUST cut scope cleanly and transparently rather than sacrificing quality across every screen.
+- 77 · **Môn** — Khi đã siết WIP và cân tải lịch mà quỹ giờ VẪN thiếu thật trước một mốc cố định (như SWP-M2 Tuần 8), bạn BẮT BUỘC phải cắt phạm vi gọn gàng và minh bạch thay vì làm dở đều mọi màn hình.
+- 80 · **Quản lý** — ${t('Rung 2 — Defer SECOND (genuine Iteration 2 P1 secondary items moved cleanly to Iteration 3): Defer non-blocking Iteration 2 items such as S32 (My Loans), S34 (Report Equipment Issue), or N4 (Email Outbox — keeping temporary sync MailTrap with a logged TD-02 card) into Iteration 3 in CT Work backlog + Project Tracking WBS + Issues, and notify your lecturer with honest Amber RAG at least 5 days before Demo Day. (Note: S27, S29, S33, S36 are already scheduled in Iteration 3 in labflow-ai.md, so Rung 2 only defers true Iteration 2 items.)
+- 80 · **Quản lý** — Nấc 2 — Dời THỨ HAI (Mục P1 phụ thật sự thuộc Iteration 2 chuyển sạch sang Iteration 3): Dời các mục không chặn luồng lõi của Iteration 2 như S32 (Đồ đang mượn), S34 (Báo hỏng thiết bị) hoặc N4 (Email Outbox — tạm giữ gửi MailTrap đồng bộ kèm thẻ nợ TD-02) sang Iteration 3 trong backlog CT Work + sheet WBS & Issues của Project Tracking, và báo giảng viên trạng thái Vàng trung thực ít nhất 5 ngày trước ngày Demo. (Lưu ý: S27, S29, S33, S36 vốn đã nằm ở Iteration 3 trong labflow-ai.md nên Nấc 2 chỉ dời các mục thật sự thuộc Iteration 2.)')}
+- 81 · **Quản lý** — ${t('Rung 3 — Simplify UX, keep Invariant intact: E.g., keep S28 QR Check-in working via manual token paste + HMAC verification if webcam library stalls — the core security invariant stays 100% live!
+- 81 · **Quản lý** — Nấc 3 — Đơn giản hoá UX nhưng GIỮ NGUYÊN Bất Biến: Vd nếu thư viện webcam trục trặc, vẫn giữ S28 QR Check-in chạy trọn qua ô dán mã token + kiểm chữ ký HMAC — bất biến bảo mật lõi vẫn sống 100%!')}
+- 82 · **Cũ** — ${t('Rung 4 — NEVER CUT (The Non-Negotiable P0 Floor): Quality L2 (1 happy + ≥3 unhappy cases), Anti-double-booking DB constraint & Gate G1 test, Backend RBAC (@PreAuthorize), CI Green, and Sleep / Day 7 Rest (see
+- 82 · **Cũ** — Nấc 4 — TUYỆT ĐỐI KHÔNG CẮT (Sàn P0 Bất Khả Xâm Phạm): Quality L2 (1 happy + ≥3 unhappy case), Ràng buộc DB chống đặt trùng & test Gate G1, Phân quyền RBAC backend (@PreAuthorize), CI Xanh và Giấc ngủ / Ngày nghỉ T7 (xem
+- 87 · **Môn** — When 5 PRs pile up in In Review (3_Done) two days before SWP-M2, the single most dangerous temptation is telling your C5 QA hat: "Just click the happy button once, skip checking 403/ownership/negative cases, and drag all 5 cards to Closed so the board looks clean!" Real-world postmortems show this exact deadline pressure — known as normalization of deviance — is how broken access controls (OWASP API1/API5) and unvalidated state jumps reach production.
+- 88 · **Môn** — Khi 5 PR dồn cục ở cột In Review (3_Done) hai ngày trước mốc SWP-M2, cám dỗ nguy hiểm nhất là tự nhủ với mũ C5 QA: "Thôi bấm nút happy path một cái, bỏ qua bước kiểm 403/quyền sở hữu/ca lỗi rồi kéo cả 5 thẻ sang Closed cho bảng đẹp!" Các bản mổ xẻ sự cố ngoài đời cho thấy chính áp lực sát hạn này — gọi là bình thường hoá sai lệch (normalization of deviance) — là cách lỗ hổng vượt quyền (OWASP API1/API5) và lỗi nhảy trạng thái lọt thẳng lên production.
+- 94 · **Cũ** — ${t('Cutting unhappy-case tests to keep all 12 screens in the sprint: Drops every screen from L2 (75%) to L1 (50% LOC) — you do MORE work for NO extra grade!
+- 94 · **Cũ** — Fix: 8 solid L2 screens tie 12 buggy L1 screens in LOC points (8×75% = 12×50% = 6 units) with far less work and far lower Leakage risk — and 8 L3 screens (8×100%) beat 12 L1 screens outright.
+- 94 · **Cũ** — Cắt bỏ test unhappy case để cố giữ đủ 12 màn trong sprint: Kéo toàn bộ màn từ L2 (75%) rớt xuống L1 (50% LOC) — làm CỰC HƠN mà không hề hơn điểm!
+- 94 · **Cũ** — Cách tránh: 8 màn L2 = 12 màn L1 về điểm LOC (8×75% = 12×50% = 6 đơn vị), nhưng ít việc hơn và ít rủi ro Leakage hơn hẳn; còn 8 màn L3 (8×100%) thì hơn hẳn.')}
+- 95 · **Môn** — ${t('Waiting until the final week (Week 8) to notice the bottleneck: By then zero rebalancing days remain before SWP-M2.
+- 95 · **Môn** — Chờ tới tuần cuối (Tuần 8) mới nhận ra bị nghẽn: Lúc đó không còn ngày nào để cân tải trước SWP-M2 nữa.
+- 103 · **Cũ** — If Checkout/Payment QA bottlenecks before Iteration 2 demo: freeze Seller Banner & Product Review UI coding immediately, swarm 2 days on Checkout edge cases (insufficient stock, duplicate webhook, unauthorized order cancel), and defer "Product Review Photos" (Rung 1 P2) to Iteration 3 while keeping Order + Stock + Payment 100% L2.
+- 103 · **Cũ** — Nếu khâu QA luồng Thanh toán bị nghẽn trước demo Iteration 2: đóng băng ngay việc code Banner shop & Đánh giá sản phẩm, dồn 2 ngày quét sạch ca biên Thanh toán (hết hàng, webhook trùng, huỷ đơn trái phép) và dời "Ảnh đánh giá sản phẩm" (Nấc 1 P2) sang Iteration 3 để giữ Đơn hàng + Tồn kho + Thanh toán đạt 100% L2.')
+- 109 · **Quản lý** — t('Open CT Work LF #2 → board & reports (CFD / Burndown) mid-Iteration 2: count cards per column (2_Doing, In Review (3_Done), Blocked), identify which of your 5 hats currently has the longest queue/aging, enforce WIP ≤ 2 per column, execute a 1–2 day Rebalancing Blitz until the jammed queue drops to target ≤ 1, and document any Rung 1–2 scope shifts transparently in docs/08-Bottleneck-Plan and Project Tracking Issues + WBS.
+- 109 · **Quản lý** — Mở CT Work LF #2 → board & reports (CFD / Burndown) giữa Iteration 2: đếm số thẻ từng cột (2_Doing, In Review (3_Done), Blocked), xác định mũ nào trong 5 mũ đang có hàng đợi/tuổi thẻ lâu nhất, ép giới hạn WIP ≤ 2 cho từng cột, chạy 1–2 ngày Chiến dịch Gỡ Nghẽn tới khi hàng chờ cột tắc hạ về mục tiêu ≤ 1, và ghi minh bạch mọi điều chỉnh Nấc 1–2 vào docs/08-Bottleneck-Plan cùng sheet Issues + WBS của Project Tracking.
+- 109 · **Quản lý** — Bottleneck hat diagnosed with real column-age numbers, upstream 2_Doing frozen until jammed queue clears to target ≤ 1 (under WIP limit 2/column), zero quality/security shortcuts taken, and any deferred P2/secondary Iter 2 cards cleanly synced in CT Work + Project Tracking.
+- 109 · **Quản lý** — Đã chẩn đoán đúng mũ nghẽn bằng số tuổi thẻ thật, đóng băng đầu vào 2_Doing tới khi hàng đợi hạ về mục tiêu ≤ 1 (dưới trần WIP 2/cột), không cắt xén bất kỳ bước QA/bảo mật nào, và mọi thẻ P2/mục phụ Iter 2 dời đi đều khớp sạch giữa CT Work với Project Tracking.')
+- 117 · **Cũ** — Scope Cut Ladder (Thang cắt phạm vi)', t('Pre-agreed priority order for trimming work under time pressure: P2 polish first → P1 non-core Iter 2 deferred → UX simplified → P0 Quality L2/Security/Sleep NEVER cut.
+- 117 · **Cũ** — Thứ tự ưu tiên định trước để cắt việc khi thiếu giờ: trau chuốt P2 trước → dời P1 phụ của Iter 2 → đơn giản hoá UX → sàn P0 Quality L2/Bảo mật/Giấc ngủ KHÔNG BAO GIỜ cắt.')
+- 123 · **Cũ** — Use the 4-Rung Cut Ladder honestly: cut P2 polish or defer genuine Iter 2 P1 secondary items cleanly with written Tracking/lecturer updates — NEVER cut Quality L2, RBAC/concurrency tests, or sleep.
+- 123 · **Cũ** — Dùng Thang Cắt 4 Nấc trung thực: cắt trau chuốt P2 hoặc dời các mục P1 phụ thật sự của Iter 2 kèm cập nhật Tracking/báo GV — TUYỆT ĐỐI KHÔNG cắt Quality L2, test RBAC/đồng thời hay giấc ngủ.')
+- 124 · **Quản lý** — Check CT Work board and CFD every Wednesday so bottlenecks are cleared in 2 days instead of exploding in Week 8.
+- 124 · **Quản lý** — Soi board và biểu đồ CFD trên CT Work mỗi tối Thứ Tư để gỡ nghẽn trong 2 ngày thay vì để nổ tung vào Tuần 8.')
+- 135 · **Quản lý** — description: 'Cách phát hiện và gỡ nghẽn cổ chai vai trò trong Iteration 2 dựa trên Lý thuyết Điểm Nghẽn (Goldratt 1984), Định luật Little (1961) và Định luật Brooks (1975): đọc hàng đợi trên CT Work, đóng băng WIP, cân tải lịch/swarming, Thang Cắt Phạm Vi 4 nấc và chặn bẫy "duyệt QA cho có" gây lỗ hổng bảo mật.
+
+### du-an-mot-minh-5-vai/s08/b6-lab.mjs
+
+- 2 · **Quản lý** — * 8.6 — Lab: Điều phối Iteration 2 — luồng lõi, tích hợp BE–FE, xử lý CR, trả nợ kỹ thuật & gỡ nghẽn trên CT Work LF #2 (dm5-8-lab).
+- 4 · **Quản lý** — * thực thi trọn 5 kỹ năng sinh tử của Iteration 2 kèm gợi ý từng bậc & thang chấm Rubric 10 điểm.
+- 11 · **Quản lý** — ${t('8.6 — Lab: Navigate an Iteration 2 Core-Flow & Mid-Flight Change Simulation on CT Work LF #2
+- 11 · **Quản lý** — 8.6 — Lab: Điều phối Iteration 2 — luồng lõi, tích hợp BE–FE, xử lý CR, trả nợ kỹ thuật & gỡ nghẽn trên CT Work LF #2')}
+- 13 · **Quản lý** — Iteration 1 taught you how to fly in calm weather.
+- 13 · **Quản lý** — Iteration 2 is where real turbulence hits: concurrent booking invariants, live BE–FE contract integration, a surprise lecturer Change Request, creeping Technical Debt, and a mid-sprint QA bottleneck.
+- 13 · **Quản lý** — This capstone hands-on lab for Chapter 8 puts all five skills from Lessons 8.1–8.5 to work directly inside your real CT Work project LF #2 (or your chosen topic), your GitHub repository, and your Project Tracking / RTM spreadsheets — graded against a concrete 10-point Rubric.
+- 14 · **Quản lý** — Iteration 1 dạy bạn bay trong thời tiết đẹp.
+- 14 · **Quản lý** — Iteration 2 mới là nơi giông gió thật ập tới: bất biến đặt lịch đồng thời, tích hợp hợp đồng BE–FE thật, một Change Request bất ngờ từ giảng viên, Nợ Kỹ Thuật bắt đầu phình và nút thắt cổ chai ở mũ QA giữa vòng.
+- 14 · **Quản lý** — Bài lab tổng hợp Chương 8 này đưa trọn năm kỹ năng từ Bài 8.1–8.5 vào thực chiến ngay trên dự án thật CT Work LF #2 (hoặc đề tài bạn chọn), kho GitHub thật và bộ file Project Tracking / RTM của bạn — tự chấm theo thang Rubric 10 điểm khắt khe.')}
+- 18 · **Môn** — Running this 5-task Iteration 2 lab on your real CT Work board builds the exact same muscle memory for SWP-M2, SEP490, and enterprise sprints.
+- 19 · **Môn** — Chạy trọn 5 nhiệm vụ của bài lab Iteration 2 này trên chính bảng CT Work thật sẽ luyện cho bạn đúng phản xạ đó cho mốc SWP-M2, SEP490 và công việc đi làm sau này.')}
+- 23 · **Quản lý** — dm('dm5-7-lab', t('7.7 — Iteration 1 Reference Cycle
+- 23 · **Quản lý** — 7.7 — Vòng mẫu chuẩn Iteration 1'))}${t(') passed ≥ 8/10: tag iter1 exists on CI-green main, 6-sheet Project Tracking + 7th RTM sheet are active, and all Iteration 1 Leakage cards are listed at the top of Backlog.
+- 23 · **Quản lý** — ) đạt ≥ 8/10: đã có tag iter1 trên main CI xanh, bộ 6 sheet Project Tracking + sheet thứ 7 RTM đang hoạt động, và mọi thẻ Leakage của Iteration 1 đã nằm đầu Backlog.')}
+- 24 · **Quản lý** — ${t('Time budget: Designed to run alongside your live Iteration 2 (Weeks 4–8), or as a focused 3.5–4.5 hour command-center drill split across 2 sessions.
+- 24 · **Quản lý** — Quỹ thời gian: Thiết kế để chạy song song ngay trong Iteration 2 thật (Tuần 4–8), hoặc chạy dạng diễn tập trung tâm điều phối trong 3,5–4,5 giờ chia thành 2 buổi.')}
+- 25 · **Quản lý** — ${t('100% hand-coded & zero-fabrication law: Write every single line of code, migration, and test yourself.
+- 25 · **Quản lý** — Luật tự code tay 100% & không bịa số: Tự tay gõ mọi dòng code, migration và test.
+- 29 · **Quản lý** — ${t(` TASK 1 [C1+C2+C3+C5] Risk-First Iter-2 Backlog (W4-W8) + Gate G1 Concurrency Proof
+- 42 · **Quản lý** — (CT Work "board"/"reports" CFD + clear queue &lt;= 1 + Tracking sync)`, ` NHIỆM VỤ 1 [C1+C2+C3+C5] Xếp Backlog Iter 2 Theo Rủi Ro (T4–T8) + Bằng Chứng Gate G1
+- 59 · **Quản lý** — ${t('Task 1 — Re-Order Iteration 2 Risk-First & Attach Gate G1 Concurrency Evidence (45–60 min)
+- 59 · **Quản lý** — Nhiệm vụ 1 — Xếp Thứ Tự Iteration 2 Theo Rủi Ro & Đính Kèm Bằng Chứng Gate G1 (45–60 phút)
+- 61 · **Môn** — ${t('Open CT Work LF #2 (Purple C1) → backlog filtered to SWP-M2 (Iteration 2).
+- 61 · **Môn** — Place any open Iteration 1 Leakage tickets at position #1.
+- 61 · **Môn** — Mở CT Work LF #2 (mũ Tím C1) → backlog lọc SWP-M2 (Iteration 2).
+- 61 · **Môn** — Đặt mọi thẻ Leakage còn mở từ Iteration 1 lên vị trí số 1.')}
+- 62 · **Quản lý** — ${t('Create page docs/08-Iter2-RiskPlan containing the Risk-First Sequencing Matrix (Lesson 8.1) grouping your Iteration 2 Reqs into Wave 1 (W4–W5, P0, Gate G1: 07/11) (core transactional invariant: S22 Create Reservation + S20/S21 Availability + N6 Audit), Wave 2 (W5–W7, P1) (connected core flows: S24/S25/S26/S28/S30–S32/S34–S35/N4), and Wave 3 (W7–W8, P2) (buffer polish: S12).
+- 62 · **Quản lý** — Tạo trang docs/08-Iter2-RiskPlan chứa Bảng Xếp Thứ Tự Rủi-Ro-Đi-Trước (Bài 8.1) gom các Req Iteration 2 vào Đợt 1 (T4–T5, P0, Gate G1: 07/11) (bất biến giao dịch lõi: S22 Tạo đặt phòng + S20/S21 Tìm trống + N6 Audit), Đợt 2 (T5–T7, P1) (luồng lõi liên kết: S24/S25/S26/S28/S30–S32/S34–S35/N4) và Đợt 3 (T7–T8, P2) (đệm trau chuốt: S12).')}
+- 70 · **Quản lý** — ${t('Audit your CORS configuration (confirm Vite proxy or explicit origin allowlist — ZERO allowedOriginPatterns("*") with credentials!) and log all verified checks + fixed drifts in CT Work docs/08-Iter2-Integration.
+- 70 · **Quản lý** — Soát cấu hình CORS (xác nhận dùng Vite proxy hoặc danh sách trắng origin rõ ràng — 0 cấu hình allowedOriginPatterns("*") đi kèm credentials!) và ghi đủ kết quả kiểm chứng + lệch pha đã sửa vào docs/08-Iter2-Integration trên CT Work.')}
+- 90 · **Quản lý** — ${t('Execute a concrete rebalancing action on the board: enforce WIP ≤ 2 per active column, freeze upstream new-branch creation in 2_Doing until the jammed In Review (3_Done) queue drops to target ≤ 1 (turn on Settings › Board › "Block WIP across columns" so the board itself refuses the pull — screenshot the block), clear at least 1 waiting card completely through C5 QA (with real unhappy-case Evidence — zero rubber-stamping!), and document your Cut-Ladder decision (if any P2/Wave 3 or secondary Iter 2 item was moved to Iteration 3) in docs/08-Bottleneck-Plan + Project Tracking Issues & WBS.
+- 90 · **Quản lý** — Thực thi một hành động cân tải thật ngay trên bảng: áp WIP ≤ 2 cho từng cột đang chạy, đóng băng việc mở nhánh mới ở 2_Doing tới khi hàng chờ cột tắc In Review (3_Done) hạ về mục tiêu ≤ 1 (bật Cài đặt › Board › "Block WIP across columns" để chính bảng từ chối thẻ kéo vào — chụp ảnh lúc bị chặn), dọn xong ít nhất 1 thẻ đang nằm chờ qua đủ bước C5 QA (có Evidence unhappy case thật — không duyệt cho có!), và ghi quyết định Thang Cắt Phạm Vi (nếu có dời thẻ P2/Đợt 3 hoặc mục phụ Iter 2 sang Iteration 3) vào docs/08-Bottleneck-Plan + sheet Issues & WBS của Project Tracking.')}
+- 107 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 107 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 111 · **Quản lý** — Backlog Rủi-Ro-Đi-Trước & Bằng chứng Gate G1'), '2.5', t('Iteration 1 Leakage cleared first; Wave 1/2/3 (W4–W8, P0/P1/P2) matrix saved in CT Work; hand-coded DB anti-double-booking (btree_gist + 23P01 → 409) proven by green Testcontainers PostgreSQL 2/10/50 test linked on S22.
+- 111 · **Quản lý** — Đã dọn Leakage Iter 1 trước; lưu đủ bảng Đợt 1/2/3 (T4–T8, P0/P1/P2) trên CT Work; bất biến chống đặt trùng cấp DB tự code tay (btree_gist + 23P01 → 409) được chứng minh bằng test Testcontainers PostgreSQL 2/10/50 xanh gắn lên thẻ S22.'), '___ / 2.5
+- 112 · **Quản lý** — Tích hợp Hợp đồng BE–FE & CORS/Auth An toàn'), '2.0', t('OpenAPI matches live JSON 100%; 4 live scenarios (201/409/401/403 + UTC/ICT) verified against real backend in DevTools; zero wildcard CORS with credentials.
+- 112 · **Quản lý** — OpenAPI khớp 100% JSON thật; kiểm đủ 4 kịch bản sống (201/409/401/403 + UTC/ICT) trên backend thật qua DevTools; 0 cấu hình CORS dấu sao đi kèm credentials.'), '___ / 2.0
+- 113 · **Quản lý** — Diễn tập CR & Đồng bộ nền 5 điểm'), '2.0', t('Bundled request split into atomic CR-01a/b in CT Work changes; 6-dimension Impact Analysis + 3 options recorded; all 5 baseline points (CT Work, SRS Record of Changes with CR+date, Tracking, RTM, Weekly Report) synced 100% before merging CR PR.
+- 113 · **Quản lý** — Chẻ yêu cầu gộp thành CR-01a/b nguyên tử trong changes; ghi đủ Phân tích 6 chiều + 3 phương án; đồng bộ 100% đủ 5 điểm nền (CT Work, SRS Record of Changes có mã CR+ngày duyệt, Tracking, RTM, Weekly Report) trước khi merge PR của CR.'), '___ / 2.0
+- 124 · **Quản lý** — Execute Tasks 1–5 as your team's Week 6 Mid-Iteration Health Summit: Leader runs Task 1 & 5, C2/C3/C4 pair on Task 2 & 3, and every member logs + pays down 1 personal TD-xx ticket in Task 4 before the Week 8 milestone.
+- 124 · **Quản lý** — Chạy Nhiệm vụ 1–5 thành Phiên Họp Sức Khoẻ Giữa Iteration 2 Tuần 6 của cả nhóm: Leader dẫn Nhiệm vụ 1 & 5, C2/C3/C4 phối hợp Nhiệm vụ 2 & 3, và mỗi bạn tự ghi + trả 1 thẻ TD-xx cá nhân ở Nhiệm vụ 4 trước mốc Tuần 8.')
+- 129 · **Quản lý** — t('Complete Tasks 1–5 on your real LabFlow repository, CT Work LF #2, and Project Tracking / RTM files, then record your honest self-graded Rubric (≥ 8/10) with links to Gate G1 CI, Integration notes, CR-01, Paid Refactor PR, and Bottleneck Plan in CT Work docs/08-Iter2-Lab-Audit.
+- 129 · **Quản lý** — Hoàn thành Nhiệm vụ 1–5 trên kho GitHub thật của LabFlow, CT Work LF #2 và bộ file Project Tracking / RTM, rồi lưu bảng tự chấm Rubric trung thực (≥ 8/10) kèm đủ link CI Gate G1, ghi chép Tích hợp, CR-01, PR Refactor đã trả và Kế hoạch Gỡ nghẽn vào trang docs/08-Iter2-Lab-Audit trên CT Work.
+- 129 · **Quản lý** — All 5 tasks verified with real links/evidence on CT Work LF #2, zero red-line violations, and honest Rubric score ≥ 8/10 ready for Chapter 9 (QA & Formal Testing).
+- 139 · **Quản lý** — Iteration 2 mastery is measured under pressure: prove the hardest invariant first (Gate G1), integrate against live contracts safely, govern mid-flight changes with Impact Analysis, pay debt continuously with zero deferred security flaws, and clear bottlenecks via WIP limits rather than panic.
+- 139 · **Quản lý** — Bản lĩnh Iteration 2 được đo trong áp lực: chứng minh bất biến khó nhất trước (Gate G1), tích hợp theo hợp đồng sống an toàn, kiểm soát thay đổi giữa chừng bằng Phân tích ảnh hưởng, trả nợ liên tục không khất lỗ hổng bảo mật và gỡ nghẽn bằng giới hạn WIP thay vì hoảng loạn.')
+- 140 · **Quản lý** — Score ≥ 8/10 honestly on the 5-task Rubric with zero red-line violations before proceeding to the Chapter 8 Quiz and Chapter 9.
+- 140 · **Quản lý** — Đạt trung thực ≥ 8/10 trên Rubric 5 nhiệm vụ không vi phạm lằn ranh đỏ trước khi làm Bài kiểm tra Chương 8 và sang Chương 9.')
+- 147 · **Quản lý** — title: '8.6 — Lab: Navigate an Iteration 2 Core-Flow & Mid-Flight Change Simulation on CT Work LF #2
+- 147 · **Quản lý** — 8.6 — Lab: Điều phối Iteration 2 — luồng lõi, tích hợp BE–FE, xử lý CR, trả nợ kỹ thuật & gỡ nghẽn trên CT Work LF #2
+- 151 · **Quản lý** — description: 'Bài lab tổng hợp Chương 8 trên CT Work LF #2 + GitHub + Project Tracking/RTM: xếp backlog Iteration 2 theo rủi ro & gắn bằng chứng Gate G1 Testcontainers 2/10/50, kiểm tích hợp BE–FE thật & CORS an toàn, diễn tập CR-01a/b + đồng bộ nền 5 điểm, lập Sổ Nợ Kỹ Thuật + trả 1 PR Refactor, gỡ nghẽn WIP ≤ 2 kèm Rubric 10 điểm.
+
+### du-an-mot-minh-5-vai/s08-iteration-2.mjs
+
+- 2 · **Quản lý** — * Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng (khoá "Đồ án một mình đóng 5 vai" — du-an-mot-minh-5-vai).
+- 3 · **Quản lý** — * Gồm 5 bài kiến thức (8.1–8.5), 1 bài Lab điều phối Iteration 2 trên CT Work LF #2 (8.6, dm5-8-lab)
+- 16 · **Môn** — At the start of Iteration 2 (SWP-M2, Weeks 4–8), why does Risk-First Sequencing (Boehm 1988) put LabFlow's concurrent booking engine (S22) and Gate G1 (07/11) in Wave 1 ahead of easy settings/UI screens?
+- 16 · **Môn** — Khi mở màn Iteration 2 (SWP-M2, Tuần 4–8), vì sao nguyên tắc Xếp Thứ Tự Rủi-Ro-Đi-Trước (Boehm 1988) đặt lõi đặt lịch đồng thời (S22) và Gate G1 (07/11) vào Đợt 1 (P0) trước các màn cài đặt/UI dễ làm?
+- 20 · **Quản lý** — Get the most screens ready for grading
+- 20 · **Quản lý** — Hoàn thành nhiều màn nhất để chấm điểm
+- 60 · **Quản lý** — Mid-Iteration 2, your lecturer casually asks in one sentence: "Shorten check-in window from 15 to 10 minutes AND build a full safety-quiz subsystem before booking hazardous gear." What is the FIRST professional move under hats C2 + C1?
+- 60 · **Quản lý** — Giữa Iteration 2, giảng viên nói gọn một câu: "Sửa cửa sổ check-in từ 15 xuống 10 phút VÀ làm thêm hẳn phân hệ thi quiz an toàn trước khi đặt thiết bị nguy hiểm." Bước đi chuyên nghiệp ĐẦU TIÊN dưới mũ C2 + C1 là gì?
+- 104 · **Môn** — With 7 days left before `SWP-M2` and a genuine hour shortfall even after WIP rebalancing, which choice follows the 4-Rung Controlled Scope Cut Ladder?
+- 104 · **Môn** — Còn 7 ngày tới mốc `SWP-M2` và sau khi cân tải WIP quỹ giờ vẫn thiếu thật, lựa chọn nào tuân đúng Thang Cắt Phạm Vi 4 Nấc có kiểm soát?
+- 112 · **Cũ** — Trimming low-priority P2/Wave 3 or secondary Iter 2 scope transparently protects core Sprint Goal, Quality L2 (75%+ LOC), security invariants, and sustainable engineering stamina.
+- 112 · **Cũ** — Cắt minh bạch phần P2/Đợt 3 hoặc mục phụ Iter 2 ưu tiên thấp giúp bảo vệ Sprint Goal lõi, Quality L2 (75%+ LOC), bất biến bảo mật và sức bền kỹ thuật.
+- 115 · **Quản lý** — Before passing the Chapter 8 Lab Rubric, your audit script outputs: `backend/ReservationService.java:42: // TODO: check quota later` and `CorsConfig.java:18: allowedOriginPatterns("*")`.
+- 115 · **Quản lý** — Trước khi tự chấm Rubric Lab Chương 8, lệnh quét của bạn in ra: `backend/ReservationService.java:42: // TODO: check quota later` và `CorsConfig.java:18: allowedOriginPatterns("*")`.
+- 127 · **Quản lý** — title: 'Chapter 8 — Iteration 2: Core Flows & Mid-Flight Changes
+- 127 · **Quản lý** — Chương 8 — Iteration 2: luồng lõi & thay đổi giữa chừng
+- 128 · **Môn** — description: 'Điều phối Iteration 2 (SWP-M2, Tuần 4–8) khi dự án vào vùng giông gió thật: xếp thứ tự Rủi-Ro-Đi-Trước (3 đợt ưu tiên P0/P1/P2, Gate G1 07/11 với btree_gist + Testcontainers 2/10/50 chống đặt trùng & phòng TOCTOU CWE-362), sổ tay tích hợp BE–FE 5 phút (hợp đồng OpenAPI, mock, CORS/Auth an toàn OWASP API8), xử lý Change Request giữa vòng với Phân tích ảnh hưởng 6 chiều & đồng bộ nền 5 điểm, quản trị Nợ Kỹ Thuật 4 bước (Góc Fowler, bài học Netscape 6 & cấm khất Nợ Bảo Mật kiểu Equifax 2017), gỡ nghẽn cổ chai vai trò bằng WIP ≤ 2/cột & Thang Cắt Phạm Vi 4 nấc, kèm Lab thực chiến CT Work LF #2 và Kiểm tra 10 câu.
+- 145 · **Quản lý** — 8.7 — Check your mastery of Iteration 2: Core Flows & Mid-Flight Changes
+- 150 · **Quản lý** — 8.7 — Kiểm tra độ nắm vững Iteration 2: Luồng lõi & Thay đổi giữa chừng
+
+### du-an-mot-minh-5-vai/s09/b1-test-plan-chien-luoc.mjs
+
+- 31 · **Cũ** — your individual LOC grade multiplies screen complexity by quality Q (L1 = 50% happy path only, L2 = 75% all cases, L3 = 100% clean & complete).
+- 31 · **Cũ** — điểm LOC cá nhân nhân độ phức tạp màn hình với hệ số chất lượng Q (L1 = 50% chỉ happy path, L2 = 75% đủ unhappy case, L3 = 100% đầy đủ sạch).
+- 63 · **Quản lý** — Never write vague completion criteria like "the system works well" or "no major bugs." Every Testing Type (Functional, API, UI, plus optional Security / Performance) must state three concrete fields: Objective (what risk it proves), Technique (e.g., Black-box EP/BVA/Decision Table/State Transition, Postman/Newman, Testcontainers, Playwright), and Completion Criteria (a number you can prove, e.g., "100% Priority-1 cases executed & passed; 0 open Critical/High defects; all API endpoints return documented HTTP status codes").
+- 64 · **Quản lý** — Mỗi loại kiểm thử (Functional, API, UI và phần mở rộng Security / Performance) phải ghi đủ ba nhãn: Objective (Mục tiêu) (chứng minh rủi ro nào), Technique (Kỹ thuật) (vd Hộp đen EP/BVA/Bảng quyết định/Chuyển trạng thái, Postman/Newman, Testcontainers, Playwright) và Completion Criteria (Tiêu chí hoàn thành) (con số kiểm chứng được, vd "100% ca ưu tiên 1 đã chạy và Passed; 0 lỗi Critical/High còn mở; mọi API trả đúng mã HTTP trong hợp đồng").')}
+- 90 · **Quản lý** — API Testing: Postman/Newman in GitHub Actions + Testcontainers; Criteria: 100% API contract endpoints verified for 200/201/400/401/403/404/409.
+- 90 · **Quản lý** — API Testing: Postman/Newman trên GitHub Actions + Testcontainers; Tiêu chí: 100% endpoint kiểm đủ 200/201/400/401/403/404/409.')
+- 93 · **Môn** — Solo author explicitly wearing Test Designer/Dev/Tester hats + Supervisor (Reviewer) + 2–3 real UAT users; dates matching SWP-M1/M2/M3 & SEP490 iterations.
+- 93 · **Môn** — Tác giả solo ghi rõ vai trò Test Designer/Dev/Tester + Giảng viên (Reviewer) + 2–3 người thử UAT thật; ngày khớp mốc SWP-M1/M2/M3 & các vòng SEP490.')
+- 94 · **Quản lý** — Filled progressively at end of Iter 1/2/3; honest Round 1 failures → fixed → Round 2/3 green.
+- 94 · **Quản lý** — Điền cuốn chiếu cuối Iter 1/2/3; ghi trung thực ca Failed Round 1 → đã sửa → Round 2/3 xanh.')
+- 106 · **Quản lý** — 100% planned UT/IT cases executed; 0 open Critical/High defects; core concurrency & state-machine tests green in CI; JaCoCo report archived.
+- 106 · **Quản lý** — 100% ca UT/IT dự kiến đã chạy; 0 lỗi Critical/High còn mở; test đồng thời & máy trạng thái xanh trên CI; đã lưu báo cáo JaCoCo.')
+- 107 · **Quản lý** — Round 1 → fix → Round 2/3 completed; ≥ 95% of planned test cases executed (Excel Test Coverage, NOT JaCoCo); 0 open Critical/High defects; every Failed case linked to a Bug card (LF-n); Test Statistics updated.
+- 107 · **Quản lý** — Chạy xong Round 1 → sửa → Round 2/3; ≥ 95% ca đã chạy (Test Coverage Excel, không phải JaCoCo); 0 lỗi Critical/High còn mở; mọi ca Failed gắn mã thẻ Bug (LF-n); đã cập nhật Test Statistics.')
+- 108 · **Môn** — UAT / Release Gate(Before SWP-M3 / Final)', t('System Test Exit Gate passed; UAT task sheets & demo accounts loaded in CT Work Client Portal.
+- 114 · **Quản lý** — Attackers love that omission: a system can pass 100% of Functional happy-path tests while still failing OWASP API1:2023 (Broken Object Level Authorization / IDOR) — where Student A simply changes GET /api/v1/reservations/101 to 102 and reads or cancels Student B's booking — or OWASP API5:2023 (Broken Function Level Authorization) where a Student calls an Admin endpoint directly because the team only hid the sidebar button on React.
+- 115 · **Quản lý** — Kẻ tấn công cực thích lỗ hổng này: hệ thống có thể đạt 100% ca Functional happy path nhưng vẫn dính OWASP API1:2023 (Broken Object Level Authorization / IDOR) — Sinh viên A chỉ cần đổi GET /api/v1/reservations/101 thành 102 là đọc hoặc huỷ được lịch của Sinh viên B — hoặc OWASP API5:2023 (Broken Function Level Authorization) khi Sinh viên gọi thẳng API của Admin vì nhóm chỉ ẩn nút trên menu React.
+- 122 · **Quản lý** — ${t('Confusing "Test Coverage" in Excel with "Code Coverage" in JaCoCo: Saying "we have 100% coverage" when you only ran 5/5 planned Excel rows (while 70% of Java branches were never touched!) is a classic defense red flag.
+- 122 · **Quản lý** — Đánh đồng "Test Coverage" trong Excel với "Code Coverage" trong JaCoCo: Tuyên bố "coverage 100%" chỉ vì bạn chạy đủ 5/5 dòng Excel đã viết (trong khi 70% nhánh code Java chưa từng chạy qua!) là cờ đỏ cực nặng khi bảo vệ.
+- 123 · **Môn** — ${t('Writing Test Plan AFTER coding is finished: Writing the plan at Week 10 turns it into useless paperwork.
+- 123 · **Môn** — Fix: Draft v1.0 BEFORE formal testing starts (early in the test phase / Week 12 for SEP490, or start of Iteration 1/2 for SWP391) and update Sections 4–5 iteratively.
+- 123 · **Môn** — Viết Test Plan SAU KHI đã code xong hết: Để tới Tuần 10 mới viết biến Test Plan thành giấy tờ đối phó vô ích.
+- 127 · **Quản lý** — A build can only be tagged when Exit Criteria pass: ≥ 95% test execution, 0 open Critical/High defects, green CI on the exact release commit, and verified RBAC/IDOR security checks.
+- 127 · **Quản lý** — Một bản build chỉ được gắn tag phát hành khi đạt đủ Tiêu chí Ra: thực thi ≥ 95% ca, 0 lỗi Critical/High còn mở, CI xanh ở đúng commit gắn tag và bộ test bảo mật RBAC/IDOR đều xanh.')
+- 137 · **Quản lý** — Report 5.0 v1.0 has zero leftover template placeholders, 100% of feature names match SRS/WBS, all 4 test levels map to concrete test tools/files, and measurable Entry/Exit criteria are pinned on CT Work.
+- 137 · **Quản lý** — Report 5.0 v1.0 không còn chữ mẫu dư, 100% tên tính năng khớp SRS/WBS, cả 4 cấp test đều trỏ tới công cụ/file test cụ thể và bảng Tiêu chí Vào/Ra đo được đã ghim trên CT Work.')
+
+### du-an-mot-minh-5-vai/s09/b2-thiet-ke-test-case-uc-ac.mjs
+
+- 6 · **Cũ** — * SWP391 Quality L1/L2/L3 & LabFlow Business Rules BR-01..BR-14.
+- 28 · **Cũ** — ${t('SWP391 Quality L2 rule: Remember
+- 28 · **Cũ** — Luật Quality L2 của SWP391: Nhớ lại mục
+- 28 · **Cũ** — Missing unhappy cases drops your screen from L2 (75%) down to L1 (50%) — slicing a third off your LOC score!
+- 28 · **Cũ** — Thiếu unhappy case kéo màn hình từ L2 (75%) tụt xuống L1 (50%) — mất ngay một phần ba điểm LOC!')}
+- 87 · **Môn** — swp391-5-2-system-test-template3
+- 103 · **Quản lý** — I combine Boundary Value Analysis (BVA), State Transition, and Security checks using an injected fixed Clock so tests are 100% deterministic: Normal (&gt; 2h before, e.g. 5h → 200 CANCELLED + slot freed), Exact Boundary (2h00m00s before → 200 CANCELLED), Just-Past Boundary (1h59m before → 409 Conflict with the exact SRS SM-xx code, e.g.
+- 103 · **Quản lý** — Em kết hợp Phân tích Giá trị Biên (BVA), Chuyển Trạng Thái và kiểm Bảo mật cùng một đối tượng Clock cố định để test tất định 100%: Normal (&gt; 2 giờ trước, vd 5 giờ → 200 CANCELLED + mở lại slot), Đúng biên (tròn 2h00p00s trước → 200 CANCELLED), Qua biên 1 phút (1h59p trước → 409 Conflict kèm đúng mã SM-xx trong SRS, ví dụ SM-07), Lịch đã bắt đầu/quá khứ (→ 409), Chuyển trạng thái sai (huỷ lịch COMPLETED hoặc đã CANCELLED → 409) và Bảo mật IDOR (Sinh viên B gửi lệnh huỷ lịch của Sinh viên A → 403/404).
+- 127 · **Quản lý** — Stamp every test case with UC-xx / BR-xx so your Requirement Traceability Matrix (RTM) stays 100% auditable.
+- 127 · **Quản lý** — Gắn mã UC-xx / BR-xx cho từng ca để Ma trận Truy vết Yêu cầu (RTM) luôn kiểm chứng được 100%.')
+
+### du-an-mot-minh-5-vai/s09/b3-report-5-1-unit-test.mjs
+
+- 25 · **Quản lý** — Here we lock down the 5-hat solo QA workflow on CT Work so your Report 5.1 is 100% consistent with your code, CI, and RTM.
+- 25 · **Quản lý** — Tại đây ta chốt quy trình vận hành QA 5 vai trên CT Work sao cho Report 5.1 khớp 100% với code, CI và RTM.')}
+- 98 · **Quản lý** — ${t('Excel says 100% Passed while CI is red or JUnit files don't exist: Instant academic integrity red flag.
+- 98 · **Quản lý** — Excel ghi 100% Passed nhưng CI đỏ hoặc không có file JUnit tương ứng: Cờ đỏ liêm chính cực nặng.
+- 102 · **Quản lý** — t('"Your Report 5.1 Statistics sheet says Test Coverage is 100%, yet JaCoCo Branch Coverage is only 68%.
+- 102 · **Quản lý** — "Sheet Statistics của Report 5.1 báo Test Coverage 100%, nhưng JaCoCo Branch Coverage chỉ đạt 68%.
+- 102 · **Quản lý** — They measure two completely different things: Excel Test Coverage = (Passed + Failed) / Total Planned Cases, so running all 10 planned cases gives 100% even if I forgot half the if/else branches in my code.
+- 102 · **Quản lý** — When JaCoCo shows 68%, I open the JaCoCo HTML report, inspect the red/yellow uncovered branches inside my Service classes, design new Boundary/Abnormal UTCID columns in Report 5.1 for those missing branches, implement matching JUnit tests, and re-run CI — avoiding blind spots like Apple's CVE-2014-1266.
+- 102 · **Quản lý** — Hai chỉ số này đo hai thứ hoàn toàn khác nhau: Test Coverage trong Excel = (Passed + Failed) / Tổng số ca đã lên kế hoạch, nên chạy đủ 10/10 ca đã viết là ra 100% ngay cả khi em quên mất nửa số nhánh if/else trong code.
+- 102 · **Quản lý** — Khi JaCoCo chỉ đạt 68%, em mở báo cáo HTML JaCoCo, soi các nhánh đỏ/vàng chưa phủ trong lớp Service, bổ sung các cột UTCID Biên/Bất thường mới vào Report 5.1, viết hàm JUnit tương ứng rồi chạy lại CI — tránh điểm mù kiểu lỗi CVE-2014-1266 của Apple.')
+- 108 · **Quản lý** — Japanese enterprise clients frequently mandate this exact Excel Unit Test Decision Matrix (called UT Spec / PCL) alongside an automated SonarQube Quality Gate requiring ≥ 80% line/branch coverage on new code (C0/C1 coverage) before any Pull Request can merge.
+- 108 · **Quản lý** — Khách hàng doanh nghiệp Nhật rất hay yêu cầu đúng mẫu Ma trận Unit Test Excel này (gọi là UT Spec / PCL) đi kèm SonarQube Quality Gate tự động yêu cầu ≥ 80% độ phủ dòng/nhánh trên code mới (C0/C1 coverage) mới cho merge Pull Request.')
+
+### du-an-mot-minh-5-vai/s09/b4-report-5-2-5-3-integration-system.mjs
+
+- 6 · **Môn** — * (sep490/05.2-Report5-Integration-Test.md, 05.3-Report5-System-Test.md) & SWP391 Template3 (swp391-5-2).
+- 28 · **Môn** — swp391-5-2-system-test-template3
+- 28 · **Môn** — SWP391 5.2 — Template3
+- 33 · **Môn** — Report 5.3 — System Test (ST / Template3)
+- 33 · **Môn** — Report 5.3 — Kiểm thử Hệ thống (ST / Template3)')
+- 55 · **Quản lý** — Staging build tag v3.0 (Package v3 / iter3); ST-RSV-02 left PENDING booking; MailTrap open
+- 55 · **Quản lý** — Staging chạy tag v3.0 (Package v3 / iter3); ST-RSV-02 tạo sẵn đơn PENDING; mở MailTrap
+- 67 · **Quản lý** — Round 1 — Discovery on Candidate Tag] Run 100% cases on deployed build (e.g.
+- 67 · **Quản lý** — Package v3 / iter3).
+- 79 · **Môn** — ${cl('danger', `${t('Audit these 3 Excel formula checkpoints in Report 5.2 / 5.3 / Template3 BEFORE submitting:
+- 79 · **Môn** — Soát kỹ 3 điểm công thức Excel sau ở Report 5.2 / 5.3 / Template3 TRƯỚC KHI nộp:')}
+- 81 · **Quản lý** — ${t('Check 1 — Verify Number of TCs matches actual test rows (check whether this happens in your file!): When duplicating sheets or adding SCENARIO divider rows, inspect the Number of TCs cell to ensure it is NOT typed out-of-sync and does NOT accidentally count header/SCENARIO rows — otherwise your total inflates and coverage drops below 100% even when all tests pass.
+- 83 · **Quản lý** — After finishing Round 2/3, check whether you updated the links to the final executed round (confirm with your instructor if they prefer Round 1) AND state which round is shown in Notes (e.g., "Figures from Round 3 on Package v3 / iter3").
+- 83 · **Quản lý** — Sau khi xong Round 2/3, hãy kiểm xem bạn đã đổi liên kết sang vòng cuối đã chạy chưa (hỏi GV nếu thầy muốn giữ Round 1) VÀ ghi rõ trong ô Notes (vd "Số liệu từ Round 3 trên bản Package v3 / iter3").
+- 94 · **Quản lý** — ${t('Writing 100% Passed on Round 1 across every single sheet: Experienced examiners know that real software ALWAYS fails something on Round 1 — a spotless Round 1 looks fabricated.
+- 94 · **Quản lý** — Toàn bộ 100% Passed ngay từ Round 1 ở mọi sheet: Giám khảo dày dạn đều biết phần mềm thật LUÔN có lỗi ở Round 1 — một bảng Round 1 trắng tinh không vết xước nhìn cực kỳ giả tạo.
+- 115 · **Môn** — System Test (Report 5.3 / Template3)', t('End-to-end testing of the fully deployed application through the real UI across multiple user roles, organized 1 sheet per Workflow.
+- 126 · **Môn** — swp391-5-2-system-test-template3
+- 126 · **Môn** — SWP391 5.2 — Template3')} · ${ac('software-testing
+- 126 · **Quản lý** — dm('dm5-9-5-vong-doi-loi-defect-hoi-quy', t('9.5 — Defect Lifecycle, Defect Log, Severity vs Priority, Leakage & Regression
+- 126 · **Quản lý** — 9.5 — Vòng đời lỗi, defect log, mức nghiêm trọng, Leakage & hồi quy'))}.
+
+### du-an-mot-minh-5-vai/s09/b5-vong-doi-loi-defect-hoi-quy.mjs
+
+- 2 · **Quản lý** — * 9.5 — Vòng đời lỗi, defect log, mức nghiêm trọng, Leakage & hồi quy (dm5-9-5-vong-doi-loi-defect-hoi-quy).
+- 6 · **Môn** — * hướng dẫn Project Tracking sheet Defects (sep490/02b) & SWP391 Defect vs Leakage (swp391-5-1).
+- 13 · **Quản lý** — ${t('9.5 — Defect Lifecycle, Defect Log, Severity vs Priority, Leakage & Regression
+- 13 · **Quản lý** — 9.5 — Vòng đời lỗi, defect log, mức nghiêm trọng, Leakage & hồi quy')}
+- 15 · **Quản lý** — This lesson gives you the complete, reusable Defect Management & Regression Protocol: Defect Lifecycle, Severity vs Priority, Defect vs Leakage & DRE, Project Tracking Defects + CT Work sync, and targeted Regression strategy.
+- 16 · **Quản lý** — Bài này trao bạn trọn bộ Quy trình Quản trị Lỗi & Hồi quy dùng lại được cho mọi dự án: Vòng đời lỗi, Severity vs Priority, Defect vs Leakage & DRE, đồng bộ CT Work ↔ sheet Defects và chiến lược hồi quy có trọng tâm.')}
+- 25 · **Quản lý** — As a widely recognized software-engineering practice (check exact course expectations with your instructor), catching and fixing a defect early during coding/UT/IT is far less costly than fixing post-release Leakage, which cascades across documentation, deployed databases, and customer trust.
+- 25 · **Quản lý** — Theo thông lệ ngành kỹ nghệ phần mềm (kiểm lại tiêu chí cụ thể với GV), bắt và sửa lỗi sớm ở giai đoạn code/UT/IT luôn rẻ hơn nhiều so với sửa muộn khi đã thành Leakage sau phát hành, vốn kéo theo hiệu ứng dây chuyền lên tài liệu, CSDL đã triển khai và niềm tin khách hàng.')}
+- 45 · **Quản lý** — Once you fix the code, that test turns green and stays in your CI forever — guaranteeing that exact bug can NEVER silently come back in Iteration 3.
+- 46 · **Quản lý** — Sau khi sửa xong, bài test đó chuyển XANH và ở lại trong CI mãi mãi — bảo đảm con bug đó KHÔNG BAO GIỜ lén quay lại ở Iteration 3.')}
+- 48 · **Quản lý** — Severity vs Priority Matrix + Defect vs Leakage & DRE Metric
+- 48 · **Quản lý** — Ma Trận Mức Nghiêm Trọng (Severity) vs Ưu Tiên (Priority) + Defect vs Leakage & Chỉ Số DRE')}
+- 51 · **Quản lý** — mu('C1', en)}${t(' PM/PO; (2) Defect = bug caught by YOUR team before submission (GOOD — proves your QA net works!), while Leakage = bug caught by the lecturer/client AFTER submission (BAD — a hole in your net!).
+- 51 · **Quản lý** — PM/PO quyết định; (2) Defect = lỗi đội BẠN tự bắt trước khi nộp (TỐT — chứng minh lưới QA hoạt động!), còn Leakage = lỗi thầy/khách bắt được SAU khi nộp (XẤU — lưới test bị thủng!).')}
+- 56 · **Quản lý** — Blocks release tag 100%.
+- 56 · **Quản lý** — Chặn gắn tag nộp 100%.')
+- 64 · **Quản lý** — DRE = Defects / (Defects + Leakages) × 100%
+- 65 · **Môn** — ${t('Example: If your QA hat catches 18 Defects during Rounds 1–2 and the lecturer finds 2 Leakages at SWP-M2, your DRE = 18 / (18 + 2) = 90%.
+- 65 · **Môn** — CT Work computes it for you on Tests › Quality (DRE uses the Leakage flag on the Defect panel of each Bug card; left empty, it is inferred from activity AT) — show that real number on your Final Defense slide — it proves you managed quality with real engineering metrics, NOT guesswork!
+- 65 · **Quản lý** — And NEVER relabel a lecturer-found Leakage into a Defect to fake 100% DRE.
+- 65 · **Môn** — Ví dụ: Nếu mũ QA của bạn tự bắt được 18 Defect ở Round 1–2 và giảng viên phát hiện 2 Leakage ở SWP-M2, thì DRE = 18 / (18 + 2) = 90%.
+- 65 · **Quản lý** — CT Work tự tính chỉ số này ở Tests › Quality (DRE dựa vào cờ Leakage ở khung Defect của từng thẻ Bug; để trống thì suy ra từ activity AT) — đưa con số thật đó lên slide Bảo vệ cuối kỳ — nó chứng minh bạn quản trị chất lượng bằng số liệu kỹ nghệ thật chứ không phải cảm tính!
+- 65 · **Quản lý** — Và TUYỆT ĐỐI không đổi nhãn Leakage thầy tìm thành Defect để làm giả 100% DRE.')}`)}
+- 69 · **Quản lý** — Tick Leakage on the card Defect panel for lecturer-found bugs (it syncs with the Leakage label).
+- 70 · **Quản lý** — Với lỗi thầy bắt được, tick Leakage ở khung Defect của thẻ (tự đồng bộ với nhãn Leakage).
+- 73 · **Quản lý** — Notes (Root cause / Commit / Leakage)
+- 75 · **Quản lý** — Pending..Closed', t('Root cause, commit SHA, or "Leakage"
+- 75 · **Quản lý** — Nguyên nhân gốc, commit SHA, hoặc "Leakage"')
+- 89 · **Quản lý** — ${t('Tier 1 — Automated CI Regression (runs on EVERY commit/PR, ~2–5 min): 100% JUnit 5 Unit Tests (Report 5.1) + Testcontainers Integration/Concurrency Suite (Report 5.2) + Newman API Collection + core Playwright E2E scripts.
+- 89 · **Quản lý** — Tầng 1 — Hồi quy Tự động trên CI (chạy ở MỌI commit/PR, ~2–5 phút): 100% JUnit 5 Unit Test (Report 5.1) + Bộ Integration/Concurrency Testcontainers (Report 5.2) + Newman API + các kịch bản Playwright E2E lõi.
+- 104 · **Quản lý** — A negative cart quantity or double-refund webhook is Critical P0 (blocks release 100%, requires permanent automated regression test in CI); a voucher min-spend boundary off-by-1 VND is High P1; a slightly misaligned product badge on Safari mobile is Low P3.
+- 104 · **Quản lý** — Số lượng giỏ hàng âm hoặc webhook hoàn tiền chạy 2 lần là Critical P0 (chặn phát hành 100%, bắt buộc có test hồi quy tự động vĩnh viễn trên CI); biên đơn tối thiểu áp voucher lệch 1 đồng là High P1; huy hiệu sản phẩm lệch nhẹ trên Safari mobile là Low P3.
+- 106 · **Quản lý** — Outsourcing SLA contracts typically include Leakage Rate and DRE targets; exact thresholds are set per contract (illustrative example: 95%).
+- 106 · **Quản lý** — Hợp đồng SLA outsourcing thường có chỉ tiêu Tỷ lệ Leakage và DRE; con số cụ thể do từng hợp đồng quy định (ví dụ minh hoạ: 95%).
+- 110 · **Quản lý** — LF-37, are the defect IDs; a DF-01..DF-03 title prefix is optional) linked to their parent Req and failed Test Case ID, with full Steps/Expected/Actual/Severity/Priority/Evidence; (2) Sync them identically to sheet Defects of Project Tracking using ONLY valid dropdown values; (3) For at least 1 fixed defect, add a permanent automated regression test in CI BEFORE moving the card to Closed under hat C5; (4) Read your current DRE on Tests › Quality after setting the Leakage flag honestly on each Bug.
+- 110 · **Quản lý** — Dưới mũ C5 + C1, dựng trọn quy trình Defect Log & Hồi quy trên CT Work LF #2: (1) Tạo tối thiểu 3 thẻ Bug thật (hoặc phát hiện ở Round 1) — mã thẻ, vd LF-37, chính là mã lỗi; tiền tố DF-01..DF-03 ở tiêu đề là tuỳ chọn — liên kết về Req cha và mã Test Case bị fail, đủ Steps/Expected/Actual/Severity/Priority/Evidence; (2) Đồng bộ khớp 100% sang sheet Defects của Project Tracking chỉ dùng đúng dropdown mẫu; (3) Với ít nhất 1 lỗi đã sửa, thêm bài test hồi quy tự động vĩnh viễn trên CI TRƯỚC KHI mũ C5 chuyển thẻ sang Closed; (4) Đọc chỉ số DRE hiện tại ở Tests › Quality sau khi đặt cờ Leakage trung thực trên từng thẻ Bug.
+- 114 · **Quản lý** — Defect vs Leakage', t('Defect = bug caught by the project team before submission; Leakage = bug caught by the lecturer/client after submission (a gap in your testing net).
+- 114 · **Quản lý** — Defect = lỗi đội dự án tự bắt trước khi nộp; Leakage = lỗi thầy/khách phát hiện sau khi nộp (lỗ thủng của lưới test).')
+- 115 · **Quản lý** — DRE (Defect Removal Efficiency)', t('Defects ÷ (Defects + Leakages) × 100% — industry metric proving how effectively your QA process catches bugs before release.
+- 115 · **Quản lý** — Defects ÷ (Defects + Leakages) × 100% — thước đo chuẩn ngành chứng minh quy trình QA bắt lỗi hiệu quả đến đâu trước khi phát hành.')
+- 123 · **Quản lý** — Track Defect vs Leakage honestly to compute DRE, start each Project Tracking Defects row with the Bug card key (LF-n:) for cross-file traceability, and fix all Leakage items first.
+- 123 · **Quản lý** — Theo dõi trung thực Defect vs Leakage để tính DRE, mở đầu mỗi dòng sheet Defects của Project Tracking bằng mã thẻ Bug (LF-n:) để truy vết xuyên hồ sơ và luôn xử lý Leakage đầu tiên.')
+- 126 · **Môn** — SWP391 5.1 — Defect vs Leakage')} · ${cs('agile-teamwork
+- 131 · **Quản lý** — title: '9.5 — Defect Lifecycle, Defect Log, Severity vs Priority, Leakage & Regression
+- 131 · **Quản lý** — 9.5 — Vòng đời lỗi, defect log, mức nghiêm trọng, Leakage & hồi quy
+- 135 · **Quản lý** — description: 'Quản trị vòng đời lỗi & kiểm thử hồi quy chuẩn doanh nghiệp: bằng chứng kinh tế NIST 02-3 & bài học HealthCare.gov (GAO 2014), vòng đời Defect + luật tách mũ + viết test đỏ trước khi sửa, ma trận Severity vs Priority, Defect vs Leakage & chỉ số DRE, mẫu sheet Defects Project Tracking đồng bộ CT Work và Chiến lược Hồi quy 3 tầng + Hồi quy Bảo mật.
+
+### du-an-mot-minh-5-vai/s09/b6-uat-cong-khach-ct-work.mjs
+
+- 96 · **Môn** — In LabFlow's SEP490 calendar, UAT runs on Day 131 (12/02) — one day before Final Package on Day 132 (13/02) — so any Critical/High finding MUST be fixed the same day (for SWP391, run mid-Week 10 before the 12/12 milestone).
+- 96 · **Môn** — Lịch SEP490 chạy UAT ngày 131 (12/02), một ngày trước Final Package ngày 132 (13/02), nên lỗi Critical/High phải sửa gọn trong ngày (còn SWP391: chạy giữa Tuần 10, trước mốc 12/12).')}
+- 101 · **Quản lý** — t('"Your System Tests already passed 100%.
+- 101 · **Quản lý** — "System Test của em đã Passed 100% rồi.
+- 124 · **Quản lý** — Protect UAT with 100% synthetic demo data, HTTPS, MailTrap, and scoped portal links; fix Critical/High findings before Final Package and separate new feature wishes into future CRs.
+- 124 · **Quản lý** — Bảo vệ phiên UAT bằng 100% dữ liệu giả, HTTPS, MailTrap và quyền cổng hẹp; sửa sạch lỗi Critical/High trước Final Package và tách yêu cầu mới sang CR cho bản sau.')
+
+### du-an-mot-minh-5-vai/s09/b7-lab.mjs
+
+- 4 · **Quản lý** — * thực thi trọn 6 năng lực QA chuyên nghiệp kèm gợi ý từng bậc và thang tự chấm Rubric 10 điểm.
+- 15 · **Quản lý** — through one complete, auditable, enterprise-grade QA Cycle directly on your real CT Work project LF #2 (or your chosen topic), your GitHub repository, and your Project Tracking / RTM workbooks — ending with a signed external UAT session and a strict 10-point self-grading Rubric.
+- 16 · **Quản lý** — của bạn đi trọn một Chu kỳ QA hoàn chỉnh, kiểm chứng được chuẩn doanh nghiệp ngay trên dự án thật CT Work LF #2 (hoặc đề tài của bạn), kho GitHub thật và bộ file Project Tracking / RTM — khép lại bằng một phiên UAT thật với người ngoài và thang tự chấm Rubric 10 điểm khắt khe.')}
+- 25 · **Quản lý** — dm('dm5-8-lab', t('8.6 — Iteration 2 Core-Flow Lab
+- 25 · **Quản lý** — 8.6 — Lab Điều phối Iteration 2'))}${t(') passed ≥ 8/10: at least one core business workflow (such as LabFlow's S20–S28 Reservation + Approval + QR Check-in) is hand-coded, running locally via Docker Compose, and covered by green CI.
+- 26 · **Quản lý** — ${t('Time budget (2 modes): Full capstone mode — run across 1–2 testing weeks of Iteration 2–3 (full scope below, including hand-coding JUnit/Testcontainers + 3 rounds + external UAT).
+- 26 · **Quản lý** — Quỹ thời gian (2 chế độ): Bản đồ án đầy đủ — làm trong 1–2 tuần kiểm thử của Iteration 2–3 (phạm vi đủ bên dưới, gồm cả tự code JUnit/Testcontainers + 3 vòng + UAT ngoài).
+- 76 · **Quản lý** — LF-37, are the defect IDs; a DF-01, DF-02 title prefix is optional) with full Steps/Expected/Actual/Severity/Priority/Evidence, and set the Leakage flag on the Defect panel honestly.
+- 76 · **Quản lý** — Ghi ≥ 2 lỗi thật bắt được ở Nhiệm vụ 3–4 lên CT Work thành thẻ Bug (mã thẻ, vd LF-37, chính là mã lỗi; tiền tố DF-01, DF-02 ở tiêu đề là tuỳ chọn) đủ Steps/Expected/Actual/Severity/Priority/Evidence, và đặt cờ Leakage ở khung Defect trung thực.
+- 76 · **Quản lý** — Đồng bộ khớp 100% sang sheet Defects của Project Tracking dùng đúng dropdown mẫu.')}
+- 82 · **Quản lý** — Mở CT Work LF #2 → portal/uat và tạo 4 nhiệm vụ UAT theo mục tiêu (UAT-01..04, KHÔNG ghi chỉ nút từng bước!; bản diễn tập: 2–3 nhiệm vụ) dùng 100% tài khoản demo giả (student1@demo.local…) cùng MailTrap.')}
+- 104 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 104 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 109 · **Quản lý** — Thiết kế SWT301 & Truy vết RTM'), '1.5', t('EP, BVA, Decision Table, State Transition & 3 Abuse Cases applied cleanly; 0 Preconditions mixed with Inputs; 100% traced to UC-xx / BR-xx in RTM.
+- 109 · **Quản lý** — Áp sạch EP, BVA, Bảng quyết định, Chuyển trạng thái & 3 Abuse Case; 0 Precondition lẫn Input; truy vết 100% về UC-xx / BR-xx trên RTM.'), '___ / 1.5
+- 114 · **Quản lý** — TỔNG CỘNG'), '10', t('Pass: ≥ 8/10 AND zero red-line violations (no fake self-UAT, no fabricated 100% Round 1, no un-fixed Excel formula errors, no missing Acceptance level, no real PII in staging).
+- 114 · **Quản lý** — Đạt: ≥ 8/10 VÀ không vi phạm lằn ranh đỏ (không tự đóng vai khách UAT, không bịa Round 1 100%, không để sót lỗi công thức Excel, không thiếu cấp Acceptance, không đưa PII thật lên staging).'), '___ / 10
+- 127 · **Quản lý** — t('Complete Tasks 1–6 on your real LabFlow repository, CT Work LF #2, Report 5.0–5.3 workbooks, and Project Tracking / RTM, then record your honest self-graded Rubric (≥ 8/10) with direct links to every artifact in CT Work docs/09-QA-Lab-Audit.
+- 127 · **Quản lý** — Hoàn thành Nhiệm vụ 1–6 trên kho GitHub thật của LabFlow, CT Work LF #2, bộ Report 5.0–5.3 và Project Tracking / RTM, rồi lưu bảng tự chấm Rubric trung thực (≥ 8/10) kèm link trực tiếp tới mọi hiện vật vào trang docs/09-QA-Lab-Audit trên CT Work.
+- 127 · **Quản lý** — All 6 QA tasks have verifiable real links/files on CT Work & GitHub, zero red-line violations, honest Rubric score ≥ 8/10, and your LabFlow QA Evidence Pack is defense-ready for Chapter 10 (Release & Hardening).
+- 138 · **Quản lý** — Score ≥ 8/10 honestly on the 6-task Rubric with zero red-line violations before taking the Chapter 9 Quiz.
+- 138 · **Quản lý** — Đạt trung thực ≥ 8/10 trên Rubric 6 nhiệm vụ không vi phạm lằn ranh đỏ trước khi làm Bài kiểm tra Chương 9.')
+- 149 · **Quản lý** — description: 'Bài lab tổng hợp Chương 9 trên CT Work LF #2 + GitHub + bộ hồ sơ Report 5.0–5.3 + Project Tracking/RTM: soạn Test Plan 4 cấp có Entry/Exit Gate, thiết kế test truy vết SWT301, đối soát Report 5.1 (JUnit + JaCoCo), chạy 5.2 (Testcontainers 50 luồng) & 5.3 (3 vòng + soát 3 điểm công thức Excel), vận hành thẻ Bug LF-n + hồi quy + DRE và chạy UAT ngoài qua Cổng Khách kèm Rubric 10 điểm.
+
+### du-an-mot-minh-5-vai/s09-kiem-thu-qa.mjs
+
+- 61 · **Quản lý** — Your Report 5.1 `Statistics` sheet shows Test Coverage = 100%, while JaCoCo reports Branch Coverage = 62% on `ReservationService`.
+- 61 · **Quản lý** — Sheet `Statistics` của Report 5.1 báo Test Coverage = 100%, trong khi JaCoCo báo Branch Coverage = 62% trên `ReservationService`.
+- 94 · **Môn** — When auditing FPT's Excel Template3 / Report 5.2 / 5.3 after finishing 3 Rounds, which 3 formula checkpoints must you verify and fix before submitting?
+- 94 · **Môn** — Khi soát file Excel mẫu FPT (Template3 / Report 5.2 / 5.3) sau khi chạy xong 3 Vòng, bạn phải kiểm tra và sửa 3 điểm công thức nào trước khi nộp?
+- 105 · **Môn** — During Iteration 2, your QA hat caught 16 Defects before submission, and the lecturer found 4 Leakages during SWP-M2 review.
+- 105 · **Môn** — Trong Iteration 2, mũ QA của bạn bắt được 16 Defect trước khi nộp, và giảng viên tìm ra 4 Leakage ở buổi chấm SWP-M2.
+- 105 · **Quản lý** — Chỉ số Hiệu suất Diệt Lỗi (DRE) là bao nhiêu và bạn phải làm gì với 4 lỗi Leakage đó?
+- 107 · **Quản lý** — DRE is 75%, count the four external reports as internal defects
+- 107 · **Quản lý** — DRE là 75%, tính bốn lỗi bên ngoài báo thành defect nội bộ
+- 108 · **Quản lý** — DRE is 80%, fix the four leaks first
+- 108 · **Quản lý** — DRE là 80%, sửa bốn Leakage trước
+- 109 · **Môn** — DRE = 25%; ignore the 4 Leakages until Final Presentation
+- 109 · **Quản lý** — DRE = 25%; mặc kệ 4 Leakage tới buổi Bảo vệ cuối
+- 110 · **Quản lý** — DRE = 400%; delete the Defects sheet
+- 110 · **Quản lý** — DRE = 400%; xoá sheet Defects đi
+- 113 · **Quản lý** — DRE = Defects / (Defects + Leakages) = 16 / 20 = 80%.
+- 113 · **Quản lý** — Never fake Leakage labels; prioritize fixing Leakages first and prevent recurrence with automated regression tests.
+- 113 · **Quản lý** — DRE = Defects / (Defects + Leakages) = 16 / 20 = 80%.
+- 113 · **Quản lý** — Không bao giờ giả nhãn Leakage; luôn vá Leakage đầu tiên và thêm test hồi quy tự động chặn tái phát.
+- 138 · **Quản lý** — Before passing the Chapter 9 Lab Rubric, your audit finds: Report 5.3 has 100% Passed on Round 1 with zero Defects logged, UAT was run only by yourself, and `Test Statistics` still shows `#REF!`.
+- 138 · **Quản lý** — Trước khi tự chấm Rubric Lab Chương 9, rà soát phát hiện: Report 5.3 ghi 100% Passed ngay từ Round 1 với 0 Defect, UAT do chính bạn tự chạy, và `Test Statistics` còn ô `#REF!`.
+- 140 · **Quản lý** — Có, tỷ lệ đạt 100% bù được lỗi công thức và thiếu phản hồi người dùng
+- 151 · **Quản lý** — description: 'Đội Chiếc Mũ Đỏ (C5 QA) vận hành trọn quy trình kiểm thử doanh nghiệp trên CT Work LF #2 và hồ sơ FPT Report 5.0–5.3: lập Test Plan & Chiến lược đủ 4 cấp + Tiêu chí Vào/Ra (bài học Ariane 5), thiết kế test case từ Use Case/AC bằng 5 kỹ thuật SWT301 + Abuse Case (bài học Zune 2008), Report 5.1 Unit Test (ma trận N/A/B + JUnit + JaCoCo, bài học Apple goto fail), Report 5.2 Integration (Testcontainers 50 luồng) & 5.3 System Test 3 vòng + soát 3 điểm công thức Excel (bài học CrowdStrike 2024), Vòng đời lỗi/Defect Log/Leakage/DRE/Hồi quy 3 tầng (NIST & HealthCare.gov), UAT ngoài qua Cổng Khách CT Work (NHS NPfIT), kèm Lab tổng hợp & Quiz 12 câu.
+- 165 · **Quản lý** — description: 'Mười hai câu hỏi tình huống bao trọn Chương 9: Report 5.0 đủ 4 cấp test & Scope có job Non-UI/Security (Ariane 5), BVA theo Guideline FPT 5.1 (Zune 2008), tách Precondition khỏi Input & lấy Expected từ SRS, phân biệt Test Coverage Excel vs JaCoCo Branch Coverage (Apple CVE-2014-1266), ranh giới 5.1 vs 5.2 vs 5.3 & soát 3 điểm công thức Excel, tính DRE & xử lý Leakage, Hồi quy Bảo mật IDOR + luật không tự đóng bug, UAT thật trên Cổng Khách CT Work (NHS NPfIT) và lằn ranh đỏ Lab 9.7.
+- 170 · **Quản lý** — Aim for at least 10/12 before moving to Chapter 10 (Iteration 3, Non-Functional Quality & Release).
+- 175 · **Quản lý** — Hãy đặt mục tiêu đạt tối thiểu 10/12 trước khi bước sang Chương 10 (Iteration 3, Chất lượng phi chức năng & Phát hành).
+
+### du-an-mot-minh-5-vai/s10/b1-code-freeze.mjs
+
+- 15 · **Cũ** — This lesson teaches you how real engineering teams end an iteration calmly and predictably: three-stage freezing (Feature Freeze → Code Freeze → Hard Freeze), ruthless P0–P3 bug triage, controlled scope cuts that protect SWP391 Quality L2, and a formal Go / No-Go Release Gate.
+- 16 · **Cũ** — Bài này dạy bạn cách các đội kỹ thuật chuyên nghiệp khép lại vòng cuối một cách bình tĩnh và kiểm soát được: khoá ba tầng (Feature Freeze → Code Freeze → Hard Freeze), phân loại lỗi P0–P3 dứt khoát, cắt phạm vi có kiểm soát để bảo vệ chuẩn Quality L2 của SWP391, và một cổng Go / No-Go Release Gate rõ ràng.')}
+- 29 · **Quản lý** — Brooks Jr., The Mythical Man-Month, ch. 11, 1975/1995): Brooks observed that fixing a defect in a complex system carries a substantial probability — 20–50% — of introducing a new bug elsewhere.
+- 30 · **Quản lý** — Brooks Jr., The Mythical Man-Month, ch. 11, 1975/1995): Brooks chỉ ra rằng trong hệ thống phức tạp, mỗi bản sửa lỗi đều mang xác suất 20–50% làm phát sinh một lỗi mới ở chỗ khác.
+- 38 · **Quản lý** — Day -7 (End W9) Day -5 (W10 D1-3) Day -2 (Last 48h) Day 0 (Release)
+- 45 · **Cũ** — | P0/P1 screens to L2 | | Freeze DB schema | | video ONLY | | |
+- 52 · **Cũ** — Completing already-started P0/P1 screens to Quality L2, unit/integration tests, API/UI hardening.
+- 52 · **Cũ** — Hoàn thiện nốt màn hình P0/P1 đang dở lên mức Quality L2, viết test unit/integration, làm cứng API/UI.
+- 53 · **Quản lý** — Day -5 to -3 (Week 10 Day 1–3)
+- 53 · **Quản lý** — Ngày -5 đến -3 (Tuần 10 Ngày 1–3)
+- 54 · **Quản lý** — Last 48 hours / Day -2 to 0 (Week 10 Day 4–5 before Day 0 gate)
+- 54 · **Quản lý** — 48 giờ cuối / Ngày -2 đến 0 (Tuần 10 Ngày 4–5 trước cổng Ngày 0)
+- 57 · **Quản lý** — ${note(t('On CT Work the funnel is a switch, not a promise: open the release version (e.g. iter3) and set its Freeze — Feature freeze blocks new Requirement/Story cards, Code freeze lets only P0–P1 bugs in, Hard freeze locks it.
+- 57 · **Quản lý** — Trên CT Work, phễu khoá là một công tắc chứ không phải lời hứa: mở version phát hành (vd iter3) và đặt Freeze — Feature freeze chặn thẻ Requirement/Story mới, Code freeze chỉ cho lỗi P0–P1 vào, Hard freeze khoá hẳn.
+- 61 · **Quản lý** — During Iteration 3, you WILL find bugs — that means your QA hat is working.
+- 62 · **Quản lý** — Trong Iteration 3, bạn CHẮC CHẮN sẽ tìm thấy lỗi — điều đó chứng tỏ mũ QA đang làm việc tốt.
+- 70 · **Quản lý** — Không tăng điểm bảo vệ nhưng vẫn có rủi ro gây lỗi lây.
+- 74 · **Cũ** — How to cut scope cleanly (protecting SWP391 Quality L2 & your sleep)
+- 74 · **Cũ** — Cách cắt phạm vi cho sạch (bảo vệ chuẩn Quality L2 của SWP391 và giấc ngủ của bạn)')}
+- 76 · **Môn** — Remember the golden SWP391 grading formula from
+- 77 · **Môn** — Hãy nhớ công thức chấm điểm vàng của SWP391 trong
+- 79 · **Cũ** — swp391-4-complexity-loc-grade', t('SWP391 4.3 — Screen sizing & LOC marks
+- 79 · **Cũ** — SWP391 4.3 — Định cỡ màn hình & điểm LOC'))}${t(
+- 80 · **Cũ** — : a screen that only works on the happy path (Quality L1) earns only 50% of its LOC points, while a clean screen handling unhappy cases (Quality L2/L3) earns 75%–100%.
+- 81 · **Cũ** — : một màn hình chỉ chạy happy path (Quality L1) chỉ nhận 50% điểm LOC, trong khi màn hình sạch sẽ có đủ unhappy case (Quality L2/L3) nhận 75%–100%.
+- 82 · **Quản lý** — ${t('When Week 9 arrives and you see 20% too much work left on your CT Work board, execute this 5-Step Clean Scope Cut across hats:
+- 82 · **Quản lý** — Khi bước sang Tuần 9 mà thấy bảng CT Work vẫn còn dư 20% việc so với quỹ giờ thật, hãy chạy Quy trình 5 bước cắt phạm vi sạch qua các chiếc mũ:')}
+- 87 · **Quản lý** — ${mu('C5', en)} ${t('Remove/defer matching test cases & verify zero broken links: Mark cut test cases as Deferred (Out of Scope v1) in RTM and Test Report so pass-rate metrics remain 100% honest and consistent.
+- 88 · **Cũ** — Agile Teamwork 6.3 — Báo cáo tiến độ & rủi ro'))}${t(') explaining WHY you prioritized Quality L2/L3 and full regression over unverified P2 extras.
+- 88 · **Cũ** — ) giải thích rõ VÌ SAO bạn ưu tiên độ ổn định Quality L2/L3 và hồi quy đầy đủ thay vì cố nhồi P2 chưa kiểm kỹ.')}
+- 91 · **Môn** — LabFlow AI Example: Iteration 3 Freeze Plan (SWP391 Week 9–10 & SEP490 Iteration C)
+- 91 · **Môn** — Ví dụ trên LabFlow AI: Kế hoạch khoá Iteration 3 (Tuần 9–10 SWP391 & Vòng C SEP490)')}
+- 97 · **Quản lý** — ), Iteration 3 completes WF3 (Notifications, Dashboards, Utilization/No-Show Reports, Audit Log Viewer, Weekly Timetable: S37–S47), remaining WF2 screens (S27, S29, S33, S36), and background jobs (N1–N3).
+- 98 · **Quản lý** — ), Iteration 3 hoàn tất WF3 (Thông báo, Dashboard, Báo cáo hiệu suất/No-show, Audit Log Viewer, Thời khoá biểu tuần: S37–S47), các màn WF2 còn lại (S27, S29, S33, S36) và các job nền (N1–N3).
+- 100 · **Cũ** — ${t('End of Week 9 (Day -7 — Feature Freeze): All 46 screens reach ≥ Quality L2; background jobs N1 (No-show), N2 (Waitlist promotion), N3 (Overdue) prove idempotency via automated tests.
+- 100 · **Cũ** — Cuối Tuần 9 (Ngày -7 — Feature Freeze): Toàn bộ 46 màn hình đạt tối thiểu Quality L2; các job nền N1 (No-show), N2 (Đôn waitlist), N3 (Quá hạn) có test tự động chứng minh tính idempotent.
+- 101 · **Quản lý** — ${t('Week 10 Day 1–3 (Day -5 to -3 — Code Freeze & Hardening): Run OWASP/Auth audit (Lesson 10.2), performance & realistic seed check (Lesson 10.3), and System Test Round 3.
+- 101 · **Quản lý** — Tuần 10 Ngày 1–3 (Ngày -5 đến -3 — Code Freeze & Làm cứng): Chạy kiểm toán bảo mật/phân quyền (Bài 10.2), kiểm tra hiệu năng & dữ liệu mẫu (Bài 10.3) và System Test Vòng 3.
+- 102 · **Môn** — ${t('Last 48 hours / Week 10 Day 4–5 → Day 0 SWP-M3 Gate 12/12 (Hard Freeze): Zero code edits.
+- 102 · **Môn** — Freeze iter3 tag, finalize Report 6 / Final Release Document, verify clean-machine Docker run + DB backup/restore, record Plan-B backup video. (In SEP490, the exact same 3-stage freeze runs between Package v3 on Day 125 and Final Software Package on Day 132.)
+- 102 · **Môn** — 48 giờ cuối / Tuần 10 Ngày 4–5 → Ngày 0 Cổng SWP-M3 12/12 (Hard Freeze): Không sửa thêm dòng code nào.
+- 102 · **Môn** — Khoá tag iter3, chốt Report 6 / Final Release Document, chạy thử Docker trên máy sạch + sao lưu/khôi phục DB, quay video dự phòng Plan B. (Sang SEP490, đúng quy trình khoá 3 tầng này chạy giữa Package v3 ngày 125 và Final Software Package ngày 132.)')}
+- 114 · **Quản lý** — CI pipeline 100% green on HEAD of main (build+unit+int) BLOCKER [ ] YES [ ] NO _____________
+- 115 · **Cũ** — All in-scope screens reach &gt;= Quality L2 (unhappy paths) BLOCKER [ ] YES [ ] NO _____________
+- 131 · **Quản lý** — Bốn cái bẫy hay gặp khi khoá Iteration 3 — và cách tránh')}
+- 135 · **Quản lý** — ${t('Forgetting to sync SRS/Tracking after cutting scope: Cutting 2 P2 screens quietly while leaving them listed as "100% Done" in Project Tracking or SRS destroys credibility at defense.
+- 135 · **Quản lý** — Quên cập nhật SRS/Tracking sau khi cắt phạm vi: Lẳng lặng bỏ 2 màn P2 nhưng trong Project Tracking hay SRS vẫn để "100% Done" sẽ làm mất uy tín nặng trước hội đồng.
+- 140 · **Quản lý** — I would immediately enforce Code Freeze: (1) Cut and cleanly hide the unfinished nice-to-have feature, updating scope docs and notifying the stakeholder; (2) Prioritize 100% focus on fixing the P0 auth bug with an automated negative test and full regression pass; (3) Defer all 4 P3 UI typos to Known Issues / the post-release patch — never touching P3 cosmetics after Code Freeze.
+- 140 · **Quản lý** — Em lập tức áp Code Freeze: (1) Cắt và ẩn sạch tính năng phụ chưa xong, cập nhật tài liệu phạm vi và báo ngay cho stakeholder; (2) Dồn 100% tập trung vá dứt điểm lỗi phân quyền P0 kèm test tự động phủ định và chạy hồi quy đầy đủ; (3) Đưa toàn bộ 4 lỗi chính tả UI mức P3 vào mục Known Issues / bản vá sau — tuyệt đối không đụng vào lỗi thẩm mỹ P3 sau Code Freeze.')
+- 145 · **Cũ** — Every member finishes their own vertical slice to L2 before touching anyone else's P2.
+- 145 · **Cũ** — Mỗi bạn dứt điểm lát dọc của mình tới L2 trước khi nghĩ tới P2.')
+- 150 · **Môn** — t('Put on hat C1 on CT Work (LF #2): review all remaining Iteration 3 cards in board / backlog, tag every open item with P0, P1, P2, or P3, and mark the exact Feature Freeze, Code Freeze, and Hard Freeze dates on your milestone timeline.
+- 150 · **Môn** — Đội mũ C1 trên CT Work (LF #2): rà toàn bộ thẻ Iteration 3 còn lại trong board / backlog, gán nhãn P0, P1, P2 hoặc P3 cho từng mục mở, và chốt ngày cụ thể cho Feature Freeze, Code Freeze và Hard Freeze trên dòng thời gian mốc nộp.
+- 163 · **Quản lý** — Never keep adding features or rushing unverified manual deploys until submission night: run the 3-stage freeze funnel (Feature Freeze → Code Freeze → Hard Freeze) and verify synchronized release builds (Knight Capital 2012 & Brooks 20–50% regression risk).
+- 163 · **Quản lý** — Đừng thêm tính năng hay triển khai thủ công thiếu kiểm chứng đồng bộ tới sát đêm nộp: chạy phễu khoá 3 tầng (Feature Freeze → Code Freeze → Hard Freeze) và kiểm chứng đồng bộ bản phát hành (bài học Knight Capital 2012 & xác suất hồi quy 20–50% của Brooks).')
+- 165 · **Cũ** — In SWP391, finishing core screens to Quality L2/L3 beats shipping half-built L1 bonus screens — and any cut scope MUST be removed from UI and synced in SRS/Tracking the same day.
+- 165 · **Cũ** — Ở SWP391, hoàn thiện màn lõi đạt Quality L2/L3 luôn thắng màn bonus làm dở L1 — và mọi phần cắt BẮT BUỘC phải gỡ khỏi UI và cập nhật SRS/Tracking trong cùng ngày.')
+- 166 · **Quản lý** — Use the 10-point Go/No-Go Gate as an objective pass/fail contract before tagging Iteration 3 or Final Package.
+- 166 · **Quản lý** — Dùng cổng Go/No-Go 10 điểm như bản hợp đồng đạt/không đạt khách quan trước khi gắn tag Iteration 3 hay Final Package.')
+- 168 · **Môn** — swp391-milestone-3-checklist', t('SWP391 — Iteration 3 submission checklist (25%)
+- 168 · **Môn** — SWP391 — Checklist nộp Iteration 3 (25%)'))} · ${ac('software-development-project
+- 168 · **Môn** — swp391-moc-4', t('SWP391 Milestone 4 — Finishing & regression, Iteration 3
+- 168 · **Môn** — SWP391 Mốc 4 — Hoàn tất & hồi quy Iteration 3'))} · ${cs('agile-teamwork
+- 177 · **Cũ** — description: 'Quy trình khoá phạm vi ba tầng (Feature Freeze -&gt; Code Freeze -&gt; Hard Freeze) rút từ sự cố Knight Capital (SEC 2013) và Brooks; ma trận phân loại lỗi P0–P3, quy trình 5 bước cắt phạm vi sạch bảo vệ Quality L2, và mẫu cổng Go/No-Go Release Gate điền được.
+
+### du-an-mot-minh-5-vai/s10/b2-bao-mat-api.mjs
+
+- 4 · **Môn** — * tập trung vào QUY TRÌNH KIỂM TOÁN BẢO MẬT 5 VAI trước ngày demo (Ma trận phân quyền API, Cổng 8 điểm tối thiểu, Tự tấn công bằng curl dưới mũ C5).
+- 85 · **Quản lý** — 100% parameterized queries; no string-concatenated SQL/JPQL; auto-escaped frontend; forbid raw HTML injection.
+- 85 · **Quản lý** — 100% truy vấn tham số hoá; cấm nối chuỗi SQL/JPQL; frontend escape mặc định; cấm nhúng HTML thô.
+- 88 · **Quản lý** — .env.example in repo; CI never echoes secrets; secret grep run before tagging iter3.
+- 88 · **Quản lý** — Chỉ lưu .env.example trong repo; CI không in secret; chạy lệnh quét secret trước khi gắn tag iter3.')
+
+### du-an-mot-minh-5-vai/s10/b3-hieu-nang.mjs
+
+- 52 · **Môn** — Set simple, defensible targets for a capstone/SWP391 system: Read/List APIs p95 ≤ 300–500 ms · Write/Booking APIs p95 ≤ 500–800 ms · Concurrency spike = 0% 5xx errors.
+- 52 · **Quản lý** — Đặt mục tiêu gọn, bảo vệ được cho đồ án: API đọc/danh sách p95 ≤ 300–500 ms · API ghi/đặt lịch p95 ≤ 500–800 ms · Đợt đồng thời = 0% lỗi 5xx.')}
+- 126 · **Quản lý** — Dedicated Performance Engineers run automated Load, Stress, and Soak Tests (k6, JMeter, Gatling) on a production-like staging environment monitored via Prometheus/Grafana/Datadog APM, validating formal client SLAs/SLOs (e.g., 99.9% uptime, p99 &lt; 400 ms at 2,000 RPS) before UAT sign-off.
+- 126 · **Quản lý** — Đội Kỹ sư Hiệu năng chuyên trách chạy tự động Load Test, Stress Test và Soak Test (k6, JMeter, Gatling) trên môi trường staging giống hệt production có giám sát Prometheus/Grafana/Datadog APM, nghiệm thu đúng hợp đồng SLA/SLO của khách (vd 99,9% uptime, p99 &lt; 400 ms ở 2.000 RPS) trước khi ký UAT.')
+- 135 · **Quản lý** — p95 / p99 Latency (Độ trễ phân vị 95/99)', t('The response time below which 95% (or 99%) of all requests complete — far more honest than averages because it exposes tail slowness.
+- 135 · **Quản lý** — Mốc thời gian phản hồi mà 95% (hoặc 99%) request hoàn thành dưới mức đó — trung thực hơn hẳn giá trị trung bình vì phơi bày các ca chậm đuôi.')
+
+### du-an-mot-minh-5-vai/s10/b4-release-deploy.mjs
+
+- 46 · **Môn** — In university courses follow your lecturer's exact naming convention (on LabFlow: SWP391 uses iter1, iter2, iter3, v1.0-swp391-reference; SEP490 uses v1.0 [Package v1], v2.0 [Package v2], v3.0 [Package v3], and v2.0-sep490-reference [Final] — always explain the exact milestone clearly in the annotated message so tags are never confused!).
+- 46 · **Môn** — Trong đồ án trường thì theo ĐÚNG quy ước của giảng viên (trên LabFlow: SWP391 dùng iter1, iter2, iter3, v1.0-swp391-reference; SEP490 dùng v1.0 [Package v1], v2.0 [Package v2], v3.0 [Package v3] và v2.0-sep490-reference [Final] — luôn ghi rõ tên gói trong chú thích tag để không bao giờ bị nhầm!).')}
+- 52 · **Quản lý** — # Confirm CI is 100% green on HEAD before tagging!
+- 73 · **Quản lý** — ## Known issues / limitations (be 100% honest!)
+- 95 · **Quản lý** — Repo URL, tag iter3 / v2.0-sep490-reference, full commit SHA; backend/ + frontend/.
+- 95 · **Quản lý** — URL repo, tag iter3 / v2.0-sep490-reference, commit SHA đầy đủ; backend/ + frontend/.')
+- 99 · **Quản lý** — Report2_Project Tracking.xlsx (sheet Defects — synced with CT Work Defect/Leakage cards).
+- 99 · **Quản lý** — Report2_Project Tracking.xlsx (sheet Defects — khớp thẻ Defect/Leakage trên CT Work).')
+- 101 · **Môn** — SWP391 Template7 (≤ 15 slides) / SEP490 Final defense deck (added Week 20).
+- 101 · **Môn** — Slide SWP391 Template7 (≤ 15 slide) / bộ slide bảo vệ SEP490 (bổ sung Tuần 20).')
+- 106 · **Môn** — ${cl('info', `${t('SWP391 (SWP-M3) vs.
+- 106 · **Môn** — Lưu ý gói nộp SWP391 (SWP-M3) so với SEP490')}: ${t('The 9-item table above follows the full SEP490 Software Package template (Report 6/7).
+- 106 · **Môn** — For SWP391 (SWP-M3, Week 10), your required deliverables are: Final Release Document (FRD22) + immutable Git tag iter3 (with DB scripts/migrations & config committed inside) + updated SRS/SDS/PT26/ST26 (3 rounds) + demo link/video.
+- 106 · **Môn** — Riêng với SWP391 (mốc SWP-M3, Tuần 10), bạn nộp: Final Release Document (FRD22) + tag Git bất biến iter3 (có sẵn script DB/migration & cấu hình trong mã đã tag) + SRS/SDS/PT26/ST26 (đủ 3 vòng) + file link/video demo.
+- 121 · **Quản lý** — Luôn soát gói nén sạch 100%: không .env, không dữ liệu cá nhân thật (dùng student1@demo.local), không tài liệu bản quyền chưa xin phép và không thư mục build thừa.')}
+- 125 · **Quản lý** — ${t('Demoing from a dirty feature branch instead of the tagged release: Examiners spot mismatches between what runs on screen and what sits at tag iter3 — an immediate red flag.
+- 125 · **Quản lý** — Demo từ nhánh dev đang sửa dở thay vì đúng bản đã gắn tag: Giám khảo phát hiện ngay độ lệch giữa thứ đang chạy và code ở tag iter3 — cờ đỏ cực nặng.
+- 142 · **Quản lý** — t('Under hat C1, create your Iteration 3 / Package release entry in CT Work releases, cut an immutable annotated Git tag on green-CI main, and draft RELEASE_NOTES.md + README_RUN.md (≤ 10 steps) in your repo.
+- 142 · **Quản lý** — Dưới mũ C1, tạo mục phát hành Iteration 3 / Package trong trang releases trên CT Work, gắn annotated Git tag bất biến trên nhánh main CI xanh, và soạn RELEASE_NOTES.md + README_RUN.md (≤ 10 bước) trong repo.
+- 142 · **Quản lý** — Tag đã đẩy lên origin, CI xanh trên đúng commit SHA đó, Release Notes trỏ đúng mã FE/UC/DF/LI thật và gói sạch 100% bí mật/PII.')
+- 156 · **Quản lý** — Trace every line of RELEASE_NOTES.md to real IDs (FE/UC/DF/LI) and keep Known Issues 100% honest.
+- 156 · **Quản lý** — Truy vết mọi dòng RELEASE_NOTES.md tới mã thật (FE/UC/DF/LI) và ghi Known Issues trung thực 100%.')
+
+### du-an-mot-minh-5-vai/s10/b5-report6-user-guides.mjs
+
+- 5 · **Quản lý** — * 3 trụ cột (Deliverable Package · Installation Guides với số đo docker stats thật · User Manual theo vai với ảnh đánh số bước ①②③④ khớp 100% SRS/UI)
+- 16 · **Môn** — Many teams treat Report 6 (Software User Guides — or Final Release Document FRD22 in SWP391) as an afterthought: pasting 40 blurry screenshots with zero explanations at 03:00 AM the night before submission.
+- 17 · **Môn** — Nhiều nhóm coi Report 6 (Software User Guides — hay Final Release Document FRD22 ở SWP391) như thủ tục phụ: dán vội 40 tấm ảnh mờ không chú thích lúc 3 giờ sáng trước ngày nộp.
+- 30 · **Môn** — * Note for SWP391 (LabFlow): C5 compiles/owns Final Release Document (FRD22) in W10
+- 42 · **Môn** — Verification & FRD22] &lt;-- Lead: C5 QA (Clean-Machine Install + UAT "Stranger Test"
+- 46 · **Môn** — Role-ownership note: in LabFlow's SWP391 assignment table, C5 owns and compiles the Week-10 Final Release Document (FRD22); the Suggested Hat column below shows the functional 5-hat contribution split used in SEP490 Report 6:
+- 46 · **Môn** — Lưu ý phân công vai: ở SWP391 (theo bảng phân công LabFlow), C5 là người chủ trì tổng hợp Final Release Document (FRD22) vào Tuần 10; cột Mũ gợi ý (SEP490) dưới đây là cách chia đầu vào theo 5 vai cho Report 6 SEP490:')}
+- 49 · **Môn** — Suggested Hat (SEP490)SWP391 FRD22 Lead: C5
+- 49 · **Môn** — Mũ gợi ý (SEP490)SWP391 FRD22 chủ trì: C5
+- 96 · **Quản lý** — ${t('100% Label Parity (SRS ↔ Real UI ↔ Report 6): Button names, screen titles, and system error messages in Report 6 MUST match both the live UI and your SRS Screen Flow letter for letter.
+- 96 · **Quản lý** — Khớp tên 100% (SRS ↔ Giao diện thật ↔ Report 6): Tên nút, tên màn hình và câu báo lỗi trong Report 6 PHẢI giống hệt cả giao diện đang chạy lẫn Screen Flow trong SRS.
+- 131 · **Quản lý** — 100% of screen/button labels match SRS & live UI, zero real PII/tokens appear in screenshots, and Table of Contents + captions update cleanly.
+- 131 · **Quản lý** — 100% tên màn/tên nút khớp SRS & UI thật, ảnh sạch PII/token thật và Mục lục + caption cập nhật chuẩn.')
+- 145 · **Quản lý** — Document every feature with the 5-part card (Brief Description → Step-by-step → Callout-numbered screenshot ①②③④ → Result → Notes/Errors) with 100% SRS-to-UI label parity.
+- 145 · **Quản lý** — Viết mỗi chức năng theo khuôn 5 phần (Mô tả ngắn → Từng bước → Ảnh đánh số ①②③④ → Kết quả → Lưu ý/Lỗi) khớp tên 100% giữa SRS và UI thật.')
+- 148 · **Quản lý** — dm('dm5-10-lab', t('10.6 — Lab: Iteration 3 Hardening, Release & Report 6 Dry Run on CT Work
+- 148 · **Quản lý** — 10.6 — Lab: Diễn tập trọn gói Iteration 3, bảo mật, hiệu năng & phát hành trên CT Work'))}.
+- 157 · **Quản lý** — description: 'Hướng dẫn viết Report 6 (Software User Guides) chuẩn khung SEP490 và tinh thần ISO/IEC/IEEE 26514: 3 phần cốt lõi (Deliverable Package · Installation Guides từ số đo docker stats thật · User Manual đủ vai với ảnh callout ①②③④ khớp 100% SRS/UI), Phép thử người lạ khi UAT và 7 lỗi hội đồng hay bắt.
+
+### du-an-mot-minh-5-vai/s10/b6-lab.mjs
+
+- 2 · **Quản lý** — * 10.6 — Lab: Diễn tập trọn gói Iteration 3, bảo mật, hiệu năng & phát hành trên CT Work (dm5-10-lab).
+- 8 · **Quản lý** — * Nhiệm vụ 5 (C2 + C5 sau khoảng nghỉ): Viết lát cắt Report 6 (Deliverable Package + §2.1 từ đỉnh đo thật + 1 mục User Manual có callout ①②③④) + Ký Go/No-Go + Tự chấm Rubric 10 điểm.
+- 15 · **Quản lý** — ${t('10.6 — Lab: Run a complete Iteration 3 hardening, release & Report 6 dry run on CT Work
+- 15 · **Quản lý** — 10.6 — Lab: Diễn tập trọn gói Iteration 3, bảo mật, hiệu năng & phát hành trên CT Work')}
+- 17 · **Quản lý** — This 130–160 minute two-session hands-on lab runs a full Release Wet Dress Rehearsal on CT Work (LF #2) and your LabFlow repository, ending with a signed 10-point Go/No-Go Gate and a graded 10-point self-assessment rubric.
+- 18 · **Quản lý** — Bài lab thực hành 130–160 phút chia hai phiên này chạy trọn một buổi tổng diễn tập phát hành trên CT Work (LF #2) và repo LabFlow của bạn, kết thúc bằng cổng Go/No-Go 10 điểm đã ký duyệt và bảng tự chấm Rubric 10 điểm.')}
+- 22 · **Môn** — This lab is your project's Wet Dress Rehearsal before SWP-M3 (Week 10) or SEP490 Final Package (Week 19): you practice freezing scope, attacking your own API, measuring real load/RAM, packing & booting from a clean clone, and validating Report 6 — catching every release blocker while you still have calm daylight to fix it.
+- 23 · **Môn** — Bài lab này chính là buổi Wet Dress Rehearsal cho đồ án của bạn trước mốc SWP-M3 (Tuần 10) hoặc Final Package SEP490 (Tuần 19): bạn thực hành khoá phạm vi, tự tấn công API, đo tải/RAM thật, đóng gói & chạy thử từ bản clone sạch, và soát Report 6 — bắt sạch mọi lỗi chặn phát hành khi vẫn còn đủ bình tĩnh để sửa.')}
+- 29 · **Quản lý** — You can run this dry run right now on your current Iteration 1/2 build (tagging a practice tag like v0.1-dryrun on a practice clone) so you master the release machinery long before Week 10!
+- 29 · **Quản lý** — Đang học sớm trước Tuần 10?
+- 29 · **Quản lý** — Bạn hoàn toàn chạy được bài diễn tập này ngay trên bản build Iteration 1/2 hiện có (dùng tag thử như v0.1-dryrun trên bản clone tập) để thuần thục bộ máy phát hành từ sớm!')}
+- 58 · **Quản lý** — | -&gt; Sign Go/No-Go Gate & score 10-Pt Rubric! |
+- 66 · **Quản lý** — Review all open Iteration 3 (or current iteration) cards and label each with P0, P1, P2, or P3 following
+- 66 · **Quản lý** — Rà mọi thẻ đang mở của Iteration 3 (hoặc iteration hiện tại) và gắn nhãn P0, P1, P2 hoặc P3 theo
+- 67 · **Quản lý** — ${t('Simulate (or execute) at least 1 clean scope deferral of a P2 item: move it to the Post-v1 backlog, record the decision in a 1-line Record of Changes note so SRS/Tracking stay 100% synced, and verify zero dead UI links exist.
+- 67 · **Cũ** — Also link your Chapter 9 System Test / L2 completion evidence for Go/No-Go Row 3 (if rehearsing early on Iteration 1/2, note N/A — early dry-run for Row 3).
+- 67 · **Quản lý** — Mô phỏng (hoặc thực hiện thật) ít nhất 1 lần cắt/hoãn gọn một mục P2: chuyển sang backlog Post-v1, ghi 1 dòng Record of Changes để SRS/Tracking khớp 100%, và xác nhận không để nút chết trên UI.
+- 67 · **Cũ** — Đồng thời gắn link bằng chứng kiểm thử đạt Quality L2 từ Chương 9 cho dòng 3 bảng Go/No-Go (nếu diễn tập sớm ở Iteration 1/2, ghi rõ N/A — diễn tập sớm ở dòng 3).')}
+- 68 · **Quản lý** — ${t('Open CT Work releases and create a release record (e.g., iter3 or v1.0.0-rc1) with planned release date and Freeze milestones.
+- 68 · **Quản lý** — Mở trang releases trên CT Work và tạo một bản phát hành (vd iter3 hoặc v1.0.0-rc1) kèm ngày chốt và các mốc Freeze.
+- 87 · **Môn** — ${t('(Session A · C1 + C3/C4): Confirm CI is 100% green on main, create an annotated tag (git tag -a ...), write RELEASE_NOTES.md (tracing real FE/UC/DF/LI codes + honest Known Issues section — evidence for Go/No-Go Row 9) and README_RUN.md (≤ 10 steps), and assemble a clean package folder matching the 9 Deliverable Package items (or SWP-M3 checklist from Lesson 10.4; zero .env, zero real PII, zero node_modules/target).
+- 87 · **Môn** — (Phiên A · C1 + C3/C4): Xác nhận CI xanh 100% trên main, tạo annotated tag (git tag -a ...), viết RELEASE_NOTES.md (truy vết mã FE/UC/DF/LI thật + mục Known Issues trung thực — bằng chứng cho dòng 9 bảng Go/No-Go) và README_RUN.md (≤ 10 bước), đóng gói thư mục sạch đủ 9 hạng mục Deliverable Package (hoặc gói SWP-M3 ở Bài 10.4; 0 file .env, 0 PII thật, 0 node_modules/target).
+- 88 · **Quản lý** — Finally, record a short 2–3 minute Plan-B offline backup video directly from this tagged build showing one core flow + one live failure path (evidence for Go/No-Go Row 10; if rehearsing early on Iteration 1/2 you may mark Row 10 as N/A — early dry-run).
+- 88 · **Quản lý** — Cuối cùng, quay một clip dự phòng Plan B ngắn 2–3 phút (mở offline) từ đúng bản tag gồm một luồng lõi + một ca lỗi sống (bằng chứng cho dòng 10 bảng Go/No-Go; nếu diễn tập sớm ở Iteration 1/2 có thể ghi N/A — diễn tập sớm ở dòng 10).
+- 94 · **Quản lý** — ${t('Under Red (C5 QA), audit that Report 6 slice for 100% SRS-to-UI button/screen label parity and zero leaked PII/tokens.
+- 94 · **Quản lý** — Finally, switch to Purple (C1), tick off all 10 rows of 10-Release-Go-No-Go-Checklist with real evidence links from Tasks 1–5 (Rows 3 & 10 may be marked N/A — early dry-run ONLY if rehearsing before Week 10; all 10 rows are mandatory for the real Week-10 release), and paste your filled 10-Point Self-Assessment Rubric below.
+- 94 · **Quản lý** — Dưới profile Đỏ (C5 QA), kiểm lát cắt Report 6 đó xem tên nút/tên màn khớp 100% SRS & UI thật chưa và ảnh có sạch PII/token không.
+- 94 · **Quản lý** — Cuối cùng chuyển sang Tím (C1), tích đủ 10 dòng 10-Release-Go-No-Go-Checklist kèm link bằng chứng thật từ Nhiệm vụ 1–5 (chỉ dòng 3 & dòng 10 được ghi N/A — diễn tập sớm nếu bạn chạy thử trước Tuần 10; bản nộp Tuần 10 thật bắt buộc đủ cả 10 dòng) và dán Bảng tự chấm Rubric 10 điểm đã điền bên dưới.')}
+- 110 · **Quản lý** — ${t('Grading Rubric (10 points) & Fillable Self-Assessment Table
+- 110 · **Quản lý** — Thang chấm Rubric (10 điểm) & Bảng tự chấm điền được')}
+- 118 · **Quản lý** — Lát cắt Report 6 & Khớp tên/Riêng tư'), '2', t('Deliverable Package matches actual archive 1-to-1; §2.1 cites real sampled peak stats; 1 full LabFlow User Manual card has 1440 px callout screenshot ①②③④ matching Steps 1–4 & SRS/UI 100% with zero leaked PII.
+- 118 · **Quản lý** — Deliverable Package khớp 1-1 gói thật; §2.1 trích đỉnh đo thật; 1 mục User Manual LabFlow đủ ảnh 1440 px đánh số ①②③④ khớp Step 1–4 & SRS/UI 100% và sạch PII.'), '___ / 2
+- 123 · **Quản lý** — Thử thách thêm (tuỳ chọn — nhắm 9+ điểm bảo vệ)')} — ${t('Generate a SHA256SUMS integrity file for your zip archive, ask one classmate to perform a 10-minute silent "Stranger Test" on your Report 6 feature card, and turn your 5 curl negative tests from Task 2 into an automated CI smoke script.
+- 127 · **Quản lý** — Biến bài lab này thành Phòng tác chiến Release Readiness 2 giờ ở Tuần 10 / Tuần 19 của cả nhóm: C1 cầm bảng Go/No-Go, C3/C4 chạy đo tải & restore, C2 rà đồng bộ nhãn Report 6, còn C5 chạy tấn công chéo curl và bài Máy sạch trên một chiếc laptop sạch khác.')
+- 151 · **Quản lý** — title: '10.6 — Lab: Run a complete Iteration 3 hardening, release & Report 6 dry run on CT Work
+- 151 · **Quản lý** — 10.6 — Lab: Diễn tập trọn gói Iteration 3, bảo mật, hiệu năng & phát hành trên CT Work
+- 155 · **Quản lý** — description: 'Bài lab diễn tập phát hành Chương 10 trên CT Work LF #2 và repo LabFlow (2 phiên có khoảng nghỉ): khoá phạm vi & Go/No-Go, ma trận phân quyền + bảng kiểm 8 điểm OWASP + 5 lệnh curl thử phá + quét lịch sử Git, EXPLAIN ANALYZE + bắn 50 request song song & lấy mẫu đỉnh docker stats thật, tag bất biến + máy sạch + restore DB + clip Plan B, lát cắt Report 6 và Rubric tự chấm 10 điểm.
+
+### du-an-mot-minh-5-vai/s10-iteration-3-phat-hanh.mjs
+
+- 2 · **Quản lý** — * Chương 10 — Iteration 3, chất lượng phi chức năng & phát hành (khoá "Đồ án một mình đóng 5 vai" — du-an-mot-minh-5-vai).
+- 15 · **Quản lý** — What is the main difference between Feature Freeze, Code Freeze, and Hard Freeze during Iteration 3?
+- 15 · **Quản lý** — Sự khác nhau chính giữa Feature Freeze, Code Freeze và Hard Freeze trong Iteration 3 là gì?
+- 23 · **Quản lý** — The three-stage funnel tightens change risk step by step and enforces consistent, verified releases, avoiding last-minute regressions (Brooks 20–50%) and unverified manual deployments like Knight Capital (2012).
+- 23 · **Quản lý** — Phễu khoá ba tầng siết rủi ro thay đổi theo từng nấc và buộc kiểm chứng đồng bộ bản phát hành, tránh lỗi hồi quy phút chót (Brooks 20–50%) và triển khai thủ công thiếu kiểm chứng như Knight Capital (2012).
+- 42 · **Cũ** — Ship the incomplete screen at L1
+- 42 · **Cũ** — Phát hành màn chưa hoàn tất ở L1
+- 45 · **Cũ** — Clean scope cuts keep SRS, Tracking, RTM, and live UI 100% consistent, and protect Quality L2/L3 on core screens.
+- 45 · **Cũ** — Cắt phạm vi sạch giữ SRS, Tracking, RTM và giao diện thật khớp 100%, đồng thời bảo vệ chuẩn Quality L2/L3 ở các màn lõi.
+- 122 · **Quản lý** — Complete role coverage, 100% SRS-UI label parity, callout-matched final screenshots (①②③④ ↔ Steps 1–4), clean synthetic data, honest AI/IoT limits, and UAT Stranger Test verification eliminate all 7 classic Report 6 traps.
+- 122 · **Quản lý** — Đủ mọi vai, khớp tên 100% SRS–UI, ảnh bản cuối đánh số khớp bước (①②③④ ↔ Step 1–4), dữ liệu giả sạch, nêu rõ giới hạn AI/IoT và kiểm qua Phép thử người lạ loại bỏ sạch 7 bẫy kinh điển ở Report 6.
+- 126 · **Quản lý** — title: 'Chapter 10 — Iteration 3, Non-Functional Quality & Release
+- 126 · **Quản lý** — Chương 10 — Iteration 3, chất lượng phi chức năng & phát hành
+- 127 · **Môn** — description: 'Khép lại Iteration 3 như một đội ngũ phát hành chuyên nghiệp: phễu khoá phạm vi ba tầng (Feature/Code/Hard Freeze) & phân loại P0–P3 từ bài học triển khai thiếu kiểm chứng Knight Capital (2012), kiểm toán bảo mật tối thiểu OWASP & tự tấn công API dưới mũ C5, đo hiệu năng vừa đủ (p95, EXPLAIN ANALYZE, chống API4 DoS, lấy mẫu đỉnh docker stats thật), phát hành Software Package 9 hạng mục (+ SWP-M3) với tag bất biến + diễn tập máy sạch & backup/restore (GitLab 2017), viết Report 6 Software User Guides chuẩn mẫu SEP490, Lab diễn tập phát hành trọn gói trên CT Work LF #2 và Kiểm tra 10 câu.
+- 144 · **Quản lý** — 10.7 — Check your mastery of Iteration 3, NFR Hardening & Release
+- 149 · **Quản lý** — 10.7 — Kiểm tra độ nắm vững Iteration 3, Chất lượng phi chức năng & Phát hành
+
+### du-an-mot-minh-5-vai/s11/b1-report7-rtm.mjs
+
+- 16 · **Quản lý** — Bài này dạy bạn quy trình tổng quát để ghép một bộ hồ sơ cuối sắc nét, đồng bộ 100% qua năm chiếc mũ.')}
+- 64 · **Quản lý** — Mọi hàm đã code đều có ĐỦ Class Diagram + Sequence Diagram; ERD khớp 100% file Flyway SQL; External Services đủ MQTT, AI gateway, pgvector, MailTrap.')
+- 97 · **Quản lý** — Core / Iter 1–3
+- 99 · **Quản lý** — Iteration 1
+- 107 · **Quản lý** — 1. % Coded/Tested UCs with SDS § (Sequence + Class) -&gt; Target: 100% (Report 4 trap!)
+- 112 · **Quản lý** — 2. % Tested UCs with &gt;= 1 System Test (ST) -&gt; Target: 100%
+- 116 · **Quản lý** — 3. % Business Rules (BR-xx) with &gt;= 1 UT or IT -&gt; Target: 100%
+- 138 · **Quản lý** — ${t('Trap 2 — Number mismatch across files: Report 7 Part V says "142 ST cases, 98.6% pass" while Report5.3_SystemTest.xlsx says "138 cases, 97.1% pass"; or Part II effort differs from Project Tracking.
+- 138 · **Quản lý** — Bẫy 2 — Số liệu đánh nhau giữa các file: Phần V Report 7 ghi "142 ca ST, đạt 98,6%" trong khi file Report5.3_SystemTest.xlsx ghi "138 ca, đạt 97,1%"; hoặc công sức ở Phần II lệch Project Tracking.
+- 139 · **Quản lý** — ${t('Trap 3 — Unsourced claims ("red flags"): Writing "90% coverage", "supports 1,000 concurrent users", or "AI accuracy 95%" with zero evidence tab, dataset version, or test report.
+- 139 · **Quản lý** — Bẫy 3 — Tuyên bố không có bằng chứng (cờ đỏ): Ghi "coverage 90%", "chịu tải 1.000 người dùng" hay "AI chính xác 95%" mà không có báo cáo đo, phiên bản dataset hay lệnh tái lập.
+- 159 · **Quản lý** — PDF opens with working Heading bookmarks, crisp landscape diagrams, zero template leftovers, and 100% numeric parity with Tracking and Report 5.1–5.3 Excel.
+- 159 · **Quản lý** — File PDF mở lên có đủ bookmark Heading, sơ đồ trang ngang sắc nét, sạch dấu vết mẫu và số liệu khớp 100% với Tracking cùng 3 file Excel Report 5.1–5.3.')
+
+### du-an-mot-minh-5-vai/s11/b2-slide-demo-plan-b.mjs
+
+- 4 · **Môn** — * KHÔNG lặp hướng dẫn điền từng trang Template7 của SWP391 7.2–7.3 (tóm 1–2 câu + dẫn link);
+- 16 · **Môn** — In SWP391, Product & Live Demo carries 40% of the Final Presentation grade — and in SEP490, your live demo + measured results decide immediately whether the panel views your system as real engineering or slides-only hype.
+- 17 · **Môn** — Ở SWP391, Sản phẩm & Demo trực tiếp chiếm tới 40% điểm Final Presentation — còn ở SEP490, buổi demo thật kèm số đo quyết định ngay lập tức liệu hội đồng thấy bạn làm kỹ thuật thật hay chỉ "vẽ slide cho đẹp".
+- 29 · **Môn** — Note on avoiding duplication: if you need the page-by-page breakdown of FPT's 9-slide SWP391 Template7, read
+- 30 · **Môn** — Lưu ý không trùng lặp: nếu bạn cần hướng dẫn điền từng trang trong bộ 9 slide Template7 của SWP391, hãy mở
+- 30 · **Môn** — swp391-7-3-presentation-template-demo-qa', t('SWP391 7.3 — Filling Template7 & the 15-minute script
+- 30 · **Môn** — SWP391 7.3 — Điền Template7 & kịch bản 15 phút'))}${t(
+- 36 · **Quản lý** — Research in engineering communication by Michael Alley (Penn State University, The Craft of Scientific Presentations, 2nd ed., 2013) shows audiences retain far more when a slide replaces generic topic titles + walls of bullet points with the Assertion–Evidence structure: (1) a 1-sentence claim as the headline, (2) visual evidence (crisp diagram, real screenshot, measured chart, or schema) filling 70% of the body, and (3) a data-source footer (report section, commit/tag, dataset version, sample size n).
+- 37 · **Quản lý** — Nghiên cứu truyền thông kỹ thuật của Michael Alley (Đại học Penn State, The Craft of Scientific Presentations, tái bản lần 2, 2013) chỉ ra người nghe nhớ sâu hơn hẳn khi slide thay tiêu đề chung chung + rừng gạch đầu dòng bằng cấu trúc Assertion–Evidence (Khẳng định – Bằng chứng): (1) tiêu đề là một câu khẳng định trọn vẹn, (2) phần thân là bằng chứng trực quan (sơ đồ vẽ lại sắc nét, ảnh chụp thật, biểu đồ số đo, schema) chiếm 70% diện tích, và (3) chân slide ghi nguồn dữ liệu (mục báo cáo, tag/commit, phiên bản dataset, cỡ mẫu n).
+- 60 · **Quản lý** — Luật trình bày slide: chữ ≥ 18 pt, vẽ lại sơ đồ rõ cho máy chiếu (không cắt ảnh mờ từ Word), tên màn/bảng khớp 100% Report 3–7, không PII thật và xuất CẢ Presentation.pptx lẫn Presentation.pdf (nhúng font, mở thử trên máy khác).')}
+- 67 · **Môn** — SWP391 Core v1 Demo Script — 3 Mandatory Workflows (~5 min 45 sec, tag iter3)
+- 67 · **Môn** — Kịch bản Demo SWP391 lõi v1 — 3 luồng bắt buộc (~5 phút 45 giây, tag iter3)')}
+- 111 · **Quản lý** — -&gt; Switch tab -&gt; Core Lab Booking STILL works 100% cleanly! -&gt; Transition to Slide 10.`)}
+- 160 · **Quản lý** — Dưới mũ C1 + C2, dựng bộ slide LabFlow (12–13 trang cho bản 15 phút, giữ khung mẫu bộ môn nếu có) với tiêu đề Khẳng định – Bằng chứng, sơ đồ vẽ sắc nét, số liệu khớp 100% Report 7 kèm nguồn ở chân slide, và xuất cả Presentation.pptx lẫn Presentation.pdf.
+- 177 · **Môn** — swp391-7-3-presentation-template-demo-qa', t('SWP391 7.3 — Filling Template7 & the 15-minute script
+- 177 · **Môn** — SWP391 7.3 — Điền Template7 & kịch bản 15 phút'))} · ${cs('tieng-anh-ky-thuat-di-lam
+
+### du-an-mot-minh-5-vai/s11/b3-hoi-dong-5-vai.mjs
+
+- 16 · **Quản lý** — When you defend solo after wearing all 5 hats, every single question lands on your shoulders — jumping within 10 seconds from PM effort variance (C1) to Business Rule origin (C2), PostgreSQL exclusion constraints (C3), React state/auth guards (C4), and RAG permission-leakage testing (C5).
+- 25 · **Môn** — Note on avoiding duplication: for the foundational 4-step Q&A rubric with 8 court-booking examples and the 26 general SWP391 questions, review
+- 59 · **Quản lý** — Permission: role scope filtered in SQL BEFORE prompt (zero leakage).
+- 68 · **Cũ** — In both SWP391 LOC demos and defense Q&A, examiners love one ultimate proof-of-ownership test: "Change the max length of Purpose from 250 to 100 characters — or add a status filter — RIGHT NOW." Students who copied AI code panic and only change an HTML maxLength attribute, or break their app and leave it broken.
+- 69 · **Cũ** — Ở cả buổi chấm LOC SWP391 lẫn Q&A bảo vệ, hội đồng rất thích một phép thử quyền tác giả tối thượng: "Đổi độ dài tối đa trường Purpose từ 250 xuống 100 ký tự — hoặc thêm bộ lọc trạng thái — LÀM NGAY BÂY GIỜ." Bạn nào chép code AI sẽ cuống lên chỉ sửa mỗi thuộc tính HTML maxLength, hoặc sửa xong làm sập app không gỡ lại được.
+- 97 · **Quản lý** — Permission Leakage (Rò rỉ quyền RAG)', t('A security flaw where a RAG assistant retrieves restricted documents (e.g., staff SOPs) into a lower-privilege user's prompt; prevented strictly by filtering access scope BEFORE retrieval enters the LLM.
+- 106 · **Quản lý** — dm('dm5-11-4-rubric-tong-duyet', t('11.4 — Self-Grading Rubric & The 3-Round Dress Rehearsal (R1–R3)
+- 106 · **Quản lý** — 11.4 — Rubric tự chấm & buổi tổng duyệt'))}.
+
+### du-an-mot-minh-5-vai/s11/b4-rubric-tong-duyet.mjs
+
+- 2 · **Quản lý** — * 11.4 — Rubric tự chấm & buổi tổng duyệt (dm5-11-4-rubric-tong-duyet).
+- 5 · **Cũ** — * tập trung vào: phân biệt rạch ròi thang chấm SWP391 (20/40/20/20, cổng ≥ 5) với SEP490 (hỏi thầy thang thật, không mặc định gộp)
+- 6 · **Quản lý** — * bảng Rubric tự chấm 10 điểm có mốc phân tầng 5–6 / 7 / 8–9 điểm, quy trình Tổng duyệt 3 vòng R1–R3 có số liệu sửa lỗi (Defect)
+- 15 · **Quản lý** — ${t('11.4 — Self-Grading Rubric & The 3-Round Dress Rehearsal (R1–R3)
+- 15 · **Quản lý** — 11.4 — Rubric tự chấm & buổi tổng duyệt')}
+- 17 · **Quản lý** — Most students walk into their defense with only a vague feeling — "I think our app works pretty well" — and discover inside the grading room that their slides run 7 minutes over time, their screen names disagree with Report 7, or a single missing evidence tab drops their score from 8.5 to 6.5.
+- 19 · **Quản lý** — using a structured 10-Point Practice Self-Grading Rubric and run a structured 3-Round Dress Rehearsal (R1 → R2 → R3) backed by a D−1 / Day-D pre-flight checklist.
+- 20 · **Quản lý** — bằng Rubric tự chấm luyện tập 10 điểm và chạy đủ 3 vòng Tổng duyệt (R1 → R2 → R3) kèm bảng kiểm tiền bay D−1 và Ngày D.')}
+- 24 · **Quản lý** — Even veteran surgeons skipped tiny routine checks under stress — and adding a mandatory pre-flight checklist reduced major surgical complications from 11.0% to 7.0% and inpatient deaths from 1.5% to 0.8%.
+- 24 · **Quản lý** — Defense day puts your brain under the exact same adrenaline pressure: a written rubric and 3 staged rehearsals catch "stupid" 1-point leaks while you still have calm daylight to fix them.
+- 25 · **Quản lý** — Ngay cả bác sĩ mổ lão luyện vẫn bỏ sót thao tác cơ bản khi căng thẳng — và chỉ nhờ bảng kiểm bắt buộc, tỉ lệ biến chứng lớn giảm từ 11,0% xuống 7,0%, tử vong nội viện giảm từ 1,5% xuống 0,8%.
+- 25 · **Quản lý** — Ngày bảo vệ đặt não bạn dưới áp lực adrenaline y hệt vậy: một bảng rubric rõ ràng và 3 vòng tổng duyệt có chủ đích sẽ bắt sạch những lỗi mất 1–2 điểm oan uổng trước khi bước vào phòng chấm.')}
+- 30 · **Môn** — Below we define one unified 5–6 vs. 7 vs. 8–9 practice self-grading rubric (reused identically in Lab 11.6), separate SWP391 vs.
+- 30 · **Quản lý** — SEP490 grading rules cleanly, and lay out the solo 3-round rehearsal protocol (R1–R3).
+- 31 · **Môn** — Dưới đây ta dùng một Rubric tự chấm luyện tập thống nhất (dùng lại y hệt ở Lab 11.6) phân tầng 5–6 · 7 · 8–9 điểm, tách rạch ròi luật chấm SWP391 với SEP490 và triển khai quy trình tổng duyệt 3 vòng R1–R3 cho người làm một mình.')}
+- 33 · **Môn** — Know Your Exact Grading Structure First — SWP391 vs.
+- 33 · **Môn** — Nắm chắc thang điểm thật TRƯỚC khi tự chấm — phân biệt SWP391 với SEP490')}
+- 35 · **Môn** — ${t('SWP391 Final Presentation (40% of course grade, pass gate ≥ 5/10 independent of iteration OG): Two examiners (not your class lecturer) evaluate your iter3 release across four weights: Team Working 20% · Software Product / Implementation 40% · Requirement Analysis 20% · Software Design 20%.
+- 35 · **Môn** — Final Presentation SWP391 (40% điểm môn, cổng qua môn riêng ≥ 5/10 độc lập với điểm các iteration): Hai giảng viên khác (không phải GV lớp) chấm bản iter3 theo bốn trọng số: Làm việc nhóm 20% · Sản phẩm & Cài đặt 40% · Phân tích yêu cầu 20% · Thiết kế phần mềm 20%.
+- 36 · **Cũ** — ${t('SEP490 Capstone Defense: ⚠️ Do NOT blindly assume SWP391's 20/40/20/20 weights apply to SEP490!
+- 36 · **Môn** — Capstone committee composition, exact duration, language, and rubric weights vary by department and semester — ask your supervisor right at Week 19.
+- 36 · **Cũ** — Bảo vệ đồ án tốt nghiệp SEP490: ⚠️ KHÔNG mặc định áp trọng số 20/40/20/20 của SWP391 sang SEP490!
+- 36 · **Môn** — Thành phần hội đồng, thời lượng, ngôn ngữ và trọng số điểm SEP490 có thể đổi theo từng kỳ/bộ môn — phải hỏi GV hướng dẫn ngay từ Tuần 19.
+- 39 · **Quản lý** — ${t('Unified 10-Point Self-Grading Rubric (Author-Defined Practice Scale — NOT an Official School Scale)
+- 39 · **Quản lý** — Bảng Rubric tự chấm 10 điểm thống nhất (Thang tự đặt để luyện tập — KHÔNG phải thang chấm chính thức của trường)')}
+- 40 · **Quản lý** — ${t('This single 10-point rubric is used across both Lesson 11.4 and Lab 11.6.
+- 40 · **Môn** — Its weights are course practice weights (NOT an official university scale), mapped transparently to SWP391's Team 20% / Product 40% / Requirement 20% / Design 20% so you can self-diagnose without confusing it with your department's actual sheet:
+- 40 · **Quản lý** — Bảng Rubric 10 điểm duy nhất này dùng chung cho cả Bài 11.4 và Lab 11.6.
+- 40 · **Môn** — Đây là thang tự đặt của khoá để luyện tập, KHÔNG phải thang chấm chính thức của trường, có cột quy đổi minh bạch sang bốn nhóm Team 20% / Product 40% / Requirement 20% / Design 20% của SWP391:')}
+- 44 · **Quản lý** — Yêu cầu, Report 7 & RTM (2 đ)') + `${mu('C2', en)}`, t('Requirement(20%)
+- 44 · **Quản lý** — Requirement(20%)
+- 44 · **Quản lý** — 100% parity across SRS ↔ UI ↔ Slide ↔ Report 7 (0/6 dossier traps); bidirectional RTM has 0 gaps; every BR traces to Q&A item + automated test.
+- 44 · **Quản lý** — Khớp 100% SRS ↔ UI ↔ Slide ↔ Report 7 (0/6 bẫy hồ sơ); RTM hai chiều 0 lỗ hổng; mọi BR truy ra mục Q&A + test tự động.'), '___ / 2
+- 45 · **Quản lý** — Kiến trúc & Thiết kế (2 đ)') + `${mu('C3', en)}`, t('Design(20%)
+- 45 · **Quản lý** — Design(20%)
+- 46 · **Quản lý** — Sản phẩm sống, Demo, Plan B & Làm chủ code (2,5 đ)') + `${mu('C4', en)}`, t('Product(25% of 40%)
+- 46 · **Quản lý** — Product(25% trong 40%)
+- 47 · **Quản lý** — Kiểm thử, Số đo & Nghiên cứu (1,5 đ)') + `${mu('C5', en)}`, t('Product(15% of 40%)
+- 47 · **Quản lý** — Product(15% trong 40%)
+- 48 · **Quản lý** — Quy trình, Tổng duyệt R1–R3, Q&A & Trung thực (2 đ)') + `${mu('C1', en)}`, t('Team Working(20%)
+- 48 · **Quản lý** — Team Working(20%)
+- 67 · **Quản lý** — Exit: Demo starts &lt;= 5:15; total &lt;= 14:30; 100% answers &lt;= 40s with &lt;= 10s cockpit proof.
+- 75 · **Quản lý** — Exit: D-1 Pre-Flight Checklist 100% GREEN -&gt; SLEEP 8 HOURS!
+- 80 · **Môn** — Week 9 (after feature freeze; verify Template7 slides & 3 core flows against iter3 candidate)
+- 80 · **Môn** — Tuần 9 (sau feature freeze; đối chiếu slide Template7 & 3 luồng lõi trên bản chuẩn bị iter3)
+- 81 · **Quản lý** — Week 10 (timed 15′ run + ask another group/friend to grill Q&A)
+- 81 · **Quản lý** — Tuần 10 (chạy bấm giờ 15′ + nhờ nhóm khác/bạn hỏi vặn)
+- 82 · **Môn** — True D−1 (day before SWP-Final ~19/12, on exact demo laptop + hotspot)
+- 82 · **Môn** — Đúng D−1 (trước ngày bảo vệ SWP-Final ~19/12, trên đúng laptop + hotspot thật)
+- 110 · **Quản lý** — ${t('Unverifiable claims: "90% coverage", "AI 95% accurate", "CI/CD pipeline" with no openable report, sample size n, or commit hash.
+- 110 · **Quản lý** — Tuyên bố không có bằng chứng: "coverage 90%", "AI chính xác 95%", "có CI/CD" mà không mở được báo cáo, cỡ mẫu n hay commit.')}
+- 130 · **Quản lý** — t('Under hat C5, score your current LabFlow defense package honestly on the 5-Pillar 10-Point Self-Grading Rubric AND check all 8 Red Flags inside a CT Work doc 11-Defense-Rubric-Rehearsal.
+- 130 · **Quản lý** — For the lecturer's real rubric, also enter your honest estimate in School › Grades › "Self grade" — it is shown next to the lecturer's grade and never overrides it, so the gap tells you what to fix.
+- 130 · **Quản lý** — Dưới mũ C5, chấm thẳng tay gói bảo vệ LabFlow hiện tại theo Rubric tự chấm 5 trụ cột (10 điểm) VÀ rà đủ 8 Cờ đỏ trong một trang CT Work 11-Defense-Rubric-Rehearsal.
+- 130 · **Quản lý** — Với rubric thật của giảng viên, nhập thêm điểm tự đánh giá trung thực ở School › Grades › "Self grade" — điểm này hiện cạnh điểm của giảng viên và không bao giờ ghi đè, nên khoảng chênh cho bạn biết cần sửa gì.
+- 130 · **Quản lý** — Every criterion below 80% of its max score has a concrete CT Work Defect card assigned with a fix deadline before R3.
+- 130 · **Quản lý** — Mọi tiêu chí dưới 80% điểm tối đa đều có thẻ Defect cụ thể trên CT Work kèm hạn sửa xong trước R3.')
+- 131 · **Quản lý** — R2 video proves Demo starts ≤ 5:15, total ≤ 14:30, all Q&A ≤ 40s with opened evidence, and R3 passes 100% of D−1 checks on personal hotspot.
+- 131 · **Quản lý** — Video R2 chứng minh Demo bắt đầu ≤ 5:15, tổng ≤ 14:30, mọi câu Q&A ≤ 40 giây có mở bằng chứng, và R3 qua 100% bảng kiểm D−1 trên hotspot riêng.')
+- 135 · **Quản lý** — Self-Grading Rubric', t('Structured criterion-by-criterion scoring matrix allowing you to diagnose 6-point vs. 8–9-point gaps objectively before real examiners score you.
+- 135 · **Quản lý** — Bảng chấm điểm có cấu trúc theo từng tiêu chí giúp tự chẩn đoán khoảng cách giữa mức 6 điểm và 8–9 điểm trước khi hội đồng thật chấm.')
+- 142 · **Cũ** — Distinguish SWP391's 20/40/20/20 rubric (pass ≥ 5/10) from SEP490's semester-specific capstone rubric (always verify weights/duration with your supervisor by Week 19).
+- 142 · **Cũ** — Phân biệt rạch ròi thang 20/40/20/20 của SWP391 (qua môn ≥ 5/10) với thang chấm SEP490 theo học kỳ (luôn hỏi GV từ Tuần 19).')
+- 143 · **Quản lý** — Grade yourself honestly on the 5-pillar 10-point rubric to pinpoint exact gaps separating 6–7 points from 8–9+ distinction.
+- 143 · **Quản lý** — Tự chấm khắt khe trên Rubric 5 trụ cột (10 điểm) để nhìn rõ khoảng cách giữa mức 6–7 và mức 8–9+ điểm.')
+- 152 · **Quản lý** — title: '11.4 — Self-Grading Rubric & The 3-Round Dress Rehearsal (R1–R3)
+- 152 · **Quản lý** — 11.4 — Rubric tự chấm & buổi tổng duyệt
+- 153 · **Quản lý** — slug: 'dm5-11-4-rubric-tong-duyet
+- 156 · **Môn** — description: 'Phân biệt thang chấm SWP391 với SEP490, bảng Rubric tự chấm 5 trụ cột (10 điểm) tách rõ mốc 6 · 7 · 8–9 điểm, quy trình Tổng duyệt 3 vòng R1–R3 có ghi hình, Bảng kiểm Tiền bay D−1/Ngày D (bài học WHO Checklist — Haynes et al., NEJM 2009) và 8 cờ đỏ chết người trước hội đồng.
+
+### du-an-mot-minh-5-vai/s11/b5-trung-thuc-5-vai-ai.mjs
+
+- 4 · **Môn** — * KHÔNG lặp bảng 10 cột Template5 của SWP391 7.1 / 8.2 (tóm 1–2 câu + dẫn link);
+- 5 · **Quản lý** — * tập trung vào: nghệ thuật trình bày minh bạch "1 người đóng 5 vai" không giả teamwork, chứng minh code 100% tự viết bằng bằng chứng kỹ thuật
+- 26 · **Môn** — Note on avoiding duplication: for the 10-column structure of FPT's Template5 — AI Usage Report and the 9-prompt review workflow, review
+- 27 · **Môn** — Lưu ý không trùng lặp: để xem cấu trúc 10 cột của file Template5 — AI Usage Report và cách duyệt đầu ra AI trong SWP391, hãy xem lại
+- 27 · **Môn** — swp391-7-1-teamwork-ethics', t('SWP391 7.1 — Integrity & Template5
+- 27 · **Môn** — SWP391 7.1 — Liêm chính & Template5'))}${t(' and
+- 36 · **Quản lý** — PILLAR 1: SOLO 5-ROLE TRANSPARENCY PILLAR 2: 100% HAND-CODED + AI MENTOR
+- 38 · **Quản lý** — - Cover & R2/R7: Real name & ID ONLY - Code: 100% hand-written by YOU
+- 41 · **Môn** — hat-switching drill (explicitly noted!) - Proof: AI Usage Log (Template5) with
+- 71 · **Môn** — recorded in the AI Usage Log (Appendix D / Template5)."
+- 87 · **Môn** — Point: Zero unverified AI code — AI acted strictly as mentor, adversarial reviewer, and English editor.Evidence: Open Appendix D / Template5 AI Usage Log and point to TWO concrete rows: (1) one helpful review comment AI caught (e.g., missing boundary case), and (2) one AI suggestion you REJECTED because it violated your BR or security constraint!
+- 87 · **Môn** — Khẳng định: Không có dòng code chưa kiểm chứng nào từ AI — AI chỉ làm mentor giải thích, phản biện review và soát tiếng Anh.Bằng chứng: Mở Phụ lục D / Template5 AI Usage Log chỉ thẳng HAI dòng cụ thể: (1) một lỗi biên AI giúp phát hiện khi review, và (2) một gợi ý của AI mà bạn đã TỪ CHỐI vì phá luật BR hoặc làm yếu bảo mật!'), `${mu('C5', en)}`
+- 93 · **Quản lý** — Ngay cả sinh viên làm thật 100% vẫn có thể bị nghi ngờ nếu để lại dấu vết cẩu thả.
+- 106 · **Môn** — If you build a solo 5-role e-commerce capstone, declare the 5 hats identically in Report 7 §II.4, keep 1 real Git author, and log in Template5 a concrete rejected AI suggestion (e.g., "AI suggested checking stock in Java if (stock &gt; 0) before saving — rejected because it causes overselling under concurrency; replaced with atomic SQL UPDATE ...
+- 106 · **Môn** — Nếu làm solo 5 vai đề tài sàn TMĐT, bạn công bố y hệt ở Report 7 §II.4, giữ 1 tác giả Git thật và ghi trong Template5 một gợi ý AI đã từ chối cụ thể (vd: "AI gợi ý kiểm tồn kho bằng if (stock &gt; 0) ở Java trước khi lưu — từ chối vì gây bán âm khi đồng thời; thay bằng câu SQL nguyên tử UPDATE ...
+- 107 · **Môn** — Transparency applies just as strictly: every member commits ONLY their own screens under their own Git account, NEVER codes secretly for a struggling teammate, and records their own rows in Template5 — so every teammate can survive an individual 3-minute live code edit during defense.
+- 107 · **Môn** — Tính trung thực áp dụng nghiêm không kém: từng người chỉ commit màn hình của MÌNH bằng tài khoản Git của MÌNH, tuyệt đối không code chui hộ bạn yếu, và tự ghi dòng dùng AI của mình vào Template5 — để ai cũng qua được bài sửa code sống 3 phút khi hội đồng gọi tên.')
+- 108 · **Quản lý** — Enterprise clients (especially Japanese, U.S., and European banks) enforce strict AI Usage Policies & IP Compliance: developers must ONLY use company-approved enterprise AI tools (never pasting client code into public chats), disclose AI-assisted contributions per policy, and accept 100% personal accountability in PR reviews for every line merged.
+- 108 · **Quản lý** — Khách hàng doanh nghiệp (đặc biệt ngân hàng Nhật, Mỹ, Âu) áp Chính sách dùng AI & Tuân thủ Bản quyền (IP Compliance) cực gắt: dev CHỈ được dùng công cụ AI nội bộ công ty cấp (cấm dán code khách lên chat công cộng), khai báo đúng quy định và chịu trách nhiệm cá nhân 100% trên PR cho mọi dòng code merge vào hệ thống.')
+- 112 · **Môn** — t('Under hat C1, add your honest Solo 5-Role Operating Note (Section II.4 Responsibility Assignments, plus noting the non-SoD limit in Section I.6.2 Limitations) and Use of AI Tools Statement (Acknowledgement or Appendix D — confirm placement with supervisor) into Report 7, matching your Template5 AI Usage Log 100%.
+- 112 · **Môn** — Dưới mũ C1, đưa đoạn Ghi chú vận hành 1 người 5 vai (Mục II.4 Responsibility Assignments, kèm ghi rõ giới hạn không thay Separation of Duties thật ở Mục I.6.2 Limitations) và Công bố Use of AI Tools (Acknowledgement hoặc Phụ lục D — hỏi thầy vị trí đặt) vào Report 7, khớp 100% với sổ Template5 AI Usage Log.
+- 113 · **Môn** — t('Under hat C5, verify your Template5 / AI Usage Log includes at least 2 specific "Validation / Rejected AI Output" examples you can open in under 10 seconds (in CT Work School › AI usage, filter the Decision column for Rejected / Partly — every CuongMini review already created its row, and the export writes the decision at the start of "Student's Validation / Modification"), AND prepare your GitHub Compare bookmark (v1.0-swp391-reference..v2.0-sep490-reference if extending v1 → v2).
+- 113 · **Môn** — Dưới mũ C5, kiểm sổ Template5 / AI Usage Log có ít nhất 2 ví dụ cụ thể về "Kiểm chứng / Từ chối gợi ý AI" mở được trong dưới 10 giây (trên CT Work School › AI usage, lọc cột Decision lấy Rejected / Partly — mỗi lượt CuongMini review đã tự tạo dòng, và file xuất ghi quyết định ở đầu cột "Student's Validation / Modification"), VÀ tạo sẵn bookmark GitHub Compare (v1.0-swp391-reference..v2.0-sep490-reference nếu mở rộng v1 → v2).
+- 118 · **Môn** — AI Usage Log (Template5)', t('Structured weekly record documenting what AI tool was consulted, what output it gave, and — most critically — what you verified, modified, or rejected.
+- 125 · **Môn** — Always show concrete "Rejected/Modified" rows in Template5.
+- 125 · **Môn** — Luôn có sẵn dòng "Từ chối/Sửa" cụ thể trong Template5.')
+- 129 · **Môn** — swp391-7-1-teamwork-ethics', t('SWP391 7.1 — Integrity & Template5
+- 129 · **Môn** — SWP391 7.1 — Liêm chính & Template5'))} · ${ac('software-development-project
+
+### du-an-mot-minh-5-vai/s11/b6-lab.mjs
+
+- 7 · **Quản lý** — * Nhiệm vụ 4 (C5 + C1 sau khoảng nghỉ): Chạy tổng duyệt R2 (bấm giờ + ghi hình) + R3 (hotspot riêng + chuyển Plan B 30 giây) + Tự chấm Rubric 10 điểm & Ký cổng Sẵn sàng Bảo vệ.
+- 16 · **Quản lý** — This 165–190 minute (~3-hour) two-session capstone lab executes your complete Defense Dress Rehearsal on CT Work (LF #2) and your LabFlow repository, ending with the unified 10-point Defense Readiness Rubric and zero red flags.
+- 17 · **Quản lý** — Bài lab thực hành 165–190 phút (~3 giờ) chia hai phiên này chạy trọn buổi Tổng duyệt Bảo vệ trên CT Work (LF #2) và repo LabFlow của bạn, khép lại bằng Bảng Rubric Sẵn sàng Bảo vệ 10 điểm thống nhất và 0 cờ đỏ.')}
+- 28 · **Quản lý** — ${t('Practicing early (before Week 10/20)?
+- 28 · **Quản lý** — Run this entire dress rehearsal on your current Iteration 1/2 build (e.g., 5-minute mini-deck + 3-minute live demo + 5 questions) — building defense reflexes early eliminates last-week panic completely!
+- 28 · **Quản lý** — Đang học sớm trước Tuần 10/20?
+- 28 · **Quản lý** — Chạy trọn bài tổng duyệt này ngay trên bản Iteration 1/2 hiện có (vd slide mini 5 phút + demo 3 phút + 5 câu hỏi) — rèn phản xạ bảo vệ sớm sẽ triệt tiêu hoàn toàn cơn hoảng loạn tuần cuối!')}.
+- 52 · **Quản lý** — | -&gt; Log Defects in CT Work & Score 10-Pt Rubric|
+- 61 · **Quản lý** — : kiểm bookmark Mục lục trên file PDF xuất ra, đối soát số liệu khớp 100% với Report 5.1–5.3 & Tracking, kiểm trích dẫn IEEE và kiểm đã có đủ đoạn Ghi chú 1 người 5 vai + Công bố Use of AI Tools (Bài 11.5) sạch dấu vết bài mẫu.')}
+- 73 · **Môn** — Run a 60-second jump test: time opening 3 random items (e.g., BR-07 Q&A item, IT-RES-03 RTM row, Template5 rejected-AI row) — each MUST appear in ≤ 10 seconds.
+- 73 · **Môn** — Bấm giờ 60 giây thử mở nhanh 3 bằng chứng bất kỳ (vd mục Q&A BR-07, dòng RTM IT-RES-03, dòng từ chối gợi ý AI ở Template5) — mỗi thứ PHẢI hiện lên trong ≤ 10 giây.')}
+- 78 · **Quản lý** — ${t('Task 4 — Recorded R2 Timed Run, R3 Hotspot/Plan-B Drill & 10-Point Self-Grading (45–50 min · Session B)
+- 78 · **Quản lý** — Nhiệm vụ 4 — Chạy R2 bấm giờ ghi hình, R3 Hotspot/Plan B & Tự chấm Rubric 10 điểm (45–50 phút · Phiên B)
+- 80 · **Quản lý** — Vòng R2 (Bấm giờ + Ghi hình — ~22 phút): Bật Không làm phiền + ghi màn hình/giọng, mở Reports › Present (đặt slot 15 phút và các mốc phút ở thẻ "Defence timing"; bấm phím T để chạy đồng hồ).
+- 82 · **Quản lý** — ${t('Final Sign-Off (~10–15 min): Switch to Purple (C1) → update 11-Defense-Readiness-Pack in CT Work docs with: (a) your completed D−1 Pre-Flight Checklist, (b) the 8-Red-Flag Audit (must be 0/8 triggered), and (c) your filled Unified 10-Point Self-Grading Rubric below.
+- 82 · **Quản lý** — Chốt hồ sơ sẵn sàng (~10–15 phút): Chuyển sang profile Tím (C1) → cập nhật trang 11-Defense-Readiness-Pack trong CT Work docs gồm: (a) Bảng kiểm D−1 đã tích, (b) kết quả soát 8 Cờ đỏ (bắt buộc 0/8), và (c) Bảng tự chấm Rubric 10 điểm thống nhất bên dưới.')}
+- 92 · **Quản lý** — - Red Flags: 0 / 8 triggered | D-1 Checklist: 100% GREEN`)}`)}
+- 94 · **Quản lý** — ${t('Unified Self-Grading Rubric (10 points — Author-Defined Practice Scale, NOT Official School Scale)
+- 94 · **Quản lý** — Thang Rubric tự chấm thống nhất (10 điểm — Thang tự đặt để luyện tập, KHÔNG phải thang trường)')}
+- 95 · **Môn** — ${t('Matches Lesson 11.4 pillar-for-pillar and maps transparently to SWP391's Team 20% / Product 40% / Requirement 20% / Design 20%:
+- 95 · **Môn** — Dùng đúng 5 trụ cột và điểm tối đa của Bài 11.4, quy đổi rõ sang bốn nhóm Team 20% / Product 40% / Requirement 20% / Design 20% của SWP391:')}
+- 99 · **Quản lý** — Requirement (20%)
+- 99 · **Quản lý** — Requirement (20%)'), '2', t('14-col RTM + BR_Map + Tests sheets show 0 Coded/Tested without SDS, 0 Tested without ST, 0 uncovered BRs, 0 orphan tests; Report 7 PDF has working bookmarks, numeric parity with Excel, IEEE citations, Solo/AI disclosure, and 0 sample leftovers.
+- 100 · **Quản lý** — Design (20%)
+- 100 · **Quản lý** — Design (20%)'), '2', t('≥ 5 key technical slides use Assertion–Evidence claim headlines + source footers (≥ 18 pt); architecture/ERD slides match Flyway migrations; ADR trade-offs & DB concurrency constraints are defended cleanly in 5-hat Q&A.
+- 101 · **Quản lý** — Product (25% of 40%)
+- 101 · **Quản lý** — Product (25% trong 40%)'), '2.5', t('Demo script runs from clean tag + 1-command DB reset with ≥ 2 live failure paths; offline timestamped Plan-B video verified on BOTH SSD & USB (≤ 30s switch in R3 with explicit pre-recorded announcement); 3-min live edit passes cleanly on demo-live-edit and restores.
+- 102 · **Quản lý** — Product (15% of 40%)
+- 102 · **Quản lý** — Product (15% trong 40%)'), '1.5', t('4 test levels + JaCoCo / concurrency / eval reports openable in ≤ 10s; every metric on slides cites sample size/dataset/tag; baseline comparisons and honest Limitations are stated clearly.
+- 103 · **Quản lý** — Team Working (20%)
+- 103 · **Quản lý** — Team Working (20%)'), '2', t('R2 recording hits Demo ≤ 5:15 and total ≤ 14:30; R3 passes on personal hotspot; 6-tab cockpit opens any proof in ≤ 10s + 10/10 randomized 5-hat PREP Q&A (including ≥ 2 integrity/AI Qs) ≤ 40s; 0/8 red flags; D−1 Checklist & self-score logged in CT Work.
+- 104 · **Quản lý** — 100% (20/20/40/20)
+- 104 · **Quản lý** — 100% (20/20/40/20)'), '10', t('Pass: ≥ 8/10 AND 0/8 red flags triggered AND live edit verified cleanly.
+- 121 · **Quản lý** — Defense Readiness Pack', t('Consolidated pre-defense folder/page holding your final RTM metrics, Report 7 audit sign-off, R2/R3 timing logs, D−1 checklist, and self-grading score.
+- 129 · **Quản lý** — Aim for ≥ 8/10 on the Defense Readiness Rubric with 0/8 red flags before taking Chapter 11 Quiz and moving to Chapter 12 (After the Project & Scaling Up).
+- 129 · **Quản lý** — Đạt ≥ 8/10 trên Rubric Sẵn sàng Bảo vệ với 0/8 cờ đỏ trước khi làm Kiểm tra Chương 11 và bước sang Chương 12 (Sau đồ án & Lên quy mô doanh nghiệp).')
+- 140 · **Quản lý** — description: 'Bài lab tổng duyệt bảo vệ trọn gói Chương 11 trên CT Work LF #2 và repo LabFlow (2 phiên có khoảng nghỉ): chốt RTM cuối & kiểm toán 6 bẫy Report 7, slide Khẳng định–Bằng chứng & video Plan B offline, Buồng lái 6 tab + 10 câu Q&A 5 mũ + sửa code sống 3 phút, chạy R2 ghi hình + R3 hotspot thật và tự chấm Rubric 10 điểm.
+
+### du-an-mot-minh-5-vai/s11-ho-so-bao-ve.mjs
+
+- 9 · **Quản lý** — import B4 from './s11/b4-rubric-tong-duyet.mjs';
+- 81 · **Cũ** — How should you treat SWP391's 20/40/20/20 Final Presentation weights when preparing for a SEP490 Capstone defense?
+- 81 · **Cũ** — Bạn nên đối xử thế nào với bộ trọng số 20/40/20/20 của Final Presentation SWP391 khi chuẩn bị bảo vệ đồ án tốt nghiệp SEP490?
+- 83 · **Môn** — Dùng lại trọng số SWP391 vì cả hai môn đều chấm thuyết trình cuối
+- 84 · **Quản lý** — Confirm the SEP490 rubric with the supervisor
+- 84 · **Quản lý** — Xác nhận rubric SEP490 với người hướng dẫn
+- 85 · **Quản lý** — Ignore the grading rubric until the defense
+- 85 · **Quản lý** — Bỏ qua rubric đến lúc bảo vệ
+- 86 · **Cũ** — Apply the SWP391 LOC formula to SEP490
+- 86 · **Cũ** — Áp công thức LOC của SWP391 cho SEP490
+- 95 · **Quản lý** — Claiming 95% accuracy without explaining the dataset, baseline or evaluation method
+- 95 · **Quản lý** — Tuyên bố độ chính xác 95% mà thiếu mô tả dữ liệu, mốc so sánh và cách đánh giá
+- 111 · **Môn** — Declare AI mentor/review use transparently (Use of AI Tools + Template5 with real Verified/Rejected rows) and verify 100% of every citation, metric, and code line you submit.
+- 111 · **Môn** — Công khai minh bạch việc dùng AI làm mentor/phản biện (đoạn Use of AI Tools + Template5 kèm dòng đã Kiểm chứng/Từ chối thật) và xác minh 100% mọi trích dẫn, số đo, dòng code nộp lên.
+- 127 · **Môn** — description: 'Hoàn tất bộ hồ sơ cuối nhất quán và làm chủ buổi bảo vệ mốc 8–9 điểm khi một mình đóng 5 vai: ghép Report 7 (Final Project Report) từ bản cuối Report 1–6 không vỡ định dạng + Ma trận truy vết hai chiều RTM 14 cột (ISO/IEC/IEEE 29148), dựng slide Khẳng định–Bằng chứng (Michael Alley 2013) + kịch bản demo SWP391 & SEP490 có đường lỗi sống + Kế hoạch B 30 giây, ma trận hỏi đáp PREP 40 giây qua cả 5 mũ C1–C5 + Buồng lái 6 tab + sửa code sống 3 phút, Rubric tự chấm thống nhất & Tổng duyệt 3 vòng R1–R3, nghệ thuật nói thật về "1 người 5 vai" & AI mentor, Lab tổng duyệt trọn gói trên CT Work LF #2 và Kiểm tra 10 câu.
+
+### du-an-mot-minh-5-vai/s12/b1-sang-doi-that.mjs
+
+- 39 · **Quản lý** — | KEEP 100% (The Process Skeleton) | | MUST CHANGE ON DAY 1 (Human Mechanics) |
+- 42 · **Cũ** — | * Definition of Done & Quality &gt;= L2 | | * Solo daily log -&gt; 10-min team standup |
+- 44 · **Quản lý** — | * 100% honest attribution & AI log | | * Solo code ownership -&gt; Fresh repo split |
+- 61 · **Môn** — Every member owns ~20% of the screens end-to-end (DB → API → UI → Tests → SRS/SDS sections for their screens), PLUS one project-wide stewardship hat (e.g., M1 = PM/Maintainer, M2 = BA/SRS Lead, M3 = QA/Test Lead, M4 = Tracking/DevOps Lead, M5 = Docs/Release Lead).
+- 61 · **Môn** — Crucially, appoint at least two code reviewers (M1 + M2 or M3) — as illustrated by the simulation results in
+- 61 · **Môn** — Mỗi bạn ôm ~20% số màn hình từ đầu tới cuối (DB → API → UI → Test → mục SRS/SDS của màn đó), CỘNG THÊM một mũ phụ trách chung toàn dự án (vd M1 = PM/Maintainer, M2 = BA/Chủ trì SRS, M3 = Chủ trì QA/Test, M4 = Tracking/DevOps, M5 = Hồ sơ/Release).
+- 61 · **Môn** — Quan trọng nhất: chỉ định ít nhất hai người review code (M1 + M2 hoặc M3) — như kết quả mô phỏng trong bài thực hành ở
+- 77 · **Quản lý** — M1 ' + mu('C1', en), t('Login, common layout, reservation wizard & exclusion constraint, notifications, audit writer, no-show job (+ v2 extension: Eval & Observability)
+- 77 · **Quản lý** — PM, Maintainer repo (merge/tag/CI), SDS §1 Kiến trúc, Cổng tuần'), 'M2
+- 78 · **Quản lý** — M2 ' + mu('C2', en), t('Buildings/Labs, operating calendar, availability search, approval queue, email outbox, utilization dashboard & reports (+ v2 extension: Knowledge Base & RAG)
+- 78 · **Quản lý** — Chủ trì BA, SRS §1 & RTM tổng, DB script + seed, Q&A với GV'), 'M1
+- 79 · **Môn** — M3 ' + mu('C3', en), t('Register/Forgot password, cancel/reschedule, waitlist & promotion job, QR check-in & today's sessions (+ v2 extension: IoT MQTT Telemetry & Usage Sessions)
+- 79 · **Môn** — QA / System Test Lead (Template3) & UAT, Defect Triage
+- 79 · **Môn** — Chủ trì QA / System Test (Template3) & UAT, Phân loại lỗi'), 'M4
+- 81 · **Môn** — AI Usage Log (Template5), Report 6 User Guide, Final Release Document
+- 81 · **Môn** — Sổ AI (Template5), Report 6 HDSD, Final Release Document'), 'M3
+- 89 · **Quản lý** — Mời đủ thành viên vào CT Work & GitHub bằng tài khoản cá nhân thật (cấm chung mật khẩu)'), 'M1', t('Member list screenshot + branch protection ON
+- 90 · **Quản lý** — Ký Thoả thuận làm việc (giờ standup, luật bí 24h, SLA review ≤ 24h, thang xử lý mâu thuẫn)'), 'M1–M5', t('Pinned CT Work doc with 5 ✅ reactions
+- 91 · **Quản lý** — Chốt Bảng Sở hữu Kép (mỗi người ≥ 1 miền dọc + 1 mũ chung + 1 cặp review)'), 'M1 + M2', t('Table saved in Report 2 PMP & CT Work team
+- 93 · **Quản lý** — Xác nhận quy định tách repo & khai báo kế thừa với GV qua mục Q&A (nếu phát triển từ v1)'), 'M1 + M2', t('Closed CT Work Q&A item with lecturer reply
+- 104 · **Cũ** — ${t('Trap 1 — Splitting horizontally ("you do all Backend, you do all Frontend, you do Docs"): Fails SWP391 vertical-slice LOC fairness and leaves FE blocked waiting for BE.
+- 104 · **Cũ** — Bẫy 1 — Chia ngang theo tầng ("ông làm hết Backend, ông làm hết Frontend, ông viết tài liệu"): Vỡ luật công bằng LOC theo màn hình của SWP391 và khiến FE ngồi chờ BE.
+- 110 · **Quản lý** — Split a 5-person marketplace team into 5 vertical slices: M1 Auth & Shop Onboarding, M2 Catalog/Search & Cart, M3 Atomic Checkout & Payment Webhook, M4 Seller Fulfillment & Shipping, M5 Reviews, Disputes & Admin Moderation — each with a shared hat and peer buddy.
+- 110 · **Quản lý** — Chia nhóm 5 người làm sàn TMĐT thành 5 miền dọc: M1 Xác thực & Mở shop, M2 Danh mục/Tìm kiếm & Giỏ hàng, M3 Thanh toán nguyên tử & Webhook, M4 Xử lý đơn người bán & Giao vận, M5 Đánh giá, Khiếu nại & Kiểm duyệt Admin — mỗi người kèm 1 mũ chung và 1 cặp review.')
+- 122 · **Quản lý** — t('"What would you do if a teammate in your Capstone team falls silent for four days right before Iteration 2?"
+- 122 · **Quản lý** — "Nếu một thành viên trong nhóm đồ án im lặng suốt bốn ngày sát hạn Iteration 2, em xử lý thế nào?"
+
+### du-an-mot-minh-5-vai/s12/b2-bang-chung-nang-luc.mjs
+
+- 41 · **Quản lý** — Former Google SVP of People Operations Laszlo Bock popularized the XYZ Formula in Work Rules! (2015): "Accomplished [X] as measured by [Y], by doing [Z]." When you built a project solo wearing 5 hats, be 100% honest about being solo (never pretend 5 accounts were 5 classmates — one follow-up question exposes it instantly).
+- 42 · **Quản lý** — Cựu Phó Chủ tịch Nhân sự Google Laszlo Bock phổ biến Công thức XYZ trong cuốn Work Rules! (2015): "Đạt kết quả [X], đo bằng [Y], bằng cách làm [Z]." Khi bạn làm dự án một mình đóng 5 vai, hãy trung thực 100% rằng bạn làm solo (tuyệt đối không giả vờ 5 tài khoản là 5 bạn cùng lớp — chỉ một câu hỏi vặn là lộ ngay).
+- 49 · **Quản lý** — QA / Kiểm thử phần mềm'), mu('C5', en) + ' ' + mu('C2', en), t('Achieved 100% forward & backward requirement traceability [X] across 3 System Test rounds with 0 P0/P1 defects at release [Y], by authoring Unit/Integration/System Test suites (FPT Report 5.1–5.3 format), boundary/security tests, and a bidirectional RTM [Z].
+- 49 · **Quản lý** — Achieved 100% forward & backward requirement traceability [X] across 3 System Test rounds with 0 P0/P1 defects at release [Y], by authoring Unit/Integration/System Test suites (FPT Report 5.1–5.3 format), boundary/security tests, and a bidirectional RTM [Z].Nghĩa tiếng Việt: Đạt 100% truy vết yêu cầu xuôi & ngược [X] qua 3 vòng System Test với 0 lỗi P0/P1 lúc phát hành [Y], bằng cách viết bộ Unit/Integration/System Test (chuẩn FPT Report 5.1–5.3), test biên/bảo mật và bảng RTM hai chiều [Z].')
+- 59 · **Quản lý** — Giới thiệu 3 dòng + Nhãn bối cảnh trung thực: Giải quyết bài toán gì, huy hiệu tech stack, huy hiệu CI GitHub Actions xanh, và 1 dòng rõ ràng: "Dự án tự code tay 100% mô phỏng quy trình 5 vai kỹ thuật (PM, BA, BE, FE, QA)."')}
+- 74 · **Môn** — T: Bảo vệ mốc nộp.
+- 78 · **Quản lý** — R: ___ (your real final-round leakage count).
+- 128 · **Quản lý** — Be 100% honest about your solo 5-role setup; frame it as disciplined full-lifecycle mastery backed by real CI logs, ADRs, and RTM.
+- 128 · **Quản lý** — Trung thực 100% về việc làm 1 mình 5 vai; định vị đó là kỷ luật làm chủ trọn vòng đời có log CI, ADR và RTM kiểm chứng.')
+
+### du-an-mot-minh-5-vai/s12/b3-doi-de-tai-tmdt.mjs
+
+- 6 · **Quản lý** — * bảng đối chiếu 1-1 với LabFlow AI chứng minh quy trình dùng lại 100%).
+- 31 · **Quản lý** — Balanced complexity (S/M/C) per member; Milestone M1/M2/M3 gates clear
+- 31 · **Quản lý** — Độ phức tạp S/M/C cân giữa các vai; rõ mốc M1/M2/M3')
+- 54 · **Quản lý** — BR-01 (Tồn kho nguyên tử): Trừ kho CHỈ thành công nguyên tử khi stock_qty &gt;= requested_qty; nếu thiếu trả 409.BR-02 (Giá chuẩn ở server): Tổng đơn tính 100% từ giá SKU trên server, KHÔNG tin JSON từ client.')
+- 114 · **Cũ** — Below are the 5 spotlight core screens (out of ~35–40 full marketplace screens) balanced across iterations, followed by the complete 3-Iteration 10-Week Roadmap benchmarked against SWP391 MaxLOC thresholds (confirm with your lecturer whether your class uses 180/240/660 or 240/240/720 per member):
+- 115 · **Cũ** — Dưới đây là 5 màn hình lõi tiêu biểu (trong tổng số ~35–40 màn của sàn đầy đủ) được cân lại tải theo vòng, kèm Bảng lộ trình 3 Iteration 10 tuần đối chiếu ngưỡng MaxLOC của SWP391 (kiểm lại với GV xem lớp dùng mốc 180/240/660 hay 240/240/720 mỗi người):')}
+- 117 · **Cũ** — Complexity (LOC)
+- 117 · **Cũ** — Độ phức tạp (LOC)
+- 117 · **Cũ** — Must-Have Unhappy Paths (Quality ≥ L2 = has unhappy paths; count confirmed with lecturer)
+- 117 · **Cũ** — Nhánh lỗi bắt buộc (Quality ≥ L2 = có nhánh lỗi; số nhánh chốt cùng GV)')
+- 119 · **Quản lý** — S01 Danh mục & Tìm/Lọc sản phẩm'), 'M (120)', mu('C4', en), 'Iter 1', t('Empty result state, invalid price range (min &gt; max), SQL-safe sort allowlist, server paging
+- 120 · **Quản lý** — S04 Kho & Xử lý đơn cho Người bán'), 'M (120) + M (120)', mu('C2', en), t('Iter 1 (SKU) → Iter 2 (Fulfill)
+- 120 · **Quản lý** — Iter 1 (SKU) → Iter 2 (Giao đơn)
+- 121 · **Quản lý** — S02 Giỏ hàng & Checkout nguyên tử'), 'C (240)', mu('C1', en), 'Iter 2', t('Out-of-stock 409 mid-checkout, multi-shop checkout split, expired voucher, double-click idempotency
+- 122 · **Quản lý** — S03 Webhook Thanh toán & Theo dõi đơn'), 'C (240)', mu('C3', en), 'Iter 2', t('Forged HMAC signature → 401, duplicate webhook replay → idempotent 200, 15-min timeout auto-expire & restock
+- 123 · **Quản lý** — S05 Đánh giá, Khiếu nại & Kiểm duyệt Admin'), 'C (240)', mu('C5', en), 'Iter 3', t('Review without DELIVERED order → 403, duplicate review → 409, dispute past 7 days → 400, audit log recorded
+- 128 · **Cũ** — Planned LOC / Member vs MaxLOC (example)
+- 128 · **Cũ** — Tổng LOC/người so với MaxLOC (ví dụ)
+- 130 · **Quản lý** — Iter 1', t('Weeks 1–3
+- 130 · **Cũ** — ~180–240 LOC/member (balanced 2–3 S/M screens each) vs Iter-1 MaxLOC 180–240
+- 130 · **Cũ** — ~180–240 LOC/người (cân đều 2–3 màn S/M mỗi người) so với MaxLOC Iter 1 180–240
+- 130 · **Quản lý** — M1 (Week 3): SRS §1 + SDS §1–2, approved wireframes, WF0 + S01/SKU running, tag iter1
+- 130 · **Quản lý** — M1 (Tuần 3): SRS §1 + SDS §1–2, wireframe duyệt, WF0 + S01/SKU chạy, tag iter1')
+- 131 · **Quản lý** — Iter 2', t('Weeks 4–8
+- 131 · **Cũ** — ~240 LOC/member core WF2 transactions (cumulative ~420–480) vs Iter-2 MaxLOC 240
+- 131 · **Cũ** — ~240 LOC/người luồng lõi WF2 (luỹ kế ~420–480) so với MaxLOC Iter 2 240
+- 131 · **Quản lý** — M2 (Week 8): 50-thread overselling IT + HMAC webhook IT + 403/409 tests green, tag iter2
+- 131 · **Quản lý** — M2 (Tuần 8): Test song song 50 luồng + test Webhook HMAC + test 403/409 xanh, tag iter2')
+- 132 · **Quản lý** — Iter 3', t('Weeks 9–10
+- 132 · **Cũ** — ~240 LOC/member WF3 & hardening → cumulative 660–720 vs Final MaxLOC 660–720
+- 132 · **Cũ** — ~240 LOC/người WF3 & hoàn thiện → luỹ kế 660–720 so với MaxLOC cuối 660–720
+- 132 · **Quản lý** — M3 (Week 10): Deploy staging, UAT, 3-round ST, Final Release Doc, tag iter3
+- 132 · **Quản lý** — M3 (Tuần 10): Deploy staging, UAT, 3 vòng ST, Final Release Doc, tag iter3')
+- 160 · **Quản lý** — Instead of panicking, divide Days 1–6 across all 5 members in parallel: M1 drafts Charter/Iterations, M2 drafts Use Cases/BR, M3 drafts ERD/Constraints, M4 sketches 5 wireframes, M5 drafts RAID & Threat Model — your entire pivot pack finishes in 72 hours!
+- 160 · **Quản lý** — Thay vì hoảng, chia song song Ngày 1–6 cho 5 bạn: M1 viết Charter/Lịch, M2 viết Use Case/BR, M3 vẽ ERD/Ràng buộc, M4 phác 5 wireframe, M5 lập RAID & Threat Model — cả bộ đổi đề tài xong gọn trong 72 giờ!')
+
+### du-an-mot-minh-5-vai/s12/b4-quy-mo-doanh-nghiep.mjs
+
+- 55 · **Quản lý** — ${t('Quantitative Metrics (Level 4–5): Instead of guessing "code looks clean," enterprise dashboards track Defect Leakage Rate, Review Efficiency, Test Coverage, Effort Variance (Actual vs Plan man-days), and MTTR (Mean Time To Recovery).
+- 55 · **Quản lý** — Your Project Tracking workbook + Defect vs Leakage counts are the exact junior version of this.
+- 55 · **Quản lý** — Đo lường định lượng (Level 4–5): Thay vì đoán "code trông ổn", dashboard doanh nghiệp theo dõi Tỉ lệ lọt lỗi (Defect Leakage), Hiệu suất review, Độ phủ test, Độ lệch công sức (Actual vs Plan man-day) và MTTR (Thời gian khôi phục trung bình).
+- 55 · **Quản lý** — File Project Tracking + số Defect vs Leakage của bạn chính là phiên bản khởi đầu của hệ thống này.')}
+- 71 · **Quản lý** — | PRODUCTION (Canary e.g. 1%-&gt;10%-&gt;50%-&gt;100% / BG) |
+- 87 · **Quản lý** — Lesson: Treat configuration/content updates with the SAME rigor as binary code — validate input bounds strictly and roll out in gradual Canary Rings (e.g., 1% → 10% → 50% → 100%, depending on project policy) with automatic halt triggers.
+- 88 · **Quản lý** — Bài học: Coi cập nhật cấu hình/dữ liệu nghiêm ngặt NGANG BẰNG cập nhật mã nguồn — kiểm biên dữ liệu chặt và luôn phát hành theo vòng Canary tăng dần (vd 1% → 10% → 50% → 100%, tuỳ dự án) có cơ chế tự dừng khi lỗi tăng.')}`)}
+- 95 · **Quản lý** — ${t('SLI / SLO / SLA: SLI (Service Level Indicator) is the raw metric (e.g., 99.94% of checkout requests return &lt; 500ms without 5xx).
+- 95 · **Quản lý** — SLO (Objective) is your internal target (e.g., 99.9%).
+- 95 · **Quản lý** — SLI / SLO / SLA: SLI là số đo thực tế (vd 99,94% request thanh toán trả về &lt; 500ms và không lỗi 5xx).
+- 95 · **Quản lý** — SLO là mục tiêu nội bộ đội đặt ra (vd 99,9%).
+- 96 · **Quản lý** — When an alert fires at 2 a.m. (e.g., DB disk &gt; 85% or 5xx spike), you NEVER improvise from scratch — you open the linked Runbook (Step 1: stabilize/rollback to stop customer bleeding; Step 2: investigate root cause later).
+- 96 · **Quản lý** — Khi cảnh báo reo lúc 2 giờ sáng (vd đĩa DB đầy &gt; 85% hay lỗi 5xx vọt tăng), bạn KHÔNG đoán mò từ đầu — bạn mở đúng Runbook gắn kèm (Bước 1: cầm máu/rollback ngay cho khách dùng lại được; Bước 2: tìm nguyên nhân gốc sau).
+- 124 · **Quản lý** — Blue-Green runs two full identical environments (Blue = live, Green = new version) and switches 100% of traffic once smoke tests pass, giving near-instant rollback by flipping the router back.
+- 124 · **Quản lý** — Canary shifts a small slice of real traffic gradually (e.g., 1% → 10% → 50% → 100%, depending on project policy) while watching error/latency SLIs so a subtle bug only affects a tiny fraction of users before auto-halting.
+- 124 · **Quản lý** — Blue-Green chạy song song hai môi trường giống hệt nhau (Blue = đang phục vụ, Green = bản mới) rồi tráo 100% lưu lượng sau khi smoke test đạt, lùi bản gần như tức thì bằng cách tráo router ngược lại.
+- 124 · **Quản lý** — Canary chuyển dần từng lát nhỏ lưu lượng thật (vd 1% → 10% → 50% → 100%, tuỳ dự án) trong lúc canh chỉ số lỗi/độ trễ SLI để lỗi tinh vi chỉ chạm một phần rất nhỏ người dùng trước khi tự dừng.
+
+### du-an-mot-minh-5-vai/s12/b5-bo-cong-cu-mang-theo.mjs
+
+- 32 · **Quản lý** — Ch 6-8: Build & Iterations] -&gt; Repo/CI/DoD, Docker, Iter 1 (model loop), Iter 2 (core invariant & CR)
+- 35 · **Quản lý** — Ch 9-10: QA & Release] -&gt; Test Plan, Report 5.1-5.3, Defect/Leakage, UAT, OWASP, Perf, Package, Rep 6
+- 56 · **Môn** — t('Weekly Report & AI Usage (Template5)
+- 56 · **Môn** — Báo cáo tuần & Nhật ký AI (Template5)'), mu('C1', en) + ' ' + mu('C5', en), t('Every Sunday without fail
+- 65 · **Quản lý** — Record of Changes & contribution logs reflect 100% honest attribution.
+- 65 · **Quản lý** — Record of Changes và nhật ký đóng góp phản ánh trung thực 100%.')
+- 66 · **Quản lý** — Mã dùng chung (FE-xx, UC-xx, BR-xx, SM-xx) khớp 100% mọi tài liệu.6.
+- 69 · **Cũ** — Every screen verified to ≥ Quality L2 (happy path + unhappy/boundary/auth paths — exact count set by your team and confirmed with your lecturer; e.g., LabFlow defaults to ≥ 3 unhappy cases).3.
+- 69 · **Cũ** — Mọi màn kiểm đạt ≥ Quality L2 (có nhánh lỗi/biên/phân quyền — số nhánh cụ thể do nhóm đặt và kiểm lại với GV; vd LabFlow chọn mặc định ≥ 3 nhánh lỗi).3.
+- 81 · **Cũ** — Backend auth + validation + DB constraints + unhappy paths tested (Quality &gt;= L2)
+
+### du-an-mot-minh-5-vai/s12/b6-lab.mjs
+
+- 7 · **Quản lý** — * Nhiệm vụ 4 (Career, 30 phút): Dựng Hồ sơ Bằng chứng 4 tầng (3 dòng CV XYZ + Ngân hàng 5 STAR + 3 lệnh quét lịch sử bí mật Git + bước đổi khoá) và tự chấm Rubric 10 điểm có điểm lẻ.
+- 41 · **Quản lý** — | + Run 3-Command Git History Secret Scan (+ Rotation Step) -&gt; Self-Score 10-Pt Rubric
+- 48 · **Cũ** — ${t('Open docs → create page 01-ShopFlow-Charter-Scope containing: Product Goal (2 sentences), MoSCoW table (MUST / SHOULD / WON'T with at least 4 explicit v1 exclusions), and a 3-Iteration 10-week milestone table (Weeks, Screens, LOC vs MaxLOC, Gates M1/M2/M3 — modeled on Lesson 12.3).
+- 48 · **Cũ** — Mở docs → tạo trang 01-ShopFlow-Charter-Scope gồm: Product Goal (2 câu), bảng MoSCoW (MUST / SHOULD / WON'T có ít nhất 4 hạng mục cắt rõ khỏi v1) và bảng lộ trình 3 Iteration 10 tuần (Tuần, Màn hình, LOC vs MaxLOC, Gate M1/M2/M3 — theo mẫu Bài 12.3).')}
+- 69 · **Quản lý** — ${t('Score yourself honestly using the 10-Point Lab Rubric (with sub-point breakdown) below and save your total score at the bottom of 12-Career-Evidence-Pack.
+- 69 · **Quản lý** — Tự chấm trung thực bằng Thang chấm Rubric 10 điểm (có chia điểm lẻ) bên dưới và lưu tổng điểm ở cuối trang 12-Career-Evidence-Pack.')}
+- 73 · **Cũ** — Gợi ý 1 — Mẫu tiêu chí chấp nhận Given/When/Then cho màn S02 (Checkout nguyên tử)'), `${out(`Req SF-02: Cart & Atomic Checkout (C - 240 LOC)
+- 81 · **Môn** — Question: For SWP391 Iteration 2-3, may we integrate a simulated HMAC-signed Sandbox Payment Webhook
+- 83 · **Quản lý** — Proposed Default: Yes - Sandbox HMAC webhook + 15-minute timeout restock job (zero real money risk, 100% testable in CI).`)}`)}
+- 85 · **Quản lý** — - S (Situation): In LabFlow Iteration 2, my initial reservation service checked slot availability with SELECT before INSERT.
+- 90 · **Quản lý** — ${t('Grading Rubric (10 points — with Sub-Point Breakdown) & Self-Assessment Table
+- 90 · **Quản lý** — Thang chấm Rubric (10 điểm — chia điểm con) & Bảng tự chấm')}
+- 91 · **Quản lý** — ${t('Consistent self-grading rule: Score each sub-item independently and deduct the exact sub-score (or proportional share) for anything missing or incomplete (e.g., missing 1 of 3 Req cards = −0.4; missing 1 of 5 STAR stories = −0.2).
+- 95 · **Cũ** — Charter, MoSCoW & 3 thẻ Req lõi ShopFlow'), '3.0', t('1.0 pt Charter (measurable goal + ≥ 4 WON'T + 3-Iter 10-week roadmap vs MaxLOC) · 1.25 pts 3 Core Req cards (S02/S03/S04, ~0.42 each) with complexity + ≥ 3 Given/When/Then AC · 0.75 pt 4 E-commerce RAID risks (0.5) + 2 closed Q&A items (0.25).
+- 95 · **Cũ** — 1,0 đ Charter (mục tiêu đo được + ≥ 4 WON'T + lộ trình 3 Iter 10 tuần đối chiếu MaxLOC) · 1,25 đ đủ 3 thẻ Req lõi (S02/S03/S04, ~0,42/thẻ) có độ phức tạp + ≥ 3 AC Given/When/Then · 0,75 đ 4 rủi ro RAID TMĐT (0,5) + 2 mục Q&A đóng (0,25).'), '___ / 3.0
+
+### du-an-mot-minh-5-vai/s12/b7-de-cuoi.mjs
+
+- 5 · **Quản lý** — * Gồm 5 câu tương ứng trọn 5 chiếc mũ C1–C5 (100 điểm · 120 phút), thang chấm Rubric 100 điểm + cờ đỏ
+- 15 · **Quản lý** — No LabFlow notes, no memorized answers: you receive a brand-new software project brief ("MediSlot — Multi-Clinic Appointment & Prescription Queue System") and 120 minutes to operate all five hats (C1 PM → C2 BA → C3/C4 Dev Architect → C5 QA/Security → 5-Hat Defense & Enterprise Shift).
+- 15 · **Quản lý** — Grade yourself strictly against the 100-point rubric before opening the worked model answer.
+- 16 · **Quản lý** — Không chép từ LabFlow, không học vẹt: bạn nhận một đề tài phần mềm hoàn toàn mới ("MediSlot — Hệ thống Đặt lịch khám & Điều phối hàng chờ Phòng khám Đa khoa") và đúng 120 phút để vận hành trọn năm chiếc mũ (C1 PM → C2 BA → C3/C4 Kiến trúc & Dev → C5 QA/Bảo mật → Bảo vệ 5 mũ & Lên quy mô doanh nghiệp).
+- 16 · **Quản lý** — Hãy tự chấm nghiêm khắc theo thang Rubric 100 điểm trước khi mở phần Đáp án mẫu.')}
+- 26 · **Quản lý** — ${t('Recommended pacing: Read Brief (5 min) → Q1 C1 PM (25 min) → Q2 C2 BA (25 min) → Q3 C3/C4 Design (25 min) → Q4 C5 QA/RTM (20 min) → Q5 Defense & Scale (15 min) → Self-Review (5 min).
+- 26 · **Quản lý** — Nhịp chia giờ gợi ý: Đọc đề (5 phút) → Câu 1 C1 PM (25 phút) → Câu 2 C2 BA (25 phút) → Câu 3 C3/C4 Thiết kế (25 phút) → Câu 4 C5 QA/RTM (20 phút) → Câu 5 Bảo vệ & Doanh nghiệp (15 phút) → Soát bài (5 phút).')}
+- 34 · **Quản lý** — Critical Constraints & Surprise Twist: (1) Two patients MUST NEVER book the same doctor in overlapping time windows; (2) Medical diagnoses & prescriptions are strictly confidential — Patient A MUST NEVER view Patient B's records, and a doctor's prescription cannot be silently altered after completion; (3) Mid-Iteration-2 Twist: At Week 6, your team is already 20% behind planned velocity, and the Clinic Director sends an urgent email demanding a brand-new feature ("Export Government Health Insurance XML/PDF Claims") inside Iteration 2.
+- 35 · **Quản lý** — Ràng buộc sống còn & Tình huống bất ngờ: (1) Hai bệnh nhân TUYỆT ĐỐI KHÔNG được đặt trùng cùng một bác sĩ trong khung giờ giao nhau; (2) Chẩn đoán & đơn thuốc là dữ liệu y tế mật — Bệnh nhân A TUYỆT ĐỐI KHÔNG xem được hồ sơ Bệnh nhân B, và đơn thuốc đã hoàn tất không được sửa ngầm; (3) Cú ngoặt giữa Iteration 2: Tại Tuần 6, nhóm bạn đang chậm 20% so với velocity kế hoạch, và Giám đốc phòng khám gửi email gấp đòi thêm tính năng mới ("Xuất hồ sơ thanh toán BHYT chuẩn XML/PDF") ngay trong Iteration 2.')}`)}
+- 42 · **Quản lý** — ${t('Split MediSlot into 5 balanced vertical slices (M1–M5, full-stack domain ownership + 1 shared hat + peer review buddies — NO horizontal BE/FE split!).
+- 42 · **Quản lý** — Chia MediSlot thành 5 miền dọc cân bằng cho M1–M5 (sở hữu full-stack theo miền + 1 mũ dùng chung + cặp review chéo — CẤM chia ngang BE/FE!).')}
+- 44 · **Quản lý** — ${t('Handle the Week-6 Surprise Twist (20% behind + Insurance XML/PDF CR): write the exact 4-Line Crisis Escalation & Change-Control response to the Clinic Director/Lecturer.
+- 44 · **Quản lý** — Xử lý Cú ngoặt Tuần 6 (trễ 20% + CR xuất hồ sơ BHYT): viết đúng bản Phản hồi Khủng hoảng & Kiểm soát thay đổi 4 dòng gửi Giám đốc phòng khám/Giảng viên.')}
+- 67 · **Quản lý** — ${t('Question 5 (20 pts · 15 min) — 5-Hat Defense Q&A & Enterprise Scaling
+- 67 · **Quản lý** — Câu 5 (20 điểm · 15 phút) — Hỏi đáp Bảo vệ 5 mũ & Lên quy mô Doanh nghiệp
+- 75 · **Quản lý** — ${t('100-Point Grading Rubric & Red Flags (−15 pts each)
+- 75 · **Quản lý** — Thang chấm Rubric 100 điểm & Cờ đỏ (−15 điểm mỗi lỗi)')}
+- 79 · **Quản lý** — 20', t('Clear MoSCoW + ≥ 4 WON'T exclusions (5); balanced vertical slices + ≥ 2 peer reviewers (5); 3 concrete RAID risks (5); 4-line CR/Crisis response protecting Iter 2 scope without silent overtime (5).
+- 79 · **Quản lý** — MoSCoW rõ + ≥ 4 mục cắt WON'T (5); 5 miền dọc cân bằng + ≥ 2 người review (5); 3 rủi ro RAID cụ thể (5); phản hồi khủng hoảng/CR 4 dòng bảo vệ Iter 2 không âm thầm thức đêm (5).'), '___ / 20
+- 83 · **Môn** — 20', t('All 3 PREP answers crisp & accurate: owner-scoped SQL + UUID/rate-limit (7); dev/sit/uat/prod + Canary/CAB + On-Call Runbook/Postmortem (7); honest AI Template5 + safe demo-live-edit 3-layer live edit (6).
+- 88 · **Quản lý** — 3 Cờ đỏ (−15 điểm mỗi lỗi nếu dính!):')} (1) ${t('Accepting the Week-6 Insurance XML/PDF CR into Iteration 2 without cutting equal scope or shifting the deadline;
+- 88 · **Quản lý** — Nhận thẳng CR xuất hồ sơ BHYT ở Tuần 6 vào Iteration 2 mà không cắt phạm vi tương đương hoặc dời hạn;')} (2) ${t('Relying ONLY on frontend hiding or Java if (slotFree) without a DB constraint or backend owner-scope check;
+- 94 · **Quản lý** — Vertical Slices (5 members, ≥ 2 reviewers): M1 Auth/RBAC + Atomic Appointment Booking (Shared: PM/Maintainer, Buddy: M2); M2 Branch/Room/Doctor Catalog & Availability (Shared: BA/SRS/RTM, Buddy: M1); M3 Receptionist Check-in, Walk-in Queue & No-Show Job (Shared: QA/Report 5, Buddy: M4); M4 Doctor Schedule, Diagnosis & Immutable Prescription + Audit (Shared: Tracking/DevOps, Buddy: M5); M5 Patient History, Notifications & Admin Analytics (Shared: AI Log/User Guide/Release, Buddy: M3).
+- 97 · **Quản lý** — FACT: Iteration 2 is currently 20% behind planned velocity (velocity gap logged in Weekly W6), and the new Insurance XML/PDF export CR is estimated at ~5 person-days including external regulatory schema validation.
+- 98 · **Cũ** — IMPACT: Pulling Insurance XML/PDF into Iteration 2 will break our Iter 2 Gate (core booking, check-in, and immutable prescription workflows) and drop test quality below L2.
+- 99 · **Quản lý** — OPTIONS: Option A (Recommended): Log Insurance XML/PDF as CR-04 in the Product Backlog for v2/Iteration 3 after confirming official schema, keeping Iteration 2 locked on core clinical safety.
+- 100 · **Quản lý** — Option B: Pull Insurance XML/PDF into Iteration 2 ONLY by moving Walk-in Queue & Admin Reports out to Iteration 3 AND extending the Iter 2 gate by 5 days.
+- 138 · **Quản lý** — Scaling to 40 Clinics & 50 Engineers: Point: Three structural shifts: (a) isolate 4 deployment stages (dev → sit → uat/staging → prod) with zero direct developer DB access to real patient PII; (b) enforce CAB review + gradual Canary rollout (e.g., 1% → 10% → 50% → 100%, depending on project policy) + immutable migrations so no Knight Capital/CrowdStrike-style outage hits all 40 clinics simultaneously; (c) introduce 24/7 On-Call rotation with SLI/SLO alerts, Runbooks, and Blameless Postmortems (plus Scrum of Scrums across squads).
+- 139 · **Môn** — AI Honesty & Live 3-Minute Cutoff Edit: Point: I hand-coded the system and used AI strictly as a mentor/reviewer, logging every interaction (including rejected suggestions) in Template5.
+- 142 · **Quản lý** — Chạy lại đề 120 phút này trên ShopFlow (thay MediSlot bằng Sàn TMĐT + cú ngoặt CR Flash Sale) — nếu đạt mức mục tiêu ≥ 85/100 (và ≥ 90/100 với 0 Cờ đỏ cho mức sẵn sàng bảo vệ) trên hai đề tài khác hẳn nhau, bạn đã thật sự làm chủ quy trình trọn đời.')
+- 148 · **Quản lý** — t('Run this 120-minute PE exam under real timed conditions (without AI writing answers), score yourself strictly against the 100-point rubric, and record your score + top 2 weak spots inside CT Work LF #2 → docs (12-PE-Self-Score).
+- 172 · **Quản lý** — description: 'Đề thi thực hành cuối khoá kiểu PE (120 phút, 100 điểm) trên đề tài hoàn toàn mới (MediSlot — Đặt lịch khám & Điều phối phòng khám đa khoa): 5 câu xuyên suốt 5 chiếc mũ C1–C5, cú ngoặt CR giữa sprint, thang chấm Rubric 100 điểm, 3 cờ đỏ và đáp án mẫu trọn vẹn.
+
+### du-an-mot-minh-5-vai/s12-sau-do-an.mjs
+
+- 39 · **Quản lý** — Which CV bullet best applies Google's XYZ Formula AND stays 100% honest about a solo 5-role project?
+- 39 · **Quản lý** — Dòng CV nào áp dụng chuẩn nhất Công thức XYZ của Google ĐỒNG THỜI trung thực 100% về dự án 1 người đóng 5 vai?
+- 44 · **Quản lý** — "Built 100% bug-free enterprise AI platform with 99.999% uptime."
+- 44 · **Quản lý** — "Xây dựng nền tảng AI doanh nghiệp không lỗi 100% với uptime 99,999%."
+- 138 · **Quản lý** — Course Synthesis (Ch 2–3 & PE 12.7): Mid-Iteration 2, your team is 20% behind velocity and a stakeholder demands a large new feature immediately.
+- 138 · **Quản lý** — Tổng hợp khoá (Ch 2–3 & PE 12.7): Giữa Iteration 2, đội đang chậm 20% velocity và khách/GV đòi thêm ngay một tính năng lớn.
+- 171 · **Môn** — Tổng hợp khoá (Ch 10–11): Tổ hợp chuẩn bị nào khoá chặt nhất mức điểm bảo vệ 8–9+ ở SWP391/SEP490?

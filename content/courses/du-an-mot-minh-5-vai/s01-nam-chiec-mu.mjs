@@ -65,7 +65,7 @@ const QUIZ1 = [
       'Separate layers prevent each developer from choosing a different API format|||Tách theo tầng ngăn mỗi người chọn định dạng API riêng',
     ],
     1,
-    'Vertical slicing aligns ownership with complete end-to-end user screens (UI + API + DB + Tests), delivering demoable slices from Iteration 1 and fair individual LOC scores. Lesson 1.3.|||Chia dọc gắn quyền sở hữu với màn hình hoàn chỉnh đầu-cuối (UI + API + DB + Test), giao được lát cắt demo ngay từ Iteration 1 và tính điểm LOC cá nhân công bằng. Bài 1.3.'),
+    'Vertical slicing aligns ownership with complete end-to-end user screens (UI + API + DB + Tests), delivering demoable slices from Iteration 1 and clear evidence of individual work. Lesson 1.3.|||Chia dọc gắn quyền sở hữu với màn hình hoàn chỉnh đầu-cuối (UI + API + DB + Test), giao được lát cắt demo ngay từ Iteration 1 và có minh chứng đóng góp cá nhân rõ ràng. Bài 1.3.'),
 
   Q('dm5-1-q6',
     'Under hat C4 (Dev FE), you hid the "Approve Reservation" button for Students and added a React route guard. Is the feature now secure against unauthorized Students?|||Dưới mũ C4 (Dev FE), bạn đã ẩn nút "Duyệt đặt phòng" với Student và gắn React route guard. Tính năng này đã an toàn trước Student gọi trái phép chưa?',
@@ -87,7 +87,7 @@ const QUIZ1 = [
       'Defect affects a single user, Leakage affects many users, focus on high traffic|||Defect ảnh hưởng một người, Leakage ảnh hưởng nhiều người, tập trung tải cao',
     ],
     0,
-    'Ariane 5 overflowed a 64-bit float to 16-bit int in reused Ariane 4 software untested for Ariane 5\'s higher velocity. Honest Defect detection under C5 stops costly Leakage. Lesson 1.4.|||Ariane 5 bị tràn số khi ép float 64-bit sang int 16-bit ở mã tái dùng từ Ariane 4 chưa test lại theo vận tốc của Ariane 5. Bắt Defect trung thực dưới C5 chặn sạch Leakage đắt giá. Bài 1.4.'),
+    'Ariane 5 overflowed a 64-bit float to 16-bit int in reused Ariane 4 software chưa kiểm thử for Ariane 5\'s higher velocity. Honest Defect detection under C5 stops costly Leakage. Lesson 1.4.|||Ariane 5 bị tràn số khi ép float 64-bit sang int 16-bit ở mã tái dùng từ Ariane 4 chưa test lại theo vận tốc của Ariane 5. Bắt Defect trung thực dưới C5 chặn sạch Leakage đắt giá. Bài 1.4.'),
 
   Q('dm5-1-q8',
     'In the C5 Minimum Test Matrix for LabFlow S22 (half-open interval [start, end)), why is TC-06 (booking 11:00–13:00 right next to 09:00–11:00) essential?|||Trong Ma trận Test tối thiểu của C5 cho LabFlow S22 (khoảng nửa mở [start, end)), vì sao TC-06 (đặt ca 11:00–13:00 sát ngay ca 09:00–11:00) là bắt buộc?',

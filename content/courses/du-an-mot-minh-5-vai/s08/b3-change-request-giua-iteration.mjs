@@ -35,7 +35,7 @@ const L83 = (en) => {
          v
   STEP 2 [C2+C3+C4+C5]  6-DIMENSION IMPACT ANALYSIS (30-45 minutes max)
                         1. Requirements (SRS UC/BR)       4. Tests &amp; RTM (UT/IT/ST regression)
-                        2. Design &amp; DB (SDS + Flyway)     5. Schedule &amp; Capacity (hours / LOC)
+                        2. Design &amp; DB (SDS + Flyway)     5. Schedule &amp; Capacity (hours / dependencies)
                         3. Code (BE API + FE UI)          6. Security &amp; Risk (RBAC / Audit)
          |
          v
@@ -58,7 +58,7 @@ const L83 = (en) => {
          v
   BƯỚC 2 [C2+C3+C4+C5]  PHÂN TÍCH ẢNH HƯỞNG 6 CHIỀU (tối đa 30–45 phút)
                         1. Yêu cầu (SRS UC/BR)            4. Kiểm thử &amp; RTM (hồi quy UT/IT/ST)
-                        2. Thiết kế &amp; CSDL (SDS + Flyway) 5. Tiến độ &amp; Quỹ giờ (giờ / LOC)
+                        2. Thiết kế &amp; CSDL (SDS + Flyway) 5. Tiến độ &amp; Quỹ giờ (giờ / phụ thuộc)
                         3. Mã nguồn (BE API + FE UI)      6. Bảo mật &amp; Rủi ro (RBAC / Audit)
          |
          v
@@ -112,7 +112,7 @@ ${bang(
 
 <h3>${t('4. Four common Change Request mistakes — and how to avoid them', '4. Bốn lỗi xử lý Change Request hay gặp — và cách tránh')}</h3>
 <ul>
-<li>${t('<strong>Saying "Yes" to everything immediately to look polite ("Gold Plating / Yes-Man"):</strong> You silently overload the sprint by 40%, fail Quality L2 on core screens, and disappoint the lecturer far more on Demo Day. <em>Fix:</em> Always say: <em>"Great point — let me run a 30-minute impact analysis and send you 2–3 clear options by tonight."</em>', '<strong>Gật đầu "Dạ làm hết" ngay lập tức cho lịch sự:</strong> Bạn tự nhồi quá tải 40% sprint, làm rớt Quality L2 ở các màn lõi và khiến thầy thất vọng nặng hơn nhiều vào ngày Demo. <em>Cách tránh:</em> Luôn trả lời: <em>"Ý kiến rất hay ạ — em xin 30 phút phân tích ảnh hưởng rồi gửi thầy 2–3 phương án rõ ràng trước tối nay."</em>')}</li>
+<li>${t('<strong>Saying "Yes" to everything immediately to look polite ("Gold Plating / Yes-Man"):</strong> You silently overload the sprint by 40%, fail kiểm thử nhánh lỗi on core screens, and disappoint the lecturer far more on Demo Day. <em>Fix:</em> Always say: <em>"Great point — let me run a 30-minute impact analysis and send you 2–3 clear options by tonight."</em>', '<strong>Gật đầu "Dạ làm hết" ngay lập tức cho lịch sự:</strong> Bạn tự nhồi quá tải 40% sprint, bỏ sót ca kiểm thử ở các màn lõi và khiến thầy thất vọng nặng hơn nhiều vào ngày Demo. <em>Cách tránh:</em> Luôn trả lời: <em>"Ý kiến rất hay ạ — em xin 30 phút phân tích ảnh hưởng rồi gửi thầy 2–3 phương án rõ ràng trước tối nay."</em>')}</li>
 <li>${t('<strong>Treating a bundled request as All-or-Nothing:</strong> Rejecting an entire request when 20% of it is cheap and super valuable. <em>Fix:</em> Split into atomic CRs (<code>CR-01a</code> cheap config vs <code>CR-01b</code> heavy new subsystem).', '<strong>Coi yêu cầu gộp là "Nhận hết hoặc Bỏ hết":</strong> Từ chối cả chùm khi 20% trong đó rất rẻ và giá trị cao. <em>Cách tránh:</em> Chẻ thành các CR nguyên tử (<code>CR-01a</code> cấu hình nhẹ vs <code>CR-01b</code> phân hệ nặng).')}</li>
 <li>${t('<strong>Updating code but forgetting SRS, Tracking, and RTM:</strong> At Final Defense, the committee reads "15 minutes" in SRS while your demo rejects at "10 minutes" — instant Requirement-score penalty! <em>Fix:</em> Follow the 5-point Baseline Sync Checklist BEFORE merging the CR PR.', '<strong>Chỉ sửa code mà quên cập nhật SRS, Tracking và RTM:</strong> Tới ngày Bảo vệ, hội đồng đọc SRS thấy ghi "15 phút" trong khi demo lại chặn ở "10 phút" — mất ngay điểm phần Requirement! <em>Cách tránh:</em> Chạy đủ Checklist Đồng Bộ 5 điểm TRƯỚC KHI merge PR của CR.')}</li>
 <li>${t('<strong>Confusing a Bug/Leakage with a Change Request:</strong> Trying to push a genuine bug ("my booking lets negative hours pass") into a CR to defer it! <em>Fix:</em> Broken behavior against approved SRS = <code>Defect/Leakage</code> (fix immediately); new/modified behavior beyond approved SRS = <code>Change Request</code>.', '<strong>Nhầm giữa Lỗi (Defect/Leakage) với Yêu cầu thay đổi (CR):</strong> Cố nhét một lỗi thật ("đặt lịch nhận số giờ âm") thành CR để xin hoãn! <em>Cách tránh:</em> Sai so với SRS đã duyệt = <code>Defect/Leakage</code> (sửa ngay); hành vi mới/khác ngoài SRS đã duyệt = <code>Change Request</code>.')}</li>

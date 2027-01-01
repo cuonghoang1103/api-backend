@@ -337,6 +337,17 @@ describe('Phiên bản của mình · HTTP và PostgreSQL', { skip: process.env.
     assert.equal((await goi(a, 'POST', '/viec-cu/cat-het', { truocNgay: ngay })).daCat, 0);
   });
 
+  it('việc của riêng hôm nay đứng trước việc tuần và tháng, kể cả ở gợi ý', async () => {
+    const a = await tao();
+    const { scopeDate } = await import('../utils/dashboard.js');
+    for (const scope of ['week', 'month'] as const)
+      await prisma.dashboardTask.create({ data: { userId: a.id, scope, date: scopeDate(scope, new Date(hn())), title: scope } });
+    await goi(a, 'POST', '/viec', { title: 'mới thêm' });
+    const h = await goi(a, 'GET', '/hom-nay');
+    assert.deepEqual(h.viec.map((v: { title: string }) => v.title), ['mới thêm', 'week', 'month']);
+    assert.equal(h.viecTiep.viec.title, 'mới thêm');
+  });
+
   it('chỉ mở được thư của mình khi tới ngày hoặc đã đạt mức, mở lại giữ thời điểm', async () => {
     const a = await tao(), b = await tao();
     await prisma.dashboardState.create({ data: { userId: a.id, level: 1, exp: 180 } });

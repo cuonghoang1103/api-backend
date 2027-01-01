@@ -26,7 +26,7 @@ export function goiY<T extends UngVien>(ds: T[], energy: number | null, now: Dat
   return ds.filter(v => !v.done).map(xep).sort((a, b) =>
     a.bac - b.bac || (a.bac === 1 ? a.viec.estimateMinutes! - b.viec.estimateMinutes! : 0)
     || (a.viec.dueAt?.getTime() ?? Infinity) - (b.viec.dueAt?.getTime() ?? Infinity)
-    || b.viec.priority - a.viec.priority || a.viec.id - b.viec.id)
+    || b.viec.priority - a.viec.priority) // bằng nhau thì giữ thứ tự danh sách đưa vào
     .slice(0, energy === 1 ? 1 : energy === 3 ? 5 : 3)
     .map(({ viec, lyDo }) => ({ viec, lyDo }));
 }

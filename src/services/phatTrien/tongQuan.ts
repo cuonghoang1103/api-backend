@@ -57,6 +57,9 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
     await dongBo(tx, p, now);
     const ds = await tx.dashboardTask.findMany({ where: locHomNay(userId, ngay, p.timezone), include: kemViec(userId),
       orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
+    // Việc của riêng hôm nay đứng trước việc tuần, tháng. Sắp ổn định nên giữ thứ tự bên trong.
+    const sau = (t: typeof ds[number]) => Number(t.scope !== 'today' || t.date !== ngay);
+    ds.sort((a, b) => sau(a) - sau(b));
     const { ngay: d, nhanVat, goc, vangMat, lanDau } = await chup(tx, p, now, ds.length);
     const { viecCu, ganHan } = await viecTon(tx, userId, ngay, p.timezone, now);
     const userId_localDate = { userId, localDate: ngay };

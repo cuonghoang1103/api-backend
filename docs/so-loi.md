@@ -8,7 +8,7 @@
 ### 02/01/2027 — Web — Việc mẫu tự chen vào danh sách "Việc hôm nay" (WEB-158)
 - **Triệu chứng:** mở "Lịch trong ngày" (hoặc trang cài đặt, thông báo) rồi quay lại `/dashboard` thì danh sách có thêm "Đọc xong 2 chương sách", "Tiết kiệm đủ ngân sách"… dù mình không thêm.
 - **Nguyên nhân:** `frontend/src/app/dashboard/useDashboardStore.ts` tự nạp việc mẫu cho ngày, tuần và tháng mỗi khi có người đăng nhập mở một trang dùng kho này. Trang mới đọc cùng bảng việc.
-- **Cách sửa (commit cùng mục này):** chỉ khách mới được nạp việc mẫu; người đã đăng nhập chỉ có khi bấm "Mặc định" hoặc "Reset". Dòng việc có bài học nay có nút mở bài ngay tại chỗ.
+- **Cách sửa (commit cùng mục này):** chỉ khách mới được nạp việc mẫu; người đã đăng nhập chỉ có khi bấm "Mặc định" hoặc "Reset". Dòng việc có bài học nay có nút mở bài ngay tại chỗ, và việc của riêng hôm nay luôn đứng trước việc tuần, tháng.
 - **Ảnh hưởng:** việc mẫu đã nạp từ trước vẫn còn, tự xoá hoặc cất được. Không mất dữ liệu.
 - **Bài học:** hai trang dùng chung một bảng thì phải thử mở trang cũ rồi quay lại trang mới, không chỉ thử từng trang riêng.
 

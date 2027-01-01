@@ -167,7 +167,7 @@ export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
             </svg><small aria-live="polite">{xong}/{tong}</small></div>
           <button className={s.text} onClick={()=>setAdd(true)}><Plus/>{t('Thêm việc','Add task')}</button>
         </div>
-        {add && <div className={s.line}><SuaViec close={()=>setAdd(false)}/></div>}
+        {add && <div className={s.line}><SuaViec close={daThem=>{setAdd(false);if(daThem)setMore(true)}}/></div>}
         {visible.map(v=><DongViec key={v.id} v={v}/>)}
         {!tasks.length && <p>{t('Chưa có việc nào. Mình muốn thử gì trong 5 phút?','No tasks yet. What could I try for five minutes?')}</p>}
         {(more || visible.length<tasks.length) && <button onClick={()=>setMore(!more)}>

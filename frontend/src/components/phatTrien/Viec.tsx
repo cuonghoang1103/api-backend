@@ -4,7 +4,7 @@ import { api, s, Hop, LuaChon, Tai, useDoc, useGhi, useChu, useT, useTrang } fro
 import { hienNgay, loai } from './tinh'
 import type { LienKet, Viec, KetQuaCat } from './types'
 
-type Sua={v?:Viec; goalId?:number; milestoneId?:number; close:()=>void}
+type Sua={v?:Viec; goalId?:number; milestoneId?:number; close:(daThem?:boolean)=>void}
 const local=(iso?:string|null)=>{
   if(!iso)return ''
   const d=new Date(iso)
@@ -50,7 +50,7 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
       ...(link===null ? {linkUrl:null,linkLabel:null,activityKey:null,language:null,skill:null} :
         link && {linkLabel:link.linkLabel,linkUrl:link.linkUrl,activityKey:link.activityKey,language:link.language??null,skill:link.skill??null}),
     }
-    run(async()=>{await api(v?'PATCH /viec/:id':'POST /viec',{id:v?.id,body});close()})
+    run(async()=>{await api(v?'PATCH /viec/:id':'POST /viec',{id:v?.id,body});close(!v)})
   }}>
     <div className={s.inline}>
       <input ref={ten} name="title" autoFocus aria-label={t('Tên việc','Task name')} maxLength={500} required pattern=".*\S.*"
@@ -90,7 +90,7 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
     </>}
     {loi}
     <div className={s.row}>
-      <button type="button" onClick={close}>{t('Huỷ','Cancel')}</button>
+      <button type="button" onClick={()=>close()}>{t('Huỷ','Cancel')}</button>
       {more && <button disabled={pending} className={s.primary}>{t('Lưu việc','Save task')}</button>}
     </div>
   </form>

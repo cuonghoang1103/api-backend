@@ -4330,6 +4330,11 @@ model DashboardTask {
   activityKey     String?          @map("activity_key") @db.VarChar(120)
   estimateMinutes Int?             @map("estimate_minutes")
   addedBy         String?          @map("added_by") @db.VarChar(16)
+  hocDuoc         String?          @map("hoc_duoc") @db.Text
+  conMo           String?          @map("con_mo") @db.Text
+  hocDuocLuc      DateTime?        @map("hoc_duoc_luc") @db.Timestamptz(3)
+  onLanCuoi       String?          @map("on_lan_cuoi") @db.VarChar(10)
+  onLaiNgay       String?          @map("on_lai_ngay") @db.VarChar(10)
   growthMessages  GrowthMessage[]
   postponedCount  Int              @default(0) @map("postponed_count")
   archiveBatch    String?          @map("archive_batch") @db.Uuid
@@ -4348,6 +4353,7 @@ model DashboardTask {
   @@index([userId, archivedAt, date], name: "idx_dashboard_tasks_active")
   @@index([userId, date], name: "idx_dashboard_tasks_user_date")
   @@index([userId, completedAt], name: "idx_dashboard_tasks_completed")
+  @@index([userId, hocDuocLuc, id], map: "idx_dashboard_tasks_hoc_duoc")
   // Dò việc tới hạn nhắc: chạy đều đặn ở nền, nên nó phải rẻ.
   @@index([userId, remindAt], name: "idx_dashboard_tasks_remind")
   @@index([parentId], name: "idx_dashboard_tasks_parent")

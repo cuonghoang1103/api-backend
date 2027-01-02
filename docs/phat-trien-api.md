@@ -5,6 +5,8 @@ Mọi đường dưới đây có tiền tố `/api/v1/phat-trien` và yêu cầ
 ```ts
 export type DuLieu = {
   "GET /hom-nay": HomNay
+  "GET /so-hieu-bai": HieuBai[]
+  "POST /so-hieu-bai/:viecId/on": { nho: boolean, onLaiNgay: Ngay | null }
   "GET /tin": Tin[]
   "POST /tin/da-doc": { daDoc: number }
   "DELETE /tin/:id": Id
@@ -98,6 +100,7 @@ type PhongBi = Id & {
 }
 type ThuDaMo = PhongBi & { body: string, openedAt: Luc, toiHan: true }
 type Viec = Id & {
+  hocDuoc: string | null, conMo: string | null
   themBoi: TroLy | null
   batDau: string | null // HH:mm theo múi giờ hồ sơ
   title: string, done: boolean, date: Ngay, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
@@ -145,7 +148,12 @@ type DanhGiaTuan = {
   traLoi: { tuHao: string | null, vuong: string | null, tuanSau: string | null },
   nhanXetClaude: string | null, dongLuc: Luc | null
 }
+type HieuBai = {
+  viecId: number, title: string, ngay: Ngay, linkUrl: string | null, linkLabel: string | null,
+  goalId: number | null, hocDuoc: string | null, conMo: string | null, loiNhan: Tin[]
+}
 type HomNay = {
+  onLai: HieuBai | null
   tinMoi: Tin | null
   lich: { homNay: MucLich[], ngayMai: MucLich[] }, viecCuKyTruoc: number, denLucNhinTuan: boolean,
   ngay: Ngay, phienBan: string, hoSo: HoSo, muc: Muc, vong: Vong,
@@ -214,6 +222,9 @@ type Tien = {
 
 ## Dùng trên giao diện
 
+- `POST /viec/:id/xong` và `PATCH /viec/:id` nhận thêm `hocDuoc` tối đa 4000 ký tự và `conMo` tối đa 1000 ký tự. Bỏ qua trường để giữ nguyên, gửi null hoặc chuỗi trống để xoá. Ngày ghi chú tính theo lần thay đổi nội dung gần nhất. Gửi lại cùng nội dung giữ lịch ôn.
+- `GET /so-hieu-bai?q=&mon=&truoc=` trả tối đa 30 ghi chú của người đăng nhập, mới nhất trước. Tìm bỏ dấu, không phân biệt hoa thường. `q` tìm cả nội dung, `mon` lọc theo tên việc, nhãn liên kết, mục tiêu hoặc loại việc. Gửi `truoc` bằng `viecId` cuối trang để đọc tiếp, hoặc ngày YYYY-MM-DD để lấy ghi chú trước ngày đó. `loiNhan` chứa các tin gắn với việc.
+- `onLai` trong `GET /hom-nay` là một ghi chú đến lượt ôn sau 1, 3, 7 hoặc 21 ngày. Gửi `{ nho: boolean }` đến `POST /so-hieu-bai/:viecId/on`. Mỗi ghi chú nhận một kết quả mỗi ngày. Chưa nhớ thì ưu tiên hỏi lại từ hôm sau. Đã nhớ thì chờ mốc tiếp theo.
 - `GET /tin` trả 20 tin mới nhất trước, `tinMoi` là tin mới nhất kể cả khi đã đọc. Mỗi người giữ tối đa 200 tin. `POST /tin/da-doc` nhận `{ id }` để đánh dấu một tin hoặc `{}` để đánh dấu tất cả, trả số tin vừa đổi. `DELETE /tin/:id` trả id vừa xoá. Tin của người khác trả 404.
 - `PUT /ho-so` nhận `gioNgu` và `gioDay` dạng HH:mm. Gửi null để dùng lại giờ yên tĩnh CT Work. Khi chưa có giá trị, mặc định 23:30–06:30. Hai mốc này độc lập với khung nhận nhắc `remindFrom` và `remindTo`.
 - `themBoi` ghi trợ lý đã tạo việc, null khi chủ trang tạo. Việc lặp giữ tên người thêm. Hiển thị `title`, `note` và `chu` dưới dạng văn bản thuần, kể cả khi chứa thẻ HTML hoặc địa chỉ web. Chỉ mở liên kết khi người dùng bấm.
@@ -240,7 +251,10 @@ type Tien = {
 
 Dùng công cụ `hoc_tap` với token người. Các action ghi cần quyền `write` và `who` thuộc kiểu `TroLy`. Máy chủ lấy chủ dữ liệu từ token. Ngày và giờ của các action `dash_*` theo múi giờ hồ sơ. Mã việc dạng `D12`, mã mục tiêu dạng `G5`.
 
-- `dash_week` trả văn bản gồm 7 ngày từ `date` hoặc hôm nay, các mục lịch, việc và mục tiêu đang hoạt động. Mục dự kiến dùng mã việc gốc.
+- `dash_week` trả văn bản gồm 7 ngày từ `date` hoặc hôm nay, các mục lịch, việc và mục tiêu đang hoạt động. Mục dự kiến dùng mã việc gốc. Việc có ghi chú hiện tối đa 80 ký tự đầu của `hocDuoc`.
+- `dash_learned` đọc tối đa 30 ghi chú có `hocDuoc` hoặc `conMo`, lọc ngày viết bằng `date` hoặc khoảng `from` đến `to` gồm cả hai đầu. Dùng `viecId` dạng D12 làm `id` của `dash_note` để trả lời.
+- `dash_add` và `dash_edit` nhận `link` là đường dẫn nội bộ hoặc URL HTTPS như `linkUrl` của việc. Gửi chuỗi trống để bỏ liên kết. `remind` nhận HH:mm theo ngày của việc và múi giờ hồ sơ. Để trống thì dùng giờ bắt đầu. Khi sửa trường khác mà bỏ qua cả `time` và `remind`, giữ giờ nhắc cũ.
+- `progress` gộp môn đã hết kỳ thành một dòng và trả số môn đó trong `monKyTruoc` khi dùng `format: "json"`. Ngày cuối kỳ vẫn được tính theo giờ Việt Nam. Từ ngày tiếp theo, các môn này ra khỏi thống kê quá hạn, nguy cơ trượt và đề xuất.
 - `dash_add` cần `title`, có thể gửi `date, time, minutes, note, repeat, goal`. `repeat` nhận `none`, `daily`, `weekly`. `goal` nhận mã hoặc id số. Cùng ngày và tên sau khi bỏ khoảng trắng, bỏ phân biệt hoa thường thì trả việc cũ.
 - `dash_edit` cần `id` và các trường muốn sửa. Gửi `time: ""` để bỏ giờ, `goal: null` để bỏ mục tiêu. `dash_done` và `dash_undone` nhận `id` để tích hoặc bỏ tích việc.
 - `dash_note` gửi `chu` tối đa 400 ký tự, có thể kèm `id` việc. `dash_review` gửi `nhanXetClaude` cho tuần chứa `date`, mặc định tuần này. Cả hai nhận `note` thay cho nội dung tương ứng.

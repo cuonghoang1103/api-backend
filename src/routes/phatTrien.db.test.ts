@@ -73,12 +73,104 @@ describe('Phiên bản của mình · HTTP và PostgreSQL', { skip: process.env.
     const tool = commandByName('hoc_tap')!;
     const ctx = { userId: a.id, agent: null, scopes: ['read' as const], tokenId: 1, signal: new AbortController().signal };
     const agent = { id: 1, userId: a.id, ownerId: a.id, workspaceId: 1, status: 'ACTIVE', projectIds: null };
-    for (const action of ['dash_week', 'dash_add', 'dash_edit', 'dash_done', 'dash_undone', 'dash_note', 'dash_review']) {
+    for (const action of ['dash_week', 'dash_learned', 'dash_add', 'dash_edit', 'dash_done', 'dash_undone', 'dash_note', 'dash_review']) {
       const args = { action, who: 'gpt', title: tag, id: 'D12', note: tag };
-      if (action !== 'dash_week') await assert.rejects(tool.run(ctx, args), /read-only/);
+      if (action !== 'dash_week' && action !== 'dash_learned') await assert.rejects(tool.run(ctx, args), /read-only/);
       await assert.rejects(tool.run({ ...ctx, agent, scopes: ['read', 'write'] }, args), { code: 'WORK_AGENT_FORBIDDEN' });
     }
     assert.equal(await prisma.growthProfile.count({ where: { userId: a.id } }), 0);
+  });
+
+  it('sổ hiểu bài lưu khi tích, tìm bỏ dấu, giữ lời nhắn và chỉ hiện cho chủ việc', async () => {
+    const a = await tao(), b = await tao(), run = await hocTap(a), khac = await hocTap(b);
+    const g = await goi(a, 'POST', '/muc-tieu', { ...goal, title: 'Đại số' });
+    const v = await goi(a, 'POST', '/viec', { title: 'Mảng', goalId: g.id, linkUrl: '/hoc-tap' });
+    const url = '/viec/' + v.id;
+    const ghi = { xong: true, hocDuoc: 'Đổi thứ tự', conMo: 'Chỉ số' };
+    const kq = await goi(a, 'POST', url + '/xong', ghi);
+    assert.deepEqual([kq.viec.hocDuoc, kq.viec.conMo], [ghi.hocDuoc, ghi.conMo]);
+    const doc = () => prisma.dashboardTask.findUniqueOrThrow({ where: { id: v.id } });
+    const luc = (await doc()).hocDuocLuc!;
+    assert.ok(luc);
+    await goi(a, 'POST', url + '/xong', ghi);
+    assert.deepEqual((await doc()).hocDuocLuc, luc);
+    await goi(a, 'PATCH', url, { conMo: 'a'.repeat(1001) }, 400);
+    await goi(a, 'POST', url + '/xong', { xong: true, hocDuoc: 'a'.repeat(4001) }, 400);
+    await goi(b, 'PATCH', url, { hocDuoc: 'B' }, 404);
+    await goi(b, 'POST', url + '/xong', ghi, 404);
+    await run({ action: 'dash_note', id: 'D' + v.id, who: 'gpt', chu: tag });
+    const [m] = await goi(a, 'GET', '/so-hieu-bai?q=doi%20thu%20tu&mon=DAI%20SO');
+    assert.deepEqual([m.viecId, m.ngay, m.linkUrl, m.loiNhan[0].chu], [v.id, ngayDiaPhuong(luc, MUI_GIO), '/hoc-tap', tag]);
+    assert.deepEqual(await goi(b, 'GET', '/so-hieu-bai'), []);
+    await goi(b, 'GET', '/so-hieu-bai?truoc=' + v.id, undefined, 404);
+    const query = { action: 'dash_learned', date: m.ngay };
+    assert.equal((await run(query))[0].viecId, 'D' + v.id);
+    assert.deepEqual(await khac(query), []);
+    await goi(a, 'PATCH', url, { hocDuoc: null });
+    const [conMo] = await run({ action: 'dash_learned', from: doiNgay(m.ngay, -1), to: doiNgay(m.ngay, 1) });
+    assert.deepEqual([conMo.hocDuoc, conMo.conMo], [null, ghi.conMo]);
+    await goi(a, 'PATCH', url, { conMo: '' });
+    assert.deepEqual(await goi(a, 'GET', '/so-hieu-bai'), []);
+  });
+
+  it('sổ phân trang 30 mục cùng thời điểm và ôn lại sau một ngày nếu chưa nhớ', async () => {
+    const a = await tao(), b = await tao(), ngay = hn();
+    const hocDuocLuc = lucDiaPhuong(doiNgay(ngay, -3), '12:00', MUI_GIO);
+    const data = { userId: a.id, date: ngay, scope: 'today', title: tag, hocDuoc: 'Ghi chú', hocDuocLuc };
+    await prisma.dashboardTask.createMany({ data: Array.from({ length: 31 }, () => data) });
+    const ds = await goi(a, 'GET', '/so-hieu-bai');
+    assert.equal(ds.length, 30);
+    const sau = await goi(a, 'GET', '/so-hieu-bai?truoc=' + ds[29].viecId);
+    assert.equal(sau.length, 1);
+    assert.ok(!ds.some((x: any) => x.viecId === sau[0].viecId));
+    const on = (await goi(a, 'GET', '/hom-nay')).onLai;
+    assert.equal(on.viecId, ds[0].viecId);
+    const url = '/so-hieu-bai/' + on.viecId + '/on';
+    await goi(b, 'POST', url, { nho: true }, 404);
+    assert.equal((await goi(a, 'POST', url, { nho: false })).onLaiNgay, doiNgay(ngay, 1));
+    assert.equal((await goi(a, 'GET', '/hom-nay')).onLai.viecId, ds[1].viecId);
+    const { onLai } = await import('../services/phatTrien/hieuBai.js');
+    const p = { userId: a.id, timezone: MUI_GIO };
+    assert.equal((await onLai(prisma, p, doiNgay(ngay, 1)))?.viecId, on.viecId);
+    await goi(a, 'POST', '/so-hieu-bai/' + ds[1].viecId + '/on', { nho: true });
+    assert.equal((await goi(a, 'GET', '/hom-nay')).onLai.viecId, ds[2].viecId);
+  });
+
+  it('MCP kiểm đường dẫn, đặt giờ nhắc theo hồ sơ và rút gọn ghi chú trong tuần', async () => {
+    const a = await tao(), run = await hocTap(a);
+    await goi(a, 'PUT', '/ho-so', { timezone: 'Asia/Tokyo' });
+    const date = '2027-01-04', who = 'gpt';
+    const v = await run({ action: 'dash_add', who, title: 'Đọc', date, time: '08:30', link: '/hoc-tap' });
+    assert.equal(v.linkUrl, '/hoc-tap');
+    assert.equal(v.remindAt.toISOString(), '2027-01-03T23:30:00.000Z');
+    const edit = { action: 'dash_edit', who, id: v.id };
+    await assert.rejects(run({ ...edit, link: 'javascript:alert(1)' }));
+    await assert.rejects(run({ ...edit, remind: '24:00' }));
+    const sua = await run({ ...edit, remind: '08:00', link: 'https://example.com/a' });
+    assert.equal(sua.remindAt.toISOString(), '2027-01-03T23:00:00.000Z');
+    assert.equal(sua.linkUrl, 'https://example.com/a');
+    assert.deepEqual((await run({ ...edit, remind: '' })).remindAt, v.remindAt);
+    await goi(a, 'PATCH', '/viec/' + v.id.slice(1), { hocDuoc: 'Đ'.repeat(81) });
+    const text = await run({ action: 'dash_week', date });
+    assert.ok(text.includes('Đ'.repeat(80)) && !text.includes('Đ'.repeat(81)));
+  });
+
+  it('progress loại môn cũ có nguy cơ 99% và chỉ tính quá hạn của môn còn trong kỳ', async () => {
+    const a = await tao(), run = await hocTap(a), userId = a.id;
+    const ngay = hn();
+    for (const [maMon, le] of [['CU', -21], ['MOI', 0]] as const) {
+      const ky = await prisma.hocKy.create({ data: { userId, ten: maMon, batDau: new Date(doiNgay(thuHai(ngay), le)),
+        soTuan: 2, tuanThi: 2 } });
+      const mon = await prisma.monHocKy.create({ data: { userId, hocKyId: ky.id, maMon, ten: maMon } });
+      await prisma.nhiemVuHoc.create({ data: { userId, monId: mon.id, tuan: 1, loai: 'LAB', tieuDe: maMon,
+        hanChot: new Date(doiNgay(ngay, -1)) } });
+      await prisma.ruiRoHocNgay.create({ data: { userId, monId: mon.id, ngay: new Date(ngay), tyLe: le ? 99 : 30, tienDo: 0 } });
+    }
+    const bc = await run({ action: 'progress', format: 'json' });
+    assert.equal(bc.monKyTruoc, 1);
+    assert.deepEqual(bc.mon.map((m: any) => [m.ma, m.quaHan, m.ruiRoTruot]), [['hoc_tap:MOI', 1, 30]]);
+    assert.match(bc.baoCao, /1 môn kỳ trước, đã kết thúc/);
+    assert.doesNotMatch(bc.baoCao + bc.deXuat.join(' '), /CU|99%/);
   });
 
   it('MCP nhóm bạn chống trùng đồng thời, chỉ sửa việc và mục tiêu của mình', async () => {

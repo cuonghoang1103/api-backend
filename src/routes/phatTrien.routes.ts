@@ -16,6 +16,7 @@ import { danhGiaTuan, luuTuan } from '../services/phatTrien/tuan.js';
 import { ghiSo, khoaHoSo, suKien, type Tx } from '../services/phatTrien/soDiem.js';
 import { dungTapTrung, hoanTatViec, kemViec, layViec, luuViec, viec, vong } from '../services/phatTrien/viec.js';
 import { daDoc, docTin } from '../services/phatTrien/tin.js';
+import { daOn, soHieuBai } from '../services/phatTrien/hieuBai.js';
 import { cat, chonViecCu, hoanTac } from '../services/phatTrien/viecCu.js';
 import { chup, goc, xemNhanVat } from '../services/phatTrien/nhanVat.js';
 import { dsThu, moThu, vietThu } from '../services/phatTrien/thu.js';
@@ -68,6 +69,18 @@ async function docTuan(userId: number, query: unknown) {
   const ngay = k.ngay.optional().parse(query) ?? ngayDiaPhuong(now, timezone);
   return { p: { userId, timezone }, ngay, now };
 }
+router.get('/so-hieu-bai', api(async (u, r) => {
+  const { p } = await docTuan(u, undefined);
+  const loc = z.object({
+    q: z.string().trim().max(200).optional(), mon: z.string().trim().max(200).optional(),
+    truoc: z.union([k.ngay, z.coerce.number().pipe(k.id)]).optional(),
+  }).parse({ ...r.query, truoc: r.query.truoc || undefined });
+  return soHieuBai(prisma, p, loc);
+}));
+router.post('/so-hieu-bai/:viecId/on', api((u, r) => giaoDich(u, (tx, _, ngay) => {
+  const { nho } = z.object({ nho: z.boolean() }).strict().parse(r.body);
+  return daOn(tx, u, k.id.parse(Number(r.params.viecId)), ngay, nho);
+})));
 router.get('/lich', api(async (u, r) => {
   const { p, ngay, now } = await docTuan(u, r.query.tu);
   return lichTuan(prisma, p, ngay, now);
@@ -101,8 +114,9 @@ router.post('/viec', api((u, r) => hoatDong(u, (tx, p, ngay) =>
 router.patch('/viec/:id', api((u, r) => hoatDong(u, (tx, p, ngay) =>
   luuViec(tx, p, ngay, k.viec.partial().parse(r.body), ma(r)))));
 router.post('/viec/:id/xong', api(async (u, r) => {
-  const { xong } = z.object({ xong: z.boolean() }).strict().parse(r.body);
-  const { viec, muc, vong, suKien, lenMuc } = await prisma.$transaction(tx => hoanTatViec(tx, u, ma(r), xong), { maxWait: 10000, timeout: 15000 });
+  const { xong, ...ghiChu } = k.hieuBai.extend({ xong: z.boolean() }).parse(r.body);
+  const { viec, muc, vong, suKien, lenMuc } = await prisma.$transaction(
+    tx => hoanTatViec(tx, u, ma(r), xong, ghiChu), { maxWait: 10000, timeout: 15000 });
   return { viec, muc, vong, suKien, lenMuc };
 }));
 router.post('/viec/:id/tap-trung', api((userId, r) => hoatDong(userId, async (tx, p, _, now) => {

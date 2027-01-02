@@ -19,12 +19,12 @@ import * as caNhan from '../../hocTap/viecCaNhan.js';
 import { docMaViec, veHomNay, veTuan } from '../../hocTap/veHocTap.js';
 import { chayHocLieu, HOC_LIEU_ACTIONS } from '../../hocLieu/chay.js';
 import { DASH_GHI, nhomBan } from '../../phatTrien/nhomBan.js';
-import { troLy } from '../../phatTrien/kiemTra.js';
+import { link, troLy } from '../../phatTrien/kiemTra.js';
 import { defineTool, mcpOnly, type ToolDef } from './types.js';
 
 const bad = (m: string) => new BadRequestError(m, 'VALIDATION_ERROR');
 const ACTIONS = ['today', 'week', 'list_personal', 'start', 'add', 'edit', 'done', 'undone',
-  'dash_week', ...DASH_GHI, ...HOC_LIEU_ACTIONS] as const;
+  'dash_week', 'dash_learned', ...DASH_GHI, ...HOC_LIEU_ACTIONS] as const;
 const DOC_HOC_LIEU = new Set<string>(HOC_LIEU_ACTIONS);
 const WRITES = new Set<string>(['start', 'add', 'edit', 'done', 'undone', ...DASH_GHI]);
 
@@ -38,8 +38,8 @@ const hocTapTool = defineTool({
     + 'list_personal (from/to YYYY-MM-DD) | start (id H<n>: starts the study timer) | '
     + 'add (title; optional date YYYY-MM-DD, time HH:MM, minutes 5–600, note) | edit (id C<n>; any of title/date/time/minutes/note; time "" removes the time) | '
     + 'done / undone (id C<n>). Adding a timed personal task re-schedules overlapping study blocks automatically. Delete on the web. '
-    + 'Dashboard (profile time zone): dash_week (7 days from date, tasks and goals); writes require who. '
-    + 'dash_add (title, date, time, minutes, note, repeat, goal G<n>) | dash_edit (id D<n>, changed fields) | '
+    + 'Dashboard (profile time zone): dash_week (7 days from date) | dash_learned (date or from/to); writes require who. '
+    + 'dash_add (title, date, time, minutes, note, repeat, goal G<n>, link, remind HH:MM) | dash_edit (id D<n>, changed fields) | '
     + 'dash_done / dash_undone (id D<n>) | dash_note (chu, optional id D<n>) | dash_review (date, nhanXetClaude). '
     + 'STUDY MATERIALS (read-only, 24/11/2026) — when tutoring ALWAYS read the real material with these actions; never open a browser to scrape '
     + 'cuongthai.com (it hits "Log in" and cannot open lessons). Always give the user the returned deep link. Exercise answers are included so you '
@@ -59,6 +59,7 @@ const hocTapTool = defineTool({
     action: z.enum(ACTIONS),
     id: z.union([z.string().max(14), z.number().int().positive()]).optional().describe('"H12" study, "C5" personal or "D12" dashboard'),
     who: troLy.optional(), repeat: z.enum(['none', 'daily', 'weekly']).optional(),
+    link: link.or(z.literal('')).nullish(), remind: z.string().max(5).optional(),
     goal: z.union([z.string().regex(/^G?[1-9]\d{0,9}$/), z.number().int().positive()]).nullish(),
     chu: z.string().max(400).optional(), nhanXetClaude: z.string().max(10000).optional(),
     title: z.string().max(255).optional(),

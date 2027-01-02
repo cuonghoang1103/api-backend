@@ -12,7 +12,7 @@ import { MODE_DOI_CHIEU } from '../codeLab.cham.js';
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { BAI_TINH_TIEN_DO } from '../course/baiKhongTinh.js';
-import { dauTuanVN, ngayVN, danhGiaMon, chuoiNgay, veBaoCao, deXuat, type MonTienDo, type TongHop, type Diem, type CodeLabTongHop } from './tienDo.js';
+import { dauTuanVN, ngayVN, danhGiaMon, chuoiNgay, veBaoCao, deXuat, chiaMonTheoKy, type MonTienDo, type TongHop, type Diem, type CodeLabTongHop } from './tienDo.js';
 
 const WEB = () => (config.frontendUrl || 'https://cuongthai.com').replace(/(?<!\/)\/+$/, '');
 const NGAY = 86_400_000;
@@ -29,6 +29,9 @@ export async function tinhTienDo(userId: number, bayGio = new Date()): Promise<T
   const gio: Record<string, number> = {};
   const congGio = (d: Date | null | undefined, phut: number) => { const w = tuan(d); if (w) gio[w] = (gio[w] ?? 0) + phut / 60; };
 
+  const dsMon = await prisma.monHocKy.findMany({ where: { userId, hocKy: { userId } },
+    select: { id: true, hocKy: { select: { batDau: true, soTuan: true } } } });
+  const { monIds, monKyTruoc } = chiaMonTheoKy(dsMon, homNay);
   const [issues, nhiemVu, ruiRo, caNhan, tienDoBai, nop, thi, worklog] = await Promise.all([
     prisma.workIssue.findMany({
       where: { assigneeId: userId, deletedAt: null, dueDate: { not: null, gte: new Date(bayGio.getTime() - 150 * NGAY), lte: new Date(bayGio.getTime() + 45 * NGAY) }, children: { none: {} }, project: { archivedAt: null, deletedAt: null } },
@@ -36,11 +39,11 @@ export async function tinhTienDo(userId: number, bayGio = new Date()): Promise<T
       take: 3000,
     }),
     prisma.nhiemVuHoc.findMany({
-      where: { userId, hanChot: { gte: new Date(bayGio.getTime() - 150 * NGAY) } },
+      where: { userId, monId: { in: monIds }, hanChot: { gte: new Date(bayGio.getTime() - 150 * NGAY) } },
       select: { monId: true, tieuDe: true, hanChot: true, trangThai: true, diem: true, nopLuc: true, chamLuc: true, thoiLuongPhut: true, mon: { select: { maMon: true, ten: true } } },
       take: 3000,
     }),
-    prisma.ruiRoHocNgay.findMany({ where: { userId }, orderBy: { ngay: 'desc' }, take: 50, select: { monId: true, tyLe: true } }),
+    prisma.ruiRoHocNgay.findMany({ where: { userId, monId: { in: monIds } }, orderBy: { ngay: 'desc' }, take: 50, select: { monId: true, tyLe: true } }),
     prisma.viecCaNhan.findMany({ where: { userId, xongLuc: { gte: tu60 } }, select: { xongLuc: true, thoiLuongPhut: true } }),
     prisma.lessonProgress.findMany({
       where: { enrollment: { userId }, isCompleted: true, completedAt: { gte: tu60 } },
@@ -155,7 +158,7 @@ export async function tinhTienDo(userId: number, bayGio = new Date()): Promise<T
 
   const ngayTuanNay = [...ngayHoc].filter((d) => d >= tuanNay && d <= homNay).length;
   const t: TongHop = {
-    homNay,
+    homNay, monKyTruoc,
     mon: mon.filter((m) => m.tong > 0).map(danhGiaMon).sort((a, b) => b.quaHan - a.quaHan || b.sapToi7Ngay - a.sapToi7Ngay),
     codeLab: [...theoTrack.values()].sort((a, b) => b.nop - a.nop),
     thi: diemThi, thiTuanNay: tbThi(tuanNay), thiTuanTruoc: tbThi(tuanTruoc),

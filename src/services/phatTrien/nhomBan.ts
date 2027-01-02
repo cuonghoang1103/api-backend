@@ -1,6 +1,7 @@
 import { prisma } from '../../config/database.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
 import * as k from './kiemTra.js';
+import { soHieuBai } from './hieuBai.js';
 import { docLich } from './lich.js';
 import { mucTieu } from './mucTieu.js';
 import { doiNgay, MUI_GIO, ngayDiaPhuong, thuHai } from './ngay.js';
@@ -18,24 +19,32 @@ function maViec(id: unknown) {
   return k.id.parse(Number(m[1]));
 }
 
-async function docTuan(userId: number, date?: string) {
+async function docTuan(userId: number, a: Lenh) {
   const now = new Date();
   const p = await prisma.growthProfile.findUnique({ where: { userId }, select: { timezone: true } });
   const timezone = p?.timezone ?? MUI_GIO;
-  const tu = date ?? ngayDiaPhuong(now, timezone);
+  if (a.action === 'dash_learned') {
+    const from = k.ngay.optional().parse(a.date ?? a.from);
+    const to = k.ngay.optional().parse(a.date ?? a.to);
+    const ds = await soHieuBai(prisma, { userId, timezone }, { from, to });
+    return ds.map(v => ({ ...v, viecId: 'D' + v.viecId }));
+  }
+  const tu = a.date ?? ngayDiaPhuong(now, timezone);
   const ngay = Array.from({ length: 7 }, (_, i) => doiNgay(tu, i));
   const [{ lich, viec }, goals] = await Promise.all([
     docLich(prisma, { userId, timezone }, ngay, now),
     mucTieu(userId),
   ]);
-  const that = new Set(viec.map(v => v.id + ':' + v.date));
+  const that = new Map(viec.map(v => [v.id + ':' + v.date, v]));
   const dong = [timezone];
   for (const n of lich.ngay) {
     dong.push(n.ngay);
     for (const m of n.muc) {
-      const ma = m.loai === 'VIEC' ? 'D' + m.id + (that.has(m.id + ':' + m.ngay) ? '' : ' (dự kiến)') : m.loai;
+      const v = m.loai === 'VIEC' ? that.get(m.id + ':' + m.ngay) : undefined;
+      const ma = m.loai === 'VIEC' ? 'D' + m.id + (v ? '' : ' (dự kiến)') : m.loai;
       const gio = m.batDau ? m.batDau + (m.ketThuc ? '–' + m.ketThuc : '') : '';
       dong.push([gio, ma, m.trangThai, m.tieuDe, m.phu].filter(Boolean).join(' '));
+      if (v?.hocDuoc) dong.push('  Học được: ' + [...v.hocDuoc.replace(/\s+/gu, ' ')].slice(0, 80).join(''));
     }
   }
   dong.push('Mục tiêu', ...goals.filter(g => g.status === 'ACTIVE').map(g => 'G' + g.id + ' ' + g.title));
@@ -45,11 +54,12 @@ async function docTuan(userId: number, date?: string) {
 type Lenh = {
   action: string; who?: string; id?: number | string; title?: string; date?: string; time?: string;
   minutes?: number; note?: string; repeat?: string; goal?: number | string | null; chu?: string; nhanXetClaude?: string;
+  from?: string; to?: string; link?: string | null; remind?: string;
 };
 
 export async function nhomBan(userId: number, a: Lenh) {
   const date = k.ngay.optional().parse(a.date);
-  if (a.action === 'dash_week') return docTuan(userId, date);
+  if (a.action === 'dash_week' || a.action === 'dash_learned') return docTuan(userId, a);
   const who = k.troLy.parse(a.who);
   if (a.action === 'dash_done' || a.action === 'dash_undone') {
     const id = maViec(a.id);
@@ -72,10 +82,11 @@ export async function nhomBan(userId: number, a: Lenh) {
     if (a.action !== 'dash_add' && a.action !== 'dash_edit') throw new BadRequestError('Lệnh không hợp lệ');
     const goalId = typeof a.goal === 'string' ? Number(a.goal.replace(/^G/, '')) : a.goal;
     const input = { title: a.title, date, batDau: a.time === '' ? null : a.time, estimateMinutes: a.minutes,
-      note: a.note, repeat: a.repeat, goalId };
+      note: a.note, repeat: a.repeat, goalId, linkUrl: a.link === '' ? null : a.link };
     const sua = a.action === 'dash_edit';
     const data = sua ? k.viec.partial().parse(input) : k.viec.parse(input);
-    const v = await luuViec(tx, p, ngay, data, sua ? maViec(a.id) : undefined, who);
+    const remind = a.remind === '' ? '' : k.gio.optional().parse(a.remind);
+    const v = await luuViec(tx, p, ngay, data, sua ? maViec(a.id) : undefined, { who, remind });
     await chup(tx, p, now);
     return { ...v, id: 'D' + v.id };
   }, { timeout: 15000 });

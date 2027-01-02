@@ -2,6 +2,22 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { danhDauChongGio, goiYTuan, kyLap, ngayTrongTuan } from './lichLuat.js';
 import { gioDiaPhuong, lucDiaPhuong, ngayDiaPhuong, tuanCanNhin } from './ngay.js';
+import { canOn } from './onLai.js';
+
+test('ôn từ ngày viết theo hồ sơ, bỏ lượt đã ôn và hỏi lại vào hôm sau khi chưa nhớ', () => {
+  const v = { hocDuocLuc: new Date('2026-12-31T17:15:00Z'), onLanCuoi: null, onLaiNgay: null };
+  const tz = 'Asia/Ho_Chi_Minh';
+  const ngay = (n: number) => '2027-01-' + String(n).padStart(2, '0');
+  for (const n of [1, 2, 3, 4, 8, 9, 22, 23]) {
+    assert.equal(canOn(v, ngay(n), tz), [2, 4, 8, 22].includes(n));
+  }
+  assert.equal(canOn(v, ngay(1), 'UTC'), true);
+  assert.equal(canOn({ ...v, onLanCuoi: ngay(2) }, ngay(2), tz), false);
+  const quen = { ...v, onLanCuoi: ngay(2), onLaiNgay: ngay(3) };
+  assert.equal(canOn(quen, ngay(2), tz), false);
+  assert.equal(canOn(quen, ngay(3), tz), true);
+  assert.equal(canOn(quen, ngay(5), tz), true);
+});
 
 test('chồng giờ đánh dấu cả hai phía, kể cả khoảng lồng nhau, tách ngày và bỏ giờ trống', () => {
   const muc = (batDau: string | null, ketThuc: string | null, ngay = '2027-01-01') => ({ ngay, batDau, ketThuc });

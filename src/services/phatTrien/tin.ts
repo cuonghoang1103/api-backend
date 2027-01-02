@@ -5,7 +5,7 @@ import type * as k from './kiemTra.js';
 import type { Tx } from './soDiem.js';
 import { layViec } from './viec.js';
 
-function tin({ id, tu, chu, viecId, docLuc, createdAt }: GrowthMessage) {
+export function tin({ id, tu, chu, viecId, docLuc, createdAt }: GrowthMessage) {
   return { id, tu, chu, viecId, docLuc, createdAt, chuaDoc: !docLuc };
 }
 

@@ -6,7 +6,7 @@ export const id = z.number().int().positive().max(2147483647);
 export const ngay = z.string().refine(isValidIsoDate);
 export const thang = z.string().refine(v => isValidIsoDate(v + '-01'));
 export const timezone = z.string().max(64).refine(muiGioHopLe);
-const gio = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+export const gio = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const moc = z.string().datetime({ offset: true }).refine(v => isValidIsoDate(v.slice(0, 10)) && Number.isFinite(Date.parse(v))).transform(v => new Date(v));
 const chu = (n: number) => z.string().trim().min(1).max(n);
 const title = chu(200);
@@ -36,7 +36,11 @@ export const tin = z.object({ tu: troLy, chu: chu(400), viecId: id.optional() })
 export const ngayNay = z.object({ energy: z.number().int().min(1).max(3).nullish(), answer: z.string().max(4000).nullish(),
   learned: z.string().max(4000).nullish(), closed: z.boolean().optional() }).strict();
 
+export const hieuBai = z.object({
+  hocDuoc: z.string().trim().max(4000).nullish(), conMo: z.string().trim().max(1000).nullish(),
+}).strict();
 export const viec = z.object({
+  ...hieuBai.shape,
   batDau: gio.nullish(),
   title: chu(500), date: ngay.optional(), priority: z.number().int().min(0).max(3).optional(),
   repeat: z.enum(['none', 'daily', 'weekly', 'monthly']).optional(), dueAt: moc.nullish(), remindAt: moc.nullish(),

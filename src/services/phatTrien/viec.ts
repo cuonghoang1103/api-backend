@@ -7,6 +7,7 @@ import { scopeDate } from '../../utils/dashboard.js';
 import { khiTichXong } from '../dashboard/chamCong.js';
 import { dauNgay, doiNgay, gioDiaPhuong, lucDiaPhuong, MUI_GIO, ngayDiaPhuong } from './ngay.js';
 import { kyLap } from './lichLuat.js';
+import { ghiHieuBai } from './hieuBai.js';
 import { chup } from './nhanVat.js';
 import { khoaViec } from './luat.js';
 import { docMuc, ghiSo, khoaHoSo, suKien, type Tx } from './soDiem.js';
@@ -30,6 +31,7 @@ export function viec(t: DayDu, timezone: string) {
     linkUrl, linkLabel, estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt } = t;
   return { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, noteId, linkUrl, linkLabel,
     themBoi: t.addedBy,
+    hocDuoc: t.hocDuoc, conMo: t.conMo,
     batDau: t.batDauAt ? gioDiaPhuong(t.batDauAt, timezone) : null,
     estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt,
     category: t.category ?? t.goal?.category ?? null, categoryName: t.goal?.categoryName ?? null,
@@ -46,15 +48,22 @@ type SuaViec = Partial<z.infer<typeof k.viec>>;
 type TroLy = z.infer<typeof k.troLy>;
 
 // Cả HTTP và MCP đi qua cùng kiểm tra liên kết, giờ địa phương và số lần dời.
-export async function luuViec(tx: Tx, p: GrowthProfile, ngay: string, input: SuaViec, id?: number, troLy?: TroLy) {
+export async function luuViec(tx: Tx, p: GrowthProfile, ngay: string, input: SuaViec, id?: number,
+  troLy?: { who: TroLy; remind?: string }) {
   const { userId, timezone } = p;
-  const { noteId, batDau, ...data } = input;
+  const { noteId, batDau, hocDuoc, conMo, ...data } = input;
   const cu = id ? await layViec(tx, userId, id) : undefined;
   const date = data.date ?? cu?.date ?? ngay;
   const title = data.title ?? cu?.title;
   if (!title) throw new BadRequestError('Thiếu tên việc');
   const refs = await kiemLienKet(tx, userId, { ...data, noteId }, cu);
   const batDauAt = gioViec(date, timezone, batDau, cu);
+  const ghiChu = ghiHieuBai(cu, { hocDuoc, conMo }, new Date());
+  if (troLy && (troLy.remind !== undefined || batDauAt !== undefined || !cu)) {
+    const gio = troLy.remind || (cu?.remindAt && date !== cu.date && troLy.remind === undefined
+      ? gioDiaPhuong(cu.remindAt, timezone) : null);
+    data.remindAt = gio ? gioViec(date, timezone, gio) : batDauAt === undefined ? cu?.batDauAt : batDauAt;
+  }
   const include = kemViec(userId);
   if (troLy && (!cu || cu.title !== title || cu.date !== date)) {
     const khoa = (s: string) => s.replace(/\s+/gu, '').toLowerCase();
@@ -65,11 +74,11 @@ export async function luuViec(tx: Tx, p: GrowthProfile, ngay: string, input: Sua
   }
   if (!cu) {
     return viec(await tx.dashboardTask.create({ data: {
-      userId, scope: 'today', ...data, title, date, batDauAt, ...refs, addedBy: troLy,
+      userId, scope: 'today', ...data, title, date, batDauAt, ...refs, ...ghiChu, addedBy: troLy?.who,
     }, include }), timezone);
   }
   return viec(await tx.dashboardTask.update({ where: { userId, id: cu.id, archivedAt: null }, data: {
-    ...data, ...refs, batDauAt, remindedAt: data.remindAt !== undefined ? null : undefined,
+    ...data, ...refs, ...ghiChu, batDauAt, remindedAt: data.remindAt !== undefined ? null : undefined,
     postponedCount: date > cu.date ? { increment: 1 } : undefined,
   }, include }), timezone);
 }
@@ -155,8 +164,12 @@ export async function hoanTatViec(tx: Tx, userId: number, id: number, xong: bool
   const localDate = ngayDiaPhuong(now, p.timezone);
   const truoc = await layViec(tx, userId, id);
   const where = { id, userId, archivedAt: null };
+  const ghiChu = ghiHieuBai(truoc, {
+    hocDuoc: typeof sua.hocDuoc === 'string' || sua.hocDuoc === null ? sua.hocDuoc : undefined,
+    conMo: typeof sua.conMo === 'string' || sua.conMo === null ? sua.conMo : undefined,
+  }, now);
   if (Object.keys(sua).length) await tx.dashboardTask.update({ where, data: {
-    ...sua, postponedCount: typeof sua.date === 'string' && sua.date > truoc.date ? { increment: 1 } : undefined,
+    ...sua, ...ghiChu, postponedCount: typeof sua.date === 'string' && sua.date > truoc.date ? { increment: 1 } : undefined,
   } });
   const mucCu = await docMuc(tx, p);
   const doi = xong === undefined ? false : (await tx.dashboardTask.updateMany({

@@ -99,6 +99,7 @@ export function danhGiaMon(m: MonTienDo): DanhGiaMon {
 export interface CodeLabTongHop { track: string; nop: number; dat: number; link?: string }
 export interface TongHop {
   homNay: string;
+  monKyTruoc?: number;
   mon: DanhGiaMon[];
   codeLab: CodeLabTongHop[];
   thi: Diem[];
@@ -106,6 +107,15 @@ export interface TongHop {
   gioTuanNay: number; gioTuanTruoc: number;
   chuoi: number;
   ngayHocTuanNay: number;
+}
+
+// batDau là ngày lịch (@db.Date). Ngày đầu sau tuần cuối là mốc loại môn khỏi báo cáo.
+export function chiaMonTheoKy(ds: { id: number; hocKy: { batDau: Date; soTuan: number } }[], homNay: string) {
+  const dangHoc = ds.filter(({ hocKy }) => {
+    const sauKy = new Date(+hocKy.batDau + hocKy.soTuan * 7 * 86_400_000);
+    return homNay < sauKy.toISOString().slice(0, 10);
+  });
+  return { monIds: dangHoc.map(m => m.id), monKyTruoc: ds.length - dangHoc.length };
 }
 
 /** Lời khuyên CỤ THỂ, xếp theo mức gấp. Mỗi dòng một việc làm được ngay, có link khi có. */
@@ -133,8 +143,9 @@ export function deXuat(t: TongHop): string[] {
 export function veBaoCao(t: TongHop): string {
   const dong: string[] = [`# Tiến độ & đánh giá — ${t.homNay}`,
     `**Tuần này:** ${t.gioTuanNay.toFixed(1)} giờ (tuần trước ${t.gioTuanTruoc.toFixed(1)}) · học ${t.ngayHocTuanNay}/7 ngày · chuỗi ${t.chuoi} ngày liên tiếp.`];
-  if (t.mon.length) {
+  if (t.mon.length || t.monKyTruoc) {
     dong.push('## Theo môn / dự án học');
+    if (t.monKyTruoc) dong.push(`${t.monKyTruoc} môn kỳ trước, đã kết thúc`);
     for (const m of t.mon) {
       dong.push(`- **${m.ten}** — ${m.xong}/${m.tong} (${m.phanTram}%) · ${NHAN_LICH[m.lich]}${m.quaHan ? ` (quá hạn ${m.quaHan})` : ''} · ${MUI_TEN[m.xuHuong]} · tuần này xong ${m.xongTuanNay} (tuần trước ${m.xongTuanTruoc}) · 7 ngày tới ${m.sapToi7Ngay} việc${m.diemTBTuanNay != null ? ` · điểm TB tuần ${m.diemTBTuanNay.toFixed(1)}` : ''}${m.ruiRoTruot != null ? ` · nguy cơ trượt ${m.ruiRoTruot}%` : ''}${m.link ? ` · ${m.link}` : ''}`);
     }

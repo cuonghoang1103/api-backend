@@ -190,7 +190,7 @@ describe('Registry lệnh dùng chung (đợt 3C)', async () => {
     const actions = t!.input.shape.action.options as string[];
     assert.deepEqual([...actions].sort(), [
       'add', 'done', 'edit', 'exam', 'exercises', 'lesson', 'links', 'list_personal', 'outline', 'progress', 'search', 'start', 'today', 'undone', 'week',
-      'dash_week', 'dash_add', 'dash_edit', 'dash_done', 'dash_undone', 'dash_note', 'dash_review',
+      'dash_week', 'dash_learned', 'dash_add', 'dash_edit', 'dash_done', 'dash_undone', 'dash_note', 'dash_review',
     ].sort());
     assert.match(t!.description, /never mark it done/);
     // 24/11/2026: + học liệu & tiến độ (đọc). Lệnh khai đọc (readOnlyHint) để gia sư đọc bài không phải duyệt từng lượt;

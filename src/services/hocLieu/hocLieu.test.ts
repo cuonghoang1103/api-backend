@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { describe, it, after } from 'node:test';
 import { htmlSangMd, khoiSangMd, baiSachSangMd, phuDeSangVanBan, catTrang, chuNoiTuyen, chuanTim } from './veMarkdown.js';
 import { nhomDekiru, _datNguonLay, mucLuc, timBuoi } from './sachHoc.js';
-import { xuHuong, trangThaiLich, chuoiNgay, diemYeu, danhGiaMon, deXuat, veBaoCao, dauTuanVN, ngayVN, type TongHop } from './tienDo.js';
+import { xuHuong, trangThaiLich, chuoiNgay, diemYeu, danhGiaMon, deXuat, veBaoCao, dauTuanVN, ngayVN, chiaMonTheoKy, type TongHop } from './tienDo.js';
 import { mucLucSach, noiDungMucSach } from './hocLieu.service.js';
 
 describe('veMarkdown — HTML bài học ⇒ markdown', () => {
@@ -159,6 +159,20 @@ describe('tiến độ — chấm điểm thuần', () => {
     const bc = veBaoCao(t);
     assert.match(bc, /JPD113\+123\*\* — 5\/20 \(25%\) · 🔴 chậm nhiều \(quá hạn 6\) · ↘ đi xuống/);
     assert.match(bc, /nhan-xet-tuan/);
+  });
+  it('hết ngày cuối kỳ theo giờ VN mới gộp các môn cũ thành một dòng', () => {
+    const hocKy = { batDau: new Date('2026-12-28'), soTuan: 1 };
+    const ds = [{ id: 1, hocKy }, { id: 2, hocKy }, { id: 3, hocKy: { ...hocKy, soTuan: 2 } }];
+    const ngay = ngayVN(new Date('2027-01-03T16:59:59Z'));
+    assert.deepEqual(chiaMonTheoKy(ds, ngay), { monIds: [1, 2, 3], monKyTruoc: 0 });
+    const homNay = ngayVN(new Date('2027-01-03T17:00:00Z'));
+    const { monIds, monKyTruoc } = chiaMonTheoKy(ds, homNay);
+    assert.deepEqual(monIds, [3]);
+    const t: TongHop = { homNay, monKyTruoc, mon: [], codeLab: [], thi: [], thiTuanNay: null, thiTuanTruoc: null,
+      gioTuanNay: 0, gioTuanTruoc: 0, chuoi: 0, ngayHocTuanNay: 0 };
+    const bc = veBaoCao(t);
+    assert.equal(bc.split('2 môn kỳ trước, đã kết thúc').length, 2);
+    assert.doesNotMatch(bc, /quá hạn|nguy cơ trượt/);
   });
   it('không có gì chậm ⇒ một lời khuyên giữ nhịp', () => {
     const t: TongHop = { homNay: '2026-12-10', mon: [], codeLab: [], thi: [], thiTuanNay: null, thiTuanTruoc: null, gioTuanNay: 5, gioTuanTruoc: 5, chuoi: 4, ngayHocTuanNay: 3 };

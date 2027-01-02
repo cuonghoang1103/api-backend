@@ -3,6 +3,7 @@ import { prisma } from '../../config/database.js';
 import { todayIso } from '../../utils/dashboard.js';
 import { docLich } from './lich.js';
 import { docTin } from './tin.js';
+import { onLai } from './hieuBai.js';
 import { apnsSanSang } from '../push/apns.js';
 import { cauHoi } from './cauHoi.js';
 import { goiY } from './goiY.js';
@@ -85,7 +86,7 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
   const { ngay, hoSo: { timezone } } = data;
   const tu = doiNgay(ngay, -3);
   const weekStart = tuanCanNhin(ngay, gioDiaPhuong(now, timezone));
-  const [sapHan, no, viecCuKyTruoc, { lich }, daDong, tin] = await Promise.all([
+  const [sapHan, no, viecCuKyTruoc, { lich }, daDong, tin, on] = await Promise.all([
     sapToi(userId, ngay, timezone, 7, tu),
     prisma.debtScheduleItem.aggregate({ where: { userId, isPaid: false, debt: { userId, status: { not: 'PAID_OFF' } },
       dueDate: { lte: new Date(doiNgay(data.ngay, 3)) } }, _min: { dueDate: true }, _count: true }),
@@ -93,9 +94,10 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
     docLich(prisma, { userId, timezone }, [ngay, doiNgay(ngay, 1)], now),
     weekStart && prisma.growthWeek.findFirst({ where: { userId, weekStart, closedAt: { not: null } } }),
     docTin(prisma, userId, 1),
+    onLai(prisma, { userId, timezone }, ngay),
   ]);
   const tien = no._min.dueDate ? { soKhoan: no._count, ganNhat: todayIso(no._min.dueDate) } : null;
-  return { ...data, tinMoi: tin[0] ?? null, sapHan: sapHan.slice(0, 6), tien, viecCuKyTruoc, denLucNhinTuan: !!weekStart && !daDong,
+  return { ...data, onLai: on, tinMoi: tin[0] ?? null, sapHan: sapHan.slice(0, 6), tien, viecCuKyTruoc, denLucNhinTuan: !!weekStart && !daDong,
     lich: { homNay: lich.ngay[0].muc, ngayMai: lich.ngay[1].muc } };
 }
 

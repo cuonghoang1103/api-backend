@@ -1,3 +1,4 @@
+import {gocKim} from './net-kana.mjs'
 import * as T from 'three'
 import {xuong,bong,matTruoc} from './khoi.mjs'
 
@@ -8,7 +9,7 @@ export const doVat=['Đèn bàn','Chậu lá','Kệ sách','Thảm dệt','Cốc
   'Sổ tay','Máy nghe nhạc','Gối hoa','Lịch','Ống heo','Loa','Huy chương','Bình nước','Quả bóng',
   'Hộp thư','Chòm sao','Máy ảnh','Dây đèn']
 
-export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
+export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0,loiRa=false},gio){
   const nha=new T.Group(),dem=gio==='toi',chieu=gio==='chieu'
   nha.rotation.y=-.39
   const {hop,cau,que,day,tru,vong,sao,gop}=xuong(),s=xuong()
@@ -27,6 +28,14 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
   }
   for(let i=0;i<13;i++)hop(-1.37+i*.24,.235,-1.032,.229,.42,.045,nen)
   hop(.06,.46,-1.01,3.1,.055,.09,kem)
+  // Cửa ra lớp nằm trên lối giữa bàn và giá sách.
+  if(loiRa){
+    hop(.055,.71,-.939,1.01,1.42,.065,goDam,.03)
+    hop(.055,.68,-.895,.90,1.36,.048,0x7371b5)
+    hop(.055,.987,-.86,.68,.43,.026,kem)
+    s.hop(.055,.987,-.839,.61,.36,.014,dem?0x52577e:0x98d9fb)
+    cau(.398,.57,-.837,.047,.047,.047,vang)
+  }
   // Cửa sổ nổi và các nguồn sáng giữ màu về đêm.
   const troi=dem?0x393974:chieu?0xff936f:0x84dcff
   hop(-.995,1.135,-1,.85,.96,.09,go,.044)
@@ -117,12 +126,18 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
     for(let i=-1;i<2;i++)tru(-.81+i*.039,.682,-.515,.013,.175,mau[i+1],.013,-i*.22)
   }
   const disque=(x,y,z,r,d,c)=>cau(x,y,z,r,r,d,c)
+  const kim=[]
   if(muc>=6){
     disque(1.245,1.439,-1.003,.218,.05,doCam)
     disque(1.245,1.439,-.958,.186,.025,kem)
     for(let i=0;i<12;i++)disque(1.245+.151*Math.sin(i*.524),1.439+.151*Math.cos(i*.524),-.935,.011,.009,go)
-    que([1.245,1.44,-.92],[1.19,1.512,-.92],.012,dam)
-    que([1.245,1.44,-.92],[1.352,1.49,-.92],.009,dam)
+    for(const len of [.09,.14]){
+      const k=xuong()
+      k.que([0,0,0],[0,len,0],len<.1?.013:.009,dam)
+      const o=k.gop(nha,'Kim đồng hồ')
+      o.position.set(1.245,1.44,-.922)
+      kim.push(o)
+    }
     disque(1.245,1.44,-.91,.022,.012,doCam)
   }
   if(muc>=7){
@@ -167,9 +182,10 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
     }
   }
   if(muc>=14){
-    disque(-.315,1.292,-1.01,.137,.034,go)
-    disque(-.315,1.292,-.975,.116,.024,vang)
-    s.sao(-.315,1.292,-.94,.082,kem)
+    const y=loiRa?1.563:1.292
+    disque(-.315,y,-1.01,.137,.034,go)
+    disque(-.315,y,-.975,.116,.024,vang)
+    s.sao(-.315,y,-.94,.082,kem)
   }
   if(muc>=15){
     tru(-1.371,.202,.027,.069,.404,duong)
@@ -220,5 +236,32 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
     [-1.41,1.22,.7],[1.24,1.18,-.56],[1.31,.21,-.09],[-.315,1.29,-.94],[-1.37,.22,.03],
     [1.45,.14,.9],[-1.33,.67,.05],[-1.47,1.4,-.4],[-1.3,.54,-.09],[-1.46,1.62,.04],
   ][muc-1]
-  return {nha,table,vatMoi,soMoi}
+  let giay
+  function capNhat(gio,loi){
+    if(kim.length){
+      const {ngan,dai}=gocKim(gio)
+      kim[0].rotation.z=ngan
+      kim[1].rotation.z=dai
+    }
+    if(!loi)return
+    if(!giay){
+      const cv=document.createElement('canvas')
+      cv.width=640;cv.height=432
+      const map=new T.CanvasTexture(cv)
+      map.colorSpace=T.SRGBColorSpace
+      giay=new T.Mesh(new T.PlaneGeometry(.88,.594),new T.MeshBasicMaterial({map}))
+      giay.position.set(.055,.945,-.812)
+      nha.add(giay)
+    }
+    const map=giay.material.map,c=map.image.getContext('2d')
+    c.fillStyle='#fff4cb';c.fillRect(0,0,640,432)
+    c.textAlign='center'
+    loi.forEach((line,i)=>{
+      c.fillStyle=i===1?'#57398a':'#443448'
+      c.font=i===1?'bold 80px sans-serif':'64px sans-serif'
+      c.fillText(line,320,122+i*112,600)
+    })
+    map.needsUpdate=true
+  }
+  return {nha,table,vatMoi,soMoi,capNhat,get giay(){return giay}}
 }

@@ -5,6 +5,7 @@ import {taoKhung,apXuong,dangEmote,em,kep} from '../nhan-vat/emote.mjs'
 import {napDanhMuc,napMon,macBan} from '../nhan-vat/tu-do-ban.mjs'
 import {mac} from '../tu-do/mac.mjs'
 import {dongTac} from '../dien/hanh-dong.mjs'
+import {hanhTrinh,doSinhHoat} from './sinh-hoat.mjs'
 import {dungMon,mocQuai} from './dao-cu.mjs'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {matTruoc,xuong,tha,bong} from './khoi.mjs'
@@ -110,21 +111,46 @@ export async function taoBan(canvas,ma){
     g.add(o)
     return o
   })
-  let doMac,mon
+  let doMac,mon,daoCu
+  const duong=hanhTrinh()
+  let batDau=0,truoc,ngoai
+  function cuChi(ten){ngoai=ten;batDau=null}
   function dien(p,t,a={},tinh=false){
-    const {dangLam,chang=1,trangThai:tt}=p,ngu=tt==='NGU',met=tt==='MET',tap=tt==='TAP_TRUNG'
+    const song=p.song
+    const mungNgay=song && (p.mung || ['xong','len'].includes(a.loai)) && !tinh
+    const pose=song && duong(song,t,tinh,mungNgay)
+    if(song && !daoCu)daoCu=doSinhHoat(g)
+    if(song!==truoc){
+      if(song && !tinh)cuChi(song==='CHUAN_BI_NGU'?'buonNgu':song==='NGU'?'ngu':!truoc?'chao':null)
+      truoc=song
+    }
+    if(batDau===null || (pose && pose.toi<1))batDau=t
+    const di=pose?.di!=null
+    const hoc=!mungNgay && ['HOC_BAI','TIENG_NHAT','GO_CODE','TIENG_ANH','THI'].includes(song)
+    const {dangLam,chang=1,trangThai:tt}=p,ngu=song?!mungNgay && song==='NGU' && pose.toi>0:tt==='NGU',met=!song&&tt==='MET',tap=song?hoc:tt==='TAP_TRUNG'
+    if(pose){
+      g.visible=!pose.vang
+      if(!g.visible)return
+      g.position.set(pose.x,0,pose.z)
+      g.rotation.set(0,pose.theta,0)
+    }
     const {loai,u=1}=a,nhap=loai==='nhap',mung=['xong','len','nhapMo'].includes(loai),day=loai==='day'
-    const cam=ngu||nhap||mung||day?null:dangLam||(tap?'sach':null)
+    const cam=ngu||nhap||mung||mungNgay||day||di?null:song?({GO_CODE:'code',HOC_BAI:'sach',THI:'sach','TAP_THE_DUC':'the-duc'}[song]||null):dangLam||(tap?'sach':null)
+    if(mung)ngoai=null
+    const et=ngoai && pose?.toi===1 && !di && !tinh && !ngu && !p.focus && dangEmote(ma,ngoai==='chi'?'chao':ngoai,t-batDau)
+    const cu=et && !mung?et:null
+    const nhay=song && mung && !tinh && !ngu && !di?dangEmote(ma,'nhayMung',Math.max(0,(u-.16)/.84)*1.899):null
+    const dong=nhay||cu
     const lam=!!cam,co=p.cao*1.36
     g.scale.setScalar(co/san.height)
     const h=san.height
-    const ngoi=a.ngoi??Number(ngu||met||tap)
+    const ngoi=pose?Number(hoc&&!mungNgay)*pose.toi*(1-(nhay?.bao||0)):a.ngoi??Number(ngu||met||tap)
     const nang=em((u-.13)/.33)*(1-em((u-.66)/.34))
     const xem=nhap?em((u-.39)*6)*(1-em((u-.82)*6)):0
     const vui=mung||day?nang:tt==='KHOE'&&!lam?(tinh?.64:.56+.12*S(t*5)):0
     const doc=dangEmote(ma,cam==='code'?'goPhim':'docSach',.7+t%1.4)
     const d=dangEmote(ma,'docSach',.8)
-    const w=lam?a.cam??1:xem
+    const w=pose?(hoc?ngoi:lam?pose.toi:0):lam?a.cam??1:xem
     d.ha=ngoi*.76+vui*.12+(day||mung?.28*Math.sin(Math.PI*kep(u/.22))**2:0)
       +(tt==='KHOE'&&!tinh?.22*(.5+.5*S(t*5)):0)
     d.tai=vui*.54-ngoi*.28
@@ -140,19 +166,38 @@ export async function taoBan(canvas,ma){
       if(w)return nhap?{...b,w,h:[.01,-.14,.99]}:{...b,w}
       return {...b,w:doMac?0:.12+.16*(chang-1),h:[.44,-.86,.38]}
     })
-    const mat=ngu?'Mat_ngu':met?'Mat_met':mung&&u>.18&&u<.88?'Mat_cuoi_tit':
+    if(song==='TIENG_NHAT' && !di){
+      const i=t%5*1.55
+      d.tay[0]={...d.tay[0],w,h:[.12+.18*Math.cos(i*3),.02+.22*Math.sin(i*3),.94],duoi:1}
+    }
+    if(dong){
+      d.tay=dong.tay;d.tai=dong.tai;d.dau=dong.dau;d.ha+=dong.ha;d.lac=dong.lac
+      if(ngoai==='chi')d.tay[1]={...d.tay[1],w:dong.bao,h:[.94,-.24,.2],duoi:1}
+    }
+    const mat=dong?.mat?dong.mat:ngu?'Mat_ngu':met?'Mat_met':mung&&u>.18&&u<.88?'Mat_cuoi_tit':
       !tinh&&!nhap&&t%4.7>4.59?'Mat_ngu':'Mat_nghi'
     const nhin=nhap?[xem*(em((u-.65)*18)*1.56-.78),xem]:lam?[cam==='sach'?.38*S(t*2):0,w]:[0,ngoi*.45]
     const bieuTuong=ngu?'trang':met?'pin':mung?'sao':nhap?'tim':cam==='tieng-anh'?'not':cam==='thu'?'thu':cam==='sach'?'lich':'lenh'
-    san.draw(1,dongTac.Idle[0],t,0,mat,nhin,null,{choVe:true,tinh,giay:t,tui:doMac?.tui,
+    const noi=!mungNgay && song==='TIENG_ANH' && !di && !tinh
+    const diBo=di && san.clips.di
+    const soan=!mungNgay && song==='SOAN_CAP' && pose.toi===1 && !dong && san.clips.chinh_quai_cap
+    const clip=diBo?'di':soan?'chinh_quai_cap':dongTac.Idle[0]
+    if(soan)for(const tay of d.tay)tay.w=0
+    const quang=diBo?pose.di/(g.scale.x*(diBo.userData?.toc_do||.34)):t
+    san.draw(1,clip,ngu && pose?0:soan && tinh?soan.duration/2:quang,0,mat,dong?.nhin||nhin,noi?t:null,{
+      choVe:true,tinh,giay:t,tui:song?['SOAN_CAP','DI_HOC'].includes(song)||p.ve:doMac?.tui,
+      buoc:!ngu,mieng:noi?{hien:1,am:.45+.4*S(14*t),bet:.5+.5*S(9*t)}:null,
       bung:ma==='cuongmini'&&bieuTuong==='trang'?'ngu':ma==='cuongmini'?bieuTuong:'Nguc_'+bieuTuong,
-      y:bay?(tinh?0:.017*S(t*2.3))-.031*ngoi:0,
+      y:dong?.y||(bay?(tinh?0:.017*S(t*2.3))-.031*ngoi:0),
       xuong(){
         doMac?.nen(t)
         const q=k.dau.quaternion.clone(),hoan=apXuong(T,k,d)
         // Trước mặt là −Y trong hệ xương. Bù góc cúi của clip nghỉ tại cổ.
-        k.dau.quaternion.copy(k.dau.parent.getWorldQuaternion(new T.Quaternion()).invert())
-          .multiply(new T.Quaternion().setFromAxisAngle(new V(1,0,0),-Math.PI/2-.055+.05*Math.max(w,ngoi)+.013*(5-chang)))
+        if(!dong)k.dau.quaternion.copy(k.dau.parent.getWorldQuaternion(new T.Quaternion()).invert())
+          .multiply(g.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new V(1,0,0),-Math.PI/2-.055+.05*Math.max(w,ngoi)+.013*(5-chang)))
+        const coY=k.dau.position.y,coZ=k.dau.position.z
+        if(ngu && pose && ma==='cuongmini'){k.dau.position.y-=.163*pose.toi;k.dau.position.z+=.196*pose.toi}
+        if(ngu && pose)k.dau.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new V(0,0,1),-.94*pose.toi))
         const chan=buoc?.chan.map(({x})=>[x,x.position.y])
         for(const [x,y] of chan??[])x.position.y=y-.104*ngoi
         actor.updateMatrixWorld(true)
@@ -160,16 +205,28 @@ export async function taoBan(canvas,ma){
         return ()=>{
           doMac?.hoan()
           for(const [x,y] of chan??[])x.position.y=y
+          k.dau.position.y=coY;k.dau.position.z=coZ
           k.dau.quaternion.copy(q)
           hoan()
         }
       }})
-    actor.updateMatrixWorld(true)
+    if(song && ma==='cuongmini')for(const name of ['Ve_Balo','Ve_Balo_1','Ve_Balo_2','Ve_Quai']){
+      const o=actor.getObjectByName(name)
+      if(o)o.visible=!ngu && (p.ve===true || ['SOAN_CAP','DI_HOC'].includes(song))
+    }
+    if(ngu && pose){
+      const nam=em((pose.toi-.22)/.78)
+      g.rotation.set(0,Math.PI/2*nam,1.215*nam,'ZXY')
+      g.rotateOnWorldAxis(new V(0,1,0),.24)
+      g.position.y=(.401+(tinh?0:.005*S(t*Math.PI/1.8)))*g.scale.x*em(pose.toi*2.2)
+    }
+    vet.visible=!ngu||!pose
+    actor.updateWorldMatrix(true,true)
     ghe.visible=!!buoc&&ngoi>.01
     ghe.scale.setScalar(ngoi)
     vet.material.uniforms.dam.value=bay?.16:.33
     de.forEach((o,i)=>{
-      o.visible=!bay
+      o.visible=!bay&&(!ngu||!pose)
       if(buoc){
         const f=buoc.chan[i]
         const v=g.worldToLocal(f.x.localToWorld(new V(0,(f.sau+f.truoc)/2,f.day)))
@@ -179,9 +236,11 @@ export async function taoBan(canvas,ma){
         o.scale.set(xe?.41:.52,xe?.97:.62,1)
       }
     })
-    if(mon?.name!==cam){tha(mon);mon=cam?dungMon(g,cam):null}
+    if((mon?.name??null)!==cam){tha(mon);mon=cam?dungMon(g,cam):null}
     for(const o of quai)o.visible=!!mon&&w>.7
-    if(mon){
+    if(mon)mon.visible=!dong
+    if(mon && !mon.visible)for(const o of quai)o.visible=false
+    if(mon?.visible){
       const [l,r]=tayThat(k).map(v=>g.worldToLocal(v))
       const kichCo=Math.min(.65,r.x-l.x+(cam==='sach'?-.018:.046))
       mon.scale.setScalar(kichCo*em(w))
@@ -203,6 +262,7 @@ export async function taoBan(canvas,ma){
         o.material.color.set(mau)
       })
     }
+    if(pose)daoCu(mungNgay?'CHOI':song,tinh?4:t,pose,w,mon)
     // Đốm sáng đi theo cung cong trước mặt rồi tắt tại ngực hoặc đèn.
     const dich=nhap&&actor.getObjectByName('Nguc_lenh')
     const nguc=dich?g.worldToLocal(new T.Box3().setFromObject(dich).getCenter(new V())):new V(0,.31,.26)
@@ -235,7 +295,7 @@ export async function taoBan(canvas,ma){
       if(o.visible){o.position.copy(arc(em(f)));o.scale.setScalar(.72-i*.09)}
     })
   }
-  return {san,k,g,ma,dien,quai,get mon(){return mon},get doMac(){return doMac},
+  return {san,k,g,ma,dien,cuChi,quai,get mon(){return mon},get doMac(){return doMac},
     async mac(bo){
       if((doMac?.bo??null)===(bo??null))return
       san.draw(1,'dung_tho',0,0,'Mat_nghi',[0,0],null,{choVe:true})

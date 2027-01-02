@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="vi" class="theme-dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch và đánh giá tuần · Mẫu ngoại tuyến</title>
+<link rel="stylesheet" href="../src/app/ui-v2.css">
+<link rel="stylesheet" href="../src/components/phatTrien/trang.module.css">
+<link rel="stylesheet" href="../src/components/phatTrien/lich.module.css">
+<link rel="stylesheet" href="../src/components/phatTrien/tuan.module.css">
+<style>
+body {margin:0;background:var(--c-surface);color-scheme:dark;--app-nav-h:0px}
+[hidden] {display:none!important}
+.room {background:radial-gradient(ellipse at 50% 70%,#755474,transparent 66%),linear-gradient(140deg,#242143,#463a67)}
+</style>
+<body class="page">
+<main class="wrap">
+<nav class="nav">
+<a href="#hom-nay">Hôm nay</a>
+<a href="#lich">Lịch</a>
+<a href="#tuan">Đánh giá tuần</a>
+<a href="#nhac">Nhắc</a>
+</nav>
+<div id="hom-nay">
+<div class="heading">
+<h1>Thứ Hai, 4 tháng 1</h1>
+<small>10:40 · Asia/Ho_Chi_Minh</small>
+</div>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow">Việc bây giờ</div>
+<h2>Phác thảo màn hình đăng nhập</h2>
+<p>Mình đã đánh dấu ưu tiên việc này.</p>
+<button class="primary">Bắt đầu 5 phút</button>
+</div>
+<div class="room">
+<div class="scene">
+<img class="fallback" alt="Kodo" src="../public/mascots/3d/kodo-THUONG.webp">
+</div>
+<a class="speech" href="#tuan">Mình cùng nhìn lại tuần qua nhé? →</a>
+</div>
+</section>
+<section class="agenda">
+<div class="between">
+<h2>Hôm nay của mình</h2>
+<a class="text" href="#lich">Xem cả tuần →</a>
+</div>
+<div class="slot" data-live="false">
+<time>08:00</time>
+<span>Ôn từ vựng </span>
+<small>Đã xong</small>
+</div>
+<div class="slot" data-live="true">
+<time>10:00</time>
+<span>SWP391 <small>DE-421</small>
+</span>
+<small>Đang diễn ra</small>
+</div>
+<div class="slot" data-live="false">
+<time>12:50</time>
+<span>Phác thảo màn hình đăng nhập </span>
+<small>Còn 2 giờ 10 phút</small>
+</div>
+<a class="tomorrow" href="#lich">
+<span>Ngày mai: FER202 12:50, BE-403</span>
+</a>
+</section>
+<section class="line">
+<h2>Sắp tới</h2>
+<p>Nộp bài thực hành · ngày mai</p>
+<button class="text">Còn 8 việc cũ từ kỳ trước →</button>
+</section>
+</div>
+<div id="lich" hidden>
+<section class="calendar">
+<div class="heading">
+<h1>Lịch</h1>
+<div class="row">
+<button class="text">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M4 16l12-12 4 4-12 12H4z">
+</path>
+</svg>Sửa thời khoá biểu</button>
+<button class="primary">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M5 12h14M12 5v14">
+</path>
+</svg>Thêm việc</button>
+</div>
+</div>
+<div class="between">
+<div class="row">
+<div class="month">
+<button class="square" aria-label="Tuần trước">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M15 5l-7 7 7 7">
+</path>
+</svg>
+</button>
+<b aria-live="polite">04/01 – 10/01/2027</b>
+<button class="square" aria-label="Tuần sau">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M9 5l7 7-7 7">
+</path>
+</svg>
+</button>
+</div>
+<button class="text">Tuần này</button>
+</div>
+<small>Asia/Ho_Chi_Minh</small>
+</div>
+<p role="status" class="warn">Trùng giờ · SWP391, Họp nhóm</p>
+<div class="desktop">
+<div class="grid" style="grid-template-columns:52px minmax(52px,1fr) minmax(52px,1fr) minmax(52px,1fr) minmax(104px,1fr) minmax(52px,1fr) minmax(52px,1fr) minmax(52px,1fr)">
+<div>
+</div>
+<div class="weekday" data-today="true">
+<small>T2</small> <b>04/01</b>
+</div>
+<div class="weekday" data-today="false">
+<small>T3</small> <b>05/01</b>
+</div>
+<div class="weekday" data-today="false">
+<small>T4</small> <b>06/01</b>
+</div>
+<div class="weekday" data-today="false">
+<small>T5</small> <b>07/01</b>
+</div>
+<div class="weekday" data-today="false">
+<small>T6</small> <b>08/01</b>
+</div>
+<div class="weekday" data-today="false">
+<small>T7</small> <b>09/01</b>
+</div>
+<div class="weekday" data-today="false">
+<small>CN</small> <b>10/01</b>
+</div>
+<div class="hours">
+<small>07:00</small>
+<small>08:00</small>
+<small>09:00</small>
+<small>10:00</small>
+<small>11:00</small>
+<small>12:00</small>
+<small>13:00</small>
+<small>14:00</small>
+<small>15:00</small>
+<small>16:00</small>
+<small>17:00</small>
+<small>18:00</small>
+<small>19:00</small>
+<small>20:00</small>
+</div>
+<div class="track" data-today="true" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 04/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:72px;height:69px;left:0%;width:calc(100% - 3px);--mau:var(--violet)" aria-label="Ôn từ vựng · 04/01 · 08:00–09:00 · Đã xong" title="Ôn từ vựng · 04/01 · 08:00–09:00 · Đã xong">
+<strong>Ôn từ vựng</strong>
+<span>08:00–09:00</span>
+<span>Đã xong</span>
+</button>
+<button class="event" data-timed="true" style="top:216px;height:105px;left:0%;width:calc(100% - 3px);--mau:#f472b6" aria-label="SWP391 · 04/01 · 10:00–11:30 · DE-421 · SE2072-NET" title="SWP391 · 04/01 · 10:00–11:30 · DE-421 · SE2072-NET">
+<strong>SWP391</strong>
+<span>10:00–11:30</span>
+<span>DE-421</span>
+</button>
+<button class="event" data-timed="true" style="top:420px;height:81px;left:0%;width:calc(100% - 3px);--mau:var(--violet)" aria-label="Phác thảo màn hình đăng nhập · 04/01 · 12:50–14:00" title="Phác thảo màn hình đăng nhập · 04/01 · 12:50–14:00">
+<strong>Phác thảo màn hình đăng nhập</strong>
+<span>12:50–14:00</span>
+</button>
+<i class="now" style="top:264px">
+</i>
+</div>
+<div class="track" data-today="false" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 05/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:420px;height:165px;left:0%;width:calc(100% - 3px);--mau:#fb923c" aria-label="FER202 · 05/01 · 12:50–15:10 · BE-403 · SE2072-NET" title="FER202 · 05/01 · 12:50–15:10 · BE-403 · SE2072-NET">
+<strong>FER202</strong>
+<span>12:50–15:10</span>
+<span>BE-403</span>
+</button>
+</div>
+<div class="track" data-today="false" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 06/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:36px;height:165px;left:0%;width:calc(100% - 3px);--mau:#2dd4bf" aria-label="SWT301 · 06/01 · 07:30–09:50 · DE-412 · SE2072-NET" title="SWT301 · 06/01 · 07:30–09:50 · DE-412 · SE2072-NET">
+<strong>SWT301</strong>
+<span>07:30–09:50</span>
+<span>DE-412</span>
+</button>
+<button class="event" data-timed="true" style="top:252px;height:105px;left:0%;width:calc(100% - 3px);--mau:var(--violet)" aria-label="Viết kiểm thử · 06/01 · 10:30–12:00" title="Viết kiểm thử · 06/01 · 10:30–12:00">
+<strong>Viết kiểm thử</strong>
+<span>10:30–12:00</span>
+</button>
+</div>
+<div class="track" data-today="false" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 07/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:144px;height:141px;left:0%;width:calc(50% - 3px);--mau:#f472b6" aria-label="SWP391 · 07/01 · 09:00–11:00 · DE-421 · SE2072-NET · Trùng giờ" title="SWP391 · 07/01 · 09:00–11:00 · DE-421 · SE2072-NET · Trùng giờ">
+<strong>SWP391</strong>
+<span class="warn">Trùng giờ</span>
+<span>09:00–11:00</span>
+<span>DE-421</span>
+</button>
+<button class="event" data-timed="true" style="top:216px;height:105px;left:50%;width:calc(50% - 3px);--mau:var(--violet)" aria-label="Họp nhóm · 07/01 · 10:00–11:30 · Trùng giờ" title="Họp nhóm · 07/01 · 10:00–11:30 · Trùng giờ">
+<strong>Họp nhóm</strong>
+<span class="warn">Trùng giờ</span>
+<span>10:00–11:30</span>
+</button>
+</div>
+<div class="track" data-today="false" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 08/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:84px;height:93px;left:0%;width:calc(100% - 3px);--mau:var(--violet)" aria-label="Đọc tài liệu · 08/01 · 08:10–09:30" title="Đọc tài liệu · 08/01 · 08:10–09:30">
+<strong>Đọc tài liệu</strong>
+<span>08:10–09:30</span>
+</button>
+</div>
+<div class="track" data-today="false" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 09/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:288px;height:69px;left:0%;width:calc(100% - 3px);--mau:var(--violet)" aria-label="Luyện nghe · 09/01 · 11:00–12:00" title="Luyện nghe · 09/01 · 11:00–12:00">
+<strong>Luyện nghe</strong>
+<span>11:00–12:00</span>
+</button>
+</div>
+<div class="track" data-today="false" style="height:1008px">
+<button class="blank" aria-label="Thêm việc ngày 10/01/2027">
+</button>
+<button class="event" data-timed="true" style="top:540px;height:69px;left:0%;width:calc(100% - 3px);--mau:var(--violet)" aria-label="Đọc sách · 10/01 · 14:30–15:30" title="Đọc sách · 10/01 · 14:30–15:30">
+<strong>Đọc sách</strong>
+<span>14:30–15:30</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mobile">
+<div class="strip">
+<button aria-pressed="true" aria-current="date" aria-label="T2 04/01/2027">T2<b>04</b>
+</button>
+<button aria-pressed="false" aria-label="T3 05/01/2027">T3<b>05</b>
+</button>
+<button aria-pressed="false" aria-label="T4 06/01/2027">T4<b>06</b>
+</button>
+<button aria-pressed="false" aria-label="T5 07/01/2027">T5<b>07</b>
+</button>
+<button aria-pressed="false" aria-label="T6 08/01/2027">T6<b>08</b>
+</button>
+<button aria-pressed="false" aria-label="T7 09/01/2027">T7<b>09</b>
+</button>
+<button aria-pressed="false" aria-label="CN 10/01/2027">CN<b>10</b>
+</button>
+</div>
+<button class="event" data-timed="false" style="--mau:var(--violet)" aria-label="Ôn từ vựng · 04/01 · 08:00–09:00 · Đã xong" title="Ôn từ vựng · 04/01 · 08:00–09:00 · Đã xong">
+<strong>Ôn từ vựng</strong>
+<span>08:00–09:00</span>
+<span>Đã xong</span>
+</button>
+<button class="event" data-timed="false" style="--mau:#f472b6" aria-label="SWP391 · 04/01 · 10:00–11:30 · DE-421 · SE2072-NET" title="SWP391 · 04/01 · 10:00–11:30 · DE-421 · SE2072-NET">
+<strong>SWP391</strong>
+<span>10:00–11:30</span>
+<span>DE-421</span>
+</button>
+<button class="event" data-timed="false" style="--mau:var(--violet)" aria-label="Phác thảo màn hình đăng nhập · 04/01 · 12:50–14:00" title="Phác thảo màn hình đăng nhập · 04/01 · 12:50–14:00">
+<strong>Phác thảo màn hình đăng nhập</strong>
+<span>12:50–14:00</span>
+</button>
+<button class="open">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M5 12h14M12 5v14">
+</path>
+</svg>Thêm vào ngày này</button>
+</div>
+</section>
+<dialog id="attendance" class="modal">
+<div class="between">
+<h2>SWP391</h2>
+<button class="square" aria-label="Đóng">×</button>
+</div>
+<p>04/01/2027 · 10:00–11:30 · DE-421 · SE2072-NET</p>
+<h3>Điểm danh</h3>
+<div class="row">
+<button class="secondary" aria-pressed="false">Có mặt</button>
+<button class="secondary" aria-pressed="false">Vắng</button>
+<button class="secondary" aria-pressed="false">Có phép</button>
+</div>
+<p>Mình còn được nghỉ 3 buổi môn này.</p>
+</dialog>
+</div>
+<div id="tuan" hidden>
+<article class="weekReview">
+<div class="heading">
+<h1>Đánh giá tuần</h1>
+<a class="text" href="#tuan">← Phiên bản</a>
+</div>
+<div class="row">
+<div class="month">
+<button class="square" aria-label="Tuần trước">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M15 5l-7 7 7 7">
+</path>
+</svg>
+</button>
+<b aria-live="polite">28/12/2026 – 03/01/2027</b>
+<button class="square" aria-label="Tuần sau">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M9 5l7 7-7 7">
+</path>
+</svg>
+</button>
+</div>
+<button class="text">Tuần này</button>
+</div>
+<div class="columns">
+<section>
+<div class="opening">
+<img data-happy="false" src="../public/mascots/3d/kodo-THUONG.webp" alt="Kodo">
+<h2>Mình đã hoàn thành “Làm giỏ hàng FER202”.</h2>
+</div>
+<p>
+<b>9/13</b> việc đã xong · Tuần trước xong 6</p>
+<div class="chart" role="group" aria-label="Việc đã xong trên số đã đặt">
+<div>
+<small>1/2</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:100%">
+</i>
+<b style="height:50%">
+</b>
+</div>
+<small>T2</small>
+</div>
+<div>
+<small>2/2</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:100%">
+</i>
+<b style="height:100%">
+</b>
+</div>
+<small>T3</small>
+</div>
+<div>
+<small>0/2</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:100%">
+</i>
+<b style="height:0%">
+</b>
+</div>
+<small>T4</small>
+</div>
+<div>
+<small>2/2</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:100%">
+</i>
+<b style="height:100%">
+</b>
+</div>
+<small>T5</small>
+</div>
+<div>
+<small>1/2</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:100%">
+</i>
+<b style="height:50%">
+</b>
+</div>
+<small>T6</small>
+</div>
+<div>
+<small>2/2</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:100%">
+</i>
+<b style="height:100%">
+</b>
+</div>
+<small>T7</small>
+</div>
+<div>
+<small>1/1</small>
+<div class="barTrack" aria-hidden="true">
+<i style="height:50%">
+</i>
+<b style="height:50%">
+</b>
+</div>
+<small>CN</small>
+</div>
+</div>
+<p>Đã đi học <b>3/4</b>
+</p>
+<div class="line">
+<p>Mình đã giữ được nhịp. Tuần sau cứ thế nhé!</p>
+</div>
+</section>
+<form class="stack">
+<label>Mình tự hào điều gì?<input name="tuHao" value="" maxLength="1000">
+</label>
+<label>Mình vướng ở đâu?<input name="vuong" value="" maxLength="1000">
+</label>
+<label>Tuần sau, việc quan trọng nhất là gì?<input name="tuanSau" value="" maxLength="500">
+</label>
+<small>Đóng tuần sẽ đưa việc này vào thứ Hai 04/01.</small>
+<button class="text" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M5 12h14M12 5v14">
+</path>
+</svg>Thêm nhận xét</button>
+<div class="row">
+<button value="luu" class="secondary">Lưu</button>
+<button class="primary" value="dong">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M4 12l6 6L20 6">
+</path>
+</svg>Đóng tuần</button>
+</div>
+</form>
+</div>
+</article>
+</div>
+<div id="nhac" hidden>
+<div class="page" style="min-height:0px;padding:0px">
+<aside class="reminder" role="status">
+<b class="row">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M4 18h16l-2-4V9a6 6 0 0 0-12 0v5zM10 21h4">
+</path>
+</svg>1 giờ nữa học SWP391 ở DE-421</b>
+<div class="row">Hoãn tất cả<button>10 phút</button>
+<button>30 phút</button>
+<button>60 phút</button>
+<button>Đóng</button>
+</div>
+<button>Tắt nhắc việc</button>
+</aside>
+</div>
+</div>
+</main>
+<script>
+function show(){
+  const id=location.hash.slice(1)||'hom-nay'
+  for(const el of document.querySelectorAll('main>div'))el.hidden=el.id!==id && !(id==='nhac'&&el.id==='hom-nay')
+  for(const a of document.querySelectorAll('nav a')){
+    if(a.hash==='#'+id)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',show)
+show()
+document.querySelector('form').onsubmit=e=>e.preventDefault()
+const modal=document.querySelector('#attendance')
+modal.onclick=e=>{if(e.target.closest('button'))modal.close()}
+document.querySelector('.calendar').onclick=e=>{
+  if(e.target.closest('.event')?.textContent.includes('SWP391'))modal.showModal()
+}
+document.querySelector('.tomorrow').onclick=()=>document.querySelectorAll('.strip button')[1].click()
+const mobile=document.querySelector('.mobile')
+const days=[...document.querySelectorAll('.strip button')]
+days.forEach((btn,i)=>btn.onclick=()=>{
+  days.forEach(b=>b.setAttribute('aria-pressed',b===btn))
+  mobile.querySelectorAll('.event').forEach(el=>el.remove())
+  document.querySelectorAll('.track')[i].querySelectorAll('.event').forEach(el=>{
+    const copy=el.cloneNode(true)
+    copy.dataset.timed='false'
+    for(const name of ['top','left','width','height'])copy.style.removeProperty(name)
+    mobile.insertBefore(copy,mobile.querySelector('.open'))
+  })
+})
+</script>
+</body>
+</html>

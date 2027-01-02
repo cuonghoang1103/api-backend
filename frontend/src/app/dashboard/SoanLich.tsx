@@ -12,6 +12,9 @@
  *   • dòng bỏ → `DELETE /:id`, sau khi hỏi lại kèm số lần đã chấm sẽ mất theo
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useTranslation } from '@/context/LocaleContext';
+import { dich } from '@/components/phatTrien/tinh';
 import { AlertTriangle, ClipboardPaste, Plus, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { lichHocApi } from '@/lib/api';
@@ -54,16 +57,19 @@ const dongTrong = (): Dong => ({
 });
 
 /** Câu lỗi của một dòng, `null` nếu hợp lệ. Giống hệt bản desktop. */
-export function loiDong(d: Pick<Dong, 'subject' | 'weekday' | 'startTime' | 'endTime'>): string | null {
-  if (!d.subject.trim()) return 'Thiếu tên môn';
-  if (!(d.weekday >= 2 && d.weekday <= 8)) return 'Chưa chọn thứ';
+export function loiDong(d: Pick<Dong, 'subject' | 'weekday' | 'startTime' | 'endTime'>, t = dich(false)): string | null {
+  if (!d.subject.trim()) return t('Thiếu tên môn', 'Missing subject');
+  if (!(d.weekday >= 2 && d.weekday <= 8)) return t('Chưa chọn thứ', 'Select a weekday');
   const re = /^([01]\d|2[0-3]):[0-5]\d$/;
-  if (!re.test(d.startTime) || !re.test(d.endTime)) return 'Giờ phải dạng HH:mm';
-  if (d.endTime <= d.startTime) return 'Giờ kết thúc phải sau giờ bắt đầu';
+  if (!re.test(d.startTime) || !re.test(d.endTime)) return t('Giờ phải dạng HH:mm', 'Use HH:mm');
+  if (d.endTime <= d.startTime) return t('Giờ kết thúc phải sau giờ bắt đầu', 'End time must be after start time');
   return null;
 }
 
 export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXong: () => void }) {
+  const t = dich(useTranslation().locale === 'en');
+  const modal = useRef<HTMLDialogElement>(null);
+  const headings = [t('Thứ', 'Day'), t('Bắt đầu', 'Start'), t('Kết thúc', 'End'), t('Môn', 'Subject'), t('Mã lớp', 'Class code'), t('Phòng', 'Room'), t('Nhắc', 'Reminder'), ''];
   const [dong, datDong] = useState<Dong[]>([]);
   const [banDau, datBanDau] = useState<number[]>([]);
   const [dan, datDan] = useState('');
@@ -75,10 +81,10 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
   const oDan = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
-    const nghe = (e: KeyboardEvent) => { if (e.key === 'Escape') onDong(); };
-    window.addEventListener('keydown', nghe);
-    return () => window.removeEventListener('keydown', nghe);
-  }, [onDong]);
+    const el = modal.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
 
   useEffect(() => {
     let huy = false;
@@ -112,7 +118,7 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
 
   const boDong = (d: Dong) => {
     if (d.id && d.soBuoiVang > 0
-      && !window.confirm(`Xoá "${d.subject}" cũng xoá ${d.soBuoiVang} lần đã chấm điểm danh của buổi này. Vẫn xoá?`)) {
+      && !window.confirm(t(`Xoá "${d.subject}" cũng xoá ${d.soBuoiVang} lần đã chấm điểm danh của buổi này. Vẫn xoá?`, `Delete "${d.subject}" and its ${d.soBuoiVang} absence records?`))) {
       return;
     }
     datDong((ds) => {
@@ -125,7 +131,7 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
     const kq = docLichFAP(dan);
     datBoQua(kq.boQua);
     if (kq.dong.length === 0) {
-      datLoi('Không đọc ra buổi học nào. Cần ít nhất một khoảng giờ dạng 7:30-9:50.');
+      datLoi(t('Cần ít nhất một khoảng giờ dạng 7:30-9:50.', 'Include at least one time range like 7:30-9:50.'));
       return;
     }
     datLoi(null);
@@ -172,63 +178,61 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
       // Xoá SAU CÙNG: hỏng ở bước trên thì chưa mất gì.
       for (const id of canXoa) await lichHocApi.xoa(id);
 
-      toast.success('Đã lưu thời khoá biểu');
+      toast.success(t('Đã lưu thời khoá biểu', 'Timetable saved'));
       onXong();
       onDong();
     } catch (e) {
-      const m = e instanceof Error ? e.message : 'Lưu không được. Thử lại giúp tôi.';
+      const m = t(e instanceof Error ? e.message : 'Chưa lưu được. Thử lại nhé.', 'Could not save. Please try again.');
       datLoi(m);
     } finally {
       datLuu(false);
     }
   };
 
-  return (
-    <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Soạn thời khoá biểu"
+  return createPortal(
+    <dialog ref={modal}
+      className="m-auto h-dvh w-screen max-h-none max-w-none items-center justify-center bg-transparent p-3 open:flex backdrop:bg-black/70 sm:p-6 [&_button]:min-h-[44px] [&_button]:min-w-[44px] [&_button:focus-visible]:outline [&_button:focus-visible]:outline-violet-300"
+      aria-label={t('Soạn thời khoá biểu', 'Edit timetable')}
+      onCancel={e => { e.preventDefault(); onDong(); }}
       /* Chỉ đóng khi bấm ĐÚNG tấm nền — không so `currentTarget` thì thả chuột
          sau một cú kéo chọn chữ trong bảng cũng đóng, mất hết dòng đang sửa. */
       onMouseDown={(e) => { if (e.target === e.currentTarget) onDong(); }}
     >
       <div className="flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c0a18] shadow-2xl">
         <header className="flex items-center gap-3 border-b border-white/8 px-4 py-3">
-          <h2 className="text-sm font-bold text-slate-200">Thời khoá biểu</h2>
+          <h2 className="text-sm font-bold text-slate-200">{t('Thời khoá biểu', 'Timetable')}</h2>
           <button
             type="button"
             onClick={onDong}
-            aria-label="Đóng"
+            aria-label={t('Đóng', 'Close')}
             className="ml-auto rounded-lg p-1.5 text-slate-500 hover:bg-white/10 hover:text-slate-200"
           >
             <X className="w-4 h-4" />
           </button>
         </header>
 
-        <div className="flex items-center gap-2 border-b border-white/8 px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 border-b border-white/8 px-4 py-2.5">
           <button
             type="button"
             onClick={() => datDong((ds) => [...ds, dongTrong()])}
             className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300 hover:bg-white/10"
           >
-            <Plus className="w-3 h-3" /> Thêm dòng
+            <Plus className="w-3 h-3" /> {t('Thêm dòng', 'Add row')}
           </button>
           <button
             type="button"
             onClick={() => { datMoDan((v) => !v); setTimeout(() => oDan.current?.focus(), 0); }}
             className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300 hover:bg-white/10"
           >
-            <ClipboardPaste className="w-3 h-3" /> Dán từ FAP
+            <ClipboardPaste className="w-3 h-3" /> {t('Dán từ FAP', 'Paste from FAP')}
           </button>
-          <span className="ml-auto text-[11px] text-slate-500">{dong.length} buổi</span>
+          <span className="ml-auto text-[11px] text-slate-500">{t(`${dong.length} buổi`, `${dong.length} ${dong.length===1?'class':'classes'}`)}</span>
         </div>
 
         {moDan && (
           <div className="border-b border-white/8 bg-white/[0.02] px-4 py-3">
             <p className="mb-2 text-[11px] leading-relaxed text-slate-500">
-              Mở FAP → bôi đen cả bảng thời khoá biểu → sao chép → dán vào đây.
-              Đọc xong bạn xem lại từng dòng bên dưới rồi mới lưu.
+              {t('Sao chép cả bảng thời khoá biểu từ FAP, dán vào đây rồi kiểm tra từng dòng trước khi lưu.', 'Copy the entire timetable from FAP, paste it here and check each row before saving.')}
             </p>
             <textarea
               ref={oDan}
@@ -236,6 +240,7 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
               onChange={(e) => datDan(e.target.value)}
               rows={5}
               placeholder={'Slot 1\tSWT301-View Materials at DE-412 (7:30-9:50)\t…'}
+              aria-label={t('Dán từ FAP', 'Paste from FAP')}
               className="w-full resize-y rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[12px] text-slate-200 outline-none focus:border-violet-400/60"
             />
             <button
@@ -244,7 +249,7 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
               disabled={!dan.trim()}
               className="mt-2 rounded-lg bg-violet-500/90 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-violet-500 disabled:opacity-40"
             >
-              Đọc
+              {t('Đọc', 'Read')}
             </button>
           </div>
         )}
@@ -253,7 +258,7 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
           <div className="flex gap-2 border-b border-white/8 bg-amber-500/10 px-4 py-2.5 text-[11px] text-amber-300">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <b>{boQua.length} dòng không đọc được giờ</b> — tự thêm bằng tay giúp tôi:
+              <b>{t(`${boQua.length} dòng chưa đọc được giờ. Mình thêm tay nhé.`, `Missing times in ${boQua.length} rows. Add them manually.`)}</b>
               <ul className="mt-1 list-disc pl-4 font-mono opacity-80">
                 {boQua.slice(0, 6).map((s, i) => <li key={i} className="truncate">{s}</li>)}
               </ul>
@@ -263,12 +268,12 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
 
         <div className="flex-1 overflow-auto px-4 py-2">
           {dangTai ? (
-            <p className="py-6 text-center text-xs text-slate-500">Đang nạp…</p>
+            <p className="py-6 text-center text-xs text-slate-500">{t('Đang nạp…', 'Loading…')}</p>
           ) : (
             <table className="w-full min-w-[760px] border-collapse text-[12px]">
               <thead>
                 <tr className="sticky top-0 z-10 bg-[#0c0a18]">
-                  {['Thứ', 'Bắt đầu', 'Kết thúc', 'Môn', 'Mã lớp', 'Phòng', 'Nhắc', ''].map((h) => (
+                  {headings.map((h) => (
                     <th key={h} className="border-b border-white/8 px-1.5 py-2 text-left text-[11px] font-semibold text-slate-500">
                       {h}
                     </th>
@@ -277,43 +282,43 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
               </thead>
               <tbody>
                 {dong.map((d) => {
-                  const l = loiDong(d);
+                  const l = loiDong(d, t);
                   const o = `w-full rounded-lg border bg-white/[0.04] px-2 py-1.5 text-slate-200 outline-none focus:border-violet-400/60 ${
                     l ? 'border-red-400/50' : 'border-transparent hover:border-white/10'
                   }`;
                   return (
                     <tr key={d.khoa} className="border-b border-white/5">
                       <td className="px-1 py-1">
-                        <select value={d.weekday} onChange={(e) => sua(d.khoa, { weekday: Number(e.target.value) })} className={o}>
-                          {d.weekday === 0 && <option value={0}>— chọn —</option>}
-                          {THU.map((t) => <option key={t.n} value={t.n} className="bg-[#0c0a18]">{t.ten}</option>)}
+                        <select aria-label={headings[0]} value={d.weekday} onChange={(e) => sua(d.khoa, { weekday: Number(e.target.value) })} className={o}>
+                          {d.weekday === 0 && <option value={0}>{t('— chọn —', '— select —')}</option>}
+                          {THU.map((x) => <option key={x.n} value={x.n} className="bg-[#0c0a18]">{t(x.ten, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][x.n-2])}</option>)}
                         </select>
                       </td>
                       <td className="px-1 py-1">
-                        <input type="time" value={d.startTime} onChange={(e) => sua(d.khoa, { startTime: e.target.value })} className={o} />
+                        <input type="time" aria-label={headings[1]} value={d.startTime} onChange={(e) => sua(d.khoa, { startTime: e.target.value })} className={o} />
                       </td>
                       <td className="px-1 py-1">
-                        <input type="time" value={d.endTime} onChange={(e) => sua(d.khoa, { endTime: e.target.value })} className={o} />
+                        <input type="time" aria-label={headings[2]} value={d.endTime} onChange={(e) => sua(d.khoa, { endTime: e.target.value })} className={o} />
                       </td>
                       <td className="px-1 py-1 min-w-[130px]">
-                        <input value={d.subject} placeholder="SWT301" onChange={(e) => sua(d.khoa, { subject: e.target.value })} className={o} />
+                        <input aria-label={headings[3]} value={d.subject} placeholder="SWT301" onChange={(e) => sua(d.khoa, { subject: e.target.value })} className={o} />
                       </td>
                       <td className="px-1 py-1">
-                        <input value={d.classCode} placeholder="SE1815" onChange={(e) => sua(d.khoa, { classCode: e.target.value })} className={o} />
+                        <input aria-label={headings[4]} value={d.classCode} placeholder="SE1815" onChange={(e) => sua(d.khoa, { classCode: e.target.value })} className={o} />
                       </td>
                       <td className="px-1 py-1">
-                        <input value={d.room} placeholder="DE-412" onChange={(e) => sua(d.khoa, { room: e.target.value })} className={o} />
+                        <input aria-label={headings[5]} value={d.room} placeholder="DE-412" onChange={(e) => sua(d.khoa, { room: e.target.value })} className={o} />
                       </td>
                       <td className="px-1 py-1">
-                        <select value={d.remindMinutes} onChange={(e) => sua(d.khoa, { remindMinutes: Number(e.target.value) })} className={o}>
-                          {NHAC.map((n) => <option key={n.n} value={n.n} className="bg-[#0c0a18]">{n.ten}</option>)}
+                        <select aria-label={headings[6]} value={d.remindMinutes} onChange={(e) => sua(d.khoa, { remindMinutes: Number(e.target.value) })} className={o}>
+                          {NHAC.map((n) => <option key={n.n} value={n.n} className="bg-[#0c0a18]">{t(n.ten, n.n ? n.n + ' min before' : 'Off')}</option>)}
                         </select>
                       </td>
                       <td className="px-1 py-1 whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => boDong(d)}
-                          aria-label={`Xoá ${d.subject || 'dòng'}`}
+                          aria-label={t(`Xoá ${d.subject || 'dòng'}`, `Delete ${d.subject || 'row'}`)}
                           className="rounded-lg p-1.5 text-slate-600 hover:bg-red-500/15 hover:text-red-400"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -328,10 +333,10 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
           )}
         </div>
 
-        <footer className="flex items-center gap-2 border-t border-white/8 px-4 py-3">
+        <footer className="flex flex-wrap items-center gap-2 border-t border-white/8 px-4 py-3">
           {(loi || hong.length > 0) && (
             <span className="mr-auto text-[11px] text-red-400">
-              {loi ?? `${hong.length} dòng còn thiếu, sửa xong mới lưu được`}
+              {loi ?? t(`${hong.length} dòng còn thiếu, sửa xong mới lưu được`, `Check ${hong.length} incomplete rows before saving`)}
             </span>
           )}
           <button
@@ -341,7 +346,7 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
               loi || hong.length > 0 ? '' : 'ml-auto'
             }`}
           >
-            Huỷ
+            {t('Huỷ', 'Cancel')}
           </button>
           <button
             type="button"
@@ -349,10 +354,10 @@ export default function SoanLich({ onDong, onXong }: { onDong: () => void; onXon
             disabled={luu || hong.length > 0 || dangTai}
             className="rounded-lg bg-violet-500/90 px-3.5 py-2 text-[11px] font-bold text-white hover:bg-violet-500 disabled:opacity-40"
           >
-            {luu ? 'Đang lưu…' : 'Lưu lịch'}
+            {luu ? t('Đang lưu…', 'Saving…') : t('Lưu lịch', 'Save timetable')}
           </button>
         </footer>
       </div>
-    </div>
+    </dialog>, document.body
   );
 }

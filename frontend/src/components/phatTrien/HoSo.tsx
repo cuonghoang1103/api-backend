@@ -3,6 +3,7 @@ import { Check, Pencil } from 'lucide-react'
 import { api, s, Hop, LuaChon, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { Phong, gioPhong } from './Phong'
 import { anh, tenThan } from './tinh'
+import { gioNgu } from './sinhHoat'
 import type { Than } from './types'
 
 export function NhapVai({close}:{close:()=>void}){
@@ -54,18 +55,22 @@ export function CaiDat({close}:{close:()=>void}) {
   const {h:{hoSo:p},suaVai}=useTrang()
   const t=useT()
   const {run,pending,loi}=useGhi()
+  const gio=gioNgu(p)
   return <Hop title={t('Cài đặt','Settings')} close={close}>
     <form className={s.stack} onSubmit={e=>{
       e.preventDefault()
       const f=new FormData(e.currentTarget)
-      const body={remindersOn:f.has('on'),remindFrom:f.get('from'),remindTo:f.get('to'),pushOn:p.pushCoThe && f.has('push')}
+      const doi=f.get('day')!==gio.day || f.get('ngu')!==gio.ngu
+      const body={remindersOn:f.has('on'),remindFrom:f.get('from'),remindTo:f.get('to'),...(doi && {gioNgu:f.get('ngu'),gioDay:f.get('day')}),pushOn:p.pushCoThe && f.has('push')}
       run(async()=>{await api('PUT /ho-so',{body}); close()})
     }}>
       <button type="button" className={s.secondary} onClick={()=>{close();suaVai()}}><Pencil/>{t('Sửa hình hài và ước mơ','Edit character and dream')}</button>
       <label className={s.row}><input type="checkbox" name="on" defaultChecked={p.remindersOn}/>{t('Nhắc việc','Task reminders')}</label>
       <div className={s.pair}>
-        <label>{t('Từ','From')}<input type="time" required name="from" defaultValue={p.remindFrom}/></label>
-        <label>{t('Đến','To')}<input type="time" required name="to" defaultValue={p.remindTo}/></label>
+        <label>{t('Bắt đầu nhắc','Start reminders')}<input type="time" required name="from" defaultValue={p.remindFrom}/></label>
+        <label>{t('Ngừng nhắc','Stop reminders')}<input type="time" required name="to" defaultValue={p.remindTo}/></label>
+        <label>{t('Đi ngủ','Bedtime')}<input type="time" required name="ngu" defaultValue={gio.ngu}/></label>
+        <label>{t('Thức dậy','Wake up')}<input type="time" required name="day" defaultValue={gio.day}/></label>
       </div>
       <small>{p.timezone}</small>
       <p>{t('Web nhắc khi có thẻ CuongThai đang hiển thị. Khi đóng web, chỉ ứng dụng iPhone đã kết nối mới có thể nhắc.',

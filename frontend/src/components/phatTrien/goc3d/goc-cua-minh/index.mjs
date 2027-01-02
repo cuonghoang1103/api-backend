@@ -141,6 +141,7 @@ export async function taoGoc(khung,banDau={}){
     canh=giam.matches?null:{loai,dai}
     tu=t
   }
+  const dungYen=()=>giam.matches||p.tinh
   function ve(tam=false){
     const {renderer,scene,camera}=ban.san
     if(!so){
@@ -148,7 +149,9 @@ export async function taoGoc(khung,banDau={}){
       const a={loai:canh?.loai,u,ngoi:ngoiCu+(ngoi(p)-ngoiCu)*em((t-ngoiTu)/.52),cam:em((t-camTu)/.44)}
       const vai=canh?.loai==='len'&&!giam.matches?
         {...p,cao:canh.caoCu+(p.cao-canh.caoCu)*em((u-.12)/.6)}:p
-      ban.dien(vai,giam.matches?0:t,giam.matches?{}:a,giam.matches)
+      ban.dien(vai,dungYen()?0:t,dungYen()?{}:a,dungYen())
+      // Đợi nhân vật khuất sau cửa mới hiện giấy nhắn.
+      if(ph.giay)ph.giay.visible=p.song==='DI_HOC' && !ban.g.visible
       if(mo&&canh?.loai==='nhapMo'){
         const f=em(u*1.45)
         mo.position.set(.83*(1-f),.98-.31*f+.049*Math.abs(Math.sin(f*Math.PI*3)),.02+f*.32)
@@ -182,17 +185,18 @@ export async function taoGoc(khung,banDau={}){
       if(!thoiGian)thoiGian=ms
       else if(++soKhung&&ms-thoiGian>=1000){
         fps=soKhung*1000/(ms-thoiGian)
+        if(p.song && fps<18 && n>40){p.tinh=true;ve()}
         thoiGian=ms;soKhung=0
       }
     }
-    if(!giam.matches&&!so)raf=requestAnimationFrame(buoc)
+    if(!dungYen()&&!so)raf=requestAnimationFrame(buoc)
   }
   function capNhat(){
     dung()
     if(an())return
     kichThuoc()
     ve()
-    if(!giam.matches&&!so)raf=requestAnimationFrame(buoc)
+    if(!dungYen()&&!so)raf=requestAnimationFrame(buoc)
   }
   const co=new ResizeObserver(capNhat)
   const giao=new IntersectionObserver(([e])=>{hien=e.isIntersecting;capNhat()})
@@ -232,9 +236,17 @@ export async function taoGoc(khung,banDau={}){
       ph.khoa=khoa
       ban.san.scene.add(ph.nha)
     }
-    const den=data.gio+data.muc3D
+    ph.capNhat(data.dongHo||new Date().toTimeString().slice(0,5),data.giay)
+    const den=[data.gio,data.muc3D,data.am,data.song].join()
     if(ph.den!==den){
       denPhong(ban.san,data.gio,data.muc3D==='nhe')
+      const scene=ban.san.scene
+      const denBan=scene.getObjectByName('Đèn đọc')
+      if(data.am){denBan.intensity=1.1;scene.children.find(o=>o.isHemisphereLight).color.set(0xffdaa0)}
+      if(['NGU','CHUAN_BI_NGU'].includes(data.song)){
+        denBan.intensity=0
+        for(const light of scene.children.filter(o=>o.isLight))light.intensity*=.55
+      }
       ph.den=den
     }
     canvas.setAttribute('aria-label',(data.ten||HO_SO[data.than].ten)+' · '+(viec[data.dangLam]||'Góc của mình'))
@@ -404,7 +416,7 @@ export async function taoGoc(khung,banDau={}){
     if(p.trangThai==='VUA_VE')bat('day',1.8)
     capNhat()
   }catch(e){huy();throw e}
-  return {cacAnh,datNhanVat:doi,datTrangThai:trangThai=>doi({trangThai}),
+  return {cacAnh,cuChi:ten=>ban?.cuChi(ten),datNhanVat:doi,datTrangThai:trangThai=>doi({trangThai}),
     dangLam:dangLam=>doi({dangLam}),xongViec:(data={},truoc)=>doi({...data,dangLam:null,trangThai:'THUONG'},'xong',2,truoc),
     lenMuc:({cu,moi,...data},truoc)=>doi({...data,goc:{...data.goc,muc:Math.max(moi,data.goc?.muc||0)}},moi>cu?'len':null,2.3,truoc),
     tapTrung:bat=>doi({trangThai:bat?'TAP_TRUNG':'THUONG'}),ngu:()=>doi({trangThai:'NGU'}),

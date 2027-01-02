@@ -1,0 +1,17 @@
+.weekReview {max-width:980px;margin:auto}
+.columns {display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--line);padding-top:24px;margin-top:14px}
+.opening {display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.opening img {width:88px;flex:none}
+.columns form input,.columns form textarea {background:var(--soft);border-color:var(--line)}
+.columns form>button {justify-self:start;font-size:13px}
+.chart {display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-variant-numeric:tabular-nums;padding:12px 0 18px;border-bottom:1px solid var(--line)}
+.barTrack {height:84px;margin:8px auto;width:20px;position:relative}
+.barTrack i,.barTrack b {position:absolute;bottom:0;left:0;right:0;background:var(--c-accent-soft);border-radius:5px 5px 0 0}
+.barTrack b {background:var(--c-accent)}
+.smallHappy {display:none}
+@media(max-width:760px){.smallHappy {display:block;width:44px}.columns {grid-template-columns:1fr;gap:4px;padding-top:14px}.opening img {width:68px}}
+@media(prefers-reduced-motion:no-preference){
+  .smallHappy {animation:hop .65s ease-out}
+  @media(min-width:761px){.opening img[data-happy=true] {animation:hop .65s ease-out}}
+  @keyframes hop {35% {transform:translateY(-12px) rotate(6deg)} 68% {transform:translateY(0) rotate(-3deg)}}
+}

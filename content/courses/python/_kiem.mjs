@@ -70,7 +70,10 @@ if (fs.existsSync(LAB)) for (const f of fs.readdirSync(LAB).filter((x) => /^pyth
   for (const [i, e] of m.exercises.entries()) for (const [loai, ds] of [['khởi đầu', e.starterCodeJson], ['lời giải', e.solutionCodeJson]]) KHOI.push({ id: `${m.moduleSlug.slice(3).split('-').slice(0, 2).join('-')}-codelab đề ${i + 1} ${loai}`, tep: Object.fromEntries(ds.map((b) => [b.name, b.code])), lenh: [] });
 }
 const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--py') + 1] : 'python3';
-const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
+// Có hạn giờ: 02/01/2027 tiến trình con nằm chờ stdin 30 phút dưới tải nặng, cả bộ kiểm treo theo (WEB-162).
+const chayPy = () => spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8', timeout: 90_000 });
+let r = chayPy();
+if (r.error?.code === 'ETIMEDOUT') r = chayPy();
 if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
 /** Thực hành không có kết quả in ra để so (tự chấm bằng mắt ngay trên máy). */
 const TU_XEM = new Set(['py-11-1-thiet-ke-cong-cu', 'py-11-4-test-va-tong-ket', 'py-0-1-cai-dat']);

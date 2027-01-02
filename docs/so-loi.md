@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 02/01/2027 — Web — Bộ kiểm — một bài kiểm treo 30 phút không báo gì (WEB-162)
+- **Triệu chứng:** chạy bộ kiểm đầy đủ trên cây gộp dashboard, đoạn đầu đứng im 30 phút, không đỏ, không tốn CPU.
+- **Nguyên nhân:** `content/courses/python/_kiem.mjs` gọi `spawnSync` không đặt `timeout`. Hơn 400 tệp kiểm mở tiến trình con cùng lúc, tiến trình Python chờ đọc hết stdin mà không nhận được dấu kết thúc. Chạy riêng thì qua ngay.
+- **Cách sửa (commit cùng mục này):** đặt hạn 90 giây và thử lại một lần; hết hạn lần hai thì báo lỗi rõ.
+- **Ảnh hưởng:** chỉ máy chạy kiểm, người dùng không thấy. Bước kiểm trước khi đẩy mã của `deploy-nha.sh` cũng có thể treo vì chỗ này.
+- **Bài học:** mọi `spawnSync` trong bài kiểm phải có `timeout`. Kiểm im lặng lâu hơn mọi lần thì tìm tiến trình con đang chờ, đừng ngồi đợi.
+
 ### 02/01/2027 — Web — Khoá học — lời giảng slide chèn câu đệm lặp lại (WEB-160)
 - **Triệu chứng:** 30 bài slide mới (Bảo mật web chương 8–11, Linux chương 17 và 20, Nền tảng web chương 15) có 19–36 % câu tiếng Việt lặp nguyên văn, lời tiếng Anh chép lại chữ trên slide. Phát hiện trước khi lên web.
 - **Nguyên nhân:** phép kiểm đòi tối thiểu 60 chữ mỗi trang nên người soạn thêm câu đệm cho đủ; lúc duyệt chỉ xem hình, không đọc lời giảng.

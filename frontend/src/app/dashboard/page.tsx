@@ -89,11 +89,12 @@ function Bang(){
       }else setCanh(undefined)
     }}}>
       <Suspense fallback={<p role="status">{t('Đang tải…','Loading…')}</p>}>
+      <div className={s.reveal} key={tab}>
       {role ? <NhapVai close={()=>setSua(false)}/> :
         tab==='lich'?<Lich/>:tab==='tuan'?<NhinTuan/>:
         tab==='muc-tieu'?<MucTieu/>:tab==='phien-ban'?<PhienBan/>:tab==='ngoai-ngu'?<NgoaiNgu/>:tab==='tien'?<Tien/>:
         <HomNay caiDat={()=>setSettings(true)} key={h.ngay} canh={canh}/>}
-      </Suspense>
+      </div></Suspense>
       {settings && <CaiDat close={()=>setSettings(false)}/>}
     </Trang.Provider>}
   </div></div>

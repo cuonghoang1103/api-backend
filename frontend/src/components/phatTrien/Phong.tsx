@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { s, useT } from './chung'
+import type { MaSong } from './sinhHoat'
 import { anh } from './tinh'
 import type { Goc, NhanVat, SoSanh } from './types'
 
@@ -19,17 +20,17 @@ let hang: Promise<void> = Promise.resolve()
 function xep(fn:()=>Promise<void>) {
   hang = hang.then(fn,fn).catch(()=>{})
 }
-function useHieuUng(){
+function useHieuUng(tinh=false){
   const [bat,setBat]=useState(false)
   useEffect(()=>{
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     const net = (navigator as Navigator & {connection?:EventTarget & {saveData?:boolean}}).connection
-    function update(){ setBat(!media.matches && !net?.saveData && !!window.WebGL2RenderingContext) }
+    function update(){ setBat((tinh || !media.matches) && !net?.saveData && !!window.WebGL2RenderingContext) }
     media.addEventListener('change',update)
     net?.addEventListener('change',update)
     const id=requestAnimationFrame(update)
     return ()=>{cancelAnimationFrame(id);media.removeEventListener('change',update);net?.removeEventListener('change',update)}
-  },[])
+  },[tinh])
   return bat
 }
 
@@ -41,16 +42,17 @@ function anhMo(n:NhanVat){
 }
 
 export type Canh = {cu:number; moi:number; title:string; xp:number; truoc:{muc:number;soViec:number}; soViec:number}
-type Props = {n:NhanVat; g?:Goc; gio:string; soViec?:number; canh?:Canh; mo?:boolean; nhap?:boolean}
-export function Phong({n,g,gio,soViec,canh,mo,nhap}: Props) {
+type Props = {song?:MaSong;am?:boolean;focus?:boolean;ve?:boolean;cuChi?:{ten:string};n:NhanVat; g?:Goc; gio:string; soViec?:number; canh?:Canh; mo?:boolean; nhap?:boolean}
+export function Phong({song,am,focus,ve,cuChi,n,g,gio,soViec,canh,mo,nhap}: Props) {
   const t=useT()
   const ref=useRef<HTMLDivElement>(null)
   const san=useRef<San>()
   const [GoiY,setGoiY]=useState<typeof import('./MonSapCo').default>()
   const [hien,setHien]=useState('')
   const [loi,setLoi]=useState(false)
-  const choPhep=useHieuUng() && !loi && !!g
-  const data=g && duLieu(n,g,gio,canh?.soViec??soViec)
+  const choPhep=useHieuUng(!!song) && !loi && !!g
+  const d=g && duLieu(n,g,gio,canh?.soViec??soViec)
+  const data=d && {...d,goc:{...d.goc,loiRa:!!song},song,am,focus,ve}
   const khoa=JSON.stringify(data)
   const event=useRef<Canh>()
   const last=useRef('')
@@ -95,6 +97,9 @@ export function Phong({n,g,gio,soViec,canh,mo,nhap}: Props) {
     // Cùng dữ liệu khi React Query trả object mới thì giữ nguyên hoạt ảnh.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[choPhep,khoa,canh,mo,nhap])
+  useEffect(()=>{
+    if(cuChi)san.current?.cuChi(cuChi.ten)
+  },[cuChi])
   const ok=choPhep && hien===n.than
   const muc=data?.goc.muc??0
   const xem=ok && soViec!==undefined && !canh && muc>=1 && muc<20
@@ -106,7 +111,8 @@ export function Phong({n,g,gio,soViec,canh,mo,nhap}: Props) {
   },[xem,GoiY])
   return <><div className={s.scene} role="img" aria-label={t('Góc của mình','My room')+' · '+n.ten}>
     <div className={s.stage} aria-hidden ref={ref} style={{visibility:ok?'visible':'hidden'}}/>
-    {!ok && <img className={s.fallback} data-dream={mo} src={mo===false?anhMo(n):anh(n)} alt=""/>}
+    {!ok && song==='DI_HOC' && <span className={s.emptyDesk} aria-hidden>▤</span>}
+    {!ok && song!=='DI_HOC' && <img className={s.fallback} data-dream={mo} src={mo===false?anhMo(n):anh(song?{...n,trangThai:song==='NGU'?'NGU':song==='CHUAN_BI_NGU'?'MET':/HOC|TIENG|GO_CODE|THI/.test(song)?'TAP_TRUNG':am?'KHOE':'THUONG'}:n)} alt=""/>}
     {!ok && mo && <img className={s.dreamShadow} src={anhMo(n)} alt=""/>}
   </div>
     {xem && GoiY && <GoiY key={muc} muc={muc}/>}

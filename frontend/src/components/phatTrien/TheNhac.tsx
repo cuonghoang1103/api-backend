@@ -1,3 +1,4 @@
+import {useEffect} from 'react'
 import { Bell } from 'lucide-react'
 import { api, s, useGhi, useChu, useT } from './chung'
 import { demNguoc } from './gioLich'
@@ -19,6 +20,7 @@ export default function TheNhac({v,zone,close,tat}:Props){
   const t=useT()
   const chu=useChu()
   const {run,loi,pending}=useGhi()
+  useEffect(()=>{window.dispatchEvent(new Event('pt-nhac'))},[v])
   const lich='khoa' in v
   return <div className={s.page} style={{minHeight:0,padding:0}}><aside className={s.reminder} role="status">
     <b className={s.row}><Bell/>{lich?<LoiNhac m={v} zone={zone}/>:chu(v.title)}</b>

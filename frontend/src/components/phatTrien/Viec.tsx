@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Archive, BookOpen, CalendarDays, Check, GitBranch, Pencil, ChevronDown } from 'lucide-react'
 import { api, s, Hop, LuaChon, Tai, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { hienNgay, loai } from './tinh'
+import { tenBan } from './troLy'
 import type { LienKet, Viec, KetQuaCat } from './types'
 
-type Sua={v?:Viec; hen?:{ngay:string;gio:string}; goalId?:number; milestoneId?:number; close:(daThem?:boolean)=>void}
+type Sua={v?:Viec; hen?:{ngay:string;gio:string;title?:string;phut?:string}; goalId?:number; milestoneId?:number; close:(daThem?:boolean)=>void}
 const local=(iso?:string|null)=>{
   if(!iso)return ''
   const d=new Date(iso)
@@ -54,8 +55,8 @@ export function SuaViec({v,hen,goalId,milestoneId,close}:Sua){
   }}>
     <div className={s.inline}>
       <input ref={ten} name="title" autoFocus aria-label={t('Tên việc','Task name')} maxLength={500} required pattern=".*\S.*"
-        defaultValue={chu(v?.title)} placeholder={t('Việc mình muốn làm…','What do I want to do?')}/>
-      <button className={s.primary} disabled={pending}>{v?t('Lưu','Save'):t('Thêm','Add')}</button>
+        defaultValue={hen?.title??chu(v?.title)} placeholder={t('Việc mình muốn làm…','What do I want to do?')}/>
+      <button className={more?s.secondary:s.primary} disabled={pending}>{v?t('Lưu','Save'):t('Thêm','Add')}</button>
     </div>
     {v && chu(v.title).length>70 && <p>{chu(v.title)}</p>}
     {(link || (link===undefined && v?.linkUrl)) && <div className={s.between}>
@@ -68,14 +69,14 @@ export function SuaViec({v,hen,goalId,milestoneId,close}:Sua){
     {!more ? <button type="button" className={s.text} onClick={()=>setMore(true)}><ChevronDown/>{t('Ngày, giờ, hạn, lặp, mục tiêu và nhắc việc','Date, time, repeat, goal and reminders')}</button>:
     <>
       <div className={s.pair}>
-        <label>{t('Ngày làm','Date')}<input type="date" name="date" required defaultValue={v?.date||hen?.ngay||h.ngay}/></label>
+        <label>{t('Ngày làm','Date')}<input type="date" name="date" required defaultValue={v?.date??hen?.ngay??h.ngay}/></label>
         <label>{t('Bắt đầu lúc','Start time')}<input type="time" name="batDau" defaultValue={v?.batDau||hen?.gio||''}/><small>{h.hoSo.timezone}</small></label>
         <label>{t('Lặp','Repeat')}<select name="repeat" defaultValue={v?.repeat}>
           <LuaChon ds={{none:t('Không lặp','Never'),daily:t('Mỗi ngày','Daily'),weekly:t('Mỗi tuần','Weekly'),monthly:t('Mỗi tháng','Monthly')}}/>
         </select></label>
         <label>{t('Hạn','Due')}<input type="datetime-local" name="due" defaultValue={local(v?.dueAt)}/></label>
         <label>{t('Nhắc lúc','Remind at')}<input type="datetime-local" name="remind" defaultValue={local(v?.remindAt)}/></label>
-        <label>{t('Số phút','Minutes')}<input name="minutes" type="number" min="1" max="1440" defaultValue={v?.estimateMinutes??''}/></label>
+        <label>{t('Số phút','Minutes')}<input name="minutes" type="number" min="1" max="1440" defaultValue={v?.estimateMinutes??hen?.phut??''}/></label>
         <label>{t('Ưu tiên','Priority')}<select name="priority" defaultValue={v?.priority||0}><LuaChon ds={{0:'—',1:t('Thấp','Low'),2:t('Vừa','Medium'),3:t('Cao','High')}}/></select></label>
         <label>{t('Mục tiêu','Goal')}<select value={goal} onChange={e=>{setGoal(+e.target.value);setMilestone(0)}}>
           <option value={0}>—</option>{goals.data?.map(g=><option key={g.id} value={g.id}>{chu(g.title)}</option>)}
@@ -115,7 +116,7 @@ export function DongViec({v,ngay=false}:{v:Viec;ngay?:boolean}){
   return <div className={s.task}>
     <div className={s.taskRow}>
       {check(v)}
-      <button className={s.name} title={chu(v.title)} onClick={()=>modeSet('edit')}><span className={s.clamp}>{v.done?<s>{chu(v.title)}</s>:chu(v.title)}</span></button>
+      <button className={s.name} title={chu(v.title)} onClick={()=>modeSet('edit')}><span className={s.clamp}>{v.done?<s>{chu(v.title)}</s>:chu(v.title)}</span>{v.themBoi && <small>{tenBan[v.themBoi]} {t('thêm','added this')}</small>}</button>
       <small>{ngay?hienNgay(v.date,t,true):v.estimateMinutes?`${v.estimateMinutes} ${t('phút','min')}`:null}</small>
       {!v.done && <div className={s.icons}>
         {coLienKet(v.linkUrl) && <a href={v.linkUrl!} target="_blank" rel="noopener noreferrer" title={t('Mở bài','Open lesson')} aria-label={t('Mở bài','Open lesson')+' '+chu(v.title)}><BookOpen/></a>}

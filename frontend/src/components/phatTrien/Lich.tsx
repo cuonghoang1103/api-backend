@@ -149,10 +149,10 @@ export default function Lich(){
     </div>
     <Tai q={q}/>
     {!!trung?.length && <p role="status" className={c.warn}>{t('Trùng giờ','Overlap')} · {trung.map(m=>chu(m.tieuDe)).join(', ')}</p>}
-    {ds && <>
+    {ds && <div className={s.reveal} key={q.data?.tu}>
       <Luoi ds={ds} mo={mo} them={them}/>
       <TungNgay ds={ds} ngay={ngay} chon={chon} mo={mo} them={them}/>
-    </>}
+    </div>}
     {hen && <Hop title={t('Thêm việc','Add task')} close={()=>them(undefined)}>
       <SuaViec hen={hen} close={()=>them(undefined)}/>
     </Hop>}

@@ -1,6 +1,11 @@
 // docs/phat-trien-api.md
 
+export type TroLy='claude'|'claude-duet'|'gpt'|'cuongmini'
+export type Tin=Id & {tu:TroLy;chu:string;viecId:number|null;docLuc:Luc|null;createdAt:Luc}
 export type DuLieu = {
+  "GET /tin": Tin[] | {tin:Tin[];chuaDoc:number}
+  "POST /tin/da-doc": unknown
+  "DELETE /tin/:id": unknown
   "GET /hom-nay": HomNay
   "GET /lich": TuanLich
   "GET /tuan": DanhGiaTuan
@@ -87,6 +92,7 @@ export type PhongBi = Id & {
 }
 export type ThuDaMo = PhongBi & { body: string, openedAt: Luc, toiHan: true }
 export type Viec = Id & {
+  themBoi: TroLy|null,
   title: string, done: boolean, date: Ngay, batDau: string | null, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
   repeat: 'none' | 'daily' | 'weekly' | 'monthly',
   category: Loai | null, categoryName: string | null, language: Tieng | null, skill: KyNang | null,
@@ -133,6 +139,7 @@ export type DanhGiaTuan = {
   nhanXetClaude: string|null, dongLuc: Luc|null
 }
 export type HomNay = {
+  tinMoi: Tin|null,
   lich: { homNay: MucLich[], ngayMai: MucLich[] }, viecCuKyTruoc: number, denLucNhinTuan: boolean,
   ngay: Ngay, phienBan: string, hoSo: HoSo, muc: Muc, vong: Vong,
   nhanVat: NhanVat, cacChang: Chang[], viecTiep: GoiY | null, goiY: GoiY[],

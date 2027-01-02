@@ -31,6 +31,7 @@ export function useDoc<K extends keyof DuLieu & `GET ${string}`>(
   const key = useKey()
   return useQuery<DuLieu[K]>({
     queryKey: [...key, route, options], enabled, retry: false, staleTime: route==='GET /so-sanh/:ma'?60000:0,
+    refetchInterval: route==='GET /hom-nay'?60000:false,
     gcTime: route === 'GET /tien' ? 0 : 60000,
     queryFn: ({signal}) => api(route, {...options,signal}),
     networkMode:'always',

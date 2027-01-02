@@ -38,7 +38,7 @@ function NhatKy({d}:{d:DanhGiaTuan}){
     vuong:t('Mình vướng ở đâu?','What got in the way?'),
     tuanSau:t('Tuần sau, việc quan trọng nhất là gì?','What matters most next week?')
   }
-  return <div className={c.columns}>
+  return <div className={c.columns+' '+s.reveal}>
     <section>
       <div className={c.opening}>
         <img key={String(mung)} data-happy={mung} src={anh({than:h.nhanVat.than,trangThai:mung?'KHOE':'THUONG'})} alt={h.nhanVat.ten}/>

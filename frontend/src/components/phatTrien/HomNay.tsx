@@ -1,13 +1,47 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, Focus, Lightbulb, Mail, Maximize, Play, Plus, Settings, Sparkles, Wallet } from 'lucide-react'
+import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, Focus, Lightbulb, Mail, Play, Plus, Settings, Sparkles, Wallet } from 'lucide-react'
 import { api, s, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
-import { gioPhong, Phong, type Canh } from './Phong'
-import { conLai, daXongNgay, gop, hienNgay, loiNhan, lyDo, ngaySau } from './tinh'
+import type { Canh } from './Phong'
+import { BanHoc } from './BanHoc'
+import { conLai, daXongNgay, gop, hienNgay, lyDo, ngaySau } from './tinh'
 import { coLienKet, DongViec, SuaViec, ViecCu } from './Viec'
 import { sapToi } from './gioLich'
 import { DaiNgay } from './DaiNgay'
 import type { Viec } from './types'
+import { tenBan } from './troLy'
+
+const TinNhom=lazy(()=>import('./NhomHoc'))
+const NhoGiup=lazy(()=>import('./NhoGiup'))
+function Nhom(){
+  const {h}=useTrang()
+  const t=useT()
+  const [open,mo]=useState(false)
+  const [nhap,dat]=useState('')
+  const tin=h.tinMoi
+  return <section className={s.group}>
+    <button className={s.news} onClick={()=>mo(true)}>
+      <span className={s.message}>
+        <b>{t('Nhóm học của mình','My study group')}</b>
+        {tin && <time dateTime={tin.createdAt}>{new Date(tin.createdAt).toLocaleTimeString(t('vi-VN','en-GB'),{hour:'2-digit',minute:'2-digit',timeZone:h.hoSo.timezone})}</time>}
+        <span>{tin?tenBan[tin.tu]+' · '+tin.chu:t('Xem tin nhắn','View messages')}</span>
+      </span>
+    </button>
+    <form onSubmit={e=>{
+      e.preventDefault()
+      dat(String(new FormData(e.currentTarget).get('chu')).trim())
+    }}>
+      <label>{t('Nhờ CuongMini nhớ giúp','Ask CuongMini to remember')}
+        <input name="chu" required maxLength={500} placeholder={t('Mai 8h tối học kana 30 phút','Tomorrow at 8 pm study kana 30 min')}/>
+      </label>
+      <button className={s.text}>{t('Xem lại','Review')} →</button>
+    </form>
+    <Suspense fallback={<span role="status">{t('Đang tải…','Loading…')}</span>}>
+      {open && <TinNhom close={()=>mo(false)}/>}
+      {nhap && <NhoGiup chu={nhap} close={()=>dat('')}/>}
+    </Suspense>
+  </section>
+}
 
 function MoBai({v}:{v:Viec}){
   const t=useT()
@@ -47,7 +81,7 @@ function DongHo({v}:{v:Viec}){
 }
 
 function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
-  const {h,suaVai}=useTrang()
+  const {h}=useTrang()
   const t=useT()
   const chu=useChu()
   const q=useDoc('GET /goc')
@@ -55,8 +89,6 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
   const het=daXongNgay(h)
   const v=het?undefined:h.viecTiep?.viec
   const tap=v?.focusStartedAt
-  const ma=canh?(canh.moi>canh.cu?'LEN_MUC':'XONG'):tap?'TAP_TRUNG':het?'NGHI_NGOI':h.loiNhan.ma
-  const speech=loiNhan(ma,t,h.ngay,h.vong.xong,chu(canh?.title))
   return <section className={s.hero}>
     <div className={s.intro}>
       <div className={s.eyebrow}><Focus/>{het?t('Đã xong hôm nay','All done today'):tap?t('Đang tập trung','Focusing'):t('Việc bây giờ','Right now')}</div>
@@ -78,16 +110,7 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
           api('PATCH /viec/:id',{id:v.id,body:{date:ngaySau(h.ngay,1)}}))}>{t('Để sau','Later')}</button>}
       </div>}{loi}
     </div>
-    <div className={s.room}>
-      <Phong soViec={h.vong.xong} n={h.nhanVat} g={q.data} gio={gioPhong(h.hoSo.timezone)} canh={canh}/>
-      {h.denLucNhinTuan && !canh ?
-        <Link href="/dashboard?muc=tuan" className={s.speech}>{t('Mình cùng nhìn lại tuần qua nhé?','Shall we look back on the week?')} →</Link> :
-      <div className={s.speech} role="status" title={speech}>
-        {canh && <b>{canh.moi>canh.cu?t(`Lên mức ${canh.moi}! `,`Level ${canh.moi}! `):''}+{canh.xp} XP </b>}
-        {speech}
-      </div>}
-      <button className={s.myRoom} onClick={suaVai}>{t('Góc của mình','My room')}<Maximize/></button>
-    </div>
+    <BanHoc g={q.data} canh={canh} het={het}/>
   </section>
 }
 function GhiLai({end=false}:{end?:boolean}){
@@ -167,6 +190,7 @@ export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
     </div>{loi}
     <BayGio them={()=>setAdd(true)} canh={canh}/>
     <DaiNgay/>
+    <Nhom/>
     <div className={s.split} data-today data-short={visible.length<=2}>
       <section className={s.todayList}>
         <div className={s.listBody}>

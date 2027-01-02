@@ -8,7 +8,7 @@ export const doVat=['Đèn bàn','Chậu lá','Kệ sách','Thảm dệt','Cốc
   'Sổ tay','Máy nghe nhạc','Gối hoa','Lịch','Ống heo','Loa','Huy chương','Bình nước','Quả bóng',
   'Hộp thư','Chòm sao','Máy ảnh','Dây đèn']
 
-export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
+export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0,loiRa=false},gio){
   const nha=new T.Group(),dem=gio==='toi',chieu=gio==='chieu'
   nha.rotation.y=-.39
   const {hop,cau,que,day,tru,vong,sao,gop}=xuong(),s=xuong()
@@ -27,6 +27,14 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
   }
   for(let i=0;i<13;i++)hop(-1.37+i*.24,.235,-1.032,.229,.42,.045,nen)
   hop(.06,.46,-1.01,3.1,.055,.09,kem)
+  // Cửa ra lớp nằm trên lối giữa bàn và giá sách.
+  if(loiRa){
+    hop(.055,.71,-.939,1.01,1.42,.065,goDam,.03)
+    hop(.055,.68,-.895,.90,1.36,.048,0x7371b5)
+    hop(.055,.987,-.86,.68,.43,.026,kem)
+    s.hop(.055,.987,-.839,.61,.36,.014,dem?0x52577e:0x98d9fb)
+    cau(.398,.57,-.837,.047,.047,.047,vang)
+  }
   // Cửa sổ nổi và các nguồn sáng giữ màu về đêm.
   const troi=dem?0x393974:chieu?0xff936f:0x84dcff
   hop(-.995,1.135,-1,.85,.96,.09,go,.044)
@@ -167,9 +175,10 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0},gio){
     }
   }
   if(muc>=14){
-    disque(-.315,1.292,-1.01,.137,.034,go)
-    disque(-.315,1.292,-.975,.116,.024,vang)
-    s.sao(-.315,1.292,-.94,.082,kem)
+    const y=loiRa?1.563:1.292
+    disque(-.315,y,-1.01,.137,.034,go)
+    disque(-.315,y,-.975,.116,.024,vang)
+    s.sao(-.315,y,-.94,.082,kem)
   }
   if(muc>=15){
     tru(-1.371,.202,.027,.069,.404,duong)

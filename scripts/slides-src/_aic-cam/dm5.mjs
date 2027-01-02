@@ -162,14 +162,14 @@ function trace([step,heading,caption,...fields]){
 const art={reportRow,rag,chart,weekly,kanban,paper,gantt,risk,budget,mail,ledger,normalized,runlog,branch,sequence,states,erd,split,source,tree,system,trace,booking,relations,ranges,sheet,form,board,chat,edit,checklist,memo,ticket,clock,wire,timeline};
 const special={guess,interview,practice:a=>list(a,false),recap:a=>list(a,true)};
 export function lesson(key,title,pages){
-  const bai=key.slice(5).replace('-','.');
+  const bai=key.slice(4).replace(/^0/,'').replace('-','.');
   const deck={key,code:'DM5 '+bai,title,sub:'SWP391 project'};
   const items=pages.map(([kind,t,...args],i)=>{
     if(kind==='cover')return bia(t,args[0],nv('cuongmini/chi',1490,905,630,{lat:true}));
     const body=kind==='practice'&&worksheets[bai]?worksheet(worksheets[bai],args):special[kind]?special[kind](args):art[kind](args.slice(1))+note(args[0]);
     return trang(t,'<g data-hinh="1">'+body+'</g>',{buoc:Math.ceil(i*5/(pages.length-1))});
   });
-  const meta={khoa:'SWP391 project',duong:'courses/du-an-mot-minh-5-vai',chuong:bai.startsWith('0.')?'Start here':bai.startsWith('7.')?'Iteration':bai.startsWith('8.')?'Integration':bai.startsWith('9.')?'Testing':bai.startsWith('1.')?'Five roles':bai.startsWith('2.')?'Planning':bai.startsWith('3.')?'Tracking':bai.startsWith('5.')?'Design':bai.startsWith('6.')?'Delivery':'Requirements',bai,
+  const meta={khoa:'SWP391 project',duong:'courses/du-an-mot-minh-5-vai',chuong:bai.startsWith('10.')?'Release':bai.startsWith('11.')?'Defence':bai.startsWith('12.')?'Career':bai.startsWith('0.')?'Start here':bai.startsWith('7.')?'Iteration':bai.startsWith('8.')?'Integration':bai.startsWith('9.')?'Testing':bai.startsWith('1.')?'Five roles':bai.startsWith('2.')?'Planning':bai.startsWith('3.')?'Tracking':bai.startsWith('5.')?'Design':bai.startsWith('6.')?'Delivery':'Requirements',bai,
     chang:['book-open','list','clock','users','flag'].map(icon=>[icon])};
   const hide='<style>.slide>.bar,.slide>.hd,.slide>h1,.slide>.ft{display:none}</style>';
   const slides=lamBo(meta,items).map(s=>({...s,body:hide+s.body
@@ -409,7 +409,7 @@ function worksheet(label,items){
       return tick(182,y-26,false)+left(275,y,s,968,ink,45);
     })+nv('cuongmini/viet',1535,809,475);
 }
-const worksheets={'7.6':'Release check','8.3':'Change request','9.1':'Test plan','9.2':'Boundary checks','9.3':'Unit report','9.4':'Integration and system checks','9.5':'Defect review','8.1':'Risk test','8.2':'Integration check','8.4':'Debt review','8.5':'Queue review','7.1':'Sprint planning','7.3':'Midweek health check','7.5':'Next experiment','0.2':'Your first week','0.3':'LabFlow reading route','2.1':'Scope reply','2.3':'Weekly schedule','2.5':'Approval request','3.1':'End of day','3.2':'Sunday audit','3.4':'Delay notice','3.6':'Meeting follow-up'};
+const worksheets={'10.1':'Release decision','10.2':'API review','10.3':'Performance evidence','10.4':'Package check','10.5':'Guide review','11.1':'Report audit','11.2':'Backup rehearsal','11.3':'Panel practice','11.4':'Rehearsal log','11.5':'Contribution record','12.1':'Team handoff','12.2':'Portfolio review','12.3':'New topic','12.4':'Delivery review','12.5':'Personal toolkit','7.6':'Release check','8.3':'Change request','9.1':'Test plan','9.2':'Boundary checks','9.3':'Unit report','9.4':'Integration and system checks','9.5':'Defect review','8.1':'Risk test','8.2':'Integration check','8.4':'Debt review','8.5':'Queue review','7.1':'Sprint planning','7.3':'Midweek health check','7.5':'Next experiment','0.2':'Your first week','0.3':'LabFlow reading route','2.1':'Scope reply','2.3':'Weekly schedule','2.5':'Approval request','3.1':'End of day','3.2':'Sunday audit','3.4':'Delay notice','3.6':'Meeting follow-up'};
 
 // Đọc phần việc còn lại theo từng ngày. Các đường dùng chung gốc và thang đo.
 function burn([label,plan,actual]){

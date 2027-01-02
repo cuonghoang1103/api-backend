@@ -1,0 +1,25 @@
+export const title = " The Take-Home Toolkit: Every Template, Checklist & Gate of the Course on One Page";
+export const pages = [
+  ["cover","Which project tools will you keep using?","Build a clean toolkit you can open when work stalls, a release is due or a new project begins."],
+  ["tree","A quick reference needs a clear index","Keep reusable templates separate from filled records.","Project toolkit","1Blank templates","2*Role checklists","2Readiness and closure","1Delay notice","1Learning links"],
+  ["sheet","The course map follows a project lifecycle","Choose the section that matches today's work.","Chapters/Output","0–1/Workspace and roles","2–3/Plan and tracking","4–5/Requirements and design","6–8/Working increments","9–10/Tests and release","11–12/Defence and career"],
+  ["timeline","One requirement connects the stages","Keep its identity visible from planning to delivery.","Booking example","Plan/Scope","Design/Rule","Build/Change","Verify/Test","Deliver/Package"],
+  ["sheet","The report index helps you find evidence","Use the class template for the final submission.","Source/Look for","Reports 1 and 2/Scope and tracking","Reports 3 and 4/Rules and design","Report 5/Test records","Report 6/User guidance","Report 7/Final summary"],
+  ["split","Keep a record beside its supporting evidence","A reviewer needs a route back to the source.","Record","Evidence","Weekly report/Work cards","AI usage log/Verification result","Release note/Tested revision"],
+  ["clock","Five roles need five different checks","Choose the list for the duty you are performing.","C1/Plan/Owner and time","C2/Analyse/Agreed rule","C3/Build/Data integrity","C4/Connect/Error states","C5/Verify/Retest evidence"],
+  ["ticket","A stuck card needs a next action","The lead should know who will follow up.","Work card","Blocked","Review an unclear rule","Owner/C2","Question/Which limit applies?","Next/Ask for confirmation"],
+  ["checklist","A screen needs more than a success path","Check the server response and user feedback together.","Screen review","Check the agreed fields","Try invalid input","Verify denied access","Show a recovery action"],
+  ["checklist","Readiness comes before coding","The team should know what success means.","Definition of Ready","Approved rule and sketch","Clear acceptance examples","Agreed API and dependencies","Small enough to finish"],
+  ["guess","Can a passing build close the card?","The error cases have not been verified.","Close it now.","Check completion criteria.","Delete the failing cases."],
+  ["sheet","B checks the conditions for closure","A passing build covers only the checks it ran.","Definition of Done/Proof","Acceptance/Observed results","Review/Approved change","Records/Updated links","Blockers/None open"],
+  ["form","A delay notice starts with the facts","The recipient needs enough detail to decide.","1","Delay notice · draft","Delay/Review is behind schedule","Impact/Core checks may slip","Options/Defer polish or move the date","Request/Confirm a choice by Friday"],
+  ["form","Name the affected milestone","The recipient needs to know what is at risk.","2","Delay notice · draft","Delay/Review is behind schedule","Impact/Core checks may slip","Options/Defer polish or move the date","Request/Confirm a choice by Friday"],
+  ["form","Offer two ways to recover","The choice should make the trade-off clear.","3","Delay notice · draft","Delay/Review is behind schedule","Impact/Core checks may slip","Options/Defer polish or move the date","Request/Confirm a choice by Friday"],
+  ["form","Four lines can request a real decision","Offer choices and name a response deadline.","4","Delay notice · draft","Delay/Review is behind schedule","Impact/Core checks may slip","Options/Defer polish or move the date","Request/Confirm a choice by Friday"],
+  ["edit","A copied template can carry private details","Inspect the file before sharing a new copy.","Reuse the old project report.","Start from a clean template.","Check comments and document properties."],
+  ["tree","Your next lesson should solve a current problem","Pick a learning path from the gap you found.","Next learning goal","1Backend","2API design","1Quality","2*Testing and Git","1Career","2Technical English"],
+  ["chat","The toolkit travels with the project","Adapt the example to the new business rule.","Lead/What stays the same?","Analyst/The review process.","Developer/What changes?","Tester/The stock rule and tests."],
+  ["interview","How do you handle a delayed task?","I check the impact on the next milestone.","I offer two options and request a decision.","I wait until the deadline passes."],
+  ["paper","Your toolkit fits on one reference page","The index should lead to the correct blank form.","0","Personal index · example","Start · Readiness checklist","Review · Completion checklist","Delay · Decision request","Release · Evidence index"],
+  ["practice","Build your reusable toolkit today","Save the five role checklists.","Add readiness and closure forms.","Test the delay notice on a new topic."]
+];

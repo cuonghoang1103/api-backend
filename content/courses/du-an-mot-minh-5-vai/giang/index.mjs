@@ -57,6 +57,21 @@ import G9_3 from './dm5-09-3.mjs';
 import G9_4 from './dm5-09-4.mjs';
 import G9_5 from './dm5-09-5.mjs';
 import G9_6 from './dm5-09-6.mjs';
+import G10_1 from './dm5-10-1.mjs';
+import G10_2 from './dm5-10-2.mjs';
+import G10_3 from './dm5-10-3.mjs';
+import G10_4 from './dm5-10-4.mjs';
+import G10_5 from './dm5-10-5.mjs';
+import G11_1 from './dm5-11-1.mjs';
+import G11_2 from './dm5-11-2.mjs';
+import G11_3 from './dm5-11-3.mjs';
+import G11_4 from './dm5-11-4.mjs';
+import G11_5 from './dm5-11-5.mjs';
+import G12_1 from './dm5-12-1.mjs';
+import G12_2 from './dm5-12-2.mjs';
+import G12_3 from './dm5-12-3.mjs';
+import G12_4 from './dm5-12-4.mjs';
+import G12_5 from './dm5-12-5.mjs';
 
 export const GIANG = {
   'dm5-0-1-bat-dau-1': G0_1,
@@ -117,4 +132,19 @@ export const GIANG = {
   'dm5-9-4-report-5-2-5-3-integration-system': G9_4,
   'dm5-9-5-vong-doi-loi-defect-hoi-quy': G9_5,
   'dm5-9-6-uat-cong-khach-ct-work': G9_6,
+  'dm5-10-1-code-freeze': G10_1,
+  'dm5-10-2-bao-mat-api': G10_2,
+  'dm5-10-3-hieu-nang': G10_3,
+  'dm5-10-4-release-deploy': G10_4,
+  'dm5-10-5-report6-user-guides': G10_5,
+  'dm5-11-1-report7-rtm': G11_1,
+  'dm5-11-2-slide-demo-plan-b': G11_2,
+  'dm5-11-3-hoi-dong-5-vai': G11_3,
+  'dm5-11-4-rubric-tong-duyet': G11_4,
+  'dm5-11-5-trung-thuc-5-vai-ai': G11_5,
+  'dm5-12-1-sang-doi-that': G12_1,
+  'dm5-12-2-bang-chung-nang-luc': G12_2,
+  'dm5-12-3-doi-de-tai-tmdt': G12_3,
+  'dm5-12-4-quy-mo-doanh-nghiep': G12_4,
+  'dm5-12-5-bo-cong-cu-mang-theo': G12_5,
 };

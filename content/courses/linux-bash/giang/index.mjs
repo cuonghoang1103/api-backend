@@ -22,6 +22,25 @@ import G20_3 from './lx-20-3.mjs';
 import G20_4 from './lx-20-4.mjs';
 import G20_5 from './lx-20-5.mjs';
 import G20_6 from './lx-20-6.mjs';
+import G21_1 from './lx-21-1.mjs';
+import G21_10 from './lx-21-10.mjs';
+import G21_12 from './lx-21-12.mjs';
+import G21_2 from './lx-21-2.mjs';
+import G21_3 from './lx-21-3.mjs';
+import G21_4 from './lx-21-4.mjs';
+import G21_5 from './lx-21-5.mjs';
+import G21_6 from './lx-21-6.mjs';
+import G21_7 from './lx-21-7.mjs';
+import G21_8 from './lx-21-8.mjs';
+import G21_9 from './lx-21-9.mjs';
+import G22_1 from './lx-22-1.mjs';
+import G22_2 from './lx-22-2.mjs';
+import G22_3 from './lx-22-3.mjs';
+import G22_4 from './lx-22-4.mjs';
+import G22_5 from './lx-22-5.mjs';
+import G22_6 from './lx-22-6.mjs';
+import G22_7 from './lx-22-7.mjs';
+import G22_8 from './lx-22-8.mjs';
 
 export const GIANG = {
   'lnx-15-6-tu-nut-nguon-toi-dau-nhac': G15_6,
@@ -47,4 +66,23 @@ export const GIANG = {
   'lnx-20-4-script-powershell': G20_4,
   'lnx-20-5-cmd-git-bash': G20_5,
   'lnx-20-6-du-an-tren-windows': G20_6,
+  'lnx-21-1-xem-ho-may': G21_1,
+  'lnx-21-10-mot-du-an-ba-may': G21_10,
+  'lnx-21-12-bang-tra': G21_12,
+  'lnx-21-2-may-nay-la-may-gi': G21_2,
+  'lnx-21-3-may-cham-nong': G21_3,
+  'lnx-21-4-o-day-o-hong': G21_4,
+  'lnx-21-5-mat-mang-wifi': G21_5,
+  'lnx-21-6-doc-log-ba-he': G21_6,
+  'lnx-21-7-ung-dung': G21_7,
+  'lnx-21-8-may-co-gi-la': G21_8,
+  'lnx-21-9-khammay': G21_9,
+  'lnx-22-1-ban-do-cong-cu': G22_1,
+  'lnx-22-2-task-manager': G22_2,
+  'lnx-22-3-event-viewer-services': G22_3,
+  'lnx-22-4-cong-cu-macos': G22_4,
+  'lnx-22-5-linux-co-man-hinh': G22_5,
+  'lnx-22-6-log-may-chu': G22_6,
+  'lnx-22-7-devtools': G22_7,
+  'lnx-22-8-cong-cu-cai-them': G22_8,
 };

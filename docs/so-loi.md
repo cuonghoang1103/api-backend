@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 02/01/2027 — Web — Dashboard — hộp "Xem lại trước khi lưu" bị ép méo (WEB-163)
+- **Triệu chứng:** gõ "Hôm nay 9h tối ôn HTML 25 phút" vào ô nhờ CuongMini nhớ giúp, hộp xem lại hiện ra nhưng các ô dồn thành một hàng ngang, chữ đứng dọc, nút lưu tràn ra ngoài.
+- **Nguyên nhân:** `frontend/src/components/phatTrien/trang.module.css` có luật `.group form {display:flex}` cho ô nhập một dòng. Hộp xem lại nằm trong cùng khối nên biểu mẫu bên trong nó cũng ăn luật này.
+- **Cách sửa (commit cùng mục này):** đổi thành `.group>form`, chỉ áp cho biểu mẫu là con trực tiếp.
+- **Ảnh hưởng:** chỉ có ở bản thử, chưa ai dùng trên web thật.
+- **Bài học:** hộp thoại vẫn thừa hưởng luật CSS của chỗ đặt nó trong cây. Luật theo thẻ (`form`, `label`) phải dùng dấu `>`; và phải bấm thử từng hộp với ảnh phát hành, trang thử rời không lộ lỗi này.
+
 ### 02/01/2027 — Web — Bộ kiểm — một bài kiểm treo 30 phút không báo gì (WEB-162)
 - **Triệu chứng:** chạy bộ kiểm đầy đủ trên cây gộp dashboard, đoạn đầu đứng im 30 phút, không đỏ, không tốn CPU.
 - **Nguyên nhân:** `content/courses/python/_kiem.mjs` gọi `spawnSync` không đặt `timeout`. Hơn 400 tệp kiểm mở tiến trình con cùng lúc, tiến trình Python chờ đọc hết stdin mà không nhận được dấu kết thúc. Chạy riêng thì qua ngay.

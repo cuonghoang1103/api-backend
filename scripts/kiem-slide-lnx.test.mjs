@@ -7,6 +7,8 @@ const lessons = course.sections.flatMap(section => section.lessons);
 const keys = [
   '15-6', '15-7', '19-1', '19-2', '19-3', '19-4', '19-5', '19-6', '19-7', '19-9',
   '21-1', '21-2', '21-3', '21-4', '21-5', '21-6', '21-7', '21-8', '21-9', '21-10',
+  '21-12', '22-1', '22-2', '22-3', '22-4',
+  '22-5', '22-6', '22-7', '22-8',
 ];
 const screens = ['terminal', 'question', 'result', 'delta'];
 const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n))
@@ -74,7 +76,7 @@ for (const id of keys) {
       assert.doesNotMatch(body, /Read the highlighted part\./, label);
       if (kind === 'gate' && /^(Stop|Wait)/.test(pages[i][5])) {
         assert.match(body, /fill="#c0392b"[^>]*>(?:Stop|Wait)/, label);
-        assert.match(body, /fill="#2f7d4f"[^>]*>(?:Read|Ask|Check)/, label);
+        assert.match(body, /fill="#2f7d4f"[^>]*>(?:Read|Ask|Check|Watch)/, label);
       }
       assert.doesNotMatch(body, /undefined|NaN|\[object|Java Core|Web Security|[À-ÖØ-öø-ỹ]/u, label);
       assert.ok(rows[i].includes('/LX/v1/' + label + '.webp"'), label);
@@ -109,6 +111,11 @@ for (const id of keys) {
           .map(m => decode(m[1]));
         assert.deepEqual(lines, excerpt.split('\n'), label + ' ngắt dòng');
         const raw = excerpt.replace(/[\\\x60]\n\s*/g, ' ')
+          .replace(/,\n\s+(?=PercentProcessorTime|@\{n=|PercentIdleTime|PercentCommittedBytesInUse)/g, ', ')
+          .replace(/ -and\n\s+/g, ' -and ')
+          .replace(/;\n\s*StartTime/g, '; StartTime')
+          .replace(/^(?: *[^\n]+ \|\n)+ *[^\n]+/gm, group =>
+            cited(group, samples) ? clean(group) : group)
           .replace(/^(\$tep \| .*\|)\n\s*/gm, '$1 ')
           .replace(/^(\s*if \[ .*;)\n\s*elif /gm, '$1 elif ')
           .replace(/^(const tepCauHinh =)\n\s*new URL/gm, '$1 new URL')

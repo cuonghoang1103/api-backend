@@ -2,7 +2,10 @@ import { lesson as security } from './sec.mjs';
 import { M, T, beRong, hop, ten, lamBo, trang, bia, nv, nen } from './khuon.mjs';
 
 const course = 'Linux & Bash';
-const chapters = { 15: 'Linux on macOS and Windows', 19: 'Working in a real project' };
+const chapters = {
+  15: 'Linux on macOS and Windows', 19: 'Working in a real project',
+  21: 'Check and fix a computer', 22: 'Tools on your computer',
+};
 const colors = [M.lam, M.nau, M.luc];
 
 function fit(value, width, size, mono = false) {
@@ -29,7 +32,7 @@ function flow(items) {
   }).join('');
 }
 
-function terminal([name, raw, focus, note]) {
+function terminal([name, raw, focus, note = '']) {
   const lines = raw.split('\n');
   const size = Math.min(48, ...lines.map(line => fit(line, 1645, 48, true)));
   if (lines.length > 8 || !raw.includes(focus)) throw Error(raw);
@@ -45,11 +48,11 @@ function terminal([name, raw, focus, note]) {
     hop(100, 212, 1720, 90, { n: '#304a65' }) +
     colors.map((m, i) => '<circle cx="' + (160 + i * 40) + '" cy="257" r="11" fill="' + m + '"/>').join('') +
     label(960, 257, name, 1270, 43, '#fff') + '<g data-lx-code="1">' + rows + '</g>' +
-    label(960, 741, note, 1550, 42, '#ffd09e');
+    (note ? label(960, 741, note, 1550, 42, '#ffd09e') : '');
 }
 
 export function lesson(key, title, pages) {
-  const [, chapter, part] = key.match(/^lx-(15|19)-(\d+)$/);
+  const [, chapter, part] = key.match(/^lx-(15|19|21|22)-(\d+)$/);
   const bai = chapter + '.' + part;
   const meta = { khoa: course, duong: 'courses/linux-bash', chuong: chapters[chapter], bai,
     chang: [['book-open'], ['list'], ['flag']] };
@@ -64,6 +67,11 @@ export function lesson(key, title, pages) {
       // Reuse only the drawing and caption. Linux supplies its own cover and page frame.
       const { slides } = security('sec-01-1', title, [pages[0], pages[i]]);
       body = slides[1].body.match(/<g data-hinh="1">.*?<\/g>(?=<rect y="994")/s)[0];
+      if (kind === 'gate' && /^(Stop|Wait)/.test(args[2])) {
+        const colors = new Map([[M.luc, M.do], [M.do, M.luc],
+          [nen(M.luc), nen(M.do)], [nen(M.do), nen(M.luc)]]);
+        body = body.replace(/#[a-f0-9]{6}/gi, color => colors.get(color) ?? color);
+      }
     }
     return trang(t, body, { buoc: Math.ceil(3 * i / (pages.length - 1)) });
   });

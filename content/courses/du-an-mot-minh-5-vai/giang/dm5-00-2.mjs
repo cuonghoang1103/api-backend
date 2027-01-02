@@ -41,7 +41,7 @@ export default walkDm5('dm5-00-2', "Start here (2/2): How to study, wearing 5 ha
     "<p>Three hours per role would give nine hours. The roles share one session. Record half an hour for analysis, two for coding and half for testing. Compare each interval with the actual session times.</p>",
     "<p>Nếu ghi ba giờ cho mỗi vai thì bảng sẽ thành chín giờ. Cách ấy nghe hợp lý vì bạn đã làm đủ ba việc, nhưng ba việc dùng chung một quỹ thời gian. Mình chia nửa giờ cho phân tích, hai giờ viết mã và nửa giờ kiểm thử. Bạn đối chiếu từng khoảng với giờ bắt đầu và kết thúc thực tế của buổi đó.</p>"],
   [14, "Ask AI to challenge a rule",
-    "<p>Ask AI to challenge a rule without sharing private data. Check the agreed text, write the test yourself and record how the suggestion helped. Keep your own decision alongside the suggestion.</p>",
+    "<p>Give the tool a fictional case and ask what you missed. Check the agreed text, write the test yourself and record how the suggestion helped. Keep your own decision alongside the suggestion.</p>",
     "<p>Bạn đưa cho AI câu luật đã bỏ hết dữ liệu riêng rồi hỏi còn sót tình huống nào. Khi nó hỏi về thời điểm sát hạn, bạn quay lại tài liệu đã duyệt. Mình muốn bạn tự viết ca thử, lưu câu hỏi và nói rõ đã dùng gợi ý ra sao. Ví dụ này giúp bạn lưu được cả ý kiến của mình khi quyết định nhận hay bỏ gợi ý.</p>"],
   [15, "A confident answer still needs a test",
     "<p>A smooth answer can sound convincing. Try an unauthorised request in a test environment. Record what you checked and what you rejected. Explain why a retest was needed.</p>",

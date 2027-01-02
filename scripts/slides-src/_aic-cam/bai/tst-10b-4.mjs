@@ -1,0 +1,23 @@
+export const title = "Data-driven tests: one request, fifteen boundary cases from CSV and JSON";
+export const pages = [
+  ["cover","Can one request test fifteen booking cases?","Feed the same booking request a different row each time and check the boundary on both sides."],
+  ["sheet","Opening and closing times have edges","A half-hour change can turn success into rejection.","Room/Start/End/Result","BE-101/07:00/07:30/201","BE-102/06:30/07:30/422","BE-103/20:30/21:00/201","BE-104/20:30/21:30/422"],
+  ["sheet","Duration and alignment need separate cases","Every room has its own test slot.","Room/Start/End/Expected","BE-105/08:00/12:00/201","BE-106/08:00/12:30/TOO_LONG","BE-107/09:00/09:00/END_BEFORE_START","BE-108/09:10/10:00/OFF_GRID"],
+  ["split","The role changes the approval result","Both users can request 31 seats.","Student","Lecturer","30 · CONFIRMED/31 · CONFIRMED","31 · PENDING/No approval needed","201 Created/201 Created"],
+  ["sheet","The input format has limits too","The API checks the number and time format.","Case/Input/Result","No seats/0/400","Largest count/200/201","Too many/201/400","Invalid hour/24:00/400"],
+  ["stack","The runner selects one CSV row","Each row supplies a complete test case.","1","Iteration 1 · open at 07:00","Data→Read BE-101 and 20 seats","Login→Use account an","Body→Fill time and seat fields","API→Create the booking","Test→Expect 201 and CONFIRMED"],
+  ["stack","The account comes from the current row","A pre-request script logs in before booking.","2","Iteration 1 · open at 07:00","Data→Read BE-101 and 20 seats","Login→Use account an","Body→Fill time and seat fields","API→Create the booking","Test→Expect 201 and CONFIRMED"],
+  ["stack","The template fills the booking body","The API expects a number.","3","Iteration 1 · open at 07:00","Data→Read BE-101 and 20 seats","Login→Use account an","Body→Fill time and seat fields","API→Create the booking","Test→Expect 201 and CONFIRMED"],
+  ["stack","The API creates the first booking","The row defines both expected results.","4","Iteration 1 · open at 07:00","Data→Read BE-101 and 20 seats","Login→Use account an","Body→Fill time and seat fields","API→Create the booking","Test→Expect 201 and CONFIRMED"],
+  ["source","The row also names the test","A failure can identify the exact boundary case.","Post-response · excerpt","1,4","const want = Number(pm.iterationData.get('expectStatus'));\nconst code = pm.iterationData.get('expectCode');\nconst b = pm.response.json();\npm.expect(want === 201 ? b.status : b.error.code).to.eql(code);"],
+  ["post","Quotation marks change the seat type","The API receives a string.","Body","POST {{baseUrl}}/api/bookings","Broken body · \"seats\": \"{{seats}}\"","400 Bad Request","Invalid input: expected number, received string"],
+  ["guess","Why do three cases still pass?","The quoted seat count causes 400 on every row.","Those rows send numbers","Their expected result is already 400","The API repairs three inputs"],
+  ["edit","The three green checks match the wrong error","Check the field path as well as the status.","\"seats\": \"{{seats}}\"","\"seats\": {{seats}}","Answer B · all three expected 400."],
+  ["source","The corrected template passes all rows","The numeric placeholder has no quotation marks.","Body · JSON template","4,5","{\n  \"lab\": \"{{lab}}\", \"date\": \"2026-12-01\",\n  \"start\": \"{{start}}\", \"end\": \"{{end}}\",\n  \"seats\": {{seats}}\n}"],
+  ["clock","Three file formats give the same result","Newman handles the Excel byte marker in this run.","Input/Checks/Failures","CSV/15/0","Excel UTF-8 CSV/15/0","JSON/15/0"],
+  ["source","The runner can stop after three rows","The data file and iteration limit serve different jobs.","Terminal · selected rows","2,3","$ newman run b4/ddt.postman_collection.json \\\n  -e local.postman_environment.json -d b4/bien.csv -n 3\n│ assertions │ 3 │ 0 │"],
+  ["sheet","A second run finds occupied slots","Seven earlier bookings change seven results.","Run/Checks/Failures","Fresh store/15/0","Same store/15/*7","Expected 201/7 rows/409 OVERLAP"],
+  ["sequence","One row produces two HTTP calls","The booking uses the login result from this iteration.","4","Runner/Auth/Bookings","0/1/Login as an","1/0/200 · token","0/2/Book BE-101","2/0/201 confirmed"],
+  ["interview","Why use a table for boundary checks?","Each row states the input and expected result.","A business analyst can review the rules.","A single happy path covers the policy."],
+  ["practice","Add two invalid room codes","Check the new rows on a clean server","Try lowercase be-116","Try four digits in BE-1170","Expect 400 VALIDATION twice"],
+];

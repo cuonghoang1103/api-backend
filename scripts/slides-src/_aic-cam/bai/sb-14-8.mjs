@@ -1,0 +1,23 @@
+export const title = "Sending email: confirm an address, reset a password";
+export const pages = [
+  ["cover","When should a welcome email leave?","Register a member, confirm the address and test a reset link that works only once."],
+  ["stack","The browser submits a registration","The request opens a database transaction.","1","POST /api/auth/register","Controller→Read member details","Service→Save member and token hash","Event→Publish MailRequested","Database→Commit changes","Worker→Send by SMTP"],
+  ["stack","The service saves a hash","The database keeps a digest of the random token.","2","POST /api/auth/register","Controller→Read member details","Service→Save member and token hash","Event→Publish MailRequested","Database→Commit changes","Worker→Send by SMTP"],
+  ["stack","The event waits for a commit","The listener waits for the transaction outcome.","3","POST /api/auth/register","Controller→Read member details","Service→Save member and token hash","Event→Publish MailRequested","Database→Commit changes","Worker→Send by SMTP"],
+  ["stack","A commit releases the event","The browser can receive 201 before mail arrives.","4","POST /api/auth/register","Controller→Read member details","Service→Save member and token hash","Event→Publish MailRequested","Database→Commit changes","Worker→Send by SMTP"],
+  ["wire","A local mailbox catches the email","The fake server prints the message locally.","Test mailbox","Start the fake server","node fake-smtp.mjs","View message","SMTP port 2525"],
+  ["source","Each mail operation has a separate timeout setting","The worker should not wait forever for SMTP.","application.properties","2,3,4","spring.mail.port=${MAIL_PORT:2525}\nspring.mail.properties.mail.smtp.connectiontimeout=5000\nspring.mail.properties.mail.smtp.timeout=5000\nspring.mail.properties.mail.smtp.writetimeout=5000"],
+  ["edit","The template treats a name as text","The mailbox shows escaped markup in the greeting.","An <b>Tran</b>","An &lt;b&gt;Tran&lt;/b&gt;","The name cannot add a bold tag."],
+  ["sheet","Each link has a specific purpose","A reset code cannot confirm an address.","Purpose/Lifetime/Use","VERIFY_EMAIL/24 hours/Confirm address","RESET_PASSWORD/15 minutes/Change password"],
+  ["source","One update consumes the code","Only an unused and unexpired match can succeed.","Token store · SQL","2,3","update one_time_tokens set used_at = now()\nwhere token_hash = ? and purpose = ?\n  and used_at is null and expires_at > now()"],
+  ["sequence","A button confirms the address","Opening the page alone leaves the token unused.","4","Email/Page/API","0/1/Open link","1/0/Show button","1/2/POST token","2/1/204 No Content"],
+  ["guess","What if registration rolls back?","The event was published inside the transaction.","The listener still sends the email","No member and no email","The account survives without mail"],
+  ["split","The listener prevents a false welcome","The measured rollback kept neither account nor email.","Direct send","After commit","Member absent/Member absent","Email received/No email","False welcome/Answer B"],
+  ["source","The second confirmation request fails","The first call already consumed the code.","POST /api/auth/verify-email","1,2","{\"token\":\"MbYg…\"}   → 204\n{\"token\":\"MbYg…\"}   → 400   (second click)"],
+  ["sheet","A reset request hides account existence","Both callers receive the same status.","Email/Response/Mailbox","an@example.com/202/Message arrives","nobody@example.com/202/No message"],
+  ["clock","The mailbox refuses two attempts","The third attempt succeeds after longer waits.","Time/Attempt/Result","21:13:52.587/First/451","21:13:53.597/Second/451","21:13:55.602/Third/Accepted","21:13:55.617/Completion/Sent"],
+  ["source","A stopped mailbox loses the message","The user still receives 202 after requesting a reset.","Worker log · four attempts","4,5","21:13:57.927  sending …\n21:13:58.939  sending …\n21:14:00.946  sending …\n21:14:04.948  sending …\n21:14:04.951  ERROR gave up on MailRequested"],
+  ["checklist","Production needs separate mail settings","Keep credentials outside source control.","Mail setup","Use port 587 with STARTTLS","Read credentials from the server","Check SPF, DKIM and DMARC","Keep links out of logs"],
+  ["interview","Why did the listener never run?","I check whether a transaction was active.","I also check the mailbox and worker logs.","A 201 proves the email arrived."],
+  ["practice","Test a replacement confirmation link","Limit resends and retire old codes","Record the creation time","Allow one resend per minute","Try the old link after replacement"],
+];

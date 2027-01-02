@@ -2,11 +2,11 @@ import { walkDm5 } from '../_slides.mjs';
 
 export default walkDm5('dm5-07-3', "Mid-Iteration Tracking: Reading Burndown Drift & Taking Corrective Action Early", "Theo dõi giữa iteration: burndown lệch thì làm gì", [
   [1, "Why did the remaining work stop falling?",
-    "<p>Work has continued all week but the chart is flat. Find the card behind the delay. Open the oldest waiting card before judging your pace. Check it on your own copy.</p>",
-    "<p>Giữa tuần bạn thấy mình làm liên tục mà bảng vẫn đứng yên. Mình sẽ cùng bạn đọc đường việc còn lại, rồi tìm đúng thẻ khiến nó không xuống được. Mỗi lần nhìn thấy đường nằm ngang, bạn thử mở thẻ đang chờ lâu nhất trước khi đưa ra kết luận về tốc độ của mình. Bạn thử kiểm lại ngay trên bản của mình nhé.</p>"],
+    "<p>Work has continued all week but the chart is flat. Find the card behind the delay. Open the oldest waiting card before judging your pace.</p>",
+    "<p>Giữa tuần bạn thấy mình làm liên tục mà bảng vẫn đứng yên. Mình sẽ cùng bạn đọc đường việc còn lại, rồi tìm đúng thẻ khiến nó không xuống được. Mỗi lần nhìn thấy đường nằm ngang, bạn thử mở thẻ đang chờ lâu nhất trước khi đưa ra kết luận về tốc độ của mình.</p>"],
   [2, "The remaining hours look like a fuel gauge",
-    "<p>Days run across the chart and hours left run upwards. These practice numbers show when to investigate. Compare the dashed plan and solid actual line on the same day. I would record the result now.</p>",
-    "<p>Trục ngang là ngày, trục đứng là số giờ còn lại. Hình dùng số tập tính. Bạn nhìn đường cam như nhìn đồng hồ xăng trước khi quyết định có cần dừng xe. Đường xanh đứt nét là kế hoạch, đường cam liền nét là thực tế. Mình đọc cả hai tại cùng một ngày để so sánh. Mình sẽ ghi lại kết quả ngay trong buổi này.</p>"],
+    "<p>Days run across the chart and hours left run upwards. These practice numbers show when to investigate. Compare the dashed plan and solid actual line on the same day.</p>",
+    "<p>Trục ngang là ngày, trục đứng là số giờ còn lại. Hình dùng số tập tính. Bạn nhìn đường cam như nhìn đồng hồ xăng trước khi quyết định có cần dừng xe. Đường xanh đứt nét là kế hoạch, đường cam liền nét là thực tế. Mình đọc cả hai tại cùng một ngày để so sánh.</p>"],
   [3, "Small gaps grow across several days",
     "<p>On Day 4 the planned remainder is five hours and the actual remainder is fifteen. The gap is ten hours. Check that the chart shows remaining work rather than hours already spent.</p>",
     "<p>Ngày thứ tư, kế hoạch chỉ còn năm giờ nhưng thực tế còn mười lăm. Lấy thực tế trừ kế hoạch, mình thấy thiếu tiến độ tương đương mười giờ. Đừng đợi tới cuối vòng mới báo. Nếu dùng số giờ đã làm thay cho việc còn lại, bạn sẽ đọc ngược chiều biểu đồ. Mình kiểm lại đơn vị trước khi tính.</p>"],
@@ -35,8 +35,8 @@ export default walkDm5('dm5-07-3', "Mid-Iteration Tracking: Reading Burndown Dri
     "<p>The audit column adds two hours. Verify the estimate of the optional work before trading scope. Once approved, update planned hours and the new date for deferred work.</p>",
     "<p>Thầy yêu cầu thêm cột theo dõi ở S10. Mình ghi hai giờ phát sinh rồi kiểm phần trang trí S18 có đủ để đổi ngang không. Bạn đừng tự mặc định hai việc bằng nhau. Khi đã được duyệt, bạn cập nhật cả phần giờ dự định và thời điểm làm lại việc bị dời để cuối tuần còn truy ra lý do.</p>"],
   [12, "Finish a near-ready card first",
-    "<p>Pause new work. If login needs one final check, finish that review first. Work in progress, or WIP, is capped at two cards here. Add a short explanation to the card.</p>",
-    "<p>Mình dừng mở thẻ mới và nhìn sang cột chờ duyệt. Nếu chỉ còn một phép kiểm để khép thẻ đăng nhập, bạn làm việc đó trước rồi mới nhận thêm việc. Số việc đang làm cùng lúc thường được gọi là WIP. Bạn giữ tối đa hai thẻ để có thời gian kiểm và hoàn tất từng việc. Mình ghi thêm một dòng giải thích vào thẻ việc.</p>"],
+    "<p>Pause new work. If login needs one final check, finish that review first. Work in progress, or WIP, is capped at two cards here.</p>",
+    "<p>Mình dừng mở thẻ mới và nhìn sang cột chờ duyệt. Nếu chỉ còn một phép kiểm để khép thẻ đăng nhập, bạn làm việc đó trước rồi mới nhận thêm việc. Số việc đang làm cùng lúc thường được gọi là WIP. Bạn giữ tối đa hai thẻ để có thời gian kiểm và hoàn tất từng việc.</p>"],
   [13, "Protect the core when time is short",
     "<p>Defer polish before access checks and error tests. Protect rest time as well. Use a simpler table if needed. Keep pagination and invalid-input handling.</p>",
     "<p>Lúc thiếu giờ mình thường muốn bỏ một ca thử vì nghĩ chắc cũng chạy. Bạn thử đổi thứ tự ưu tiên. Hoãn phần trang trí trước để giữ quyền truy cập và các đường lỗi. Nếu vẫn chưa đủ, bạn có thể dùng bảng đơn giản thay biểu đồ nhiều màu. Mình vẫn giữ việc phân trang và xử lý dữ liệu sai.</p>"],
@@ -56,6 +56,6 @@ export default walkDm5('dm5-07-3', "Mid-Iteration Tracking: Reading Burndown Dri
     "<p>The flat line now points to a card, a check and an action for today. Link the decision to the original log entry for follow-up.</p>",
     "<p>Bạn nhìn lại đường ngang lúc đầu. Giờ mình có thể nói rõ cần xem thẻ nào, kiểm dữ liệu gì và phải làm gì ngay hôm nay để tránh chậm thêm. Nếu vấn đề đã được ghi trong nhật ký, bạn hãy để lại liên kết từ quyết định mới tới bản ghi đó để lần sau kiểm lại.</p>"],
   [19, "Run a midweek review today",
-    "<p>Use your own numbers. Record the next check or assign a blocker with a deadline. Schedule a follow-up to see whether the remaining work has fallen. Check it on your own copy.</p>",
-    "<p>Bạn dùng số của mình để điền phiếu trong bài. Nếu đường vẫn đều thì ghi việc cần kiểm tiếp. Nếu có chỗ tắc, ghi rõ người xử lý và thời hạn. Bạn thử hẹn thời điểm mở lại biểu đồ để biết quyết định của mình đã làm phần việc còn lại giảm đi hay chưa. Bạn thử kiểm lại ngay trên bản của mình nhé.</p>"]
+    "<p>Use your own numbers. Record the next check or assign a blocker with a deadline. Schedule a follow-up to see whether the remaining work has fallen.</p>",
+    "<p>Bạn dùng số của mình để điền phiếu trong bài. Nếu đường vẫn đều thì ghi việc cần kiểm tiếp. Nếu có chỗ tắc, ghi rõ người xử lý và thời hạn. Bạn thử hẹn thời điểm mở lại biểu đồ để biết quyết định của mình đã làm phần việc còn lại giảm đi hay chưa.</p>"]
 ]);

@@ -1,0 +1,21 @@
+export const title = "Map: where one request goes";
+export const pages = [
+  ["cover","Where does a book request go?","Follow one lookup from the browser to PostgreSQL and back. Find the first stop when a request fails."],
+  ["source","One request returns a book","The response contains the row for ID 1.","Terminal · book lookup","2,3","$ curl http://localhost:8080/books/1\n{\"id\":1,\"title\":\"Clean Code\"}\n→ 200"],
+  ["chat","A restaurant has similar jobs","Each stop has a different responsibility.","Door/Check who can enter","Host/Find the right table","Waiter/Take the order","Kitchen/Apply the recipe","Store/Fetch the ingredients"],
+  ["stack","Tomcat assigns a worker","One thread carries this request through the app.","1","GET /books/1 · incoming request","Tomcat→Accept connection and pick a thread","Filter→Check access and log entry","DispatcherServlet→Match GET /books/{id}","Controller→Read id = 1","Service→Open transaction","Repository→Query PostgreSQL"],
+  ["stack","The filter sees every call","A failed access check can stop the trip here.","2","GET /books/1 · incoming request","Tomcat→Accept connection and pick a thread","Filter→Check access and log entry","DispatcherServlet→Match GET /books/{id}","Controller→Read id = 1","Service→Open transaction","Repository→Query PostgreSQL"],
+  ["stack","Spring finds the matching method","The path and HTTP method both matter.","3","GET /books/1 · incoming request","Tomcat→Accept connection and pick a thread","Filter→Check access and log entry","DispatcherServlet→Match GET /books/{id}","Controller→Read id = 1","Service→Open transaction","Repository→Query PostgreSQL"],
+  ["stack","The controller receives a number","Spring converts the path value before the call.","4","GET /books/1 · incoming request","Tomcat→Accept connection and pick a thread","Filter→Check access and log entry","DispatcherServlet→Match GET /books/{id}","Controller→Read id = 1","Service→Open transaction","Repository→Query PostgreSQL"],
+  ["source","One worker handles the call","Entry and exit share a thread.","Log","3,4","exec-1  1 filter      in   GET /books/1\nexec-1  2 controller       id = 1\nexec-1  3 service          transaction open? true\nexec-1  4 repository       select ... where id = 1\nexec-1  1 filter      out  status 200"],
+  ["wire","The browser displays the title","The page only needs the returned data.","Book details","Title","Clean Code","Back to list","Book 1 loaded"],
+  ["guess","What happens with a text ID?","GET /books/abc reaches the server.","400 before the controller","404 after the database search","200 with an empty book"],
+  ["source","The bad ID stops at conversion","A missing row would require a query first.","Terminal and log · answer A","2,3","$ curl http://localhost:8080/books/abc   → 400\nexec-5  1 filter      in   GET /books/abc\nexec-5  1 filter      out  status 400"],
+  ["source","The lookup fails","The handler returns 404.","GET /books/9","1,2","exec-3  4 repository       select ... where id = 9\nexec-3  5 error handler    No book with id 9\nexec-3  1 filter      out  status 404"],
+  ["sequence","The result travels back up","Spring writes the returned book as JSON.","4","Browser/Controller/Service","0/1/GET book 1","1/2/Find ID 1","2/1/Book object","1/0/200 · JSON"],
+  ["tree","Spring connects the objects at startup","The container supplies each constructor dependency.","Spring container","1Book controller","2*BookService","3Book repository","1Error handler"],
+  ["split","Rules belong where callers can reuse them","A scheduled job can call the same service.","HTTP layer","Business layer","Read the request/Check the rule","Choose the status/Manage the transaction","Call the service/Ask the repository"],
+  ["sheet","Start with the symptom","The first check depends on how far the call went.","Symptom/First check","Connection refused/Server and port","401 or 403/Security filter","404 before controller/Route mapping","405/HTTP method","500/Last Caused by"],
+  ["interview","How do you tell two 404s apart?","I check whether the controller ran.","A query points to a missing record.","Every 404 means a bad URL."],
+  ["practice","Trace a route from your own project","Draw the request and its return path","Mark where the token is checked","Find the SQL sorting step","Write five log lines for one call"],
+];

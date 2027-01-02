@@ -359,7 +359,10 @@
 .paper {position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-3deg);background:#fff2ca;color:#483455;padding:16px 25px;box-shadow:0 7px 15px #241a3950;border-radius:4px;text-align:center;width:max-content;max-width:85%}
 
 .page .paper b {display:block;color:#583991}
-.zz {position:absolute;top:20%;left:29%;font-size:25px;color:white}
+.sleepStill {position:absolute;top:42%;height:40%;aspect-ratio:1.18;background:#f8e6cf;border-radius:22% 22% 12% 12%;box-shadow:0 -5px 0 6px #9586dc}
+.sleepStill img {position:absolute;left:50%;bottom:6%;height:158%;transform:translateX(-50%)}
+.sleepStill span {position:absolute;right:-3%;bottom:98%;color:white;font-size:22px}
+.sleepStill::after {content:'';position:absolute;inset:57% -6% -4%;border-radius:30% 30% 12% 12%;background:linear-gradient(#a89bfe,#7263c4);border-top:7px solid #d4cbff}
 .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .page .homeRoom>a {margin:0 14px 8px}
 .emptyDesk {color:white;font-size:80px}

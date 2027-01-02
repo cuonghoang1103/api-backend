@@ -112,7 +112,10 @@ export function Phong({dongHo,giay,song,am,focus,ve,cuChi,n,g,gio,soViec,canh,mo
   return <><div className={s.scene} role="img" aria-label={t('Góc của mình','My room')+' · '+n.ten}>
     <div className={s.stage} aria-hidden ref={ref} style={{visibility:ok?'visible':'hidden'}}/>
     {!ok && song==='DI_HOC' && <span className={s.paper}>{giay?.join(" · ")}</span>}
-    {!ok && song!=='DI_HOC' && <img className={s.fallback} data-dream={mo} src={mo===false?anhMo(n):anh(song?{...n,trangThai:song==='NGU'?'NGU':song==='CHUAN_BI_NGU'?'MET':/HOC|TIENG|GO_CODE|THI/.test(song)?'TAP_TRUNG':am?'KHOE':'THUONG'}:n)} alt=""/>}
+    {!ok && song==='NGU' && <div className={s.sleepStill} aria-hidden>
+      <img src={anh({...n,trangThai:'NGU'})} alt=""/><span>Zᶻ</span>
+    </div>}
+    {!ok && song!=='DI_HOC' && song!=='NGU' && <img className={s.fallback} data-dream={mo} src={mo===false?anhMo(n):anh(song?{...n,trangThai:song==='CHUAN_BI_NGU'?'MET':/HOC|TIENG|GO_CODE|THI/.test(song)?'TAP_TRUNG':am?'KHOE':'THUONG'}:n)} alt=""/>}
     {!ok && mo && <img className={s.dreamShadow} src={anhMo(n)} alt=""/>}
   </div>
     {xem && GoiY && <GoiY key={muc} muc={muc}/>}

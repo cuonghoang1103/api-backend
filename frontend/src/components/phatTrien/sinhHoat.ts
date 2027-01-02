@@ -1,4 +1,4 @@
-import { gioHoSo, phut } from './gioLich'
+import { gioHoSo, phut, theoGio } from './gioLich'
 import type { HoSo, MucLich, Viec } from './types'
 import type { Dich } from './tinh'
 
@@ -89,4 +89,11 @@ export function viecBayGio(now:{ngay:string;gio:string},lich:MucLich[],p:Nhip){
     .sort((a,b)=>a.batDau!.localeCompare(b.batDau!))[0]
   if(lop)return {ma:'SAP',lop} as const
   return {ma:'VIEC'} as const
+}
+
+export function sauGiacNgu(gioHienTai:string,p:Nhip,homNay:MucLich[],ngayMai:MucLich[]){
+  const sangNay=gioHienTai<gioNgu(p).day && gioHienTai<'12:00'
+  const muc=(sangNay?homNay:ngayMai).filter(x=>!['XONG','VANG','PHEP'].includes(x.trangThai)
+    && (!sangNay || !x.batDau || x.batDau>=gioHienTai)).sort(theoGio)[0]
+  return {sangNay,muc}
 }

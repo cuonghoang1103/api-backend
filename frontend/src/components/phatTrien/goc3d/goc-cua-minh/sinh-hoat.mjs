@@ -4,7 +4,7 @@ import {em,kep} from '../nhan-vat/emote.mjs'
 import {xuong} from './khoi.mjs'
 
 // Tọa độ mặt sàn trong phòng, lối đi giữa bàn bên trái và kệ bên phải.
-const ban=[.09,.08],tham=[.13,.41],cua=[.03,-.48],cay=[-.47,.55],dem=[.47,.51],giuong=[.7,.28]
+const ban=[.09,.08],tham=[.13,.41],cua=[.03,-.48],cay=[-.47,.55],dem=[.47,.51],giuong=[.14,.16]
 const hoc=new Set(['HOC_BAI','GO_CODE','TIENG_NHAT','TIENG_ANH','THI'])
 const diem=ma=>hoc.has(ma)?ban:ma==='DI_HOC'?cua:ma==='NGU'?giuong:ma==='CHUAN_BI_NGU'?dem:tham
 const goc=-.39,cos=Math.cos(goc),sin=Math.sin(goc)
@@ -13,8 +13,11 @@ const dai=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 const tim=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])+goc
 
 export function hanhTrinh(){
-  let ma,viTri,quay=0,huongCu=0,loTrinh=[],luc=0,ranh=0,quang=0
-  return (m,t,tinh,mung=false)=>{
+  let ma,viTri,gioTruoc,quay=0,huongCu=0,loTrinh=[],luc=0,ranh=0,quang=0
+  const phut=gio=>Number(gio.slice(0,2))*60+Number(gio.slice(3))
+  return (m,t,tinh,mung=false,gio)=>{
+    const denGioNgu=m==='NGU' && ma!==m && gio && gioTruoc && phut(gio)===(phut(gioTruoc)+1)%1440
+    gioTruoc=gio
     if(mung && !tinh){
       // Dừng tại vị trí hiện tại, quay lại chào rồi mới chọn đường đi tiếp.
       viTri??=tham
@@ -25,7 +28,8 @@ export function hanhTrinh(){
     }
     const doi=m!==ma
     const den=diem(m)
-    if(!ma || tinh){
+    // Nhảy giờ hoặc mở lại trang giữa đêm thì vào thẳng tư thế ngủ.
+    if(!ma || tinh || (doi && m==='NGU' && !denGioNgu)){
       viTri=den;loTrinh=[];quay=0;luc=t-2;ranh=t+52
     }else if(doi || (t>=ranh && ['NGHI','CHOI','AN'].includes(m))){
       const dich=doi?den:viTri===cay?dem:viTri===dem?tham:cay
@@ -69,45 +73,66 @@ export function doSinhHoat(g){
   for(const x of [-.42,.42])desk.hop(x,.051,.53,.073,.102,.23,0xd88661)
   const ban=desk.gop(g,'Bàn học thấp')
   const bed=xuong()
-  bed.hop(0,.088,0,1.88,.17,1.09,0xb57866,.08)
-  bed.hop(0,.224,0,1.86,.148,1.07,0xdfd6ff,.07)
-  bed.hop(-.91,.392,0,.148,.784,1.125,tim,.064)
-  bed.hop(-.91,.756,0,.15,.09,1.13,0xaa97f0,.042)
-  bed.hop(-.415,.337,0,.81,.095,1.03,kem,.047)
-  // Chăn rỗng bên trong, hai mép rủ xuống nệm.
-  const chan=new T.Shape()
-  chan.moveTo(-.55,.25)
-  chan.lineTo(-.55,.59)
-  chan.bezierCurveTo(-.55,.93,.55,.93,.55,.59)
-  chan.lineTo(.55,.25)
-  chan.lineTo(.46,.25)
-  chan.lineTo(.46,.59)
-  chan.bezierCurveTo(.46,.80,-.46,.80,-.46,.59)
-  chan.lineTo(-.46,.25)
-  chan.closePath()
-  const vai=new T.ExtrudeGeometry(chan,{depth:.61,steps:10,bevelSegments:4,bevelSize:.018,bevelThickness:.018})
-  vai.rotateY(Math.PI/2)
+  // Bề ngang theo X, đầu giường ở phía tường sau (−Z).
+  bed.hop(0,.065,0,1.21,.13,1.40,0xb47968,.064)
+  bed.hop(0,.157,0,1.22,.14,1.39,0xe6deff,.07)
+  bed.hop(0,.44,-.665,1.31,.88,.132,tim,.066)
+  bed.hop(0,.845,-.665,1.32,.092,.14,0xb5a7ee,.046)
+  for(const i of [-1,1]){
+    bed.hop(i*.594,.45,-.65,.13,.895,.16,tim,.06)
+    bed.cau(i*.594,.91,-.65,.071,.071,.071,0xffcf8c)
+  }
+  // Gối bông tựa lên đầu giường.
+  const lit=bed.gop(g,'Giường ngủ')
+  const dem=new T.SphereGeometry(1,40,24)
+  const p=dem.attributes.position
+  const bo=x=>Math.sign(x)*Math.sqrt(Math.abs(x))
+  for(let i=0;i<p.count;i++){
+    const x=bo(p.getX(i)),y=bo(p.getY(i))
+    p.setXYZ(i,x*.594,y*.348,.18*p.getZ(i)*(1+.45*x*x))
+  }
+  dem.computeVertexNormals()
+  const goi=new T.Mesh(dem,new T.MeshStandardMaterial({color:kem,roughness:.94}))
+  goi.name='Gối tựa'
+  goi.rotation.x=-.29
+  goi.position.set(0,.524,-.39)
+  lit.add(goi)
+  const den=xuong()
+  den.sao(.594,.91,-.57,.057,0xffedac)
+  den.gop(lit,'Đèn ngủ',true)
+  // Mặt chăn liền mạch cong qua đầu gối, hai bên và chân giường rủ xuống.
+  const rong=.63
+  function matChan(u,v){
+    const x=rong*(u+.09*Math.sin(u*Math.PI))*(1-.06*em((v-.83)/.17))
+    const le=em((Math.abs(u)-.72)/.28)
+    const z=.112+.69*v-.027*le+.038*(1-u*u)*(1-v)
+    const chanGiuong=em((v-.79)/.21)
+    const y=.397-.048*v+.038*Math.sin(v*3.85)
+      -.058*u*u-.12*le-.207*chanGiuong*(1-.61*le-.21*u*u)
+      +.012*Math.sin(u*14+v)*Math.sin(v*Math.PI)
+    return [x,y,z]
+  }
+  const vai=new T.PlaneGeometry(1,1,48,32)
   const pos=vai.attributes.position
   for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),y=pos.getY(i)
-    pos.setY(i,y-Math.max(0,x-.23)*.49*(y-.25))
+    const u=2*pos.getX(i),v=.5-pos.getY(i)
+    pos.setXYZ(i,...matChan(u,v))
   }
   vai.computeVertexNormals()
-  const duvet=new T.Mesh(vai,new T.MeshStandardMaterial({color:0x8974db}))
-  duvet.position.x=.144
-  const fold=new T.Mesh(new T.ExtrudeGeometry(chan,{depth:.071,bevelSize:.025,bevelThickness:.022,bevelSegments:4}).rotateY(Math.PI/2),new T.MeshStandardMaterial({color:0xcab8fe}))
-  fold.position.x=.132
-  bed.hop(.727,.431,0,.083,.37,1.04,0x8974db,.04)
-  bed.hop(.91,.42,-.34,.08,.42,.08,dam)
-  bed.cau(.91,.67,-.34,.14,.14,.14,0xffd278)
-  const lit=bed.gop(g,'Giường ngủ')
-  duvet.name='Chăn'
-  fold.name='Viền chăn'
-  lit.add(duvet,fold)
-  const ngu=xuong()
-  ngu.cau(.91,.67,-.34,.134,.134,.134,0xffeeab)
-  ngu.sao(.91,.67,-.203,.08,0xfff3b7)
-  ngu.gop(lit,'Đèn ngủ',true)
+  const chan=new T.Mesh(vai,new T.MeshStandardMaterial({color:0x9183ed,side:T.DoubleSide,roughness:.95}))
+  chan.name='Chăn'
+  lit.add(chan)
+  const mep=xuong()
+  mep.day(Array.from({length:33},(_,i)=>matChan(i/16-1,0)),.035,0xd3c9ff,48)
+  mep.day(Array.from({length:33},(_,i)=>matChan(i/16-1,1)),.015,0xbeb0ff,48)
+  mep.gop(lit,'Viền chăn')
+  const zz=xuong()
+  for(const [x,y,r] of [[.48,1.117,.046],[.598,1.201,.032]]){
+    zz.que([x-r,y+r,.11],[x+r,y+r,.11],.009,kem)
+    zz.que([x+r,y+r,.11],[x-r,y-r,.11],.009,kem)
+    zz.que([x-r,y-r,.11],[x+r,y-r,.11],.009,kem)
+  }
+  const zzz=zz.gop(lit,'Zz',true)
   const tai=xuong()
   for(const i of [-1,1]){
     tai.cau(i*.482,.66,0,.067,.139,.122,dam)
@@ -126,15 +151,17 @@ export function doSinhHoat(g){
     if(kyTu!==truoc){
       for(const o of chu){viet.remove(o);o.geometry.dispose();o.material.dispose()}
       truoc=kyTu
+      // Bù độ hẹp của các mẫu viết tay trên bảng nhỏ, giữ đường cong từng nét.
+      const ngang=({'う':1.35,'き':1.18,'く':1.36,'こ':1.12})[kyTu]||1
       chu=kana[kyTu].map(d=>{
         const path=document.createElementNS('http://www.w3.org/2000/svg','path')
         path.setAttribute('d',d)
         const len=path.getTotalLength()
         const pts=Array.from({length:65},(_,i)=>{
           const {x,y}=path.getPointAtLength(i/64*len)
-          return new T.Vector3((x-54.5)*.0031,(54.5-y)*.0031,.038)
+          return new T.Vector3((x-54.5)*.0031*ngang,(54.5-y)*.0031,.038)
         })
-        const geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,.008,6)
+        const geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,.0097,8)
         const obj=new T.Mesh(geo,new T.MeshBasicMaterial({color:kem}))
         obj.userData.pts=pts
         viet.add(obj)
@@ -144,12 +171,13 @@ export function doSinhHoat(g){
     phan.visible=false
     chu.forEach((o,i)=>{
       const buoc=Math.floor(net[i]*64)
-      o.geometry.setDrawRange(0,buoc*36)
+      o.geometry.setDrawRange(0,buoc*o.geometry.index.count/64)
       if(net[i]>0 && net[i]<1){phan.visible=true;phan.position.copy(o.userData.pts[buoc])}
     })
   }
   const but=xuong()
-  but.que([0,0,0],[.104,.035,.06],.012,kem)
+  // Đầu phấn là chấm màu, không nối thêm một đoạn trắng vào nét đang viết.
+  but.cau(0,0,.008,.012,.012,.012,0xffae62)
   const phan=but.gop(viet,'Phấn')
   const page=xuong()
   page.hop(.108,0,0,.216,.15,.008,kem)
@@ -166,9 +194,9 @@ export function doSinhHoat(g){
     lit.visible=ngu && pose.toi>0
     // Bù phép quay quanh chân, giữ nệm song song với sàn.
     lit.quaternion.copy(g.quaternion).invert()
-    lit.rotateY(.24)
     const cao=g.position.y/g.scale.x
-    lit.position.set(-.46,-cao,0).applyQuaternion(lit.quaternion)
+    lit.position.set(0,-cao,0).applyQuaternion(lit.quaternion)
+    zzz.position.y=.014*Math.sin(t*Math.PI/1.8)
     lit.scale.set(em(pose.toi*4),em(pose.toi*4),em(pose.toi*4))
     nghe.visible=ma==='TIENG_ANH'&&w>.01
     nghe.position.y=-.076*w

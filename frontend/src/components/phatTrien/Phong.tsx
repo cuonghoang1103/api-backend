@@ -42,8 +42,8 @@ function anhMo(n:NhanVat){
 }
 
 export type Canh = {cu:number; moi:number; title:string; xp:number; truoc:{muc:number;soViec:number}; soViec:number}
-type Props = {song?:MaSong;am?:boolean;focus?:boolean;ve?:boolean;cuChi?:{ten:string};n:NhanVat; g?:Goc; gio:string; soViec?:number; canh?:Canh; mo?:boolean; nhap?:boolean}
-export function Phong({song,am,focus,ve,cuChi,n,g,gio,soViec,canh,mo,nhap}: Props) {
+type Props = {dongHo?:string;giay?:string[];song?:MaSong;am?:boolean;focus?:boolean;ve?:boolean;cuChi?:{ten:string};n:NhanVat; g?:Goc; gio:string; soViec?:number; canh?:Canh; mo?:boolean; nhap?:boolean}
+export function Phong({dongHo,giay,song,am,focus,ve,cuChi,n,g,gio,soViec,canh,mo,nhap}: Props) {
   const t=useT()
   const ref=useRef<HTMLDivElement>(null)
   const san=useRef<San>()
@@ -52,7 +52,7 @@ export function Phong({song,am,focus,ve,cuChi,n,g,gio,soViec,canh,mo,nhap}: Prop
   const [loi,setLoi]=useState(false)
   const choPhep=useHieuUng(!!song) && !loi && !!g
   const d=g && duLieu(n,g,gio,canh?.soViec??soViec)
-  const data=d && {...d,goc:{...d.goc,loiRa:!!song},song,am,focus,ve}
+  const data=d && {...d,goc:{...d.goc,loiRa:!!song},dongHo,giay,song,am,focus,ve,mung:!!canh}
   const khoa=JSON.stringify(data)
   const event=useRef<Canh>()
   const last=useRef('')
@@ -111,7 +111,7 @@ export function Phong({song,am,focus,ve,cuChi,n,g,gio,soViec,canh,mo,nhap}: Prop
   },[xem,GoiY])
   return <><div className={s.scene} role="img" aria-label={t('Góc của mình','My room')+' · '+n.ten}>
     <div className={s.stage} aria-hidden ref={ref} style={{visibility:ok?'visible':'hidden'}}/>
-    {!ok && song==='DI_HOC' && <span className={s.emptyDesk} aria-hidden>▤</span>}
+    {!ok && song==='DI_HOC' && <span className={s.paper}>{giay?.join(" · ")}</span>}
     {!ok && song!=='DI_HOC' && <img className={s.fallback} data-dream={mo} src={mo===false?anhMo(n):anh(song?{...n,trangThai:song==='NGU'?'NGU':song==='CHUAN_BI_NGU'?'MET':/HOC|TIENG|GO_CODE|THI/.test(song)?'TAP_TRUNG':am?'KHOE':'THUONG'}:n)} alt=""/>}
     {!ok && mo && <img className={s.dreamShadow} src={anhMo(n)} alt=""/>}
   </div>

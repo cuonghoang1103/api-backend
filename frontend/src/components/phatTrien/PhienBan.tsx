@@ -249,6 +249,7 @@ export function PhienBan(){
   return <>
     <div className={s.heading}><h1>{t('Phiên bản của mình','My versions')}</h1>
       <div className={s.row}>
+        <Link href="/dashboard?muc=so-hieu-bai" className={s.text}>{t('Sổ hiểu bài','Learning journal')}</Link>
         <Link href="/dashboard?muc=tuan" className={s.text}><CalendarDays/>{t('Đánh giá tuần','Weekly review')}</Link>
         <button className={s.text} onClick={()=>setLetters(true)}><Mail/>{t('Thư cho mình mai sau','Letters to my future self')} {h.nhanVat.thuToiHan||''}</button>
         <button onClick={suaVai}><House/>{t('Góc của mình','My room')}</button>

@@ -18,6 +18,7 @@ export const useT = () => dich(useTranslation().locale === 'en')
 export const Trang = createContext<{
   h: HomNay
   suaVai: () => void
+  viet: (v: KetQuaXong['viec']) => void
   mung: (k: KetQuaXong) => void
 } | null>(null)
 export const useTrang = () => useContext(Trang)!

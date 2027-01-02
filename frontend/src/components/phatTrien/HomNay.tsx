@@ -1,16 +1,19 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { BatteryFull, BatteryLow, BatteryMedium, BookOpen, CalendarDays, Check, Focus, Lightbulb, Mail, Play, Plus, Settings, Sparkles, Wallet } from 'lucide-react'
-import { api, s, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
+import { api, Hop, s, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import type { Canh } from './Phong'
 import { BanHoc } from './BanHoc'
 import { conLai, daXongNgay, gop, hienNgay, lyDo, ngaySau } from './tinh'
 import { coLienKet, DongViec, SuaViec, ViecCu } from './Viec'
-import { sapToi } from './gioLich'
+import { viecBayGio } from './sinhHoat'
+import { usePhut } from './usePhut'
+import { sapToi,theoGio } from './gioLich'
 import { DaiNgay } from './DaiNgay'
 import type { Viec } from './types'
 import { tenBan } from './troLy'
 
+const OnLai=lazy(()=>import('./HieuBai').then(m=>({default:m.OnLai})))
 const TinNhom=lazy(()=>import('./NhomHoc'))
 const NhoGiup=lazy(()=>import('./NhoGiup'))
 function Nhom(){
@@ -20,13 +23,14 @@ function Nhom(){
   const [nhap,dat]=useState('')
   const tin=h.tinMoi
   return <section className={s.group}>
-    <button className={s.news} onClick={()=>mo(true)}>
+    {tin && <button className={s.news} aria-label={t('Nhóm học của mình','My study group')+' · '+tenBan[tin.tu]+' · '+tin.chu} onClick={()=>mo(true)}>
+      <img width="44" height="44" alt="" src={tin.tu==='cuongmini'?'/mascots/3d/cuongmini-THUONG.webp':tin.tu==='gpt'?'/images/bots/codex-x.svg':'/images/bots/claude-mini.svg'}/>
       <span className={s.message}>
-        <b>{t('Nhóm học của mình','My study group')}</b>
-        {tin && <time dateTime={tin.createdAt}>{new Date(tin.createdAt).toLocaleTimeString(t('vi-VN','en-GB'),{hour:'2-digit',minute:'2-digit',timeZone:h.hoSo.timezone})}</time>}
-        <span>{tin?tenBan[tin.tu]+' · '+tin.chu:t('Xem tin nhắn','View messages')}</span>
+        <b>{tenBan[tin.tu]}</b>
+        <time dateTime={tin.createdAt}>{new Date(tin.createdAt).toLocaleTimeString(t('vi-VN','en-GB'),{hour:'2-digit',minute:'2-digit',timeZone:h.hoSo.timezone})}</time>
+        <span>{tin.chu}</span>
       </span>
-    </button>
+    </button>}
     <form onSubmit={e=>{
       e.preventDefault()
       dat(String(new FormData(e.currentTarget).get('chu')).trim())
@@ -89,8 +93,34 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
   const het=daXongNgay(h)
   const v=het?undefined:h.viecTiep?.viec
   const tap=v?.focusStartedAt
+  const now=usePhut(h.hoSo.timezone)
+  const [ghi,mo]=useState(false)
+  const [thuc,vanLam]=useState(false)
+  const muc=viecBayGio(now,h.lich?.homNay||[],{...h.hoSo,tap:tap?v:null,viec:h.viec})
+  const lop=muc.lop
+  const sapDen=[...h.lich?.ngayMai||[]].filter(x=>!['XONG','VANG','PHEP'].includes(x.trangThai)).sort(theoGio)
+  const mai=sapDen.find(x=>x.batDau && x.batDau<'12:00')??sapDen[0]
+  useEffect(()=>{if(muc.ma!=='NGU')vanLam(false)},[muc.ma])
   return <section className={s.hero}>
     <div className={s.intro}>
+      {lop?<><div className={s.eyebrow}><CalendarDays/>{muc.ma==='LOP'?t('Đang ở lớp','In class'):t('Sắp vào lớp','Class soon')}</div>
+        <h2>{chu(lop.tieuDe)}</h2>
+        <p>{[lop.phong,lop.batDau,lop.ketThuc && t('Tan lúc ','Ends at ')+lop.ketThuc].filter(Boolean).join(' · ')}</p>
+        <button className={s.primary} onClick={()=>mo(true)}>{t('Ghi nhanh ý thầy cô dặn','Jot down a class reminder')}</button>
+        {ghi && <Hop title={chu(lop.tieuDe)} close={()=>mo(false)}>
+          <form className={s.stack} onSubmit={e=>{
+            e.preventDefault()
+            const title=String(new FormData(e.currentTarget).get('y')).trim()
+            run(async()=>{await api('POST /viec',{body:{title,category:'SCHOOL',date:h.ngay,note:chu(lop.tieuDe)}});mo(false)})
+          }}>
+            <label>{t('Thầy cô dặn gì?','What did your teacher say?')}<input name="y" autoFocus required maxLength={500} pattern=".*\S.*"/></label>
+            {loi}<button className={s.primary} disabled={pending}>{t('Lưu thành việc','Save as a task')}</button>
+          </form>
+        </Hop>}
+      </>:muc.ma==='NGU'&&!thuc?<><h2>{t('Khuya rồi, mai mình làm tiếp','It’s late. Let’s continue tomorrow.')}</h2>
+        <p>{mai?t('Ngày mai · ','Tomorrow · ')+[mai.batDau,chu(mai.tieuDe),mai.phong].filter(Boolean).join(' · '):t('Ngày mai chưa có lịch.','Tomorrow is open.')}</p>
+        <button className={s.text} onClick={()=>vanLam(true)}>{t('Mình vẫn muốn làm','I still want to work')}</button>
+      </>:<>
       <div className={s.eyebrow}><Focus/>{het?t('Đã xong hôm nay','All done today'):tap?t('Đang tập trung','Focusing'):t('Việc bây giờ','Right now')}</div>
       <h2 title={chu(v?.title)}>{chu(v?.title) || (het?t('Mình làm xong rồi. Nghỉ thôi.','I’m all done. Time to rest.'):t('Bắt đầu bằng một việc nhỏ','I’ll start with one small task'))}</h2>
       {v && h.viecTiep && !tap && <p>{lyDo(h.viecTiep.lyDo,t)}</p>}
@@ -108,7 +138,7 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
         {v && <button disabled={pending} onClick={()=>run(()=>!h.viec.some(item=>item.id===v.id)?
           api('POST /viec-cu',{body:{id:v.id,chon:'DE_SAU'}}):
           api('PATCH /viec/:id',{id:v.id,body:{date:ngaySau(h.ngay,1)}}))}>{t('Để sau','Later')}</button>}
-      </div>}{loi}
+      </div>}{loi}</>}
     </div>
     <BanHoc g={q.data} canh={canh} het={het}/>
   </section>
@@ -189,6 +219,7 @@ export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
       </div>
     </div>{loi}
     <BayGio them={()=>setAdd(true)} canh={canh}/>
+    {h.onLai && <Suspense fallback={null}><OnLai key={h.onLai.viecId} bai={h.onLai}/></Suspense>}
     <DaiNgay/>
     <Nhom/>
     <div className={s.split} data-today data-short={visible.length<=2}>

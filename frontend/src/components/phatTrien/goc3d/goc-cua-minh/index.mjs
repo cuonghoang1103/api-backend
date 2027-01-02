@@ -151,8 +151,7 @@ export async function taoGoc(khung,banDau={}){
         {...p,cao:canh.caoCu+(p.cao-canh.caoCu)*em((u-.12)/.6)}:p
       ban.dien(vai,dungYen()?0:t,dungYen()?{}:a,dungYen())
       // Đợi nhân vật khuất sau cửa mới hiện giấy nhắn.
-      const raCua=p.song==='DI_HOC' && ban.g.visible
-      if(raCua!==canvas.hasAttribute('data-di'))canvas.toggleAttribute('data-di',raCua)
+      if(ph.giay)ph.giay.visible=p.song==='DI_HOC' && !ban.g.visible
       if(mo&&canh?.loai==='nhapMo'){
         const f=em(u*1.45)
         mo.position.set(.83*(1-f),.98-.31*f+.049*Math.abs(Math.sin(f*Math.PI*3)),.02+f*.32)
@@ -237,6 +236,7 @@ export async function taoGoc(khung,banDau={}){
       ph.khoa=khoa
       ban.san.scene.add(ph.nha)
     }
+    ph.capNhat(data.dongHo||new Date().toTimeString().slice(0,5),data.giay)
     const den=[data.gio,data.muc3D,data.am,data.song].join()
     if(ph.den!==den){
       denPhong(ban.san,data.gio,data.muc3D==='nhe')

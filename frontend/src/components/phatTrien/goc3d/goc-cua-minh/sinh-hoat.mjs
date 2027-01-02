@@ -1,8 +1,10 @@
+import * as T from 'three'
+import {kana,netLuc} from './net-kana.mjs'
 import {em,kep} from '../nhan-vat/emote.mjs'
 import {xuong} from './khoi.mjs'
 
 // Tọa độ mặt sàn trong phòng, lối đi giữa bàn bên trái và kệ bên phải.
-const ban=[.09,.08],tham=[.13,.41],cua=[.03,-.48],cay=[-.47,.55],dem=[.47,.51],giuong=[.78,.46]
+const ban=[.09,.08],tham=[.13,.41],cua=[.03,-.48],cay=[-.47,.55],dem=[.47,.51],giuong=[.7,.28]
 const hoc=new Set(['HOC_BAI','GO_CODE','TIENG_NHAT','TIENG_ANH','THI'])
 const diem=ma=>hoc.has(ma)?ban:ma==='DI_HOC'?cua:ma==='NGU'?giuong:ma==='CHUAN_BI_NGU'?dem:tham
 const goc=-.39,cos=Math.cos(goc),sin=Math.sin(goc)
@@ -12,7 +14,15 @@ const tim=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])+goc
 
 export function hanhTrinh(){
   let ma,viTri,quay=0,huongCu=0,loTrinh=[],luc=0,ranh=0,quang=0
-  return (m,t,tinh)=>{
+  return (m,t,tinh,mung=false)=>{
+    if(mung && !tinh){
+      // Dừng tại vị trí hiện tại, quay lại chào rồi mới chọn đường đi tiếp.
+      viTri??=tham
+      if(ma!=='MUNG'){luc=t;quay=huongCu;loTrinh=[];ma='MUNG'}
+      huongCu=huong(quay,0,(t-luc)/.3)
+      const [x,z]=viTri
+      return {x:x*cos+z*sin,z:z*cos-x*sin,theta:huongCu,di:null,toi:1,vang:false}
+    }
     const doi=m!==ma
     const den=diem(m)
     if(!ma || tinh){
@@ -43,7 +53,7 @@ export function hanhTrinh(){
     }
     const o=loTrinh[0]
     const u=o?kep((t-o.start-.36)/(o.end-o.start-.36)):0
-    const theta=o?huong(o.q,o.g,(t-o.start)/.36):huong(quay,viTri===cay?-1.15:viTri===dem?-.48:m==='SOAN_CAP'?-1.1:0,(t-luc)/.45)
+    const theta=o?huong(o.q,o.g,(t-o.start)/.36):huong(quay,viTri===cay?-1.15:m==='SOAN_CAP'?-.91:0,(t-luc)/.45)
     huongCu=theta
     if(o)viTri=o.a.map((a,i)=>a+(o.b[i]-a)*u)
     const [x,z]=viTri
@@ -61,11 +71,39 @@ export function doSinhHoat(g){
   const bed=xuong()
   bed.hop(0,.088,0,1.88,.17,1.09,0xb57866,.08)
   bed.hop(0,.224,0,1.86,.148,1.07,0xdfd6ff,.07)
-  bed.hop(-.82,.44,0,.12,.72,1.06,tim,.05)
-  bed.cau(-.48,.3,-.13,.31,.08,.31,kem)
+  bed.hop(-.91,.392,0,.148,.784,1.125,tim,.064)
+  bed.hop(-.91,.756,0,.15,.09,1.13,0xaa97f0,.042)
+  bed.hop(-.415,.337,0,.81,.095,1.03,kem,.047)
+  // Chăn rỗng bên trong, hai mép rủ xuống nệm.
+  const chan=new T.Shape()
+  chan.moveTo(-.55,.25)
+  chan.lineTo(-.55,.59)
+  chan.bezierCurveTo(-.55,.93,.55,.93,.55,.59)
+  chan.lineTo(.55,.25)
+  chan.lineTo(.46,.25)
+  chan.lineTo(.46,.59)
+  chan.bezierCurveTo(.46,.80,-.46,.80,-.46,.59)
+  chan.lineTo(-.46,.25)
+  chan.closePath()
+  const vai=new T.ExtrudeGeometry(chan,{depth:.61,steps:10,bevelSegments:4,bevelSize:.018,bevelThickness:.018})
+  vai.rotateY(Math.PI/2)
+  const pos=vai.attributes.position
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i)
+    pos.setY(i,y-Math.max(0,x-.23)*.49*(y-.25))
+  }
+  vai.computeVertexNormals()
+  const duvet=new T.Mesh(vai,new T.MeshStandardMaterial({color:0x8974db}))
+  duvet.position.x=.144
+  const fold=new T.Mesh(new T.ExtrudeGeometry(chan,{depth:.071,bevelSize:.025,bevelThickness:.022,bevelSegments:4}).rotateY(Math.PI/2),new T.MeshStandardMaterial({color:0xcab8fe}))
+  fold.position.x=.132
+  bed.hop(.727,.431,0,.083,.37,1.04,0x8974db,.04)
   bed.hop(.91,.42,-.34,.08,.42,.08,dam)
   bed.cau(.91,.67,-.34,.14,.14,.14,0xffd278)
   const lit=bed.gop(g,'Giường ngủ')
+  duvet.name='Chăn'
+  fold.name='Viền chăn'
+  lit.add(duvet,fold)
   const ngu=xuong()
   ngu.cau(.91,.67,-.34,.134,.134,.134,0xffeeab)
   ngu.sao(.91,.67,-.203,.08,0xfff3b7)
@@ -82,14 +120,34 @@ export function doSinhHoat(g){
   bang.hop(0,0,0,.47,.34,.038,0xecaa69)
   bang.hop(0,0,.02,.43,.30,.012,0x22495b)
   const viet=bang.gop(g,'Bảng kana')
-  const net=[[[.01,.118],[-.012,-.098]], [[-.083,.095],[.09,.095]], [[-.068,.045],[.077,.045]], [[-.12,-.012],[.117,-.012]], [[-.02,-.01],[-.10,-.094]], [[.02,-.01],[.107,-.094]]]
-  const chu=net.map(([a,b])=>{
-    const k=xuong()
-    k.que([0,0,0],[b[0]-a[0],b[1]-a[1],0],.008,kem)
-    const o=k.gop(viet,'Nét chữ')
-    o.position.set(...a,.036)
-    return o
-  })
+  let truoc,chu=[]
+  function vietChu(t){
+    const {kyTu,net}=netLuc(t)
+    if(kyTu!==truoc){
+      for(const o of chu){viet.remove(o);o.geometry.dispose();o.material.dispose()}
+      truoc=kyTu
+      chu=kana[kyTu].map(d=>{
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+        path.setAttribute('d',d)
+        const len=path.getTotalLength()
+        const pts=Array.from({length:65},(_,i)=>{
+          const {x,y}=path.getPointAtLength(i/64*len)
+          return new T.Vector3((x-54.5)*.0031,(54.5-y)*.0031,.038)
+        })
+        const geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,.008,6)
+        const obj=new T.Mesh(geo,new T.MeshBasicMaterial({color:kem}))
+        obj.userData.pts=pts
+        viet.add(obj)
+        return obj
+      })
+    }
+    phan.visible=false
+    chu.forEach((o,i)=>{
+      const buoc=Math.floor(net[i]*64)
+      o.geometry.setDrawRange(0,buoc*36)
+      if(net[i]>0 && net[i]<1){phan.visible=true;phan.position.copy(o.userData.pts[buoc])}
+    })
+  }
   const but=xuong()
   but.que([0,0,0],[.104,.035,.06],.012,kem)
   const phan=but.gop(viet,'Phấn')
@@ -107,9 +165,10 @@ export function doSinhHoat(g){
     ban.scale.setScalar(w)
     lit.visible=ngu && pose.toi>0
     // Bù phép quay quanh chân, giữ nệm song song với sàn.
-    lit.rotation.z=-g.rotation.z
-    const haut=g.position.y/g.scale.x
-    lit.position.set(-.53,-haut,0).applyAxisAngle(lit.up.clone().set(0,0,1),-g.rotation.z)
+    lit.quaternion.copy(g.quaternion).invert()
+    lit.rotateY(.24)
+    const cao=g.position.y/g.scale.x
+    lit.position.set(-.46,-cao,0).applyQuaternion(lit.quaternion)
     lit.scale.set(em(pose.toi*4),em(pose.toi*4),em(pose.toi*4))
     nghe.visible=ma==='TIENG_ANH'&&w>.01
     nghe.position.y=-.076*w
@@ -117,13 +176,10 @@ export function doSinhHoat(g){
     viet.visible=ma==='TIENG_NHAT'&&w>.01
     viet.position.set(-.245,.305,.51)
     viet.scale.setScalar(w)
-    const i=t%5*1.55
-    chu.forEach((o,j)=>o.scale.setScalar(Math.max(.001,kep(i-j))))
-    const [a,b]=net[Math.min(5,Math.floor(i))]
-    phan.position.set(a[0]+(b[0]-a[0])*kep(i-5>1?1:i%1),a[1]+(b[1]-a[1])*kep(i-5>1?1:i%1),.047)
-    trang.visible=mon?.visible && mon.name==='sach' && t%4<1
+    if(viet.visible)vietChu(t)
+    trang.visible=!!mon?.visible && mon.name==='sach' && t%4<1
     if(trang.visible){trang.position.copy(mon.position);trang.position.z-=.018;trang.rotation.y=Math.PI*em(t%4)}
-    binh.visible=pose.ganCay && pose.toi===1
+    binh.visible=!!pose.ganCay && pose.toi===1
     binh.position.set(0,.23,.394)
     binh.rotation.z=-.4+.18*Math.sin(2*t)
   }

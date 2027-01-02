@@ -99,20 +99,28 @@ export function SuaViec({v,hen,goalId,milestoneId,close}:Sua){
 }
 
 export function DongViec({v,ngay=false}:{v:Viec;ngay?:boolean}){
-  const {mung}=useTrang()
+  const {mung,viet}=useTrang()
   const t=useT()
   const chu=useChu()
   const [mode,modeSet]=useState<'edit'|'date'|'split'>()
   const {run,pending,loi}=useGhi()
   const close=()=>modeSet(undefined)
   const edit=t('Sửa','Edit'),move=t('Dời ngày','Reschedule'),split=t('Chia nhỏ','Break down')
+  const [dangTich,dat]=useState<{id:number;done:boolean}>()
   function tick(task:Pick<Viec,'id'|'done'>){
-    run(async()=>{mung(await api('POST /viec/:id/xong',{id:task.id,body:{xong:!task.done}}))})
+    const xong=!task.done
+    void run(async()=>{
+      dat({id:task.id,done:xong})
+      try{mung(await api('POST /viec/:id/xong',{id:task.id,body:{xong}}))}
+      finally{dat(undefined)}
+    })
   }
-  const check=(task:Pick<Viec,'id'|'done'|'title'>)=>
-    <button className={s.tick} role="checkbox" aria-checked={task.done} aria-label={chu(task.title)} disabled={pending} onClick={()=>tick(task)}>
-      <span>{task.done && <Check/>}</span>
+  function check(task:Pick<Viec,'id'|'done'|'title'>){
+    const done=task.id===dangTich?.id?dangTich.done:task.done
+    return <button className={s.tick} role="checkbox" aria-checked={done} aria-label={chu(task.title)} disabled={pending} onClick={()=>tick(task)}>
+      <span>{done && <Check/>}</span>
     </button>
+  }
   return <div className={s.task}>
     <div className={s.taskRow}>
       {check(v)}
@@ -125,6 +133,9 @@ export function DongViec({v,ngay=false}:{v:Viec;ngay?:boolean}){
         <button title={split} aria-label={split+' '+chu(v.title)} onClick={()=>modeSet('split')}><GitBranch/></button>
       </div>}
     </div>
+    {v.done && <button className={s.noteLine} aria-label={t('Ghi chú cho ','Notes for ')+chu(v.title)} onClick={()=>viet(v)}>
+      <Pencil/><span>{(v.hocDuoc||v.conMo)?.split('\n')[0] || t('Mình hiểu được gì?','What did I learn?')}</span>
+    </button>}
     {v.con.map(c=><div key={c.id} className={s.child}>{check(c)}{c.done?<s>{chu(c.title)}</s>:chu(c.title)}</div>)}
     {!mode && loi}
     {mode && <Hop title={mode==='edit'?edit:mode==='date'?move:split} close={close}>

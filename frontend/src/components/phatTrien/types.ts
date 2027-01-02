@@ -1,11 +1,17 @@
 // docs/phat-trien-api.md
 
 export type TroLy='claude'|'claude-duet'|'gpt'|'cuongmini'
-export type Tin=Id & {tu:TroLy;chu:string;viecId:number|null;docLuc:Luc|null;createdAt:Luc}
+export type Tin=Id & {tu:TroLy;chu:string;viecId:number|null;docLuc:Luc|null;createdAt:Luc;chuaDoc:boolean}
+export type HieuBai = {
+  viecId:number; title:string; ngay:Ngay; linkUrl:string|null; linkLabel:string|null
+  goalId:number|null; hocDuoc:string|null; conMo:string|null; loiNhan:Tin[]
+}
 export type DuLieu = {
-  "GET /tin": Tin[] | {tin:Tin[];chuaDoc:number}
-  "POST /tin/da-doc": unknown
-  "DELETE /tin/:id": unknown
+  "GET /so-hieu-bai": HieuBai[]
+  "POST /so-hieu-bai/:viecId/on": {nho:boolean; onLaiNgay:Ngay|null}
+  "GET /tin": Tin[]
+  "POST /tin/da-doc": {daDoc:number}
+  "DELETE /tin/:id": Id
   "GET /hom-nay": HomNay
   "GET /lich": TuanLich
   "GET /tuan": DanhGiaTuan
@@ -70,6 +76,7 @@ export type Muc = { xp: number, level: number, trongMuc: number, canMuc: number 
 export type Vong = { xong: number, tong: number }
 export type MaBien = { ma: string, bien: Record<string, string | number> }
 export type HoSo = {
+  gioNgu:string, gioDay:string,
   companion: Than, avatarName: string | null, dreamText: string | null,
   dreamOutfit: string | null, outfit: string | null, timezone: string,
   remindersOn: boolean, remindFrom: string, remindTo: string, snoozedUntil: Luc | null,
@@ -92,6 +99,7 @@ export type PhongBi = Id & {
 }
 export type ThuDaMo = PhongBi & { body: string, openedAt: Luc, toiHan: true }
 export type Viec = Id & {
+  hocDuoc:string|null; conMo:string|null
   themBoi: TroLy|null,
   title: string, done: boolean, date: Ngay, batDau: string | null, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
   repeat: 'none' | 'daily' | 'weekly' | 'monthly',
@@ -139,7 +147,7 @@ export type DanhGiaTuan = {
   nhanXetClaude: string|null, dongLuc: Luc|null
 }
 export type HomNay = {
-  tinMoi: Tin|null,
+  onLai:HieuBai|null, tinMoi: Tin|null,
   lich: { homNay: MucLich[], ngayMai: MucLich[] }, viecCuKyTruoc: number, denLucNhinTuan: boolean,
   ngay: Ngay, phienBan: string, hoSo: HoSo, muc: Muc, vong: Vong,
   nhanVat: NhanVat, cacChang: Chang[], viecTiep: GoiY | null, goiY: GoiY[],

@@ -17,10 +17,10 @@ export default function NhomHoc({close}:{close:()=>void}){
   const t=useT()
   const q=useDoc('GET /tin')
   const {run,pending,loi}=useGhi()
-  const ds=Array.isArray(q.data)?q.data:q.data?.tin
+  const ds=q.data
   const doc=useRef(false)
   useEffect(()=>{
-    if(doc.current || !ds?.some(m=>!m.docLuc))return
+    if(doc.current || !ds?.some(m=>m.chuaDoc))return
     doc.current=true
     void run(()=>api('POST /tin/da-doc',{body:{}}))
   },[ds,run])

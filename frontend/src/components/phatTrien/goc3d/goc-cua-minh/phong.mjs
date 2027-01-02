@@ -1,3 +1,4 @@
+import {gocKim} from './net-kana.mjs'
 import * as T from 'three'
 import {xuong,bong,matTruoc} from './khoi.mjs'
 
@@ -125,12 +126,18 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0,loiRa=false},gio){
     for(let i=-1;i<2;i++)tru(-.81+i*.039,.682,-.515,.013,.175,mau[i+1],.013,-i*.22)
   }
   const disque=(x,y,z,r,d,c)=>cau(x,y,z,r,r,d,c)
+  const kim=[]
   if(muc>=6){
     disque(1.245,1.439,-1.003,.218,.05,doCam)
     disque(1.245,1.439,-.958,.186,.025,kem)
     for(let i=0;i<12;i++)disque(1.245+.151*Math.sin(i*.524),1.439+.151*Math.cos(i*.524),-.935,.011,.009,go)
-    que([1.245,1.44,-.92],[1.19,1.512,-.92],.012,dam)
-    que([1.245,1.44,-.92],[1.352,1.49,-.92],.009,dam)
+    for(const len of [.09,.14]){
+      const k=xuong()
+      k.que([0,0,0],[0,len,0],len<.1?.013:.009,dam)
+      const o=k.gop(nha,'Kim đồng hồ')
+      o.position.set(1.245,1.44,-.922)
+      kim.push(o)
+    }
     disque(1.245,1.44,-.91,.022,.012,doCam)
   }
   if(muc>=7){
@@ -229,5 +236,32 @@ export function phong({muc=1,soNgay=0,soBai=0,soCo=0,soViec=0,loiRa=false},gio){
     [-1.41,1.22,.7],[1.24,1.18,-.56],[1.31,.21,-.09],[-.315,1.29,-.94],[-1.37,.22,.03],
     [1.45,.14,.9],[-1.33,.67,.05],[-1.47,1.4,-.4],[-1.3,.54,-.09],[-1.46,1.62,.04],
   ][muc-1]
-  return {nha,table,vatMoi,soMoi}
+  let giay
+  function capNhat(gio,loi){
+    if(kim.length){
+      const {ngan,dai}=gocKim(gio)
+      kim[0].rotation.z=ngan
+      kim[1].rotation.z=dai
+    }
+    if(!loi)return
+    if(!giay){
+      const cv=document.createElement('canvas')
+      cv.width=640;cv.height=432
+      const map=new T.CanvasTexture(cv)
+      map.colorSpace=T.SRGBColorSpace
+      giay=new T.Mesh(new T.PlaneGeometry(.88,.594),new T.MeshBasicMaterial({map}))
+      giay.position.set(.055,.945,-.812)
+      nha.add(giay)
+    }
+    const map=giay.material.map,c=map.image.getContext('2d')
+    c.fillStyle='#fff4cb';c.fillRect(0,0,640,432)
+    c.textAlign='center'
+    loi.forEach((line,i)=>{
+      c.fillStyle=i===1?'#57398a':'#443448'
+      c.font=i===1?'bold 80px sans-serif':'64px sans-serif'
+      c.fillText(line,320,122+i*112,600)
+    })
+    map.needsUpdate=true
+  }
+  return {nha,table,vatMoi,soMoi,capNhat,get giay(){return giay}}
 }

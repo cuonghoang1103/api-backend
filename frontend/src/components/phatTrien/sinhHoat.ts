@@ -2,10 +2,11 @@ import { gioHoSo, phut } from './gioLich'
 import type { HoSo, MucLich, Viec } from './types'
 import type { Dich } from './tinh'
 
-type Nhip=Pick<HoSo,'timezone'> & Partial<Pick<HoSo,'remindFrom'|'remindTo'>> & {
+type Nhip=Pick<HoSo,'timezone'> & Partial<Pick<HoSo,'remindFrom'|'remindTo'|'gioNgu'|'gioDay'>> & {
   tap?:Viec|null; viec?:Viec[]
 }
 export function gioNgu(p:Nhip){
+  if(p.gioNgu && p.gioDay)return {ngu:p.gioNgu,day:p.gioDay}
   // Hồ sơ cũ khởi tạo khung nhắc 07–22 dù chưa chọn giờ ngủ.
   return !p.remindFrom || !p.remindTo || (p.remindFrom==='07:00' && p.remindTo==='22:00')
     ? {ngu:'23:30',day:'06:30'}:{ngu:p.remindTo,day:p.remindFrom}
@@ -75,4 +76,17 @@ export function hoatDongLuc(bayGio:Date|{ngay:string;gio:string},lichHomNay:MucL
   for(const [tu,den] of [[420,450],[690,750],[1080,1140]])if(n>=tu && n<den)return khoang('AN',tu,Math.min(limit,den))
   const tu=Math.max(0,...[day,450,750,1140,1260,...ds.map(o=>o.den+(o.ma==='DI_HOC'?15:0))].filter(x=>x<=n))
   return khoang(n>=1260?'NGHI':'CHOI',tu,Math.min(limit,...[420,690,1080,1260].filter(x=>x>n)))
+}
+
+// Tập trung luôn giữ đồng hồ đang chạy. Còn lại ưu tiên lớp trong 30 phút tới.
+export function viecBayGio(now:{ngay:string;gio:string},lich:MucLich[],p:Nhip){
+  const a=hoatDongLuc(now,lich,p)
+  if(p.tap?.focusStartedAt)return {ma:'VIEC'} as const
+  if(a.ma==='DI_HOC')return {ma:'LOP',lop:a.muc!} as const
+  if(a.ma==='NGU'||a.ma==='CHUAN_BI_NGU')return {ma:'NGU'} as const
+  const lop=lich.filter(m=>m.ngay===now.ngay && m.loai==='LOP' && m.trangThai==='CHUA' &&
+    m.batDau && m.batDau>now.gio && phut(m.batDau)-phut(now.gio)<=30)
+    .sort((a,b)=>a.batDau!.localeCompare(b.batDau!))[0]
+  if(lop)return {ma:'SAP',lop} as const
+  return {ma:'VIEC'} as const
 }

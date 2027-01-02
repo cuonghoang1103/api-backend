@@ -107,10 +107,9 @@ export function BanHoc({g,canh,het}:{g?:Goc;canh?:Canh;het:boolean}){
   return <div className={s.homeRoom} ref={ref}>
     <div className={s.room}>
       <Phong soViec={h.vong.xong} n={h.nhanVat} g={g} gio={gio<5||gio>=18?'toi':gio<13?'sang':'chieu'}
+        dongHo={now.gio} giay={vang?[t('Mình đang ở lớp','I’m in class'),chu(a.muc?.tieuDe)+phong,t('Về lúc ','Back at ')+a.denLuc]:undefined}
         song={a.ma} focus={!!tap} am={het} ve={ve} cuChi={cuChi} canh={canh}/>
-      {vang?<div className={s.paper}>{t('Mình đang ở lớp ','I’m in class · ')}<b>{chu(a.muc?.tieuDe)}{phong}</b>
-        {t('Về lúc ','Back at ')}{a.denLuc}</div>:
-        <button className={s.touch} aria-label={t('Trò chuyện với ','Talk to ')+h.nhanVat.ten} disabled={!!tap||muc==='im'} onClick={()=>doc(true)}/>}
+      {!vang && <button className={s.touch} aria-label={t('Trò chuyện với ','Talk to ')+h.nhanVat.ten} disabled={!!tap||muc==='im'} onClick={()=>doc(true)}/>}
       {ngu && <span className={s.zz} aria-hidden>z ᶻ</span>}
       {text && !vang && <Bong key={text} text={text}/>}
       {canh && <div key={canh.soViec} data-all={het} className={s.spark} aria-hidden>{Array.from({length:het?22:5},(_,i)=>

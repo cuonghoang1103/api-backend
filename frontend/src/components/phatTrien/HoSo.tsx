@@ -60,20 +60,19 @@ export function CaiDat({close}:{close:()=>void}) {
     <form className={s.stack} onSubmit={e=>{
       e.preventDefault()
       const f=new FormData(e.currentTarget)
-      const doi=f.get('from')!==gio.day || f.get('to')!==gio.ngu
-      const body={remindersOn:f.has('on'),...(doi && {remindFrom:f.get('from'),remindTo:f.get('to')}),pushOn:p.pushCoThe && f.has('push')}
+      const doi=f.get('day')!==gio.day || f.get('ngu')!==gio.ngu
+      const body={remindersOn:f.has('on'),remindFrom:f.get('from'),remindTo:f.get('to'),...(doi && {gioNgu:f.get('ngu'),gioDay:f.get('day')}),pushOn:p.pushCoThe && f.has('push')}
       run(async()=>{await api('PUT /ho-so',{body}); close()})
     }}>
       <button type="button" className={s.secondary} onClick={()=>{close();suaVai()}}><Pencil/>{t('Sửa hình hài và ước mơ','Edit character and dream')}</button>
       <label className={s.row}><input type="checkbox" name="on" defaultChecked={p.remindersOn}/>{t('Nhắc việc','Task reminders')}</label>
       <div className={s.pair}>
-        <label>{t('Thức dậy · bắt đầu nhắc','Wake up · start reminders')}<input type="time" required name="from" defaultValue={gio.day}/></label>
-        <label>{t('Đi ngủ · ngừng nhắc','Bedtime · stop reminders')}<input type="time" required name="to" defaultValue={gio.ngu}/></label>
+        <label>{t('Bắt đầu nhắc','Start reminders')}<input type="time" required name="from" defaultValue={p.remindFrom}/></label>
+        <label>{t('Ngừng nhắc','Stop reminders')}<input type="time" required name="to" defaultValue={p.remindTo}/></label>
+        <label>{t('Đi ngủ','Bedtime')}<input type="time" required name="ngu" defaultValue={gio.ngu}/></label>
+        <label>{t('Thức dậy','Wake up')}<input type="time" required name="day" defaultValue={gio.day}/></label>
       </div>
-      <small>{p.timezone}{gio.ngu!==p.remindTo && t(
-        ' · Hiện nhắc từ '+p.remindFrom+' đến '+p.remindTo+'. Đổi giờ ngủ sẽ cập nhật cả giờ nhắc.',
-        ' · Reminders currently run from '+p.remindFrom+' to '+p.remindTo+'. Editing sleep times also updates reminders.'
-      )}</small>
+      <small>{p.timezone}</small>
       <p>{t('Web nhắc khi có thẻ CuongThai đang hiển thị. Khi đóng web, chỉ ứng dụng iPhone đã kết nối mới có thể nhắc.',
         'Web reminders appear in a visible CuongThai tab. When the web is closed, only a connected iPhone app can send reminders.')}</p>
       {p.pushCoThe ? <label className={s.row}><input type="checkbox" name="push" defaultChecked={p.pushOn}/>{t('Nhắc qua iPhone','Send iPhone reminders')}</label>

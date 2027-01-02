@@ -6,9 +6,9 @@ import type { Canh } from './Phong'
 import { BanHoc } from './BanHoc'
 import { conLai, daXongNgay, gop, hienNgay, lyDo, ngaySau } from './tinh'
 import { coLienKet, DongViec, SuaViec, ViecCu } from './Viec'
-import { viecBayGio } from './sinhHoat'
+import { sauGiacNgu,viecBayGio } from './sinhHoat'
 import { usePhut } from './usePhut'
-import { sapToi,theoGio } from './gioLich'
+import { sapToi } from './gioLich'
 import { DaiNgay } from './DaiNgay'
 import type { Viec } from './types'
 import { tenBan } from './troLy'
@@ -98,8 +98,7 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
   const [thuc,vanLam]=useState(false)
   const muc=viecBayGio(now,h.lich?.homNay||[],{...h.hoSo,tap:tap?v:null,viec:h.viec})
   const lop=muc.lop
-  const sapDen=[...h.lich?.ngayMai||[]].filter(x=>!['XONG','VANG','PHEP'].includes(x.trangThai)).sort(theoGio)
-  const mai=sapDen.find(x=>x.batDau && x.batDau<'12:00')??sapDen[0]
+  const {sangNay,muc:dauNgay}=sauGiacNgu(now.gio,h.hoSo,h.lich?.homNay||[],h.lich?.ngayMai||[])
   useEffect(()=>{if(muc.ma!=='NGU')vanLam(false)},[muc.ma])
   return <section className={s.hero}>
     <div className={s.intro}>
@@ -117,8 +116,11 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
             {loi}<button className={s.primary} disabled={pending}>{t('Lưu thành việc','Save as a task')}</button>
           </form>
         </Hop>}
-      </>:muc.ma==='NGU'&&!thuc?<><h2>{t('Khuya rồi, mai mình làm tiếp','It’s late. Let’s continue tomorrow.')}</h2>
-        <p>{mai?t('Ngày mai · ','Tomorrow · ')+[mai.batDau,chu(mai.tieuDe),mai.phong].filter(Boolean).join(' · '):t('Ngày mai chưa có lịch.','Tomorrow is open.')}</p>
+      </>:muc.ma==='NGU'&&!thuc?<><h2>{sangNay?t('Khuya rồi, sáng mình làm tiếp','It’s late. Let’s continue in the morning.'):t('Khuya rồi, mai mình làm tiếp','It’s late. Let’s continue tomorrow.')}</h2>
+        <p>{dauNgay?[
+          sangNay?(dauNgay.batDau && dauNgay.batDau<'12:00'?t('Sáng nay','This morning'):t('Hôm nay','Today')):t('Ngày mai','Tomorrow'),
+          dauNgay.batDau,chu(dauNgay.tieuDe),dauNgay.phong
+        ].filter(Boolean).join(' · '):sangNay?t('Hôm nay chưa có lịch.','Today is open.'):t('Ngày mai chưa có lịch.','Tomorrow is open.')}</p>
         <button className={s.text} onClick={()=>vanLam(true)}>{t('Mình vẫn muốn làm','I still want to work')}</button>
       </>:<>
       <div className={s.eyebrow}><Focus/>{het?t('Đã xong hôm nay','All done today'):tap?t('Đang tập trung','Focusing'):t('Việc bây giờ','Right now')}</div>

@@ -41,3 +41,28 @@ test('Quay lại nhìn người xem trước khi giơ tay và khi dừng bước
   di('TIENG_ANH',4,false)
   assert.ok(Math.cos(di('TIENG_ANH',9,false).theta)>.99)
 })
+
+test('Giữa đêm vào thẳng giường, chỉ bước khi đồng hồ vừa chuyển sang giờ ngủ',async()=>{
+  const {hanhTrinh}=await import('./goc3d/goc-cua-minh/sinh-hoat.mjs')
+  const mo=hanhTrinh()
+  const ngu=mo('NGU',0,false,false,'01:00')
+  assert.equal(ngu.toi,1)
+  assert.equal(ngu.di,null)
+  const nhay=hanhTrinh()
+  nhay('TIENG_NHAT',0,false,false,'08:30')
+  assert.deepEqual(nhay('NGU',2,false,false,'01:00'),ngu)
+  const di=hanhTrinh()
+  di('CHUAN_BI_NGU',0,false,false,'23:29')
+  assert.equal(di('NGU',1,false,false,'23:30').toi,0)
+  assert.ok(di('NGU',2,false,false,'23:30').di!==null)
+  assert.deepEqual(di('NGU',6,false,false,'23:30'),ngu)
+})
+test('Sau nửa đêm dùng lịch sáng nay thay cho lịch ngày mai',async()=>{
+  const {sauGiacNgu}=await import('./sinhHoat')
+  const p={timezone:'Asia/Ho_Chi_Minh',gioNgu:'23:30',gioDay:'06:30'}
+  const nhat={batDau:'08:00',trangThai:'CHUA',tieuDe:'Kana'} as MucLich
+  const anh={...nhat,batDau:'09:30',tieuDe:'English'}
+  const lich=[{...nhat,batDau:'00:10'},nhat]
+  assert.deepEqual(sauGiacNgu('01:00',p,lich,[anh]),{sangNay:true,muc:nhat})
+  assert.deepEqual(sauGiacNgu('23:30',p,lich,[anh]),{sangNay:false,muc:anh})
+})

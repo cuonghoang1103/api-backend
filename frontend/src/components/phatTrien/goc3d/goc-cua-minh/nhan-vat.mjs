@@ -118,7 +118,7 @@ export async function taoBan(canvas,ma){
   function dien(p,t,a={},tinh=false){
     const song=p.song
     const mungNgay=song && (p.mung || ['xong','len'].includes(a.loai)) && !tinh
-    const pose=song && duong(song,t,tinh,mungNgay)
+    const pose=song && duong(song,t,tinh,mungNgay,p.dongHo)
     if(song && !daoCu)daoCu=doSinhHoat(g)
     if(song!==truoc){
       if(song && !tinh)cuChi(song==='CHUAN_BI_NGU'?'buonNgu':song==='NGU'?'ngu':!truoc?'chao':null)
@@ -166,6 +166,12 @@ export async function taoBan(canvas,ma){
       if(w)return nhap?{...b,w,h:[.01,-.14,.99]}:{...b,w}
       return {...b,w:doMac?0:.12+.16*(chang-1),h:[.44,-.86,.38]}
     })
+    const tua=ngu && pose?pose.toi:0
+    const tho=tinh?0:S(t*Math.PI/1.8)
+    if(tua){
+      d.ha=.5*tua
+      d.tay=d.tay.map(b=>({...b,w:tua,h:[.42,-.085,.94],duoi:.88}))
+    }
     if(song==='TIENG_NHAT' && !di){
       const i=t%5*1.55
       d.tay[0]={...d.tay[0],w,h:[.12+.18*Math.cos(i*3),.02+.22*Math.sin(i*3),.94],duoi:1}
@@ -195,9 +201,11 @@ export async function taoBan(canvas,ma){
         // Trước mặt là −Y trong hệ xương. Bù góc cúi của clip nghỉ tại cổ.
         if(!dong)k.dau.quaternion.copy(k.dau.parent.getWorldQuaternion(new T.Quaternion()).invert())
           .multiply(g.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new V(1,0,0),-Math.PI/2-.055+.05*Math.max(w,ngoi)+.013*(5-chang)))
-        const coY=k.dau.position.y,coZ=k.dau.position.z
-        if(ngu && pose && ma==='cuongmini'){k.dau.position.y-=.163*pose.toi;k.dau.position.z+=.196*pose.toi}
-        if(ngu && pose)k.dau.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new V(0,0,1),-.94*pose.toi))
+        if(tua){
+          // Bù độ ngả thân, gục cằm và khẽ nghiêng đầu theo nhịp thở.
+          k.dau.quaternion.premultiply(new T.Quaternion().setFromEuler(
+            new T.Euler((.42+.018*tho)*tua,.035*tho*tua,0)))
+        }
         const chan=buoc?.chan.map(({x})=>[x,x.position.y])
         for(const [x,y] of chan??[])x.position.y=y-.104*ngoi
         actor.updateMatrixWorld(true)
@@ -205,7 +213,6 @@ export async function taoBan(canvas,ma){
         return ()=>{
           doMac?.hoan()
           for(const [x,y] of chan??[])x.position.y=y
-          k.dau.position.y=coY;k.dau.position.z=coZ
           k.dau.quaternion.copy(q)
           hoan()
         }
@@ -214,11 +221,9 @@ export async function taoBan(canvas,ma){
       const o=actor.getObjectByName(name)
       if(o)o.visible=!ngu && (p.ve===true || ['SOAN_CAP','DI_HOC'].includes(song))
     }
-    if(ngu && pose){
-      const nam=em((pose.toi-.22)/.78)
-      g.rotation.set(0,Math.PI/2*nam,1.215*nam,'ZXY')
-      g.rotateOnWorldAxis(new V(0,1,0),.24)
-      g.position.y=(.401+(tinh?0:.005*S(t*Math.PI/1.8)))*g.scale.x*em(pose.toi*2.2)
+    if(tua){
+      g.rotation.set(-Math.PI/10*tua,0,0)
+      g.position.y=(.152+.005*tho)*g.scale.x*tua
     }
     vet.visible=!ngu||!pose
     actor.updateWorldMatrix(true,true)

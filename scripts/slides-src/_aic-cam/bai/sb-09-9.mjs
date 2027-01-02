@@ -1,0 +1,23 @@
+export const title = "A change history: who changed what, when, from what to what";
+export const pages = [
+  ["cover","Who changed the price of Clean Code?","Follow two price changes and check why the database keeps only two history entries after six requests."],
+  ["source","A price update returns the new value","The book row alone cannot tell us who changed it.","PUT /api/books/1/price · an","2,3","{\"price\":180000}\n{\"title\":\"Clean Code\",\"price\":180000}\n→ 200"],
+  ["split","A history table serves a different reader","A missing entry leaves a gap in the evidence.","Application log","Audit history","Developer/Support staff","Short-lived file/Database rows","Runtime messages/Business changes"],
+  ["tree","One table can track many objects","JSON fields hold selected values for each event.","audit_log","1Actor and time","1Action","1Entity type and ID","1*before_data · jsonb","1*after_data · jsonb"],
+  ["source","The writer requires a transaction","A call without an active transaction fails.","AuditLog.java","1,3","@Transactional(propagation = Propagation.MANDATORY)\ndb.sql(\"\"\"\ninsert into audit_log (actor, action, entity_type, entity_id,\n    before_data, after_data)\nvalues (:actor, :action, :type, :id,\n    cast(:before as jsonb), cast(:after as jsonb))\n\"\"\")"],
+  ["stack","The server supplies the actor","The client only needs to send the price.","1","PUT /api/books/1/price · 180000","Security→Identify an","Service→Read book 1","Snapshot→Capture 200000","Book→Change to 180000","AuditLog→Record both values"],
+  ["stack","The service looks up the book","A missing book stops the update with 404.","2","PUT /api/books/1/price · 180000","Security→Identify an","Service→Read book 1","Snapshot→Capture 200000","Book→Change to 180000","AuditLog→Record both values"],
+  ["stack","Capture the old price first","A snapshot keeps the value before the change.","3","PUT /api/books/1/price · 180000","Security→Identify an","Service→Read book 1","Snapshot→Capture 200000","Book→Change to 180000","AuditLog→Record both values"],
+  ["stack","The book receives the new price","An unchanged price needs no history row.","4","PUT /api/books/1/price · 180000","Security→Identify an","Service→Read book 1","Snapshot→Capture 200000","Book→Change to 180000","AuditLog→Record both values"],
+  ["stack","The writer records both snapshots","The price and its history commit together.","5","PUT /api/books/1/price · 180000","Security→Identify an","Service→Read book 1","Snapshot→Capture 200000","Book→Change to 180000","AuditLog→Record both values"],
+  ["source","The order of these lines matters","The snapshot must come before the mutation.","BookService.java","1,4","Book.Snapshot before = book.snapshot();\nif (before.price() == newPrice) return before;\nbook.changePrice(newPrice);\naudit.record(\"PRICE_CHANGED\", \"BOOK\", id, before, book.snapshot());"],
+  ["guess","Does a rejected price leave a history row?","The database refuses a price of −5.","Yes, the insert ran first","No, both changes roll back","Yes, with a blank new price"],
+  ["sheet","The failed change leaves no trace here","A rollback also cancels the earlier insert.","Request/Status/History","an · 180000/200/Add row","binh · 210000/200/Add row","an · 210000/200/No change","an · −5/409/*Rollback"],
+  ["sequence","Only an admin can read history","The same URL gives different results by role.","4","Staff/Admin/API","0/2/GET history","2/0/403 Forbidden","1/2/GET history","2/1/Two entries"],
+  ["sheet","SQL shows who raised the price","Only binh increased the price in this run.","Time/Actor/Old/New","21:10:27/binh/180000/*210000","21:10:27/an/200000/180000"],
+  ["source","The app can append but cannot rewrite","The runtime account must not own the table.","PostgreSQL · shop_app","1,3","grant select, insert on audit_log to shop_app;\nshop_app=> delete from audit_log;\nERROR:  permission denied for table audit_log"],
+  ["edit","A full object can expose private data","Keep sensitive values out of long-term history.","Serialize the whole account","Record PASSWORD_CHANGED only","Leave out hashes, tokens and card numbers."],
+  ["interview","What if someone edits the price in SQL?","Direct SQL bypasses this service.","A database trigger could cover that path.","Every update is already recorded."],
+  ["checklist","Six requests produce two rows","Only real changes survive the transaction.","Audit check","Two price changes","One duplicate price","One rejected price","Two history reads"],
+  ["practice","Extend the history to creation and removal","Test both events with a new book","Save the book before reading its ID","Use null for the missing before value","Use null for the missing after value"],
+];

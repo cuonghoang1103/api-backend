@@ -1,0 +1,23 @@
+export const title = "Uploading images: size limits, real type checks, safe names";
+export const pages = [
+  ["cover","Can this file become a book cover?","Check the bytes, limit the size and return a safe image URL for book 1."],
+  ["wire","A reader selects a cover","The browser sends a file part named file.","Book 1 · cover","Choose image","cover.png","Upload","POST /api/books/1/cover"],
+  ["stack","The browser wraps the bytes","A boundary separates the parts of the body.","1","POST /api/books/1/cover","Content-Type→multipart/form-data","Part name→file","Filename→cover.png","Claimed type→image/png","Body→Image bytes"],
+  ["stack","Spring looks for a named part","The parameter must match the form key.","2","POST /api/books/1/cover","Content-Type→multipart/form-data","Part name→file","Filename→cover.png","Claimed type→image/png","Body→Image bytes"],
+  ["stack","The name comes from the sender","A file extension cannot prove the format.","3","POST /api/books/1/cover","Content-Type→multipart/form-data","Part name→file","Filename→cover.png","Claimed type→image/png","Body→Image bytes"],
+  ["stack","The type claim can be false","The service must inspect the bytes itself.","4","POST /api/books/1/cover","Content-Type→multipart/form-data","Part name→file","Filename→cover.png","Claimed type→image/png","Body→Image bytes"],
+  ["source","The server limits the upload","The 2 MB file limit leaves room for form data within the 3 MB request.","application.properties","1,2","spring.servlet.multipart.max-file-size=2MB\nspring.servlet.multipart.max-request-size=3MB"],
+  ["tree","Storage stays outside the project","A mounted volume survives container replacement.","Server","1Application JAR","1*book-uploads","2Generated PNG","1Book record","2File name only"],
+  ["source","The reader checks the image header","The service accepts JPEG and PNG only.","ImageStorage.java","1,4","var readers = ImageIO.getImageReaders(image);\nImageReader reader = readers.next();\nreader.setInput(image);\nlong pixels = (long) reader.getWidth(0) * reader.getHeight(0);"],
+  ["source","A new cover replaces the old one","The map keeps the new name for this book.","CoverController.java","2,3","String name = storage.save(file);\nString old = coverOfBook.put(id, name);\nif (old != null) storage.delete(old);\nreturn new CoverResponse(id, \"/api/covers/\" + name);"],
+  ["guess","What happens to HTML named fake.png?","The sender also claims image/png.","200 with a new URL","413 for excess size","415 for an unsupported type"],
+  ["source","The fake image fails inspection","The service rejects the content with 415.","Answer C","3,4","$ curl -F \"file=@fake.png;type=image/png\"  \\\n  http://localhost:8080/api/books/1/cover\n\"detail\":\"This is not an image we can read\"\n\"status\":415,\"title\":\"Unsupported Media Type\""],
+  ["sheet","The error code identifies the failed check","An oversized upload stops before the controller.","Input/Status/Decision","Missing file part/400/Spring","Empty file/400/Service","2.5 MB file/413/Tomcat","Fake PNG/415/Image check"],
+  ["source","The server returns a generated URL","The client can fetch the image by this name.","Upload · 200","2,3","$ curl -F file=@cover.png http://localhost:8080/api/books/1/cover\n{\"bookId\":1,\n\"url\":\"/api/covers/bf0cefd8-e70b-4ac7-9c79-488f8597a879.png\"}"],
+  ["source","The browser receives explicit headers","The server tells the browser how to read the file.","GET · HTTP/1.1 200","1,3","X-Content-Type-Options: nosniff\nCache-Control: max-age=2592000, public\nContent-Type: image/png\nContent-Length: 1189"],
+  ["edit","Let fetch set the header","The browser knows the separator.","Manual Content-Type: multipart/form-data","Pass FormData as the body","The browser adds the boundary."],
+  ["sequence","The browser can read the new image","The server sends bytes for a known name.","4","Browser/API/Storage","0/1/GET cover","1/2/Find file","2/1/PNG bytes","1/0/200 · image/png"],
+  ["split","The form key must match","A different name leaves the required part missing.","Browser","Controller","FormData/MultipartFile","file/@RequestParam(\"file\")","photo/400 Bad Request"],
+  ["interview","Can the file picker protect the API?","It only helps people choose files.","The server checks size and content.","The accept attribute blocks every fake."],
+  ["practice","Verify a cover replacement","Check the stored files after two uploads","Save the first returned URL","Upload a different valid image","Compare the new file with the original"],
+];

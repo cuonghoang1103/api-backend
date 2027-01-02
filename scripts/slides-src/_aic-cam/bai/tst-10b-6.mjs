@@ -1,0 +1,23 @@
+export const title = "Mock servers, and Postman next to Bruno, REST Client and HTTPie";
+export const pages = [
+  ["cover","Can a mock prove that a booking is valid?","Compare a saved response with the real API and choose a tool for the next integration check."],
+  ["post","A saved example lets the team build a page","The mock can show a conflict on demand.","Headers","POST {{baseUrl}}/api/bookings","Prism · Prefer: code=409","409 Conflict","{\"error\":{\"code\":\"OVERLAP\"}}"],
+  ["split","Two mocks use different sources","Only the local Prism run was measured here.","Postman mock","Prism","Saved examples/OpenAPI contract","Cloud workspace/Local process","Match request/Validate input"],
+  ["source","The first contract omits the request body","Prism reports an undeclared content type.","Prism · original OpenAPI","1,2","HTTP/1.1 422 Unprocessable Entity\n{\"error\":{\"code\":\"string\",\"details\":[{}]}}\nNo supported content types,\nbut request included a non-empty body"],
+  ["ticket","Generated values can look impossible","A matching pattern can still admit an invalid time.","Prism","Dynamic","Booking sample","End/28:44","Seats/13378333","State/CONFIRMED"],
+  ["stack","The revised contract describes the body","The sample request now has a defined structure.","1","POST /api/bookings · updated OpenAPI","Input→Check the declared body","Access→Check the security scheme","Example→Select a saved response","Output→Return the sample booking","Page→Display the given time"],
+  ["stack","The mock checks for credentials","A missing bearer header produces 401.","2","POST /api/bookings · updated OpenAPI","Input→Check the declared body","Access→Check the security scheme","Example→Select a saved response","Output→Return the sample booking","Page→Display the given time"],
+  ["stack","The mock selects an example","The caller can request the conflict example.","3","POST /api/bookings · updated OpenAPI","Input→Check the declared body","Access→Check the security scheme","Example→Select a saved response","Output→Return the sample booking","Page→Display the given time"],
+  ["stack","The response contains a fixed start time","The returned time belongs to the saved example.","4","POST /api/bookings · updated OpenAPI","Input→Check the declared body","Access→Check the security scheme","Example→Select a saved response","Output→Return the sample booking","Page→Display the given time"],
+  ["guess","What does the mock return for 09:15?","The booking starts outside the half-hour grid.","422 for the grid rule","201 with the sample time 09:00","201 with the submitted time 09:15"],
+  ["source","The example still returns success","A saved body does not prove the booking was accepted.","Answer B · Prism","1,3","HTTP/1.1 201 Created\n{\"id\":1,\"lab\":\"BE-201\",\"date\":\"2026-12-01\",\n\"start\":\"09:00\",\"end\":\"11:00\",\"seats\":20,\n\"status\":\"CONFIRMED\",\"minutes\":120}"],
+  ["sequence","A proxy can check a real API","Prism validates traffic in both directions.","4","Newman/Prism/API","0/1/Send booking","1/2/Forward request","2/1/Real response","1/0/Check contract"],
+  ["sheet","The two runs answer different questions","The mock misses state and permission rules.","Target/Assertions/Failed","Mock · 43182/43/10","Proxy · 43183/42/0"],
+  ["clock","Bruno runs three text requests","All three tests pass in the measured run.","Request/Result/Time","Login/200/21 ms","Create/201/18 ms","Bad token/401/5 ms"],
+  ["source","httpyac can check a shared text file","The runner verifies the returned location.","Terminal · labflow.http","1,4","$ httpyac send labflow.http --all --output short\n✓ status == 200\n✓ status == 201\n✓ location == /api/bookings/1\n✓ status == 401\n3 requests processed (3 succeeded)"],
+  ["edit","HTTPie distinguishes numbers from strings","The operator determines the JSON type.","seats=12","seats:=12","A raw number passes validation."],
+  ["source","The string produces a validation error","The script reports exit code 4 for this response.","HTTPie · --check-status","1,3","HTTP/1.1 400 Bad Request\n\"code\": \"VALIDATION\",\n\"message\": \"Invalid input: expected number, received string\""],
+  ["sheet","The team can choose by workflow","A CI job should detect any nonzero exit status.","Tool/Use/Failure exit","Newman/Shared collection/1","Bruno/Text files/1","httpyac/Editor requests/20","HTTPie/Shell script/4 for 4xx"],
+  ["interview","What can you prove with a mock?","I can check the screen against examples.","I use the real API to verify permissions.","A mock proves the booking rules work."],
+  ["practice","Add an example for the admin list","Compare the result with the real API","Include one confirmed booking","Include one pending booking","Check which rules still need live tests"],
+];

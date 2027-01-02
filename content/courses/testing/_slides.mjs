@@ -20,11 +20,11 @@ const VER = { 'tst-lab-1': 'v3', 'tst-lab-2': 'v3', 'tst-02-2': 'v2', 'tst-lab-3
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
-const code = (deck) => deck.toUpperCase().replace(/^TST-0?(\d+)-(\d+)$/, 'TST $1.$2').replace(/^TST-LAB-(\d+)$/, 'TST Lab $1');
+const code = (deck) => deck.toUpperCase().replace(/^TST-0?(\d+)-(\d+)$/, 'TST $1.$2').replace(/^TST-10B-(\d+)$/, 'TST 10B.$1').replace(/^TST-LAB-(\d+)$/, 'TST Lab $1');
 
 /** Một slide + giảng EN/VI ngay dưới. */
 export function slide(deck, n, title, en, vi, total) {
-  if (!/^tst-(\d\d-\d+|lab-\d+)$/.test(deck)) throw new Error(`deck lạ: ${deck}`);
+  if (!/^tst-(\d\d-\d+|10b-[1-6]|lab-\d+)$/.test(deck)) throw new Error(`deck lạ: ${deck}`);
   if (!Number.isInteger(n) || n < 1 || n > total) throw new Error(`${deck} có ${total} slide, nhận ${n}`);
   return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${code(deck)} slide ${n}: ${title}`)}" loading="lazy" width="1280" height="720" />` +
     `<p class="chu-thich">📑 <strong>${code(deck)}</strong> · slide ${n}/${total} — ${title}</p></div>\n` +

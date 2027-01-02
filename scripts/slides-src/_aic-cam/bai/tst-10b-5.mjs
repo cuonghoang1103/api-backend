@@ -1,0 +1,23 @@
+export const title = "Newman in CI: GitHub Actions, exit codes and JUnit reports";
+export const pages = [
+  ["cover","What makes a Newman job fail in CI?","Follow a pull request through the API health check, a collection run and a report with twelve failures."],
+  ["tree","The workflow starts on two events","The job runs the same collection for both events.","API tests · GitHub Actions","1Pull request","1Push to main","1*Newman job","2Start the API","2Run the collection","2Keep the report"],
+  ["stack","The runner prepares a clean workspace","Node 22 runs the job.","1","API tests · Newman job","Setup→Checkout and install","Server→Start API on 4173","Health→Wait for readiness","Newman→Use CI settings","Report→Keep XML even on failure"],
+  ["stack","The API starts in the background","The next step can check the local server.","2","API tests · Newman job","Setup→Checkout and install","Server→Start API on 4173","Health→Wait for readiness","Newman→Use CI settings","Report→Keep XML even on failure"],
+  ["stack","The job waits for readiness","A failed health check stops the job early.","3","API tests · Newman job","Setup→Checkout and install","Server→Start API on 4173","Health→Wait for readiness","Newman→Use CI settings","Report→Keep XML even on failure"],
+  ["stack","Newman reads the CI environment","The job supplies the password at runtime.","4","API tests · Newman job","Setup→Checkout and install","Server→Start API on 4173","Health→Wait for readiness","Newman→Use CI settings","Report→Keep XML even on failure"],
+  ["source","The command writes two reports","The terminal and XML describe the same run.","Workflow · folded run command","3,4","npx --yes newman@6.2.3 run postman/labflow.postman_collection.json\n  -e postman/ci.postman_environment.json\n  --env-var \"password=…\" --reporters cli,junit\n  --reporter-junit-export reports/newman.xml"],
+  ["source","The report survives a failed test","The upload step runs even after a failure.","Workflow · report step","2,3","- name: Keep the report, green or red\n  if: always()\n  uses: actions/upload-artifact@v4\n  with:\n    name: newman-report\n    path: reports/newman.xml"],
+  ["clock","The clean run passes every check","The container rehearsal finishes in 485 ms.","Metric/Executed/Failed","Requests/14/0","Test scripts/28/0","Assertions/42/0","Exit code/0/Success"],
+  ["tree","JUnit groups checks by request","Each assertion becomes a separate testcase.","newman.xml · 42 testcases","10 Setup · Reset store","2Check 204","2Check timing","1*1 Auth · Login as an","2Check JSON","2Check status and token"],
+  ["sheet","One wrong password causes twelve failures","The first three failures explain the other nine.","Stage/Failures/Reason","Login/3/Rejected credentials","Later requests/9/Missing tokens","Total/*12/Exit 1"],
+  ["guess","Where should you start debugging?","The health endpoint passed but twelve checks failed.","The first failed login","Every protected endpoint","The XML upload step"],
+  ["source","The first login shows the cause","Later failures share the missing token.","Answer A · Newman with --bail","2,3","1.  AssertionError    200 and a token\nexpected response to have status code 200 but got 401\ninside \"1 Auth / Login as an\""],
+  ["split","The bail option stops after one failure","A shorter report can isolate the first error.","Full run","With --bail","14 requests/2 requests","42 assertions/5 assertions","12 failures/1 failure"],
+  ["source","A stopped server produces a different error","No HTTP response reaches the assertions.","Newman · unavailable server","1,3","│ requests   │ 14 │ 14 │\n│ assertions │ 41 │ 41 │\nconnect ECONNREFUSED 127.0.0.1:43199"],
+  ["edit","A zero exit code can hide failures","A quality gate must preserve the failure signal.","Run with --suppress-exit-code","Keep the normal exit status","Twelve failures still produced exit 0."],
+  ["clock","Different stages answer different questions","A deployed check can reveal a proxy problem.","Stage/Tools/Focus","Pull request/Unit and API tests/Fast feedback","Staging/Newman/Configuration","Nightly/Data runs/More cases"],
+  ["sequence","The job checks the server before testing","A healthy reply unlocks the collection run.","4","Runner/API/Newman","0/1/GET health","1/0/200 · status ok","0/2/Run collection","2/0/Exit status"],
+  ["interview","Why verify the health response body?","Another service might own the port.","I check the expected service identity.","Any 200 proves our server is ready."],
+  ["practice","Stop the job at a failed login","Separate the authentication check from the run","Select Setup and Auth folders","Use --bail on the first step","Run the full collection after success"],
+];

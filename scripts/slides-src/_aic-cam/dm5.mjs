@@ -422,3 +422,6 @@ function burn([label,plan,actual]){
       text(x(i),765,'Day '+(i+1),235,ink,43))+left(132,704,'0',78,blue,44);
 }
 art.burn=burn;
+
+// Các bài HTTP dùng chung hình tài liệu, trình tự và khung mã.
+export { art as documentViews, special as studyViews, worksheet };

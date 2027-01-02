@@ -1,0 +1,23 @@
+export const title = "Soft delete: hide a row, keep its history, restore it";
+export const pages = [
+  ["cover","Can a deleted book come back?","Hide one book from shoppers, keep its reviews and test what happens when another book uses the same ISBN."],
+  ["wire","The shop removes one title","A review still points to book 1.","Staff · books","Book 1","Clean Code","Remove","Keep review history"],
+  ["split","Choose which records to keep","A request to erase personal data needs real removal.","Keep history","Remove or expire","Books with reviews/Expired sessions","Accidental removal/Used one-time codes","Restorable products/Personal data erasure"],
+  ["source","The old constraint blocks reuse","The hidden row still holds its ISBN.","PostgreSQL · first attempt","1,3","ALTER TABLE books ADD COLUMN deleted_at timestamptz;\nUPDATE books SET deleted_at = now() WHERE isbn = '978-1';\nERROR:  duplicate key value violates unique constraint \"uq_books_isbn\"\nDETAIL:  Key (isbn)=(978-1) already exists."],
+  ["source","Only live rows must be unique","A partial index checks rows with no deletion time.","V2__soft_delete_books.sql","2,3","alter table books add column deleted_at timestamptz;\nalter table books drop constraint uq_books_isbn;\ncreate unique index uq_books_isbn_live\n  on books (isbn) where deleted_at is null;"],
+  ["source","Hibernate manages the timestamp","Book needs no separate Java field for deleted_at.","Book.java","3,4","@Entity\n@Table(name = \"books\")\n@SoftDelete(strategy = SoftDeleteType.TIMESTAMP,\n    columnName = \"deleted_at\")\npublic class Book {"],
+  ["stack","A delete call reaches the repository","The first book starts with a null deletion time.","1","DELETE /api/books/1","Controller→Read book ID 1","Repository→Call delete(book)","Hibernate→Generate UPDATE","PostgreSQL→Set deleted_at","Response→204 No Content"],
+  ["stack","The repository asks to delete","The Java method still looks like an ordinary delete.","2","DELETE /api/books/1","Controller→Read book ID 1","Repository→Call delete(book)","Hibernate→Generate UPDATE","PostgreSQL→Set deleted_at","Response→204 No Content"],
+  ["stack","Hibernate changes the SQL","The row stays in the table after the update.","3","DELETE /api/books/1","Controller→Read book ID 1","Repository→Call delete(book)","Hibernate→Generate UPDATE","PostgreSQL→Set deleted_at","Response→204 No Content"],
+  ["stack","The database keeps the record","The successful delete returns no response body.","4","DELETE /api/books/1","Controller→Read book ID 1","Repository→Call delete(book)","Hibernate→Generate UPDATE","PostgreSQL→Set deleted_at","Response→204 No Content"],
+  ["source","Ordinary reads hide book 1","A native query can still find the marked row.","Terminal · after removal","2,3","$ curl -X DELETE localhost:8080/api/books/1   → 204\n$ curl localhost:8080/api/books               → 200  []\n$ curl localhost:8080/api/books/1             → 404\n$ curl localhost:8080/api/books/deleted       → 200"],
+  ["sheet","The same ISBN appears twice","Only ID 3 is visible to shoppers.","ID/ISBN/Title/deleted_at","1/978-1/Clean Code/Marked","3/978-1/Second edition/*NULL"],
+  ["guess","Can staff restore book 1 now?","Book 3 still uses ISBN 978-1.","204 and both books appear","409 because the ISBN is taken","404 because book 1 vanished"],
+  ["source","PostgreSQL refuses the restore","The API reports a conflict for the live ISBN.","Answer B","1,2","$ curl -X POST localhost:8080/api/books/1/restore   → 409\n\"detail\":\"Another book on the shelf already uses this ISBN\""],
+  ["sequence","Removing book 3 frees the key","The next restore succeeds with 204.","4","Staff/API/Database","0/1/Delete book 3","1/2/Mark ID 3","0/1/Restore book 1","2/1/Clear time for ID 1"],
+  ["edit","A review can lose its visible book","A missing association can break the list.","Required book reference","@NotFound(action = NotFoundAction.IGNORE)","Show the review with a null book."],
+  ["source","Two counts answer different questions","Native SQL needs its own visibility condition.","Measured counts","1","repository.count()  = 2\nnative SQL count(*) = 3\nselect count(*) from books"],
+  ["checklist","A foreign key still accepts the row","The service must enforce any order rule.","Before removing a book","Check open orders","Restrict restore to staff","Review bulk delete SQL","Protect personal data"],
+  ["interview","Why use a timestamp instead of a flag?","It records when the book left the shelf.","A cleanup job can use that time.","A timestamp erases the private data."],
+  ["practice","Reproduce the ISBN conflict","Compare the table with the API","Remove one book and reuse its ISBN","Try to restore the original","Verify two rows and one visible book"],
+];

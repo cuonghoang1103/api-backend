@@ -1,0 +1,21 @@
+export const title = "SPA + API architecture: dev proxy, CORS or same origin";
+export const pages = [
+  ["cover","Where should a React page call Spring?","Follow one equipment request through a development proxy, a second origin and a production gateway."],
+  ["split","A port change creates a new origin","The browser compares all three parts of the address.","Page","API","Scheme · HTTP/Scheme · HTTP","Host · localhost/Host · localhost","Port · 5173/Port · 8090"],
+  ["sequence","The page asks Vite for the equipment list","The browser sees one origin on port 5173.","1","Browser/Vite/Spring","0/1/GET gear","1/2/Forward to 8090","2/1/JSON items","1/0/Show gear"],
+  ["sequence","Vite forwards the API path","Spring receives the call on port 8090.","2","Browser/Vite/Spring","0/1/GET gear","1/2/Forward to 8090","2/1/JSON items","1/0/Show gear"],
+  ["sequence","Spring returns the equipment list","The proxy passes the JSON back to Vite.","3","Browser/Vite/Spring","0/1/GET gear","1/2/Forward to 8090","2/1/JSON items","1/0/Show gear"],
+  ["sequence","The browser displays the camera","The development proxy keeps the request on one origin.","4","Browser/Vite/Spring","0/1/GET gear","1/2/Forward to 8090","2/1/JSON items","1/0/Show gear"],
+  ["source","A direct API address changes the route","The preview now calls another origin.","src/api.js · build setting","1,2","const BASE = import.meta.env.VITE_API_URL ?? '/api';\n$ VITE_API_URL=http://localhost:8090/api npx vite build\n$ npx vite preview --port 4173"],
+  ["source","The server refuses the preview origin","The controller never handles this request.","Terminal · simulated origin","2,3","$ curl -s -i localhost:8090/api/gear -H \"Origin: http://localhost:4173\"\nHTTP/1.1 403\nInvalid CORS request"],
+  ["guess","Did the refresh POST reach Spring?","The browser reports a failed preflight.","Yes, the controller returned 403","Yes, but JavaScript saw no body","No, only OPTIONS went out"],
+  ["sheet","The two failures occur at different times","A failed OPTIONS check prevents the POST.","Call/Sent/Browser result","GET gear/GET/Blocks response","POST refresh/*OPTIONS only/Stops before POST"],
+  ["edit","A failed fetch needs a recovery path","The app can leave its loading screen.","refresh().then(setMe)","refresh().then(setMe, () => setMe(null))","Show the signed-out view on failure."],
+  ["wire","The console gives more detail","The page alone cannot identify the blocked step.","Club gear","Session","Checking session…","Log in","Failed to fetch"],
+  ["tree","One public host can serve both paths","Nginx routes each path to its destination.","https://club.example","1/ · static files","2React bundle","1*/api/ · upstream","2Spring Boot","3Equipment records"],
+  ["ticket","A build can expose a key","The browser downloads the compiled value.","Vite build","Public","Map key check","Input/VITE_MAP_KEY","Output/JavaScript bundle","Action/Move secret to Spring"],
+  ["source","The bundle contains the fake value","Changing the value requires a fresh build.","Terminal · search built files","2,4","$ grep -o \"http://localhost:8090/api\" dist/assets/*.js\nhttp://localhost:8090/api\n$ grep -o \"khoa-gia-cho-bai-hoc-123\" dist/assets/*.js\nkhoa-gia-cho-bai-hoc-123"],
+  ["sheet","The browser sees three layouts","Only the split layout needs cross-origin permission.","Layout/API address/CORS","Vite proxy/Relative path/No","Two origins/Absolute URL/Allow list","Nginx/Relative path/No"],
+  ["interview","Who enforces a cross-origin decision?","The server sends permission headers.","The browser decides what scripts can read.","React can grant itself access."],
+  ["practice","Compare the two local routes","Record what each browser request did","Fetch gear through Vite","Try the direct preview build","Check the console and bundle"],
+];

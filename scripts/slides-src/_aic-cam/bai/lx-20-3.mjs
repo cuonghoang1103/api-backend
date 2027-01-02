@@ -1,0 +1,21 @@
+export const title = "PowerShell every day: files, processes, services, network and a busy port";
+export const pages = [
+  ["cover", "The cart server cannot start twice", "A local port is busy. Trace it to the process and check the response before stopping the test server."],
+  ["terminal", "Read the startup error", "The address and port identify the local endpoint.", "Recorded error", "Error: listen EADDRINUSE: address already in use 127.0.0.1:21610", "EADDRINUSE", "The address is local."],
+  ["editor", "Find a command by its noun", "PowerShell names often combine an action and a target.", "Command discovery", "Get-Command -Noun NetTCP*, Service | Format-Table CommandType, Name\nFunction Get-NetTCPConnection", "NetTCP", "Look for a connection query."],
+  ["response", "Ask for listeners on the busy port", "The result object carries the owning process ID.", "Connection lookup", "$cong = Get-NetTCPConnection -LocalPort 21610 -State Listen\n$cong | Format-Table LocalAddress, LocalPort, OwningProcess", "OwningProcess", "Keep the object in the variable."],
+  ["terminal", "Read the process ID from the table", "The local listener belongs to process 8640 in this run.", "Windows output", "LocalAddress LocalPort OwningProcess\n------------ --------- -------------\n127.0.0.1        21610          8640", "8640", "The ID can change on another run."],
+  ["quiz", "Is a process ID enough to stop it?", "Check the service identity before acting.", "Which evidence should you collect next?", "Window color", "Process name and response", "File size"],
+  ["patch", "B checks both the process and the response", "A window color cannot establish service identity.", "Local verification", "Get-Process -Id $cong.OwningProcess | Format-Table Name, Id, StartTime\nInvoke-RestMethod http://127.0.0.1:21610/", "Get-Process", "Read the response from the local server."],
+  ["records", "Match the process to the cart", "The response identifies the cart and its item count.", "Local evidence", "Check|Observed", "Process|node 8640", "Service|gio-hang", "Items|3"],
+  ["delta", "Verify that the listener has gone", "The final count is zero after the test server stops.", "127.0.0.1        21610          8640", "con lai: 0", "8640", "0", "Listener", "Count"],
+  ["tree", "Keep objects until the last step", "Formatting changes what the next command receives.", "Pipeline choices", "File objects", "Sort by length", "Formatted rows", "Display only", "Data", "Presentation"],
+  ["editor", "Spot the early formatting step", "The sort receives formatting records instead of file objects.", "Broken pipeline", "Get-ChildItem log | Format-Table Name, Length | Sort-Object Length", "Format-Table", "The next stage expects Length."],
+  ["patch", "Move the display step to the end", "Filter and sort while the file properties are available.", "File selection", "Get-ChildItem -Recurse -Filter *.log | Where-Object Length -gt 1KB | Sort-Object Length -Descending | Format-Table Name, Length", "Sort-Object", "Only files larger than one kilobyte remain."],
+  ["response", "Locate the three error lines", "Line numbers let you revisit each event.", "Log matches", "090 ERROR yeu cau so 90\n180 ERROR yeu cau so 180\n270 ERROR yeu cau so 270", "ERROR", "Inspect the surrounding log entries."],
+  ["gate", "Should the files be removed now?", "A preview lists targets before any deletion.", "Cleanup request", "Targets correct?", "Review the preview", "Stop and inspect"],
+  ["ledger", "Choose the right system check", "Service state and network reachability are separate observations.", "Daily diagnostics", "Service|Get-Service", "Network|Test-NetConnection", "Process|Get-Process"],
+  ["delta", "Keep the file data for a later calculation", "The imported CSV yields a total for two files.", "\"Name\",\"Length\"\n\"app.log\",\"7395\"\n\"web.log\",\"800\"", "Count  Sum\n-----  ---\n    2 8195", "7395", "8195", "CSV", "Total"],
+  ["fork", "Check the PowerShell version first", "Some operators require a newer shell.", "Version check", "Which interpreter?", "Windows PowerShell 5.1", "PowerShell 7"],
+  ["review", "Close the port investigation", "Save the process identity and final listener count.", "Listener evidence", "Address|Match the local port", "Owner|Verify the service", "Final state|Count listeners again"],
+];

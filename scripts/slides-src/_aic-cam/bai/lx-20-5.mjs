@@ -1,0 +1,21 @@
+export const title = "cmd and Git Bash: read them, use them at the right time";
+export const pages = [
+  ["cover", "The batch file stopped before printing Done", "A teammate expected a final message. Follow the exit code through cmd and compare how Git Bash reads paths."],
+  ["records", "Match the file to its interpreter", "The file extension gives a first clue.", "Project files", "Suffix|Interpreter", ".bat|cmd", ".cmd|cmd", ".sh|Bash"],
+  ["editor", "Where does the port number come from?", "The first argument can override the default port.", "Batch header", "@echo off\nsetlocal\nset PORT=%1\nif \"%PORT%\"==\"\" set PORT=3000\necho Chay o cong %PORT%", "%1", "An empty argument selects port 3000."],
+  ["response", "Read the caller and the resulting port", "The first invocation supplies 8080 explicitly.", "Batch caller", "call chay-app.bat 8080\necho ma thoat: %ERRORLEVEL%\ncall chay-app.bat", "8080", "The second invocation leaves the argument empty."],
+  ["delta", "Compare the two batch runs", "The port changes while the failure code stays the same.", "Chay o cong 8080\nHong, ma 3", "Chay o cong 3000\nHong, ma 3", "8080", "3000", "Argument", "Default"],
+  ["quiz", "Why did the final message disappear?", "The child process returned a nonzero status.", "What should you inspect next?", "Window size", "Exit branch", "File color"],
+  ["patch", "B follows the error branch", "A cannot explain why execution stopped early.", "Batch error handling", "node -e \"process.exit(3)\"\nif errorlevel 1 (\n  echo Hong, ma %ERRORLEVEL%\n  exit /b %ERRORLEVEL%\n)\necho Xong", "exit /b", "The caller receives the status code."],
+  ["tree", "Calling another batch file changes control flow", "The caller needs control back to run its next line.", "Batch handoff", "Direct launch", "Transfer control", "With call", "Return to caller", "Another batch file", "Nested call"],
+  ["editor", "Why does the block print the old value?", "cmd expands percent expressions while reading the block.", "Variable example", "set x=1\nif 1==1 (\n  set x=2\n  echo trong khoi: %x%\n)\necho ngoai khoi: %x%", "%x%", "The assignment happens after expansion."],
+  ["terminal", "Read the two printed values", "The later line sees the updated value.", "Recorded output", "trong khoi: 1\nngoai khoi: 2", "ngoai khoi", "The first line still prints one."],
+  ["response", "Check spaces around the assignment", "Spaces can become part of a variable name or value.", "Batch assignment", "set TEN = an\necho [%TEN%]\necho [%TEN %]\nset \"TEN=an\"\necho [%TEN%]", "set \"TEN=an\"", "Quote the whole assignment."],
+  ["ledger", "Compare the same file task across shells", "Choose syntax that belongs to the current interpreter.", "File inspection", "cmd|type app.log", "Git Bash|cat app.log", "PowerShell|Get-Content"],
+  ["patch", "Translate a working directory for Windows", "Git Bash can present a Windows directory in two forms.", "Path conversion", "pwd\ncygpath -w \"$PWD\"", "cygpath", "The folder stays the same."],
+  ["delta", "Watch a native program receive a path argument", "Automatic conversion changes a slash-prefixed string.", "C:/Program Files/Git/api/don-hang", "/api/don-hang", "Git", "/api/don-hang", "Converted", "Literal"],
+  ["fork", "Why does a script fail after a transfer?", "Line endings and executable permissions may change.", "Shell files", "Check the checkout", "Carriage return", "Executable bit"],
+  ["terminal", "Read the recorded bytes at line endings", "The extra carriage return becomes visible in the dump.", "Byte output", "0000000    [   a   n  \\r   ]  \\r  \\n                                    \n0000007", "\\r", "Check the actual file bytes."],
+  ["review", "Review an inherited script before running it", "Check the caller and the arguments that reach the program.", "Batch review", "Interpreter|Confirm the file type", "Control flow|Check exit and call", "Paths|Inspect conversions"],
+  ["check", "Choose the right tool for the next task", "Reuse the existing script in its intended environment.", "Command choice", "Read existing batch files in cmd", "Use Git Bash for familiar tools", "Use WSL2 for Linux services"],
+];

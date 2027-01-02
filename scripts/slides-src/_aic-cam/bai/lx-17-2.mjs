@@ -1,0 +1,21 @@
+export const title = "Situation-based cheat sheet (172 commands)";
+export const pages = [
+  ["cover", "The release stopped before startup", "A teammate left a build archive and a log. Use the reference table to decide what to inspect first."],
+  ["frame", "Check the directory before touching files", "Find the right folder before inspecting the archive.", "Navigation", "Current folder|pwd", "Project folder|cd /srv/labflow", "Recent changes|ls -laht"],
+  ["terminal", "Inspect the archive before extraction", "The listing shows the paths inside the archive.", "Build archive", "unzip -l build.zip\nunzip build.zip -d out/", "unzip -l", "Check names before writing files."],
+  ["tree", "What does the release manifest prove?", "A trusted checksum helps detect a changed archive.", "Release evidence", "Archive", "File list", "Manifest", "Expected digest", "Contents", "Integrity"],
+  ["editor", "Verify the downloaded artifact", "The verification command reads expected hashes from the manifest.", "Release checks", "sha256sum -c SHA256SUMS\ngpg --verify release.tar.gz.asc release.tar.gz", "sha256sum", "Verify signatures with a trusted key."],
+  ["quiz", "Why can a disk reject a tiny file?", "There may be free bytes but no free file entries.", "Which check would distinguish these cases?", "Check both disk counts", "Read the shell name", "Compare two archives"],
+  ["response", "A checks both storage limits", "A shell name in B says nothing about free file entries.", "Disk checks", "df -h\ndf -i\ndu -sh /var/* | sort -h", "df -i", "Inspect usage before changing files."],
+  ["ledger", "Check the launch script itself", "A script can have the wrong format or permissions.", "Startup review", "File type|Inspect line endings", "Permissions|Identify the owner", "Interpreter|Check the first line"],
+  ["patch", "Look for hidden characters in the script", "Read the metadata and text before editing.", "Script inspection", "stat deploy.sh\nfile deploy.sh\ncat -A deploy.sh", "cat -A", "Check for unexpected line endings."],
+  ["timeline", "Follow the startup attempt into the log", "The service manager records the first failure.", "Application", "Service log", "Start the release", "Read the first failure"],
+  ["patch", "Read the recent service history", "Limit the time window to the incident.", "Service review", "journalctl -u labflow-api --since '1 hour ago' -f\nsudo dmesg -T | tail -30", "journalctl", "Separate service and kernel messages."],
+  ["editor", "Find errors without reading every line", "Search terms and line numbers help you revisit the file.", "Log files", "head -n 20 app.log\nwc -l access.log\ngrep -rn -i 'OutOfMemory' /var/log/", "grep", "Check the matching context too."],
+  ["fork", "Is the service running or merely installed?", "A process and a listening port are separate clues.", "Runtime check", "What is active?", "Process list", "Local listeners"],
+  ["response", "Identify the process behind a local port", "Match the process identity to the expected application.", "Local inspection", "pgrep -af java\nsudo lsof -i :3000", ":3000", "Check the owner before stopping anything."],
+  ["records", "Choose a resource check from the symptom", "Different symptoms call for different measurements.", "Performance notes", "Symptom|Inspect", "Slow response|CPU and memory", "Slow file writes|Disk activity", "Too many files|Open file limit"],
+  ["terminal", "Check the local health endpoint", "A structured response can expose a status field.", "Health check", "curl -s http://localhost:8080/health | jq '.status'\ntimeout 30s curl -sf http://localhost:8080/health", "localhost", "Use the actual service port."],
+  ["review", "Leave a reproducible handover", "Record the evidence behind each proposed change.", "Release handover", "Artifact|Verify the manifest", "Runtime|Record the first error", "Recovery|Check the health response"],
+  ["check", "Use the table on the next incident", "Start with the question and choose a read-only check.", "Before running a command", "Name the symptom", "Read the options", "Confirm the target"],
+];

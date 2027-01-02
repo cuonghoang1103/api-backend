@@ -1,0 +1,21 @@
+export const title = "The eight missing workhorse commands";
+export const pages = [
+  ["cover", "The handover starts with a missing command", "Find the program, read the machine and check a configuration before handing the server over."],
+  ["terminal", "Where are the two programs?", "The recorded lookup finds binaries under the same directory.", "Ubuntu lookup", "whereis ls bash\nls: /usr/bin/ls\nbash: /usr/bin/bash", "/usr/bin", "Manual pages may be absent."],
+  ["tree", "Separate location from shell choice", "A shell can resolve a name without a binary.", "Command lookup", "whereis", "Known file paths", "type", "Shell resolution", "Files", "Current session"],
+  ["quiz", "Why is cd missing from the file search?", "Changing directory belongs to the current shell.", "What should you check first?", "Missing package", "Shell built-in", "Broken disk"],
+  ["verdict", "B explains why the shell knows cd", "A assumes every command has a separate file.", "B · Built-in", "The shell changes its own directory.", "A · Missing package", "Check the command type first."],
+  ["response", "Which build fits the machine?", "The architecture guides the choice of binary.", "CPU report", "lscpu | head -12\nArchitecture: x86_64", "x86_64", "Read the architecture first."],
+  ["records", "Read the CPU count carefully", "Six cores with two threads each explain the total.", "Recorded CPU layout", "Field|Value", "Cores|6", "Threads per core|2", "Logical CPUs|12"],
+  ["gate", "Can the container use all twelve?", "Check the quota before sizing a worker pool.", "CPU report", "Container limit?", "Use the quota", "Check host capacity"],
+  ["ledger", "Prepare an account handover", "A former account can still own files and jobs.", "Account review", "Processes|Check running work", "Scheduled jobs|Find the owner", "Files|Preserve needed records"],
+  ["delta", "Check the demo account before and after", "The second lookup confirms the account is gone.", "uid=1001(demo) gid=1001(demo) groups=1001(demo)", "id: 'demo': no such user", "1001", "no such user"],
+  ["terminal", "Read the file removal transcript", "Two overwrite passes precede removal in the sample.", "Disposable file", "shred: /tmp/khoa.txt: pass 1/2 (random)...\nshred: /tmp/khoa.txt: pass 2/2 (random)...\nshred: /tmp/khoa.txt: removing", "pass 2/2", "The output describes this run only."],
+  ["fork", "What can survive a file deletion?", "A missing file name proves little about other copies.", "Storage review", "Where is the data?", "Snapshots and backups", "SSD remapping"],
+  ["editor", "Inspect the configuration template", "The placeholders stand for a port and a service name.", "Template input", "export APP_PORT=8080 APP_NAME=labflow\ncat tpl.conf\nenvsubst < tpl.conf", "APP_PORT", "Export both variables first."],
+  ["delta", "Compare the template with its result", "The rendered server listens on port 8080.", "server { listen $APP_PORT;", "server { listen 8080;", "$APP_PORT", "8080", "Template", "Result"],
+  ["patch", "Protect the web server’s own variables", "The explicit list leaves other placeholders untouched.", "Nginx template", "export APP_PORT=8080 APP_NAME=labflow\nenvsubst '$APP_PORT $APP_NAME' < nginx.conf.tpl > nginx.conf", "'$APP_PORT $APP_NAME'", "Write to a separate file."],
+  ["ledger", "Interpret a service check cautiously", "A response and a listening socket answer different questions.", "Local checks", "wget|Read the HTTP status", "ss|Inspect local listeners", "Local port check|Confirm the intended scope"],
+  ["response", "Find which package supplies a missing tool", "The package manager depends on the distribution.", "Package lookup", "dpkg -S /usr/bin/envsubst\nyum provides '*/envsubst'", "envsubst", "Compare installed files with package metadata."],
+  ["check", "Finish the handover with evidence", "Keep the observed paths and configuration together.", "Handover notes", "Record the binary and architecture", "Check the account owner", "Review the rendered configuration"],
+];

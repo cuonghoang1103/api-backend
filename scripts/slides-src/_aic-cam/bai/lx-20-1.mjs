@@ -1,0 +1,21 @@
+export const title = "Why Windows has so many command windows, and which one to use";
+export const pages = [
+  ["cover", "One line behaves differently in three tabs", "The window looks familiar. Identify the program interpreting each line before choosing a command."],
+  ["screen", "Which program reads your input?", "The window and the command interpreter have different jobs.", "Windows Terminal", "Window", "Terminal", "Interpreter", "PowerShell", "A tab can host another shell."],
+  ["editor", "Read the three variable spellings", "Each shell recognizes a different expression.", "Shared input", "echo %USERNAME% $env:USERNAME $USERNAME", "$env:USERNAME", "All three tabs receive the same text."],
+  ["records", "Compare the three recorded responses", "The same user name appears at different positions.", "Shell comparison", "Shell|Recognized form|Value", "cmd|%USERNAME%|an", "PowerShell|$env:USERNAME|an", "Bash|$USERNAME|an"],
+  ["delta", "Compare cmd with Bash", "The unchanged fragments reveal the active syntax.", "an $env:USERNAME $USERNAME", "%USERNAME% :USERNAME an", "an", ":USERNAME", "cmd", "Bash"],
+  ["quiz", "Which tab should run a Linux exercise?", "The exercise needs a Linux environment and package manager.", "Choose the closest match.", "Command Prompt", "Ubuntu on WSL2", "Notepad"],
+  ["verdict", "B supplies a Linux environment", "A runs the Windows command interpreter.", "B · Ubuntu", "Use WSL2 for Linux tools.", "A · cmd", "Use it for existing batch files."],
+  ["tree", "Read the prompt before pasting a command", "A prompt gives a clue about the current shell.", "Windows prompts", "Command Prompt", "C:\\Users\\an>", "PowerShell", "PS C:\\Users\\an>", "Batch files", "Scripts"],
+  ["response", "Check the interpreter directly", "A version number identifies the PowerShell session.", "Shell checks", "$PSVersionTable.PSVersion\nuname -s", "uname -s", "Check Bash environments separately."],
+  ["terminal", "Read the process chain from the bottom", "A shell can run through a remote connection.", "Recorded process tree", "24068  powershell.exe\n17396  cmd.exe\n5412   sshd.exe", "cmd.exe", "The child appears above its parent."],
+  ["ledger", "Distinguish the PowerShell versions", "Two executables can coexist on one Windows machine.", "Windows shells", "powershell.exe|Windows PowerShell 5.1", "pwsh.exe|PowerShell 7", "cmd.exe|Batch interpreter"],
+  ["editor", "A Bash assignment fails at a PowerShell prompt", "The prompt identifies the mismatch before execution.", "Mixed syntax", "PS C:\\du-an>\nexport PORT=3000\n$env:PORT = 3000", "export", "Use the syntax of the active shell."],
+  ["patch", "Set the same port in two shells", "The variable belongs to the current process environment.", "Bash and PowerShell", "export PORT=3000\n$env:PORT = 3000", "$env:PORT", "Choose the line for your shell."],
+  ["fork", "Which Bash is running?", "Git Bash and WSL2 serve different project needs.", "Bash choice", "Project needs", "Git tools on Windows", "Linux services"],
+  ["gate", "Will the script run from Notepad?", "Check the actual extension before selecting a shell.", "Saved file", "Correct extension?", "Choose the shell", "Check hidden suffix"],
+  ["patch", "Open a named profile in Terminal", "A profile selects a shell for the new tab.", "Terminal examples", "wt -p \"Command Prompt\"\nwt split-pane", "Command Prompt", "Check each prompt after splitting."],
+  ["records", "Pick a shell for the task", "The project determines the interpreter you need.", "Daily choices", "Task|Shell", "Windows administration|PowerShell", "Existing batch file|cmd", "Linux backend|Ubuntu on WSL2"],
+  ["check", "Check the tab before running a script", "Confirm the interpreter and directory before execution.", "Quick check", "Read the prompt", "Check the version", "Confirm the working directory"],
+];

@@ -1,0 +1,21 @@
+export const title = "Writing PowerShell scripts that work on other people's machines";
+export const pages = [
+  ["cover", "A log report can return three exit codes", "A teammate needs a script that distinguishes a threshold breach from a failed run."],
+  ["records", "Read the input before the script", "The report measures two files with different error counts.", "Sample logs", "File|Lines|Errors", "app.log|300|3", "web.log|40|0"],
+  ["editor", "Make the input directory mandatory", "The caller supplies a folder and may override the threshold.", "Script parameters", "param(\n  [Parameter(Mandatory)]\n  [string]$ThuMuc,\n[ValidateRange(1, 1000)]\n  [int]$Nguong = 2,", "Mandatory", "The default threshold is two."],
+  ["response", "Limit the accepted report formats", "The script accepts two named output choices.", "Output parameter", "[ValidateSet('bang', 'json')]\n  [string]$Kieu = 'bang'", "ValidateSet", "The table is the default."],
+  ["quiz", "What happens at the default threshold?", "The application log contains three error lines.", "Which result should the script report?", "Read failure", "Within the limit", "Threshold exceeded"],
+  ["patch", "C follows the greater-than comparison", "B would require at most two errors here.", "Report fields", "Loi     = $loi.Count\nVuotMuc = $loi.Count -gt $Nguong", "-gt", "Each file gets its own decision."],
+  ["terminal", "Read the default table and exit code", "The script finishes and signals a threshold breach.", "Recorded run", "Tep     Dong Loi VuotMuc\napp.log  300   3    True\nweb.log   40   0   False\nma thoat: 1", "ma thoat: 1", "The report is still available."],
+  ["delta", "Raise the threshold without changing the logs", "Three errors fall below the new threshold of five.", "ma thoat: 1", "ma thoat: 0", "1", "0", "Limit 2", "Limit 5"],
+  ["editor", "Keep a failed run separate", "The catch block reports the cause and exits with two.", "Error handler", "catch {\n  Write-Host \"HONG: $($_.Exception.Message)\"\n  exit 2\n}", "exit 2", "Reserve this code for execution errors."],
+  ["response", "Check the missing directory case", "The script cannot produce a valid count for a missing path.", "Recorded failure", "HONG: Cannot find path 'C:\\khong-co' because it does not exist.\nma thoat: 2", "ma thoat: 2", "Read the error alongside the code."],
+  ["ledger", "Interpret the contract at the call site", "The caller must handle all three outcomes.", "Exit codes", "0|Within threshold", "1|Above threshold", "2|Execution failed"],
+  ["tree", "Check the policy before launching a script", "A signing requirement can stop execution before the first line.", "Execution policy", "Current machine", "AllSigned", "Script check", "Verify the signature", "Scope", "Requirement"],
+  ["terminal", "Check how a cmdlet reports failure", "A nonterminating error can leave the next statement running.", "PowerShell sample", "Get-Item C:\\khong-co; \"van chay tiep\"\ntry { Get-Item C:\\khong-co -ErrorAction Stop } catch { \"bat duoc\" }", "-ErrorAction Stop", "The second command requests a terminating error."],
+  ["patch", "Check the native program separately", "A nonzero exit code needs an explicit decision.", "External command", "git pull\nif ($LASTEXITCODE -ne 0) { throw \"git pull hong, ma $LASTEXITCODE\" }", "$LASTEXITCODE", "Read the code immediately after the command."],
+  ["delta", "Compare the order of the operands", "The left operand influences the type conversion.", "10 -gt \"9\"", "\"10\" -gt 9", "10", "\"10\"", "Number", "Text"],
+  ["fork", "What should the caller receive?", "A report for another program needs structured fields.", "Report consumer", "Who reads it?", "Human reader gets a table", "Program receives JSON"],
+  ["review", "Review the script on another machine", "Test the input contract and interpreter version together.", "Script review", "Parameters|Validate inputs", "Runtime|Check version and policy", "Results|Record exit codes"],
+  ["check", "Hand over the script with three cases", "Each case has a defined result and next action.", "Before handover", "Run within the threshold", "Run above the threshold", "Try a missing directory"],
+];

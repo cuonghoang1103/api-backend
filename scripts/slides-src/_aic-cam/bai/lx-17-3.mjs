@@ -1,0 +1,21 @@
+export const title = "Learn any new command in 5 minutes";
+export const pages = [
+  ["cover", "Which services changed between two local releases?", "Learn an unfamiliar command by comparing two short lists in a disposable folder."],
+  ["frame", "Plan the five minutes", "Spend most of the time understanding the syntax.", "Learning plan", "30 seconds|Identify", "1 minute|Help", "2 minutes|Manual", "1 minute|Examples", "30 seconds|Test"],
+  ["terminal", "Ask the shell what the name means", "A built-in and an executable have different help sources.", "First check", "type -a cd ls column comm\nhelp read", "type -a", "Use shell help for built-ins."],
+  ["response", "Read the short help first", "The option list helps you find the next question.", "Help commands", "column --help | less\ncomm --help", "--help", "Use a pager for longer output."],
+  ["ledger", "Choose the right manual section", "The same name can represent a command or a file format.", "Manual pages", "Section 1|User commands", "Section 5|File formats", "Section 8|Administration"],
+  ["editor", "Decode the synopsis from left to right", "The two file arguments are required.", "Manual syntax", "comm [OPTION]... FILE1 FILE2\n-a | -b\n[-s | -t]\n-c, --count", "FILE1 FILE2", "Brackets mark optional parts."],
+  ["quiz", "What if you only know the task?", "Search the manual descriptions by keyword.", "Which tool helps discover a command?", "apropos", "A text editor", "A file listing"],
+  ["patch", "A searches manual descriptions", "B opens text without identifying a suitable command.", "Manual search", "apropos 'compare'\napropos -s 1,8 'user'", "apropos", "The local manual index must exist."],
+  ["tree", "Use examples to interpret the manual", "Confirm the example against the installed version.", "Documentation", "Quick examples", "tldr comm", "Local reference", "man comm", "Practice", "Verify"],
+  ["terminal", "Prepare the two sample files", "Use a disposable directory and known inputs.", "Practice commands", "printf 'redis\\nnginx\\npostgres\\nnode\\n' > old.txt\nprintf 'postgres\\nkafka\\nnode\\nnginx\\n' > new.txt", "new.txt", "Read each list before comparing."],
+  ["patch", "Sort both files before comparison", "The comparison expects the same ordering rule on both sides.", "Preparation", "sort old.txt > old.sorted\nsort new.txt > new.sorted\ncomm old.sorted new.sorted", "sort", "Keep the originals available."],
+  ["records", "Predict the three columns", "These are expected groups from the inputs.", "Expected grouping", "Old only|New only|Both", "redis|kafka|nginx", "—|—|node", "—|—|postgres"],
+  ["response", "Hide the columns you do not need", "Each option suppresses a column by number.", "Column selection", "comm -23 old.sorted new.sorted\ncomm -13 old.sorted new.sorted\ncomm -12 old.sorted new.sorted", "-23", "The first command keeps the old-only column."],
+  ["fork", "Which service group should stay visible?", "The selected column answers one specific question.", "Release comparison", "What changed?", "Removed services", "New services"],
+  ["editor", "Format the service list for reading", "The comma separates the fields in this simple sample.", "Table display", "printf 'service,port,stack\\napi-gateway,8080,Spring\\nauth-svc,3001,Node\\npostgres,5432,DB\\n' > services.csv\ncolumn -t -s, services.csv", "-t -s,", "Use the sample without quoted commas."],
+  ["ledger", "Check whether the command itself succeeded", "An empty result needs context from the exit status.", "Verification", "Output|Compare expected rows", "Exit status|Check immediately", "Inputs|Confirm both files"],
+  ["review", "Document the command you just learned", "A small example makes the options easier to recall.", "Personal reference", "Purpose|Compare releases", "Prerequisite|Sort both lists", "Check|Predict the groups"],
+  ["check", "Try the workflow on a second command", "Choose a harmless task and verify it on dummy data.", "Five-minute exercise", "Identify the command type", "Read help and examples", "Check a small example"],
+];

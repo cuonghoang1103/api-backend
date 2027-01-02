@@ -1,0 +1,22 @@
+export const title = "Iterables and generators: what for...of and spread really use";
+export const pages = [
+  ["cover", "The second pass returned an empty list", "The product IDs were visible on the first pass. Follow the iterator to see where the values went."],
+  ["records", "Which objects can supply values?", "A plain object needs an explicit choice of entries.", "Iteration examples", "Source|Values|Order", "Array|a and b|Index", "Set|1 and 2|Insertion", "Map|Key and value pairs|Insertion"],
+  ["editor", "Ask the array for an iterator", "The iterator remembers where the next read begins.", "Array protocol", "const letters = ['x', 'y'];\nconst it = letters[Symbol.iterator]();\nconsole.log(it.next());", "Symbol.iterator", "The array supplies a separate reader."],
+  ["cursor", "First call to next()", "The first result contains a value and a completion flag.", "Call one · letters", "x", "y", "0", "value x · done false"],
+  ["cursor", "Second call to next()", "The last value still arrives with done set to false.", "Call two · letters", "x", "y", "1", "value y · done false"],
+  ["quiz", "When should the loop stop?", "The second call just returned the final letter.", "What comes back on the third call?", "Another x", "A completed result", "An exception"],
+  ["patch", "B marks the end of this iterator", "A would require a fresh reader over the array.", "Third and fourth calls", "console.log(it.next());\nconsole.log(it.next());", "it.next()", "The third call returns done: true."],
+  ["cursor", "Third call to next()", "The reader reaches the end after both letters.", "Call three · letters", "x", "y", "2", "No next value · done true"],
+  ["editor", "Read the two values in order", "Each call returns its own result object.", "Selected output", "{value: 'x', done: false}\n{value: 'y', done: false}", "done: false", "Check the flag before using the value."],
+  ["response", "Make an object supply its own iterator", "Each new reader starts at the lower bound.", "Range object", "[Symbol.iterator]() {\n    let current = this.from;\n    const last = this.to;\n    return {", "this.from", "The current position belongs to this reader."],
+  ["ledger", "Reuse the same range in different expressions", "Each consumer asks for a new iterator.", "Numbers one through five", "Loop|Read every number", "Destructuring|Take the first two", "Array.from|Multiply each by ten"],
+  ["patch", "Pause a generator at each yield", "The function resumes from the previous stopping point.", "Range generator", "for (let n = from; n <= to; n++) {\n    yield n;", "yield n", "The caller decides when to resume."],
+  ["terminal", "Track the first pause and the next value", "Creating the generator leaves its body untouched.", "Generator trace", "created — nothing has run yet\n  (generator starts)\n  (about to yield 1)\n(about to yield 2)", "yield 2", "The first next call starts the body."],
+  ["delta", "Why did the product list disappear?", "The second pass uses the same exhausted iterator.", "first pass  → [101, 102, 103]", "second pass → [] ← already used up", "101", "[]", "First pass", "Second pass"],
+  ["fork", "Ask only for the values you need", "The fifth match ends the number stream.", "Lazy pipeline", "Natural numbers", "Keep multiples of seven", "Stop after five matches"],
+  ["response", "Stop the source after five matches", "The return ends the loop after the last requested value.", "Take helper", "for (const x of source) {\n    yield x;\n    if (--count === 0) return;", "--count", "The caller receives the value before the stop."],
+  ["terminal", "Stop a paged request when the item appears", "Finding product five avoids the third page request.", "Node · local JSON fixtures", "found product 5 — stop\nrequests made before stopping: 2 (page 3 was never downloaded)", "requests made", "The generator stops at the break."],
+  ["records", "Count what the reader sees", "One displayed character can contain several code points.", "Unicode text", "Text|Code points|Visible units", "Thumb with skin tone|Two|One", "Composed ệ|One|One", "Decomposed ệ|Three|One"],
+  ["review", "Review the product iterator before shipping", "A page limit protects the reader from a looping link.", "Iterator review", "Repeated reads|Create a fresh iterator", "Early stop|Count requests", "Page limit|Detect repeated links"],
+];

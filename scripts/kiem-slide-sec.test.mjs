@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import test from 'node:test';
+import { checkNarration } from './kiem-loi-giang.mjs';
 import { chapters } from './slides-src/_aic-cam/sec.mjs';
 
 const course = new URL('../content/courses/web-security/', import.meta.url);
@@ -42,7 +43,7 @@ for (const file of decks) {
         const paragraph = rows[i].split('class="ml-' + lang + ' giang"><p>')[1]?.split('</p>')[0];
         assert.ok(paragraph?.trim(), label + ' ' + lang);
         const words = paragraph.trim().split(/\s+/).length;
-        if (lang === 'vi') assert.ok(words >= 60 && words <= 95, label + ' ' + words);
+        if (lang === 'vi' && /^sec-(08|09|10|11)-/.test(key)) assert.ok(words <= 75, label + ' ' + words);
       }
     }
   });
@@ -181,3 +182,5 @@ test('SEC 4–11 giữ nguyên chữ trong SVG và không ngắt giữa tên tro
     }
   }
 });
+
+test('SEC · lời giảng riêng cho từng trang',()=>checkNarration(finalBatch,course));

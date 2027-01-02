@@ -381,7 +381,7 @@
 .message time {font-size:13px;color:var(--muted);margin-left:10px}
 .message>span {display:block;white-space:pre-wrap;margin-top:5px}
 .news .message>span {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.group form {display:flex;align-items:end;gap:12px}
+.group>form {display:flex;align-items:end;gap:12px}
 .group label {flex:1;font-size:16px}
 .page .group input {font-size:16px}
 .spark {pointer-events:none;position:absolute;inset:0;overflow:hidden}
@@ -407,7 +407,7 @@
 @keyframes tick {from{transform:scaleX(.02);opacity:.3}to{transform:scaleX(1);opacity:1}}
 @keyframes floatStar {0%{transform:translate(-85px,280px) scale(.45)}25%{opacity:1}100%{transform:translate(15px,100px) rotate(130deg);opacity:0}}
 @keyframes paperFall {0%{transform:translateY(-10px)}15%,70%{opacity:1}100%{transform:translate(26px,320px) rotate(280deg);opacity:0}}
-.group form:only-child {grid-column:1/-1}
+.group>form:only-child {grid-column:1/-1}
 .group .news img {flex:none;border-radius:50%}
 .page .noteLine {display:flex;justify-content:start;max-width:100%;padding:0 8px 0 52px;color:var(--violet);font-weight:400;font-size:16px}
 .noteLine span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

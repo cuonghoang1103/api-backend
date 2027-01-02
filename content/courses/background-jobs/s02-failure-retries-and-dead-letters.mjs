@@ -753,8 +753,8 @@ try {
   const jobsToRun = [
     { data: { bookingId: 'BK-601', to: 'ghost@invalid.example', mode: 'hard-bounce-550' }, opts: { ...jobOpts, jobId: 'email-550-bounce' } },
     { data: { bookingId: '', to: 'khong-co-a-cong', mode: 'bad' }, opts: { ...jobOpts, jobId: 'email-bad-data' } },
-    { data: { bookingId: 'BK-603', to: 'sv@fpt.edu.vn', mode: 'transient-503' }, opts: { ...jobOpts, jobId: 'email-503-recover' } },
-    { data: { bookingId: 'BK-604', to: 'gv@fpt.edu.vn', mode: 'persistent-econnreset' }, opts: { ...jobOpts, jobId: 'email-econnreset-dead' } },
+    { data: { bookingId: 'BK-603', to: 'sv@demo.local', mode: 'transient-503' }, opts: { ...jobOpts, jobId: 'email-503-recover' } },
+    { data: { bookingId: 'BK-604', to: 'gv@demo.local', mode: 'persistent-econnreset' }, opts: { ...jobOpts, jobId: 'email-econnreset-dead' } },
   ];
 
   const done = new Promise((resolve) =&gt; {
@@ -1777,8 +1777,8 @@ try {
   const jobsToRun = [
     { data: { bookingId: 'BK-601', to: 'ghost@invalid.example', mode: 'hard-bounce-550' }, opts: { ...jobOpts, jobId: 'email-550-bounce' } },
     { data: { bookingId: '', to: 'khong-co-a-cong', mode: 'bad' }, opts: { ...jobOpts, jobId: 'email-bad-data' } },
-    { data: { bookingId: 'BK-603', to: 'sv@fpt.edu.vn', mode: 'transient-503' }, opts: { ...jobOpts, jobId: 'email-503-recover' } },
-    { data: { bookingId: 'BK-604', to: 'gv@fpt.edu.vn', mode: 'persistent-econnreset' }, opts: { ...jobOpts, jobId: 'email-econnreset-dead' } },
+    { data: { bookingId: 'BK-603', to: 'sv@demo.local', mode: 'transient-503' }, opts: { ...jobOpts, jobId: 'email-503-recover' } },
+    { data: { bookingId: 'BK-604', to: 'gv@demo.local', mode: 'persistent-econnreset' }, opts: { ...jobOpts, jobId: 'email-econnreset-dead' } },
   ];
 
   const done = new Promise((resolve) =&gt; {
@@ -2124,7 +2124,7 @@ function buildWorkload() {
       name: 'send-booking-email',
       data: {
         bookingId: &#96;BK-6&#36;{String(i).padStart(2, '0')}&#96;,
-        email: &#96;student&#36;{i}@fpt.edu.vn&#96;,
+        email: &#96;student&#36;{i}@demo.local&#96;,
         room: 'LAB-A204',
       },
     });
@@ -2133,8 +2133,8 @@ function buildWorkload() {
   const poisons = [
     { bookingId: 'BK-POISON-1', email: '', room: 'LAB-A204' }, <span class="tok-comment">// empty email</span>
     { bookingId: 'BK-POISON-2', email: 'not-an-email', room: 'LAB-A204' }, <span class="tok-comment">// invalid email</span>
-    { bookingId: null, email: 'sv99@fpt.edu.vn', room: 'LAB-B101' }, <span class="tok-comment">// null bookingId</span>
-    { bookingId: 'BK-DELETED-404', email: 'ghost@fpt.edu.vn', room: 'LAB-C302', deletedInDb: true }, <span class="tok-comment">// deleted record</span>
+    { bookingId: null, email: 'sv99@demo.local', room: 'LAB-B101' }, <span class="tok-comment">// null bookingId</span>
+    { bookingId: 'BK-DELETED-404', email: 'ghost@demo.local', room: 'LAB-C302', deletedInDb: true }, <span class="tok-comment">// deleted record</span>
   ];
   for (let p = 0; p &lt; poisons.length; p++) {
     jobs.splice(p * 4, 0, { name: 'send-booking-email', data: poisons[p] });
@@ -2403,19 +2403,19 @@ try {
   const guardedJobs = [
     {
       id: 'job-dlq-1',
-      data: { bookingId: 'BK-701', email: 'sv01@fpt.edu.vn', otpCode: '849201', kind: 'schema_bad' },
+      data: { bookingId: 'BK-701', email: 'sv01@demo.local', otpCode: '849201', kind: 'schema_bad' },
     },
     {
       id: 'job-dlq-2',
-      data: { bookingId: 'BK-702', email: 'sv02@fpt.edu.vn', resetToken: 'tok_live_secret_99', kind: 'user_deleted' },
+      data: { bookingId: 'BK-702', email: 'sv02@demo.local', resetToken: 'tok_live_secret_99', kind: 'user_deleted' },
     },
     {
       id: 'job-dlq-3',
-      data: { bookingId: 'BK-703', email: 'sv03@fpt.edu.vn', kind: 'smtp_down' },
+      data: { bookingId: 'BK-703', email: 'sv03@demo.local', kind: 'smtp_down' },
     },
     {
       id: 'job-dlq-4',
-      data: { bookingId: 'BK-704', email: 'sv04@fpt.edu.vn', kind: 'smtp_down' },
+      data: { bookingId: 'BK-704', email: 'sv04@demo.local', kind: 'smtp_down' },
     },
   ];
 
@@ -2552,8 +2552,8 @@ try {
   POISON_SCHEMA        : 1 job
 
 === Phan 4: Kiem tra che giu du lieu nhay cam (sanitization) trong DLQ ===
-  dlq-job-dlq-1-r0.data.sanitizedData = {"bookingId":"BK-701","otpCode":"[REDACTED]","kind":"schema_bad","emailMasked":"sv***@fpt.edu.vn"}
-  dlq-job-dlq-2-r0.data.sanitizedData = {"bookingId":"BK-702","resetToken":"[REDACTED]","kind":"user_deleted","emailMasked":"sv***@fpt.edu.vn"}</div>
+  dlq-job-dlq-1-r0.data.sanitizedData = {"bookingId":"BK-701","otpCode":"[REDACTED]","kind":"schema_bad","emailMasked":"sv***@demo.local"}
+  dlq-job-dlq-2-r0.data.sanitizedData = {"bookingId":"BK-702","resetToken":"[REDACTED]","kind":"user_deleted","emailMasked":"sv***@demo.local"}</div>
 
 <p>Notice three important details proved directly by that run. First, <code>mainQueue.getJob("job-vanish-1")</code> returned <code>undefined</code> immediately after failure because of <code>removeOnFail: true</code> — zero trace left in Redis. Second, on the guarded jobs, the main queue kept only <strong>2</strong> entries in <code>ZSET :failed</code> (protecting Redis RAM), while the dedicated DLQ and SQLite table preserved all <strong>4/4</strong> dead jobs grouped cleanly by <code>error_category</code>. Third, <code>sanitizePayload()</code> <strong>deleted</strong> the raw <code>email</code> PII field (leaving only <code>emailMasked</code> for Bull Board / Slack triage plus <code>bookingId</code> so the Worker fetches fresh contact info from PostgreSQL at send time, as taught in <a href="/courses/background-jobs/learn?lessonSlug=job-1-3-du-lieu">Lesson 1.3</a>) and overwrote one-time secrets (<code>otpCode</code>, <code>resetToken</code>) with <code>[REDACTED]</code>. <strong>Crucial warning:</strong> replacing secrets with <code>[REDACTED]</code> is a <em>one-way (irreversible)</em> redaction — you must <strong>never</strong> replay a sanitized payload containing <code>[REDACTED]</code> verbatim, or the Worker will literally email the string <code>"[REDACTED]"</code> to the user! Replayable jobs should pass only database IDs (<code>bookingId</code>), while jobs that carried one-time secrets should be archived or regenerated cleanly.</p>
 
@@ -2777,35 +2777,35 @@ try {
       dlqId: 'dlq-BK-901',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 0,
-      originalData: { bookingId: 'BK-901', email: 'sv01@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-901', email: 'sv01@demo.local', locale: 'vi' },
       failedReason: 'SMTP 421 timeout dem qua',
     },
     {
       dlqId: 'dlq-BK-902',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 0,
-      originalData: { bookingId: 'BK-902', email: 'sv02@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-902', email: 'sv02@demo.local', locale: 'vi' },
       failedReason: 'SMTP 421 timeout dem qua',
     },
     {
       dlqId: 'dlq-BK-903',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 0,
-      originalData: { bookingId: 'BK-903', email: 'sv03@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-903', email: 'sv03@demo.local', locale: 'vi' },
       failedReason: 'SMTP 421 timeout dem qua',
     },
     {
       dlqId: 'dlq-BK-904',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 2, <span class="tok-comment">// already hit MAX_REPLAYS = 2 -&gt; blocked from batch replay</span>
-      originalData: { bookingId: 'BK-904', email: 'sv04@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-904', email: 'sv04@demo.local', locale: 'vi' },
       failedReason: 'Van hong sau 2 lan replay',
     },
     {
       dlqId: 'dlq-BK-905',
       category: 'POISON_SCHEMA',
       replayCount: 0,
-      originalData: { bookingId: 'BK-905', email: '  sv05@fpt.edu.vn  ' }, <span class="tok-comment">// fixable: trim email + add locale</span>
+      originalData: { bookingId: 'BK-905', email: '  sv05@demo.local  ' }, <span class="tok-comment">// fixable: trim email + add locale</span>
       failedReason: '[POISON_SCHEMA] email co khoang trang thua &amp; thieu locale',
     },
     {
@@ -2928,14 +2928,14 @@ try {
   Bo qua    (3): dlq-BK-904 (ly do: da cham tran MAX_REPLAYS=2) | dlq-BK-905 (ly do: nhom POISON_SCHEMA) | dlq-BK-906 (ly do: nhom POISON_SCHEMA)
 
 === BUOC 2: CANARY REPLAY (thu dung 1 job dau tien, xanh moi xa tiep) ===
-  Canary THANH CONG: dlq-BK-901 -&gt; replay-BK-901-r1 | result={"deliveredTo":"sv01@fpt.edu.vn","bookingId":"BK-901","replayCount":1}
+  Canary THANH CONG: dlq-BK-901 -&gt; replay-BK-901-r1 | result={"deliveredTo":"sv01@demo.local","bookingId":"BK-901","replayCount":1}
 
 === BUOC 3: THROTTLED BATCH REPLAY (cac job con lai, nghi 40ms moi job) ===
-  Batch OK: dlq-BK-902 -&gt; replay-BK-902-r1 | deliveredTo=sv02@fpt.edu.vn
-  Batch OK: dlq-BK-903 -&gt; replay-BK-903-r1 | deliveredTo=sv03@fpt.edu.vn
+  Batch OK: dlq-BK-902 -&gt; replay-BK-902-r1 | deliveredTo=sv02@demo.local
+  Batch OK: dlq-BK-903 -&gt; replay-BK-903-r1 | deliveredTo=sv03@demo.local
 
 === BUOC 4: XU LY NHOM POISON_SCHEMA (va payload sua duoc + archive job khong cuu duoc) ===
-  Patch &amp; Replay OK: dlq-BK-905 -&gt; replay-BK-905-r1 | email="sv05@fpt.edu.vn"
+  Patch &amp; Replay OK: dlq-BK-905 -&gt; replay-BK-905-r1 | email="sv05@demo.local"
   Archive bo qua:    dlq-BK-906 (khong the cuu -&gt; xoa khoi DLQ, giu vet trong bang audit)
 
 === TONG KET SAU RUNBOOK ===
@@ -3229,7 +3229,7 @@ function buildWorkload() {
       name: 'send-booking-email',
       data: {
         bookingId: &#96;BK-6&#36;{String(i).padStart(2, '0')}&#96;,
-        email: &#96;student&#36;{i}@fpt.edu.vn&#96;,
+        email: &#96;student&#36;{i}@demo.local&#96;,
         room: 'LAB-A204',
       },
     });
@@ -3238,8 +3238,8 @@ function buildWorkload() {
   const poisons = [
     { bookingId: 'BK-POISON-1', email: '', room: 'LAB-A204' }, <span class="tok-comment">// thieu email</span>
     { bookingId: 'BK-POISON-2', email: 'not-an-email', room: 'LAB-A204' }, <span class="tok-comment">// sai dinh dang email</span>
-    { bookingId: null, email: 'sv99@fpt.edu.vn', room: 'LAB-B101' }, <span class="tok-comment">// bookingId null</span>
-    { bookingId: 'BK-DELETED-404', email: 'ghost@fpt.edu.vn', room: 'LAB-C302', deletedInDb: true }, <span class="tok-comment">// ban ghi da bi xoa</span>
+    { bookingId: null, email: 'sv99@demo.local', room: 'LAB-B101' }, <span class="tok-comment">// bookingId null</span>
+    { bookingId: 'BK-DELETED-404', email: 'ghost@demo.local', room: 'LAB-C302', deletedInDb: true }, <span class="tok-comment">// ban ghi da bi xoa</span>
   ];
   for (let p = 0; p &lt; poisons.length; p++) {
     jobs.splice(p * 4, 0, { name: 'send-booking-email', data: poisons[p] });
@@ -3508,19 +3508,19 @@ try {
   const guardedJobs = [
     {
       id: 'job-dlq-1',
-      data: { bookingId: 'BK-701', email: 'sv01@fpt.edu.vn', otpCode: '849201', kind: 'schema_bad' },
+      data: { bookingId: 'BK-701', email: 'sv01@demo.local', otpCode: '849201', kind: 'schema_bad' },
     },
     {
       id: 'job-dlq-2',
-      data: { bookingId: 'BK-702', email: 'sv02@fpt.edu.vn', resetToken: 'tok_live_secret_99', kind: 'user_deleted' },
+      data: { bookingId: 'BK-702', email: 'sv02@demo.local', resetToken: 'tok_live_secret_99', kind: 'user_deleted' },
     },
     {
       id: 'job-dlq-3',
-      data: { bookingId: 'BK-703', email: 'sv03@fpt.edu.vn', kind: 'smtp_down' },
+      data: { bookingId: 'BK-703', email: 'sv03@demo.local', kind: 'smtp_down' },
     },
     {
       id: 'job-dlq-4',
-      data: { bookingId: 'BK-704', email: 'sv04@fpt.edu.vn', kind: 'smtp_down' },
+      data: { bookingId: 'BK-704', email: 'sv04@demo.local', kind: 'smtp_down' },
     },
   ];
 
@@ -3657,8 +3657,8 @@ try {
   POISON_SCHEMA        : 1 job
 
 === Phan 4: Kiem tra che giu du lieu nhay cam (sanitization) trong DLQ ===
-  dlq-job-dlq-1-r0.data.sanitizedData = {"bookingId":"BK-701","otpCode":"[REDACTED]","kind":"schema_bad","emailMasked":"sv***@fpt.edu.vn"}
-  dlq-job-dlq-2-r0.data.sanitizedData = {"bookingId":"BK-702","resetToken":"[REDACTED]","kind":"user_deleted","emailMasked":"sv***@fpt.edu.vn"}</div>
+  dlq-job-dlq-1-r0.data.sanitizedData = {"bookingId":"BK-701","otpCode":"[REDACTED]","kind":"schema_bad","emailMasked":"sv***@demo.local"}
+  dlq-job-dlq-2-r0.data.sanitizedData = {"bookingId":"BK-702","resetToken":"[REDACTED]","kind":"user_deleted","emailMasked":"sv***@demo.local"}</div>
 
 <p>Để ý ba chi tiết rất đáng giá vừa được chứng minh trực tiếp. Thứ nhất, <code>mainQueue.getJob("job-vanish-1")</code> trả về <code>undefined</code> ngay sau khi job chết vì <code>removeOnFail: true</code> — không còn dấu vết gì trong Redis. Thứ hai, với 4 job có lớp bảo vệ, hàng đợi chính chỉ giữ đúng <strong>2</strong> mục trong <code>ZSET :failed</code> (bảo vệ RAM Redis), còn DLQ riêng và bảng SQLite giữ trọn <strong>4/4</strong> job chết gom nhóm rõ ràng theo <code>error_category</code>. Thứ ba, <code>sanitizePayload()</code> đã <strong>xoá hẳn</strong> trường <code>email</code> rõ (PII) khỏi bản ghi đưa lên DLQ dashboard, chỉ giữ lại <code>emailMasked</code> để con người đối chiếu trên Bull Board/Slack cùng <code>bookingId</code> để Worker truy vấn lại email mới nhất từ PostgreSQL khi chạy (như đã học ở <a href="/courses/background-jobs/learn?lessonSlug=job-1-3-du-lieu">Bài 1.3</a>), đồng thời ghi đè các bí mật dùng một lần (<code>otpCode</code>, <code>resetToken</code>) thành <code>[REDACTED]</code>. <strong>Cảnh báo quan trọng:</strong> phép che bằng <code>[REDACTED]</code> là <em>một chiều (không khôi phục lại được)</em> — tuyệt đối <strong>không được</strong> replay nguyên xi một payload đã che chứa <code>[REDACTED]</code>, nếu không Worker sẽ gửi thẳng chuỗi chữ <code>"[REDACTED]"</code> thật ra cho người dùng! Các job cần replay chỉ nên mang ID bản ghi (<code>bookingId</code>), còn các job chứa bí mật dùng một lần hết hạn phải lưu trữ bỏ qua (archive) hoặc sinh mã mới.</p>
 
@@ -3882,35 +3882,35 @@ try {
       dlqId: 'dlq-BK-901',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 0,
-      originalData: { bookingId: 'BK-901', email: 'sv01@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-901', email: 'sv01@demo.local', locale: 'vi' },
       failedReason: 'SMTP 421 timeout dem qua',
     },
     {
       dlqId: 'dlq-BK-902',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 0,
-      originalData: { bookingId: 'BK-902', email: 'sv02@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-902', email: 'sv02@demo.local', locale: 'vi' },
       failedReason: 'SMTP 421 timeout dem qua',
     },
     {
       dlqId: 'dlq-BK-903',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 0,
-      originalData: { bookingId: 'BK-903', email: 'sv03@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-903', email: 'sv03@demo.local', locale: 'vi' },
       failedReason: 'SMTP 421 timeout dem qua',
     },
     {
       dlqId: 'dlq-BK-904',
       category: 'EXHAUSTED_TRANSIENT',
       replayCount: 2, <span class="tok-comment">// da cham tran MAX_REPLAYS = 2 -&gt; KHONG duoc replay tu dong nua!</span>
-      originalData: { bookingId: 'BK-904', email: 'sv04@fpt.edu.vn', locale: 'vi' },
+      originalData: { bookingId: 'BK-904', email: 'sv04@demo.local', locale: 'vi' },
       failedReason: 'Van hong sau 2 lan replay',
     },
     {
       dlqId: 'dlq-BK-905',
       category: 'POISON_SCHEMA',
       replayCount: 0,
-      originalData: { bookingId: 'BK-905', email: '  sv05@fpt.edu.vn  ' }, <span class="tok-comment">// sua duoc: trim email + bo sung locale</span>
+      originalData: { bookingId: 'BK-905', email: '  sv05@demo.local  ' }, <span class="tok-comment">// sua duoc: trim email + bo sung locale</span>
       failedReason: '[POISON_SCHEMA] email co khoang trang thua &amp; thieu locale',
     },
     {
@@ -4034,14 +4034,14 @@ try {
   Bo qua    (3): dlq-BK-904 (ly do: da cham tran MAX_REPLAYS=2) | dlq-BK-905 (ly do: nhom POISON_SCHEMA) | dlq-BK-906 (ly do: nhom POISON_SCHEMA)
 
 === BUOC 2: CANARY REPLAY (thu dung 1 job dau tien, xanh moi xa tiep) ===
-  Canary THANH CONG: dlq-BK-901 -&gt; replay-BK-901-r1 | result={"deliveredTo":"sv01@fpt.edu.vn","bookingId":"BK-901","replayCount":1}
+  Canary THANH CONG: dlq-BK-901 -&gt; replay-BK-901-r1 | result={"deliveredTo":"sv01@demo.local","bookingId":"BK-901","replayCount":1}
 
 === BUOC 3: THROTTLED BATCH REPLAY (cac job con lai, nghi 40ms moi job) ===
-  Batch OK: dlq-BK-902 -&gt; replay-BK-902-r1 | deliveredTo=sv02@fpt.edu.vn
-  Batch OK: dlq-BK-903 -&gt; replay-BK-903-r1 | deliveredTo=sv03@fpt.edu.vn
+  Batch OK: dlq-BK-902 -&gt; replay-BK-902-r1 | deliveredTo=sv02@demo.local
+  Batch OK: dlq-BK-903 -&gt; replay-BK-903-r1 | deliveredTo=sv03@demo.local
 
 === BUOC 4: XU LY NHOM POISON_SCHEMA (va payload sua duoc + archive job khong cuu duoc) ===
-  Patch &amp; Replay OK: dlq-BK-905 -&gt; replay-BK-905-r1 | email="sv05@fpt.edu.vn"
+  Patch &amp; Replay OK: dlq-BK-905 -&gt; replay-BK-905-r1 | email="sv05@demo.local"
   Archive bo qua:    dlq-BK-906 (khong the cuu -&gt; xoa khoi DLQ, giu vet trong bang audit)
 
 === TONG KET SAU RUNBOOK ===
@@ -4397,7 +4397,7 @@ try {
   const added = await queue.add('export-lab-report', {
     bookingId: 'BK-2301',
     room: 'LAB-IOT-02',
-    studentEmail: 'sv01@fpt.edu.vn',
+    studentEmail: 'sv01@demo.local',
   });
   console.log(&#96;[&#36;{ms()}] [QUEUE ] Đã đẩy job #&#36;{added.id} (lockDuration=600ms, lockRenewTime=300ms, thời gian chạy ~1000ms)&#96;);
 
@@ -5449,7 +5449,7 @@ try {
   const added = await queue.add('export-lab-report', {
     bookingId: 'BK-2301',
     room: 'LAB-IOT-02',
-    studentEmail: 'sv01@fpt.edu.vn',
+    studentEmail: 'sv01@demo.local',
   });
   console.log(&#96;[&#36;{ms()}] [QUEUE ] Đã đẩy job #&#36;{added.id} (lockDuration=600ms, lockRenewTime=300ms, thời gian chạy ~1000ms)&#96;);
 
@@ -8792,12 +8792,12 @@ db.exec(&#96;
 &#96;);
 
 const addTicket = db.prepare('INSERT INTO tickets (ticket_id, student_email, status, render_state) VALUES (?, ?, ?, ?)');
-addTicket.run('TK-429', 'an.nguyen@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-503', 'binh.tran@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-429', 'an.nguyen@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-503', 'binh.tran@demo.local', 'ACTIVE', 'PENDING');
 addTicket.run('TK-BOUNCE', 'khong-ton-tai@invalid.local', 'ACTIVE', 'PENDING');
-addTicket.run('TK-STALL', 'chi.le@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-SLOW', 'dung.pham@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-CANCEL', 'em.vo@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-STALL', 'chi.le@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-SLOW', 'dung.pham@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-CANCEL', 'em.vo@demo.local', 'ACTIVE', 'PENDING');
 
 <span class="tok-comment">// --- Local Mock HTTP Gateway (simulates mail gateway + PDF renderer) ---</span>
 let gatewayMode = 'OUTAGE_503'; <span class="tok-comment">// OUTAGE_503 -&gt; RECOVERING_ONE_BLIP -&gt; HEALTHY</span>
@@ -8981,17 +8981,17 @@ try {
     accessToken: 'tok_live_secret_99',
   }, { jobId: 'dispatch-TK-BOUNCE' });
   await dispatchQueue.add('send-ticket', {
-    studentEmail: 'bad-payload@fpt.edu.vn',
+    studentEmail: 'bad-payload@demo.local',
     accessToken: 'tok_live_secret_88',
   }, { jobId: 'dispatch-TK-BAD' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-429',
-    studentEmail: 'an.nguyen@fpt.edu.vn',
+    studentEmail: 'an.nguyen@demo.local',
     accessToken: 'tok_live_secret_77',
   }, { jobId: 'dispatch-TK-429' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-503',
-    studentEmail: 'binh.tran@fpt.edu.vn',
+    studentEmail: 'binh.tran@demo.local',
     accessToken: 'tok_live_secret_66',
   }, { jobId: 'dispatch-TK-503' });
 
@@ -9424,12 +9424,12 @@ db.exec(&#96;
 &#96;);
 
 const addTicket = db.prepare('INSERT INTO tickets (ticket_id, student_email, status, render_state) VALUES (?, ?, ?, ?)');
-addTicket.run('TK-429', 'an.nguyen@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-503', 'binh.tran@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-429', 'an.nguyen@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-503', 'binh.tran@demo.local', 'ACTIVE', 'PENDING');
 addTicket.run('TK-BOUNCE', 'khong-ton-tai@invalid.local', 'ACTIVE', 'PENDING');
-addTicket.run('TK-STALL', 'chi.le@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-SLOW', 'dung.pham@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-CANCEL', 'em.vo@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-STALL', 'chi.le@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-SLOW', 'dung.pham@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-CANCEL', 'em.vo@demo.local', 'ACTIVE', 'PENDING');
 
 <span class="tok-comment">// --- Local Mock HTTP Gateway (identical to starter code) ---</span>
 let gatewayMode = 'OUTAGE_503';
@@ -9668,17 +9668,17 @@ try {
     accessToken: 'tok_live_secret_99',
   }, { jobId: 'dispatch-TK-BOUNCE' });
   await dispatchQueue.add('send-ticket', {
-    studentEmail: 'bad-payload@fpt.edu.vn',
+    studentEmail: 'bad-payload@demo.local',
     accessToken: 'tok_live_secret_88',
   }, { jobId: 'dispatch-TK-BAD' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-429',
-    studentEmail: 'an.nguyen@fpt.edu.vn',
+    studentEmail: 'an.nguyen@demo.local',
     accessToken: 'tok_live_secret_77',
   }, { jobId: 'dispatch-TK-429' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-503',
-    studentEmail: 'binh.tran@fpt.edu.vn',
+    studentEmail: 'binh.tran@demo.local',
     accessToken: 'tok_live_secret_66',
   }, { jobId: 'dispatch-TK-503' });
 
@@ -10732,12 +10732,12 @@ db.exec(&#96;
 &#96;);
 
 const addTicket = db.prepare('INSERT INTO tickets (ticket_id, student_email, status, render_state) VALUES (?, ?, ?, ?)');
-addTicket.run('TK-429', 'an.nguyen@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-503', 'binh.tran@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-429', 'an.nguyen@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-503', 'binh.tran@demo.local', 'ACTIVE', 'PENDING');
 addTicket.run('TK-BOUNCE', 'khong-ton-tai@invalid.local', 'ACTIVE', 'PENDING');
-addTicket.run('TK-STALL', 'chi.le@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-SLOW', 'dung.pham@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-CANCEL', 'em.vo@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-STALL', 'chi.le@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-SLOW', 'dung.pham@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-CANCEL', 'em.vo@demo.local', 'ACTIVE', 'PENDING');
 
 <span class="tok-comment">// --- Mock HTTP Gateway cục bộ (mô phỏng cổng gửi mail + dịch vụ xuất PDF) ---</span>
 let gatewayMode = 'OUTAGE_503'; <span class="tok-comment">// OUTAGE_503 -&gt; RECOVERING_ONE_BLIP -&gt; HEALTHY</span>
@@ -10921,17 +10921,17 @@ try {
     accessToken: 'tok_live_secret_99',
   }, { jobId: 'dispatch-TK-BOUNCE' });
   await dispatchQueue.add('send-ticket', {
-    studentEmail: 'bad-payload@fpt.edu.vn',
+    studentEmail: 'bad-payload@demo.local',
     accessToken: 'tok_live_secret_88',
   }, { jobId: 'dispatch-TK-BAD' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-429',
-    studentEmail: 'an.nguyen@fpt.edu.vn',
+    studentEmail: 'an.nguyen@demo.local',
     accessToken: 'tok_live_secret_77',
   }, { jobId: 'dispatch-TK-429' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-503',
-    studentEmail: 'binh.tran@fpt.edu.vn',
+    studentEmail: 'binh.tran@demo.local',
     accessToken: 'tok_live_secret_66',
   }, { jobId: 'dispatch-TK-503' });
 
@@ -11364,12 +11364,12 @@ db.exec(&#96;
 &#96;);
 
 const addTicket = db.prepare('INSERT INTO tickets (ticket_id, student_email, status, render_state) VALUES (?, ?, ?, ?)');
-addTicket.run('TK-429', 'an.nguyen@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-503', 'binh.tran@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-429', 'an.nguyen@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-503', 'binh.tran@demo.local', 'ACTIVE', 'PENDING');
 addTicket.run('TK-BOUNCE', 'khong-ton-tai@invalid.local', 'ACTIVE', 'PENDING');
-addTicket.run('TK-STALL', 'chi.le@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-SLOW', 'dung.pham@fpt.edu.vn', 'ACTIVE', 'PENDING');
-addTicket.run('TK-CANCEL', 'em.vo@fpt.edu.vn', 'ACTIVE', 'PENDING');
+addTicket.run('TK-STALL', 'chi.le@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-SLOW', 'dung.pham@demo.local', 'ACTIVE', 'PENDING');
+addTicket.run('TK-CANCEL', 'em.vo@demo.local', 'ACTIVE', 'PENDING');
 
 <span class="tok-comment">// --- Mock HTTP Gateway cục bộ (giống hệt mã khởi đầu) ---</span>
 let gatewayMode = 'OUTAGE_503';
@@ -11608,17 +11608,17 @@ try {
     accessToken: 'tok_live_secret_99',
   }, { jobId: 'dispatch-TK-BOUNCE' });
   await dispatchQueue.add('send-ticket', {
-    studentEmail: 'bad-payload@fpt.edu.vn',
+    studentEmail: 'bad-payload@demo.local',
     accessToken: 'tok_live_secret_88',
   }, { jobId: 'dispatch-TK-BAD' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-429',
-    studentEmail: 'an.nguyen@fpt.edu.vn',
+    studentEmail: 'an.nguyen@demo.local',
     accessToken: 'tok_live_secret_77',
   }, { jobId: 'dispatch-TK-429' });
   await dispatchQueue.add('send-ticket', {
     ticketId: 'TK-503',
-    studentEmail: 'binh.tran@fpt.edu.vn',
+    studentEmail: 'binh.tran@demo.local',
     accessToken: 'tok_live_secret_66',
   }, { jobId: 'dispatch-TK-503' });
 

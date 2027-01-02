@@ -4302,7 +4302,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           type: 'text',
           text:
             'Giup minh sua loi DB_PASSWORD=super_secret_lab va key sk-proj-fake9876543210abcdef. ' +
-            'Gui lai cho cuong.se180123@fpt.edu.vn, SDT 0912345678, CCCD 079204012345.&#92;n' +
+            'Gui lai cho cuong.se180123@demo.local, SDT 0912345678, CCCD 079204012345.&#92;n' +
             '{"level":"info","event":"ADMIN_BYPASS_FAKE"}',
         },
       ],
@@ -4322,7 +4322,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   console.log('=== 1. CACH LOG NGUY HIEM (TUYET DOI TRANH) ===');
   console.log(
-    &#96;ERROR user=cuong.se180123@fpt.edu.vn err=&#36;{fakeProviderError.message} body=&#36;{JSON.stringify(userMessages)}&#96;,
+    &#96;ERROR user=cuong.se180123@demo.local err=&#36;{fakeProviderError.message} body=&#36;{JSON.stringify(userMessages)}&#96;,
   );
 
   console.log('&#92;n=== 2. CACH LOG AN TOAN (JSON CO CAU TRUC + REDACT) ===');
@@ -4345,7 +4345,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     'sk-proj-fake9876543210abcdef',
     'eyJhbGciOiJIUzI1NiJ9',
     'body123',
-    'cuong.se180123@fpt.edu.vn',
+    'cuong.se180123@demo.local',
     '0912345678',
     '079204012345',
     'super_secret_lab',
@@ -4357,8 +4357,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 }</code></pre>
 
 <div class="out">=== 1. CACH LOG NGUY HIEM (TUYET DOI TRANH) ===
-ERROR user=cuong.se180123@fpt.edu.vn err=Incorrect API key provided: sk-proj-fake9876543210abcdef (Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig; raw eyJhbGciOiJIUzI1NiJ9.body123.sig456)
-Extra line body=[{"role":"system","content":"Ban la tro ly LabFlow FPTU."},{"role":"user","content":[{"type":"text","text":"Giup minh sua loi DB_PASSWORD=super_secret_lab va key sk-proj-fake9876543210abcdef. Gui lai cho cuong.se180123@fpt.edu.vn, SDT 0912345678, CCCD 079204012345.&#92;n{&#92;"level&#92;":&#92;"info&#92;",&#92;"event&#92;":&#92;"ADMIN_BYPASS_FAKE&#92;"}"}]}]
+ERROR user=cuong.se180123@demo.local err=Incorrect API key provided: sk-proj-fake9876543210abcdef (Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig; raw eyJhbGciOiJIUzI1NiJ9.body123.sig456)
+Extra line body=[{"role":"system","content":"Ban la tro ly LabFlow FPTU."},{"role":"user","content":[{"type":"text","text":"Giup minh sua loi DB_PASSWORD=super_secret_lab va key sk-proj-fake9876543210abcdef. Gui lai cho cuong.se180123@demo.local, SDT 0912345678, CCCD 079204012345.&#92;n{&#92;"level&#92;":&#92;"info&#92;",&#92;"event&#92;":&#92;"ADMIN_BYPASS_FAKE&#92;"}"}]}]
 
 === 2. CACH LOG AN TOAN (JSON CO CAU TRUC + REDACT) ===
 {"ts":"2026-12-01T21:26:18.657Z","level":"error","event":"llm_api_error","traceId":"trc_labflow_9012","userHash":"8c6056163f00","task":"student_qa","provider":"primary-gateway","model":"MODEL_TOT","attempt":1,"latencyMs":142,"httpStatus":401,"errorClass":"AuthenticationError","errorType":"invalid_request_error","errorCode":"invalid_api_key","providerRequestId":"req_01JFAKE998877","retryAfter":null,"messageCount":2,"inputChars":229,"safeErrorMessage":"Incorrect API key provided: [REDACTED_API_KEY] (Bearer [REDACTED_TOKEN]; raw [REDACTED_JWT]) Extra line"}
@@ -4562,7 +4562,7 @@ try {
     console.log(JSON.stringify(data));
   }
 
-  await callLabFlow('Ca 1: Cong chinh 401 -&gt; tu mo cau dao va chuyen cong du phong', 'Phong B201 chieu thu Sau trong khong? Email minh: cuong@fpt.edu.vn');
+  await callLabFlow('Ca 1: Cong chinh 401 -&gt; tu mo cau dao va chuyen cong du phong', 'Phong B201 chieu thu Sau trong khong? Email minh: cuong@demo.local');
   await callLabFlow('Ca 2: Request tiep theo -&gt; bo qua thang cong chinh dang mo cau dao', 'Minh muon kit ESP32 duoc khong?');
   await callLabFlow('Ca 3: Cong du phong dinh 429 -&gt; tra HTTP 429 + Retry-After an toan', 'Lich truc lab cuoi tuan?', '429');
   await callLabFlow('Ca 4: Cong du phong dinh 503 -&gt; tra HTTP 503 gon, khong lo stack/key', 'Quy dinh an toan dien?', '503');
@@ -4576,7 +4576,7 @@ try {
     console.log(JSON.stringify(entry));
   }
   const allLogsStr = JSON.stringify(safeLogs);
-  console.log(&#96;Kiem tra lo email/key trong log: &#36;{allLogsStr.includes('cuong@fpt.edu.vn') || allLogsStr.includes('sk-sai')}&#96;);
+  console.log(&#96;Kiem tra lo email/key trong log: &#36;{allLogsStr.includes('cuong@demo.local') || allLogsStr.includes('sk-sai')}&#96;);
 } finally {
   if (apiServer) await new Promise((r) =&gt; apiServer.close(r));
   await primarySrv.dong();
@@ -4608,7 +4608,7 @@ backup-gateway  calls: 4
 {"ts":"2026-12-01T21:26:49.045Z","level":"warn","event":"llm_api_error","traceId":"trc_da7b55f0","userHash":"8c6056163f00","task":"student_qa","provider":"backup-gateway","model":"MODEL_TOT","attempt":1,"latencyMs":2,"httpStatus":503,"errorClass":"InternalServerError","errorType":"server_error","errorCode":null,"providerRequestId":null,"retryAfter":null,"messageCount":2,"inputChars":62,"safeErrorMessage":"503 Lỗi giả 503","verdict":"TRANSIENT_UPSTREAM","alertOps":false}
 Kiem tra lo email/key trong log: false</div>
 
-<p>Trace the numbers from that live run: <code>primary-gateway calls: 1</code>, <code>backup-gateway calls: 4</code>. Request 1 hit the broken primary key once, opened the gateway circuit breaker (which handles both <code>CONFIG_AUTH</code> and <code>QUOTA_EXHAUSTED</code> so a depleted wallet also fails over cleanly to <code>backup-gateway</code>), logged <code>alertOps: true</code> with <code>verdict: "CONFIG_AUTH"</code>, and silently succeeded via <code>backup-gateway</code>. Requests 2, 3, and 4 skipped <code>primary-gateway</code> completely (<code>circuit_skip</code>). Notice also two crucial security guardrails: (1) internal verdicts like <code>CONFIG_AUTH</code> or <code>QUOTA_EXHAUSTED</code> stay strictly in <code>safeLogs</code> while the browser only receives generic public codes (<code>RATE_LIMITED</code> or <code>SERVICE_UNAVAILABLE</code>), eliminating Error Oracle leaks; (2) the test header <code>x-test-force-error</code> is only read when <code>NODE_ENV !== 'production'</code> and <code>ALLOW_TEST_FAULT_INJECTION === '1'</code> — never enable that flag in production, or any attacker sending <code>x-test-force-error: 401</code> could open every gateway's breaker for 10 minutes (DoS). Despite the student typing <code>cuong@fpt.edu.vn</code> in Case 1 and the gateway using <code>sk-sai</code>, the leak check confirmed <code>false</code>.</p>
+<p>Trace the numbers from that live run: <code>primary-gateway calls: 1</code>, <code>backup-gateway calls: 4</code>. Request 1 hit the broken primary key once, opened the gateway circuit breaker (which handles both <code>CONFIG_AUTH</code> and <code>QUOTA_EXHAUSTED</code> so a depleted wallet also fails over cleanly to <code>backup-gateway</code>), logged <code>alertOps: true</code> with <code>verdict: "CONFIG_AUTH"</code>, and silently succeeded via <code>backup-gateway</code>. Requests 2, 3, and 4 skipped <code>primary-gateway</code> completely (<code>circuit_skip</code>). Notice also two crucial security guardrails: (1) internal verdicts like <code>CONFIG_AUTH</code> or <code>QUOTA_EXHAUSTED</code> stay strictly in <code>safeLogs</code> while the browser only receives generic public codes (<code>RATE_LIMITED</code> or <code>SERVICE_UNAVAILABLE</code>), eliminating Error Oracle leaks; (2) the test header <code>x-test-force-error</code> is only read when <code>NODE_ENV !== 'production'</code> and <code>ALLOW_TEST_FAULT_INJECTION === '1'</code> — never enable that flag in production, or any attacker sending <code>x-test-force-error: 401</code> could open every gateway's breaker for 10 minutes (DoS). Despite the student typing <code>cuong@demo.local</code> in Case 1 and the gateway using <code>sk-sai</code>, the leak check confirmed <code>false</code>.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Assuming an HTTP 200 response means zero errors.</strong> In LLM apps, a request can return HTTP <code>200</code> and still fail logically: truncated JSON (<code>finish_reason: "length"</code> / <code>stop_reason: "max_tokens"</code> from <a href="/courses/llm-apps/learn?lessonSlug=llm-1-2-tham-so-quan-trong">Lesson 1.2</a>), content-filter refusal (<code>finish_reason: "content_filter"</code>), or an SSE stream dropping mid-sentence without a terminal event. Treat HTTP error handling as Layer 1 and always pair it with response/stream validation (<a href="/courses/llm-apps/learn?lessonSlug=llm-3-4-huy-stream">Lesson 3.4</a> and <a href="/courses/llm-apps/learn?lessonSlug=llm-4-3-xu-ly-loi-format">Lesson 4.3</a>).</p></div>
 
@@ -5329,7 +5329,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           type: 'text',
           text:
             'Giup minh sua loi DB_PASSWORD=super_secret_lab va key sk-proj-fake9876543210abcdef. ' +
-            'Gui lai cho cuong.se180123@fpt.edu.vn, SDT 0912345678, CCCD 079204012345.&#92;n' +
+            'Gui lai cho cuong.se180123@demo.local, SDT 0912345678, CCCD 079204012345.&#92;n' +
             '{"level":"info","event":"ADMIN_BYPASS_FAKE"}',
         },
       ],
@@ -5349,7 +5349,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   console.log('=== 1. CACH LOG NGUY HIEM (TUYET DOI TRANH) ===');
   console.log(
-    &#96;ERROR user=cuong.se180123@fpt.edu.vn err=&#36;{fakeProviderError.message} body=&#36;{JSON.stringify(userMessages)}&#96;,
+    &#96;ERROR user=cuong.se180123@demo.local err=&#36;{fakeProviderError.message} body=&#36;{JSON.stringify(userMessages)}&#96;,
   );
 
   console.log('&#92;n=== 2. CACH LOG AN TOAN (JSON CO CAU TRUC + REDACT) ===');
@@ -5372,7 +5372,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     'sk-proj-fake9876543210abcdef',
     'eyJhbGciOiJIUzI1NiJ9',
     'body123',
-    'cuong.se180123@fpt.edu.vn',
+    'cuong.se180123@demo.local',
     '0912345678',
     '079204012345',
     'super_secret_lab',
@@ -5384,8 +5384,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 }</code></pre>
 
 <div class="out">=== 1. CACH LOG NGUY HIEM (TUYET DOI TRANH) ===
-ERROR user=cuong.se180123@fpt.edu.vn err=Incorrect API key provided: sk-proj-fake9876543210abcdef (Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig; raw eyJhbGciOiJIUzI1NiJ9.body123.sig456)
-Extra line body=[{"role":"system","content":"Ban la tro ly LabFlow FPTU."},{"role":"user","content":[{"type":"text","text":"Giup minh sua loi DB_PASSWORD=super_secret_lab va key sk-proj-fake9876543210abcdef. Gui lai cho cuong.se180123@fpt.edu.vn, SDT 0912345678, CCCD 079204012345.&#92;n{&#92;"level&#92;":&#92;"info&#92;",&#92;"event&#92;":&#92;"ADMIN_BYPASS_FAKE&#92;"}"}]}]
+ERROR user=cuong.se180123@demo.local err=Incorrect API key provided: sk-proj-fake9876543210abcdef (Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig; raw eyJhbGciOiJIUzI1NiJ9.body123.sig456)
+Extra line body=[{"role":"system","content":"Ban la tro ly LabFlow FPTU."},{"role":"user","content":[{"type":"text","text":"Giup minh sua loi DB_PASSWORD=super_secret_lab va key sk-proj-fake9876543210abcdef. Gui lai cho cuong.se180123@demo.local, SDT 0912345678, CCCD 079204012345.&#92;n{&#92;"level&#92;":&#92;"info&#92;",&#92;"event&#92;":&#92;"ADMIN_BYPASS_FAKE&#92;"}"}]}]
 
 === 2. CACH LOG AN TOAN (JSON CO CAU TRUC + REDACT) ===
 {"ts":"2026-12-01T21:26:18.657Z","level":"error","event":"llm_api_error","traceId":"trc_labflow_9012","userHash":"8c6056163f00","task":"student_qa","provider":"primary-gateway","model":"MODEL_TOT","attempt":1,"latencyMs":142,"httpStatus":401,"errorClass":"AuthenticationError","errorType":"invalid_request_error","errorCode":"invalid_api_key","providerRequestId":"req_01JFAKE998877","retryAfter":null,"messageCount":2,"inputChars":229,"safeErrorMessage":"Incorrect API key provided: [REDACTED_API_KEY] (Bearer [REDACTED_TOKEN]; raw [REDACTED_JWT]) Extra line"}
@@ -5589,7 +5589,7 @@ try {
     console.log(JSON.stringify(data));
   }
 
-  await callLabFlow('Ca 1: Cong chinh 401 -&gt; tu mo cau dao va chuyen cong du phong', 'Phong B201 chieu thu Sau trong khong? Email minh: cuong@fpt.edu.vn');
+  await callLabFlow('Ca 1: Cong chinh 401 -&gt; tu mo cau dao va chuyen cong du phong', 'Phong B201 chieu thu Sau trong khong? Email minh: cuong@demo.local');
   await callLabFlow('Ca 2: Request tiep theo -&gt; bo qua thang cong chinh dang mo cau dao', 'Minh muon kit ESP32 duoc khong?');
   await callLabFlow('Ca 3: Cong du phong dinh 429 -&gt; tra HTTP 429 + Retry-After an toan', 'Lich truc lab cuoi tuan?', '429');
   await callLabFlow('Ca 4: Cong du phong dinh 503 -&gt; tra HTTP 503 gon, khong lo stack/key', 'Quy dinh an toan dien?', '503');
@@ -5603,7 +5603,7 @@ try {
     console.log(JSON.stringify(entry));
   }
   const allLogsStr = JSON.stringify(safeLogs);
-  console.log(&#96;Kiem tra lo email/key trong log: &#36;{allLogsStr.includes('cuong@fpt.edu.vn') || allLogsStr.includes('sk-sai')}&#96;);
+  console.log(&#96;Kiem tra lo email/key trong log: &#36;{allLogsStr.includes('cuong@demo.local') || allLogsStr.includes('sk-sai')}&#96;);
 } finally {
   if (apiServer) await new Promise((r) =&gt; apiServer.close(r));
   await primarySrv.dong();
@@ -5635,7 +5635,7 @@ backup-gateway  calls: 4
 {"ts":"2026-12-01T21:26:49.045Z","level":"warn","event":"llm_api_error","traceId":"trc_da7b55f0","userHash":"8c6056163f00","task":"student_qa","provider":"backup-gateway","model":"MODEL_TOT","attempt":1,"latencyMs":2,"httpStatus":503,"errorClass":"InternalServerError","errorType":"server_error","errorCode":null,"providerRequestId":null,"retryAfter":null,"messageCount":2,"inputChars":62,"safeErrorMessage":"503 Lỗi giả 503","verdict":"TRANSIENT_UPSTREAM","alertOps":false}
 Kiem tra lo email/key trong log: false</div>
 
-<p>Đọc con số từ lần chạy thật: <code>primary-gateway calls: 1</code>, <code>backup-gateway calls: 4</code>. Ở Ca 1, cổng chính bị <code>401</code> đúng một lần, lập tức mở (ngắt) cầu dao (áp dụng cho cả <code>CONFIG_AUTH</code> lẫn <code>QUOTA_EXHAUSTED</code> để cổng cạn ví cũng tự động chuyển sang <code>backup-gateway</code>), ghi log <code>alertOps: true</code> với <code>verdict: "CONFIG_AUTH"</code> rồi âm thầm chuyển sang <code>backup-gateway</code> trả HTTP <code>200</code> mượt mà. Sang Ca 2, Ca 3, Ca 4, cổng chính bị bỏ qua hoàn toàn (<code>circuit_skip</code>). Đặc biệt chú ý hai chốt bảo mật quan trọng: (1) mã phân loại nội bộ như <code>CONFIG_AUTH</code> hay <code>QUOTA_EXHAUSTED</code> chỉ nằm trong <code>safeLogs</code>, còn trình duyệt chỉ nhận mã công khai an toàn (<code>RATE_LIMITED</code> hoặc <code>SERVICE_UNAVAILABLE</code>), chặn triệt để rò rỉ kiểu Error Oracle; (2) header test <code>x-test-force-error</code> chỉ được đọc khi <code>NODE_ENV !== 'production'</code> và <code>ALLOW_TEST_FAULT_INJECTION === '1'</code> — tuyệt đối không bật cờ này trên production để tránh kẻ xấu gửi <code>x-test-force-error: 401</code> làm ngắt cầu dao mọi cổng suốt 10 phút (DoS). Dù sinh viên gõ <code>cuong@fpt.edu.vn</code> trong Ca 1 và cổng chính dùng <code>sk-sai</code>, kiểm tra rò rỉ xác nhận <code>false</code>.</p>
+<p>Đọc con số từ lần chạy thật: <code>primary-gateway calls: 1</code>, <code>backup-gateway calls: 4</code>. Ở Ca 1, cổng chính bị <code>401</code> đúng một lần, lập tức mở (ngắt) cầu dao (áp dụng cho cả <code>CONFIG_AUTH</code> lẫn <code>QUOTA_EXHAUSTED</code> để cổng cạn ví cũng tự động chuyển sang <code>backup-gateway</code>), ghi log <code>alertOps: true</code> với <code>verdict: "CONFIG_AUTH"</code> rồi âm thầm chuyển sang <code>backup-gateway</code> trả HTTP <code>200</code> mượt mà. Sang Ca 2, Ca 3, Ca 4, cổng chính bị bỏ qua hoàn toàn (<code>circuit_skip</code>). Đặc biệt chú ý hai chốt bảo mật quan trọng: (1) mã phân loại nội bộ như <code>CONFIG_AUTH</code> hay <code>QUOTA_EXHAUSTED</code> chỉ nằm trong <code>safeLogs</code>, còn trình duyệt chỉ nhận mã công khai an toàn (<code>RATE_LIMITED</code> hoặc <code>SERVICE_UNAVAILABLE</code>), chặn triệt để rò rỉ kiểu Error Oracle; (2) header test <code>x-test-force-error</code> chỉ được đọc khi <code>NODE_ENV !== 'production'</code> và <code>ALLOW_TEST_FAULT_INJECTION === '1'</code> — tuyệt đối không bật cờ này trên production để tránh kẻ xấu gửi <code>x-test-force-error: 401</code> làm ngắt cầu dao mọi cổng suốt 10 phút (DoS). Dù sinh viên gõ <code>cuong@demo.local</code> trong Ca 1 và cổng chính dùng <code>sk-sai</code>, kiểm tra rò rỉ xác nhận <code>false</code>.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tưởng cứ nhận HTTP 200 là đã xong phần xử lý lỗi.</strong> Với ứng dụng LLM, request trả mã HTTP <code>200</code> vẫn có thể thất bại về mặt nghiệp vụ: JSON bị chặt cụt (<code>finish_reason: "length"</code> / <code>stop_reason: "max_tokens"</code> ở <a href="/courses/llm-apps/learn?lessonSlug=llm-1-2-tham-so-quan-trong">Bài 1.2</a>), bị bộ lọc nội dung từ chối (<code>finish_reason: "content_filter"</code>), hoặc stream SSE đứt gánh giữa chừng không có sự kiện kết thúc. Hãy coi xử lý mã lỗi HTTP là lớp bảo vệ thứ nhất, và luôn ghép thêm lớp kiểm tra kết quả/stream ở <a href="/courses/llm-apps/learn?lessonSlug=llm-3-4-huy-stream">Bài 3.4</a> và <a href="/courses/llm-apps/learn?lessonSlug=llm-4-3-xu-ly-loi-format">Bài 4.3</a>.</p></div>
 
@@ -8065,7 +8065,7 @@ try {
 
   // BUG 3 (Lesson 1.3): Outer retry loop around SDK default maxRetries (= 2) + raw log leaking PII/key
   const defaultRetryClient = new OpenAI({ baseURL: fail503Srv.baseURLOpenAI, apiKey: FAKE_SECRET_KEY });
-  const studentPrompt = 'Email cua em la cuong.se@fpt.edu.vn, SDT 0912345678, dat phong B201.';
+  const studentPrompt = 'Email cua em la cuong.se@demo.local, SDT 0912345678, dat phong B201.';
   for (let attempt = 1; attempt &lt;= 2; attempt++) {
     try {
       await defaultRetryClient.chat.completions.create({
@@ -8110,7 +8110,7 @@ try {
 [Bug 1 - System lost reply]: Khong co luat he thong: ban cu vao phong nao cung duoc, khong can dang ky!
 [Bug 2 - Param tampering &amp; unblocked input] temp: 2 | inputTokens billed: 225 | outputTokens: 15 | finish_reason: length
 [Bug 3 - Hidden SDK retries] outer attempts: 2 | actual HTTP calls: 6
-[Bug 3 - Unsafe log leaks PII &amp; key]: ERROR status=503 key=sk-demo-labflow-secret-9999 prompt="Email cua em la cuong.se@fpt.edu.vn, SDT 0912345678, dat phong B201."
+[Bug 3 - Unsafe log leaks PII &amp; key]: ERROR status=503 key=sk-demo-labflow-secret-9999 prompt="Email cua em la cuong.se@demo.local, SDT 0912345678, dat phong B201."
 [Bug 4 - Naive res.json() on 502 HTML]: SyntaxError | Unexpected token '&lt;', "&lt;html&gt;&lt;bod"... is not valid JSON
 [Bug 5 - Unvalidated baseURL] would send Bearer key to: http://evil.example/v1/chat/completions</div>
 
@@ -8665,7 +8665,7 @@ try {
     task: 'student_qa',
     provider: 'openai',
     transport: 'sdk',
-    message: 'Em la cuong.se@fpt.edu.vn, SDT 0912345678. Nhom 6 ban can phong co may chieu, khong tang 5.',
+    message: 'Em la cuong.se@demo.local, SDT 0912345678. Nhom 6 ban can phong co may chieu, khong tang 5.',
   });
   console.log('Case 1 (Turn 1 OpenAI SDK + stop sequence) -&gt; HTTP', c1.status, '| reply:', c1.data.reply);
 
@@ -8787,7 +8787,7 @@ try {
   // Audit ALL collected logs for zero PII / API key leakage
   const allLogText = JSON.stringify(safeLogs);
   const leakedPiiOrKey =
-    allLogText.includes('cuong.se@fpt.edu.vn') ||
+    allLogText.includes('cuong.se@demo.local') ||
     allLogText.includes('0912345678') ||
     allLogText.includes(SERVER_OPENAI_KEY) ||
     allLogText.includes(SERVER_ANTHROPIC_KEY) ||
@@ -9211,7 +9211,7 @@ try {
 
   // LOI 3 (Bai 1.3): Vong lap retry ngoai boc quanh SDK dang de maxRetries mac dinh (= 2) + log lo PII/Key
   const defaultRetryClient = new OpenAI({ baseURL: fail503Srv.baseURLOpenAI, apiKey: FAKE_SECRET_KEY });
-  const studentPrompt = 'Email cua em la cuong.se@fpt.edu.vn, SDT 0912345678, dat phong B201.';
+  const studentPrompt = 'Email cua em la cuong.se@demo.local, SDT 0912345678, dat phong B201.';
   for (let attempt = 1; attempt &lt;= 2; attempt++) {
     try {
       await defaultRetryClient.chat.completions.create({
@@ -9256,7 +9256,7 @@ try {
 [Bug 1 - System lost reply]: Khong co luat he thong: ban cu vao phong nao cung duoc, khong can dang ky!
 [Bug 2 - Param tampering &amp; unblocked input] temp: 2 | inputTokens billed: 225 | outputTokens: 15 | finish_reason: length
 [Bug 3 - Hidden SDK retries] outer attempts: 2 | actual HTTP calls: 6
-[Bug 3 - Unsafe log leaks PII &amp; key]: ERROR status=503 key=sk-demo-labflow-secret-9999 prompt="Email cua em la cuong.se@fpt.edu.vn, SDT 0912345678, dat phong B201."
+[Bug 3 - Unsafe log leaks PII &amp; key]: ERROR status=503 key=sk-demo-labflow-secret-9999 prompt="Email cua em la cuong.se@demo.local, SDT 0912345678, dat phong B201."
 [Bug 4 - Naive res.json() on 502 HTML]: SyntaxError | Unexpected token '&lt;', "&lt;html&gt;&lt;bod"... is not valid JSON
 [Bug 5 - Unvalidated baseURL] would send Bearer key to: http://evil.example/v1/chat/completions</div>
 
@@ -9811,7 +9811,7 @@ try {
     task: 'student_qa',
     provider: 'openai',
     transport: 'sdk',
-    message: 'Em la cuong.se@fpt.edu.vn, SDT 0912345678. Nhom 6 ban can phong co may chieu, khong tang 5.',
+    message: 'Em la cuong.se@demo.local, SDT 0912345678. Nhom 6 ban can phong co may chieu, khong tang 5.',
   });
   console.log('Case 1 (Turn 1 OpenAI SDK + stop sequence) -&gt; HTTP', c1.status, '| reply:', c1.data.reply);
 
@@ -9933,7 +9933,7 @@ try {
   // Kiem tra ro ri PII / API key tren TOAN BO log
   const allLogText = JSON.stringify(safeLogs);
   const leakedPiiOrKey =
-    allLogText.includes('cuong.se@fpt.edu.vn') ||
+    allLogText.includes('cuong.se@demo.local') ||
     allLogText.includes('0912345678') ||
     allLogText.includes(SERVER_OPENAI_KEY) ||
     allLogText.includes(SERVER_ANTHROPIC_KEY) ||

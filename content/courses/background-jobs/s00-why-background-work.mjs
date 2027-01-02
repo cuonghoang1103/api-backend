@@ -3876,9 +3876,9 @@ try {
 
   <span class="tok-comment">// 5) Producer tier (mirrors an Express POST /api/v1/bookings route)</span>
   const bookings = [
-    { bookingId: 'BK-601', email: 'an.se18@fpt.edu.vn', room: 'Lab-IoT-A', simulateTempError: false },
-    { bookingId: 'BK-602', email: 'binh.se18@fpt.edu.vn', room: 'Lab-Net-B', simulateTempError: true },
-    { bookingId: 'BK-603', email: 'chi.se18@fpt.edu.vn', room: 'Lab-AI-C', simulateTempError: false },
+    { bookingId: 'BK-601', email: 'an.se18@demo.local', room: 'Lab-IoT-A', simulateTempError: false },
+    { bookingId: 'BK-602', email: 'binh.se18@demo.local', room: 'Lab-Net-B', simulateTempError: true },
+    { bookingId: 'BK-603', email: 'chi.se18@demo.local', room: 'Lab-AI-C', simulateTempError: false },
   ];
 
   for (const b of bookings) {
@@ -3918,14 +3918,14 @@ try {
 [QueueEvents] waiting   -&gt; job#3
 [QueueEvents] active    -&gt; job#2
 [QueueEvents] active    -&gt; job#3
-[Worker] job#1 gửi mail hộp cát thành công -&gt; an.se18@fpt.edu.vn (lần 1)
-[Worker] job#3 gửi mail hộp cát thành công -&gt; chi.se18@fpt.edu.vn (lần 1)
-[QueueEvents] completed -&gt; job#1 | result={"mailbox":"sandbox-console","to":"an.se18@fpt.edu.vn","subject":"[LabFlow] Xác nhận BK-601 (Lab-IoT-A)","attempt":1}
-[QueueEvents] completed -&gt; job#3 | result={"mailbox":"sandbox-console","to":"chi.se18@fpt.edu.vn","subject":"[LabFlow] Xác nhận BK-603 (Lab-AI-C)","attempt":1}
+[Worker] job#1 gửi mail hộp cát thành công -&gt; an.se18@demo.local (lần 1)
+[Worker] job#3 gửi mail hộp cát thành công -&gt; chi.se18@demo.local (lần 1)
+[QueueEvents] completed -&gt; job#1 | result={"mailbox":"sandbox-console","to":"an.se18@demo.local","subject":"[LabFlow] Xác nhận BK-601 (Lab-IoT-A)","attempt":1}
+[QueueEvents] completed -&gt; job#3 | result={"mailbox":"sandbox-console","to":"chi.se18@demo.local","subject":"[LabFlow] Xác nhận BK-603 (Lab-AI-C)","attempt":1}
 [QueueEvents] waiting   -&gt; job#2
 [QueueEvents] active    -&gt; job#2
-[Worker] job#2 gửi mail hộp cát thành công -&gt; binh.se18@fpt.edu.vn (lần 2)
-[QueueEvents] completed -&gt; job#2 | result={"mailbox":"sandbox-console","to":"binh.se18@fpt.edu.vn","subject":"[LabFlow] Xác nhận BK-602 (Lab-Net-B)","attempt":2}
+[Worker] job#2 gửi mail hộp cát thành công -&gt; binh.se18@demo.local (lần 2)
+[QueueEvents] completed -&gt; job#2 | result={"mailbox":"sandbox-console","to":"binh.se18@demo.local","subject":"[LabFlow] Xác nhận BK-602 (Lab-Net-B)","attempt":2}
 
 [Kiểm tra Redis] meta version = bullmq:5.81.6
 [Kiểm tra Redis] tổng 8 khoá dưới tiền tố 'labflow:': labflow:labflow-notify:1, labflow:labflow-notify:2, labflow:labflow-notify:3, labflow:labflow-notify:completed, labflow:labflow-notify:events, labflow:labflow-notify:id, labflow:labflow-notify:meta, labflow:labflow-notify:stalled-check
@@ -4597,9 +4597,9 @@ try {
 
   <span class="tok-comment">// 5) Tầng Producer (giống route POST /api/v1/bookings trong Express)</span>
   const bookings = [
-    { bookingId: 'BK-601', email: 'an.se18@fpt.edu.vn', room: 'Lab-IoT-A', simulateTempError: false },
-    { bookingId: 'BK-602', email: 'binh.se18@fpt.edu.vn', room: 'Lab-Net-B', simulateTempError: true },
-    { bookingId: 'BK-603', email: 'chi.se18@fpt.edu.vn', room: 'Lab-AI-C', simulateTempError: false },
+    { bookingId: 'BK-601', email: 'an.se18@demo.local', room: 'Lab-IoT-A', simulateTempError: false },
+    { bookingId: 'BK-602', email: 'binh.se18@demo.local', room: 'Lab-Net-B', simulateTempError: true },
+    { bookingId: 'BK-603', email: 'chi.se18@demo.local', room: 'Lab-AI-C', simulateTempError: false },
   ];
 
   for (const b of bookings) {
@@ -4639,14 +4639,14 @@ try {
 [QueueEvents] waiting   -&gt; job#3
 [QueueEvents] active    -&gt; job#2
 [QueueEvents] active    -&gt; job#3
-[Worker] job#1 gửi mail hộp cát thành công -&gt; an.se18@fpt.edu.vn (lần 1)
-[Worker] job#3 gửi mail hộp cát thành công -&gt; chi.se18@fpt.edu.vn (lần 1)
-[QueueEvents] completed -&gt; job#1 | result={"mailbox":"sandbox-console","to":"an.se18@fpt.edu.vn","subject":"[LabFlow] Xác nhận BK-601 (Lab-IoT-A)","attempt":1}
-[QueueEvents] completed -&gt; job#3 | result={"mailbox":"sandbox-console","to":"chi.se18@fpt.edu.vn","subject":"[LabFlow] Xác nhận BK-603 (Lab-AI-C)","attempt":1}
+[Worker] job#1 gửi mail hộp cát thành công -&gt; an.se18@demo.local (lần 1)
+[Worker] job#3 gửi mail hộp cát thành công -&gt; chi.se18@demo.local (lần 1)
+[QueueEvents] completed -&gt; job#1 | result={"mailbox":"sandbox-console","to":"an.se18@demo.local","subject":"[LabFlow] Xác nhận BK-601 (Lab-IoT-A)","attempt":1}
+[QueueEvents] completed -&gt; job#3 | result={"mailbox":"sandbox-console","to":"chi.se18@demo.local","subject":"[LabFlow] Xác nhận BK-603 (Lab-AI-C)","attempt":1}
 [QueueEvents] waiting   -&gt; job#2
 [QueueEvents] active    -&gt; job#2
-[Worker] job#2 gửi mail hộp cát thành công -&gt; binh.se18@fpt.edu.vn (lần 2)
-[QueueEvents] completed -&gt; job#2 | result={"mailbox":"sandbox-console","to":"binh.se18@fpt.edu.vn","subject":"[LabFlow] Xác nhận BK-602 (Lab-Net-B)","attempt":2}
+[Worker] job#2 gửi mail hộp cát thành công -&gt; binh.se18@demo.local (lần 2)
+[QueueEvents] completed -&gt; job#2 | result={"mailbox":"sandbox-console","to":"binh.se18@demo.local","subject":"[LabFlow] Xác nhận BK-602 (Lab-Net-B)","attempt":2}
 
 [Kiểm tra Redis] meta version = bullmq:5.81.6
 [Kiểm tra Redis] tổng 8 khoá dưới tiền tố 'labflow:': labflow:labflow-notify:1, labflow:labflow-notify:2, labflow:labflow-notify:3, labflow:labflow-notify:completed, labflow:labflow-notify:events, labflow:labflow-notify:id, labflow:labflow-notify:meta, labflow:labflow-notify:stalled-check

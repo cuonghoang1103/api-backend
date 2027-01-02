@@ -4476,7 +4476,7 @@ if (!isMainThread) {
     const insSv = db.prepare('INSERT INTO students (student_code, full_name, email, password_hash) VALUES (?, ?, ?, ?)');
     for (let g = 1; g &lt;= 200; g++) {
       const ma = &#96;SE180&#36;{String(g).padStart(3, '0')}&#96;;
-      insSv.run(ma, &#96;Sinh vien &#36;{g}&#96;, &#96;sv&#36;{g}@fpt.edu.vn&#96;, crypto.createHash('sha256').update(&#96;demo-&#36;{g}&#96;).digest('hex'));
+      insSv.run(ma, &#96;Sinh vien &#36;{g}&#96;, &#96;sv&#36;{g}@demo.local&#96;, crypto.createHash('sha256').update(&#96;demo-&#36;{g}&#96;).digest('hex'));
     }
     db.exec(&#96;
       INSERT INTO lab_rooms VALUES ('LAB-IOT-01', 'Phong IoT &amp; Nhung', 300, 300), ('LAB-BE-02', 'Phong Backend &amp; Cloud', 300, 300);
@@ -4923,8 +4923,8 @@ try {
       seats INTEGER NOT NULL
     );
     INSERT INTO students (student_code, full_name, email, phone, cccd_number, last_login_ip) VALUES
-      ('SE180001', 'Nguyen Van Gia', 'gia.nv@fpt.edu.vn', '0912000001', '001204000001', '10.20.30.41'),
-      ('SE180002', 'Tran Thi Mau', 'mau.tt@fpt.edu.vn', '0983000002', '079204000002', '10.20.30.42');
+      ('SE180001', 'Nguyen Van Gia', 'gia.nv@demo.local', '0912000001', '001204000001', '10.20.30.41'),
+      ('SE180002', 'Tran Thi Mau', 'mau.tt@demo.local', '0983000002', '079204000002', '10.20.30.42');
     INSERT INTO lab_rooms VALUES ('LAB-IOT-01', 'Phong IoT', 30);
     INSERT INTO equipment_loans (student_id, sku, deposit_note, borrower_phone) VALUES
       (1, 'KIT-RPI5', 'Giu the SV, CCCD 001204000001', '0912000001');
@@ -4934,7 +4934,7 @@ try {
   await redis.set('session:good_9a1b', JSON.stringify({ studentId: 1, role: 'student' }), 'EX', 1800);
   await redis.set(
     'session:bad_7c2d',
-    JSON.stringify({ studentId: 2, fullName: 'Tran Thi Mau', email: 'mau.tt@fpt.edu.vn', phone: '0983000002', cccd: '079204000002' }),
+    JSON.stringify({ studentId: 2, fullName: 'Tran Thi Mau', email: 'mau.tt@demo.local', phone: '0983000002', cccd: '079204000002' }),
     'EX',
     1800
   );
@@ -4950,7 +4950,7 @@ try {
   );
   fs.writeFileSync(
     path.join(TMP_DIR, 'export-giang-vien.csv'),
-    'student_code,full_name,email,phone,cccd_number&#92;nSE180001,Nguyen Van Gia,gia.nv@fpt.edu.vn,0912000001,001204000001&#92;n'
+    'student_code,full_name,email,phone,cccd_number&#92;nSE180001,Nguyen Van Gia,gia.nv@demo.local,0912000001,001204000001&#92;n'
   );
   const svRows = db.prepare('SELECT student_code, full_name, email, phone, cccd_number, last_login_ip FROM students').all();
   const loanRows = db.prepare('SELECT student_id, sku, deposit_note, borrower_phone FROM equipment_loans').all();
@@ -5524,7 +5524,7 @@ if (!isMainThread) {
     const insSv = db.prepare('INSERT INTO students (student_code, full_name, email, password_hash) VALUES (?, ?, ?, ?)');
     for (let g = 1; g &lt;= 200; g++) {
       const ma = &#96;SE180&#36;{String(g).padStart(3, '0')}&#96;;
-      insSv.run(ma, &#96;Sinh vien &#36;{g}&#96;, &#96;sv&#36;{g}@fpt.edu.vn&#96;, crypto.createHash('sha256').update(&#96;demo-&#36;{g}&#96;).digest('hex'));
+      insSv.run(ma, &#96;Sinh vien &#36;{g}&#96;, &#96;sv&#36;{g}@demo.local&#96;, crypto.createHash('sha256').update(&#96;demo-&#36;{g}&#96;).digest('hex'));
     }
     db.exec(&#96;
       INSERT INTO lab_rooms VALUES ('LAB-IOT-01', 'Phong IoT &amp; Nhung', 300, 300), ('LAB-BE-02', 'Phong Backend &amp; Cloud', 300, 300);
@@ -5973,8 +5973,8 @@ try {
       seats INTEGER NOT NULL
     );
     INSERT INTO students (student_code, full_name, email, phone, cccd_number, last_login_ip) VALUES
-      ('SE180001', 'Nguyen Van Gia', 'gia.nv@fpt.edu.vn', '0912000001', '001204000001', '10.20.30.41'),
-      ('SE180002', 'Tran Thi Mau', 'mau.tt@fpt.edu.vn', '0983000002', '079204000002', '10.20.30.42');
+      ('SE180001', 'Nguyen Van Gia', 'gia.nv@demo.local', '0912000001', '001204000001', '10.20.30.41'),
+      ('SE180002', 'Tran Thi Mau', 'mau.tt@demo.local', '0983000002', '079204000002', '10.20.30.42');
     INSERT INTO lab_rooms VALUES ('LAB-IOT-01', 'Phong IoT', 30);
     INSERT INTO equipment_loans (student_id, sku, deposit_note, borrower_phone) VALUES
       (1, 'KIT-RPI5', 'Giu the SV, CCCD 001204000001', '0912000001');
@@ -5984,7 +5984,7 @@ try {
   await redis.set('session:good_9a1b', JSON.stringify({ studentId: 1, role: 'student' }), 'EX', 1800);
   await redis.set(
     'session:bad_7c2d',
-    JSON.stringify({ studentId: 2, fullName: 'Tran Thi Mau', email: 'mau.tt@fpt.edu.vn', phone: '0983000002', cccd: '079204000002' }),
+    JSON.stringify({ studentId: 2, fullName: 'Tran Thi Mau', email: 'mau.tt@demo.local', phone: '0983000002', cccd: '079204000002' }),
     'EX',
     1800
   );
@@ -6000,7 +6000,7 @@ try {
   );
   fs.writeFileSync(
     path.join(TMP_DIR, 'export-giang-vien.csv'),
-    'student_code,full_name,email,phone,cccd_number&#92;nSE180001,Nguyen Van Gia,gia.nv@fpt.edu.vn,0912000001,001204000001&#92;n'
+    'student_code,full_name,email,phone,cccd_number&#92;nSE180001,Nguyen Van Gia,gia.nv@demo.local,0912000001,001204000001&#92;n'
   );
   const svRows = db.prepare('SELECT student_code, full_name, email, phone, cccd_number, last_login_ip FROM students').all();
   const loanRows = db.prepare('SELECT student_id, sku, deposit_note, borrower_phone FROM equipment_loans').all();

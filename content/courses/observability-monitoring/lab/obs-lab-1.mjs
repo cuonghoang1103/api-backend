@@ -105,14 +105,14 @@ const makeItems = (n) =&gt;
 
 const userA = {
   id: 'u_102',
-  email: 'cuong.se@fpt.edu.vn',
+  email: 'cuong.se@demo.local',
   phone: '0901234567',
   role: 'student',
 };
 
 const userB = {
   id: 'u_205',
-  email: 'an.se@fpt.edu.vn',
+  email: 'an.se@demo.local',
   phone: '0909876543',
   role: 'lecturer',
 };
@@ -841,10 +841,10 @@ export function createLogger({ env = &#39;production&#39;, maxBufferedBytes = 0 
 <pre><code class="language-bash">node chay/obs-lab-1/khoi-dau/01-run-routes.mjs &gt; chay/obs-lab-1/khoi-dau/01-broken-raw.txt
 node chay/obs-lab-1/khoi-dau/audit-logs.mjs chay/obs-lab-1/khoi-dau/01-broken-raw.txt</code></pre>
 <p><strong>Expected output</strong> (first lines of <code>01-broken-raw.txt</code> followed by the audit report):</p>
-<div class="out">[INFO] login attempt for cuong.se@fpt.edu.vn {"body":{"email":"cuong.se@fpt.edu.vn","password":"LabFlow@2026!"}}
-[INFO] login succeeded {"user":{"id":"u_102","email":"cuong.se@fpt.edu.vn","phone":"0901234567","role":"student"},"ms":"38ms"}
-[INFO] login attempt for cuong.se@fpt.edu.vn {"body":{"email":"cuong.se@fpt.edu.vn","password":"wrong-password-123"}}
-[ERROR] login failed for cuong.se@fpt.edu.vn {"statusCode":401,"body":{"email":"cuong.se@fpt.edu.vn","password":"wrong-password-123"}}
+<div class="out">[INFO] login attempt for cuong.se@demo.local {"body":{"email":"cuong.se@demo.local","password":"LabFlow@2026!"}}
+[INFO] login succeeded {"user":{"id":"u_102","email":"cuong.se@demo.local","phone":"0901234567","role":"student"},"ms":"38ms"}
+[INFO] login attempt for cuong.se@demo.local {"body":{"email":"cuong.se@demo.local","password":"wrong-password-123"}}
+[ERROR] login failed for cuong.se@demo.local {"statusCode":401,"body":{"email":"cuong.se@demo.local","password":"wrong-password-123"}}
 …
 Lines inspected : 15
 Max line bytes  : 18179 B (limit: 512 B)
@@ -1420,14 +1420,14 @@ const makeItems = (n) =&gt;
 
 const userA = {
   id: 'u_102',
-  email: 'cuong.se@fpt.edu.vn',
+  email: 'cuong.se@demo.local',
   phone: '0901234567',
   role: 'student',
 };
 
 const userB = {
   id: 'u_205',
-  email: 'an.se@fpt.edu.vn',
+  email: 'an.se@demo.local',
   phone: '0909876543',
   role: 'lecturer',
 };
@@ -2156,10 +2156,10 @@ export function createLogger({ env = &#39;production&#39;, maxBufferedBytes = 0 
 <pre><code class="language-bash">node chay/obs-lab-1/khoi-dau/01-run-routes.mjs &gt; chay/obs-lab-1/khoi-dau/01-broken-raw.txt
 node chay/obs-lab-1/khoi-dau/audit-logs.mjs chay/obs-lab-1/khoi-dau/01-broken-raw.txt</code></pre>
 <p><strong>Output mong đợi</strong> (4 dòng đầu trong <code>01-broken-raw.txt</code> kèm bảng kết quả kiểm toán):</p>
-<div class="out">[INFO] login attempt for cuong.se@fpt.edu.vn {"body":{"email":"cuong.se@fpt.edu.vn","password":"LabFlow@2026!"}}
-[INFO] login succeeded {"user":{"id":"u_102","email":"cuong.se@fpt.edu.vn","phone":"0901234567","role":"student"},"ms":"38ms"}
-[INFO] login attempt for cuong.se@fpt.edu.vn {"body":{"email":"cuong.se@fpt.edu.vn","password":"wrong-password-123"}}
-[ERROR] login failed for cuong.se@fpt.edu.vn {"statusCode":401,"body":{"email":"cuong.se@fpt.edu.vn","password":"wrong-password-123"}}
+<div class="out">[INFO] login attempt for cuong.se@demo.local {"body":{"email":"cuong.se@demo.local","password":"LabFlow@2026!"}}
+[INFO] login succeeded {"user":{"id":"u_102","email":"cuong.se@demo.local","phone":"0901234567","role":"student"},"ms":"38ms"}
+[INFO] login attempt for cuong.se@demo.local {"body":{"email":"cuong.se@demo.local","password":"wrong-password-123"}}
+[ERROR] login failed for cuong.se@demo.local {"statusCode":401,"body":{"email":"cuong.se@demo.local","password":"wrong-password-123"}}
 …
 Lines inspected : 15
 Max line bytes  : 18179 B (limit: 512 B)

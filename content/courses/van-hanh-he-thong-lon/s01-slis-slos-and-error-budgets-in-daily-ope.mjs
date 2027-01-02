@@ -2768,7 +2768,7 @@ async function runPhase(redis, { name, workers, validateBeforeEnqueue }) {
     const isPoison = i % 10 === 0; // jobs 10, 20, 30, 40 missing email address
     const payload = {
       id: &#96;job_&#36;{i}&#96;,
-      email: isPoison ? null : &#96;sv&#36;{i}@fpt.edu.vn&#96;,
+      email: isPoison ? null : &#96;sv&#36;{i}@demo.local&#96;,
       enqueuedAt: performance.now(),
     };
 
@@ -3954,7 +3954,7 @@ async function runPhase(redis, { name, workers, validateBeforeEnqueue }) {
     const isPoison = i % 10 === 0; // job 10, 20, 30, 40 thieu dia chi email
     const payload = {
       id: &#96;job_&#36;{i}&#96;,
-      email: isPoison ? null : &#96;sv&#36;{i}@fpt.edu.vn&#96;,
+      email: isPoison ? null : &#96;sv&#36;{i}@demo.local&#96;,
       enqueuedAt: performance.now(),
     };
 

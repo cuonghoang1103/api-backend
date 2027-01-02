@@ -134,7 +134,7 @@ $ psql … -c "SELECT id, ho_ten, email, sdt, ngay_sinh, ghi_chu FROM benh_nhan 
 ----+----------------+---------------------+------------+------------+-------------------
   1 | Nguyễn Văn An  | an.nguyen@gmail.com | 0912345678 | 1990-03-14 | dị ứng penicillin
   2 | Trần Thị Bình  | binh.tran@yahoo.com | 0987654321 | 1985-11-02 | tái khám tim mạch
-  3 | Lê Hoàng Cường | cuong.le@fpt.edu.vn | 0901122334 | 2003-07-21 |
+  3 | Lê Hoàng Cường | cuong.le@demo.local | 0901122334 | 2003-07-21 |
 $ psql … -f an-danh.sql
 BEGIN
 UPDATE 5000
@@ -390,7 +390,7 @@ $ psql … -c "SELECT id, ho_ten, email, sdt, ngay_sinh, ghi_chu FROM benh_nhan 
 ----+----------------+---------------------+------------+------------+-------------------
   1 | Nguyễn Văn An  | an.nguyen@gmail.com | 0912345678 | 1990-03-14 | dị ứng penicillin
   2 | Trần Thị Bình  | binh.tran@yahoo.com | 0987654321 | 1985-11-02 | tái khám tim mạch
-  3 | Lê Hoàng Cường | cuong.le@fpt.edu.vn | 0901122334 | 2003-07-21 |
+  3 | Lê Hoàng Cường | cuong.le@demo.local | 0901122334 | 2003-07-21 |
 $ psql … -f an-danh.sql
 BEGIN
 UPDATE 5000

@@ -3030,7 +3030,7 @@ async function runPartA() {
       provider_msg_id TEXT
     );
     INSERT INTO email_deliveries (idem_key, recipient, status)
-    VALUES ('labflow:booking:BK-3209:confirm-email', 'cuong@fpt.edu.vn', 'PENDING');
+    VALUES ('labflow:booking:BK-3209:confirm-email', 'cuong@demo.local', 'PENDING');
   &#96;);
 
   const queueName = 'labflow-email-sm';
@@ -3210,11 +3210,11 @@ try {
 }</code></pre>
 
 <div class="out">=== PHẦN A: MÁY TRẠNG THÁI CÓ ĐIỀU KIỆN (PENDING -&gt; SENDING -&gt; SENT) CHO JOB GỬI EMAIL ===
-[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@fpt.edu.vn
-[MOCK-SMTP] Từ chối tạm thời (421) cho cuong@fpt.edu.vn -&gt; BullMQ sẽ thử lại
+[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@demo.local
+[MOCK-SMTP] Từ chối tạm thời (421) cho cuong@demo.local -&gt; BullMQ sẽ thử lại
 [EMAIL][job=email-1] Lỗi trước khi gửi xong -&gt; hoàn trạng thái SENDING-&gt;PENDING để chờ retry
-[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@fpt.edu.vn
-[MOCK-SMTP] Đã gửi mail tới cuong@fpt.edu.vn | subject="Xác nhận đặt phòng LabFlow BK-3209" | msgId=MSG-BK3209-1
+[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@demo.local
+[MOCK-SMTP] Đã gửi mail tới cuong@demo.local | subject="Xác nhận đặt phòng LabFlow BK-3209" | msgId=MSG-BK3209-1
 [EMAIL][job=email-1] Chốt trạng thái SENDING-&gt;SENT: msgId=MSG-BK3209-1
 [EMAIL][job=email-2-duplicate] Không chiếm được quyền (changes=0, DB=SENT/MSG-BK3209-1) -&gt; bỏ qua ngay, không gọi SMTP
 [KẾT QUẢ A] Lượt gọi SMTP=2 (1 lần lỗi 421, 1 lần thành công) | Thư gửi thật=1 | DB=SENT/MSG-BK3209-1
@@ -4221,7 +4221,7 @@ async function runPartA() {
       provider_msg_id TEXT
     );
     INSERT INTO email_deliveries (idem_key, recipient, status)
-    VALUES ('labflow:booking:BK-3209:confirm-email', 'cuong@fpt.edu.vn', 'PENDING');
+    VALUES ('labflow:booking:BK-3209:confirm-email', 'cuong@demo.local', 'PENDING');
   &#96;);
 
   const queueName = 'labflow-email-sm';
@@ -4401,11 +4401,11 @@ try {
 }</code></pre>
 
 <div class="out">=== PHẦN A: MÁY TRẠNG THÁI CÓ ĐIỀU KIỆN (PENDING -&gt; SENDING -&gt; SENT) CHO JOB GỬI EMAIL ===
-[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@fpt.edu.vn
-[MOCK-SMTP] Từ chối tạm thời (421) cho cuong@fpt.edu.vn -&gt; BullMQ sẽ thử lại
+[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@demo.local
+[MOCK-SMTP] Từ chối tạm thời (421) cho cuong@demo.local -&gt; BullMQ sẽ thử lại
 [EMAIL][job=email-1] Lỗi trước khi gửi xong -&gt; hoàn trạng thái SENDING-&gt;PENDING để chờ retry
-[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@fpt.edu.vn
-[MOCK-SMTP] Đã gửi mail tới cuong@fpt.edu.vn | subject="Xác nhận đặt phòng LabFlow BK-3209" | msgId=MSG-BK3209-1
+[EMAIL][job=email-1] Đã chiếm quyền PENDING-&gt;SENDING (changes=1) -&gt; gọi SMTP gửi tới cuong@demo.local
+[MOCK-SMTP] Đã gửi mail tới cuong@demo.local | subject="Xác nhận đặt phòng LabFlow BK-3209" | msgId=MSG-BK3209-1
 [EMAIL][job=email-1] Chốt trạng thái SENDING-&gt;SENT: msgId=MSG-BK3209-1
 [EMAIL][job=email-2-duplicate] Không chiếm được quyền (changes=0, DB=SENT/MSG-BK3209-1) -&gt; bỏ qua ngay, không gọi SMTP
 [KẾT QUẢ A] Lượt gọi SMTP=2 (1 lần lỗi 421, 1 lần thành công) | Thư gửi thật=1 | DB=SENT/MSG-BK3209-1
@@ -4622,7 +4622,7 @@ try {
 
   const a1 = await qA.add(
     'send-confirm',
-    { bookingId: 'BK-901', email: 'bad@fpt.edu.vn' },
+    { bookingId: 'BK-901', email: 'bad@demo.local' },
     { jobId: 'confirm-BK-901', attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-A] add #1 -&gt; trả id=&#36;{a1.id}&#96;);
@@ -4634,7 +4634,7 @@ try {
   <span class="tok-comment">// User fixes their email address and clicks Resend with the same jobId</span>
   const a2 = await qA.add(
     'send-confirm',
-    { bookingId: 'BK-901', email: 'cuong@fpt.edu.vn' },
+    { bookingId: 'BK-901', email: 'cuong@demo.local' },
     { jobId: 'confirm-BK-901', attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-A] add #2 (email đã sửa) -&gt; trả id=&#36;{a2.id}&#96;);
@@ -4660,7 +4660,7 @@ try {
   <span class="tok-comment">// Keep Worker stopped briefly so job #1 stays in waiting state while we inspect Redis</span>
   const b1 = await qB.add(
     'send-confirm',
-    { bookingId: 'BK-902', email: 'bad@fpt.edu.vn' },
+    { bookingId: 'BK-902', email: 'bad@demo.local' },
     { deduplication: { id: 'confirm-BK-902' }, attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-B] add #1 (waiting) -&gt; trả id=&#36;{b1.id}, deduplicationId=&#36;{b1.deduplicationId}&#96;);
@@ -4676,7 +4676,7 @@ try {
   <span class="tok-comment">// Fire duplicate #2 while job #1 is still waiting</span>
   const b2 = await qB.add(
     'send-confirm',
-    { bookingId: 'BK-902', email: 'bad@fpt.edu.vn' },
+    { bookingId: 'BK-902', email: 'bad@demo.local' },
     { deduplication: { id: 'confirm-BK-902' }, attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-B] add #2 (trùng lúc đang waiting) -&gt; trả id=&#36;{b2.id}&#96;);
@@ -4706,7 +4706,7 @@ try {
   <span class="tok-comment">// User fixes email and submits again with the SAME deduplication.id</span>
   const b3 = await qB.add(
     'send-confirm',
-    { bookingId: 'BK-902', email: 'cuong@fpt.edu.vn' },
+    { bookingId: 'BK-902', email: 'cuong@demo.local' },
     { deduplication: { id: 'confirm-BK-902' }, attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-B] add #3 (email đã sửa, cùng dedupId) -&gt; trả id=&#36;{b3.id}&#96;);
@@ -4728,7 +4728,7 @@ try {
 }</code></pre>
 <div class="out">=== PHẦN A: jobId tự đặt + removeOnFail: false ===
 [PRODUCER-A] add #1 -&gt; trả id=confirm-BK-901
-[WORKER-A] chạy lần 1 | id=confirm-BK-901 | email=bad@fpt.edu.vn
+[WORKER-A] chạy lần 1 | id=confirm-BK-901 | email=bad@demo.local
 [REDIS-A] sau khi job hỏng, các khoá còn lại: bull:labflow-dedup-d1a:confirm-BK-901, bull:labflow-dedup-d1a:events, bull:labflow-dedup-d1a:failed, bull:labflow-dedup-d1a:id, bull:labflow-dedup-d1a:meta, bull:labflow-dedup-d1a:stalled-check
 [EVENTS-A] duplicated -&gt; jobId=confirm-BK-901
 [PRODUCER-A] add #2 (email đã sửa) -&gt; trả id=confirm-BK-901
@@ -4740,10 +4740,10 @@ try {
 [API-B] queue.getDeduplicationJobId('confirm-BK-902') = 1
 [EVENTS-B] deduplicated -&gt; existingJobId=1, dedupId=confirm-BK-902, droppedJobId=2
 [PRODUCER-B] add #2 (trùng lúc đang waiting) -&gt; trả id=1
-[WORKER-B] chạy lần 1 | id=1 | email=bad@fpt.edu.vn
+[WORKER-B] chạy lần 1 | id=1 | email=bad@demo.local
 [REDIS-B] sau khi job #1 failed -&gt; GET bull:labflow-dedup-d1b:de:confirm-BK-902 = null (Hash job #1 vẫn còn: EXISTS bull:labflow-dedup-d1b:1 = 1)
 [PRODUCER-B] add #3 (email đã sửa, cùng dedupId) -&gt; trả id=3
-[WORKER-B] chạy lần 2 | id=3 | email=cuong@fpt.edu.vn
+[WORKER-B] chạy lần 2 | id=3 | email=cuong@demo.local
 [KẾT QUẢ B] workerRuns=2, deduplicatedEvents=1, counts={"completed":1,"failed":1,"waiting":0,"paused":0}, deKeyAfterDone=null</div>
 
 <p>Read those two halves side by side — that single comparison saves hours of production head-scratching:</p>
@@ -5726,7 +5726,7 @@ try {
 
   const a1 = await qA.add(
     'send-confirm',
-    { bookingId: 'BK-901', email: 'bad@fpt.edu.vn' },
+    { bookingId: 'BK-901', email: 'bad@demo.local' },
     { jobId: 'confirm-BK-901', attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-A] add #1 -&gt; trả id=&#36;{a1.id}&#96;);
@@ -5738,7 +5738,7 @@ try {
   <span class="tok-comment">// Người dùng sửa email đúng và bấm gửi lại với cùng jobId</span>
   const a2 = await qA.add(
     'send-confirm',
-    { bookingId: 'BK-901', email: 'cuong@fpt.edu.vn' },
+    { bookingId: 'BK-901', email: 'cuong@demo.local' },
     { jobId: 'confirm-BK-901', attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-A] add #2 (email đã sửa) -&gt; trả id=&#36;{a2.id}&#96;);
@@ -5764,7 +5764,7 @@ try {
   <span class="tok-comment">// Chưa bật Worker vội để quan sát khoá khi job #1 đang ở trạng thái waiting</span>
   const b1 = await qB.add(
     'send-confirm',
-    { bookingId: 'BK-902', email: 'bad@fpt.edu.vn' },
+    { bookingId: 'BK-902', email: 'bad@demo.local' },
     { deduplication: { id: 'confirm-BK-902' }, attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-B] add #1 (waiting) -&gt; trả id=&#36;{b1.id}, deduplicationId=&#36;{b1.deduplicationId}&#96;);
@@ -5780,7 +5780,7 @@ try {
   <span class="tok-comment">// Bắn bản trùng #2 trong lúc job #1 vẫn đang waiting</span>
   const b2 = await qB.add(
     'send-confirm',
-    { bookingId: 'BK-902', email: 'bad@fpt.edu.vn' },
+    { bookingId: 'BK-902', email: 'bad@demo.local' },
     { deduplication: { id: 'confirm-BK-902' }, attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-B] add #2 (trùng lúc đang waiting) -&gt; trả id=&#36;{b2.id}&#96;);
@@ -5810,7 +5810,7 @@ try {
   <span class="tok-comment">// Người dùng sửa email và gửi lại với CÙNG deduplication.id</span>
   const b3 = await qB.add(
     'send-confirm',
-    { bookingId: 'BK-902', email: 'cuong@fpt.edu.vn' },
+    { bookingId: 'BK-902', email: 'cuong@demo.local' },
     { deduplication: { id: 'confirm-BK-902' }, attempts: 1, removeOnFail: false },
   );
   console.log(&#96;[PRODUCER-B] add #3 (email đã sửa, cùng dedupId) -&gt; trả id=&#36;{b3.id}&#96;);
@@ -5832,7 +5832,7 @@ try {
 }</code></pre>
 <div class="out">=== PHẦN A: jobId tự đặt + removeOnFail: false ===
 [PRODUCER-A] add #1 -&gt; trả id=confirm-BK-901
-[WORKER-A] chạy lần 1 | id=confirm-BK-901 | email=bad@fpt.edu.vn
+[WORKER-A] chạy lần 1 | id=confirm-BK-901 | email=bad@demo.local
 [REDIS-A] sau khi job hỏng, các khoá còn lại: bull:labflow-dedup-d1a:confirm-BK-901, bull:labflow-dedup-d1a:events, bull:labflow-dedup-d1a:failed, bull:labflow-dedup-d1a:id, bull:labflow-dedup-d1a:meta, bull:labflow-dedup-d1a:stalled-check
 [EVENTS-A] duplicated -&gt; jobId=confirm-BK-901
 [PRODUCER-A] add #2 (email đã sửa) -&gt; trả id=confirm-BK-901
@@ -5844,10 +5844,10 @@ try {
 [API-B] queue.getDeduplicationJobId('confirm-BK-902') = 1
 [EVENTS-B] deduplicated -&gt; existingJobId=1, dedupId=confirm-BK-902, droppedJobId=2
 [PRODUCER-B] add #2 (trùng lúc đang waiting) -&gt; trả id=1
-[WORKER-B] chạy lần 1 | id=1 | email=bad@fpt.edu.vn
+[WORKER-B] chạy lần 1 | id=1 | email=bad@demo.local
 [REDIS-B] sau khi job #1 failed -&gt; GET bull:labflow-dedup-d1b:de:confirm-BK-902 = null (Hash job #1 vẫn còn: EXISTS bull:labflow-dedup-d1b:1 = 1)
 [PRODUCER-B] add #3 (email đã sửa, cùng dedupId) -&gt; trả id=3
-[WORKER-B] chạy lần 2 | id=3 | email=cuong@fpt.edu.vn
+[WORKER-B] chạy lần 2 | id=3 | email=cuong@demo.local
 [KẾT QUẢ B] workerRuns=2, deduplicatedEvents=1, counts={"completed":1,"failed":1,"waiting":0,"paused":0}, deKeyAfterDone=null</div>
 
 <p>Đặt hai nửa kết quả cạnh nhau — chỉ riêng phép so sánh này đủ cứu bạn hàng giờ dò lỗi khi đi làm:</p>
@@ -7674,7 +7674,7 @@ try {
           if (claim.changes === 1) {
             try {
               await sendMockEmail(
-                'cuong@fpt.edu.vn',
+                'cuong@demo.local',
                 'LabFlow: Đã huỷ lịch phòng ROOM-B204 (BK-4105)',
                 bookingId,
                 'CANCELLED',
@@ -7726,7 +7726,7 @@ try {
         }
 
         await sendMockEmail(
-          'cuong@fpt.edu.vn',
+          'cuong@demo.local',
           'LabFlow: Xác nhận lịch phòng ROOM-B204 (BK-4105)',
           bookingId,
           'CONFIRMED',
@@ -7766,7 +7766,7 @@ try {
 [STATE] CẬP NHẬT BK-4105 -&gt; CREATED (v=1)
 [STATE] CẬP NHẬT BK-4105 -&gt; CANCELLED (v=3)
 [STATE] BỎ QUA sự kiện cũ/trùng v=3 (CANCELLED) — DB đang ở v=3 (CANCELLED)
-[MOCK-SMTP] ĐÃ GỬI -&gt; cuong@fpt.edu.vn | "LabFlow: Đã huỷ lịch phòng ROOM-B204 (BK-4105)" (v=3)
+[MOCK-SMTP] ĐÃ GỬI -&gt; cuong@demo.local | "LabFlow: Đã huỷ lịch phòng ROOM-B204 (BK-4105)" (v=3)
 [STATE] BỎ QUA sự kiện cũ/trùng v=2 (CONFIRMED) — DB đang ở v=3 (CANCELLED)
 [FENCING] HUỶ GỬI email xác nhận v=2 — DB hiện tại là CANCELLED (v=3)
 [KẾT QUẢ] DB cuối={"id":"BK-4105","room_code":"ROOM-B204","status":"CANCELLED","applied_version":3}
@@ -8883,7 +8883,7 @@ try {
           if (claim.changes === 1) {
             try {
               await sendMockEmail(
-                'cuong@fpt.edu.vn',
+                'cuong@demo.local',
                 'LabFlow: Đã huỷ lịch phòng ROOM-B204 (BK-4105)',
                 bookingId,
                 'CANCELLED',
@@ -8935,7 +8935,7 @@ try {
         }
 
         await sendMockEmail(
-          'cuong@fpt.edu.vn',
+          'cuong@demo.local',
           'LabFlow: Xác nhận lịch phòng ROOM-B204 (BK-4105)',
           bookingId,
           'CONFIRMED',
@@ -8976,7 +8976,7 @@ try {
 [STATE] CẬP NHẬT BK-4105 -&gt; CREATED (v=1)
 [STATE] CẬP NHẬT BK-4105 -&gt; CANCELLED (v=3)
 [STATE] BỎ QUA sự kiện cũ/trùng v=3 (CANCELLED) — DB đang ở v=3 (CANCELLED)
-[MOCK-SMTP] ĐÃ GỬI -&gt; cuong@fpt.edu.vn | "LabFlow: Đã huỷ lịch phòng ROOM-B204 (BK-4105)" (v=3)
+[MOCK-SMTP] ĐÃ GỬI -&gt; cuong@demo.local | "LabFlow: Đã huỷ lịch phòng ROOM-B204 (BK-4105)" (v=3)
 [STATE] BỎ QUA sự kiện cũ/trùng v=2 (CONFIRMED) — DB đang ở v=3 (CANCELLED)
 [FENCING] HUỶ GỬI email xác nhận v=2 — DB hiện tại là CANCELLED (v=3)
 [KẾT QUẢ] DB cuối={"id":"BK-4105","room_code":"ROOM-B204","status":"CANCELLED","applied_version":3}

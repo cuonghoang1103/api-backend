@@ -1350,16 +1350,16 @@ wEmail = new Worker('lf102-email-tx-d2', async (job) =&gt; {
   [EMAIL-DLQ] confirm-BK-602-v1 dung sau attempt=1 -&gt; lf102-dead-letter (SMTP 550 5.1.1 User unknown (hard bounce))
   [REMINDER-SKIP] rem-BK-604-v1-2h bo qua vi status=CANCELLED
   [REMINDER-DISPATCH] rem-BK-603-v1-2h -&gt; day rem-email-BK-603-v1-2h (p=4) sang lf102-email-tx
-  [MAILPIT-SENT] rem-email-BK-603-v1-2h (attempt=1) -&gt; hoa.se18@fpt.edu.vn | msgId=mailpit-1
-  [MAILPIT-SENT] confirm-BK-601-v1 (attempt=2) -&gt; flaky.nam@fpt.edu.vn | msgId=mailpit-2
+  [MAILPIT-SENT] rem-email-BK-603-v1-2h (attempt=1) -&gt; hoa.se18@demo.local | msgId=mailpit-1
+  [MAILPIT-SENT] confirm-BK-601-v1 (attempt=2) -&gt; flaky.nam@demo.local | msgId=mailpit-2
 
 === BUOC 3: THU REPLAY TRUNG BK-601 (KIEM CHUNG LOP CHONG TRUNG DB) ===
   [EMAIL-SKIP] confirm-BK-601-v1-replay da gui truoc do (mailpit-2) -&gt; 0 gui trung!
 
 === TONG KET HOP THU MAILPIT MO PHONG &amp; DB ===
   So thu trong Mailpit mock: 2 (BK-601 chi 1 thu, BK-603 1 thu nhac, BK-602/604 = 0)
-    - mailpit-1 | to=hoa.se18@fpt.edu.vn | subj="[LabFlow] email.reminder - LAB-AI-01" | corr=req-603
-    - mailpit-2 | to=flaky.nam@fpt.edu.vn | subj="[LabFlow] email.booking-confirm - LAB-SE-01" | corr=req-601
+    - mailpit-1 | to=hoa.se18@demo.local | subj="[LabFlow] email.reminder - LAB-AI-01" | corr=req-603
+    - mailpit-2 | to=flaky.nam@demo.local | subj="[LabFlow] email.booking-confirm - LAB-SE-01" | corr=req-601
   notification_log: SENT=2, FAILED=1 | lf102-dead-letter waiting=1</div>
 
 <p>Look at every invariant confirmed in that single run (macOS arm64, Node v26.8.1, Redis 8.2.2 — exact log order between concurrent jobs may vary, but all final counts are deterministic): (1) the boot guard blocked <code>smtp.sendgrid.net:587</code> in development mode before a single job ran; (2) <code>BK-601</code> healed automatically after a transient <code>SMTP 421</code> on attempt 1; (3) <code>BK-602</code>'s <code>SMTP 550</code> died on attempt 1 and landed in <code>lf102-dead-letter</code>; (4) <code>BK-604</code> (cancelled) skipped silently while <code>BK-603</code> (confirmed) dispatched <code>email.reminder</code> (P4) into <code>lf102-email-tx</code>; and (5) when Step 3 forcefully replayed <code>BK-601</code> under a brand-new <code>jobId</code> (<code>confirm-BK-601-v1-replay</code>), <code>notification_log</code> caught it and kept the Mailpit inbox at exactly <strong>2 emails</strong>.</p>
@@ -1996,16 +1996,16 @@ wEmail = new Worker('lf102-email-tx-d2', async (job) =&gt; {
   [EMAIL-DLQ] confirm-BK-602-v1 dung sau attempt=1 -&gt; lf102-dead-letter (SMTP 550 5.1.1 User unknown (hard bounce))
   [REMINDER-SKIP] rem-BK-604-v1-2h bo qua vi status=CANCELLED
   [REMINDER-DISPATCH] rem-BK-603-v1-2h -&gt; day rem-email-BK-603-v1-2h (p=4) sang lf102-email-tx
-  [MAILPIT-SENT] rem-email-BK-603-v1-2h (attempt=1) -&gt; hoa.se18@fpt.edu.vn | msgId=mailpit-1
-  [MAILPIT-SENT] confirm-BK-601-v1 (attempt=2) -&gt; flaky.nam@fpt.edu.vn | msgId=mailpit-2
+  [MAILPIT-SENT] rem-email-BK-603-v1-2h (attempt=1) -&gt; hoa.se18@demo.local | msgId=mailpit-1
+  [MAILPIT-SENT] confirm-BK-601-v1 (attempt=2) -&gt; flaky.nam@demo.local | msgId=mailpit-2
 
 === BUOC 3: THU REPLAY TRUNG BK-601 (KIEM CHUNG LOP CHONG TRUNG DB) ===
   [EMAIL-SKIP] confirm-BK-601-v1-replay da gui truoc do (mailpit-2) -&gt; 0 gui trung!
 
 === TONG KET HOP THU MAILPIT MO PHONG &amp; DB ===
   So thu trong Mailpit mock: 2 (BK-601 chi 1 thu, BK-603 1 thu nhac, BK-602/604 = 0)
-    - mailpit-1 | to=hoa.se18@fpt.edu.vn | subj="[LabFlow] email.reminder - LAB-AI-01" | corr=req-603
-    - mailpit-2 | to=flaky.nam@fpt.edu.vn | subj="[LabFlow] email.booking-confirm - LAB-SE-01" | corr=req-601
+    - mailpit-1 | to=hoa.se18@demo.local | subj="[LabFlow] email.reminder - LAB-AI-01" | corr=req-603
+    - mailpit-2 | to=flaky.nam@demo.local | subj="[LabFlow] email.booking-confirm - LAB-SE-01" | corr=req-601
   notification_log: SENT=2, FAILED=1 | lf102-dead-letter waiting=1</div>
 
 <p>Mọi bất biến đều đã chứng minh ngay trên lần chạy thật (macOS arm64, Node v26.8.1, Redis 8.2.2 — thứ tự in log giữa các job chạy song song có thể đổi nhẹ giữa các lần chạy nhưng tổng kết luôn giữ nguyên): (1) chốt khởi động chặn ngay <code>smtp.sendgrid.net:587</code> ở chế độ <code>development</code>; (2) <code>BK-601</code> tự lành sau lỗi tạm <code>SMTP 421</code> ở lần 1; (3) <code>BK-602</code> gặp <code>SMTP 550</code> dừng ngay ở lần 1 và rơi vào <code>lf102-dead-letter</code>; (4) <code>BK-604</code> đã huỷ nên nhắc lịch tự bỏ qua, còn <code>BK-603</code> đẩy <code>email.reminder</code> (P4) sang <code>lf102-email-tx</code>; và (5) khi Bước 3 cố tình replay <code>BK-601</code> bằng một <code>jobId</code> hoàn toàn mới (<code>confirm-BK-601-v1-replay</code>), bảng <code>notification_log</code> chặn đứng — hộp thư Mailpit mô phỏng giữ đúng <strong>2 lá thư</strong>.</p>
@@ -2741,9 +2741,9 @@ for (const fj of failedJobs) {
 
 <pre><code class="language-javascript"><span class="tok-comment">// Excerpt from chay/job-10-3-van-hanh/04-dien-tap-2-redis-oom-va-outbox-cuu-ho.mjs</span>
 <span class="tok-comment">// Step 2: While Redis rejects writes with OOM, bookings still succeed atomically in SQLite</span>
-const b1 = createBookingWithOutbox('BK-OOM-201', 'an@fpt.edu.vn', 'LAB-A101');
-const b2 = createBookingWithOutbox('BK-OOM-202', 'binh@fpt.edu.vn', 'LAB-A102');
-const b3 = createBookingWithOutbox('BK-OOM-203', 'chi@fpt.edu.vn', 'LAB-A103');
+const b1 = createBookingWithOutbox('BK-OOM-201', 'an@demo.local', 'LAB-A101');
+const b2 = createBookingWithOutbox('BK-OOM-202', 'binh@demo.local', 'LAB-A102');
+const b3 = createBookingWithOutbox('BK-OOM-203', 'chi@demo.local', 'LAB-A103');
 
 <span class="tok-comment">// Step 3: Safe runbook cleanup frees bloated completed history + event stream (never FLUSHDB)</span>
 const cleanedCompleted = await qBloat.clean(0, 500, 'completed');
@@ -3327,9 +3327,9 @@ for (const fj of failedJobs) {
 
 <pre><code class="language-javascript"><span class="tok-comment">// Trích chay/job-10-3-van-hanh/04-dien-tap-2-redis-oom-va-outbox-cuu-ho.mjs</span>
 <span class="tok-comment">// Bước 2: Trong lúc Redis đang OOM từ chối ghi, API đặt phòng vẫn ghi nguyên tử vào SQLite</span>
-const b1 = createBookingWithOutbox('BK-OOM-201', 'an@fpt.edu.vn', 'LAB-A101');
-const b2 = createBookingWithOutbox('BK-OOM-202', 'binh@fpt.edu.vn', 'LAB-A102');
-const b3 = createBookingWithOutbox('BK-OOM-203', 'chi@fpt.edu.vn', 'LAB-A103');
+const b1 = createBookingWithOutbox('BK-OOM-201', 'an@demo.local', 'LAB-A101');
+const b2 = createBookingWithOutbox('BK-OOM-202', 'binh@demo.local', 'LAB-A102');
+const b3 = createBookingWithOutbox('BK-OOM-203', 'chi@demo.local', 'LAB-A103');
 
 <span class="tok-comment">// Bước 3: Runbook dọn rác lịch sử completed + cắt stream events (tuyệt đối không FLUSHDB)</span>
 const cleanedCompleted = await qBloat.clean(0, 500, 'completed');
@@ -3870,8 +3870,8 @@ the booking API."</code></pre>
 -&gt; KẾT QUẢ PROBE 2: workerExecutions=2, providerEmailsSent=1, idempotentSkips=1
 
 === PROBE 3: ROLLING DEPLOY — WORKER v2 ĐỌC JOB DELAYED v1 CÒN NẰM TRONG REDIS ===
-  [ADAPTED] booking=BK-803 recipient=sv1@fpt.edu.vn locale=vi adaptedFrom=v1
-  [ADAPTED] booking=BK-804 recipient=sv2@fpt.edu.vn locale=en adaptedFrom=native-v2
+  [ADAPTED] booking=BK-803 recipient=sv1@demo.local locale=vi adaptedFrom=v1
+  [ADAPTED] booking=BK-804 recipient=sv2@demo.local locale=en adaptedFrom=native-v2
 -&gt; KẾT QUẢ PROBE 3: legacyV1Handled=1, nativeV2Handled=1, schemaFailed=0</div>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — changing job payload shape in a single breaking deploy.</strong> If you rename <code>email</code> to <code>recipient</code> in Worker <code>v2</code> and deploy it while hundreds of 24-hour reminder jobs are sitting in Redis with the old <code>v1</code> shape, every single delayed reminder will throw <code>TypeError</code> and flood your DLQ the next morning. Always use the <strong>expand-and-contract</strong> rule from <a href="/courses/background-jobs/learn?lessonSlug=job-8-4-deploy">Lesson 8.4</a>: deploy a worker that understands both <code>v: 1</code> and <code>v: 2</code> first, then switch producers to <code>v: 2</code>, and only drop <code>v: 1</code> after all old delayed jobs have expired.</p></div>
@@ -4382,8 +4382,8 @@ the booking API."</code></pre>
 -&gt; KẾT QUẢ PROBE 2: workerExecutions=2, providerEmailsSent=1, idempotentSkips=1
 
 === PROBE 3: ROLLING DEPLOY — WORKER v2 ĐỌC JOB DELAYED v1 CÒN NẰM TRONG REDIS ===
-  [ADAPTED] booking=BK-803 recipient=sv1@fpt.edu.vn locale=vi adaptedFrom=v1
-  [ADAPTED] booking=BK-804 recipient=sv2@fpt.edu.vn locale=en adaptedFrom=native-v2
+  [ADAPTED] booking=BK-803 recipient=sv1@demo.local locale=vi adaptedFrom=v1
+  [ADAPTED] booking=BK-804 recipient=sv2@demo.local locale=en adaptedFrom=native-v2
 -&gt; KẾT QUẢ PROBE 3: legacyV1Handled=1, nativeV2Handled=1, schemaFailed=0</div>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — đổi cấu trúc payload job trong một lần deploy cắt ngang.</strong> Nếu bạn đổi tên trường <code>email</code> thành <code>recipient</code> ở Worker <code>v2</code> rồi deploy thẳng trong lúc hàng trăm job nhắc lịch 24h vẫn đang nằm ở <code>delayed</code> theo khuôn <code>v1</code>, sáng hôm sau toàn bộ nhắc lịch cũ sẽ nổ <code>TypeError</code> và tràn sang DLQ. Hãy luôn tuân thủ quy tắc <strong>expand-and-contract (mở rộng trước, thu hẹp sau)</strong> đã học ở <a href="/courses/background-jobs/learn?lessonSlug=job-8-4-deploy">Bài 8.4</a>: deploy Worker hiểu cả <code>v: 1</code> lẫn <code>v: 2</code> trước, sau đó mới đổi Producer sang phát <code>v: 2</code>, và chỉ xoá nhánh <code>v: 1</code> khi toàn bộ job cũ đã hết hạn.</p></div>

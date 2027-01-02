@@ -5292,15 +5292,15 @@ function giaiCua1HopDongVa301() {
     return res.changes === 1 ? { status: 200, version: 'v' + (ifMatchVersion + 1) } : { status: 412, code: 'PRECONDITION_FAILED' };
   }
 
-  const r1 = createLink({ ownerId: 'clubA', longUrl: 'https://fpt.edu.vn/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
-  const r2 = createLink({ ownerId: 'clubA', longUrl: 'https://fpt.edu.vn/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
+  const r1 = createLink({ ownerId: 'clubA', longUrl: 'https://demo.local/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
+  const r2 = createLink({ ownerId: 'clubA', longUrl: 'https://demo.local/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
   const r3 = createLink({ ownerId: 'clubA', longUrl: 'https://evil.example/diff', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
   const r4 = createLink({ ownerId: 'clubB', longUrl: 'https://other.edu.vn/x', alias: 'careerfair26' });
   const r5 = createLink({ ownerId: 'clubB', longUrl: 'https://other.edu.vn/y', alias: 'admin' });
-  const r6 = createLink({ ownerId: 'clubA', longUrl: 'https://fpt.edu.vn/a', randomCode: 'k7M9pQ2' });
-  const r7 = createLink({ ownerId: 'clubB', longUrl: 'https://fpt.edu.vn/b', randomCode: 'k7m9pq2' });
-  const pOk = patchAlias('CareerFair26', 'https://fpt.edu.vn/career-26-v2', 1);
-  const pStale = patchAlias('CareerFair26', 'https://fpt.edu.vn/stale-overwrite', 1);
+  const r6 = createLink({ ownerId: 'clubA', longUrl: 'https://demo.local/a', randomCode: 'k7M9pQ2' });
+  const r7 = createLink({ ownerId: 'clubB', longUrl: 'https://demo.local/b', randomCode: 'k7m9pq2' });
+  const pOk = patchAlias('CareerFair26', 'https://demo.local/career-26-v2', 1);
+  const pStale = patchAlias('CareerFair26', 'https://demo.local/stale-overwrite', 1);
   const gBefore = resolveAlias('CareerFair26');
   nowSec += 3700; // past expiry before background sweep runs
   const gLazy = resolveAlias('CareerFair26');
@@ -5467,7 +5467,7 @@ function giaiCua2SinhMaPhanTan() {
   }
   const f10 = testFill(0.10), f50 = testFill(0.50), f80 = testFill(0.80);
   const hashUrl = (u) =&gt; createHash('sha256').update(u).digest('base64url').slice(0, 7);
-  const clubUrl = 'https://fpt.edu.vn/register-tech-day';
+  const clubUrl = 'https://demo.local/register-tech-day';
   console.log('[2B] Ap tai trung ma (62^3 = 238,328, chen 3,000 ma, MAX_RETRIES=8):');
   console.log('  10% day : ON CONFLICT ' + fmtInt(f10.onConflictSql) + ' SQL vs SELECT-&gt;INS ' + fmtInt(f10.selectThenSql) + ' (tiet kiem ' + fmt(f10.savePct) + '%) | vuot tran=' + f10.exceeded);
   console.log('  50% day : ON CONFLICT ' + fmtInt(f50.onConflictSql) + ' SQL vs SELECT-&gt;INS ' + fmtInt(f50.selectThenSql) + ' (tiet kiem ' + fmt(f50.savePct) + '%) | vuot tran=' + f50.exceeded);
@@ -5686,7 +5686,7 @@ function giaiCua3DocNhanhVaHotKey() {
   dbB.exec('BEGIN');
   for (let i = 0; i &lt; LIVE; i++) {
     let c = ''; for (let j = 0; j &lt; 7; j++) c += BASE58[Math.floor(rngL() * 58)];
-    insL.run(c, 'https://fpt.edu.vn/e/' + i);
+    insL.run(c, 'https://demo.local/e/' + i);
     bf.add(c); liveCodes.push(c);
   }
   dbB.exec('COMMIT');
@@ -5831,10 +5831,10 @@ function giaiCua4ThongKeVaChongLamDung() {
   const updP = dbP.prepare('UPDATE url_audit SET status = ?, risk = ?, reason = ? WHERE code = ?');
   const BLOCKLIST = new Set(['phish-bank.invalid', 'steal-fpt.invalid']);
   const samples = [
-    { code: 'f01Ok01', url: 'https://fpt.edu.vn/su-kien', hops: ['https://fpt.edu.vn/su-kien'], resolvedIp: '103.1.2.3' },
+    { code: 'f01Ok01', url: 'https://demo.local/su-kien', hops: ['https://demo.local/su-kien'], resolvedIp: '103.1.2.3' },
     { code: 'f02Xss2', url: 'javascript:alert(1)', hops: [], resolvedIp: '' },
     { code: 'f03Meta', url: 'http://169.254.169.254/latest/meta-data', hops: [], resolvedIp: '' },
-    { code: 'f04User', url: 'https://fpt.edu.vn@evil.invalid/login', hops: [], resolvedIp: '' },
+    { code: 'f04User', url: 'https://demo.local@evil.invalid/login', hops: [], resolvedIp: '' },
     { code: 'f05Loop', url: 'https://flk.vn/abc1234', hops: [], resolvedIp: '' },
     { code: 'f06Blkl', url: 'https://phish-bank.invalid/otp', hops: [], resolvedIp: '' },
     { code: 'f07Puny', url: 'https://xn--fpt-edu-vn-99a.invalid/award', hops: ['https://steal-fpt.invalid/x'], resolvedIp: '198.51.100.7' },
@@ -5891,7 +5891,7 @@ function giaiCua4ThongKeVaChongLamDung() {
   const seenUserUrl = new Set();
   let loopCreated = 0, loopDedup = 0;
   for (let i = 0; i &lt; 40; i++) {
-    const k = 'sv01|https://fpt.edu.vn/form-k21';
+    const k = 'sv01|https://demo.local/form-k21';
     if (seenUserUrl.has(k)) loopDedup++; else { seenUserUrl.add(k); loopCreated++; }
   }
   let domCount = 0, botAllowed = 0, botBlockedDom = 0;
@@ -5944,7 +5944,7 @@ console.log('&#92;nKET LUAN: FlyerLink da qua du 4 cua Chuong 4 bang so do chay 
   10% day : ON CONFLICT 3,355 SQL vs SELECT-&gt;INS 6,355 (tiet kiem 47.2%) | vuot tran=0
   50% day : ON CONFLICT 6,103 SQL vs SELECT-&gt;INS 9,094 (tiet kiem 32.9%) | vuot tran=9
   80% day : ON CONFLICT 12,501 SQL vs SELECT-&gt;INS 14,992 (tiet kiem 16.6%) | vuot tran=509 (17.0%)
-  Loi bam gop trung : CLB A &amp; Phong Dao tao cung URL -&gt; cung ma /auT57wY (tron lan thong ke &amp; quyen xoa!)
+  Loi bam gop trung : CLB A &amp; Phong Dao tao cung URL -&gt; cung ma /IYKUJ9y (tron lan thong ke &amp; quyen xoa!)
 [2C] Chong doan ma — Base62 tran vs Feistel 42-bit + Cycle-Walking Base58 (bo 0/O/I/l):
   Base62 tran lo 0% sai so : id 1,800,000 -&gt; /7YGG | id +24,600 -&gt; /7ef2 (quet +1/-1 ra ngay link ben canh)
   Feistel 42b + Base58     : 1800000 -&gt; /iaaUVDh | +1 -&gt; /M3aJ72k | +24,600 -&gt; /uEhuG6n
@@ -6555,15 +6555,15 @@ function giaiCua1HopDongVa301() {
     return res.changes === 1 ? { status: 200, version: 'v' + (ifMatchVersion + 1) } : { status: 412, code: 'PRECONDITION_FAILED' };
   }
 
-  const r1 = createLink({ ownerId: 'clubA', longUrl: 'https://fpt.edu.vn/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
-  const r2 = createLink({ ownerId: 'clubA', longUrl: 'https://fpt.edu.vn/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
+  const r1 = createLink({ ownerId: 'clubA', longUrl: 'https://demo.local/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
+  const r2 = createLink({ ownerId: 'clubA', longUrl: 'https://demo.local/career-26', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
   const r3 = createLink({ ownerId: 'clubA', longUrl: 'https://evil.example/diff', alias: 'CareerFair26', ttlSec: 3600, idemKey: 'idem-001' });
   const r4 = createLink({ ownerId: 'clubB', longUrl: 'https://other.edu.vn/x', alias: 'careerfair26' });
   const r5 = createLink({ ownerId: 'clubB', longUrl: 'https://other.edu.vn/y', alias: 'admin' });
-  const r6 = createLink({ ownerId: 'clubA', longUrl: 'https://fpt.edu.vn/a', randomCode: 'k7M9pQ2' });
-  const r7 = createLink({ ownerId: 'clubB', longUrl: 'https://fpt.edu.vn/b', randomCode: 'k7m9pq2' });
-  const pOk = patchAlias('CareerFair26', 'https://fpt.edu.vn/career-26-v2', 1);
-  const pStale = patchAlias('CareerFair26', 'https://fpt.edu.vn/stale-overwrite', 1);
+  const r6 = createLink({ ownerId: 'clubA', longUrl: 'https://demo.local/a', randomCode: 'k7M9pQ2' });
+  const r7 = createLink({ ownerId: 'clubB', longUrl: 'https://demo.local/b', randomCode: 'k7m9pq2' });
+  const pOk = patchAlias('CareerFair26', 'https://demo.local/career-26-v2', 1);
+  const pStale = patchAlias('CareerFair26', 'https://demo.local/stale-overwrite', 1);
   const gBefore = resolveAlias('CareerFair26');
   nowSec += 3700; // vuot han truoc khi cron quet
   const gLazy = resolveAlias('CareerFair26');
@@ -6730,7 +6730,7 @@ function giaiCua2SinhMaPhanTan() {
   }
   const f10 = testFill(0.10), f50 = testFill(0.50), f80 = testFill(0.80);
   const hashUrl = (u) =&gt; createHash('sha256').update(u).digest('base64url').slice(0, 7);
-  const clubUrl = 'https://fpt.edu.vn/register-tech-day';
+  const clubUrl = 'https://demo.local/register-tech-day';
   console.log('[2B] Ap tai trung ma (62^3 = 238,328, chen 3,000 ma, MAX_RETRIES=8):');
   console.log('  10% day : ON CONFLICT ' + fmtInt(f10.onConflictSql) + ' SQL vs SELECT-&gt;INS ' + fmtInt(f10.selectThenSql) + ' (tiet kiem ' + fmt(f10.savePct) + '%) | vuot tran=' + f10.exceeded);
   console.log('  50% day : ON CONFLICT ' + fmtInt(f50.onConflictSql) + ' SQL vs SELECT-&gt;INS ' + fmtInt(f50.selectThenSql) + ' (tiet kiem ' + fmt(f50.savePct) + '%) | vuot tran=' + f50.exceeded);
@@ -6949,7 +6949,7 @@ function giaiCua3DocNhanhVaHotKey() {
   dbB.exec('BEGIN');
   for (let i = 0; i &lt; LIVE; i++) {
     let c = ''; for (let j = 0; j &lt; 7; j++) c += BASE58[Math.floor(rngL() * 58)];
-    insL.run(c, 'https://fpt.edu.vn/e/' + i);
+    insL.run(c, 'https://demo.local/e/' + i);
     bf.add(c); liveCodes.push(c);
   }
   dbB.exec('COMMIT');
@@ -7094,10 +7094,10 @@ function giaiCua4ThongKeVaChongLamDung() {
   const updP = dbP.prepare('UPDATE url_audit SET status = ?, risk = ?, reason = ? WHERE code = ?');
   const BLOCKLIST = new Set(['phish-bank.invalid', 'steal-fpt.invalid']);
   const samples = [
-    { code: 'f01Ok01', url: 'https://fpt.edu.vn/su-kien', hops: ['https://fpt.edu.vn/su-kien'], resolvedIp: '103.1.2.3' },
+    { code: 'f01Ok01', url: 'https://demo.local/su-kien', hops: ['https://demo.local/su-kien'], resolvedIp: '103.1.2.3' },
     { code: 'f02Xss2', url: 'javascript:alert(1)', hops: [], resolvedIp: '' },
     { code: 'f03Meta', url: 'http://169.254.169.254/latest/meta-data', hops: [], resolvedIp: '' },
-    { code: 'f04User', url: 'https://fpt.edu.vn@evil.invalid/login', hops: [], resolvedIp: '' },
+    { code: 'f04User', url: 'https://demo.local@evil.invalid/login', hops: [], resolvedIp: '' },
     { code: 'f05Loop', url: 'https://flk.vn/abc1234', hops: [], resolvedIp: '' },
     { code: 'f06Blkl', url: 'https://phish-bank.invalid/otp', hops: [], resolvedIp: '' },
     { code: 'f07Puny', url: 'https://xn--fpt-edu-vn-99a.invalid/award', hops: ['https://steal-fpt.invalid/x'], resolvedIp: '198.51.100.7' },
@@ -7154,7 +7154,7 @@ function giaiCua4ThongKeVaChongLamDung() {
   const seenUserUrl = new Set();
   let loopCreated = 0, loopDedup = 0;
   for (let i = 0; i &lt; 40; i++) {
-    const k = 'sv01|https://fpt.edu.vn/form-k21';
+    const k = 'sv01|https://demo.local/form-k21';
     if (seenUserUrl.has(k)) loopDedup++; else { seenUserUrl.add(k); loopCreated++; }
   }
   let domCount = 0, botAllowed = 0, botBlockedDom = 0;
@@ -7207,7 +7207,7 @@ console.log('&#92;nKET LUAN: FlyerLink da qua du 4 cua Chuong 4 bang so do chay 
   10% day : ON CONFLICT 3,355 SQL vs SELECT-&gt;INS 6,355 (tiet kiem 47.2%) | vuot tran=0
   50% day : ON CONFLICT 6,103 SQL vs SELECT-&gt;INS 9,094 (tiet kiem 32.9%) | vuot tran=9
   80% day : ON CONFLICT 12,501 SQL vs SELECT-&gt;INS 14,992 (tiet kiem 16.6%) | vuot tran=509 (17.0%)
-  Loi bam gop trung : CLB A &amp; Phong Dao tao cung URL -&gt; cung ma /auT57wY (tron lan thong ke &amp; quyen xoa!)
+  Loi bam gop trung : CLB A &amp; Phong Dao tao cung URL -&gt; cung ma /IYKUJ9y (tron lan thong ke &amp; quyen xoa!)
 [2C] Chong doan ma — Base62 tran vs Feistel 42-bit + Cycle-Walking Base58 (bo 0/O/I/l):
   Base62 tran lo 0% sai so : id 1,800,000 -&gt; /7YGG | id +24,600 -&gt; /7ef2 (quet +1/-1 ra ngay link ben canh)
   Feistel 42b + Base58     : 1800000 -&gt; /iaaUVDh | +1 -&gt; /M3aJ72k | +24,600 -&gt; /uEhuG6n

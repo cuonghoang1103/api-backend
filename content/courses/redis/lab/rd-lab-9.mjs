@@ -310,7 +310,7 @@ try {
 
   // 1) noeviction: ghi cham tran -&gt; OOM, nhung doc GET van OK
   await redis.set('labflow:lock:room-301', 'holder-A');
-  await redis.rpush('labflow:queue:emails', '{"to":"sv@fpt.edu.vn","type":"booking"}');
+  await redis.rpush('labflow:queue:emails', '{"to":"sv@demo.local","type":"booking"}');
   const pad8k = 'D'.repeat(8192);
   const res1 = await fillUntilOom('labflow:cache:page', pad8k, 0);
   const readDuringOom = await redis.get('labflow:lock:room-301');
@@ -1988,7 +1988,7 @@ try {
 
   // 1) noeviction: ghi cham tran -&gt; OOM, nhung doc GET van OK
   await redis.set('labflow:lock:room-301', 'holder-A');
-  await redis.rpush('labflow:queue:emails', '{"to":"sv@fpt.edu.vn","type":"booking"}');
+  await redis.rpush('labflow:queue:emails', '{"to":"sv@demo.local","type":"booking"}');
   const pad8k = 'D'.repeat(8192);
   const res1 = await fillUntilOom('labflow:cache:page', pad8k, 0);
   const readDuringOom = await redis.get('labflow:lock:room-301');

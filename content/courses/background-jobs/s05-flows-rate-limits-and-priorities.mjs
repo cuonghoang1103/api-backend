@@ -408,7 +408,7 @@ getFlow() snapshot: root=orch-SES-510, so con=3, id con=["dyn-SES-510-p1","dyn-S
 const tree = await flow.add({
   name: 'send-checkout-email',
   queueName: Q_EMAIL,
-  data: { email: 'cuong@fpt.edu.vn' },
+  data: { email: 'cuong@demo.local' },
   opts: { jobId: 'root-email-51' },
   children: [
     {
@@ -435,7 +435,7 @@ await badFlow.add({
 
 <div class="out">=== PHAN 1: Cay 3 tang + removeOnComplete: true o con ===
 Thu tu chay (la -&gt; giua -&gt; goc): leaf:leaf-p1 -&gt; leaf:leaf-p2 -&gt; mid:mid-report-51 -&gt; root:root-email-51
-Ket qua tang goc: {"sentTo":"cuong@fpt.edu.vn","reportUrl":"r2://labflow/reports/BK-5199.pdf","childPayloadBytes":102}
+Ket qua tang goc: {"sentTo":"cuong@demo.local","reportUrl":"r2://labflow/reports/BK-5199.pdf","childPayloadBytes":102}
 getFlow() mid=mid-report-51, children=["undefined (da bi xoa)","undefined (da bi xoa)"]
   HASH leaf-p1 con ton tai? false | HASH mid:processed con ton tai? true
 
@@ -972,7 +972,7 @@ getFlow() snapshot: root=orch-SES-510, so con=3, id con=["dyn-SES-510-p1","dyn-S
 const tree = await flow.add({
   name: 'send-checkout-email',
   queueName: Q_EMAIL,
-  data: { email: 'cuong@fpt.edu.vn' },
+  data: { email: 'cuong@demo.local' },
   opts: { jobId: 'root-email-51' },
   children: [
     {
@@ -999,7 +999,7 @@ await badFlow.add({
 
 <div class="out">=== PHAN 1: Cay 3 tang + removeOnComplete: true o con ===
 Thu tu chay (la -&gt; giua -&gt; goc): leaf:leaf-p1 -&gt; leaf:leaf-p2 -&gt; mid:mid-report-51 -&gt; root:root-email-51
-Ket qua tang goc: {"sentTo":"cuong@fpt.edu.vn","reportUrl":"r2://labflow/reports/BK-5199.pdf","childPayloadBytes":102}
+Ket qua tang goc: {"sentTo":"cuong@demo.local","reportUrl":"r2://labflow/reports/BK-5199.pdf","childPayloadBytes":102}
 getFlow() mid=mid-report-51, children=["undefined (da bi xoa)","undefined (da bi xoa)"]
   HASH leaf-p1 con ton tai? false | HASH mid:processed con ton tai? true
 
@@ -1259,7 +1259,7 @@ const queue = new Queue(QUEUE_NAME, { connection, prefix: PREFIX });
 <span class="tok-comment">// Enqueue 12 booking emails at once (end-of-class burst)</span>
 await queue.addBulk(Array.from({ length: 12 }, (_, i) =&gt; ({
   name: 'send-booking-email',
-  data: { bookingId: &#96;BK-52&#36;{String(i + 1).padStart(2, '0')}&#96;, to: &#96;sv&#36;{i + 1}@fpt.edu.vn&#96; },
+  data: { bookingId: &#96;BK-52&#36;{String(i + 1).padStart(2, '0')}&#96;, to: &#96;sv&#36;{i + 1}@demo.local&#96; },
 })));
 
 <span class="tok-comment">// Two separate workers, concurrency=4 each (8 slots total), sharing ONE Redis limiter (4 per 500ms)</span>
@@ -1602,10 +1602,10 @@ worker = new Worker(
   Thong ke API ngoai: {"ok":4,"bad400":1,"limited429":1}
   Han muc ngay da dung: 4/4 (0 cuoc goi thua sau khi cham tran!)
   So cai email_deliveries (SQLite):
-    BK-5201 | an@fpt.edu.vn | mail_1
-    BK-5203 | binh@fpt.edu.vn | mail_2
-    BK-5204 | cuong@fpt.edu.vn | mail_3
-    BK-5205 | dung@fpt.edu.vn | mail_4</div>
+    BK-5201 | an@demo.local | mail_1
+    BK-5203 | binh@demo.local | mail_2
+    BK-5204 | cuong@demo.local | mail_3
+    BK-5205 | dung@demo.local | mail_4</div>
 
 <p>Trace every single timestamp in that output — it teaches two lessons at once:</p>
 <ul>
@@ -1772,7 +1772,7 @@ redis-cli PTTL labflow:lf-52-email-prod:limiter</code></pre>
   <li>Run <code>node chay/job-5-2-rate-limit/01-limiter-internals-multi-worker.mjs</code>. Change <code>MAX_PER_WINDOW</code> from <code>4</code> to <code>3</code> and confirm the 12 jobs spread across four 500 ms windows (~3 · 3 · 3 · 3, total start span ~1500 ms) even with 2 workers running at <code>concurrency: 4</code>. <em>(Note: because the script buckets by <code>Math.floor(rel / 500)</code> from when the first processor callback starts rather than when Redis executes <code>INCR</code>, allow a ±1 job drift at window boundaries.)</em></li>
   <li>Run <code>node chay/job-5-2-rate-limit/02-dynamic-429-retry-after.mjs</code>. Update the mock API in <code>startMockEmailApi</code> to return an <strong>HTTP-date</strong> header (e.g. <code>new Date(Date.now() + 1200).toUTCString()</code>) instead of <code>'1'</code>, and verify <code>parseRetryAfterMs()</code> still pauses both workers and completes 6/6 jobs with <code>failed=0</code>. <em>(Note: HTTP-date only has 1-second resolution — <code>toUTCString()</code> drops milliseconds — so the actual wait may be slightly shorter than the mock's 1000 ms cooldown, causing extra <code>429</code> responses. The <code>429</code> count may be &gt; 2; the pass criterion is strictly <code>completed=6</code> and <code>failed=0</code>.)</em></li>
   <li>Run <code>node chay/job-5-2-rate-limit/03-pitfall-no-limiter-and-global-update.mjs</code> and observe Part A1 vs Part A2. Then test what happens in Part B if you pass <code>limiter: { max: 2, duration: 1000 }</code> on <code>wRt</code> while calling <code>qRt.setGlobalRateLimit(6, 400)</code> — verify against the 2×2 table and <code>fetchNextJob.lua</code> why <code>max</code> updates to 6 while <code>duration</code> stays stuck at 1000 ms!</li>
-  <li>Run <code>node chay/job-5-2-rate-limit/04-email-quota-end-to-end.mjs</code> (Node 22.13+ or 23.4+ with no flags). Append one duplicate element to the <code>batch</code> array: <code>{ bookingId: 'BK-5201-DUP', to: 'an@fpt.edu.vn', kind: 'confirm', idempotencyKey: 'email:BK-5201:confirm' }</code>. Notice why we use a different <code>bookingId</code> (so <code>jobId</code> becomes <code>email-BK-5201-DUP</code> instead of being silently deduplicated by BullMQ) while overriding <code>idempotencyKey</code> via <code>item.idempotencyKey ?? ...</code> on the <code>addBulk</code> line (appending to <code>batch</code> also bumps <code>batch.length</code> from 7 to 8 automatically so <code>settled === batch.length</code> waits for all 8 jobs; if you instead add it outside <code>batch</code>, bump the <code>settled</code> target by 1). Run again and confirm Layer 1 prints <code>BO QUA</code> for <code>BK-5201-DUP</code> while provider <code>ok</code> stays <code>4</code> and daily quota stays <code>4/4</code> (with <code>completed: 5</code> because the skipped job returns <code>{ skipped: true }</code>).</li>
+  <li>Run <code>node chay/job-5-2-rate-limit/04-email-quota-end-to-end.mjs</code> (Node 22.13+ or 23.4+ with no flags). Append one duplicate element to the <code>batch</code> array: <code>{ bookingId: 'BK-5201-DUP', to: 'an@demo.local', kind: 'confirm', idempotencyKey: 'email:BK-5201:confirm' }</code>. Notice why we use a different <code>bookingId</code> (so <code>jobId</code> becomes <code>email-BK-5201-DUP</code> instead of being silently deduplicated by BullMQ) while overriding <code>idempotencyKey</code> via <code>item.idempotencyKey ?? ...</code> on the <code>addBulk</code> line (appending to <code>batch</code> also bumps <code>batch.length</code> from 7 to 8 automatically so <code>settled === batch.length</code> waits for all 8 jobs; if you instead add it outside <code>batch</code>, bump the <code>settled</code> target by 1). Run again and confirm Layer 1 prints <code>BO QUA</code> for <code>BK-5201-DUP</code> while provider <code>ok</code> stays <code>4</code> and daily quota stays <code>4/4</code> (with <code>completed: 5</code> because the skipped job returns <code>{ skipped: true }</code>).</li>
 </ol>
 <p><strong>Done when:</strong> Demo 1 spreads 12 jobs across four 500 ms windows around 3 · 3 · 3 · 3 (±1 job tolerance at window edges, total start span ~1500 ms); Demo 2 with HTTP-date <code>Retry-After</code> completes <code>6/6</code> with <code>failed=0</code> (<code>429</code> count may be &gt; 2); Demo 3 reproduces the <code>opts.limiter.duration</code> precedence trap; and Demo 4 prints <code>BO QUA</code> for <code>BK-5201-DUP</code> while keeping <code>ok: 4</code> and daily quota <code>4/4</code>.</p>
 </div>
@@ -1923,7 +1923,7 @@ const queue = new Queue(QUEUE_NAME, { connection, prefix: PREFIX });
 <span class="tok-comment">// Nạp cùng lúc 12 job email xác nhận (cơn dồn dập cuối buổi lab)</span>
 await queue.addBulk(Array.from({ length: 12 }, (_, i) =&gt; ({
   name: 'send-booking-email',
-  data: { bookingId: &#96;BK-52&#36;{String(i + 1).padStart(2, '0')}&#96;, to: &#96;sv&#36;{i + 1}@fpt.edu.vn&#96; },
+  data: { bookingId: &#96;BK-52&#36;{String(i + 1).padStart(2, '0')}&#96;, to: &#96;sv&#36;{i + 1}@demo.local&#96; },
 })));
 
 <span class="tok-comment">// 2 worker riêng biệt, mỗi cái concurrency=4 (tổng 8 suất), dùng chung ĐÚNG 1 limiter Redis (4 job / 500ms)</span>
@@ -2266,10 +2266,10 @@ worker = new Worker(
   Thong ke API ngoai: {"ok":4,"bad400":1,"limited429":1}
   Han muc ngay da dung: 4/4 (0 cuoc goi thua sau khi cham tran!)
   So cai email_deliveries (SQLite):
-    BK-5201 | an@fpt.edu.vn | mail_1
-    BK-5203 | binh@fpt.edu.vn | mail_2
-    BK-5204 | cuong@fpt.edu.vn | mail_3
-    BK-5205 | dung@fpt.edu.vn | mail_4</div>
+    BK-5201 | an@demo.local | mail_1
+    BK-5203 | binh@demo.local | mail_2
+    BK-5204 | cuong@demo.local | mail_3
+    BK-5205 | dung@demo.local | mail_4</div>
 
 <p>Lần theo từng mốc thời gian trong output trên, bạn nhìn thấy luôn hai bài học đắt giá:</p>
 <ul>
@@ -2436,7 +2436,7 @@ redis-cli PTTL labflow:lf-52-email-prod:limiter</code></pre>
   <li>Chạy <code>node chay/job-5-2-rate-limit/01-limiter-internals-multi-worker.mjs</code>. Đổi <code>MAX_PER_WINDOW</code> từ <code>4</code> thành <code>3</code> rồi chạy lại, kiểm chứng 12 job dàn qua bốn cửa sổ 500 ms (quanh mức 3 · 3 · 3 · 3, tổng thời gian từ job đầu đến job cuối bắt đầu khoảng ~1500 ms) dù hai worker cùng chạy ở <code>concurrency: 4</code>. <em>(Lưu ý: vì mã gom theo <code>Math.floor(rel / 500)</code> tính từ lúc hàm processor của job đầu chạy chứ không từ lúc Redis chạy <code>INCR</code>, hãy chấp nhận dung sai ±1 job ở rìa cửa sổ.)</em></li>
   <li>Chạy <code>node chay/job-5-2-rate-limit/02-dynamic-429-retry-after.mjs</code>. Sửa mock API trong hàm <code>startMockEmailApi</code> để trả header <code>Retry-After</code> dạng <strong>HTTP-date</strong> (vd <code>new Date(Date.now() + 1200).toUTCString()</code>) thay cho <code>'1'</code>, rồi kiểm chứng <code>parseRetryAfterMs()</code> vẫn tạm dừng cả hai worker và hoàn tất 6/6 job với <code>failed=0</code>. <em>(Lưu ý: HTTP-date chỉ có độ phân giải theo giây — <code>toUTCString()</code> cắt mất phần mili-giây — nên thời gian chờ thực tế có thể ngắn hơn cooldown 1000 ms của mock và làm phát sinh thêm 429. Số <code>429</code> có thể &gt; 2; tiêu chí đạt chỉ là <code>completed=6</code> và <code>failed=0</code>.)</em></li>
   <li>Chạy <code>node chay/job-5-2-rate-limit/03-pitfall-no-limiter-and-global-update.mjs</code> và quan sát Phần A1 vs A2. Sau đó thử truyền thêm <code>limiter: { max: 2, duration: 1000 }</code> vào <code>wRt</code> ở Phần B trong khi vẫn gọi <code>qRt.setGlobalRateLimit(6, 400)</code> — đối chiếu với bảng 2×2 và <code>fetchNextJob.lua</code> để thấy <code>max</code> đổi lên 6 nhưng <code>duration</code> vẫn bị ghim ở 1000 ms!</li>
-  <li>Chạy <code>node chay/job-5-2-rate-limit/04-email-quota-end-to-end.mjs</code> (Node 22.13+ hoặc 23.4+ không cần cờ). Thêm một phần tử trùng vào cuối mảng <code>batch</code>: <code>{ bookingId: 'BK-5201-DUP', to: 'an@fpt.edu.vn', kind: 'confirm', idempotencyKey: 'email:BK-5201:confirm' }</code>. Chú ý lý do dùng <code>bookingId</code> khác (để <code>jobId</code> thành <code>email-BK-5201-DUP</code> không bị BullMQ lặng lẽ bỏ qua), còn dòng <code>addBulk</code> dùng <code>item.idempotencyKey ?? ...</code> để giữ đúng khoá trùng cho riêng phần tử đó (thêm vào mảng <code>batch</code> cũng tự tăng <code>batch.length</code> từ 7 lên 8 để điều kiện <code>settled === batch.length</code> đợi đủ 8 job; nếu bạn thêm bằng <code>queue.add()</code> ngoài <code>batch</code> thì phải tăng mốc <code>settled</code> tương ứng thêm 1). Chạy lại và kiểm chứng Lớp 1 in <code>BO QUA</code> cho <code>BK-5201-DUP</code> trong khi <code>ok</code> ở API ngoài vẫn là <code>4</code> và hạn mức ngày vẫn là <code>4/4</code> (còn <code>completed</code> thành <code>5</code> vì job bỏ qua vẫn trả về <code>{ skipped: true }</code>).</li>
+  <li>Chạy <code>node chay/job-5-2-rate-limit/04-email-quota-end-to-end.mjs</code> (Node 22.13+ hoặc 23.4+ không cần cờ). Thêm một phần tử trùng vào cuối mảng <code>batch</code>: <code>{ bookingId: 'BK-5201-DUP', to: 'an@demo.local', kind: 'confirm', idempotencyKey: 'email:BK-5201:confirm' }</code>. Chú ý lý do dùng <code>bookingId</code> khác (để <code>jobId</code> thành <code>email-BK-5201-DUP</code> không bị BullMQ lặng lẽ bỏ qua), còn dòng <code>addBulk</code> dùng <code>item.idempotencyKey ?? ...</code> để giữ đúng khoá trùng cho riêng phần tử đó (thêm vào mảng <code>batch</code> cũng tự tăng <code>batch.length</code> từ 7 lên 8 để điều kiện <code>settled === batch.length</code> đợi đủ 8 job; nếu bạn thêm bằng <code>queue.add()</code> ngoài <code>batch</code> thì phải tăng mốc <code>settled</code> tương ứng thêm 1). Chạy lại và kiểm chứng Lớp 1 in <code>BO QUA</code> cho <code>BK-5201-DUP</code> trong khi <code>ok</code> ở API ngoài vẫn là <code>4</code> và hạn mức ngày vẫn là <code>4/4</code> (còn <code>completed</code> thành <code>5</code> vì job bỏ qua vẫn trả về <code>{ skipped: true }</code>).</li>
 </ol>
 <p><strong>Đạt khi:</strong> Demo 1 dàn 12 job qua bốn cửa sổ 500 ms quanh 3 · 3 · 3 · 3 (dung sai ±1 job ở rìa cửa sổ, tổng thời gian khởi chạy ~1500 ms); Demo 2 dùng HTTP-date <code>Retry-After</code> vẫn đạt <code>6/6</code> với <code>failed=0</code> (số <code>429</code> có thể &gt; 2); Demo 3 tái hiện được quy tắc ưu tiên của <code>opts.limiter.duration</code>; và Demo 4 in <code>BO QUA</code> cho <code>BK-5201-DUP</code> trong khi vẫn giữ <code>ok: 4</code> và hạn mức ngày <code>4/4</code>.</p>
 </div>
@@ -4695,7 +4695,7 @@ try {
   }
   const insPart = db.prepare('INSERT INTO participants VALUES (?, ?)');
   db.exec('BEGIN');
-  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@fpt.edu.vn&#96;);
+  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@demo.local&#96;);
   db.exec('COMMIT');
 
   // =========================================================================
@@ -4785,14 +4785,14 @@ try {
   await Promise.all([wMailA.waitUntilReady(), wMailB.waitUntilReady()]);
 
   const mailJobs = [
-    { idemKey: 'm1', to: 'team1@fpt.edu.vn' },
+    { idemKey: 'm1', to: 'team1@demo.local' },
     { idemKey: 'm2', to: 'bad-email' },
-    { idemKey: 'm3', to: 'team3@fpt.edu.vn' },
-    { idemKey: 'm4', to: 'team4@fpt.edu.vn' },
-    { idemKey: 'm5', to: 'team5@fpt.edu.vn' },
-    { idemKey: 'm6', to: 'team6@fpt.edu.vn' },
-    { idemKey: 'm7', to: 'team7@fpt.edu.vn' },
-    { idemKey: 'm8', to: 'team8@fpt.edu.vn' },
+    { idemKey: 'm3', to: 'team3@demo.local' },
+    { idemKey: 'm4', to: 'team4@demo.local' },
+    { idemKey: 'm5', to: 'team5@demo.local' },
+    { idemKey: 'm6', to: 'team6@demo.local' },
+    { idemKey: 'm7', to: 'team7@demo.local' },
+    { idemKey: 'm8', to: 'team8@demo.local' },
   ];
   await qMail.addBulk(mailJobs.map((d) =&gt; ({
     name: 'send-result',
@@ -5183,7 +5183,7 @@ try {
   }
   const insPart = db.prepare('INSERT INTO participants VALUES (?, ?)');
   db.exec('BEGIN');
-  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@fpt.edu.vn&#96;);
+  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@demo.local&#96;);
   db.exec('COMMIT');
 
   // =========================================================================
@@ -5328,14 +5328,14 @@ try {
   await Promise.all([wMailA.waitUntilReady(), wMailB.waitUntilReady()]);
 
   const mailJobs = [
-    { idemKey: 'm1', to: 'team1@fpt.edu.vn' },
+    { idemKey: 'm1', to: 'team1@demo.local' },
     { idemKey: 'm2', to: 'bad-email' },
-    { idemKey: 'm3', to: 'team3@fpt.edu.vn' },
-    { idemKey: 'm4', to: 'team4@fpt.edu.vn' },
-    { idemKey: 'm5', to: 'team5@fpt.edu.vn' },
-    { idemKey: 'm6', to: 'team6@fpt.edu.vn' },
-    { idemKey: 'm7', to: 'team7@fpt.edu.vn' },
-    { idemKey: 'm8', to: 'team8@fpt.edu.vn' },
+    { idemKey: 'm3', to: 'team3@demo.local' },
+    { idemKey: 'm4', to: 'team4@demo.local' },
+    { idemKey: 'm5', to: 'team5@demo.local' },
+    { idemKey: 'm6', to: 'team6@demo.local' },
+    { idemKey: 'm7', to: 'team7@demo.local' },
+    { idemKey: 'm8', to: 'team8@demo.local' },
   ];
   await qMail.addBulk(mailJobs.map((d) =&gt; ({
     name: 'send-result',
@@ -6197,7 +6197,7 @@ try {
   }
   const insPart = db.prepare('INSERT INTO participants VALUES (?, ?)');
   db.exec('BEGIN');
-  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@fpt.edu.vn&#96;);
+  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@demo.local&#96;);
   db.exec('COMMIT');
 
   // =========================================================================
@@ -6288,14 +6288,14 @@ try {
   await Promise.all([wMailA.waitUntilReady(), wMailB.waitUntilReady()]);
 
   const mailJobs = [
-    { idemKey: 'm1', to: 'team1@fpt.edu.vn' },
+    { idemKey: 'm1', to: 'team1@demo.local' },
     { idemKey: 'm2', to: 'bad-email' },
-    { idemKey: 'm3', to: 'team3@fpt.edu.vn' },
-    { idemKey: 'm4', to: 'team4@fpt.edu.vn' },
-    { idemKey: 'm5', to: 'team5@fpt.edu.vn' },
-    { idemKey: 'm6', to: 'team6@fpt.edu.vn' },
-    { idemKey: 'm7', to: 'team7@fpt.edu.vn' },
-    { idemKey: 'm8', to: 'team8@fpt.edu.vn' },
+    { idemKey: 'm3', to: 'team3@demo.local' },
+    { idemKey: 'm4', to: 'team4@demo.local' },
+    { idemKey: 'm5', to: 'team5@demo.local' },
+    { idemKey: 'm6', to: 'team6@demo.local' },
+    { idemKey: 'm7', to: 'team7@demo.local' },
+    { idemKey: 'm8', to: 'team8@demo.local' },
   ];
   await qMail.addBulk(mailJobs.map((d) =&gt; ({
     name: 'send-result',
@@ -6687,7 +6687,7 @@ try {
   }
   const insPart = db.prepare('INSERT INTO participants VALUES (?, ?)');
   db.exec('BEGIN');
-  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@fpt.edu.vn&#96;);
+  for (let i = 1; i &lt;= 250; i++) insPart.run(i, &#96;coder&#36;{i}@demo.local&#96;);
   db.exec('COMMIT');
 
   // =========================================================================
@@ -6832,14 +6832,14 @@ try {
   await Promise.all([wMailA.waitUntilReady(), wMailB.waitUntilReady()]);
 
   const mailJobs = [
-    { idemKey: 'm1', to: 'team1@fpt.edu.vn' },
+    { idemKey: 'm1', to: 'team1@demo.local' },
     { idemKey: 'm2', to: 'bad-email' },
-    { idemKey: 'm3', to: 'team3@fpt.edu.vn' },
-    { idemKey: 'm4', to: 'team4@fpt.edu.vn' },
-    { idemKey: 'm5', to: 'team5@fpt.edu.vn' },
-    { idemKey: 'm6', to: 'team6@fpt.edu.vn' },
-    { idemKey: 'm7', to: 'team7@fpt.edu.vn' },
-    { idemKey: 'm8', to: 'team8@fpt.edu.vn' },
+    { idemKey: 'm3', to: 'team3@demo.local' },
+    { idemKey: 'm4', to: 'team4@demo.local' },
+    { idemKey: 'm5', to: 'team5@demo.local' },
+    { idemKey: 'm6', to: 'team6@demo.local' },
+    { idemKey: 'm7', to: 'team7@demo.local' },
+    { idemKey: 'm8', to: 'team8@demo.local' },
   ];
   await qMail.addBulk(mailJobs.map((d) =&gt; ({
     name: 'send-result',

@@ -6272,12 +6272,12 @@ KET QUA PHAN A: completed=0 failed=3 (ca 3 job cu dot het 3 luot retry roi chet!
 
 === PHAN B: EXPAND -&gt; MIGRATE -&gt; CONTRACT (KHONG VO MOT JOB NAO) ===
 [Contract Gate - truoc Pha 1] v1={"waiting":2,"prioritized":1,"delayed":1,"active":0,"paused":0,"waitingChildren":0,"failed":0,"scheduler":1} | scannedJobs=4/4 schedulers=1/1 -&gt; readyToRemoveV1Code=false
-[worker-v1.5] OK src=v1 booking=BK-V1-WAIT email=cuong@fpt.edu.vn window=08:00..10:00
-[worker-v1.5] OK src=v1 booking=DIGEST-OLD email=admin@fpt.edu.vn window=00:00..23:59
-[worker-v1.5] OK src=v2 booking=BK-V2-NEW-1 email=em@fpt.edu.vn window=15:00..17:00
-[worker-v1.5] OK src=v1 booking=BK-V1-PRIO email=giang@fpt.edu.vn window=10:00..12:00
+[worker-v1.5] OK src=v1 booking=BK-V1-WAIT email=cuong@demo.local window=08:00..10:00
+[worker-v1.5] OK src=v1 booking=DIGEST-OLD email=admin@demo.local window=00:00..23:59
+[worker-v1.5] OK src=v2 booking=BK-V2-NEW-1 email=em@demo.local window=15:00..17:00
+[worker-v1.5] OK src=v1 booking=BK-V1-PRIO email=giang@demo.local window=10:00..12:00
 [worker-v1.5] REJECTED (Unrecoverable) booking=BK-CORRUPT attemptsMade=1 | reason=INVALID_V2_PAYLOAD: missing bookingId/recipient/window
-[worker-v1.5] OK src=v1 booking=BK-V1-DELAY email=duy@fpt.edu.vn window=13:00..15:00
+[worker-v1.5] OK src=v1 booking=BK-V1-DELAY email=duy@demo.local window=13:00..15:00
 [Contract Gate - sau Pha 2] v1={"waiting":0,"prioritized":0,"delayed":0,"active":0,"paused":0,"waitingChildren":0,"failed":0,"scheduler":0} | scannedJobs=2/2 schedulers=1/1 -&gt; readyToRemoveV1Code=true
 KET QUA PHAN B: v1Upcast=4 v2Native=1 unrecoverableRejected=1</div>
 
@@ -6370,7 +6370,7 @@ const workerBilingual = new Worker(qSafe, async (job) =&gt; {
 
 <p>Real output from one live run on the authoring machine (macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6):</p>
 <div class="out">=== PHAN A: PHIEN BAN THEO job.name (booking-reminder.v1 vs .v2) ===
-[router] job.name=booking-reminder.v1 -&gt; v1-handler: sent reminder to hoa@fpt.edu.vn for BK-301
+[router] job.name=booking-reminder.v1 -&gt; v1-handler: sent reminder to hoa@demo.local for BK-301
 [router] job.name=booking-reminder.v2 -&gt; v2-handler: sent [email+push] to user=usr_42 for BK-302
 KET QUA PHAN A: completed=2 failed=0
 
@@ -6825,12 +6825,12 @@ KET QUA PHAN A: completed=0 failed=3 (ca 3 job cu dot het 3 luot retry roi chet!
 
 === PHAN B: EXPAND -&gt; MIGRATE -&gt; CONTRACT (KHONG VO MOT JOB NAO) ===
 [Contract Gate - truoc Pha 1] v1={"waiting":2,"prioritized":1,"delayed":1,"active":0,"paused":0,"waitingChildren":0,"failed":0,"scheduler":1} | scannedJobs=4/4 schedulers=1/1 -&gt; readyToRemoveV1Code=false
-[worker-v1.5] OK src=v1 booking=BK-V1-WAIT email=cuong@fpt.edu.vn window=08:00..10:00
-[worker-v1.5] OK src=v1 booking=DIGEST-OLD email=admin@fpt.edu.vn window=00:00..23:59
-[worker-v1.5] OK src=v2 booking=BK-V2-NEW-1 email=em@fpt.edu.vn window=15:00..17:00
-[worker-v1.5] OK src=v1 booking=BK-V1-PRIO email=giang@fpt.edu.vn window=10:00..12:00
+[worker-v1.5] OK src=v1 booking=BK-V1-WAIT email=cuong@demo.local window=08:00..10:00
+[worker-v1.5] OK src=v1 booking=DIGEST-OLD email=admin@demo.local window=00:00..23:59
+[worker-v1.5] OK src=v2 booking=BK-V2-NEW-1 email=em@demo.local window=15:00..17:00
+[worker-v1.5] OK src=v1 booking=BK-V1-PRIO email=giang@demo.local window=10:00..12:00
 [worker-v1.5] REJECTED (Unrecoverable) booking=BK-CORRUPT attemptsMade=1 | reason=INVALID_V2_PAYLOAD: missing bookingId/recipient/window
-[worker-v1.5] OK src=v1 booking=BK-V1-DELAY email=duy@fpt.edu.vn window=13:00..15:00
+[worker-v1.5] OK src=v1 booking=BK-V1-DELAY email=duy@demo.local window=13:00..15:00
 [Contract Gate - sau Pha 2] v1={"waiting":0,"prioritized":0,"delayed":0,"active":0,"paused":0,"waitingChildren":0,"failed":0,"scheduler":0} | scannedJobs=2/2 schedulers=1/1 -&gt; readyToRemoveV1Code=true
 KET QUA PHAN B: v1Upcast=4 v2Native=1 unrecoverableRejected=1</div>
 
@@ -6923,7 +6923,7 @@ const workerBilingual = new Worker(qSafe, async (job) =&gt; {
 
 <p>Output thật từ một lần chạy trên máy soạn (macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6):</p>
 <div class="out">=== PHAN A: PHIEN BAN THEO job.name (booking-reminder.v1 vs .v2) ===
-[router] job.name=booking-reminder.v1 -&gt; v1-handler: sent reminder to hoa@fpt.edu.vn for BK-301
+[router] job.name=booking-reminder.v1 -&gt; v1-handler: sent reminder to hoa@demo.local for BK-301
 [router] job.name=booking-reminder.v2 -&gt; v2-handler: sent [email+push] to user=usr_42 for BK-302
 KET QUA PHAN A: completed=2 failed=0
 

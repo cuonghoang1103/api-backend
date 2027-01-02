@@ -470,8 +470,8 @@ export async function startEmailConsumer(amqpUrl: string) {
 
 <pre><code class="language-javascript"><span class="tok-comment">// Excerpt from chay/job-7-1-rabbitmq/03-doi-chieu-bullmq-vs-amqp.mjs (real BullMQ 5.81.6 + Redis 8.2.2)</span>
 const jobOpts = { attempts: 3, backoff: { type: 'exponential', delay: 80 } };
-await queue.add('send-email', { bookingId: 'BK-701', to: 'cuong@fpt.edu.vn' }, { ...jobOpts, jobId: 'mail-BK-701' });
-await queue.add('send-email', { bookingId: 'BK-702', to: 'linh@fpt.edu.vn' },  { ...jobOpts, jobId: 'mail-BK-702' });
+await queue.add('send-email', { bookingId: 'BK-701', to: 'cuong@demo.local' }, { ...jobOpts, jobId: 'mail-BK-701' });
+await queue.add('send-email', { bookingId: 'BK-702', to: 'linh@demo.local' },  { ...jobOpts, jobId: 'mail-BK-702' });
 await queue.add('send-email', { bookingId: 'BK-703', to: 'sai-email' },        { ...jobOpts, jobId: 'mail-BK-703' });
 
 <span class="tok-comment">// Inside Worker: transient SMTP error throws plain Error (auto exponential backoff);</span>
@@ -479,10 +479,10 @@ await queue.add('send-email', { bookingId: 'BK-703', to: 'sai-email' },        {
 
 <pre><code class="language-bash">node chay/job-7-1-rabbitmq/03-doi-chieu-bullmq-vs-amqp.mjs</code></pre>
 
-<div class="out">[+ 11ms] [MOCK-MAIL] gui xac nhan BK-701 -&gt; cuong@fpt.edu.vn (attempt=1)
+<div class="out">[+ 11ms] [MOCK-MAIL] gui xac nhan BK-701 -&gt; cuong@demo.local (attempt=1)
 [+ 11ms] [BULLMQ] BK-702 loi tam thoi SMTP (attempt=1) -&gt; nem Error de BullMQ tu backoff
 [+ 12ms] [BULLMQ] BK-703 sai dinh dang email (sai-email) -&gt; nem UnrecoverableError (bo qua retry)
-[+159ms] [MOCK-MAIL] BK-702 thu lai thanh cong -&gt; linh@fpt.edu.vn (attempt=2)
+[+159ms] [MOCK-MAIL] BK-702 thu lai thanh cong -&gt; linh@demo.local (attempt=2)
 
 === TRANG THAI BULLMQ 5 SAU KHI CHAY 3 JOB ===
 Dem trang thai: completed=2 | failed=1 | delayed=0 | waiting=0
@@ -1138,8 +1138,8 @@ export async function startEmailConsumer(amqpUrl: string) {
 
 <pre><code class="language-javascript"><span class="tok-comment">// Trích chay/job-7-1-rabbitmq/03-doi-chieu-bullmq-vs-amqp.mjs (BullMQ 5.81.6 + Redis 8.2.2 thật)</span>
 const jobOpts = { attempts: 3, backoff: { type: 'exponential', delay: 80 } };
-await queue.add('send-email', { bookingId: 'BK-701', to: 'cuong@fpt.edu.vn' }, { ...jobOpts, jobId: 'mail-BK-701' });
-await queue.add('send-email', { bookingId: 'BK-702', to: 'linh@fpt.edu.vn' },  { ...jobOpts, jobId: 'mail-BK-702' });
+await queue.add('send-email', { bookingId: 'BK-701', to: 'cuong@demo.local' }, { ...jobOpts, jobId: 'mail-BK-701' });
+await queue.add('send-email', { bookingId: 'BK-702', to: 'linh@demo.local' },  { ...jobOpts, jobId: 'mail-BK-702' });
 await queue.add('send-email', { bookingId: 'BK-703', to: 'sai-email' },        { ...jobOpts, jobId: 'mail-BK-703' });
 
 <span class="tok-comment">// Trong Worker: lỗi SMTP tạm thời ném Error thường (BullMQ tự lùi dần theo hàm mũ);</span>
@@ -1147,10 +1147,10 @@ await queue.add('send-email', { bookingId: 'BK-703', to: 'sai-email' },        {
 
 <pre><code class="language-bash">node chay/job-7-1-rabbitmq/03-doi-chieu-bullmq-vs-amqp.mjs</code></pre>
 
-<div class="out">[+ 11ms] [MOCK-MAIL] gui xac nhan BK-701 -&gt; cuong@fpt.edu.vn (attempt=1)
+<div class="out">[+ 11ms] [MOCK-MAIL] gui xac nhan BK-701 -&gt; cuong@demo.local (attempt=1)
 [+ 11ms] [BULLMQ] BK-702 loi tam thoi SMTP (attempt=1) -&gt; nem Error de BullMQ tu backoff
 [+ 12ms] [BULLMQ] BK-703 sai dinh dang email (sai-email) -&gt; nem UnrecoverableError (bo qua retry)
-[+159ms] [MOCK-MAIL] BK-702 thu lai thanh cong -&gt; linh@fpt.edu.vn (attempt=2)
+[+159ms] [MOCK-MAIL] BK-702 thu lai thanh cong -&gt; linh@demo.local (attempt=2)
 
 === TRANG THAI BULLMQ 5 SAU KHI CHAY 3 JOB ===
 Dem trang thai: completed=2 | failed=1 | delayed=0 | waiting=0
@@ -4097,13 +4097,13 @@ const sqliteAdapter = new SqliteOutboxNotificationAdapter();
 await bullAdapter.worker.waitUntilReady();
 
 const serviceA = new BookingService(bullAdapter);
-await serviceA.createBooking('BK-9101', 'cuong@fpt.edu.vn');
+await serviceA.createBooking('BK-9101', 'cuong@demo.local');
 const cancelledA = await serviceA.cancelBooking('BK-9101');
 await bullAdapter.waitSentCount(1);
 const statsA = await bullAdapter.stats();
 
 const serviceB = new BookingService(sqliteAdapter);
-await serviceB.createBooking('BK-9101', 'cuong@fpt.edu.vn');
+await serviceB.createBooking('BK-9101', 'cuong@demo.local');
 const cancelledB = await serviceB.cancelBooking('BK-9101');
 sqliteAdapter.drainDueJobs();
 const statsB = sqliteAdapter.stats();
@@ -4111,8 +4111,8 @@ console.log('Identical:', JSON.stringify(statsA) === JSON.stringify(statsB) &amp
 await bullAdapter.close(); sqliteAdapter.db.close();</code></pre>
 
 <div class="out">=== CHAY CUNG 1 BOOKING SERVICE TREN 2 ADAPTER KHAC NHAU ===
-[Adapter 1: BullMQ/Redis] da gui=confirm-email:BK-9101-&gt;cuong@fpt.edu.vn | huy nhac lich=true | delayed con lai=0
-[Adapter 2: SQLiteOutbox] da gui=confirm-email:BK-9101-&gt;cuong@fpt.edu.vn | huy nhac lich=true | delayed con lai=0
+[Adapter 1: BullMQ/Redis] da gui=confirm-email:BK-9101-&gt;cuong@demo.local | huy nhac lich=true | delayed con lai=0
+[Adapter 2: SQLiteOutbox] da gui=confirm-email:BK-9101-&gt;cuong@demo.local | huy nhac lich=true | delayed con lai=0
 Ket qua nghiep vu hai adapter giong het nhau: true</div>
 
 <p><em>(Measured on the authoring machine: macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6.)</em> If your startup later moves to AWS Serverless, you write one new adapter implementing the same domain port without touching <code>BookingService</code> (illustrative TypeScript snippet — not executed here because this machine has no AWS SDK or cloud credentials; equivalent swappable adapter behavior was just verified in Demo 3 above):</p>
@@ -4752,13 +4752,13 @@ const sqliteAdapter = new SqliteOutboxNotificationAdapter();
 await bullAdapter.worker.waitUntilReady();
 
 const serviceA = new BookingService(bullAdapter);
-await serviceA.createBooking('BK-9101', 'cuong@fpt.edu.vn');
+await serviceA.createBooking('BK-9101', 'cuong@demo.local');
 const cancelledA = await serviceA.cancelBooking('BK-9101');
 await bullAdapter.waitSentCount(1);
 const statsA = await bullAdapter.stats();
 
 const serviceB = new BookingService(sqliteAdapter);
-await serviceB.createBooking('BK-9101', 'cuong@fpt.edu.vn');
+await serviceB.createBooking('BK-9101', 'cuong@demo.local');
 const cancelledB = await serviceB.cancelBooking('BK-9101');
 sqliteAdapter.drainDueJobs();
 const statsB = sqliteAdapter.stats();
@@ -4766,8 +4766,8 @@ console.log('Identical:', JSON.stringify(statsA) === JSON.stringify(statsB) &amp
 await bullAdapter.close(); sqliteAdapter.db.close();</code></pre>
 
 <div class="out">=== CHAY CUNG 1 BOOKING SERVICE TREN 2 ADAPTER KHAC NHAU ===
-[Adapter 1: BullMQ/Redis] da gui=confirm-email:BK-9101-&gt;cuong@fpt.edu.vn | huy nhac lich=true | delayed con lai=0
-[Adapter 2: SQLiteOutbox] da gui=confirm-email:BK-9101-&gt;cuong@fpt.edu.vn | huy nhac lich=true | delayed con lai=0
+[Adapter 1: BullMQ/Redis] da gui=confirm-email:BK-9101-&gt;cuong@demo.local | huy nhac lich=true | delayed con lai=0
+[Adapter 2: SQLiteOutbox] da gui=confirm-email:BK-9101-&gt;cuong@demo.local | huy nhac lich=true | delayed con lai=0
 Ket qua nghiep vu hai adapter giong het nhau: true</div>
 
 <p><em>(Đo trên máy soạn: macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6.)</em> Nếu sau này dự án lên AWS Serverless, bạn chỉ viết thêm một adapter mới khớp đúng <code>NotificationPort</code> mà không đụng tới <code>BookingService</code> (đoạn mã TypeScript dưới đây chỉ minh hoạ — không chạy trong bài vì cần gói <code>@aws-sdk/client-sqs</code> và tài khoản AWS; hành vi tráo adapter tương đương đã chạy thật ở Demo 3 phía trên):</p>

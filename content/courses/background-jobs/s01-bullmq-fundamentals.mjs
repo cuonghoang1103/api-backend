@@ -3737,7 +3737,7 @@ db.exec(&#96;
   );
 &#96;);
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?)').run('U-42', 'cuong.old@fpt.edu.vn', 'Nguyễn Cường');
+db.prepare('INSERT INTO users VALUES (?, ?, ?)').run('U-42', 'cuong.old@demo.local', 'Nguyễn Cường');
 db.prepare('INSERT INTO room_catalog VALUES (?, ?)').run('Lab-302', 50000);
 db.prepare('INSERT INTO bookings VALUES (?, ?, ?, ?, ?)').run('BK-101', 'U-42', 'Lab-302', 'CONFIRMED', 50000);
 db.prepare('INSERT INTO bookings VALUES (?, ?, ?, ?, ?)').run('BK-102', 'U-42', 'Lab-302', 'CONFIRMED', 50000);
@@ -3781,12 +3781,12 @@ try {
   console.log('Dữ liệu lúc đẩy -&gt; email:', snap101.email, '| BK-101:', snap101.status, '| BK-102:', snap102.status, '| phí phòng:', snap101.quoted_fee_vnd);
 
   <span class="tok-comment">// T=1: Database changes while jobs are waiting in Redis</span>
-  db.prepare('UPDATE users SET email = ? WHERE id = ?').run('cuong.new@fpt.edu.vn', 'U-42');
+  db.prepare('UPDATE users SET email = ? WHERE id = ?').run('cuong.new@demo.local', 'U-42');
   db.prepare('UPDATE bookings SET status = ? WHERE id = ?').run('CANCELLED', 'BK-102');
   db.prepare('UPDATE room_catalog SET current_fee_vnd = ? WHERE room = ?').run(75000, 'Lab-302');
 
   console.log('&#92;n=== T=1: Trước khi Worker kịp chạy, CSDL đã đổi ===');
-  console.log('Users đổi email -&gt; cuong.new@fpt.edu.vn | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND');
+  console.log('Users đổi email -&gt; cuong.new@demo.local | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND');
 
   <span class="tok-comment">// T=2: Workers process both queues</span>
   const fatDone = new Promise((resolve) =&gt; {
@@ -3889,17 +3889,17 @@ try {
 }</code></pre>
 
 <div class="out">=== T=0: Producer đã đẩy BK-101 và BK-102 vào hai hàng đợi ===
-Dữ liệu lúc đẩy -&gt; email: cuong.old@fpt.edu.vn | BK-101: CONFIRMED | BK-102: CONFIRMED | phí phòng: 50000
+Dữ liệu lúc đẩy -&gt; email: cuong.old@demo.local | BK-101: CONFIRMED | BK-102: CONFIRMED | phí phòng: 50000
 
 === T=1: Trước khi Worker kịp chạy, CSDL đã đổi ===
-Users đổi email -&gt; cuong.new@fpt.edu.vn | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND
+Users đổi email -&gt; cuong.new@demo.local | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND
 
 --- Cách 1 (SAI): Nhét cả object vào job.data ---
-[FAT  Worker] Gửi email XÁC NHẬN BK-101 tới cuong.old@fpt.edu.vn | trạng thái=CONFIRMED | phí=50000 VND
-[FAT  Worker] Gửi email XÁC NHẬN BK-102 tới cuong.old@fpt.edu.vn | trạng thái=CONFIRMED | phí=50000 VND
+[FAT  Worker] Gửi email XÁC NHẬN BK-101 tới cuong.old@demo.local | trạng thái=CONFIRMED | phí=50000 VND
+[FAT  Worker] Gửi email XÁC NHẬN BK-102 tới cuong.old@demo.local | trạng thái=CONFIRMED | phí=50000 VND
 
 --- Cách 2 (ĐÚNG): Chỉ gửi ID, Worker đọc lại CSDL (vẫn giữ phí chốt đơn trong bảng bookings) ---
-[THIN Worker] Gửi email XÁC NHẬN BK-101 tới cuong.new@fpt.edu.vn | trạng thái=CONFIRMED | phí chốt đơn=50000 VND
+[THIN Worker] Gửi email XÁC NHẬN BK-101 tới cuong.new@demo.local | trạng thái=CONFIRMED | phí chốt đơn=50000 VND
 [THIN Worker] Bỏ qua BK-102: trạng thái mới nhất là CANCELLED (KHÔNG gửi email xác nhận nhầm)
 
 === PHẦN B: Mẫu Claim Check cho ảnh minh chứng 256 KB ===
@@ -3909,7 +3909,7 @@ Kích thước payload Redis: Claim Check = 131 byte vs nhét base64 = 349546 by
 
 <p>Look closely at both halves of that real run:</p>
 <ol>
-  <li><strong>Freshness + frozen fee at the same time:</strong> The thin Worker sent <code>BK-101</code> to <code>cuong.new@fpt.edu.vn</code>, skipped the cancelled <code>BK-102</code> cleanly, and <em>still</em> printed the original 50,000 VND fee (not the new 75,000 VND catalog price) because <code>quoted_fee_vnd</code> lives in the <code>bookings</code> table! You get freshness where you need it and immutability where you need it, without bloating Redis.</li>
+  <li><strong>Freshness + frozen fee at the same time:</strong> The thin Worker sent <code>BK-101</code> to <code>cuong.new@demo.local</code>, skipped the cancelled <code>BK-102</code> cleanly, and <em>still</em> printed the original 50,000 VND fee (not the new 75,000 VND catalog price) because <code>quoted_fee_vnd</code> lives in the <code>bookings</code> table! You get freshness where you need it and immutability where you need it, without bloating Redis.</li>
   <li><strong>2,668× smaller in Redis:</strong> Even a modest 256 KB evidence photo turns into 349,546 bytes as base64 JSON, whereas the Claim Check ticket is just <strong>131 bytes</strong>. On a 5 MB smartphone photo, base64 would bloat to ~6.7 MB per job — 100 concurrent uploads would swallow 670 MB of Redis RAM!</li>
 </ol>
 
@@ -4517,7 +4517,7 @@ app.get('/api/v1/reports/:reportJobId', requireAuth, async (req, res) =&gt; {
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
   <ol>
-    <li>Run <code>node chay/job-1-3-du-lieu/01-id-vs-object-va-du-lieu-cu.mjs</code> and verify that <code>[FAT Worker]</code> emails the old address and confirms the cancelled <code>BK-102</code>, while <code>[THIN Worker]</code> sends to <code>cuong.new@fpt.edu.vn</code> and skips <code>BK-102</code>. Now insert a third booking <code>BK-103</code>, enqueue it into <code>qThin</code>, and <code>DELETE</code> it from SQLite before Workers start; also change <code>wThin</code>'s completion condition from <code>if (++n === 2) resolve();</code> to <code>3</code> (otherwise <code>thinDone</code> resolves right after <code>BK-102</code> before <code>BK-103</code> finishes — and update <code>wFat</code> to <code>3</code> as well if you also enqueue <code>BK-103</code> into <code>qFat</code>) and log <code>result</code> inside <code>wThin.on('completed', (job, result) =&gt; { console.log('[THIN completed]', job.data.bookingId, result); ... })</code> so you can confirm <code>{ skipped: true, reason: 'not_found' }</code> on screen instead of crashing.</li>
+    <li>Run <code>node chay/job-1-3-du-lieu/01-id-vs-object-va-du-lieu-cu.mjs</code> and verify that <code>[FAT Worker]</code> emails the old address and confirms the cancelled <code>BK-102</code>, while <code>[THIN Worker]</code> sends to <code>cuong.new@demo.local</code> and skips <code>BK-102</code>. Now insert a third booking <code>BK-103</code>, enqueue it into <code>qThin</code>, and <code>DELETE</code> it from SQLite before Workers start; also change <code>wThin</code>'s completion condition from <code>if (++n === 2) resolve();</code> to <code>3</code> (otherwise <code>thinDone</code> resolves right after <code>BK-102</code> before <code>BK-103</code> finishes — and update <code>wFat</code> to <code>3</code> as well if you also enqueue <code>BK-103</code> into <code>qFat</code>) and log <code>result</code> inside <code>wThin.on('completed', (job, result) =&gt; { console.log('[THIN completed]', job.data.bookingId, result); ... })</code> so you can confirm <code>{ skipped: true, reason: 'not_found' }</code> on screen instead of crashing.</li>
     <li>Run <code>node chay/job-1-3-du-lieu/02-kich-thuoc-size-limit-va-json.mjs</code>. Observe the 3.01× <code>Buffer</code> inflation, the 10× RAM jump, and how <code>vnText</code> fails <code>sizeLimit: 4096</code> despite having only 3,650 JS characters. Next, change <code>rawBuf</code> fill byte from <code>65</code> (2 digits) to <code>255</code> (3 digits) and measure how much higher the <code>Buffer</code> JSON inflation jumps (hint: close to 4×!).</li>
     <li>Write a tiny helper <code>safeUpdateData(job, data, maxBytes = 4096)</code> in a copy of <code>02-kich-thuoc-size-limit-va-json.mjs</code> that checks <code>Buffer.byteLength(JSON.stringify(data), 'utf8') &gt; maxBytes</code> before calling <code>job.updateData(data)</code>, and verify that <code>bigUpdate</code> (6,051 bytes) is now blocked cleanly.</li>
     <li>Run <code>node chay/job-1-3-du-lieu/03-ket-qua-returnvalue-va-stream.mjs</code>. Verify that <code>bull:labflow-ret-leak:events</code> consumes 544.1 KB even though <code>getJob('1')</code> is <code>undefined</code>. Then change <code>circular-return</code> to return <code>{ ok: true, id: j.data.id }</code> and confirm the job completes with zero errors.</li>
@@ -4664,7 +4664,7 @@ db.exec(&#96;
   );
 &#96;);
 
-db.prepare('INSERT INTO users VALUES (?, ?, ?)').run('U-42', 'cuong.old@fpt.edu.vn', 'Nguyễn Cường');
+db.prepare('INSERT INTO users VALUES (?, ?, ?)').run('U-42', 'cuong.old@demo.local', 'Nguyễn Cường');
 db.prepare('INSERT INTO room_catalog VALUES (?, ?)').run('Lab-302', 50000);
 db.prepare('INSERT INTO bookings VALUES (?, ?, ?, ?, ?)').run('BK-101', 'U-42', 'Lab-302', 'CONFIRMED', 50000);
 db.prepare('INSERT INTO bookings VALUES (?, ?, ?, ?, ?)').run('BK-102', 'U-42', 'Lab-302', 'CONFIRMED', 50000);
@@ -4708,12 +4708,12 @@ try {
   console.log('Dữ liệu lúc đẩy -&gt; email:', snap101.email, '| BK-101:', snap101.status, '| BK-102:', snap102.status, '| phí phòng:', snap101.quoted_fee_vnd);
 
   <span class="tok-comment">// === T=1: Trong lúc job đang nằm chờ, dữ liệu trong CSDL thay đổi ===</span>
-  db.prepare('UPDATE users SET email = ? WHERE id = ?').run('cuong.new@fpt.edu.vn', 'U-42');
+  db.prepare('UPDATE users SET email = ? WHERE id = ?').run('cuong.new@demo.local', 'U-42');
   db.prepare('UPDATE bookings SET status = ? WHERE id = ?').run('CANCELLED', 'BK-102');
   db.prepare('UPDATE room_catalog SET current_fee_vnd = ? WHERE room = ?').run(75000, 'Lab-302');
 
   console.log('&#92;n=== T=1: Trước khi Worker kịp chạy, CSDL đã đổi ===');
-  console.log('Users đổi email -&gt; cuong.new@fpt.edu.vn | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND');
+  console.log('Users đổi email -&gt; cuong.new@demo.local | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND');
 
   <span class="tok-comment">// === T=2: Hai Worker lần lượt xử lý ===</span>
   const fatDone = new Promise((resolve) =&gt; {
@@ -4816,17 +4816,17 @@ try {
 }</code></pre>
 
 <div class="out">=== T=0: Producer đã đẩy BK-101 và BK-102 vào hai hàng đợi ===
-Dữ liệu lúc đẩy -&gt; email: cuong.old@fpt.edu.vn | BK-101: CONFIRMED | BK-102: CONFIRMED | phí phòng: 50000
+Dữ liệu lúc đẩy -&gt; email: cuong.old@demo.local | BK-101: CONFIRMED | BK-102: CONFIRMED | phí phòng: 50000
 
 === T=1: Trước khi Worker kịp chạy, CSDL đã đổi ===
-Users đổi email -&gt; cuong.new@fpt.edu.vn | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND
+Users đổi email -&gt; cuong.new@demo.local | BK-102 -&gt; CANCELLED | Giá niêm yết Lab-302 -&gt; 75000 VND
 
 --- Cách 1 (SAI): Nhét cả object vào job.data ---
-[FAT  Worker] Gửi email XÁC NHẬN BK-101 tới cuong.old@fpt.edu.vn | trạng thái=CONFIRMED | phí=50000 VND
-[FAT  Worker] Gửi email XÁC NHẬN BK-102 tới cuong.old@fpt.edu.vn | trạng thái=CONFIRMED | phí=50000 VND
+[FAT  Worker] Gửi email XÁC NHẬN BK-101 tới cuong.old@demo.local | trạng thái=CONFIRMED | phí=50000 VND
+[FAT  Worker] Gửi email XÁC NHẬN BK-102 tới cuong.old@demo.local | trạng thái=CONFIRMED | phí=50000 VND
 
 --- Cách 2 (ĐÚNG): Chỉ gửi ID, Worker đọc lại CSDL (vẫn giữ phí chốt đơn trong bảng bookings) ---
-[THIN Worker] Gửi email XÁC NHẬN BK-101 tới cuong.new@fpt.edu.vn | trạng thái=CONFIRMED | phí chốt đơn=50000 VND
+[THIN Worker] Gửi email XÁC NHẬN BK-101 tới cuong.new@demo.local | trạng thái=CONFIRMED | phí chốt đơn=50000 VND
 [THIN Worker] Bỏ qua BK-102: trạng thái mới nhất là CANCELLED (KHÔNG gửi email xác nhận nhầm)
 
 === PHẦN B: Mẫu Claim Check cho ảnh minh chứng 256 KB ===
@@ -4836,7 +4836,7 @@ Kích thước payload Redis: Claim Check = 131 byte vs nhét base64 = 349546 by
 
 <p>Nhìn kỹ cả hai nửa kết quả chạy thật ở trên:</p>
 <ol>
-  <li><strong>Vừa tươi mới vừa giữ đúng giá chốt đơn:</strong> Worker dùng ID mỏng đã gửi <code>BK-101</code> đúng tới <code>cuong.new@fpt.edu.vn</code>, bỏ qua gọn đơn <code>BK-102</code> đã bị huỷ, mà <em>vẫn</em> in đúng phí chốt đơn 50.000 VND (không bị nhảy theo bảng giá mới 75.000 VND) nhờ cột <code>quoted_fee_vnd</code> nằm trong bảng <code>bookings</code>! Bạn có dữ liệu tươi ở chỗ cần tươi và bất biến ở chỗ cần đóng băng mà không làm phình Redis.</li>
+  <li><strong>Vừa tươi mới vừa giữ đúng giá chốt đơn:</strong> Worker dùng ID mỏng đã gửi <code>BK-101</code> đúng tới <code>cuong.new@demo.local</code>, bỏ qua gọn đơn <code>BK-102</code> đã bị huỷ, mà <em>vẫn</em> in đúng phí chốt đơn 50.000 VND (không bị nhảy theo bảng giá mới 75.000 VND) nhờ cột <code>quoted_fee_vnd</code> nằm trong bảng <code>bookings</code>! Bạn có dữ liệu tươi ở chỗ cần tươi và bất biến ở chỗ cần đóng băng mà không làm phình Redis.</li>
   <li><strong>Nhỏ hơn 2.668 lần trong Redis:</strong> Chỉ một tấm ảnh minh chứng 256 KB khi mã hoá base64 thành JSON đã thành 349.546 byte, trong khi thẻ Claim Check chỉ tốn đúng <strong>131 byte</strong>. Với một ảnh chụp điện thoại 5 MB, base64 sẽ phình lên ~6,7 MB mỗi job — chỉ cần 100 sinh viên nộp ảnh cùng lúc là bay ngay ~670 MB RAM Redis!</li>
 </ol>
 
@@ -5447,7 +5447,7 @@ app.get('/api/v1/reports/:reportJobId', requireAuth, async (req, res) =&gt; {
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
   <ol>
-    <li>Chạy <code>node chay/job-1-3-du-lieu/01-id-vs-object-va-du-lieu-cu.mjs</code> và kiểm chứng: <code>[FAT Worker]</code> gửi nhầm về email cũ và xác nhận luôn đơn <code>BK-102</code> đã huỷ, trong khi <code>[THIN Worker]</code> gửi đúng tới <code>cuong.new@fpt.edu.vn</code> và bỏ qua <code>BK-102</code>. Tiếp theo, thêm đơn thứ ba <code>BK-103</code> vào SQLite, đẩy nó vào <code>qThin</code> rồi chạy lệnh <code>DELETE</code> xoá hẳn <code>BK-103</code> khỏi SQLite trước khi Worker chạy; nhớ đổi điều kiện kết thúc của <code>wThin</code> từ <code>if (++n === 2) resolve();</code> thành <code>3</code> (nếu không <code>thinDone</code> sẽ kết thúc ngay sau <code>BK-102</code> trước khi <code>BK-103</code> chạy xong — và đổi <code>wFat</code> sang <code>3</code> tương tự nếu bạn đẩy <code>BK-103</code> vào cả <code>qFat</code>) đồng thời thêm <code>console.log('[THIN completed]', job.data.bookingId, result)</code> trong <code>wThin.on('completed', (job, result) =&gt; ...)</code> để nhìn tận mắt <code>{ skipped: true, reason: 'not_found' }</code> êm đẹp thay vì văng lỗi.</li>
+    <li>Chạy <code>node chay/job-1-3-du-lieu/01-id-vs-object-va-du-lieu-cu.mjs</code> và kiểm chứng: <code>[FAT Worker]</code> gửi nhầm về email cũ và xác nhận luôn đơn <code>BK-102</code> đã huỷ, trong khi <code>[THIN Worker]</code> gửi đúng tới <code>cuong.new@demo.local</code> và bỏ qua <code>BK-102</code>. Tiếp theo, thêm đơn thứ ba <code>BK-103</code> vào SQLite, đẩy nó vào <code>qThin</code> rồi chạy lệnh <code>DELETE</code> xoá hẳn <code>BK-103</code> khỏi SQLite trước khi Worker chạy; nhớ đổi điều kiện kết thúc của <code>wThin</code> từ <code>if (++n === 2) resolve();</code> thành <code>3</code> (nếu không <code>thinDone</code> sẽ kết thúc ngay sau <code>BK-102</code> trước khi <code>BK-103</code> chạy xong — và đổi <code>wFat</code> sang <code>3</code> tương tự nếu bạn đẩy <code>BK-103</code> vào cả <code>qFat</code>) đồng thời thêm <code>console.log('[THIN completed]', job.data.bookingId, result)</code> trong <code>wThin.on('completed', (job, result) =&gt; ...)</code> để nhìn tận mắt <code>{ skipped: true, reason: 'not_found' }</code> êm đẹp thay vì văng lỗi.</li>
     <li>Chạy <code>node chay/job-1-3-du-lieu/02-kich-thuoc-size-limit-va-json.mjs</code>. Quan sát độ phình 3,01 lần của <code>Buffer</code>, mức RAM gấp 10 lần, và cách <code>vnText</code> bị <code>sizeLimit: 4096</code> chặn dù chỉ có 3.650 ký tự JS. Thử sửa byte lấp đầy của <code>rawBuf</code> từ <code>65</code> (2 chữ số) sang <code>255</code> (3 chữ số) rồi đo xem độ phình JSON của <code>Buffer</code> nhảy lên bao nhiêu lần (gợi ý: sát 4 lần!).</li>
     <li>Tạo một bản sao của <code>02-kich-thuoc-size-limit-va-json.mjs</code> và viết thêm hàm bọc <code>safeUpdateData(job, data, maxBytes = 4096)</code> kiểm <code>Buffer.byteLength(JSON.stringify(data), 'utf8') &gt; maxBytes</code> trước khi gọi <code>job.updateData(data)</code>, rồi chứng minh <code>bigUpdate</code> (6.051 byte) đã bị chặn sạch trước khi chạm Redis.</li>
     <li>Chạy <code>node chay/job-1-3-du-lieu/03-ket-qua-returnvalue-va-stream.mjs</code>. Xác nhận <code>bull:labflow-ret-leak:events</code> vẫn chiếm 544,1 KB dù <code>getJob('1')</code> trả <code>undefined</code>. Sau đó sửa <code>circular-return</code> để trả <code>{ ok: true, id: j.data.id }</code> và xác nhận job hoàn thành sạch không còn lỗi.</li>
@@ -5921,7 +5921,7 @@ async function runMemoryScenario(raw, connection, queueName, removeOnComplete, t
     const finished = new Promise((resolve) =&gt; {
       worker = new Worker(
         queueName,
-        async (job) =&gt; ({ sentTo: &#96;sv&#36;{job.data.seq}@fpt.edu.vn&#96;, ok: true }),
+        async (job) =&gt; ({ sentTo: &#96;sv&#36;{job.data.seq}@demo.local&#96;, ok: true }),
         { connection, concurrency: 20 },
       );
       worker.on('error', (err) =&gt; console.error(&#96;[&#36;{queueName}] LỖI:&#96;, err.message));
@@ -6735,7 +6735,7 @@ async function runMemoryScenario(raw, connection, queueName, removeOnComplete, t
     const finished = new Promise((resolve) =&gt; {
       worker = new Worker(
         queueName,
-        async (job) =&gt; ({ sentTo: &#96;sv&#36;{job.data.seq}@fpt.edu.vn&#96;, ok: true }),
+        async (job) =&gt; ({ sentTo: &#96;sv&#36;{job.data.seq}@demo.local&#96;, ok: true }),
         { connection, concurrency: 20 },
       );
       worker.on('error', (err) =&gt; console.error(&#96;[&#36;{queueName}] LỖI:&#96;, err.message));
@@ -7169,9 +7169,9 @@ export async function scheduleOrRescheduleReminder(bookingId: string, startsAtMs
 <h3>2. Five mandatory requirements and automated self-check</h3>
 <p>Copy <code>chay/job-1-5-lab/01-khoi-dau-hong.mjs</code> to your own workspace and repair every flaw until <strong>all 5 automated scorecard lines print <code>PASS</code></strong> and the script shuts down with zero errors or lingering processes:</p>
 <ol>
-  <li><strong>Thin payload, <code>sizeLimit</code>, live DB truth &amp; lean <code>returnvalue</code> (Lesson 1.3):</strong> Configure <code>sizeLimit: 2048</code> (UTF-8 bytes) and <code>keepLogs: 5</code> on <code>uniprint-orders</code> so oversized base64 payloads throw <code>exceeds the limit 2048 bytes</code> before touching Redis. Enqueue only <code>{ schemaVersion: 1, orderId }</code>; query live SQLite inside the Worker so <code>ORD-301</code> mails <code>new-301@fpt.edu.vn</code> and cancelled <code>ORD-302</code> is skipped. Store heavy output in sandbox storage (Claim Check) and return only a small pointer so <code>MEMORY USAGE ...:events SAMPLES 0</code> stays under <code>32 KB</code> (and <code>getJobLogs('print-ORD-301')</code> keeps exactly 5/7 lines).</li>
+  <li><strong>Thin payload, <code>sizeLimit</code>, live DB truth &amp; lean <code>returnvalue</code> (Lesson 1.3):</strong> Configure <code>sizeLimit: 2048</code> (UTF-8 bytes) and <code>keepLogs: 5</code> on <code>uniprint-orders</code> so oversized base64 payloads throw <code>exceeds the limit 2048 bytes</code> before touching Redis. Enqueue only <code>{ schemaVersion: 1, orderId }</code>; query live SQLite inside the Worker so <code>ORD-301</code> mails <code>new-301@demo.local</code> and cancelled <code>ORD-302</code> is skipped. Store heavy output in sandbox storage (Claim Check) and return only a small pointer so <code>MEMORY USAGE ...:events SAMPLES 0</code> stays under <code>32 KB</code> (and <code>getJobLogs('print-ORD-301')</code> keeps exactly 5/7 lines).</li>
   <li><strong>Escape the <code>priority: 0</code> trap (Lesson 1.4):</strong> Define explicit positive priority tiers (<code>PRIORITY = { EXPRESS: 1, STANDARD: 5, BULK: 10 }</code>) and pass <code>priority</code> on <strong>every</strong> job in the shared queue — never leave Bulk jobs at default <code>priority: 0</code>. Even when cancelled <code>ORD-302</code> is skipped after querying SQLite, still record its dequeue position in <code>execOrder</code> (e.g., <code>ORD-302(EXPRESS:SKIPPED)</code>) before returning so all 4 print orders are counted and the log proves both <code>EXPRESS</code> orders are picked ahead of both <code>BULK</code> orders.</li>
-  <li><strong>Custom <code>jobId</code>, balanced retention &amp; dynamic <code>delay</code> operations (Lessons 1.1 &amp; 1.4):</strong> Replace <code>removeOnComplete: true</code> / <code>removeOnFail: false</code> with bounded <code>KeepJobs</code> (<code>removeOnComplete: { count: 100, age: 3600 }</code>, <code>removeOnFail: { count: 200, age: 86400 }</code>) and valid custom <code>jobId</code>s (<code>print-ORD-301</code>, <code>pickup-ORD-301</code> — no <code>:</code>, not pure integers). Verify <code>getJobState('print-ORD-301') === 'completed'</code>, re-adding <code>print-ORD-301</code> prints only once and fires <code>duplicated &gt;= 1</code>, <code>pickup-ORD-301</code> reschedules cleanly via <code>job.changeDelay(250)</code> and completes with <code>remindedEmail: 'new-301@fpt.edu.vn'</code>, and cancelled <code>pickup-ORD-302</code> is removed via <code>job.remove()</code> (state <code>'unknown'</code>).</li>
+  <li><strong>Custom <code>jobId</code>, balanced retention &amp; dynamic <code>delay</code> operations (Lessons 1.1 &amp; 1.4):</strong> Replace <code>removeOnComplete: true</code> / <code>removeOnFail: false</code> with bounded <code>KeepJobs</code> (<code>removeOnComplete: { count: 100, age: 3600 }</code>, <code>removeOnFail: { count: 200, age: 86400 }</code>) and valid custom <code>jobId</code>s (<code>print-ORD-301</code>, <code>pickup-ORD-301</code> — no <code>:</code>, not pure integers). Verify <code>getJobState('print-ORD-301') === 'completed'</code>, re-adding <code>print-ORD-301</code> prints only once and fires <code>duplicated &gt;= 1</code>, <code>pickup-ORD-301</code> reschedules cleanly via <code>job.changeDelay(250)</code> and completes with <code>remindedEmail: 'new-301@demo.local'</code>, and cancelled <code>pickup-ORD-302</code> is removed via <code>job.remove()</code> (state <code>'unknown'</code>).</li>
   <li><strong>Sandboxed CPU Worker &amp; low event loop lag (Lesson 1.2):</strong> Move CPU-intensive PDF watermarking into a dedicated processor module (<code>02-watermark-processor.mjs</code>) passed via <code>new URL('./02-watermark-processor.mjs', import.meta.url)</code> with <code>useWorkerThreads: true</code>, <code>concurrency: 3</code>, <code>name: 'uniprint-wm-worker'</code>, and <code>worker.on('error')</code>. Verify main-thread <code>maxEventLoopLag &lt; 40ms</code>, all jobs run on worker threads (<code>threadId &gt; 0</code>), and <code>job.processedBy === 'uniprint-wm-worker'</code>.</li>
   <li><strong><code>QueueEvents</code> lifecycle visibility &amp; ordered graceful shutdown (Lessons 1.1 &amp; 1.2):</strong> Attach a single shared <code>QueueEvents</code> listener (with <code>lastEventId: '0-0'</code> so fast local smoke scripts never miss the first <code>added</code> event) tracking <code>added</code>, <code>active</code>, <code>progress</code>, <code>completed</code>, and <code>duplicated</code>. While active job <code>ORD-399</code> is running, call <code>await ordersWorker.close()</code> <em>before</em> closing <code>QueueEvents</code>, <code>Queue</code>, Redis, and SQLite — confirming <code>ORD-399</code> finishes cleanly with <code>state === 'completed'</code> and zero <code>database is not open</code> errors.</li>
 </ol>
@@ -7222,11 +7222,11 @@ db.exec(&#96;
 const insertOrder = db.prepare(
   'INSERT INTO print_orders (order_id, student_email, status, tier, pages) VALUES (?, ?, ?, ?, ?)'
 );
-insertOrder.run('ORD-301', 'old-301@fpt.edu.vn', 'PAID', 'EXPRESS', 42);
-insertOrder.run('ORD-302', 'sv-302@fpt.edu.vn', 'PAID', 'EXPRESS', 18);
-insertOrder.run('ORD-303', 'sv-303@fpt.edu.vn', 'PAID', 'BULK', 12);
-insertOrder.run('ORD-304', 'sv-304@fpt.edu.vn', 'PAID', 'BULK', 15);
-insertOrder.run('ORD-399', 'sv-399@fpt.edu.vn', 'PAID', 'EXPRESS', 24);
+insertOrder.run('ORD-301', 'old-301@demo.local', 'PAID', 'EXPRESS', 42);
+insertOrder.run('ORD-302', 'sv-302@demo.local', 'PAID', 'EXPRESS', 18);
+insertOrder.run('ORD-303', 'sv-303@demo.local', 'PAID', 'BULK', 12);
+insertOrder.run('ORD-304', 'sv-304@demo.local', 'PAID', 'BULK', 15);
+insertOrder.run('ORD-399', 'sv-399@demo.local', 'PAID', 'EXPRESS', 24);
 
 const r = await batRedisTam(REDIS_PORT, ['--maxmemory', '32mb', '--maxmemory-policy', 'noeviction']);
 const redis = new Redis({ host: '127.0.0.1', port: REDIS_PORT });
@@ -7291,22 +7291,22 @@ try {
   <span class="tok-comment">// BUG 1: Dumping full object + 16 KB base64 blob into job.data with no sizeLimit</span>
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-303', studentEmail: 'sv-303@fpt.edu.vn', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-303', studentEmail: 'sv-303@demo.local', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-303' } <span class="tok-comment">// BUG 2: omitted priority =&gt; priority: 0 (enters LIST :wait!)</span>
   );
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-304', studentEmail: 'sv-304@fpt.edu.vn', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-304', studentEmail: 'sv-304@demo.local', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-304' } <span class="tok-comment">// priority: 0</span>
   );
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-301', studentEmail: 'old-301@fpt.edu.vn', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-301', studentEmail: 'old-301@demo.local', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-301', priority: 1 } <span class="tok-comment">// ZSET :prioritized — runs AFTER :wait!</span>
   );
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-302', studentEmail: 'sv-302@fpt.edu.vn', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-302', studentEmail: 'sv-302@demo.local', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-302', priority: 1 }
   );
 
@@ -7316,7 +7316,7 @@ try {
   await ordersQueue.add('pickup-reminder', { orderId: 'ORD-302' }, { delay: 1500 });
 
   <span class="tok-comment">// While jobs wait: ORD-301 updates email, ORD-302 cancels in SQLite</span>
-  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@fpt.edu.vn', 'ORD-301');
+  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@demo.local', 'ORD-301');
   db.prepare('UPDATE print_orders SET status = ? WHERE order_id = ?').run('CANCELLED', 'ORD-302');
 
   const execOrder = [];
@@ -7373,7 +7373,7 @@ try {
   const job301Logs = await ordersQueue.getJobLogs('print-ORD-301');
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-301', studentEmail: 'old-301@fpt.edu.vn', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-301', studentEmail: 'old-301@demo.local', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-301', priority: 1 }
   );
   await new Promise((res) =&gt; setTimeout(res, 140));
@@ -7447,7 +7447,7 @@ try {
   <span class="tok-comment">// 5-point scorecard for Chapter 1 Lab (aligned 1-to-1 with Requirements 1–5 and 02-loi-giai-chuan.mjs)</span>
   const check1 =
     oversizedRejected &amp;&amp;
-    ord301Sent?.email === 'new-301@fpt.edu.vn' &amp;&amp;
+    ord301Sent?.email === 'new-301@demo.local' &amp;&amp;
     !ord302Printed &amp;&amp;
     job301Logs.logs.length === 5 &amp;&amp;
     eventsMemBytes &lt; 32 * 1024;
@@ -7457,7 +7457,7 @@ try {
     ord301PrintCount === 1 &amp;&amp;
     lifecycleCounts.duplicated &gt;= 1 &amp;&amp;
     statePickup301 === 'completed' &amp;&amp;
-    pickup301Final?.returnvalue?.remindedEmail === 'new-301@fpt.edu.vn' &amp;&amp;
+    pickup301Final?.returnvalue?.remindedEmail === 'new-301@demo.local' &amp;&amp;
     statePickup302 === 'unknown' &amp;&amp;
     delayedFor301 === 0 &amp;&amp;
     delayedFor302 === 0;
@@ -7487,7 +7487,7 @@ try {
 
 <p>Real output measured in a single run on the authoring machine (macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6 — timings and lag will vary by CPU):</p>
 <div class="out">=== HIỆN TRẠNG MÃ KHỞI ĐẦU HỎNG (UNIPRINT HUB — LAB CHƯƠNG 1) ===
-[PHA A · DỮ LIỆU] oversized bị chặn=false | ORD-301 gửi tới=old-301@fpt.edu.vn | ORD-302 (đã huỷ) vẫn bị in=true | keepLogs=0
+[PHA A · DỮ LIỆU] oversized bị chặn=false | ORD-301 gửi tới=old-301@demo.local | ORD-302 (đã huỷ) vẫn bị in=true | keepLogs=0
 [PHA A · STREAM] MEMORY USAGE :events = 127.3 KB (do returnvalue 20 KB rò vào Stream!)
 [PHA B · ƯU TIÊN] Thứ tự chạy thật = ORD-303(BULK) -&gt; ORD-304(BULK) -&gt; ORD-301(EXPRESS) -&gt; ORD-302(EXPRESS) -&gt; ORD-301(EXPRESS)
 [PHA C · TRẠNG THÁI &amp; TRỄ] getJobState('print-ORD-301')=unknown | số lần in ORD-301 sau bấm đúp=2 | duplicated=0 | state(pickup-ORD-301)=unknown | delayed ORD-301=2 | delayed ORD-302=1
@@ -7522,7 +7522,7 @@ try {
     <tr>
       <td><strong>1. Thin payload, <code>sizeLimit</code>, live DB &amp; lean <code>returnvalue</code> (1.3)</strong></td>
       <td>2.0</td>
-      <td><code>sizeLimit: 2048</code> rejects oversized payloads before Redis; Worker reads live SQLite (emails <code>new-301@fpt.edu.vn</code>, skips cancelled <code>ORD-302</code>); <code>keepLogs: 5</code> caps logs at 5/7; pointer-only <code>returnvalue</code> keeps <code>:events</code> under <code>32 KB</code>.</td>
+      <td><code>sizeLimit: 2048</code> rejects oversized payloads before Redis; Worker reads live SQLite (emails <code>new-301@demo.local</code>, skips cancelled <code>ORD-302</code>); <code>keepLogs: 5</code> caps logs at 5/7; pointer-only <code>returnvalue</code> keeps <code>:events</code> under <code>32 KB</code>.</td>
       <td>Sends base64/email in <code>job.data</code>, skips DB lookup, prints cancelled order, or leaks 20 KB blobs into <code>:events</code>.</td>
     </tr>
     <tr>
@@ -7624,11 +7624,11 @@ db.exec(&#96;
 const insertOrder = db.prepare(
   'INSERT INTO print_orders (order_id, student_email, status, tier, pages, artifact_key) VALUES (?, ?, ?, ?, ?, ?)'
 );
-insertOrder.run('ORD-301', 'old-301@fpt.edu.vn', 'PAID', 'EXPRESS', 42, 'r2://uniprint-sandbox/raw/ORD-301.pdf');
-insertOrder.run('ORD-302', 'sv-302@fpt.edu.vn', 'PAID', 'EXPRESS', 18, 'r2://uniprint-sandbox/raw/ORD-302.pdf');
-insertOrder.run('ORD-303', 'sv-303@fpt.edu.vn', 'PAID', 'BULK', 12, 'r2://uniprint-sandbox/raw/ORD-303.pdf');
-insertOrder.run('ORD-304', 'sv-304@fpt.edu.vn', 'PAID', 'BULK', 15, 'r2://uniprint-sandbox/raw/ORD-304.pdf');
-insertOrder.run('ORD-399', 'sv-399@fpt.edu.vn', 'PAID', 'EXPRESS', 24, 'r2://uniprint-sandbox/raw/ORD-399.pdf');
+insertOrder.run('ORD-301', 'old-301@demo.local', 'PAID', 'EXPRESS', 42, 'r2://uniprint-sandbox/raw/ORD-301.pdf');
+insertOrder.run('ORD-302', 'sv-302@demo.local', 'PAID', 'EXPRESS', 18, 'r2://uniprint-sandbox/raw/ORD-302.pdf');
+insertOrder.run('ORD-303', 'sv-303@demo.local', 'PAID', 'BULK', 12, 'r2://uniprint-sandbox/raw/ORD-303.pdf');
+insertOrder.run('ORD-304', 'sv-304@demo.local', 'PAID', 'BULK', 15, 'r2://uniprint-sandbox/raw/ORD-304.pdf');
+insertOrder.run('ORD-399', 'sv-399@demo.local', 'PAID', 'EXPRESS', 24, 'r2://uniprint-sandbox/raw/ORD-399.pdf');
 
 <span class="tok-comment">// In-memory sandbox simulating Cloudflare R2 object storage (Claim Check)</span>
 const sandboxStorage = new Map();
@@ -7733,7 +7733,7 @@ try {
   );
 
   <span class="tok-comment">// While waiting: ORD-301 changes email &amp; reschedules pickup; ORD-302 cancels &amp; removes reminder</span>
-  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@fpt.edu.vn', 'ORD-301');
+  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@demo.local', 'ORD-301');
   db.prepare('UPDATE print_orders SET status = ? WHERE order_id = ?').run('CANCELLED', 'ORD-302');
 
   const pickup301 = await ordersQueue.getJob('pickup-ORD-301');
@@ -7891,7 +7891,7 @@ try {
 
   const check1 =
     oversizedError.includes('exceeds the limit') &amp;&amp;
-    ord301Sent?.email === 'new-301@fpt.edu.vn' &amp;&amp;
+    ord301Sent?.email === 'new-301@demo.local' &amp;&amp;
     !ord302Printed &amp;&amp;
     job301Logs.logs.length === 5 &amp;&amp;
     eventsMemBytes &lt; 32 * 1024;
@@ -7900,7 +7900,7 @@ try {
     stateOrd301 === 'completed' &amp;&amp;
     ord301PrintCount === 1 &amp;&amp;
     lifecycleCounts.duplicated &gt;= 1 &amp;&amp;
-    pickup301Final?.returnvalue?.remindedEmail === 'new-301@fpt.edu.vn' &amp;&amp;
+    pickup301Final?.returnvalue?.remindedEmail === 'new-301@demo.local' &amp;&amp;
     statePickup302 === 'unknown';
   const check4 = maxLagMs &lt; 40 &amp;&amp; uniqueThreads.every((id) =&gt; id &gt; 0) &amp;&amp; processedBySample === 'uniprint-wm-worker';
   const check5 = state399 === 'completed' &amp;&amp; ord399Result?.orderId === 'ORD-399' &amp;&amp; lifecycleCounts.progress &gt; 0 &amp;&amp; lifecycleCounts.completed &gt;= 6;
@@ -7925,12 +7925,12 @@ try {
 
 <p>Real output measured in a single run on the authoring machine (macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6 — timings will vary on your machine):</p>
 <div class="out">=== LỜI GIẢI CHUẨN LAB CHƯƠNG 1 (UNIPRINT HUB) ===
-[PHA A · DỮ LIỆU] sizeLimit chặn="The size of job print-order exceeds the limit 2048 bytes" | ORD-301 gửi tới=new-301@fpt.edu.vn | ORD-302 bị in=false | keepLogs giữ=5/7
+[PHA A · DỮ LIỆU] sizeLimit chặn="The size of job print-order exceeds the limit 2048 bytes" | ORD-301 gửi tới=new-301@demo.local | ORD-302 bị in=false | keepLogs giữ=5/7
 [PHA A · STREAM] MEMORY USAGE :events = 4.7 KB (gọn nhờ returnvalue chỉ chứa con trỏ)
 [PHA B · ƯU TIÊN] Thứ tự chạy thật = ORD-301(EXPRESS) -&gt; ORD-302(EXPRESS:SKIPPED) -&gt; ORD-303(BULK) -&gt; ORD-304(BULK)
-[PHA C · TRẠNG THÁI &amp; TRỄ] state(print-ORD-301)=completed | số lần in ORD-301=1 | duplicated=1 | pickup-ORD-301={"orderId":"ORD-301","remindedEmail":"new-301@fpt.edu.vn"} | state(pickup-ORD-302)=unknown
+[PHA C · TRẠNG THÁI &amp; TRỄ] state(print-ORD-301)=completed | số lần in ORD-301=1 | duplicated=1 | pickup-ORD-301={"orderId":"ORD-301","remindedEmail":"new-301@demo.local"} | state(pickup-ORD-302)=unknown
 [PHA D · SANDBOXED CPU] 6 job xong trong 251ms | maxEventLoopLag=2ms | threadIds=[1,2,3] | processedBy=uniprint-wm-worker
-[PHA E · TẮT ÊM &amp; LIFECYCLE] ORD-399 state=completed result={"orderId":"ORD-399","email":"sv-399@fpt.edu.vn"} | QueueEvents={"added":7,"active":6,"progress":12,"completed":6,"duplicated":1}
+[PHA E · TẮT ÊM &amp; LIFECYCLE] ORD-399 state=completed result={"orderId":"ORD-399","email":"sv-399@demo.local"} | QueueEvents={"added":7,"active":6,"progress":12,"completed":6,"duplicated":1}
 
 --- BẢNG KIỂM TRA 5 TIÊU CHÍ LAB CHƯƠNG 1 (LỜI GIẢI CHUẨN) ---
 1. Payload mỏng + sizeLimit + đọc DB + :events nhỏ : PASS
@@ -8280,9 +8280,9 @@ try {
 <h3>2. Năm yêu cầu bắt buộc và cấu trúc chấm tự động</h3>
 <p>Chép tệp <code>chay/job-1-5-lab/01-khoi-dau-hong.mjs</code> ra bản làm việc của bạn và sửa toàn bộ năm lỗi cho tới khi <strong>cả 5 dòng kiểm tra tự động in ra <code>PASS</code></strong> và tiến trình thoát sạch không treo:</p>
 <ol>
-  <li><strong>Payload mỏng, <code>sizeLimit</code>, đọc DB mới nhất &amp; <code>returnvalue</code> gọn (Bài 1.3):</strong> Đặt <code>sizeLimit: 2048</code> (tính theo byte UTF-8) và <code>keepLogs: 5</code> (giữ tối đa 5 dòng log) trên <code>uniprint-orders</code> để payload béo chứa base64 bị ném lỗi <code>exceeds the limit 2048 bytes</code> ngay trước khi gửi Redis. Chỉ đẩy <code>{ schemaVersion: 1, orderId }</code>; trong Worker phải truy vấn SQLite mới nhất để <code>ORD-301</code> gửi tới <code>new-301@fpt.edu.vn</code> và đơn <code>ORD-302</code> đã huỷ (<code>CANCELLED</code>) bị bỏ qua. Đẩy tệp đầu ra lớn sang kho lưu trữ hộp cát (mẫu Claim Check — gửi giữ hành lý) và chỉ trả con trỏ nhỏ sao cho <code>MEMORY USAGE ...:events SAMPLES 0</code> nhỏ hơn <code>32 KB</code> (và <code>getJobLogs('print-ORD-301')</code> chỉ giữ đúng 5/7 dòng).</li>
+  <li><strong>Payload mỏng, <code>sizeLimit</code>, đọc DB mới nhất &amp; <code>returnvalue</code> gọn (Bài 1.3):</strong> Đặt <code>sizeLimit: 2048</code> (tính theo byte UTF-8) và <code>keepLogs: 5</code> (giữ tối đa 5 dòng log) trên <code>uniprint-orders</code> để payload béo chứa base64 bị ném lỗi <code>exceeds the limit 2048 bytes</code> ngay trước khi gửi Redis. Chỉ đẩy <code>{ schemaVersion: 1, orderId }</code>; trong Worker phải truy vấn SQLite mới nhất để <code>ORD-301</code> gửi tới <code>new-301@demo.local</code> và đơn <code>ORD-302</code> đã huỷ (<code>CANCELLED</code>) bị bỏ qua. Đẩy tệp đầu ra lớn sang kho lưu trữ hộp cát (mẫu Claim Check — gửi giữ hành lý) và chỉ trả con trỏ nhỏ sao cho <code>MEMORY USAGE ...:events SAMPLES 0</code> nhỏ hơn <code>32 KB</code> (và <code>getJobLogs('print-ORD-301')</code> chỉ giữ đúng 5/7 dòng).</li>
   <li><strong>Thoát cái bẫy <code>priority: 0</code> (Bài 1.4):</strong> Định nghĩa bảng hằng số ưu tiên dương tường minh (<code>PRIORITY = { EXPRESS: 1, STANDARD: 5, BULK: 10 }</code>) và truyền <code>priority</code> cho <strong>mọi</strong> job dùng chung hàng đợi — tuyệt đối không bỏ trống <code>priority</code> ở đơn Bulk. Ngay cả khi bỏ qua đơn <code>ORD-302</code> đã huỷ (<code>CANCELLED</code>) sau khi đọc SQLite, vẫn ghi nhận thứ tự rút khỏi hàng đợi của nó vào <code>execOrder</code> (dạng <code>ORD-302(EXPRESS:SKIPPED)</code>) trước khi <code>return</code> để khung tự chấm đếm đủ 4 đơn in và chứng minh cả hai đơn <code>EXPRESS</code> chạy trước cả hai đơn <code>BULK</code>.</li>
-  <li><strong><code>jobId</code> tự đặt, trần giữ lịch sử (retention) &amp; thao tác động trên job trễ (Bài 1.1 &amp; 1.4):</strong> Thay <code>removeOnComplete: true</code> / <code>removeOnFail: false</code> bằng đối tượng <code>KeepJobs</code> có trần (<code>removeOnComplete: { count: 100, age: 3600 }</code>, <code>removeOnFail: { count: 200, age: 86400 }</code> — lưu ý <code>age</code> tính bằng <strong>giây</strong>) cùng <code>jobId</code> nghiệp vụ hợp lệ (<code>print-ORD-301</code>, <code>pickup-ORD-301</code> — không chứa dấu <code>:</code>, không phải chuỗi thuần số nguyên). Xác nhận <code>getJobState('print-ORD-301') === 'completed'</code>, bấm đúp <code>print-ORD-301</code> vẫn chỉ in 1 lần và phát <code>duplicated &gt;= 1</code>, <code>pickup-ORD-301</code> đổi lịch gọn bằng <code>job.changeDelay(250)</code> rồi chạy xong trả <code>remindedEmail: 'new-301@fpt.edu.vn'</code>, còn <code>pickup-ORD-302</code> bị xoá sạch bằng <code>job.remove()</code> (trạng thái <code>'unknown'</code>).</li>
+  <li><strong><code>jobId</code> tự đặt, trần giữ lịch sử (retention) &amp; thao tác động trên job trễ (Bài 1.1 &amp; 1.4):</strong> Thay <code>removeOnComplete: true</code> / <code>removeOnFail: false</code> bằng đối tượng <code>KeepJobs</code> có trần (<code>removeOnComplete: { count: 100, age: 3600 }</code>, <code>removeOnFail: { count: 200, age: 86400 }</code> — lưu ý <code>age</code> tính bằng <strong>giây</strong>) cùng <code>jobId</code> nghiệp vụ hợp lệ (<code>print-ORD-301</code>, <code>pickup-ORD-301</code> — không chứa dấu <code>:</code>, không phải chuỗi thuần số nguyên). Xác nhận <code>getJobState('print-ORD-301') === 'completed'</code>, bấm đúp <code>print-ORD-301</code> vẫn chỉ in 1 lần và phát <code>duplicated &gt;= 1</code>, <code>pickup-ORD-301</code> đổi lịch gọn bằng <code>job.changeDelay(250)</code> rồi chạy xong trả <code>remindedEmail: 'new-301@demo.local'</code>, còn <code>pickup-ORD-302</code> bị xoá sạch bằng <code>job.remove()</code> (trạng thái <code>'unknown'</code>).</li>
   <li><strong>Sandboxed CPU Worker &amp; giữ event loop mượt (Bài 1.2):</strong> Tách phần đóng dấu PDF nặng CPU ra tệp xử lý riêng (<code>02-watermark-processor.mjs</code>), nạp vào <code>Worker</code> bằng <code>new URL('./02-watermark-processor.mjs', import.meta.url)</code> với <code>useWorkerThreads: true</code>, <code>concurrency: 3</code>, <code>name: 'uniprint-wm-worker'</code> và gắn <code>worker.on('error')</code>. Xác nhận <code>maxEventLoopLag &lt; 40ms</code> trên luồng chính, mọi job chạy trên luồng phụ (<code>threadId &gt; 0</code>), và <code>job.processedBy === 'uniprint-wm-worker'</code>.</li>
   <li><strong>Theo dõi vòng đời qua <code>QueueEvents</code> &amp; tắt êm đúng thứ tự (Bài 1.1 &amp; 1.2):</strong> Dùng một thể hiện <code>QueueEvents</code> duy nhất (truyền <code>lastEventId: '0-0'</code> để script chạy nhanh cục bộ không bao giờ hụt sự kiện <code>added</code> đầu tiên) ghi nhận đủ <code>added</code>, <code>active</code>, <code>progress</code>, <code>completed</code> và <code>duplicated</code>. Trong lúc job <code>ORD-399</code> đang chạy (<code>active</code>), gọi <code>await ordersWorker.close()</code> <em>trước khi</em> đóng <code>QueueEvents</code>, <code>Queue</code>, Redis và SQLite — xác nhận <code>ORD-399</code> về đích <code>completed</code> sạch sẽ với 0 lỗi <code>database is not open</code>.</li>
 </ol>
@@ -8333,11 +8333,11 @@ db.exec(&#96;
 const insertOrder = db.prepare(
   'INSERT INTO print_orders (order_id, student_email, status, tier, pages) VALUES (?, ?, ?, ?, ?)'
 );
-insertOrder.run('ORD-301', 'old-301@fpt.edu.vn', 'PAID', 'EXPRESS', 42);
-insertOrder.run('ORD-302', 'sv-302@fpt.edu.vn', 'PAID', 'EXPRESS', 18);
-insertOrder.run('ORD-303', 'sv-303@fpt.edu.vn', 'PAID', 'BULK', 12);
-insertOrder.run('ORD-304', 'sv-304@fpt.edu.vn', 'PAID', 'BULK', 15);
-insertOrder.run('ORD-399', 'sv-399@fpt.edu.vn', 'PAID', 'EXPRESS', 24);
+insertOrder.run('ORD-301', 'old-301@demo.local', 'PAID', 'EXPRESS', 42);
+insertOrder.run('ORD-302', 'sv-302@demo.local', 'PAID', 'EXPRESS', 18);
+insertOrder.run('ORD-303', 'sv-303@demo.local', 'PAID', 'BULK', 12);
+insertOrder.run('ORD-304', 'sv-304@demo.local', 'PAID', 'BULK', 15);
+insertOrder.run('ORD-399', 'sv-399@demo.local', 'PAID', 'EXPRESS', 24);
 
 const r = await batRedisTam(REDIS_PORT, ['--maxmemory', '32mb', '--maxmemory-policy', 'noeviction']);
 const redis = new Redis({ host: '127.0.0.1', port: REDIS_PORT });
@@ -8402,22 +8402,22 @@ try {
   <span class="tok-comment">// LỖI 1: Nhét nguyên object + blob base64 16 KB vào job.data (không kiểm sizeLimit)</span>
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-303', studentEmail: 'sv-303@fpt.edu.vn', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-303', studentEmail: 'sv-303@demo.local', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-303' } <span class="tok-comment">// LỖI 2: bỏ trống priority =&gt; priority: 0 (vào LIST :wait!)</span>
   );
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-304', studentEmail: 'sv-304@fpt.edu.vn', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-304', studentEmail: 'sv-304@demo.local', status: 'PAID', tier: 'BULK', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-304' } <span class="tok-comment">// priority: 0</span>
   );
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-301', studentEmail: 'old-301@fpt.edu.vn', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-301', studentEmail: 'old-301@demo.local', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-301', priority: 1 } <span class="tok-comment">// ZSET :prioritized — lại bị chạy SAU :wait!</span>
   );
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-302', studentEmail: 'sv-302@fpt.edu.vn', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-302', studentEmail: 'sv-302@demo.local', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-302', priority: 1 }
   );
 
@@ -8427,7 +8427,7 @@ try {
   await ordersQueue.add('pickup-reminder', { orderId: 'ORD-302' }, { delay: 1500 });
 
   <span class="tok-comment">// Trong lúc job còn xếp hàng: sinh viên ORD-301 đổi email, ORD-302 huỷ đơn trong SQLite</span>
-  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@fpt.edu.vn', 'ORD-301');
+  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@demo.local', 'ORD-301');
   db.prepare('UPDATE print_orders SET status = ? WHERE order_id = ?').run('CANCELLED', 'ORD-302');
 
   const execOrder = [];
@@ -8484,7 +8484,7 @@ try {
   const job301Logs = await ordersQueue.getJobLogs('print-ORD-301');
   await ordersQueue.add(
     'print-order',
-    { orderId: 'ORD-301', studentEmail: 'old-301@fpt.edu.vn', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
+    { orderId: 'ORD-301', studentEmail: 'old-301@demo.local', status: 'PAID', tier: 'EXPRESS', pdfBase64: fakePdfBase64 },
     { jobId: 'print-ORD-301', priority: 1 }
   );
   await new Promise((res) =&gt; setTimeout(res, 140));
@@ -8558,7 +8558,7 @@ try {
   <span class="tok-comment">// Bảng điểm 5 tiêu chí Chương 1 (đồng bộ 1-1 với Yêu cầu 1–5 và 02-loi-giai-chuan.mjs)</span>
   const check1 =
     oversizedRejected &amp;&amp;
-    ord301Sent?.email === 'new-301@fpt.edu.vn' &amp;&amp;
+    ord301Sent?.email === 'new-301@demo.local' &amp;&amp;
     !ord302Printed &amp;&amp;
     job301Logs.logs.length === 5 &amp;&amp;
     eventsMemBytes &lt; 32 * 1024;
@@ -8568,7 +8568,7 @@ try {
     ord301PrintCount === 1 &amp;&amp;
     lifecycleCounts.duplicated &gt;= 1 &amp;&amp;
     statePickup301 === 'completed' &amp;&amp;
-    pickup301Final?.returnvalue?.remindedEmail === 'new-301@fpt.edu.vn' &amp;&amp;
+    pickup301Final?.returnvalue?.remindedEmail === 'new-301@demo.local' &amp;&amp;
     statePickup302 === 'unknown' &amp;&amp;
     delayedFor301 === 0 &amp;&amp;
     delayedFor302 === 0;
@@ -8598,7 +8598,7 @@ try {
 
 <p>Output đo thật trong một lần chạy trên máy soạn (macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6 — thời gian và độ trễ trên máy bạn sẽ chênh lệch nhẹ theo CPU):</p>
 <div class="out">=== HIỆN TRẠNG MÃ KHỞI ĐẦU HỎNG (UNIPRINT HUB — LAB CHƯƠNG 1) ===
-[PHA A · DỮ LIỆU] oversized bị chặn=false | ORD-301 gửi tới=old-301@fpt.edu.vn | ORD-302 (đã huỷ) vẫn bị in=true | keepLogs=0
+[PHA A · DỮ LIỆU] oversized bị chặn=false | ORD-301 gửi tới=old-301@demo.local | ORD-302 (đã huỷ) vẫn bị in=true | keepLogs=0
 [PHA A · STREAM] MEMORY USAGE :events = 127.3 KB (do returnvalue 20 KB rò vào Stream!)
 [PHA B · ƯU TIÊN] Thứ tự chạy thật = ORD-303(BULK) -&gt; ORD-304(BULK) -&gt; ORD-301(EXPRESS) -&gt; ORD-302(EXPRESS) -&gt; ORD-301(EXPRESS)
 [PHA C · TRẠNG THÁI &amp; TRỄ] getJobState('print-ORD-301')=unknown | số lần in ORD-301 sau bấm đúp=2 | duplicated=0 | state(pickup-ORD-301)=unknown | delayed ORD-301=2 | delayed ORD-302=1
@@ -8633,7 +8633,7 @@ try {
     <tr>
       <td><strong>1. Payload mỏng, <code>sizeLimit</code>, đọc DB thật &amp; <code>returnvalue</code> gọn (1.3)</strong></td>
       <td>2,0</td>
-      <td><code>sizeLimit: 2048</code> chặn payload béo trước Redis; Worker đọc SQLite mới nhất (gửi tới <code>new-301@fpt.edu.vn</code>, bỏ qua <code>ORD-302</code> đã huỷ); <code>keepLogs: 5</code> giữ đúng 5/7 dòng; <code>returnvalue</code> chỉ trả con trỏ giữ <code>:events</code> dưới <code>32 KB</code>.</td>
+      <td><code>sizeLimit: 2048</code> chặn payload béo trước Redis; Worker đọc SQLite mới nhất (gửi tới <code>new-301@demo.local</code>, bỏ qua <code>ORD-302</code> đã huỷ); <code>keepLogs: 5</code> giữ đúng 5/7 dòng; <code>returnvalue</code> chỉ trả con trỏ giữ <code>:events</code> dưới <code>32 KB</code>.</td>
       <td>Vẫn gửi base64/email trong <code>job.data</code>, không truy vấn DB, vẫn in đơn đã huỷ, hoặc rò mảng 20 KB vào <code>:events</code>.</td>
     </tr>
     <tr>
@@ -8735,11 +8735,11 @@ db.exec(&#96;
 const insertOrder = db.prepare(
   'INSERT INTO print_orders (order_id, student_email, status, tier, pages, artifact_key) VALUES (?, ?, ?, ?, ?, ?)'
 );
-insertOrder.run('ORD-301', 'old-301@fpt.edu.vn', 'PAID', 'EXPRESS', 42, 'r2://uniprint-sandbox/raw/ORD-301.pdf');
-insertOrder.run('ORD-302', 'sv-302@fpt.edu.vn', 'PAID', 'EXPRESS', 18, 'r2://uniprint-sandbox/raw/ORD-302.pdf');
-insertOrder.run('ORD-303', 'sv-303@fpt.edu.vn', 'PAID', 'BULK', 12, 'r2://uniprint-sandbox/raw/ORD-303.pdf');
-insertOrder.run('ORD-304', 'sv-304@fpt.edu.vn', 'PAID', 'BULK', 15, 'r2://uniprint-sandbox/raw/ORD-304.pdf');
-insertOrder.run('ORD-399', 'sv-399@fpt.edu.vn', 'PAID', 'EXPRESS', 24, 'r2://uniprint-sandbox/raw/ORD-399.pdf');
+insertOrder.run('ORD-301', 'old-301@demo.local', 'PAID', 'EXPRESS', 42, 'r2://uniprint-sandbox/raw/ORD-301.pdf');
+insertOrder.run('ORD-302', 'sv-302@demo.local', 'PAID', 'EXPRESS', 18, 'r2://uniprint-sandbox/raw/ORD-302.pdf');
+insertOrder.run('ORD-303', 'sv-303@demo.local', 'PAID', 'BULK', 12, 'r2://uniprint-sandbox/raw/ORD-303.pdf');
+insertOrder.run('ORD-304', 'sv-304@demo.local', 'PAID', 'BULK', 15, 'r2://uniprint-sandbox/raw/ORD-304.pdf');
+insertOrder.run('ORD-399', 'sv-399@demo.local', 'PAID', 'EXPRESS', 24, 'r2://uniprint-sandbox/raw/ORD-399.pdf');
 
 <span class="tok-comment">// Bộ lưu trữ hộp cát mô phỏng Cloudflare R2 cho tệp đầu ra (Claim Check)</span>
 const sandboxStorage = new Map();
@@ -8844,7 +8844,7 @@ try {
   );
 
   <span class="tok-comment">// Trong lúc job còn xếp hàng: ORD-301 đổi email + dời giờ nhắc; ORD-302 huỷ đơn + xoá nhắc hẹn</span>
-  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@fpt.edu.vn', 'ORD-301');
+  db.prepare('UPDATE print_orders SET student_email = ? WHERE order_id = ?').run('new-301@demo.local', 'ORD-301');
   db.prepare('UPDATE print_orders SET status = ? WHERE order_id = ?').run('CANCELLED', 'ORD-302');
 
   const pickup301 = await ordersQueue.getJob('pickup-ORD-301');
@@ -9002,7 +9002,7 @@ try {
 
   const check1 =
     oversizedError.includes('exceeds the limit') &amp;&amp;
-    ord301Sent?.email === 'new-301@fpt.edu.vn' &amp;&amp;
+    ord301Sent?.email === 'new-301@demo.local' &amp;&amp;
     !ord302Printed &amp;&amp;
     job301Logs.logs.length === 5 &amp;&amp;
     eventsMemBytes &lt; 32 * 1024;
@@ -9011,7 +9011,7 @@ try {
     stateOrd301 === 'completed' &amp;&amp;
     ord301PrintCount === 1 &amp;&amp;
     lifecycleCounts.duplicated &gt;= 1 &amp;&amp;
-    pickup301Final?.returnvalue?.remindedEmail === 'new-301@fpt.edu.vn' &amp;&amp;
+    pickup301Final?.returnvalue?.remindedEmail === 'new-301@demo.local' &amp;&amp;
     statePickup302 === 'unknown';
   const check4 = maxLagMs &lt; 40 &amp;&amp; uniqueThreads.every((id) =&gt; id &gt; 0) &amp;&amp; processedBySample === 'uniprint-wm-worker';
   const check5 = state399 === 'completed' &amp;&amp; ord399Result?.orderId === 'ORD-399' &amp;&amp; lifecycleCounts.progress &gt; 0 &amp;&amp; lifecycleCounts.completed &gt;= 6;
@@ -9036,12 +9036,12 @@ try {
 
 <p>Output đo thật trong một lần chạy trên máy soạn (macOS arm64, Node v26.8.1, Redis 8.2.2, BullMQ 5.81.6 — máy bạn sẽ có chênh lệch nhẹ về mili-giây):</p>
 <div class="out">=== LỜI GIẢI CHUẨN LAB CHƯƠNG 1 (UNIPRINT HUB) ===
-[PHA A · DỮ LIỆU] sizeLimit chặn="The size of job print-order exceeds the limit 2048 bytes" | ORD-301 gửi tới=new-301@fpt.edu.vn | ORD-302 bị in=false | keepLogs giữ=5/7
+[PHA A · DỮ LIỆU] sizeLimit chặn="The size of job print-order exceeds the limit 2048 bytes" | ORD-301 gửi tới=new-301@demo.local | ORD-302 bị in=false | keepLogs giữ=5/7
 [PHA A · STREAM] MEMORY USAGE :events = 4.7 KB (gọn nhờ returnvalue chỉ chứa con trỏ)
 [PHA B · ƯU TIÊN] Thứ tự chạy thật = ORD-301(EXPRESS) -&gt; ORD-302(EXPRESS:SKIPPED) -&gt; ORD-303(BULK) -&gt; ORD-304(BULK)
-[PHA C · TRẠNG THÁI &amp; TRỄ] state(print-ORD-301)=completed | số lần in ORD-301=1 | duplicated=1 | pickup-ORD-301={"orderId":"ORD-301","remindedEmail":"new-301@fpt.edu.vn"} | state(pickup-ORD-302)=unknown
+[PHA C · TRẠNG THÁI &amp; TRỄ] state(print-ORD-301)=completed | số lần in ORD-301=1 | duplicated=1 | pickup-ORD-301={"orderId":"ORD-301","remindedEmail":"new-301@demo.local"} | state(pickup-ORD-302)=unknown
 [PHA D · SANDBOXED CPU] 6 job xong trong 251ms | maxEventLoopLag=2ms | threadIds=[1,2,3] | processedBy=uniprint-wm-worker
-[PHA E · TẮT ÊM &amp; LIFECYCLE] ORD-399 state=completed result={"orderId":"ORD-399","email":"sv-399@fpt.edu.vn"} | QueueEvents={"added":7,"active":6,"progress":12,"completed":6,"duplicated":1}
+[PHA E · TẮT ÊM &amp; LIFECYCLE] ORD-399 state=completed result={"orderId":"ORD-399","email":"sv-399@demo.local"} | QueueEvents={"added":7,"active":6,"progress":12,"completed":6,"duplicated":1}
 
 --- BẢNG KIỂM TRA 5 TIÊU CHÍ LAB CHƯƠNG 1 (LỜI GIẢI CHUẨN) ---
 1. Payload mỏng + sizeLimit + đọc DB + :events nhỏ : PASS

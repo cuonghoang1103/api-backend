@@ -383,7 +383,7 @@ Core SHA-256 fingerprint before runs: 8d691ef36531e7cc
   2. OK job=PJ-002 status=PENDING_APPROVAL grams=220
   3. OK job=PJ-002 status=QUEUED approvedBy=SUP-07
   4. SQLite rows=2 smtpQueued=3
-  5. Last envelope: [SMTP-OUTBOX] to=SE180401@fpt.edu.vn | Print job PJ-002 approved
+  5. Last envelope: [SMTP-OUTBOX] to=SE180401@demo.local | Print job PJ-002 approved
 
 [Safety Guard] Trying env=test + notifier=smtp:
   BLOCKED -&gt; SAFETY_GUARD: Refusing to wire production SMTP adapter in env=test. Use notifier="sandbox" outside production.
@@ -1108,7 +1108,7 @@ Core SHA-256 fingerprint before runs: 8d691ef36531e7cc
   2. OK job=PJ-002 status=PENDING_APPROVAL grams=220
   3. OK job=PJ-002 status=QUEUED approvedBy=SUP-07
   4. SQLite rows=2 smtpQueued=3
-  5. Last envelope: [SMTP-OUTBOX] to=SE180401@fpt.edu.vn | Print job PJ-002 approved
+  5. Last envelope: [SMTP-OUTBOX] to=SE180401@demo.local | Print job PJ-002 approved
 
 [Safety Guard] Trying env=test + notifier=smtp:
   BLOCKED -&gt; SAFETY_GUARD: Refusing to wire production SMTP adapter in env=test. Use notifier="sandbox" outside production.

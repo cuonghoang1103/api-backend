@@ -688,14 +688,14 @@ async function runCorePeTests(port) {
     const limiter = new LoginRateLimiter(redis, { windowMs: 30000, maxPerEmail: 3, maxPerIp: 5 });
     // 20 luot dong thoi cung IP + email -&gt; chi dung 3 luot duoc phep
     const emailBurst = await Promise.all(
-      Array.from({ length: 20 }, () =&gt; limiter.attemptLogin('10.0.0.11', 'cuong@fpt.edu.vn'))
+      Array.from({ length: 20 }, () =&gt; limiter.attemptLogin('10.0.0.11', 'cuong@demo.local'))
     );
     const emailAllowed = emailBurst.filter((r) =&gt; r.allowed).length;
     const blockedByEmail = emailBurst.some((r) =&gt; !r.allowed &amp;&amp; r.blockedBy === 'email' &amp;&amp; r.retryAfterMs &gt; 0);
 
     // Cung 1 IP thu credential stuffing 10 email khac nhau -&gt; chi dung 5 luot duoc phep
     const ipBurst = await Promise.all(
-      Array.from({ length: 10 }, (_, i) =&gt; limiter.attemptLogin('10.0.0.22', &#96;sv&#36;{i}@fpt.edu.vn&#96;))
+      Array.from({ length: 10 }, (_, i) =&gt; limiter.attemptLogin('10.0.0.22', &#96;sv&#36;{i}@demo.local&#96;))
     );
     const ipAllowed = ipBurst.filter((r) =&gt; r.allowed).length;
     const blockedByIp = ipBurst.some((r) =&gt; !r.allowed &amp;&amp; r.blockedBy === 'ip' &amp;&amp; r.retryAfterMs &gt; 0);
@@ -1105,7 +1105,7 @@ async function main() {
     try {
       // Kiem Debug-A: 20 luot dong thoi voi limit = 3 -&gt; chi duoc phep dung 3 luot
       const rl = new BuggyLoginRateLimiter(redis, { windowMs: 30000, limit: 3 });
-      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@fpt.edu.vn')));
+      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@demo.local')));
       const allowedA = resA.filter(Boolean).length;
       const okA = allowedA === 3;
       if (okA) passed++;
@@ -2342,7 +2342,7 @@ async function main() {
     const redis = new Redis({ host: '127.0.0.1', port: srv.port, connectionName: 'debug-challenges' });
     try {
       const rl = new FixedLoginRateLimiter(redis, { windowMs: 30000, limit: 3 });
-      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@fpt.edu.vn')));
+      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@demo.local')));
       const allowedA = resA.filter(Boolean).length;
       const okA = allowedA === 3;
       if (okA) passed++;
@@ -3104,14 +3104,14 @@ async function runCorePeTests(port) {
     const limiter = new LoginRateLimiter(redis, { windowMs: 30000, maxPerEmail: 3, maxPerIp: 5 });
     // 20 luot dong thoi cung IP + email -&gt; chi dung 3 luot duoc phep
     const emailBurst = await Promise.all(
-      Array.from({ length: 20 }, () =&gt; limiter.attemptLogin('10.0.0.11', 'cuong@fpt.edu.vn'))
+      Array.from({ length: 20 }, () =&gt; limiter.attemptLogin('10.0.0.11', 'cuong@demo.local'))
     );
     const emailAllowed = emailBurst.filter((r) =&gt; r.allowed).length;
     const blockedByEmail = emailBurst.some((r) =&gt; !r.allowed &amp;&amp; r.blockedBy === 'email' &amp;&amp; r.retryAfterMs &gt; 0);
 
     // Cung 1 IP thu credential stuffing 10 email khac nhau -&gt; chi dung 5 luot duoc phep
     const ipBurst = await Promise.all(
-      Array.from({ length: 10 }, (_, i) =&gt; limiter.attemptLogin('10.0.0.22', &#96;sv&#36;{i}@fpt.edu.vn&#96;))
+      Array.from({ length: 10 }, (_, i) =&gt; limiter.attemptLogin('10.0.0.22', &#96;sv&#36;{i}@demo.local&#96;))
     );
     const ipAllowed = ipBurst.filter((r) =&gt; r.allowed).length;
     const blockedByIp = ipBurst.some((r) =&gt; !r.allowed &amp;&amp; r.blockedBy === 'ip' &amp;&amp; r.retryAfterMs &gt; 0);
@@ -3521,7 +3521,7 @@ async function main() {
     try {
       // Kiem Debug-A: 20 luot dong thoi voi limit = 3 -&gt; chi duoc phep dung 3 luot
       const rl = new BuggyLoginRateLimiter(redis, { windowMs: 30000, limit: 3 });
-      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@fpt.edu.vn')));
+      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@demo.local')));
       const allowedA = resA.filter(Boolean).length;
       const okA = allowedA === 3;
       if (okA) passed++;
@@ -4758,7 +4758,7 @@ async function main() {
     const redis = new Redis({ host: '127.0.0.1', port: srv.port, connectionName: 'debug-challenges' });
     try {
       const rl = new FixedLoginRateLimiter(redis, { windowMs: 30000, limit: 3 });
-      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@fpt.edu.vn')));
+      const resA = await Promise.all(Array.from({ length: 20 }, () =&gt; rl.allow('sv@demo.local')));
       const allowedA = resA.filter(Boolean).length;
       const okA = allowedA === 3;
       if (okA) passed++;

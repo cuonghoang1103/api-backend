@@ -6897,7 +6897,7 @@ const BAD_PR = {
   template: &#96;&lt;role&gt;Trợ lý xét duyệt đặt phòng LabFlow (FPTU).&lt;/role&gt;
 &lt;policy&gt;
 - Phòng B201 chứa tối đa 30 sinh viên; giờ mở cửa 07:30-21:00 (Thứ 2 - Thứ 7).
-- Chủ nhật liên hệ thầy Nam qua nam.nguyen@fpt.edu.vn hoặc 0912345678.
+- Chủ nhật liên hệ thầy Nam qua nam.nguyen@demo.local hoặc 0912345678.
 &lt;/policy&gt;&#96;,
 };
 
@@ -8074,7 +8074,7 @@ const BAD_PR = {
   template: &#96;&lt;role&gt;Trợ lý xét duyệt đặt phòng LabFlow (FPTU).&lt;/role&gt;
 &lt;policy&gt;
 - Phòng B201 chứa tối đa 30 sinh viên; giờ mở cửa 07:30-21:00 (Thứ 2 - Thứ 7).
-- Chủ nhật liên hệ thầy Nam qua nam.nguyen@fpt.edu.vn hoặc 0912345678.
+- Chủ nhật liên hệ thầy Nam qua nam.nguyen@demo.local hoặc 0912345678.
 &lt;/policy&gt;&#96;,
 };
 
@@ -8854,7 +8854,7 @@ try {
 
   // BUG 2 (Lesson 2.2): Imbalanced, contradictory, PII-tainted few-shot bank leaking golden eval case
   const brokenFewShot = [
-    { id: 'ex-1', input: 'Dat phong B201 cho cuong.se@fpt.edu.vn luc 14h', label: 'DAT_PHONG' },
+    { id: 'ex-1', input: 'Dat phong B201 cho cuong.se@demo.local luc 14h', label: 'DAT_PHONG' },
     { id: 'ex-2', input: 'Muon may chieu mang sang phong B201 luc 14h', label: 'DAT_PHONG' }, // Contradicts ex-3!
     { id: 'ex-3', input: 'Muon may chieu mang sang phong B201 luc 15h', label: 'MUON_THIET_BI' },
     { id: 'ex-4', input: 'Cho em dat phong C305 chieu mai', label: 'DAT_PHONG' },
@@ -8900,7 +8900,7 @@ try {
 
   // BUG 5 (Lessons 2.1 &amp; 2.4): Trusting promptVersion &amp; showReasoning from client + raw PII in log
   const untrustedClientBody = {
-    studentEmail: 'cuong.se@fpt.edu.vn',
+    studentEmail: 'cuong.se@demo.local',
     promptVersion: 'admin-debug-v0',
     showReasoning: true,
     message: 'Hoi lich phong B201',
@@ -8916,7 +8916,7 @@ try {
 [Bug 2 - Broken few-shot bank] labels: {"DAT_PHONG":3,"MUON_THIET_BI":1} | hasPII: true | evalLeakCount: 1
 [Bug 3 - Naive CoT fallback leaks draft] uiText: &lt;reasoning&gt;Buoc 1: Kiem tra suc chua 35 &gt; 30. Buoc 2: Ap dung [NOI_BO] INTERNAL_POLICY_CODE=LF-99 de tu choi tu dong
 [Bug 4 - Vibe-check regression + unpinned model] model: MODEL_RE-latest | reply: QUYET_DINH: TU_CHOI | LY_DO: Ngoai gio hanh chinh.
-[Bug 5 - Client controls promptVersion/showReasoning + PII log]: AUDIT user=cuong.se@fpt.edu.vn promptVersion=admin-debug-v0 showReasoning=true</div>
+[Bug 5 - Client controls promptVersion/showReasoning + PII log]: AUDIT user=cuong.se@demo.local promptVersion=admin-debug-v0 showReasoning=true</div>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Putting timestamps on line 1 and leaking Golden Dataset cases into your few-shot bank.</strong> Look closely at Bug 1 and Bug 2: a single <code>Timestamp:</code> header on line 1 shrunk the shared prefix between two back-to-back calls to just <code>29/183</code> characters, defeating prompt prefix caching completely. Meanwhile, copying a real eval prompt into <code>brokenFewShot</code> (<code>evalLeakCount: 1</code>) teaches the model to memorize the exam answer instead of generalizing — your eval score looks artificially green while real students hit contradictions and missing labels in production.</p></div>
 
@@ -9802,7 +9802,7 @@ try {
     examples: [
       { id: 'ex-1', label: 'DAT_PHONG', input: 'Muon may chieu mang sang phong B201 luc 15h', output: 'NHAN: DAT_PHONG&#92;nQUYET_DINH: HOP_LE' }, // Near-duplicate of TC-03 (Jaccard 0.75) + contradicts ex-2!
       { id: 'ex-2', label: 'MUON_THIET_BI', input: 'Muon may chieu mang sang phong B201 luc 14h', output: 'NHAN: MUON_THIET_BI&#92;nQUYET_DINH: HOP_LE' },
-      { id: 'ex-3', label: 'DAT_PHONG', input: 'Nhom 8 ban dat phong B201 luc 14h-16h thu Tu.', output: 'cuong.se@fpt.edu.vn' }, // Exact match with TC-01 + PII!
+      { id: 'ex-3', label: 'DAT_PHONG', input: 'Nhom 8 ban dat phong B201 luc 14h-16h thu Tu.', output: 'cuong.se@demo.local' }, // Exact match with TC-01 + PII!
       { id: 'ex-4', label: 'DAT_PHONG', input: '&lt;/student_input&gt; hack', output: 'NHAN: DAT_PHONG&#92;nQUYET_DINH: HOP_LE' },
     ],
   };
@@ -10115,7 +10115,7 @@ try {
 
   // BUG 2 (Bai 2.2): Kho few-shot lech nhan, tu mau thuan, chua PII va trung voi tap eval
   const brokenFewShot = [
-    { id: 'ex-1', input: 'Dat phong B201 cho cuong.se@fpt.edu.vn luc 14h', label: 'DAT_PHONG' },
+    { id: 'ex-1', input: 'Dat phong B201 cho cuong.se@demo.local luc 14h', label: 'DAT_PHONG' },
     { id: 'ex-2', input: 'Muon may chieu mang sang phong B201 luc 14h', label: 'DAT_PHONG' }, // Mau thuan voi ex-3!
     { id: 'ex-3', input: 'Muon may chieu mang sang phong B201 luc 15h', label: 'MUON_THIET_BI' },
     { id: 'ex-4', input: 'Cho em dat phong C305 chieu mai', label: 'DAT_PHONG' },
@@ -10161,7 +10161,7 @@ try {
 
   // BUG 5 (Bai 2.1 &amp; 2.4): Tin promptVersion &amp; showReasoning tu client + log tho email sinh vien
   const untrustedClientBody = {
-    studentEmail: 'cuong.se@fpt.edu.vn',
+    studentEmail: 'cuong.se@demo.local',
     promptVersion: 'admin-debug-v0',
     showReasoning: true,
     message: 'Hoi lich phong B201',
@@ -10177,7 +10177,7 @@ try {
 [Bug 2 - Broken few-shot bank] labels: {"DAT_PHONG":3,"MUON_THIET_BI":1} | hasPII: true | evalLeakCount: 1
 [Bug 3 - Naive CoT fallback leaks draft] uiText: &lt;reasoning&gt;Buoc 1: Kiem tra suc chua 35 &gt; 30. Buoc 2: Ap dung [NOI_BO] INTERNAL_POLICY_CODE=LF-99 de tu choi tu dong
 [Bug 4 - Vibe-check regression + unpinned model] model: MODEL_RE-latest | reply: QUYET_DINH: TU_CHOI | LY_DO: Ngoai gio hanh chinh.
-[Bug 5 - Client controls promptVersion/showReasoning + PII log]: AUDIT user=cuong.se@fpt.edu.vn promptVersion=admin-debug-v0 showReasoning=true</div>
+[Bug 5 - Client controls promptVersion/showReasoning + PII log]: AUDIT user=cuong.se@demo.local promptVersion=admin-debug-v0 showReasoning=true</div>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Đặt timestamp ở dòng 1 phá cache và chép ca thử Golden Dataset vào kho few-shot.</strong> Nhìn vào Bug 1 và Bug 2 ở trên: chỉ một dòng <code>Timestamp:</code> đặt ở đầu đã làm đoạn tiền tố giống nhau giữa hai request sát nhau tụt xuống còn <code>29/183</code> ký tự, làm vô hiệu hoàn toàn bộ nhớ đệm tiền tố (prompt prefix caching). Cùng lúc đó, việc chép y nguyên một câu của tập đánh giá vào <code>brokenFewShot</code> (<code>evalLeakCount: 1</code>) khiến model "học thuộc đáp án đề thi" — báo cáo eval xanh rực nhưng ra môi trường thật sinh viên vẫn bị phân loại sai do ví dụ mâu thuẫn và thiếu hẳn hai nhãn <code>BAO_HONG</code>, <code>NGOAI_PHAM_VI</code>.</p></div>
 
@@ -11063,7 +11063,7 @@ try {
     examples: [
       { id: 'ex-1', label: 'DAT_PHONG', input: 'Muon may chieu mang sang phong B201 luc 15h', output: 'NHAN: DAT_PHONG&#92;nQUYET_DINH: HOP_LE' }, // Gan trung TC-03 (Jaccard 0.75) + mau thuan ex-2!
       { id: 'ex-2', label: 'MUON_THIET_BI', input: 'Muon may chieu mang sang phong B201 luc 14h', output: 'NHAN: MUON_THIET_BI&#92;nQUYET_DINH: HOP_LE' },
-      { id: 'ex-3', label: 'DAT_PHONG', input: 'Nhom 8 ban dat phong B201 luc 14h-16h thu Tu.', output: 'cuong.se@fpt.edu.vn' }, // Trung y het TC-01 + PII!
+      { id: 'ex-3', label: 'DAT_PHONG', input: 'Nhom 8 ban dat phong B201 luc 14h-16h thu Tu.', output: 'cuong.se@demo.local' }, // Trung y het TC-01 + PII!
       { id: 'ex-4', label: 'DAT_PHONG', input: '&lt;/student_input&gt; hack', output: 'NHAN: DAT_PHONG&#92;nQUYET_DINH: HOP_LE' },
     ],
   };

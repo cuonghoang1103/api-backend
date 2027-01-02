@@ -133,7 +133,7 @@ describe('LabFlow Notify — Pure core unit tests (no Redis)', () =&gt; {
       { id: 'BK-901', roomCode: 'LAB-IOT-02', slotStartIso: '2026-12-08T09:00:00.000Z', status: 'CONFIRMED' },
     ]);
     const res = await processBookingNotification(
-      { bookingId: 'BK-901', studentEmail: 'cuong@fpt.edu.vn', eventType: 'CONFIRMED' }, deps
+      { bookingId: 'BK-901', studentEmail: 'cuong@demo.local', eventType: 'CONFIRMED' }, deps
     );
     assert.equal(res.status, 'sent');
     assert.equal(res.idempotencyKey, 'BK-901:CONFIRMED');
@@ -145,7 +145,7 @@ describe('LabFlow Notify — Pure core unit tests (no Redis)', () =&gt; {
     const deps = createInMemoryDeps([
       { id: 'BK-902', roomCode: 'LAB-AI-01', slotStartIso: '2026-12-08T10:00:00.000Z', status: 'CONFIRMED' },
     ]);
-    const payload = { bookingId: 'BK-902', studentEmail: 'an@fpt.edu.vn', eventType: 'CONFIRMED' };
+    const payload = { bookingId: 'BK-902', studentEmail: 'an@demo.local', eventType: 'CONFIRMED' };
     const first = await processBookingNotification(payload, deps);
     const second = await processBookingNotification(payload, deps);
     assert.equal(first.status, 'sent');
@@ -158,7 +158,7 @@ describe('LabFlow Notify — Pure core unit tests (no Redis)', () =&gt; {
       { id: 'BK-903', roomCode: 'LAB-NET-03', slotStartIso: '2026-12-08T14:00:00.000Z', status: 'CANCELLED' },
     ]);
     const res = await processBookingNotification(
-      { bookingId: 'BK-903', studentEmail: 'minh@fpt.edu.vn', eventType: 'CONFIRMED' }, deps
+      { bookingId: 'BK-903', studentEmail: 'minh@demo.local', eventType: 'CONFIRMED' }, deps
     );
     assert.equal(res.status, 'skipped');
     assert.equal(res.reason, 'booking-cancelled');
@@ -175,11 +175,11 @@ describe('LabFlow Notify — Pure core unit tests (no Redis)', () =&gt; {
       (err) =&gt; err instanceof UnrecoverableError &amp;&amp; /Invalid studentEmail/.test(err.message)
     );
     await assert.rejects(
-      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@fpt.edu.vn', subject: 'Hello&#92;r&#92;nBcc: attacker@evil.test' }, deps),
+      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@demo.local', subject: 'Hello&#92;r&#92;nBcc: attacker@evil.test' }, deps),
       (err) =&gt; err instanceof UnrecoverableError &amp;&amp; /CRLF/.test(err.message)
     );
     await assert.rejects(
-      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@fpt.edu.vn' }, deps),
+      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@demo.local' }, deps),
       (err) =&gt; err instanceof TransientDeliveryError &amp;&amp; !(err instanceof UnrecoverableError)
     );
   });
@@ -323,7 +323,7 @@ describe('BullMQ 5 Integration Tests on real Redis', () =&gt; {
       processBookingNotification(job.data, { repo, mailer: { async send() { return { messageId: 'm1' }; } } })
     );
     const t0 = Date.now();
-    const payload = { bookingId: 'BK-404', studentEmail: 'nam@fpt.edu.vn', eventType: 'REMINDER_24H' };
+    const payload = { bookingId: 'BK-404', studentEmail: 'nam@demo.local', eventType: 'REMINDER_24H' };
     const j1 = await queue.add('remind', payload, { jobId: 'remind-BK-404', delay: 60_000 });
     await queue.add('remind', payload, { jobId: 'remind-BK-404', delay: 60_000 });
     assert.equal(await j1.getState(), 'delayed');
@@ -341,7 +341,7 @@ describe('BullMQ 5 Integration Tests on real Redis', () =&gt; {
     const { queue, queueEvents } = await createIsolatedHarness((job) =&gt;
       processBookingNotification(job.data, { repo, mailer: { async send() { smtpCalls++; throw new TransientDeliveryError(&#96;SMTP 421 down lan &#36;{smtpCalls}&#96;); } } })
     );
-    const job = await queue.add('notify', { bookingId: 'BK-206', studentEmail: 'tu@fpt.edu.vn' }, { attempts: 3, backoff: { type: 'fixed', delay: 30 } });
+    const job = await queue.add('notify', { bookingId: 'BK-206', studentEmail: 'tu@demo.local' }, { attempts: 3, backoff: { type: 'fixed', delay: 30 } });
     await assert.rejects(() =&gt; job.waitUntilFinished(queueEvents, 5000), /SMTP 421 down/);
     const failedJob = await Job.fromId(queue, job.id);
     assert.equal(smtpCalls, 3);
@@ -362,7 +362,7 @@ describe('BullMQ 5 Integration Tests on real Redis', () =&gt; {
       }),
       { concurrency: 2 }
     );
-    const payload = { bookingId: 'BK-208', studentEmail: 'duy@fpt.edu.vn', eventType: 'CONFIRMED' };
+    const payload = { bookingId: 'BK-208', studentEmail: 'duy@demo.local', eventType: 'CONFIRMED' };
     const [j1, j2] = await Promise.all([queue.add('notify', payload), queue.add('notify', payload)]);
     const [r1, r2] = await Promise.all([j1.waitUntilFinished(queueEvents, 5000), j2.waitUntilFinished(queueEvents, 5000)]);
     assert.equal(r1.status, 'sent');
@@ -773,7 +773,7 @@ describe('LabFlow Notify — Unit test lõi thuần (không cần Redis)', () =&
       { id: 'BK-901', roomCode: 'LAB-IOT-02', slotStartIso: '2026-12-08T09:00:00.000Z', status: 'CONFIRMED' },
     ]);
     const res = await processBookingNotification(
-      { bookingId: 'BK-901', studentEmail: 'cuong@fpt.edu.vn', eventType: 'CONFIRMED' }, deps
+      { bookingId: 'BK-901', studentEmail: 'cuong@demo.local', eventType: 'CONFIRMED' }, deps
     );
     assert.equal(res.status, 'sent');
     assert.equal(res.idempotencyKey, 'BK-901:CONFIRMED');
@@ -785,7 +785,7 @@ describe('LabFlow Notify — Unit test lõi thuần (không cần Redis)', () =&
     const deps = createInMemoryDeps([
       { id: 'BK-902', roomCode: 'LAB-AI-01', slotStartIso: '2026-12-08T10:00:00.000Z', status: 'CONFIRMED' },
     ]);
-    const payload = { bookingId: 'BK-902', studentEmail: 'an@fpt.edu.vn', eventType: 'CONFIRMED' };
+    const payload = { bookingId: 'BK-902', studentEmail: 'an@demo.local', eventType: 'CONFIRMED' };
     const first = await processBookingNotification(payload, deps);
     const second = await processBookingNotification(payload, deps);
     assert.equal(first.status, 'sent');
@@ -798,7 +798,7 @@ describe('LabFlow Notify — Unit test lõi thuần (không cần Redis)', () =&
       { id: 'BK-903', roomCode: 'LAB-NET-03', slotStartIso: '2026-12-08T14:00:00.000Z', status: 'CANCELLED' },
     ]);
     const res = await processBookingNotification(
-      { bookingId: 'BK-903', studentEmail: 'minh@fpt.edu.vn', eventType: 'CONFIRMED' }, deps
+      { bookingId: 'BK-903', studentEmail: 'minh@demo.local', eventType: 'CONFIRMED' }, deps
     );
     assert.equal(res.status, 'skipped');
     assert.equal(res.reason, 'booking-cancelled');
@@ -815,11 +815,11 @@ describe('LabFlow Notify — Unit test lõi thuần (không cần Redis)', () =&
       (err) =&gt; err instanceof UnrecoverableError &amp;&amp; /Invalid studentEmail/.test(err.message)
     );
     await assert.rejects(
-      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@fpt.edu.vn', subject: 'Hello&#92;r&#92;nBcc: attacker@evil.test' }, deps),
+      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@demo.local', subject: 'Hello&#92;r&#92;nBcc: attacker@evil.test' }, deps),
       (err) =&gt; err instanceof UnrecoverableError &amp;&amp; /CRLF/.test(err.message)
     );
     await assert.rejects(
-      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@fpt.edu.vn' }, deps),
+      () =&gt; processBookingNotification({ bookingId: 'BK-904', studentEmail: 'linh@demo.local' }, deps),
       (err) =&gt; err instanceof TransientDeliveryError &amp;&amp; !(err instanceof UnrecoverableError)
     );
   });
@@ -963,7 +963,7 @@ describe('BullMQ 5 Integration Tests trên Redis thật', () =&gt; {
       processBookingNotification(job.data, { repo, mailer: { async send() { return { messageId: 'm1' }; } } })
     );
     const t0 = Date.now();
-    const payload = { bookingId: 'BK-404', studentEmail: 'nam@fpt.edu.vn', eventType: 'REMINDER_24H' };
+    const payload = { bookingId: 'BK-404', studentEmail: 'nam@demo.local', eventType: 'REMINDER_24H' };
     const j1 = await queue.add('remind', payload, { jobId: 'remind-BK-404', delay: 60_000 });
     await queue.add('remind', payload, { jobId: 'remind-BK-404', delay: 60_000 });
     assert.equal(await j1.getState(), 'delayed');
@@ -981,7 +981,7 @@ describe('BullMQ 5 Integration Tests trên Redis thật', () =&gt; {
     const { queue, queueEvents } = await createIsolatedHarness((job) =&gt;
       processBookingNotification(job.data, { repo, mailer: { async send() { smtpCalls++; throw new TransientDeliveryError(&#96;SMTP 421 down lan &#36;{smtpCalls}&#96;); } } })
     );
-    const job = await queue.add('notify', { bookingId: 'BK-206', studentEmail: 'tu@fpt.edu.vn' }, { attempts: 3, backoff: { type: 'fixed', delay: 30 } });
+    const job = await queue.add('notify', { bookingId: 'BK-206', studentEmail: 'tu@demo.local' }, { attempts: 3, backoff: { type: 'fixed', delay: 30 } });
     await assert.rejects(() =&gt; job.waitUntilFinished(queueEvents, 5000), /SMTP 421 down/);
     const failedJob = await Job.fromId(queue, job.id);
     assert.equal(smtpCalls, 3);
@@ -1002,7 +1002,7 @@ describe('BullMQ 5 Integration Tests trên Redis thật', () =&gt; {
       }),
       { concurrency: 2 }
     );
-    const payload = { bookingId: 'BK-208', studentEmail: 'duy@fpt.edu.vn', eventType: 'CONFIRMED' };
+    const payload = { bookingId: 'BK-208', studentEmail: 'duy@demo.local', eventType: 'CONFIRMED' };
     const [j1, j2] = await Promise.all([queue.add('notify', payload), queue.add('notify', payload)]);
     const [r1, r2] = await Promise.all([j1.waitUntilFinished(queueEvents, 5000), j2.waitUntilFinished(queueEvents, 5000)]);
     assert.equal(r1.status, 'sent');
@@ -1591,21 +1591,21 @@ const log = rootLogger.child({
 <span class="tok-comment">// Transient retry -&gt; log.warn(...); UnrecoverableError or final attempt -&gt; log.error(...)</span></code></pre>
 <p>Real output from running <code>WORKER_ID=worker-labflow-1 node chay/job-9-2-trace/02-structured-log-va-job-log-redis.mjs</code> on the authoring machine (one live run):</p>
 <div class="out">--- 1) INTERLEAVED RAW NDJSON STREAM (first 6 lines, concurrency=4) ---
-{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","smtpPass":"[REDACTED]","queueWaitMs":1}
-{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","queueWaitMs":3}
+{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","smtpPass":"[REDACTED]","queueWaitMs":1}
+{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","queueWaitMs":3}
 {"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-B202-mail","attempt":1,"maxAttempts":3,"executionId":"exec-5dd558","event":"job_started","bookingId":"BK-B202","studentEmail":"b***@localhost","queueWaitMs":3}
-{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_started","bookingId":"BK-B202","studentEmail":"l***@fpt.edu.vn","queueWaitMs":0}
+{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_started","bookingId":"BK-B202","studentEmail":"l***@demo.local","queueWaitMs":0}
 {"ts":"2026-12-06T22:58:49.172Z","level":"error","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-B202-mail","attempt":1,"maxAttempts":3,"executionId":"exec-5dd558","event":"job_failed_terminal","bookingId":"BK-B202","durationMs":12,"willRetry":false,"err":{"name":"UnrecoverableError","message":"Invalid recipient domain: missing TLD"}}
-{"ts":"2026-12-06T22:58:49.173Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_completed","bookingId":"BK-B202","studentEmail":"l***@fpt.edu.vn","durationMs":13}
+{"ts":"2026-12-06T22:58:49.173Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_completed","bookingId":"BK-B202","studentEmail":"l***@demo.local","durationMs":13}
 ... (total NDJSON lines emitted: 10)
 
 --- 2) FILTERED BY correlationId="corr-lab-A101" ---
-{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","smtpPass":"[REDACTED]","queueWaitMs":1}
-{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","queueWaitMs":3}
-{"ts":"2026-12-06T22:58:49.176Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","durationMs":16}
+{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","smtpPass":"[REDACTED]","queueWaitMs":1}
+{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","queueWaitMs":3}
+{"ts":"2026-12-06T22:58:49.176Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@demo.local","durationMs":16}
 {"ts":"2026-12-06T22:58:49.187Z","level":"warn","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_attempt_failed_will_retry","bookingId":"BK-A101","durationMs":30,"willRetry":true,"err":{"name":"Error","message":"SMTP 421 rate limit exceeded"}}
-{"ts":"2026-12-06T22:58:49.289Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","smtpPass":"[REDACTED]","queueWaitMs":133}
-{"ts":"2026-12-06T22:58:49.320Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","durationMs":31}
+{"ts":"2026-12-06T22:58:49.289Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","smtpPass":"[REDACTED]","queueWaitMs":133}
+{"ts":"2026-12-06T22:58:49.320Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@demo.local","durationMs":31}
 
 --- 3) FILTERED BY level="error" (terminal failures only) ---
 {"ts":"2026-12-06T22:58:49.172Z","level":"error","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-B202-mail","attempt":1,"maxAttempts":3,"executionId":"exec-5dd558","event":"job_failed_terminal","bookingId":"BK-B202","durationMs":12,"willRetry":false,"err":{"name":"UnrecoverableError","message":"Invalid recipient domain: missing TLD"}}
@@ -2147,21 +2147,21 @@ const log = rootLogger.child({
 <span class="tok-comment">// Lỗi tạm còn retry -&gt; log.warn(...); UnrecoverableError hoặc hết lượt -&gt; log.error(...)</span></code></pre>
 <p>Output chạy thật khi chạy <code>WORKER_ID=worker-labflow-1 node chay/job-9-2-trace/02-structured-log-va-job-log-redis.mjs</code> trên máy soạn (một lần chạy thật):</p>
 <div class="out">--- 1) INTERLEAVED RAW NDJSON STREAM (first 6 lines, concurrency=4) ---
-{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","smtpPass":"[REDACTED]","queueWaitMs":1}
-{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","queueWaitMs":3}
+{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","smtpPass":"[REDACTED]","queueWaitMs":1}
+{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","queueWaitMs":3}
 {"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-B202-mail","attempt":1,"maxAttempts":3,"executionId":"exec-5dd558","event":"job_started","bookingId":"BK-B202","studentEmail":"b***@localhost","queueWaitMs":3}
-{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_started","bookingId":"BK-B202","studentEmail":"l***@fpt.edu.vn","queueWaitMs":0}
+{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_started","bookingId":"BK-B202","studentEmail":"l***@demo.local","queueWaitMs":0}
 {"ts":"2026-12-06T22:58:49.172Z","level":"error","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-B202-mail","attempt":1,"maxAttempts":3,"executionId":"exec-5dd558","event":"job_failed_terminal","bookingId":"BK-B202","durationMs":12,"willRetry":false,"err":{"name":"UnrecoverableError","message":"Invalid recipient domain: missing TLD"}}
-{"ts":"2026-12-06T22:58:49.173Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_completed","bookingId":"BK-B202","studentEmail":"l***@fpt.edu.vn","durationMs":13}
+{"ts":"2026-12-06T22:58:49.173Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-B202-audit","attempt":1,"maxAttempts":1,"executionId":"exec-930b62","event":"job_completed","bookingId":"BK-B202","studentEmail":"l***@demo.local","durationMs":13}
 ... (total NDJSON lines emitted: 10)
 
 --- 2) FILTERED BY correlationId="corr-lab-A101" ---
-{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","smtpPass":"[REDACTED]","queueWaitMs":1}
-{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","queueWaitMs":3}
-{"ts":"2026-12-06T22:58:49.176Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","durationMs":16}
+{"ts":"2026-12-06T22:58:49.157Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","smtpPass":"[REDACTED]","queueWaitMs":1}
+{"ts":"2026-12-06T22:58:49.160Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","queueWaitMs":3}
+{"ts":"2026-12-06T22:58:49.176Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"audit-snapshot","jobId":"BK-A101-audit","attempt":1,"maxAttempts":1,"executionId":"exec-c4ffe1","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@demo.local","durationMs":16}
 {"ts":"2026-12-06T22:58:49.187Z","level":"warn","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":1,"maxAttempts":2,"executionId":"exec-384eca","event":"job_attempt_failed_will_retry","bookingId":"BK-A101","durationMs":30,"willRetry":true,"err":{"name":"Error","message":"SMTP 421 rate limit exceeded"}}
-{"ts":"2026-12-06T22:58:49.289Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","smtpPass":"[REDACTED]","queueWaitMs":133}
-{"ts":"2026-12-06T22:58:49.320Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@fpt.edu.vn","durationMs":31}
+{"ts":"2026-12-06T22:58:49.289Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_started","bookingId":"BK-A101","studentEmail":"c***@demo.local","smtpPass":"[REDACTED]","queueWaitMs":133}
+{"ts":"2026-12-06T22:58:49.320Z","level":"info","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-A101","causationId":"http-req-11","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-A101-mail","attempt":2,"maxAttempts":2,"executionId":"exec-58f40e","event":"job_completed","bookingId":"BK-A101","studentEmail":"c***@demo.local","durationMs":31}
 
 --- 3) FILTERED BY level="error" (terminal failures only) ---
 {"ts":"2026-12-06T22:58:49.172Z","level":"error","service":"labflow-worker","env":"dev","workerId":"worker-labflow-1","correlationId":"corr-lab-B202","causationId":"http-req-22","queue":"labflow-logs-2","jobName":"send-email","jobId":"BK-B202-mail","attempt":1,"maxAttempts":3,"executionId":"exec-5dd558","event":"job_failed_terminal","bookingId":"BK-B202","durationMs":12,"willRetry":false,"err":{"name":"UnrecoverableError","message":"Invalid recipient domain: missing TLD"}}
@@ -5565,7 +5565,7 @@ MỐC DỰ ÁN 9 MẪU: ĐẠT</div>
   <div class="kv"><span class="k">5 Distinct IDs</span><span class="v">• <code>correlationId</code>: one ID shared across the entire end-to-end user journey (HTTP → queue → worker).<br>• <code>causationId</code>: the direct parent request or <code>jobId</code> that triggered this step.<br>• <code>jobId</code> + <code>queue</code>: identifies the specific job inside its queue.<br>• <code>executionId</code> + <code>attempt</code>: freshly generated on every retry so attempt 1 and attempt 2 never blur together.<br>• <code>workerId</code>: identifies which worker process/container executed the job (↪ Covered in <a href="/courses/background-jobs/learn?lessonSlug=job-9-2-trace">Lesson 9.2</a>).</span></div>
   <div class="kv"><span class="k">Header Sanitization (CRLF / Log Forging)</span><span class="v">Untrusted <code>X-Correlation-ID</code> headers containing newline characters (<code>&#92;r&#92;n</code>) can inject fake log lines. Validate incoming values against a strict character whitelist (e.g. 4–64 safe characters) and fall back to a fresh <code>corr-...</code> ID if invalid.</span></div>
   <div class="kv"><span class="k">BullMQ 5 Native <code>telemetry</code> (<code>"tm"</code> / <code>"omc"</code>)</span><span class="v">• <strong>User-flow propagation (<code>"tm"</code>):</strong> <code>AsyncLocalStorage</code> stays inside one Node process and never jumps across Redis alone. Passing a BullMQ <code>telemetry</code> adapter (whose Span implements <code>setSpanOnContext(ctx)</code>) packs context into Redis Hash field <code>opts."tm"</code> and restores it inside the Worker.<br>• <strong>Bulk cron opt-out (<code>"omc":true</code>):</strong> set <code>telemetry: { omitContext: true }</code> on 10,000-job cron fan-outs so one trace does not explode into 10,000 linked spans.</span></div>
-  <div class="kv"><span class="k">NDJSON Logs &amp; PII Redaction</span><span class="v">Emit one structured JSON object per stdout line (NDJSON) so concurrent worker logs stay filterable instead of interleaving plain text. Always mask personal data (e.g. <code>c***@fpt.edu.vn</code>) and replace passwords/tokens with <code>[REDACTED]</code>.</span></div>
+  <div class="kv"><span class="k">NDJSON Logs &amp; PII Redaction</span><span class="v">Emit one structured JSON object per stdout line (NDJSON) so concurrent worker logs stay filterable instead of interleaving plain text. Always mask personal data (e.g. <code>c***@demo.local</code>) and replace passwords/tokens with <code>[REDACTED]</code>.</span></div>
   <div class="kv"><span class="k"><code>attempts === 0</code> Trap &amp; Log Severity</span><span class="v">When <code>attempts</code> is omitted, BullMQ stores <code>job.opts.attempts = 0</code> in Redis — meaning <strong>1 total run</strong>, NOT infinite retries! Always normalize <code>maxAttempts = Math.max(1, job.opts.attempts || 1)</code>, logging retryable failures as <code>warn</code> and reserving <code>error</code> strictly for terminal failures.</span></div>
   <div class="kv"><span class="k"><code>keepLogs</code>, Outbox/<code>FlowProducer</code> &amp; DLQ Replay</span><span class="v">• <strong>Bounded <code>job.log()</code>:</strong> always set <code>keepLogs: N</code> so Redis RAM does not grow without bound.<br>• <strong>Outbox &amp; <code>FlowProducer</code>:</strong> persist <code>correlation_id</code> in <code>outbox_events</code> so an independent relay preserves traces across parent/child flows.<br>• <strong>Manual DLQ replay:</strong> attach BOTH the new incident's <code>correlationId</code> AND <code>originalCorrelationId</code> (plus <code>causationId</code> = failed job ID) so you can trace both the replay batch and the original outage.</span></div>
 </div>
@@ -5785,7 +5785,7 @@ const removedDedup = await q5.removeDeduplicationKey('bk-950');</code></pre>
   <div class="kv"><span class="k">5 loại mã định danh</span><span class="v">• <code>correlationId</code> (mã tương quan): một mã giữ nguyên xuyên suốt hành trình người dùng (HTTP → hàng đợi → worker).<br>• <code>causationId</code> (mã nhân quả): mã của request hoặc <code>jobId</code> trực tiếp sinh ra bước này.<br>• <code>jobId</code> + <code>queue</code>: định danh đúng từng job bên trong hàng đợi.<br>• <code>executionId</code> + <code>attempt</code>: cấp mới ở mỗi lượt retry để không trộn lần thử 1 với lần thử 2.<br>• <code>workerId</code>: định danh đúng container/tiến trình worker đã chạy job (↪ Đã học ở <a href="/courses/background-jobs/learn?lessonSlug=job-9-2-trace">Bài 9.2</a>).</span></div>
   <div class="kv"><span class="k">Lọc header chống Log Forging (CRLF)</span><span class="v">Header <code>X-Correlation-ID</code> từ client nếu chứa ký tự xuống dòng (<code>&#92;r&#92;n</code>) có thể chèn dòng log giả (Log Forging). Luôn kiểm duyệt chặt bằng whitelist ký tự (vd. 4–64 ký tự an toàn); nếu sai định dạng thì tự sinh mã mới <code>corr-...</code>.</span></div>
   <div class="kv"><span class="k">Cổng <code>telemetry</code> gốc BullMQ 5 (<code>"tm"</code> / <code>"omc"</code>)</span><span class="v">• <strong>Truyền ngữ cảnh luồng người dùng (<code>"tm"</code>):</strong> <code>AsyncLocalStorage</code> chỉ sống trong một tiến trình Node, không tự nhảy qua mạng/Redis. Truyền adapter <code>telemetry</code> (Span có <code>setSpanOnContext(ctx)</code>) giúp BullMQ nén ngữ cảnh vào trường <code>opts."tm"</code> trong Redis Hash rồi khôi phục bên Worker.<br>• <strong>Ngắt ngữ cảnh cho cron hàng loạt (<code>"omc":true</code>):</strong> đặt <code>telemetry: { omitContext: true }</code> cho cron fan-out 10.000 job để tránh làm nổ một cây trace thành 10.000 span con.</span></div>
-  <div class="kv"><span class="k">Log NDJSON &amp; che PII / bí mật</span><span class="v">Xuất mỗi dòng một đối tượng JSON có cấu trúc (NDJSON) ra stdout để log của nhiều worker chạy song song không bị trộn lẫn chữ thường. Luôn che thông tin cá nhân (vd. <code>c***@fpt.edu.vn</code>) và thay mật khẩu/token bằng <code>[REDACTED]</code>.</span></div>
+  <div class="kv"><span class="k">Log NDJSON &amp; che PII / bí mật</span><span class="v">Xuất mỗi dòng một đối tượng JSON có cấu trúc (NDJSON) ra stdout để log của nhiều worker chạy song song không bị trộn lẫn chữ thường. Luôn che thông tin cá nhân (vd. <code>c***@demo.local</code>) và thay mật khẩu/token bằng <code>[REDACTED]</code>.</span></div>
   <div class="kv"><span class="k">Bẫy <code>attempts === 0</code> &amp; mức độ log</span><span class="v">Khi bỏ trống <code>attempts</code>, BullMQ lưu <code>job.opts.attempts = 0</code> trong Redis — nghĩa là chạy đúng <strong>1 lượt</strong>, KHÔNG phải thử lại vô hạn! Luôn chuẩn hóa <code>maxAttempts = Math.max(1, job.opts.attempts || 1)</code>, log <code>warn</code> cho lỗi tạm còn retry và chỉ dành <code>error</code> cho lỗi chết hẳn.</span></div>
   <div class="kv"><span class="k"><code>keepLogs</code>, Outbox/<code>FlowProducer</code> &amp; Replay DLQ thủ công</span><span class="v">• <strong>Giới hạn <code>job.log()</code>:</strong> luôn đặt <code>keepLogs: N</code> để log lưu trong RAM Redis không phình vô hạn.<br>• <strong>Outbox &amp; <code>FlowProducer</code>:</strong> lưu <code>correlation_id</code> vào bảng <code>outbox_events</code> để relay độc lập giữ liền mạch dấu vết qua cây job cha/con.<br>• <strong>Replay DLQ thủ công:</strong> gắn CẢ <code>correlationId</code> mới theo phiếu sự cố LẪN <code>originalCorrelationId</code> gốc (kèm <code>causationId</code> = mã job lỗi) để tra được cả đợt replay lẫn sự cố ban đầu.</span></div>
 </div>
@@ -6028,7 +6028,7 @@ const removedDedup = await q5.removeDeduplicationKey('bk-950');</code></pre>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "- Structured NDJSON + redaction: under concurrency: 8, plain console.log lines interleave unreadably. Print one JSON object per stdout line with all 5 IDs (correlationId, causationId, jobId, executionId/attempt, workerId), mask PII (e.g. 'c***@fpt.edu.vn'), and replace secrets with '[REDACTED]'.\n- attempts === 0 trap & log levels: when attempts is omitted, BullMQ stores job.opts.attempts = 0 in Redis (Check [2]: defaultAttempts=0), meaning 1 total run — NOT infinite retries! Normalize maxAttempts = Math.max(1, job.opts.attempts || 1); log transient retryable errors as 'warn' and reserve 'error' strictly for terminal failures (UnrecoverableError or attempts exhausted).\n- Bounded job.log() via keepLogs: job.log() pushes strings into Redis RAM ('bull:<q>:<id>:logs'), and addLog-2.lua only trims with LTRIM when keepLogs is positive (Lesson 9.2 Demo 2: keepLogs: 3 kept LLEN=3 after 12 writes; Check [2]: keepLogs: 2 kept LLEN=2 after 5 writes). Never use job.log() as a 90-day archive.\n- Outbox & FlowProducer: store correlation_id in outbox_events so an independent relay preserves the trace across FlowProducer parent/child jobs.\n- Manual DLQ replay (dual IDs): attach BOTH the new incident correlationId ('replay-INC-402') AND originalCorrelationId ('corr-orig-909') plus causationId ('dlq-job:1') so engineers can search either the replay batch or the original outage.\n- Out-of-processor listeners: worker.on('stalled') runs outside AsyncLocalStorage, so look up correlationId via queue.getJob(jobId).\n- Why B is the most tempting wrong option: many developers mistake attempts === 0 for infinite retries or keep only one correlationId during replay, losing either incident grouping or origin linkage.|||- NDJSON có cấu trúc & che bí mật: khi concurrency: 8, các dòng console.log thường đan xen rất khó lọc. Xuất mỗi dòng một JSON ra stdout kèm đủ 5 mã (correlationId, causationId, jobId, executionId/attempt, workerId), che PII ('c***@fpt.edu.vn') và thay mật khẩu/token bằng '[REDACTED]'.\n- Bẫy attempts === 0 & mức log: khi bỏ trống attempts, BullMQ lưu job.opts.attempts = 0 trong Redis (Kiểm nhanh [2]: defaultAttempts=0), nghĩa là chạy đúng 1 lần chứ KHÔNG phải thử vô hạn! Chuẩn hóa maxAttempts = Math.max(1, job.opts.attempts || 1); log 'warn' cho lỗi tạm còn retry và chỉ log 'error' cho lỗi chết hẳn (UnrecoverableError hoặc hết lượt).\n- Chặn RAM job.log() bằng keepLogs: job.log() đẩy thẳng chuỗi vào RAM Redis ('bull:<q>:<id>:logs'), và addLog-2.lua chỉ cắt bằng LTRIM khi keepLogs dương (Demo 2 Bài 9.2: keepLogs: 3 giữ LLEN=3 sau 12 lần ghi; Kiểm nhanh [2]: keepLogs: 2 giữ LLEN=2 sau 5 lần ghi). Không biến job.log() thành kho log 90 ngày.\n- Outbox & FlowProducer: lưu correlation_id vào bảng outbox_events để relay độc lập giữ mạch dấu vết qua cây job cha/con.\n- Replay DLQ thủ công (giữ 2 mã): gắn CẢ correlationId mới ('replay-INC-402') LẪN originalCorrelationId ('corr-orig-909') + causationId ('dlq-job:1') để tra được cả đợt replay lẫn sự cố gốc.\n- Listener ngoài processor: worker.on('stalled') không nằm trong AsyncLocalStorage nên phải tra correlationId qua queue.getJob(jobId).\n- Vì sao B là phương án nhiễu hấp dẫn nhất: nhiều người tưởng attempts === 0 là thử lại vô hạn hoặc chỉ giữ một mã khi replay khiến đứt mất một đầu dấu vết."
+            "explanation": "- Structured NDJSON + redaction: under concurrency: 8, plain console.log lines interleave unreadably. Print one JSON object per stdout line with all 5 IDs (correlationId, causationId, jobId, executionId/attempt, workerId), mask PII (e.g. 'c***@demo.local'), and replace secrets with '[REDACTED]'.\n- attempts === 0 trap & log levels: when attempts is omitted, BullMQ stores job.opts.attempts = 0 in Redis (Check [2]: defaultAttempts=0), meaning 1 total run — NOT infinite retries! Normalize maxAttempts = Math.max(1, job.opts.attempts || 1); log transient retryable errors as 'warn' and reserve 'error' strictly for terminal failures (UnrecoverableError or attempts exhausted).\n- Bounded job.log() via keepLogs: job.log() pushes strings into Redis RAM ('bull:<q>:<id>:logs'), and addLog-2.lua only trims with LTRIM when keepLogs is positive (Lesson 9.2 Demo 2: keepLogs: 3 kept LLEN=3 after 12 writes; Check [2]: keepLogs: 2 kept LLEN=2 after 5 writes). Never use job.log() as a 90-day archive.\n- Outbox & FlowProducer: store correlation_id in outbox_events so an independent relay preserves the trace across FlowProducer parent/child jobs.\n- Manual DLQ replay (dual IDs): attach BOTH the new incident correlationId ('replay-INC-402') AND originalCorrelationId ('corr-orig-909') plus causationId ('dlq-job:1') so engineers can search either the replay batch or the original outage.\n- Out-of-processor listeners: worker.on('stalled') runs outside AsyncLocalStorage, so look up correlationId via queue.getJob(jobId).\n- Why B is the most tempting wrong option: many developers mistake attempts === 0 for infinite retries or keep only one correlationId during replay, losing either incident grouping or origin linkage.|||- NDJSON có cấu trúc & che bí mật: khi concurrency: 8, các dòng console.log thường đan xen rất khó lọc. Xuất mỗi dòng một JSON ra stdout kèm đủ 5 mã (correlationId, causationId, jobId, executionId/attempt, workerId), che PII ('c***@demo.local') và thay mật khẩu/token bằng '[REDACTED]'.\n- Bẫy attempts === 0 & mức log: khi bỏ trống attempts, BullMQ lưu job.opts.attempts = 0 trong Redis (Kiểm nhanh [2]: defaultAttempts=0), nghĩa là chạy đúng 1 lần chứ KHÔNG phải thử vô hạn! Chuẩn hóa maxAttempts = Math.max(1, job.opts.attempts || 1); log 'warn' cho lỗi tạm còn retry và chỉ log 'error' cho lỗi chết hẳn (UnrecoverableError hoặc hết lượt).\n- Chặn RAM job.log() bằng keepLogs: job.log() đẩy thẳng chuỗi vào RAM Redis ('bull:<q>:<id>:logs'), và addLog-2.lua chỉ cắt bằng LTRIM khi keepLogs dương (Demo 2 Bài 9.2: keepLogs: 3 giữ LLEN=3 sau 12 lần ghi; Kiểm nhanh [2]: keepLogs: 2 giữ LLEN=2 sau 5 lần ghi). Không biến job.log() thành kho log 90 ngày.\n- Outbox & FlowProducer: lưu correlation_id vào bảng outbox_events để relay độc lập giữ mạch dấu vết qua cây job cha/con.\n- Replay DLQ thủ công (giữ 2 mã): gắn CẢ correlationId mới ('replay-INC-402') LẪN originalCorrelationId ('corr-orig-909') + causationId ('dlq-job:1') để tra được cả đợt replay lẫn sự cố gốc.\n- Listener ngoài processor: worker.on('stalled') không nằm trong AsyncLocalStorage nên phải tra correlationId qua queue.getJob(jobId).\n- Vì sao B là phương án nhiễu hấp dẫn nhất: nhiều người tưởng attempts === 0 là thử lại vô hạn hoặc chỉ giữ một mã khi replay khiến đứt mất một đầu dấu vết."
           },
           {
             "question": "An alert fires because queue 'labflow-email' has grown to thousands of jobs. An on-call engineer is about to 5x the worker containers immediately or run queue.drain() to clear the backlog. Before touching anything, you run the 60-second read-only triage script across four separate clusters and observe: (A) isPaused()=true, paused=600; (B) getWorkersCount()=0, waiting=800; (C) getRateLimitTtl()=2848, waiting=500; (D) waiting=0, delayed=1200 with delayed samples all showing failedReason='SMTP 421'. Which diagnosis and action plan is correct?|||Cảnh báo nổ vì hàng đợi 'labflow-email' phình lên hàng nghìn job. Một kỹ sư trực ca định tăng gấp 5 số container worker ngay hoặc gọi queue.drain() cho gọn hàng. Trước khi đụng vào hệ thống, bạn chạy script khám chỉ-đọc 60 giây đầu trên bốn cụm sự cố khác nhau và thấy: (A) isPaused()=true, paused=600; (B) getWorkersCount()=0, waiting=800; (C) getRateLimitTtl()=2848, waiting=500; (D) waiting=0, delayed=1200 với mẫu getDelayed toàn failedReason='SMTP 421'. Chẩn đoán và hướng xử lý nào đúng?",

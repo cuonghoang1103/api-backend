@@ -1514,8 +1514,8 @@ const dispatch = eventId ? this.bus.dispatchAfterCommit(eventId) : { delivered: 
   sweep#1 delivered=penalties.fine_assessed-&gt;notifications failed=0
   sweep#2 delivered=none failed=0
   total notification rows=2
-  delivery EVT-0001 | IN_PROCESS_EMAIL | SE181001@fpt.edu.vn | [LabFlow] Checked out OSC-RIGOL-01 (due 2026-12-10)
-  delivery EVT-0003 | IN_PROCESS_EMAIL | SE181001@fpt.edu.vn | [LabFlow] Overdue fine 200000 VND for LN-001
+  delivery EVT-0001 | IN_PROCESS_EMAIL | SE181001@demo.local | [LabFlow] Checked out OSC-RIGOL-01 (due 2026-12-10)
+  delivery EVT-0003 | IN_PROCESS_EMAIL | SE181001@demo.local | [LabFlow] Overdue fine 200000 VND for LN-001
 
 [Flow E] Extracting notifications to an external-queue adapter (0 lines changed in lending):
   checkout SE182045 result=OK loanId=LN-002
@@ -2120,8 +2120,8 @@ const dispatch = eventId ? this.bus.dispatchAfterCommit(eventId) : { delivered: 
   sweep#1 delivered=penalties.fine_assessed-&gt;notifications failed=0
   sweep#2 delivered=none failed=0
   total notification rows=2
-  delivery EVT-0001 | IN_PROCESS_EMAIL | SE181001@fpt.edu.vn | [LabFlow] Checked out OSC-RIGOL-01 (due 2026-12-10)
-  delivery EVT-0003 | IN_PROCESS_EMAIL | SE181001@fpt.edu.vn | [LabFlow] Overdue fine 200000 VND for LN-001
+  delivery EVT-0001 | IN_PROCESS_EMAIL | SE181001@demo.local | [LabFlow] Checked out OSC-RIGOL-01 (due 2026-12-10)
+  delivery EVT-0003 | IN_PROCESS_EMAIL | SE181001@demo.local | [LabFlow] Overdue fine 200000 VND for LN-001
 
 [Flow E] Extracting notifications to an external-queue adapter (0 lines changed in lending):
   checkout SE182045 result=OK loanId=LN-002

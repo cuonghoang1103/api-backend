@@ -4,7 +4,7 @@ import { api, s, Hop, LuaChon, Tai, useDoc, useGhi, useChu, useT, useTrang } fro
 import { hienNgay, loai } from './tinh'
 import type { LienKet, Viec, KetQuaCat } from './types'
 
-type Sua={v?:Viec; goalId?:number; milestoneId?:number; close:(daThem?:boolean)=>void}
+type Sua={v?:Viec; hen?:{ngay:string;gio:string}; goalId?:number; milestoneId?:number; close:(daThem?:boolean)=>void}
 const local=(iso?:string|null)=>{
   if(!iso)return ''
   const d=new Date(iso)
@@ -26,11 +26,11 @@ function BaiHoc({chon}:{chon:(link:LienKet)=>void}){
   </div>
 }
 
-export function SuaViec({v,goalId,milestoneId,close}:Sua){
+export function SuaViec({v,hen,goalId,milestoneId,close}:Sua){
   const {h}=useTrang()
   const t=useT()
   const chu=useChu()
-  const [more,setMore]=useState(!!(v||goalId))
+  const [more,setMore]=useState(!!(v||hen||goalId))
   const [goal,setGoal]=useState(goalId||v?.goalId||0)
   const [milestone,setMilestone]=useState(milestoneId||v?.milestoneId||0)
   const [link,setLink]=useState<LienKet|null>()
@@ -44,7 +44,7 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
     const date=(key:string)=>f.get(key)?new Date(String(f.get(key))).toISOString():null
     const body={
       title:v && f.get('title')===chu(v.title)?v.title:String(f.get('title')).trim(),
-      ...(more && {date:f.get('date'),repeat:f.get('repeat'),dueAt:date('due'),goalId:goal||null,milestoneId:milestone||null,
+      ...(more && {date:f.get('date'),batDau:f.get('batDau')||null,repeat:f.get('repeat'),dueAt:date('due'),goalId:goal||null,milestoneId:milestone||null,
         remindAt:date('remind'),estimateMinutes:Number(f.get('minutes'))||null,category:f.get('category')||null,
         priority:Number(f.get('priority')),note:f.get('note')||null}),
       ...(link===null ? {linkUrl:null,linkLabel:null,activityKey:null,language:null,skill:null} :
@@ -65,10 +65,11 @@ export function SuaViec({v,goalId,milestoneId,close}:Sua){
       setLink(b)
       setSearch(false)
     }}/>:<button type="button" className={s.text} onClick={()=>setSearch(true)}><BookOpen/>{t('Học một bài trên web','Study a lesson here')}</button>}
-    {!more ? <button type="button" className={s.text} onClick={()=>setMore(true)}><ChevronDown/>{t('Ngày, hạn, lặp, mục tiêu và nhắc việc','Dates, repeat, goal and reminders')}</button>:
+    {!more ? <button type="button" className={s.text} onClick={()=>setMore(true)}><ChevronDown/>{t('Ngày, giờ, hạn, lặp, mục tiêu và nhắc việc','Date, time, repeat, goal and reminders')}</button>:
     <>
       <div className={s.pair}>
-        <label>{t('Ngày làm','Date')}<input type="date" name="date" required defaultValue={v?.date||h.ngay}/></label>
+        <label>{t('Ngày làm','Date')}<input type="date" name="date" required defaultValue={v?.date||hen?.ngay||h.ngay}/></label>
+        <label>{t('Bắt đầu lúc','Start time')}<input type="time" name="batDau" defaultValue={v?.batDau||hen?.gio||''}/><small>{h.hoSo.timezone}</small></label>
         <label>{t('Lặp','Repeat')}<select name="repeat" defaultValue={v?.repeat}>
           <LuaChon ds={{none:t('Không lặp','Never'),daily:t('Mỗi ngày','Daily'),weekly:t('Mỗi tuần','Weekly'),monthly:t('Mỗi tháng','Monthly')}}/>
         </select></label>
@@ -147,7 +148,7 @@ export function ViecCu(){
   const chu=useChu()
   const {run,pending,loi}=useGhi()
   return <>
-    {tong>0 && <details className={s.old} onToggle={e=>{
+    {tong>0 && <details id="pt-viec-cu" className={s.old} onToggle={e=>{
       if(e.currentTarget.open)e.currentTarget.scrollIntoView({block:'nearest'})
     }}>
       <summary>{t(`Mình còn ${tong} việc từ trước`,`I have ${tong} earlier tasks`)}</summary>

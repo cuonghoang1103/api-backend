@@ -31,6 +31,7 @@
 .page :disabled {opacity:.65;cursor:default}
 .page .text:disabled {color:var(--muted);opacity:1}
 .page .reminder {font-family:var(--ff-body)}
+.page .reminder button {min-width:44px}
 .page :focus-visible {outline:3px solid var(--c-focus);outline-offset:2px}
 .page svg {width:19px;height:19px;flex:none;stroke-width:1.7}
 .page label {display:block;color:var(--sub);font-size:14px;font-weight:500}
@@ -68,7 +69,7 @@
 .bar>span {display:block;height:100%;background:var(--c-accent);border-radius:inherit}
 .energy {font-size:14px;color:var(--sub)}
 .energy>div {background:var(--soft);padding:4px;display:flex;border-radius:14px}
-.energy button {padding:0 14px;font-weight:500;min-height:36px}
+.energy button {padding:0 14px;font-weight:500;min-height:44px}
 .energy button[aria-pressed=true] {color:var(--violet);background:var(--bg);box-shadow:var(--sh-2);font-weight:600}
 .hero,.role {display:grid;grid-template-columns:46% 54%;background:var(--wash);border-radius:20px;overflow:hidden}
 .intro {align-self:center;padding:40px 0 40px 44px}
@@ -99,7 +100,7 @@
 .page .unlock:is(:hover,:focus-visible,[aria-expanded=true]) svg {opacity:1}
 .unlock span {position:absolute;bottom:100%;right:0;max-width:58vw;width:max-content;background:#fffcf7;
   color:#432f83;font-size:13px;border-radius:10px;padding:7px 10px;box-shadow:var(--sh-2)}
-.page .myRoom {right:14px;bottom:12px;min-height:40px;font-size:13px}
+.page .myRoom {right:14px;bottom:12px;min-height:44px;font-size:13px}
 .myRoom svg,.icons svg {width:16px;height:16px}
 .split,.review {display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:7%;align-items:start;margin-top:36px}
 .split .between {margin-bottom:9px}
@@ -224,7 +225,7 @@
 .money h2 {font-size:34px}
 @media(max-width:1000px){
   .wrap {width:calc(100% - 40px)}
-  .page .nav {gap:16px}
+  .page .nav {gap:12px}
   .intro {padding:28px 12px 28px 26px}
   .room {min-height:325px}
   .split,.review {gap:4%}
@@ -291,7 +292,8 @@
   .taskRow .icons button:not(:last-child) {display:none}
   .page .between,.page .row {gap:8px}
   .nav>a {min-width:44px}
-  .page .nav {display:grid;grid-template-columns:auto auto auto auto auto}
+  .page .nav {flex-wrap:nowrap;overflow-x:auto;gap:6px}
+  .page .nav>a {flex:none;white-space:nowrap}
   .page button {min-width:44px}
   .page .choices button {min-width:0}
   .page .compare {min-width:0}
@@ -326,3 +328,21 @@
 
 .png {display:block;width:min(100%,46dvh);height:auto;max-height:58dvh;border-radius:14px;margin:0 auto 16px}
 .languages h3 {margin-top:18px}
+
+.page a.speech {background:#fffefa;color:#5036c7;padding:9px 16px;text-align:center;white-space:normal}
+.page a.speech:hover {text-decoration:underline}
+.agenda {margin-top:22px}
+.slot {display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:baseline;padding:10px 12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.slot time,.slot[data-live=true]>small {color:var(--violet);font-weight:600}
+.slot span small {margin-left:8px;color:var(--sub)}
+.slot[data-live=true] {background:var(--wash);box-shadow:inset 3px 0 var(--c-accent)}
+.page .tomorrow {width:100%;border-top:1px solid var(--line);border-radius:0;justify-content:flex-start;font-weight:400}
+.tomorrow span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tomorrow small {flex:none}
+@media(max-width:620px){
+  .agenda {margin-top:14px}
+  .agenda .text {font-size:13px}
+  .slot {grid-template-columns:44px 1fr auto;gap:6px;padding:10px 6px}
+  .slot span small {margin-left:2px}
+  .slot>small {font-size:12px}
+}

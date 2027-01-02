@@ -19,6 +19,8 @@ import {
   TRAN_NGHI, conMayPhut, mauMon, ngayCuaThu, ngayISO,
   type Buoi, type DiemDanh,
 } from '@/lib/lich/chung';
+import { useTranslation } from '@/context/LocaleContext';
+import { dich } from '@/components/phatTrien/tinh';
 import SoanLich from './SoanLich';
 
 const THU = [
@@ -27,6 +29,7 @@ const THU = [
 ];
 
 export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void }) {
+  const t = dich(useTranslation().locale === 'en');
   const [buoi, datBuoi] = useState<Buoi[]>([]);
   const [diemDanh, datDiemDanh] = useState<DiemDanh[]>([]);
   const [dangTai, datDangTai] = useState(true);
@@ -73,7 +76,7 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
       await lichHocApi.cham(id, ngay, status);
       await nap();
     } catch {
-      toast.error('Chấm điểm danh không được, thử lại giúp tôi.');
+      toast.error(t('Chưa chấm được, thử lại nhé.', 'Could not record attendance. Please try again.'));
       await nap(); // nạp lại để màn hình không nói dối
     }
   };
@@ -87,17 +90,17 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
         <div className="flex items-center gap-4 rounded-2xl border border-white/8 bg-white/[0.03] p-5">
           <CalendarDays className="w-6 h-6 text-violet-300 shrink-0" />
           <div className="min-w-0">
-            <p className="text-sm font-bold text-slate-200">Chưa có thời khoá biểu</p>
+            <p className="text-sm font-bold text-slate-200">{t('Chưa có thời khoá biểu', 'No timetable yet')}</p>
             <p className="text-xs text-slate-500 mt-0.5">
-              Thêm buổi học để thấy lịch tuần, đếm buổi nghỉ và tô lên dải 24 giờ.
+              {t('Thêm buổi học để thấy lịch tuần, đếm buổi nghỉ và tô lên dải 24 giờ.', 'Add classes to see your week, track absences and fill the daily timeline.')}
             </p>
           </div>
           <button
             type="button"
             onClick={() => datMoSoan(true)}
-            className="ml-auto shrink-0 flex items-center gap-1.5 rounded-xl bg-violet-500/90 hover:bg-violet-500 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+            className="min-h-[44px] ml-auto shrink-0 flex items-center gap-1.5 rounded-xl bg-violet-500/90 hover:bg-violet-500 px-3.5 py-2 text-xs font-bold text-white transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" /> Thêm buổi học
+            <Plus className="w-3.5 h-3.5" /> {t('Thêm buổi học', 'Add class')}
           </button>
         </div>
       </>
@@ -119,15 +122,15 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
         <h2 className="flex items-center gap-2 text-sm font-bold text-slate-200">
-          <CalendarDays className="w-4 h-4 text-violet-300" /> Lịch học tuần này
+          <CalendarDays className="w-4 h-4 text-violet-300" /> {t('Lịch học tuần này', 'This week’s classes')}
         </h2>
-        <span className="text-[11px] text-slate-500">Bấm vào buổi để chấm điểm danh</span>
+        <span className="text-[11px] text-slate-500">{t('Bấm vào buổi để chấm điểm danh', 'Select a class to record attendance')}</span>
         <button
           type="button"
           onClick={() => datMoSoan(true)}
-          className="ml-auto flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition-colors"
+          className="min-h-[44px] ml-auto flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition-colors"
         >
-          <Pencil className="w-3 h-3" /> Sửa lịch
+          <Pencil className="w-3 h-3" /> {t('Sửa lịch', 'Edit timetable')}
         </button>
       </div>
 
@@ -147,7 +150,7 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
                 {nguy
                   ? <AlertTriangle className="w-3 h-3" />
                   : <i className="w-2 h-2 rounded-full shrink-0" style={{ background: mauMon(mon) }} />}
-                {mon}: nghỉ <b>{n}</b>/{TRAN_NGHI}{nguy && ' — KHÔNG QUA MÔN'}
+                {mon} · {t('Đã nghỉ', 'Absences')} <b>{n}</b>/{TRAN_NGHI}
               </span>
             );
           })}
@@ -161,18 +164,18 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
           <thead>
             <tr>
               <th className="w-12" />
-              {THU.map((t) => {
-                const d = ngayCuaThu(homNay, t.n);
-                const nay = t.n === thuHomNay;
+              {THU.map((thu) => {
+                const d = ngayCuaThu(homNay, thu.n);
+                const nay = thu.n === thuHomNay;
                 return (
                   <th
-                    key={t.n}
+                    key={thu.n}
                     className={`rounded-lg px-1 py-1.5 text-center ${
                       nay ? 'bg-violet-500/15 ring-1 ring-violet-400/40' : ''
                     }`}
                   >
                     <span className={`block text-[11px] font-bold ${nay ? 'text-violet-200' : 'text-slate-400'}`}>
-                      {t.ten}
+                      {t(thu.ten, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][thu.n - 2])}
                     </span>
                     <span className="block text-[9.5px] text-slate-600">
                       {d.getDate()}/{d.getMonth() + 1}
@@ -186,14 +189,14 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
             {khungGio.map((gio) => (
               <tr key={gio}>
                 <th className="align-top pt-2 text-right pr-1 text-[10px] font-mono text-slate-600">{gio}</th>
-                {THU.map((t) => {
-                  const o = buoi.filter((b) => b.weekday === t.n && b.startTime === gio);
-                  const ngay = ngayISO(ngayCuaThu(homNay, t.n));
+                {THU.map((thu) => {
+                  const o = buoi.filter((b) => b.weekday === thu.n && b.startTime === gio);
+                  const ngay = ngayISO(ngayCuaThu(homNay, thu.n));
                   return (
-                    <td key={t.n} className={`align-top ${t.n === thuHomNay ? 'bg-violet-500/[0.06] rounded-lg' : ''}`}>
+                    <td key={thu.n} className={`align-top ${thu.n === thuHomNay ? 'bg-violet-500/[0.06] rounded-lg' : ''}`}>
                       {o.map((b) => {
                         const tt = trangThai(b.id, ngay);
-                        const con = t.n === thuHomNay ? conMayPhut(b.startTime) : null;
+                        const con = thu.n === thuHomNay ? conMayPhut(b.startTime) : null;
                         const sapToi = con !== null && con > 0 && con <= 120;
                         const khoa = `${b.id}|${ngay}`;
                         const mau = mauMon(b.subject, b.color);
@@ -202,7 +205,7 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
                             <button
                               type="button"
                               onClick={() => datMoChon(moChon === khoa ? null : khoa)}
-                              className="block w-full rounded-lg border p-1.5 text-left transition-all hover:brightness-125"
+                              className="min-h-[44px] block w-full rounded-lg border p-1.5 text-left motion-safe:transition-all hover:brightness-125"
                               style={{
                                 borderColor: `${mau}55`,
                                 borderLeft: `3px solid ${
@@ -213,13 +216,14 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
                               }}
                             >
                               <span className="block text-[11.5px] font-bold" style={{ color: mau }}>
-                                {b.classCode || b.subject}
+                                {b.subject}
                               </span>
+                              {b.classCode && <span className="block text-[10px] text-slate-400">{b.classCode}</span>}
                               {b.room && <span className="block text-[10px] text-slate-400">{b.room}</span>}
                               <span className="block text-[9.5px] text-slate-500">{b.startTime}–{b.endTime}</span>
                               {sapToi && (
                                 <span className="block mt-0.5 text-[10px] font-bold" style={{ color: mau }}>
-                                  còn {con}′
+                                  {t('còn', 'in')} {con}′
                                 </span>
                               )}
                               <span className="absolute top-1 right-1">
@@ -231,12 +235,12 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
 
                             {moChon === khoa && (
                               <div className="absolute left-0 top-full z-20 mt-1 flex w-max flex-col gap-0.5 rounded-xl border border-white/12 bg-[#0d0b1a] p-1 shadow-2xl">
-                                {([['co', 'Có mặt'], ['vang', 'Vắng'], ['phep', 'Có phép']] as const).map(([k, ten]) => (
+                                {([['co', t('Có mặt', 'Present')], ['vang', t('Vắng', 'Absent')], ['phep', t('Có phép', 'Excused')]] as const).map(([k, ten]) => (
                                   <button
                                     key={k}
                                     type="button"
                                     onClick={() => void cham(b.id, ngay, k)}
-                                    className="rounded-lg px-3 py-1.5 text-left text-[11px] text-slate-300 hover:bg-white/10"
+                                    className="min-h-[44px] rounded-lg px-3 py-1.5 text-left text-[11px] text-slate-300 hover:bg-white/10"
                                   >
                                     {ten}
                                   </button>
@@ -245,17 +249,17 @@ export default function LichHoc({ onHomNay }: { onHomNay?: (ds: Buoi[]) => void 
                                   <button
                                     type="button"
                                     onClick={() => void cham(b.id, ngay, null)}
-                                    className="rounded-lg px-3 py-1.5 text-left text-[11px] text-slate-500 hover:bg-white/10"
+                                    className="min-h-[44px] rounded-lg px-3 py-1.5 text-left text-[11px] text-slate-500 hover:bg-white/10"
                                   >
-                                    Bỏ chấm
+                                    {t('Bỏ chấm', 'Clear attendance')}
                                   </button>
                                 )}
                                 <button
                                   type="button"
                                   onClick={() => { datMoChon(null); datMoSoan(true); }}
-                                  className="rounded-lg px-3 py-1.5 text-left text-[11px] text-slate-500 hover:bg-white/10"
+                                  className="min-h-[44px] rounded-lg px-3 py-1.5 text-left text-[11px] text-slate-500 hover:bg-white/10"
                                 >
-                                  Sửa buổi học
+                                  {t('Sửa buổi học', 'Edit class')}
                                 </button>
                               </div>
                             )}

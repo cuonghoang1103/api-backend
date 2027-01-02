@@ -13,6 +13,8 @@ import { CaiDat, NhapVai } from '@/components/phatTrien/HoSo'
 import type { Goc } from '@/components/phatTrien/types'
 import type { Canh } from '@/components/phatTrien/Phong'
 
+const Lich=lazy(()=>import('@/components/phatTrien/Lich'))
+const NhinTuan=lazy(()=>import('@/components/phatTrien/NhinTuan'))
 const MucTieu=lazy(()=>import('@/components/phatTrien/MucTieu').then(m=>({default:m.MucTieu})))
 const PhienBan=lazy(()=>import('@/components/phatTrien/PhienBan').then(m=>({default:m.PhienBan})))
 const NgoaiNgu=lazy(()=>import('@/components/phatTrien/HocVaTien').then(m=>({default:m.NgoaiNgu})))
@@ -35,7 +37,7 @@ function Bang(){
   const h=q.data
   const client=useQueryClient()
   const id=useAuthStore(st=>st.user?.id)
-  useBatNhac(h?.hoSo.remindersOn)
+  useBatNhac(h?.hoSo)
   useEffect(()=>{
     if(auth || !ready)return
     const timer=setTimeout(()=>{
@@ -50,17 +52,17 @@ function Bang(){
     return ()=>clearTimeout(id)
   },[canh])
   const links=[
-    ['hom-nay',House,t('Hôm nay','Today')],['muc-tieu',Target,t('Mục tiêu','Goals')],
+    ['hom-nay',House,t('Hôm nay','Today')],['lich',CalendarDays,t('Lịch','Calendar')],['muc-tieu',Target,t('Mục tiêu','Goals')],
     ['phien-ban',History,t('Phiên bản','Versions')],['ngoai-ngu',Languages,t('Ngoại ngữ','Languages')],
     ['tien',Wallet,t('Tiền','Money')],
   ] as const
-  const tab=links.find(([slug])=>slug===params.get('muc'))?.[0] || 'hom-nay'
+  const tab=params.get('muc')==='tuan'?'tuan':links.find(([slug])=>slug===params.get('muc'))?.[0] || 'hom-nay'
   const role=sua ?? h?.lanDau
   useEffect(()=>{setCanh(undefined)},[tab])
   return <div className={s.page}><div className={s.wrap}>
     <nav className={s.nav} aria-label={t('Phiên bản của mình','My growth')}>
       {links.map(([slug,Icon,text])=><Link key={slug} href={'/dashboard?muc='+slug}
-        aria-current={tab===slug?'page':undefined} onClick={()=>setSua(false)}>
+        aria-current={(tab==='tuan'?'phien-ban':tab)===slug?'page':undefined} onClick={()=>setSua(false)}>
         <Icon/>{text}
       </Link>)}
       <div className={s.tools}>
@@ -88,6 +90,7 @@ function Bang(){
     }}}>
       <Suspense fallback={<p role="status">{t('Đang tải…','Loading…')}</p>}>
       {role ? <NhapVai close={()=>setSua(false)}/> :
+        tab==='lich'?<Lich/>:tab==='tuan'?<NhinTuan/>:
         tab==='muc-tieu'?<MucTieu/>:tab==='phien-ban'?<PhienBan/>:tab==='ngoai-ngu'?<NgoaiNgu/>:tab==='tien'?<Tien/>:
         <HomNay caiDat={()=>setSettings(true)} key={h.ngay} canh={canh}/>}
       </Suspense>

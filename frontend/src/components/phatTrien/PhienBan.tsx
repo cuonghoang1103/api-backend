@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight, Download, House, Mail } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Download, House, Mail } from 'lucide-react'
 import { api, s, Hop, Tai, TienDo, useDoc, useGhi, useKey, useChu, useT, useTrang } from './chung'
 import { anh, chang, hienNgay, loai, ngaySau, thangSau } from './tinh'
 import { AnhBan, gioPhong, useAnhBan, useThe3D } from './Phong'
@@ -249,6 +249,7 @@ export function PhienBan(){
   return <>
     <div className={s.heading}><h1>{t('Phiên bản của mình','My versions')}</h1>
       <div className={s.row}>
+        <Link href="/dashboard?muc=tuan" className={s.text}><CalendarDays/>{t('Đánh giá tuần','Weekly review')}</Link>
         <button className={s.text} onClick={()=>setLetters(true)}><Mail/>{t('Thư cho mình mai sau','Letters to my future self')} {h.nhanVat.thuToiHan||''}</button>
         <button onClick={suaVai}><House/>{t('Góc của mình','My room')}</button>
       </div>

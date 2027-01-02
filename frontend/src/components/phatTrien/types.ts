@@ -2,6 +2,11 @@
 
 export type DuLieu = {
   "GET /hom-nay": HomNay
+  "GET /lich": TuanLich
+  "GET /tuan": DanhGiaTuan
+  "PUT /tuan/:thuHai": DanhGiaTuan
+  "GET /nhac-lich": MucLich[]
+  "POST /nhac-lich/nhan": { nhan: boolean }
   "PUT /ho-so": HoSo
   "PUT /ngay/:ngay": NgayNay
   "POST /viec": Viec
@@ -82,7 +87,7 @@ export type PhongBi = Id & {
 }
 export type ThuDaMo = PhongBi & { body: string, openedAt: Luc, toiHan: true }
 export type Viec = Id & {
-  title: string, done: boolean, date: Ngay, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
+  title: string, done: boolean, date: Ngay, batDau: string | null, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
   repeat: 'none' | 'daily' | 'weekly' | 'monthly',
   category: Loai | null, categoryName: string | null, language: Tieng | null, skill: KyNang | null,
   goalId: number | null, goalTitle: string | null, milestoneId: number | null, noteId: number | null,
@@ -108,7 +113,27 @@ export type NgayNay = {
   energy: 1 | 2 | 3 | null, cauHoi: { id: number, vi: string, en: string },
   answer: string | null, learned: string | null, closedAt: Luc | null
 }
+export type MucLich = Id & {
+  khoa: string, loai: 'LOP'|'THI'|'VIEC'|'HOC_TAP', tieuDe: string, phu: string|null,
+  ngay: Ngay, batDau: string|null, ketThuc: string|null, phong: string|null, mau: string|null,
+  trangThai: 'CHUA'|'XONG'|'CO'|'VANG'|'PHEP', href: string|null, chongGio: boolean
+}
+export type TuanLich = Ky & {
+  ngay: { ngay: Ngay, muc: MucLich[] }[],
+  nghi: { mon: string, daVang: number, conDuoc: number }[]
+}
+export type DanhGiaTuan = {
+  tuan: Ngay, den: Ngay, dangChay: boolean,
+  viec: { xong: number, dat: number, truoc: number },
+  lop: { co: number, vang: number, phep: number, chuaCham: number },
+  phutTapTrung: number, ngoaiNguPhut: number, ngayCoLam: number,
+  theoNgay: { ngay: Ngay, xong: number, dat: number }[],
+  lamTot: string[], hayHoan: { id: number, title: string, soLan: number }[], goiY: MaBien[],
+  traLoi: { tuHao: string|null, vuong: string|null, tuanSau: string|null },
+  nhanXetClaude: string|null, dongLuc: Luc|null
+}
 export type HomNay = {
+  lich: { homNay: MucLich[], ngayMai: MucLich[] }, viecCuKyTruoc: number, denLucNhinTuan: boolean,
   ngay: Ngay, phienBan: string, hoSo: HoSo, muc: Muc, vong: Vong,
   nhanVat: NhanVat, cacChang: Chang[], viecTiep: GoiY | null, goiY: GoiY[],
   viec: Viec[], viecCu: { tong: number, ds: Viec[] }, daLam: SuKien[],

@@ -5,6 +5,8 @@ import { api, s, TienDo, useDoc, useGhi, useChu, useT, useTrang } from './chung'
 import { gioPhong, Phong, type Canh } from './Phong'
 import { conLai, daXongNgay, gop, hienNgay, loiNhan, lyDo, ngaySau } from './tinh'
 import { coLienKet, DongViec, SuaViec, ViecCu } from './Viec'
+import { sapToi } from './gioLich'
+import { DaiNgay } from './DaiNgay'
 import type { Viec } from './types'
 
 function MoBai({v}:{v:Viec}){
@@ -78,10 +80,12 @@ function BayGio({them,canh}:{them:()=>void;canh?:Canh}){
     </div>
     <div className={s.room}>
       <Phong soViec={h.vong.xong} n={h.nhanVat} g={q.data} gio={gioPhong(h.hoSo.timezone)} canh={canh}/>
+      {h.denLucNhinTuan && !canh ?
+        <Link href="/dashboard?muc=tuan" className={s.speech}>{t('Mình cùng nhìn lại tuần qua nhé?','Shall we look back on the week?')} →</Link> :
       <div className={s.speech} role="status" title={speech}>
         {canh && <b>{canh.moi>canh.cu?t(`Lên mức ${canh.moi}! `,`Level ${canh.moi}! `):''}+{canh.xp} XP </b>}
         {speech}
-      </div>
+      </div>}
       <button className={s.myRoom} onClick={suaVai}>{t('Góc của mình','My room')}<Maximize/></button>
     </div>
   </section>
@@ -108,14 +112,20 @@ function CanDeY(){
   const {h}=useTrang()
   const t=useT()
   const chu=useChu()
+  const cu=h.viecCuKyTruoc
+  const sap=sapToi(h.sapHan,cu,!!h.tien,h.nhanVat.thuToiHan)
   return <aside className={s.aside}><section className={s.attention}>
-    <h2>{t('Cần để ý','Coming up')}</h2>
-    {h.sapHan.length===0 && !h.tien && !h.nhanVat.thuToiHan && <p>{t('Chưa có hạn nào trong 3 ngày tới.','Nothing due in the next 3 days.')}</p>}
-    {h.sapHan.map(({loai,id,href,title,con,ngay},i)=>{
+    <h2>{t('Sắp tới','Coming up')}</h2>
+    {!sap.length && !cu && !h.tien && !h.nhanVat.thuToiHan && <p>{t('Chưa có hạn nào trong 7 ngày tới.','Nothing due in the next 7 days.')}</p>}
+    {sap.map(({loai,id,href,title,con,ngay},i)=>{
       const text=<><i><CalendarDays/></i><span>{chu(title)} · {con===1?t('ngày mai','tomorrow'):con===0?t('hôm nay','today'):con<0?t('đã qua hạn','overdue'):hienNgay(ngay,t)}</span></>
       const link=loai==='COT_MOC'?'/dashboard?muc=muc-tieu':href
       return link && /^(\/[^/\\]|https:\/\/)/.test(link)?<a key={i} className={s.notice} href={link}>{text}</a>:<div className={s.notice} key={loai+id+i}>{text}</div>
     })}
+    {cu>0 && <button className={s.text} onClick={()=>{
+      const el=document.querySelector<HTMLDetailsElement>('#pt-viec-cu')
+      if(el){el.open=true;el.querySelector('summary')?.focus();el.scrollIntoView({block:'nearest'})}
+    }}>{t(`Còn ${cu} việc cũ từ kỳ trước`,`${cu} ${cu===1?'task':'tasks'} from last term`)} →</button>}
     {h.tien && <Link className={s.notice} href="/dashboard?muc=tien"><i><Wallet/></i>
       {t(`${h.tien.soKhoan} khoản đến hạn trong 3 ngày`,`${h.tien.soKhoan} ${h.tien.soKhoan===1?'payment':'payments'} due within 3 days`)}</Link>}
     {h.nhanVat.thuToiHan>0 && <Link className={s.notice} href="/dashboard?muc=phien-ban"><Mail/>{t('Mở thư mình đã viết','Read my letter')}</Link>}
@@ -156,6 +166,7 @@ export function HomNay({canh,caiDat}:{canh?:Canh;caiDat:()=>void}){
       </div>
     </div>{loi}
     <BayGio them={()=>setAdd(true)} canh={canh}/>
+    <DaiNgay/>
     <div className={s.split} data-today data-short={visible.length<=2}>
       <section className={s.todayList}>
         <div className={s.listBody}>

@@ -6,6 +6,7 @@
  */
 import { ma, ra, lienKet, nguon } from '../_slides.mjs';
 import { CODE, OUT } from './_ma.mjs';
+import G from '../giang/tst-10b-3.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 const lines = (t) => t.split('\n');
 const bo = (t) => lines(t).filter((l) => l.trim() !== '' && !/^[├┌└]|│ +(iterations|requests|test-scripts|prerequest|total|average)|data received|^newman$|at assertion|^\s*[┌└]$/.test(l)).join('\n');
@@ -43,7 +44,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Auth kế thừa từ collection và ghi đè ở request; token 2 giây giết lượt chạy giữa chừng (đo thật) và cách làm mới trong pre-request; OAuth 2.0 client credentials với pm.sendRequest; bốn token API phải từ chối (alg none, sửa role, rác) và cái bẫy pre-request lỗi mà test vẫn xanh; sự cố CloudSEK 2024 hơn 30.000 workspace Postman lộ bí mật, và báo cáo HTML chứa mật khẩu.',
-  content: `
+  content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10B · Lesson 10B.3</span>
 <h2>Testing APIs behind authentication: JWT, expiry, OAuth 2.0 and forged tokens</h2>

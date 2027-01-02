@@ -7,6 +7,7 @@
  */
 import { ma, ra, lienKet, nguon } from '../_slides.mjs';
 import { CODE, OUT } from './_ma.mjs';
+import G from '../giang/tst-10b-6.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 const lines = (t) => t.split('\n');
 const gonPrism = (t) => lines(t).filter((l) => !/^(Access-Control|Date|Connection|Keep-Alive|Content-Length)/.test(l)).map((l) => (l.length > 150 ? l.slice(0, 150) + ' …' : l)).join('\n');
@@ -80,7 +81,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Mock server từ hợp đồng OpenAPI bằng Prism (đo thật: hợp đồng nghèo sinh ngày 1898 và giờ 28:44; có ví dụ thì giống thật nhưng 09:15 vẫn 201; collection chạy vào mock đỏ 10/43 đúng ở luật và phân quyền), Prism proxy kiểm API thật; Postman Mock Server theo tài liệu; cùng ba request viết bằng Bruno, tệp .http và HTTPie — kèm bẫy --ignore-stdin và seats=12 thành chuỗi; bảng chọn công cụ và chuyện Postman bỏ Scratch Pad năm 2023.',
-  content: `
+  content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10B · Lesson 10B.6</span>
 <h2>Mock servers, and Postman next to Bruno, REST Client and HTTPie</h2>

@@ -5,6 +5,7 @@
  */
 import { ma, ra, lienKet, nguon } from '../_slides.mjs';
 import { CODE, OUT } from './_ma.mjs';
+import G from '../giang/tst-10b-4.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 const lines = (t) => t.split('\n');
 const iter = (out) => lines(out).filter((l) => /^\$ |Iteration|✓|^  [0-9]+\. |│ +(iterations|assertions)/.test(l)).join('\n');
@@ -58,7 +59,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Biến bảng giá trị biên kiểu SWT301 thành tệp CSV chạy được: newman -d, pm.iterationData, một request cho 15 ca (giờ mở/đóng cửa, 4 giờ, lưới 30 phút, 30/31 chỗ, vai trò); đo thật cái bẫy "{{seats}}" trong ngoặc kép làm 12 ca đỏ và 3 ca xanh sai lý do; CSV có BOM của Excel; JSON giữ kiểu; -n; vì sao lần chạy thứ hai đỏ 7 ca.',
-  content: `
+  content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10B · Lesson 10B.4</span>
 <h2>Data-driven tests: one request, fifteen boundary cases from CSV and JSON</h2>

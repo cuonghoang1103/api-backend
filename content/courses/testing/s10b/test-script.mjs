@@ -4,6 +4,7 @@
  */
 import { ma, ra, lienKet, nguon } from '../_slides.mjs';
 import { CODE, OUT } from './_ma.mjs';
+import G from '../giang/tst-10b-2.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 const lines = (t) => t.split('\n');
 // Cắt một đoạn output theo dòng bắt đầu bằng "→ <tên>" cho tới dòng trống kế tiếp.
@@ -95,7 +96,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Test script chạy sau phản hồi: pm.test đặt tên, pm.expect là Chai; bảng assertion hay dùng; nối request bằng pm.collectionVariables; test chung ở mức collection; JSON Schema; rồi 7 bẫy đo thật trên API — forEach trên danh sách rỗng, test không assertion, biến gõ sai tên gửi nguyên {{…}} mà test IDOR vẫn xanh, eql/equal, expect ngoài pm.test làm dừng script, assertion trong callback không done.',
-  content: `
+  content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10B · Lesson 10B.2</span>
 <h2>Test scripts: pm.test, Chai, and seven ways a test passes without checking anything</h2>

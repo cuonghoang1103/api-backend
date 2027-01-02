@@ -4,6 +4,7 @@
  */
 import { ma, ra, lienKet, nguon } from '../_slides.mjs';
 import { CODE, OUT } from './_ma.mjs';
+import G from '../giang/tst-10b-1.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 const SERVER = CODE.server.split('\n').filter((l, i, a) => {
   const k = a.findIndex((x) => x.includes('// Demo accounts'));
@@ -69,7 +70,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Vì sao cần test API từ bên ngoài mã khi đã có Supertest; Postman ra đời thế nào; workspace → collection → folder → request; tệp collection v2.1 là JSON vào được git; environment cho từng máy; năm tầng biến và tầng nào thắng (đo thật 4 lượt); chạy cả collection bằng Newman: 14 request, 42 assertion xanh.',
-  content: `
+  content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10B · Lesson 10B.1</span>
 <h2>Postman from zero: collections, environments and five scopes of variables</h2>

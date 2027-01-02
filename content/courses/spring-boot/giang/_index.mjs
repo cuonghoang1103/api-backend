@@ -115,6 +115,16 @@ import sb_20_2 from './sb-20-2.mjs';
 import sb_20_3 from './sb-20-3.mjs';
 import sb_20_4 from './sb-20-4.mjs';
 import sb_20_5 from './sb-20-5.mjs';
+import sb_03_0 from './sb-03-0.mjs';
+import sb_05_7 from './sb-05-7.mjs';
+import sb_08_7 from './sb-08-7.mjs';
+import sb_09_9 from './sb-09-9.mjs';
+import sb_12_4 from './sb-12-4.mjs';
+import sb_14_8 from './sb-14-8.mjs';
+import sb_21_1 from './sb-21-1.mjs';
+import sb_21_2 from './sb-21-2.mjs';
+import sb_21_3 from './sb-21-3.mjs';
+import sb_21_4 from './sb-21-4.mjs';
 
 export const GIANG = {
   'sb-00-1': sb_00_1,
@@ -233,4 +243,14 @@ export const GIANG = {
   'sb-20-3': sb_20_3,
   'sb-20-4': sb_20_4,
   'sb-20-5': sb_20_5,
+  'sb-03-0': sb_03_0,
+  'sb-05-7': sb_05_7,
+  'sb-08-7': sb_08_7,
+  'sb-09-9': sb_09_9,
+  'sb-12-4': sb_12_4,
+  'sb-14-8': sb_14_8,
+  'sb-21-1': sb_21_1,
+  'sb-21-2': sb_21_2,
+  'sb-21-3': sb_21_3,
+  'sb-21-4': sb_21_4,
 };

@@ -5,6 +5,7 @@
  */
 import { ma, ra, lienKet, nguon } from '../_slides.mjs';
 import { CODE, OUT } from './_ma.mjs';
+import G from '../giang/tst-10b-5.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 const lines = (t) => t.split('\n');
 const tbl = (out) => lines(out).filter((l) => /│ +(requests|assertions)/.test(l)).join('\n');
@@ -61,7 +62,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Một workflow GitHub Actions bật API ở nền rồi chạy collection bằng npx newman, mật khẩu từ secrets, báo cáo JUnit làm artifact kể cả khi đỏ; các bước run: chạy thật trong container node:22 sạch — xanh 42/42, mật khẩu sai 12 đỏ dây chuyền, exit 1; --bail, server tắt (ECONNREFUSED), --suppress-exit-code; bảng cờ Newman; Newman so với Supertest trong pipeline.',
-  content: `
+  content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10B · Lesson 10B.5</span>
 <h2>Newman in CI: GitHub Actions, exit codes and JUnit reports</h2>

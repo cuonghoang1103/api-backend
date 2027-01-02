@@ -1,0 +1,22 @@
+export const title = " Report 7 (Final Project Report) & Final RTM: Assembling a Consistent Dossier";
+export const pages = [
+  ["cover","Can a reviewer trace one claim through your report?","Follow a booking requirement from the final report to the design, code and tests."],
+  ["tree","The final report needs a single version","Each source must match the submitted release.","Report 7 · working folder","1Approved reports","2Requirements and design","2Test results","2User guide","1*Final release record"],
+  ["edit","A shared term needs a shared meaning","A mismatch can survive two correct calculations.","Each team uses its own units.","Agree on the unit in the contract.","Compare the actual values at handoff."],
+  ["sheet","Six reports feed the final document","Use the approved material for each section.","Source/Final section","Report 1/Introduction","Report 2/Management","Report 3/Requirements","Report 4/Design","Report 5/Testing","Report 6/Release and guides"],
+  ["split","The template changes some headings","Match the destination before copying content.","Original","Final report","Solution & Opportunity/Business Opportunity","Cost & Time Estimations/Scope & Estimation","DB Design 1.3/Database Design 2"],
+  ["ticket","Course templates can differ","Confirm the required final format before merging.","Final handoff","Check","Which template applies?","SWP391/Confirm RDS requirements","SEP490/Report 7 framework","Next/Ask the lecturer"],
+  ["clock","A clean template prevents formatting drift","Use the destination styles for imported sections.","Start/Copy the template/Keep headings","Merge/Use destination styles/Keep tables","Review/Update fields/Check links","Export/Open the PDF/Read it again"],
+  ["guess","How should you refer to a figure?","The figure may move during editing.","Type its current number.","Insert a cross-reference.","Use a screenshot of the number."],
+  ["checklist","B keeps a reference linked to its figure","Update the fields before exporting the PDF.","Word review","Use real headings","Caption figures below","Caption tables above","Refresh cross-references"],
+  ["form","Start the trace with a requirement","The matrix links each requirement to evidence.","1","RTM · selected fields","Requirement/UC-12 Create Reservation","Screen/S22","Design · G/SDS 2.1.2","Integration · J/IT-RES-03","System · K/ST-RSV-01 to 05"],
+  ["form","The screen gives the requirement a location","Use the same name in the report and application.","2","RTM · selected fields","Requirement/UC-12 Create Reservation","Screen/S22","Design · G/SDS 2.1.2","Integration · J/IT-RES-03","System · K/ST-RSV-01 to 05"],
+  ["form","A coded feature needs a design reference","Column G must be filled for coded and tested work.","3","RTM · selected fields","Requirement/UC-12 Create Reservation","Screen/S22","Design · G/SDS 2.1.2","Integration · J/IT-RES-03","System · K/ST-RSV-01 to 05"],
+  ["form","The integration test checks adjacent slots","A test ID should lead to a repeatable result.","4","RTM · selected fields","Requirement/UC-12 Create Reservation","Screen/S22","Design · G/SDS 2.1.2","Integration · J/IT-RES-03","System · K/ST-RSV-01 to 05"],
+  ["form","Tested work also needs system evidence","Column K connects the requirement to the user journey.","5","RTM · selected fields","Requirement/UC-12 Create Reservation","Screen/S22","Design · G/SDS 2.1.2","Integration · J/IT-RES-03","System · K/ST-RSV-01 to 05"],
+  ["sheet","A final audit catches conflicting claims","Check the source before publishing any result.","Claim/Verify against","Completed feature/Final build","Test count/Final round","Design reference/Actual section","Performance result/Run evidence"],
+  ["interview","How do you keep reports consistent?","I update trace links at each release.","I verify them in both directions.","I merge the documents on the last day."],
+  ["chat","A team needs one final editor","A second reader checks the merged copy.","Lead/Which file is final?","Editor/Use the approved copy.","Tester/I will verify the test links.","Lead/Check the exported PDF too."],
+  ["practice","Audit one requirement in both directions","Locate its design and system test.","Open the actual result.","Trace the result back to the rule."],
+  ["paper","A traceable claim is ready for review","The reader can follow the same chain independently.","0","Final report · example","UC-12 · Create Reservation","Design · SDS 2.1.2","Evidence · IT-RES-03","System · link the final run"]
+];

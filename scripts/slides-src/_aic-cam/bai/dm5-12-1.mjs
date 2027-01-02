@@ -1,0 +1,22 @@
+export const title = " From Five Solo Hats to a Real Team (SEP490 & OJT): Keeping the Process, Re-splitting the Roles";
+export const pages = [
+  ["cover","What changes when five roles become five people?","Hand over a solo project to a team without losing ownership, review or honest records."],
+  ["chat","The first handoff starts with a question","The new owner needs room to make decisions.","Lead/Who will take booking?","Member/I can own that flow.","Reviewer/I can check its tests.","Lead/Let us record both roles."],
+  ["ledger","Five people create ten possible pairs","Each pair can need coordination.","0","Communication paths","People:5","Other members:5 − 1 = 4","Directed links:5 × 4 = 20","Unique pairs:20 ÷ 2 = 10"],
+  ["edit","A lead can become the bottleneck","A useful review helps the author solve the problem.","I will rewrite your change tonight.","Please add a test for the failing case.","Let us review the result together."],
+  ["split","Team work changes the review process","Keep the evidence and change who checks it.","Solo practice","Real team","One account/Individual accounts","Separate sessions/Peer review","Role record/Named contributions"],
+  ["sheet","The team agrees on response times","A working agreement makes delays visible.","Situation/Agreement","Daily check/Share blockers","Review request/Reply within 24 hours","Unresolved issue/Ask for help"],
+  ["form","Begin with a skills conversation","The kickoff helps the team divide work fairly.","1","Week 1 · handoff","Kickoff/Compare skills and availability","Ownership/One flow and one shared duty","Setup/Run a sample test","Reuse/Confirm prior work with lecturer","Review/Let the author revise"],
+  ["form","Each member owns a flow and a shared duty","The feature owner follows it from rule to test.","2","Week 1 · handoff","Kickoff/Compare skills and availability","Ownership/One flow and one shared duty","Setup/Run a sample test","Reuse/Confirm prior work with lecturer","Review/Let the author revise"],
+  ["form","A small task verifies the setup","A new member should run the project independently.","3","Week 1 · handoff","Kickoff/Compare skills and availability","Ownership/One flow and one shared duty","Setup/Run a sample test","Reuse/Confirm prior work with lecturer","Review/Let the author revise"],
+  ["form","Prior work needs explicit approval","Keep the earlier version and new work identifiable.","4","Week 1 · handoff","Kickoff/Compare skills and availability","Ownership/One flow and one shared duty","Setup/Run a sample test","Reuse/Confirm prior work with lecturer","Review/Let the author revise"],
+  ["form","Review comments should guide the owner","The author remains responsible for the revision.","5","Week 1 · handoff","Kickoff/Compare skills and availability","Ownership/One flow and one shared duty","Setup/Run a sample test","Reuse/Confirm prior work with lecturer","Review/Let the author revise"],
+  ["ticket","A booking owner has two responsibilities","A review partner checks the result independently.","M1","Example","Booking and coordination","Feature/Create reservation","Shared duty/Project lead","Review/Assign a peer"],
+  ["checklist","The handoff ends with visible evidence","Every member needs a working setup.","Team handoff","Invite real accounts","Agree on review rules","Assign feature owners","Verify starter changes","Confirm reuse decisions"],
+  ["wire","Each person needs separate access","Use sample configuration for shared setup.","Team workspace","Access","Personal account","Open project","Role assigned"],
+  ["guess","Who should revise an incomplete change?","The reviewer found a missing test.","The lead rewrites it.","The author adds the test.","Nobody changes it."],
+  ["board","B keeps the author responsible","The reviewer checks the new evidence before approval.","1","Booking test","Owner","Add edge case"],
+  ["interview","How do you support a new teammate?","I show the missing check and its purpose.","I let the author revise and verify it.","I do their work for them."],
+  ["practice","Plan your first team handoff","List the actual members and skills.","Assign one owner and one reviewer.","Check a starter task together."],
+  ["paper","A handoff gives the next person a clear task","The review starts from a shared expectation.","0","Team note · example","Owner · Booking developer","Reviewer · Assigned peer","Check · Adjacent slots","Evidence · Integration result"]
+];

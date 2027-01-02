@@ -1,0 +1,22 @@
+export const title = " Speaking Honestly About \"1 Person, 5 Roles\" & AI Assistance";
+export const pages = [
+  ["cover","How do you explain your contribution honestly?","Show who did the work, how AI helped and what you verified before accepting a suggestion."],
+  ["paper","A claim needs a source you can open","Check every reference before relying on it.","0","Review note · example","Claim · A precedent exists","Source · Suggested by AI","Verification · Missing","Decision · Do not cite"],
+  ["form","Name the real contributor first","A role label describes a duty within the project.","1","Disclosure record","Author/One student","Roles/C1 to C5 in separate sessions","AI use/Record the actual task","Decision/Keep, revise or reject","Reuse/Identify earlier work"],
+  ["form","Five roles describe five duties","Separate sessions make the review process visible.","2","Disclosure record","Author/One student","Roles/C1 to C5 in separate sessions","AI use/Record the actual task","Decision/Keep, revise or reject","Reuse/Identify earlier work"],
+  ["form","Describe what the tool actually did","The reader needs the purpose and the output.","3","Disclosure record","Author/One student","Roles/C1 to C5 in separate sessions","AI use/Record the actual task","Decision/Keep, revise or reject","Reuse/Identify earlier work"],
+  ["form","A decision needs a reason","The log should show how you verified the suggestion.","4","Disclosure record","Author/One student","Roles/C1 to C5 in separate sessions","AI use/Record the actual task","Decision/Keep, revise or reject","Reuse/Identify earlier work"],
+  ["form","Earlier work needs its own label","Separate the starting version from the new contribution.","5","Disclosure record","Author/One student","Roles/C1 to C5 in separate sessions","AI use/Record the actual task","Decision/Keep, revise or reject","Reuse/Identify earlier work"],
+  ["tree","The disclosure belongs in the report","Confirm its location with your lecturer.","Report 7 · example","1Responsibilities","2*Solo practice","1Limitations","2Independent review gap","1AI usage summary","2Evidence links"],
+  ["edit","How can you prove you did the work?","Open a change and explain the decision behind it.","I promise I did everything.","Here is my change and its test.","I can explain why I made it."],
+  ["guess","Why does one student show five roles?","The panel asks about the project board.","Five people contributed.","I practised five duties alone.","The roles do not matter."],
+  ["clock","B explains the role labels honestly","One person can practise separate review sessions.","Morning/Write the rule/C2","Later/Implement it/C3","Next session/Verify it/C5"],
+  ["chat","How much did AI generate?","Describe the actual output and your verification.","Panel/What did AI produce?","Weak/I never used it.","Strong/It suggested this test.","Evidence/I checked it against the rule."],
+  ["ticket","A rejected suggestion can show judgement","The evidence should explain the decision.","AI log","Example","Stock check before checkout","Suggestion/Read stock first","Risk/Two simultaneous orders","Decision/Reject and test the write"],
+  ["split","Which work came from the earlier version?","Compare the two versions before claiming new work.","Earlier version","Later work","Booking core/Metering example","Existing tests/New verification","Original tag/Later tag"],
+  ["checklist","A truthful log also protects private data","Use fictional inputs when asking for help.","Before sharing","Check authorship","Keep original dates","Remove private data","Verify claims and sources"],
+  ["interview","How do you check an AI suggestion?","I compare it with the agreed requirement.","I run a test and record my decision.","I accept it because it sounds right."],
+  ["mail","A real team records individual contributions","Each author should describe their own assistance.","Project team","Contribution review","Please verify your assigned work.","Record any AI assistance and checks.","Link the evidence to your own tasks."],
+  ["practice","Prepare an honest answer for the panel","Find one genuine AI interaction.","Open the verification result.","Explain what you kept or changed."],
+  ["paper","Your disclosure should match your records","Replace each sample claim with your actual contribution.","0","Disclosure · practice example","Author · One student","Process · Five separate duties","AI · Suggested a boundary test","Review · Checked the approved rule"]
+];

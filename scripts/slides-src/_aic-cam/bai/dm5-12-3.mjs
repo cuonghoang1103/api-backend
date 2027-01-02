@@ -1,0 +1,22 @@
+export const title = " Switching Topics in One Week: Full Worked Playbook on a Multi-Vendor E-Commerce Marketplace";
+export const pages = [
+  ["cover","What survives a change of project topic?","Use seven days to turn a booking project habit into a new shop plan."],
+  ["ticket","A new topic starts with a familiar risk","Find the resource that two people might claim.","ShopFlow","Draft","The last item in stock","Users/Two buyers","Risk/Overselling","Goal/Keep stock valid"],
+  ["clock","The first half of the week defines the problem","Keep the output of each day small and reviewable.","Day 1/Define scope/Charter","Day 2/Ask about rules/User goals","Day 3/Model the data/Stock rule","Day 4/Sketch the flow/Screen and API"],
+  ["form","The charter sets a small first goal","A narrow example keeps the first week manageable.","1","ShopFlow · excerpt","Goal/Sell the last item once","Actor/Buyer at checkout","Rule/Stock cannot be negative","Screen/Show remaining quantity","Evidence/Test simultaneous orders"],
+  ["form","The buyer gives the rule a context","A clear actor makes permissions easier to check.","2","ShopFlow · excerpt","Goal/Sell the last item once","Actor/Buyer at checkout","Rule/Stock cannot be negative","Screen/Show remaining quantity","Evidence/Test simultaneous orders"],
+  ["form","The stock rule belongs in the data model","The stored quantity must never fall below zero.","3","ShopFlow · excerpt","Goal/Sell the last item once","Actor/Buyer at checkout","Rule/Stock cannot be negative","Screen/Show remaining quantity","Evidence/Test simultaneous orders"],
+  ["form","The screen needs a clear failure state","The user should know when stock has changed.","4","ShopFlow · excerpt","Goal/Sell the last item once","Actor/Buyer at checkout","Rule/Stock cannot be negative","Screen/Show remaining quantity","Evidence/Test simultaneous orders"],
+  ["form","The first test challenges the rule","Two buyers should never consume the same item.","5","ShopFlow · excerpt","Goal/Sell the last item once","Actor/Buyer at checkout","Rule/Stock cannot be negative","Screen/Show remaining quantity","Evidence/Test simultaneous orders"],
+  ["timeline","The final days turn design into a plan","Ask for approval before starting implementation.","Week 1 · remaining days","Day 5/Backlog","Day 6/Risks and tests","Day 7/Approval questions"],
+  ["split","The same habit protects different resources","The shop needs its own business rules.","Booking project","Shop project","Time slot/Stock unit","Overlapping requests/Competing orders","Check stored bookings/Check remaining stock"],
+  ["guess","What if both buyers see one item?","Neither order has been stored yet.","Both purchases must pass.","The write must check stock.","The screen decides the winner."],
+  ["ledger","B protects the final stock update","A second order must leave the quantity unchanged.","0","Expected stock · example","Before:1 item","First order:1 − 1 = 0","Second order:0 items available","Final:0 items left"],
+  ["tree","A shared checkout can contain separate orders","Keep the seller boundary visible in the design.","Checkout · excerpt","1Buyer payment","1Orders","2*Shop A order","2Shop B order","1Payment record"],
+  ["sheet","A repeated payment notice needs one outcome","A second notice should leave the payment unchanged.","Event/Expected effect","First valid notice/Record payment","Same transaction again/Keep one payment","Different seller/Protect order details"],
+  ["mail","A closed question invites a decision","Give the lecturer a concrete choice.","Lecturer","Week 1 · stock policy","May we reserve stock at checkout?","We propose releasing unpaid stock later.","Please confirm the time limit."],
+  ["chat","A clinic has another limited resource","The method transfers to appointment scheduling.","Patient/Can I book this time?","Analyst/Which doctor and slot?","Tester/Try competing bookings.","Lead/Check the confirmed appointments."],
+  ["interview","How would you learn a new domain quickly?","I identify the most costly business failure.","I confirm the rule and design a test.","I reuse the old system unchanged."],
+  ["practice","Start a seven-day plan for another topic","Identify one limited resource.","Write a rule and its failure case.","Ask for a decision on the scope."],
+  ["paper","The new topic has a testable starting point","The first test can guide the next design decision.","0","ShopFlow · planning excerpt","Resource · Last item","Rule · Stock stays nonnegative","Test · Two competing orders","Decision · Confirm reservation policy"]
+];

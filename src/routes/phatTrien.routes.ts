@@ -14,7 +14,8 @@ import { gioDiaPhuong, MUI_GIO, ngayDiaPhuong, trongGio } from '../services/phat
 import { lichTuan, nhacLich, nhanNhac } from '../services/phatTrien/lich.js';
 import { danhGiaTuan, luuTuan } from '../services/phatTrien/tuan.js';
 import { ghiSo, khoaHoSo, suKien, type Tx } from '../services/phatTrien/soDiem.js';
-import { dungTapTrung, gioViec, hoanTatViec, kemViec, kiemLienKet, layViec, viec, vong } from '../services/phatTrien/viec.js';
+import { dungTapTrung, hoanTatViec, kemViec, layViec, luuViec, viec, vong } from '../services/phatTrien/viec.js';
+import { daDoc, docTin } from '../services/phatTrien/tin.js';
 import { cat, chonViecCu, hoanTac } from '../services/phatTrien/viecCu.js';
 import { chup, goc, xemNhanVat } from '../services/phatTrien/nhanVat.js';
 import { dsThu, moThu, vietThu } from '../services/phatTrien/thu.js';
@@ -54,6 +55,12 @@ function hoatDong<T>(userId: number, fn: (tx: Tx, p: GrowthProfile, ngay: string
 const homNay = (uid: number) => giaoDich(uid, async (_, p, ngay) => ({ ngay, tz: p.timezone }));
 
 router.get('/hom-nay', api((u, r) => tong.homNay(u, k.timezone.optional().parse(r.query.tz))));
+router.get('/tin', api(u => docTin(prisma, u)));
+router.post('/tin/da-doc', api((u, r) => giaoDich(u, (tx, _, __, now) =>
+  daDoc(tx, u, now, z.object({ id: k.id.optional() }).strict().parse(r.body ?? {}).id))));
+router.delete('/tin/:id', api((userId, r) => prisma.growthMessage.delete({
+  where: { userId, id: ma(r) }, select: { id: true },
+})));
 async function docTuan(userId: number, query: unknown) {
   const p = await prisma.growthProfile.findUnique({ where: { userId }, select: { timezone: true } });
   const timezone = p?.timezone ?? MUI_GIO;
@@ -89,25 +96,10 @@ router.put('/ngay/:ngay', api((userId, r) => giaoDich(userId, async (tx, p, ngay
   return tong.ngayNay(localDate, d);
 })));
 
-router.post('/viec', api((userId, r) => hoatDong(userId, async (tx, p, ngay) => {
-  const { noteId, batDau, ...data } = k.viec.parse(r.body);
-  const refs = await kiemLienKet(tx, userId, { ...data, noteId });
-  const date = data.date ?? ngay;
-  const batDauAt = gioViec(date, p.timezone, batDau);
-  return viec(await tx.dashboardTask.create({ data: { userId, scope: 'today', ...data, date, batDauAt, ...refs },
-    include: kemViec(userId) }), p.timezone);
-}), 201));
-router.patch('/viec/:id', api((userId, r) => hoatDong(userId, async (tx, p) => {
-  const id = ma(r);
-  const { noteId, batDau, ...data } = k.viec.partial().parse(r.body);
-  const cu = await layViec(tx, userId, id);
-  const batDauAt = gioViec(data.date ?? cu.date, p.timezone, batDau, cu);
-  const refs = await kiemLienKet(tx, userId, { ...data, noteId }, cu);
-  return viec(await tx.dashboardTask.update({ where: { userId, id, archivedAt: null }, data: {
-    ...data, ...refs, batDauAt, remindedAt: data.remindAt !== undefined ? null : undefined,
-    postponedCount: data.date && data.date > cu.date ? { increment: 1 } : undefined,
-  }, include: kemViec(userId) }), p.timezone);
-})));
+router.post('/viec', api((u, r) => hoatDong(u, (tx, p, ngay) =>
+  luuViec(tx, p, ngay, k.viec.parse(r.body))), 201));
+router.patch('/viec/:id', api((u, r) => hoatDong(u, (tx, p, ngay) =>
+  luuViec(tx, p, ngay, k.viec.partial().parse(r.body), ma(r)))));
 router.post('/viec/:id/xong', api(async (u, r) => {
   const { xong } = z.object({ xong: z.boolean() }).strict().parse(r.body);
   const { viec, muc, vong, suKien, lenMuc } = await prisma.$transaction(tx => hoanTatViec(tx, u, ma(r), xong), { maxWait: 10000, timeout: 15000 });

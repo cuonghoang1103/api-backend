@@ -5,6 +5,9 @@ Mọi đường dưới đây có tiền tố `/api/v1/phat-trien` và yêu cầ
 ```ts
 export type DuLieu = {
   "GET /hom-nay": HomNay
+  "GET /tin": Tin[]
+  "POST /tin/da-doc": { daDoc: number }
+  "DELETE /tin/:id": Id
   "GET /lich": TuanLich
   "GET /tuan": DanhGiaTuan
   "PUT /tuan/:thuHai": DanhGiaTuan
@@ -67,7 +70,12 @@ type Phong = Record<string, { x: number, y: number }>
 type Muc = { xp: number, level: number, trongMuc: number, canMuc: number }
 type Vong = { xong: number, tong: number }
 type MaBien = { ma: string, bien: Record<string, string | number> }
+type TroLy = 'claude' | 'claude-duet' | 'gpt' | 'cuongmini'
+type Tin = Id & {
+  tu: TroLy, chu: string, viecId: number | null, docLuc: Luc | null, createdAt: Luc, chuaDoc: boolean
+}
 type HoSo = {
+  gioNgu: string, gioDay: string // HH:mm theo múi giờ hồ sơ
   companion: Than, avatarName: string | null, dreamText: string | null,
   dreamOutfit: string | null, outfit: string | null, timezone: string,
   remindersOn: boolean, remindFrom: string, remindTo: string, snoozedUntil: Luc | null,
@@ -90,6 +98,7 @@ type PhongBi = Id & {
 }
 type ThuDaMo = PhongBi & { body: string, openedAt: Luc, toiHan: true }
 type Viec = Id & {
+  themBoi: TroLy | null
   batDau: string | null // HH:mm theo múi giờ hồ sơ
   title: string, done: boolean, date: Ngay, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
   repeat: 'none' | 'daily' | 'weekly' | 'monthly',
@@ -137,6 +146,7 @@ type DanhGiaTuan = {
   nhanXetClaude: string | null, dongLuc: Luc | null
 }
 type HomNay = {
+  tinMoi: Tin | null
   lich: { homNay: MucLich[], ngayMai: MucLich[] }, viecCuKyTruoc: number, denLucNhinTuan: boolean,
   ngay: Ngay, phienBan: string, hoSo: HoSo, muc: Muc, vong: Vong,
   nhanVat: NhanVat, cacChang: Chang[], viecTiep: GoiY | null, goiY: GoiY[],
@@ -204,6 +214,9 @@ type Tien = {
 
 ## Dùng trên giao diện
 
+- `GET /tin` trả 20 tin mới nhất trước, `tinMoi` là tin mới nhất kể cả khi đã đọc. Mỗi người giữ tối đa 200 tin. `POST /tin/da-doc` nhận `{ id }` để đánh dấu một tin hoặc `{}` để đánh dấu tất cả, trả số tin vừa đổi. `DELETE /tin/:id` trả id vừa xoá. Tin của người khác trả 404.
+- `PUT /ho-so` nhận `gioNgu` và `gioDay` dạng HH:mm. Gửi null để dùng lại giờ yên tĩnh CT Work. Khi chưa có giá trị, mặc định 23:30–06:30. Hai mốc này độc lập với khung nhận nhắc `remindFrom` và `remindTo`.
+- `themBoi` ghi trợ lý đã tạo việc, null khi chủ trang tạo. Việc lặp giữ tên người thêm. Hiển thị `title`, `note` và `chu` dưới dạng văn bản thuần, kể cả khi chứa thẻ HTML hoặc địa chỉ web. Chỉ mở liên kết khi người dùng bấm.
 - `GET /lich?tu=YYYY-MM-DD` và `GET /tuan?ngay=YYYY-MM-DD` lấy tuần chứa ngày gửi lên, mặc định tuần hiện tại theo hồ sơ. Tuần bắt đầu thứ Hai, đủ 7 ngày kể cả ngày trống. Dùng `khoa` để phân biệt từng lần lặp và các nguồn có cùng id. Lịch chỉ dự kiến các lần lặp từ hôm nay trở đi, theo ranh giới ngày, tuần hoặc tháng của việc. Lớp dùng tên môn làm `tieuDe`, mã lớp làm `phu`. `nghi` cộng số buổi vắng theo môn đến hết tuần, bỏ buổi có phép. `conDuoc` là số buổi còn lại trong mức 4.
 - `POST /viec` và `PATCH /viec/:id` nhận `batDau` dạng HH:mm, hoặc null để bỏ giờ. Đổi ngày mà bỏ qua trường này sẽ giữ giờ địa phương. Giờ bị bỏ qua khi chuyển mùa trả 400, giờ lặp lấy lần đầu. Lịch dùng `phutLam` rồi đến `estimateMinutes` để tính giờ kết thúc. `chongGio` đánh dấu cả hai mục có khoảng giờ giao nhau trong cùng ngày. Hai mục nối tiếp đúng giờ kết thúc hoặc thiếu một đầu giờ không bị đánh dấu.
 - `GET /hom-nay` trả lịch hôm nay và ngày mai. `sapHan` có tối đa 6 mục từ 3 ngày trước đến 7 ngày sau, tính cả hai đầu. Khi `viecCuKyTruoc` lớn hơn 0, hiện một dòng “Còn N việc cũ từ kỳ trước” dẫn tới nơi xử lý việc cũ. Số này đếm việc chưa xong, chưa cất, có hạn trước khoảng trên. `denLucNhinTuan` bật từ 18:00 Chủ nhật đến hết thứ Hai nếu tuần vừa qua chưa đóng.
@@ -222,3 +235,12 @@ type Tien = {
 - `PUT /ngay/:ngay` nhận một phần của `{ energy, answer, learned, closed: boolean }`. `GET /sap-toi?ngay=14` nhận số ngày từ 1 đến 365. `GET /phien-ban` và `GET /tien` nhận `?thang=YYYY-MM`, mặc định tháng địa phương hiện tại. Chỉ gọi `/tien` khi cần hiển thị tiền.
 - `POST /ngoai-ngu/buoi` gửi `{ language, skill, title, minutes, clientId }`. Giữ nguyên `clientId` khi thử lại. `POST /nhac/nhan` nhận `{ id }`, chỉ hiện khi `nhan` là true.
 - `POST /nhac/hoan` nhận `{ phut: number, id?: number }` với 1–1440 phút. Bỏ `id` để hoãn toàn bộ. Có `id` thì chỉ đặt `remindAt` của việc đó bằng `snoozedUntil` trong phản hồi và xoá dấu đã nhắc. Giữ nguyên thời gian hoãn chung. Việc đã xong, đã cất hoặc không thuộc người dùng trả 404.
+
+## Nhóm bạn qua MCP
+
+Dùng công cụ `hoc_tap` với token người. Các action ghi cần quyền `write` và `who` thuộc kiểu `TroLy`. Máy chủ lấy chủ dữ liệu từ token. Ngày và giờ của các action `dash_*` theo múi giờ hồ sơ. Mã việc dạng `D12`, mã mục tiêu dạng `G5`.
+
+- `dash_week` trả văn bản gồm 7 ngày từ `date` hoặc hôm nay, các mục lịch, việc và mục tiêu đang hoạt động. Mục dự kiến dùng mã việc gốc.
+- `dash_add` cần `title`, có thể gửi `date, time, minutes, note, repeat, goal`. `repeat` nhận `none`, `daily`, `weekly`. `goal` nhận mã hoặc id số. Cùng ngày và tên sau khi bỏ khoảng trắng, bỏ phân biệt hoa thường thì trả việc cũ.
+- `dash_edit` cần `id` và các trường muốn sửa. Gửi `time: ""` để bỏ giờ, `goal: null` để bỏ mục tiêu. `dash_done` và `dash_undone` nhận `id` để tích hoặc bỏ tích việc.
+- `dash_note` gửi `chu` tối đa 400 ký tự, có thể kèm `id` việc. `dash_review` gửi `nhanXetClaude` cho tuần chứa `date`, mặc định tuần này. Cả hai nhận `note` thay cho nội dung tương ứng.

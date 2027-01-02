@@ -270,6 +270,7 @@ model User {
   growthEvents          GrowthEvent[]
   growthDays            GrowthDay[]
   growthWeeks           GrowthWeek[]
+  growthMessages        GrowthMessage[]
   growthLetters         GrowthLetter[]
   dashboardCelebrations DashboardCelebration[]
   dashboardUyTinLog     DashboardUyTinLog[]
@@ -4328,6 +4329,8 @@ model DashboardTask {
   linkLabel       String?          @map("link_label") @db.VarChar(600)
   activityKey     String?          @map("activity_key") @db.VarChar(120)
   estimateMinutes Int?             @map("estimate_minutes")
+  addedBy         String?          @map("added_by") @db.VarChar(16)
+  growthMessages  GrowthMessage[]
   postponedCount  Int              @default(0) @map("postponed_count")
   archiveBatch    String?          @map("archive_batch") @db.Uuid
   focusStartedAt  DateTime?        @map("focus_started_at") @db.Timestamptz(3)
@@ -19352,6 +19355,8 @@ model GrowthProfile {
   remindersOn    Boolean   @default(true) @map("reminders_on")
   remindFrom     String    @default("07:00") @map("remind_from") @db.VarChar(5)
   remindTo       String    @default("22:00") @map("remind_to") @db.VarChar(5)
+  gioNgu         String?   @map("gio_ngu") @db.VarChar(5)
+  gioDay         String?   @map("gio_day") @db.VarChar(5)
   snoozedUntil   DateTime? @map("snoozed_until") @db.Timestamptz(3)
   pushOn         Boolean   @default(false) @map("push_on")
   financeVisible Boolean   @default(false) @map("finance_visible")
@@ -19477,6 +19482,22 @@ model GrowthWeek {
 
   @@id([userId, weekStart])
   @@map("growth_weeks")
+}
+
+model GrowthMessage {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  tu        String    @db.VarChar(16)
+  chu       String    @db.VarChar(400)
+  viecId    Int?      @map("viec_id")
+  docLuc    DateTime? @map("doc_luc") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  viec      DashboardTask? @relation(fields: [viecId], references: [id], onDelete: SetNull)
+
+  @@index([userId, id])
+  @@index([viecId])
+  @@map("growth_messages")
 }
 
 model GrowthLetter {

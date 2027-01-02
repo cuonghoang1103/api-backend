@@ -18,12 +18,15 @@ import * as svc from '../../hocTap/hocTap.service.js';
 import * as caNhan from '../../hocTap/viecCaNhan.js';
 import { docMaViec, veHomNay, veTuan } from '../../hocTap/veHocTap.js';
 import { chayHocLieu, HOC_LIEU_ACTIONS } from '../../hocLieu/chay.js';
+import { DASH_GHI, nhomBan } from '../../phatTrien/nhomBan.js';
+import { troLy } from '../../phatTrien/kiemTra.js';
 import { defineTool, mcpOnly, type ToolDef } from './types.js';
 
 const bad = (m: string) => new BadRequestError(m, 'VALIDATION_ERROR');
-const ACTIONS = ['today', 'week', 'list_personal', 'start', 'add', 'edit', 'done', 'undone', ...HOC_LIEU_ACTIONS] as const;
+const ACTIONS = ['today', 'week', 'list_personal', 'start', 'add', 'edit', 'done', 'undone',
+  'dash_week', ...DASH_GHI, ...HOC_LIEU_ACTIONS] as const;
 const DOC_HOC_LIEU = new Set<string>(HOC_LIEU_ACTIONS);
-const WRITES = new Set<string>(['start', 'add', 'edit', 'done', 'undone']);
+const WRITES = new Set<string>(['start', 'add', 'edit', 'done', 'undone', ...DASH_GHI]);
 
 const hocTapTool = defineTool({
   name: 'hoc_tap', title: 'My study plan, schedule, study materials & progress', group: 'planning',
@@ -35,6 +38,9 @@ const hocTapTool = defineTool({
     + 'list_personal (from/to YYYY-MM-DD) | start (id H<n>: starts the study timer) | '
     + 'add (title; optional date YYYY-MM-DD, time HH:MM, minutes 5–600, note) | edit (id C<n>; any of title/date/time/minutes/note; time "" removes the time) | '
     + 'done / undone (id C<n>). Adding a timed personal task re-schedules overlapping study blocks automatically. Delete on the web. '
+    + 'Dashboard (profile time zone): dash_week (7 days from date, tasks and goals); writes require who. '
+    + 'dash_add (title, date, time, minutes, note, repeat, goal G<n>) | dash_edit (id D<n>, changed fields) | '
+    + 'dash_done / dash_undone (id D<n>) | dash_note (chu, optional id D<n>) | dash_review (date, nhanXetClaude). '
     + 'STUDY MATERIALS (read-only, 24/11/2026) — when tutoring ALWAYS read the real material with these actions; never open a browser to scrape '
     + 'cuongthai.com (it hits "Log in" and cannot open lessons). Always give the user the returned deep link. Exercise answers are included so you '
     + 'can GRADE — do not reveal them before the user tries: '
@@ -46,15 +52,18 @@ const hocTapTool = defineTool({
     + 'attempt=id ⇒ review of a SUBMITTED attempt) | links (course + lesson ⇒ video/transcript, Code Lab, exams, Dekiru unit) | '
     + 'progress (on-track vs behind per subject, trend vs last week, weak spots, streak, hours, concrete recommendations; format=json for numbers).',
   // 24/11/2026: write:false ⇒ MCP readOnlyHint — phần lớn action là ĐỌC (học liệu, tiến độ, hôm nay/tuần); gia sư đọc bài liên tục
-  // mà mỗi lần hiện thẻ duyệt thì không dạy nổi. Action GHI (start/add/edit/done/undone) vẫn đòi scope write ở `run` (requireWrite),
-  // chỉ đụng việc CÁ NHÂN của chính người gọi, không có xoá. Gộp vào đây vì mục lục MCP token người chạm trần 280 (registry.test).
+  // mà mỗi lần hiện thẻ duyệt thì không dạy nổi. Các action ghi vẫn đòi scope write ở `run` (requireWrite),
+  // chỉ đụng dữ liệu của chính người gọi, không có xoá. Mục lục MCP token người chạm trần 280 (registry.test).
   write: false, personOnly: true,
   input: z.object({
     action: z.enum(ACTIONS),
-    id: z.union([z.string().max(14), z.number().int().positive()]).optional().describe('"H12" study task or "C5" personal task'),
+    id: z.union([z.string().max(14), z.number().int().positive()]).optional().describe('"H12" study, "C5" personal or "D12" dashboard'),
+    who: troLy.optional(), repeat: z.enum(['none', 'daily', 'weekly']).optional(),
+    goal: z.union([z.string().regex(/^G?[1-9]\d{0,9}$/), z.number().int().positive()]).nullish(),
+    chu: z.string().max(400).optional(), nhanXetClaude: z.string().max(10000).optional(),
     title: z.string().max(255).optional(),
-    date: z.string().max(10).optional().describe('YYYY-MM-DD (Vietnam date)'),
-    time: z.string().max(5).optional().describe('HH:MM 24h Vietnam time; "" = no time'),
+    date: z.string().max(10).optional().describe('YYYY-MM-DD (Vietnam, dash_* uses profile time zone)'),
+    time: z.string().max(5).optional().describe('HH:MM 24h; "" = no time'),
     minutes: z.number().int().min(5).max(600).optional(),
     note: z.string().max(4000).optional(),
     from: z.string().max(10).optional(), to: z.string().max(10).optional(),
@@ -74,6 +83,7 @@ const hocTapTool = defineTool({
     await requirePerson(ctx, 'use the personal study plan');
     if (WRITES.has(a.action)) requireWrite(ctx);
     const u = ctx.userId;
+    if (a.action.startsWith('dash_')) return nhomBan(u, a);
     if (DOC_HOC_LIEU.has(a.action)) return chayHocLieu(u, a) as Promise<Record<string, unknown>>;
     switch (a.action) {
       case 'today': return veHomNay(await caNhan.homNayGop(u));

@@ -22,12 +22,16 @@ export const link = z.string().max(300).refine(s => {
 });
 
 export const hoSo = z.object({
+  gioNgu: gio.nullish(), gioDay: gio.nullish(),
   companion: z.enum(['cuongmini', 'kodo', 'hunto', 'lysi', 'akili']).optional(),
   avatarName: chu(40).nullish(), dreamText: chu(200).nullish(), dreamOutfit: chu(24).nullish(), outfit: chu(24).nullish(),
   timezone: timezone.optional(), remindersOn: z.boolean().optional(), remindFrom: gio.optional(), remindTo: gio.optional(),
   snoozedUntil: moc.nullish(), financeVisible: z.boolean().optional(), pushOn: z.boolean().optional(),
   room: z.record(chu(40), z.object({ x: z.number().finite(), y: z.number().finite() }).strict()).refine(r => Object.keys(r).length <= 20).optional(),
 }).strict();
+
+export const troLy = z.enum(['claude', 'claude-duet', 'gpt', 'cuongmini']);
+export const tin = z.object({ tu: troLy, chu: chu(400), viecId: id.optional() }).strict();
 
 export const ngayNay = z.object({ energy: z.number().int().min(1).max(3).nullish(), answer: z.string().max(4000).nullish(),
   learned: z.string().max(4000).nullish(), closed: z.boolean().optional() }).strict();
@@ -41,9 +45,10 @@ export const viec = z.object({
   note: z.string().max(5000).nullish(),
   activityKey: chu(120).regex(/^(?:(?:lesson|study):[1-9]\d{0,9}|lang:[\w:.-]{1,104})$/).nullish(),
 }).strict();
+export const nhanXetClaude = z.string().max(10000);
 export const tuan = z.object({
   tuHao: z.string().max(4000).nullish(), vuong: z.string().max(4000).nullish(),
-  tuanSau: chu(500).nullish(), nhanXetClaude: z.string().max(10000).nullish(),
+  tuanSau: chu(500).nullish(), nhanXetClaude: nhanXetClaude.nullish(),
   dong: z.boolean().optional(),
 }).strict();
 export const mucTieu = z.object({ title, why: z.string().max(4000).nullish(), category, categoryName: chu(60).nullish(),

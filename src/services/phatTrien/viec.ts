@@ -1,4 +1,6 @@
 import type { DashboardTask, GrowthProfile, Prisma } from '@prisma/client';
+import type { z } from 'zod';
+import type * as k from './kiemTra.js';
 import { prisma } from '../../config/database.js';
 import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
 import { scopeDate } from '../../utils/dashboard.js';
@@ -27,6 +29,7 @@ export function viec(t: DayDu, timezone: string) {
   const { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, growthNoteId: noteId,
     linkUrl, linkLabel, estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt } = t;
   return { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, noteId, linkUrl, linkLabel,
+    themBoi: t.addedBy,
     batDau: t.batDauAt ? gioDiaPhuong(t.batDauAt, timezone) : null,
     estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt,
     category: t.category ?? t.goal?.category ?? null, categoryName: t.goal?.categoryName ?? null,
@@ -37,6 +40,38 @@ export async function layViec(tx: Tx, userId: number, id: number) {
   const t = await tx.dashboardTask.findFirst({ where: { id, userId, archivedAt: null }, include: kemViec(userId) });
   if (!t) throw new NotFoundError('Không tìm thấy việc');
   return t;
+}
+
+type SuaViec = Partial<z.infer<typeof k.viec>>;
+type TroLy = z.infer<typeof k.troLy>;
+
+// Cả HTTP và MCP đi qua cùng kiểm tra liên kết, giờ địa phương và số lần dời.
+export async function luuViec(tx: Tx, p: GrowthProfile, ngay: string, input: SuaViec, id?: number, troLy?: TroLy) {
+  const { userId, timezone } = p;
+  const { noteId, batDau, ...data } = input;
+  const cu = id ? await layViec(tx, userId, id) : undefined;
+  const date = data.date ?? cu?.date ?? ngay;
+  const title = data.title ?? cu?.title;
+  if (!title) throw new BadRequestError('Thiếu tên việc');
+  const refs = await kiemLienKet(tx, userId, { ...data, noteId }, cu);
+  const batDauAt = gioViec(date, timezone, batDau, cu);
+  const include = kemViec(userId);
+  if (troLy && (!cu || cu.title !== title || cu.date !== date)) {
+    const khoa = (s: string) => s.replace(/\s+/gu, '').toLowerCase();
+    const ds = await tx.dashboardTask.findMany({ where: { userId, date, archivedAt: null, parentId: null },
+      orderBy: { id: 'asc' }, include });
+    const trung = ds.find(t => t.id !== id && khoa(t.title) === khoa(title));
+    if (trung) return viec(trung, timezone);
+  }
+  if (!cu) {
+    return viec(await tx.dashboardTask.create({ data: {
+      userId, scope: 'today', ...data, title, date, batDauAt, ...refs, addedBy: troLy,
+    }, include }), timezone);
+  }
+  return viec(await tx.dashboardTask.update({ where: { userId, id: cu.id, archivedAt: null }, data: {
+    ...data, ...refs, batDauAt, remindedAt: data.remindAt !== undefined ? null : undefined,
+    postponedCount: date > cu.date ? { increment: 1 } : undefined,
+  }, include }), timezone);
 }
 
 // Hai danh sách dùng chung ranh giới tuần (thứ hai) và tháng.
@@ -95,7 +130,7 @@ export async function sinhViecLap(userId: number, homNayClient: string, client?:
         timezone ??= (await tx.growthProfile.findUnique({ where: { userId } }))?.timezone ?? MUI_GIO;
         batDauAt = lucDiaPhuong(date, gioDiaPhuong(v.batDauAt, timezone), timezone);
       }
-      await tx.dashboardTask.create({ data: { userId, scope, date, title, exp, activityType,
+      await tx.dashboardTask.create({ data: { userId, scope, date, title, exp, activityType, addedBy: v.addedBy,
         note, priority, repeat, sortOrder, doKho, phutLam, batDauAt, goalId, milestoneId, growthNoteId, category,
         language, skill, linkUrl, linkLabel, activityKey, estimateMinutes } });
     }

@@ -2,6 +2,7 @@ import type { GrowthDay, GrowthProfile } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { todayIso } from '../../utils/dashboard.js';
 import { docLich } from './lich.js';
+import { docTin } from './tin.js';
 import { apnsSanSang } from '../push/apns.js';
 import { cauHoi } from './cauHoi.js';
 import { goiY } from './goiY.js';
@@ -15,8 +16,16 @@ import { kemViec, locHomNay, sinhViecLap, viec } from './viec.js';
 
 export async function hoSo(tx: Tx, p: GrowthProfile) {
   const { userId, companion, avatarName, dreamText, dreamOutfit, outfit, timezone, remindersOn, remindFrom, remindTo, snoozedUntil, pushOn, financeVisible } = p;
-  const pushCoThe = !!await tx.deviceToken.findFirst({ where: { userId, platform: 'ios' }, select: { id: true } }) && apnsSanSang();
-  return { companion, avatarName, dreamText, dreamOutfit, outfit, timezone, remindersOn, remindFrom, remindTo, snoozedUntil, pushOn, financeVisible, pushCoThe };
+  const [thietBi, yenTinh] = await Promise.all([
+    tx.deviceToken.findFirst({ where: { userId, platform: 'ios' }, select: { id: true } }),
+    tx.workNotifySetting.findUnique({ where: { userId }, select: { quietStart: true, quietEnd: true } }),
+  ]);
+  const pushCoThe = !!thietBi && apnsSanSang();
+  const gio = (h: number | null | undefined, macDinh: string) => h == null ? macDinh : String(h).padStart(2, '0') + ':00';
+  const gioNgu = p.gioNgu ?? gio(yenTinh?.quietStart, '23:30');
+  const gioDay = p.gioDay ?? gio(yenTinh?.quietEnd, '06:30');
+  return { companion, avatarName, dreamText, dreamOutfit, outfit, timezone, remindersOn, remindFrom, remindTo,
+    gioNgu, gioDay, snoozedUntil, pushOn, financeVisible, pushCoThe };
 }
 
 export function ngayNay(ngay: string, d: GrowthDay | null) {
@@ -76,16 +85,17 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
   const { ngay, hoSo: { timezone } } = data;
   const tu = doiNgay(ngay, -3);
   const weekStart = tuanCanNhin(ngay, gioDiaPhuong(now, timezone));
-  const [sapHan, no, viecCuKyTruoc, { lich }, daDong] = await Promise.all([
+  const [sapHan, no, viecCuKyTruoc, { lich }, daDong, tin] = await Promise.all([
     sapToi(userId, ngay, timezone, 7, tu),
     prisma.debtScheduleItem.aggregate({ where: { userId, isPaid: false, debt: { userId, status: { not: 'PAID_OFF' } },
       dueDate: { lte: new Date(doiNgay(data.ngay, 3)) } }, _min: { dueDate: true }, _count: true }),
     prisma.dashboardTask.count({ where: { userId, archivedAt: null, done: false, dueAt: { lt: dauNgay(tu, timezone) } } }),
     docLich(prisma, { userId, timezone }, [ngay, doiNgay(ngay, 1)], now),
     weekStart && prisma.growthWeek.findFirst({ where: { userId, weekStart, closedAt: { not: null } } }),
+    docTin(prisma, userId, 1),
   ]);
   const tien = no._min.dueDate ? { soKhoan: no._count, ganNhat: todayIso(no._min.dueDate) } : null;
-  return { ...data, sapHan: sapHan.slice(0, 6), tien, viecCuKyTruoc, denLucNhinTuan: !!weekStart && !daDong,
+  return { ...data, tinMoi: tin[0] ?? null, sapHan: sapHan.slice(0, 6), tien, viecCuKyTruoc, denLucNhinTuan: !!weekStart && !daDong,
     lich: { homNay: lich.ngay[0].muc, ngayMai: lich.ngay[1].muc } };
 }
 

@@ -60,6 +60,101 @@ describe('Phiên bản của mình · HTTP và PostgreSQL', { skip: process.env.
     await prisma.$disconnect();
   });
 
+  async function hocTap(u: U) {
+    const { commandByName } = await import('../services/work/toolRegistry/index.js');
+    const tool = commandByName('hoc_tap')!;
+    const ctx = { userId: u.id, agent: null, scopes: ['read', 'write'], tokenId: 1, signal: new AbortController().signal } as const;
+    return async (args: Record<string, unknown>) => tool.run({ ...ctx, scopes: [...ctx.scopes] }, tool.input.parse(args)) as Promise<any>;
+  }
+
+  it('token chỉ đọc không ghi, agent không đọc hay ghi qua hoc_tap', async () => {
+    const a = await tao();
+    const { commandByName } = await import('../services/work/toolRegistry/index.js');
+    const tool = commandByName('hoc_tap')!;
+    const ctx = { userId: a.id, agent: null, scopes: ['read' as const], tokenId: 1, signal: new AbortController().signal };
+    const agent = { id: 1, userId: a.id, ownerId: a.id, workspaceId: 1, status: 'ACTIVE', projectIds: null };
+    for (const action of ['dash_week', 'dash_add', 'dash_edit', 'dash_done', 'dash_undone', 'dash_note', 'dash_review']) {
+      const args = { action, who: 'gpt', title: tag, id: 'D12', note: tag };
+      if (action !== 'dash_week') await assert.rejects(tool.run(ctx, args), /read-only/);
+      await assert.rejects(tool.run({ ...ctx, agent, scopes: ['read', 'write'] }, args), { code: 'WORK_AGENT_FORBIDDEN' });
+    }
+    assert.equal(await prisma.growthProfile.count({ where: { userId: a.id } }), 0);
+  });
+
+  it('MCP nhóm bạn chống trùng đồng thời, chỉ sửa việc và mục tiêu của mình', async () => {
+    const a = await tao(), b = await tao(), run = await hocTap(a), khac = await hocTap(b);
+    const date = '2027-01-04', who = 'claude-duet';
+    const g = await goi(a, 'POST', '/muc-tieu', goal);
+    const add = { action: 'dash_add', who, date, title: 'Ôn Kana', time: '20:15', minutes: 30, repeat: 'weekly', goal: 'G' + g.id };
+    const [v, lap] = await Promise.all([run(add), run({ ...add, title: ' ôN  KA nA ' })]);
+    assert.match(v.id, /^D\d+$/);
+    assert.equal(lap.id, v.id);
+    assert.equal(await prisma.dashboardTask.count({ where: { userId: a.id } }), 1);
+    assert.equal(v.themBoi, who);
+    assert.equal(v.batDau, add.time);
+    assert.equal(v.goalId, g.id);
+    assert.equal((await goi(a, 'GET', '/muc-tieu'))[0].viec[0].themBoi, who);
+    const tuan = await run({ action: 'dash_week', date });
+    assert.ok(tuan.includes(v.id) && tuan.includes(tag) && tuan.includes('20:15'));
+    assert.ok(!(await khac({ action: 'dash_week', date })).includes(tag));
+    for (const action of ['dash_edit', 'dash_done', 'dash_undone', 'dash_note']) {
+      await assert.rejects(khac({ action, who, id: v.id, title: 'B', chu: 'B' }), { statusCode: 404 });
+    }
+    await assert.rejects(khac(add), { statusCode: 404 });
+    await assert.rejects(run({ ...add, who: undefined }));
+    await assert.rejects(run({ ...add, who: 'khac' }));
+    const sua = await run({ action: 'dash_edit', who: 'gpt', id: v.id, note: '<b>Chữ</b>', time: '' });
+    assert.deepEqual([sua.themBoi, sua.note, sua.batDau], [who, '<b>Chữ</b>', null]);
+    for (const action of ['dash_done', 'dash_undone']) {
+      assert.equal((await run({ action, who, id: v.id })).done, action === 'dash_done');
+    }
+    await run({ action: 'dash_review', who, date, nhanXetClaude: tag });
+    assert.equal((await goi(a, 'GET', '/tuan?ngay=' + date)).nhanXetClaude, tag);
+    assert.equal((await goi(b, 'GET', '/tuan?ngay=' + date)).nhanXetClaude, null);
+    await goi(a, 'POST', '/viec', { title: 'Tự thêm', addedBy: 'gpt' }, 400);
+  });
+
+  it('tin mới nhất, đánh dấu đọc, xoá đúng chủ và giữ 200 tin sau hai lượt gửi', async () => {
+    const a = await tao(), b = await tao(), run = await hocTap(a);
+    const data = { userId: a.id, tu: 'gpt', chu: tag };
+    await prisma.growthMessage.createMany({ data: Array.from({ length: 200 }, () => data) });
+    const cuaB = await prisma.growthMessage.create({ data: { ...data, userId: b.id } });
+    const gui = (chu: string) => run({ action: 'dash_note', who: 'cuongmini', chu });
+    await assert.rejects(gui('a'.repeat(401)));
+    await Promise.all([gui('Tin 1'), gui('Tin 2')]);
+    assert.equal(await prisma.growthMessage.count({ where: { userId: a.id } }), 200);
+    const ds = await goi(a, 'GET', '/tin');
+    assert.equal(ds.length, 20);
+    assert.deepEqual(ds.slice(0, 2).map((x: any) => x.chu).sort(), ['Tin 1', 'Tin 2']);
+    const { id } = ds[0];
+    assert.ok(ds[0].chuaDoc);
+    assert.deepEqual((await goi(a, 'GET', '/hom-nay')).tinMoi, ds[0]);
+    assert.deepEqual((await goi(b, 'GET', '/tin')).map((t: any) => t.id), [cuaB.id]);
+    await goi(b, 'POST', '/tin/da-doc', { id }, 404);
+    await goi(b, 'DELETE', '/tin/' + id, undefined, 404);
+    assert.equal((await goi(a, 'POST', '/tin/da-doc', { id })).daDoc, 1);
+    assert.equal((await goi(a, 'GET', '/tin'))[0].chuaDoc, false);
+    assert.equal((await goi(a, 'POST', '/tin/da-doc', {})).daDoc, 199);
+    await goi(a, 'DELETE', '/tin/' + id);
+    assert.equal((await goi(a, 'GET', '/tin'))[0].id, ds[1].id);
+  });
+
+  it('giờ ngủ dùng giờ yên tĩnh, cho phép đặt tới phút và trả về mặc định khi bỏ', async () => {
+    const a = await tao();
+    const doc = async () => {
+      const { gioNgu, gioDay } = (await goi(a, 'GET', '/hom-nay')).hoSo;
+      return [gioNgu, gioDay];
+    };
+    assert.deepEqual(await doc(), ['23:30', '06:30']);
+    await prisma.workNotifySetting.create({ data: { userId: a.id, quietStart: 22, quietEnd: 7 } });
+    assert.deepEqual(await doc(), ['22:00', '07:00']);
+    await goi(a, 'PUT', '/ho-so', { gioNgu: '23:15', gioDay: '06:45' });
+    assert.deepEqual(await doc(), ['23:15', '06:45']);
+    await goi(a, 'PUT', '/ho-so', { gioNgu: '24:00' }, 400);
+    await goi(a, 'PUT', '/ho-so', { gioNgu: null, gioDay: null });
+    assert.deepEqual(await doc(), ['22:00', '07:00']);
+  });
+
   it('lịch 7 ngày gộp lớp, thi, việc học và việc lặp, không ghi bản dự kiến', async () => {
     const a = await tao(), b = await tao(), userId = a.id;
     const tu = doiNgay(thuHai(hn()), 7), den = doiNgay(tu, 6), ngay = doiNgay(tu, 1);

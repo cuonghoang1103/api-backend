@@ -5,6 +5,11 @@ Mọi đường dưới đây có tiền tố `/api/v1/phat-trien` và yêu cầ
 ```ts
 export type DuLieu = {
   "GET /hom-nay": HomNay
+  "GET /lich": TuanLich
+  "GET /tuan": DanhGiaTuan
+  "PUT /tuan/:thuHai": DanhGiaTuan
+  "GET /nhac-lich": MucLich[]
+  "POST /nhac-lich/nhan": { nhan: boolean }
   "PUT /ho-so": HoSo
   "PUT /ngay/:ngay": NgayNay
   "POST /viec": Viec
@@ -85,6 +90,7 @@ type PhongBi = Id & {
 }
 type ThuDaMo = PhongBi & { body: string, openedAt: Luc, toiHan: true }
 type Viec = Id & {
+  batDau: string | null // HH:mm theo múi giờ hồ sơ
   title: string, done: boolean, date: Ngay, dueAt: Luc | null, priority: 0 | 1 | 2 | 3,
   repeat: 'none' | 'daily' | 'weekly' | 'monthly',
   category: Loai | null, categoryName: string | null, language: Tieng | null, skill: KyNang | null,
@@ -111,7 +117,27 @@ type NgayNay = {
   energy: 1 | 2 | 3 | null, cauHoi: { id: number, vi: string, en: string },
   answer: string | null, learned: string | null, closedAt: Luc | null
 }
+type MucLich = Id & {
+  khoa: string, loai: 'LOP' | 'THI' | 'VIEC' | 'HOC_TAP', tieuDe: string, phu: string | null,
+  ngay: Ngay, batDau: string | null, ketThuc: string | null, phong: string | null, mau: string | null,
+  trangThai: 'CHUA' | 'XONG' | 'CO' | 'VANG' | 'PHEP', href: string | null, chongGio: boolean
+}
+type TuanLich = {
+  tu: Ngay, den: Ngay, ngay: { ngay: Ngay, muc: MucLich[] }[],
+  nghi: { mon: string, daVang: number, conDuoc: number }[]
+}
+type DanhGiaTuan = {
+  tuan: Ngay, den: Ngay, dangChay: boolean,
+  viec: { xong: number, dat: number, truoc: number },
+  lop: { co: number, vang: number, phep: number, chuaCham: number },
+  phutTapTrung: number, ngoaiNguPhut: number, ngayCoLam: number,
+  theoNgay: { ngay: Ngay, xong: number, dat: number }[],
+  lamTot: string[], hayHoan: { id: number, title: string, soLan: number }[], goiY: MaBien[],
+  traLoi: { tuHao: string | null, vuong: string | null, tuanSau: string | null },
+  nhanXetClaude: string | null, dongLuc: Luc | null
+}
 type HomNay = {
+  lich: { homNay: MucLich[], ngayMai: MucLich[] }, viecCuKyTruoc: number, denLucNhinTuan: boolean,
   ngay: Ngay, phienBan: string, hoSo: HoSo, muc: Muc, vong: Vong,
   nhanVat: NhanVat, cacChang: Chang[], viecTiep: GoiY | null, goiY: GoiY[],
   viec: Viec[], viecCu: { tong: number, ds: Viec[] }, daLam: SuKien[],
@@ -178,6 +204,13 @@ type Tien = {
 
 ## Dùng trên giao diện
 
+- `GET /lich?tu=YYYY-MM-DD` và `GET /tuan?ngay=YYYY-MM-DD` lấy tuần chứa ngày gửi lên, mặc định tuần hiện tại theo hồ sơ. Tuần bắt đầu thứ Hai, đủ 7 ngày kể cả ngày trống. Dùng `khoa` để phân biệt từng lần lặp và các nguồn có cùng id. Lịch chỉ dự kiến các lần lặp từ hôm nay trở đi, theo ranh giới ngày, tuần hoặc tháng của việc. Lớp dùng tên môn làm `tieuDe`, mã lớp làm `phu`. `nghi` cộng số buổi vắng theo môn đến hết tuần, bỏ buổi có phép. `conDuoc` là số buổi còn lại trong mức 4.
+- `POST /viec` và `PATCH /viec/:id` nhận `batDau` dạng HH:mm, hoặc null để bỏ giờ. Đổi ngày mà bỏ qua trường này sẽ giữ giờ địa phương. Giờ bị bỏ qua khi chuyển mùa trả 400, giờ lặp lấy lần đầu. Lịch dùng `phutLam` rồi đến `estimateMinutes` để tính giờ kết thúc. `chongGio` đánh dấu cả hai mục có khoảng giờ giao nhau trong cùng ngày. Hai mục nối tiếp đúng giờ kết thúc hoặc thiếu một đầu giờ không bị đánh dấu.
+- `GET /hom-nay` trả lịch hôm nay và ngày mai. `sapHan` có tối đa 6 mục từ 3 ngày trước đến 7 ngày sau, tính cả hai đầu. Khi `viecCuKyTruoc` lớn hơn 0, hiện một dòng “Còn N việc cũ từ kỳ trước” dẫn tới nơi xử lý việc cũ. Số này đếm việc chưa xong, chưa cất, có hạn trước khoảng trên. `denLucNhinTuan` bật từ 18:00 Chủ nhật đến hết thứ Hai nếu tuần vừa qua chưa đóng.
+- `GET /nhac-lich` áp dụng giờ nhận nhắc và hoãn chung trong hồ sơ. Lớp nhắc trước `remindMinutes` phút, 0 tắt nhắc. Việc có giờ nhắc theo `remindAt` nếu có, mặc định lúc bắt đầu. Gửi `{ khoa }` đến `POST /nhac-lich/nhan` và chỉ hiện khi `nhan` là true. Mỗi mục mỗi ngày chỉ nhận một lần. Khoá của người khác trả 404.
+- `PUT /tuan/:thuHai` nhận một phần của `{ tuHao, vuong, tuanSau, nhanXetClaude, dong }`. Gửi null để xoá từng câu trả lời. Lần đầu gửi `dong: true` chốt thời điểm đóng, tạo một việc ưu tiên 3 cho thứ Hai sau nếu đã có `tuanSau`. Gửi lại vẫn giữ thời điểm đóng và số việc. `dangChay` đúng với tuần hiện tại chưa đóng.
+- Đánh giá đếm việc cha chưa cất theo ngày đặt, `truoc` là số việc xong của tuần trước. `lamTot` lấy tối đa 3 tên việc đã xong, `hayHoan` lấy tối đa 3 việc có số lần dời cao nhất. Phút tập trung và ngoại ngữ lấy từ sự kiện FOCUS và LANGUAGE chưa thu hồi. Ngày có việc xong, đi học hoặc có hoạt động học tập được tính một lần vào `ngayCoLam`.
+- `goiY` trả tối đa 2 mã theo thứ tự ưu tiên. `DEU_TAY` từ 3 ngày có làm, `SAP_TRAN_NGHI` khi còn tối đa 1 buổi, `HOAN_NHIEU` từ 3 lần dời một việc, `DAT_QUA_NHIEU` khi có việc đặt và số đặt ít nhất gấp đôi số xong. Dưới 3 ngày có làm dùng `HOC_IT_NGAY`, tuần trống dùng `TUAN_TRONG`. Các biến tương ứng là `ngayCoLam`, `mon, daVang, conDuoc`, `soLan`, `dat, xong`, `ngayCoLam` và tập rỗng.
 - `GET /goi-y-lien-ket?q=` trả tối đa 12 bài đã xuất bản, ưu tiên khoá đang học. Từng từ phải xuất hiện trong tên bài hoặc tên khoá, bỏ qua “bài”, “học”, “khoá”, “khóa”. Với bài học, `linkLabel` là tên bài và `khoa` là tên khoá. Khi tạo hoặc sửa việc, gửi lại `linkLabel` nguyên vẹn (tối đa 600 ký tự).
 - API giữ chuỗi thô `English|||Tiếng Việt` trong tên bài, tên khoá và tiêu đề sự kiện. Giao diện chọn nửa theo ngôn ngữ khi hiển thị. Sự kiện tự đặt tên dùng cùng định dạng. Với tiêu đề dài quá 300 ký tự, máy chủ rút gọn từng nửa để vẫn còn cả hai. Chữ do người dùng nhập có thể chỉ có một ngôn ngữ.
 - `GET /so-sanh/:ma` nhận `ma` từ `SoSanh.chiSo` gồm `DISCIPLINE`, `SCHOOL`, `LANGUAGE`, `WORK`, `HEALTH` hoặc `MONEY`. Hai mảng `nay` và `truoc` cùng kỳ 30 ngày với `GET /so-sanh`. Mỗi mảng trả tối đa 100 sự kiện mới nhất trước, nên dùng số tổng từ `chiSo` để hiển thị bộ đếm.

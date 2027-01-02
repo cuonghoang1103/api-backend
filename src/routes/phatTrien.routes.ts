@@ -10,9 +10,11 @@ import * as tong from '../services/phatTrien/tongQuan.js';
 import * as mt from '../services/phatTrien/mucTieu.js';
 import { dongBo, lienKet, ngoaiNgu } from '../services/phatTrien/hoc.js';
 import { cauHoi } from '../services/phatTrien/cauHoi.js';
-import { gioDiaPhuong, ngayDiaPhuong, trongGio } from '../services/phatTrien/ngay.js';
+import { gioDiaPhuong, MUI_GIO, ngayDiaPhuong, trongGio } from '../services/phatTrien/ngay.js';
+import { lichTuan, nhacLich, nhanNhac } from '../services/phatTrien/lich.js';
+import { danhGiaTuan, luuTuan } from '../services/phatTrien/tuan.js';
 import { ghiSo, khoaHoSo, suKien, type Tx } from '../services/phatTrien/soDiem.js';
-import { dungTapTrung, hoanTatViec, kemViec, kiemLienKet, layViec, viec, vong } from '../services/phatTrien/viec.js';
+import { dungTapTrung, gioViec, hoanTatViec, kemViec, kiemLienKet, layViec, viec, vong } from '../services/phatTrien/viec.js';
 import { cat, chonViecCu, hoanTac } from '../services/phatTrien/viecCu.js';
 import { chup, goc, xemNhanVat } from '../services/phatTrien/nhanVat.js';
 import { dsThu, moThu, vietThu } from '../services/phatTrien/thu.js';
@@ -52,6 +54,23 @@ function hoatDong<T>(userId: number, fn: (tx: Tx, p: GrowthProfile, ngay: string
 const homNay = (uid: number) => giaoDich(uid, async (_, p, ngay) => ({ ngay, tz: p.timezone }));
 
 router.get('/hom-nay', api((u, r) => tong.homNay(u, k.timezone.optional().parse(r.query.tz))));
+async function docTuan(userId: number, query: unknown) {
+  const p = await prisma.growthProfile.findUnique({ where: { userId }, select: { timezone: true } });
+  const timezone = p?.timezone ?? MUI_GIO;
+  const now = new Date();
+  const ngay = k.ngay.optional().parse(query) ?? ngayDiaPhuong(now, timezone);
+  return { p: { userId, timezone }, ngay, now };
+}
+router.get('/lich', api(async (u, r) => {
+  const { p, ngay, now } = await docTuan(u, r.query.tu);
+  return lichTuan(prisma, p, ngay, now);
+}));
+router.get('/tuan', api(async (u, r) => {
+  const { p, ngay, now } = await docTuan(u, r.query.ngay);
+  return danhGiaTuan(prisma, p, ngay, now);
+}));
+router.put('/tuan/:thuHai', api((u, r) => giaoDich(u, (tx, p, _, now) =>
+  luuTuan(tx, p, k.ngay.parse(r.params.thuHai), now, k.tuan.parse(r.body)))));
 router.put('/ho-so', api((userId, r) => giaoDich(userId, async (tx, _, __, now) => {
   const data = k.hoSo.parse(r.body);
   const p = await tx.growthProfile.update({ where: { userId }, data });
@@ -70,21 +89,24 @@ router.put('/ngay/:ngay', api((userId, r) => giaoDich(userId, async (tx, p, ngay
   return tong.ngayNay(localDate, d);
 })));
 
-router.post('/viec', api((userId, r) => hoatDong(userId, async (tx, _, ngay) => {
-  const { noteId, ...data } = k.viec.parse(r.body);
+router.post('/viec', api((userId, r) => hoatDong(userId, async (tx, p, ngay) => {
+  const { noteId, batDau, ...data } = k.viec.parse(r.body);
   const refs = await kiemLienKet(tx, userId, { ...data, noteId });
-  return viec(await tx.dashboardTask.create({ data: { userId, scope: 'today', ...data, date: data.date ?? ngay, ...refs },
-    include: kemViec(userId) }));
+  const date = data.date ?? ngay;
+  const batDauAt = gioViec(date, p.timezone, batDau);
+  return viec(await tx.dashboardTask.create({ data: { userId, scope: 'today', ...data, date, batDauAt, ...refs },
+    include: kemViec(userId) }), p.timezone);
 }), 201));
-router.patch('/viec/:id', api((userId, r) => hoatDong(userId, async tx => {
+router.patch('/viec/:id', api((userId, r) => hoatDong(userId, async (tx, p) => {
   const id = ma(r);
-  const { noteId, ...data } = k.viec.partial().parse(r.body);
+  const { noteId, batDau, ...data } = k.viec.partial().parse(r.body);
   const cu = await layViec(tx, userId, id);
+  const batDauAt = gioViec(data.date ?? cu.date, p.timezone, batDau, cu);
   const refs = await kiemLienKet(tx, userId, { ...data, noteId }, cu);
   return viec(await tx.dashboardTask.update({ where: { userId, id, archivedAt: null }, data: {
-    ...data, ...refs, remindedAt: data.remindAt !== undefined ? null : undefined,
+    ...data, ...refs, batDauAt, remindedAt: data.remindAt !== undefined ? null : undefined,
     postponedCount: data.date && data.date > cu.date ? { increment: 1 } : undefined,
-  }, include: kemViec(userId) }));
+  }, include: kemViec(userId) }), p.timezone);
 })));
 router.post('/viec/:id/xong', api(async (u, r) => {
   const { xong } = z.object({ xong: z.boolean() }).strict().parse(r.body);
@@ -97,15 +119,15 @@ router.post('/viec/:id/tap-trung', api((userId, r) => hoatDong(userId, async (tx
   const t = await layViec(tx, userId, id);
   if (hanhDong === 'dung') await dungTapTrung(tx, p, t, now, phut);
   else if (!t.done && !t.focusStartedAt) await tx.dashboardTask.update({ where: { userId, id }, data: { focusStartedAt: now } });
-  return viec(await layViec(tx, userId, id));
+  return viec(await layViec(tx, userId, id), p.timezone);
 })));
-router.post('/viec/:id/chia-nho', api((userId, r) => hoatDong(userId, async tx => {
+router.post('/viec/:id/chia-nho', api((userId, r) => hoatDong(userId, async (tx, p) => {
   const t = await layViec(tx, userId, ma(r));
   if (t.parentId) throw new BadRequestError('Việc con chỉ có một tầng');
   const { title } = k.viec.pick({ title: true }).parse(r.body);
   const { date, scope, goalId, milestoneId, language, skill, category } = t;
   return viec(await tx.dashboardTask.create({ data: { userId, title, date, scope, goalId, milestoneId, language, skill, category,
-    parentId: t.id, estimateMinutes: 5 }, include: kemViec(userId) }));
+    parentId: t.id, estimateMinutes: 5 }, include: kemViec(userId) }), p.timezone);
 }), 201));
 router.delete('/viec/:id', api((userId, r) => hoatDong(userId, async tx => {
   const id = ma(r);
@@ -115,7 +137,7 @@ router.delete('/viec/:id', api((userId, r) => hoatDong(userId, async tx => {
 })));
 router.get('/sap-toi', api(async (u, r) => {
   const { ngay, tz } = await homNay(u);
-  return tong.sapToi(u, ngay, tz, z.coerce.number().int().min(1).max(365).default(14).parse(r.query.ngay), new Date());
+  return tong.sapToi(u, ngay, tz, z.coerce.number().int().min(1).max(365).default(14).parse(r.query.ngay));
 }));
 
 router.get('/muc-tieu', api(mt.mucTieu));
@@ -171,7 +193,16 @@ const choNhac = (userId: number, now: Date) => ({ userId, archivedAt: null, done
 router.get('/nhac', api(userId => giaoDich(userId, async (tx, p, _, now) => {
   if (!duocNhac(p, now)) return [];
   const ds = await tx.dashboardTask.findMany({ where: choNhac(userId, now), include: kemViec(userId), orderBy: { remindAt: 'asc' }, take: 20 });
-  return ds.map(viec);
+  return ds.map(t => viec(t, p.timezone));
+})));
+router.get('/nhac-lich', api(u => giaoDich(u, async (tx, p, ngay, now) =>
+  duocNhac(p, now) ? nhacLich(tx, p, ngay, now) : [])));
+router.post('/nhac-lich/nhan', api((u, r) => giaoDich(u, async (tx, p, ngay, now) => {
+  const { khoa } = z.object({ khoa: z.string().max(32).regex(/^(LOP|VIEC):[1-9]\d{0,9}:\d{4}-\d{2}-\d{2}$/) }).strict().parse(r.body);
+  const [, id, d] = khoa.split(':');
+  k.id.parse(Number(id));
+  k.ngay.parse(d);
+  return nhanNhac(tx, p, ngay, now, khoa, duocNhac(p, now));
 })));
 router.post('/nhac/nhan', api((userId, r) => giaoDich(userId, async (tx, p, _, now) => {
   const { id } = z.object({ id: k.id }).strict().parse(r.body);
@@ -191,8 +222,8 @@ router.post('/nhac/hoan', api((userId, r) => giaoDich(userId, async (tx, _, __, 
   return { snoozedUntil };
 })));
 
-router.post('/viec-cu', api((u, r) => giaoDich(u, (tx, _, ngay, now) =>
-  chonViecCu(tx, u, ngay, now, k.viecCu.parse(r.body)))));
+router.post('/viec-cu', api((u, r) => giaoDich(u, (tx, p, ngay, now) =>
+  chonViecCu(tx, u, p.timezone, ngay, now, k.viecCu.parse(r.body)))));
 router.post('/viec-cu/cat-het', api((u, r) => giaoDich(u, (tx, _, ngay, now) =>
   cat(tx, u, ngay, now, z.object({ truocNgay: k.ngay }).strict().parse(r.body)))));
 router.post('/viec-cu/hoan-tac', api((u, r) => giaoDich(u, (tx, _, __, now) =>

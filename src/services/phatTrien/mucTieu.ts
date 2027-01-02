@@ -3,7 +3,7 @@ import type { z } from 'zod';
 import { prisma } from '../../config/database.js';
 import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
 import { LAN_HOI_LAI, tienDo } from './luat.js';
-import { ngayDiaPhuong } from './ngay.js';
+import { MUI_GIO, ngayDiaPhuong } from './ngay.js';
 import { ghiSo, type Tx } from './soDiem.js';
 import type * as k from './kiemTra.js';
 import { kemViec, viec } from './viec.js';
@@ -11,13 +11,17 @@ import { kemViec, viec } from './viec.js';
 const thuTu = [{ sortOrder: 'asc' as const }, { id: 'asc' as const }];
 
 export async function mucTieu(userId: number) {
-  const ds = await prisma.growthGoal.findMany({
-    where: { userId }, orderBy: thuTu, include: {
-      milestones: { where: { userId }, orderBy: thuTu },
-      tasks: { where: { userId, parentId: null, archivedAt: null }, orderBy: thuTu, include: kemViec(userId) },
-    },
-  });
-  return ds.map(({ milestones, tasks, ...m }) => ({ ...m, cotMoc: milestones, viec: tasks.map(viec), tienDo: tienDo(milestones, tasks) }));
+  const [p, ds] = await Promise.all([
+    prisma.growthProfile.findUnique({ where: { userId }, select: { timezone: true } }),
+    prisma.growthGoal.findMany({
+      where: { userId }, orderBy: thuTu, include: {
+        milestones: { where: { userId }, orderBy: thuTu },
+        tasks: { where: { userId, parentId: null, archivedAt: null }, orderBy: thuTu, include: kemViec(userId) },
+      },
+    }),
+  ]);
+  return ds.map(({ milestones, tasks, ...m }) => ({ ...m, cotMoc: milestones,
+    viec: tasks.map(t => viec(t, p?.timezone ?? MUI_GIO)), tienDo: tienDo(milestones, tasks) }));
 }
 
 export async function luuMucTieu(tx: Tx, userId: number, id: number | null, data: Partial<z.infer<typeof k.mucTieu>>) {

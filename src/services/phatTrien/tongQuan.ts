@@ -1,7 +1,7 @@
 import type { GrowthDay, GrowthProfile } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { todayIso } from '../../utils/dashboard.js';
-import { homNayGop } from '../hocTap/viecCaNhan.js';
+import { docLich } from './lich.js';
 import { apnsSanSang } from '../push/apns.js';
 import { cauHoi } from './cauHoi.js';
 import { goiY } from './goiY.js';
@@ -9,7 +9,7 @@ import { docSuKien, dongBo } from './hoc.js';
 import { CAC_CHANG } from './luat.js';
 import { cacBan, chup } from './nhanVat.js';
 import { viecTon } from './viecCu.js';
-import { cachNgay, dauNgay, doiNgay, haiKy, ngayDiaPhuong } from './ngay.js';
+import { cachNgay, dauNgay, doiNgay, gioDiaPhuong, haiKy, ngayDiaPhuong, tuanCanNhin } from './ngay.js';
 import { khoaHoSo, type Tx } from './soDiem.js';
 import { kemViec, locHomNay, sinhViecLap, viec } from './viec.js';
 
@@ -24,16 +24,19 @@ export function ngayNay(ngay: string, d: GrowthDay | null) {
     learned: d?.learned ?? null, closedAt: d?.closedAt ?? null };
 }
 
-export async function sapToi(userId: number, ngay: string, tz: string, soNgay: number, now: Date) {
+export async function sapToi(userId: number, ngay: string, tz: string, soNgay: number, tu?: string) {
   const den = doiNgay(ngay, soNgay), truoc = dauNgay(doiNgay(den, 1), tz);
+  const hanChot = { gte: tu ? dauNgay(tu, tz) : undefined, lt: truoc };
   const [tasks, moc, thi, hoc, gop] = await Promise.all([
-    prisma.dashboardTask.findMany({ where: { userId, archivedAt: null, done: false, dueAt: { lt: truoc } },
+    prisma.dashboardTask.findMany({ where: { userId, archivedAt: null, done: false, dueAt: hanChot },
       select: { id: true, title: true, dueAt: true, linkUrl: true } }),
-    prisma.growthMilestone.findMany({ where: { userId, dueDate: { lte: den }, doneAt: null, goal: { userId, status: 'ACTIVE' } } }),
+    prisma.growthMilestone.findMany({ where: { userId, dueDate: { gte: tu, lte: den }, doneAt: null, goal: { userId, status: 'ACTIVE' } } }),
     prisma.lichThi.findMany({ where: { userId, ngay: { gte: new Date(ngay), lte: new Date(den) } } }),
-    prisma.nhiemVuHoc.findMany({ where: { userId, trangThai: { in: ['CHUA_LAM', 'DANG_LAM', 'CHUA_DAT'] }, hanChot: { lt: truoc } },
+    prisma.nhiemVuHoc.findMany({ where: { userId, trangThai: { in: ['CHUA_LAM', 'DANG_LAM', 'CHUA_DAT'] }, hanChot },
       select: { id: true, tieuDe: true, hanChot: true } }),
-    homNayGop(userId, now),
+    prisma.viecCaNhan.findMany({ where: { userId, xongLuc: null, OR: [
+      { gioBatDau: hanChot }, { gioBatDau: null, ngay: { gte: tu ? new Date(tu) : undefined, lte: new Date(den) } },
+    ] } }),
   ]);
   function han(loai: 'VIEC' | 'COT_MOC' | 'THI' | 'HOC_TAP', id: number, title: string, d: string, href: string | null) {
     return { loai, id, title, ngay: d, con: cachNgay(ngay, d), href };
@@ -43,8 +46,8 @@ export async function sapToi(userId: number, ngay: string, tz: string, soNgay: n
     ...moc.map(m => han('COT_MOC', m.id, m.title, m.dueDate!, '/dashboard')),
     ...thi.map(t => han('THI', t.id, t.monHoc + ' · ' + t.loai, todayIso(t.ngay), '/hoc-tap')),
     ...hoc.map(h => han('HOC_TAP', h.id, h.tieuDe, ngayDiaPhuong(h.hanChot, tz), '/hoc-tap')),
-    ...gop.caNhan.filter(v => !v.xong).map(v => han('HOC_TAP', v.id, v.tieuDe,
-      v.gioBatDau ? ngayDiaPhuong(v.gioBatDau, tz) : v.ngay, '/work/hoc-tap')),
+    ...gop.map(v => han('HOC_TAP', v.id, v.tieuDe,
+      v.gioBatDau ? ngayDiaPhuong(v.gioBatDau, tz) : todayIso(v.ngay!), '/work/hoc-tap')),
   ].filter(h => h.con <= soNgay).sort((a, b) => a.con - b.con || a.id - b.id);
 }
 
@@ -53,7 +56,7 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
     // tz chỉ dùng lúc tạo. Đổi hồ sơ đã có phải qua PUT /ho-so.
     const p = await khoaHoSo(tx, userId, tz);
     const ngay = ngayDiaPhuong(now, p.timezone);
-    await sinhViecLap(userId, ngay, tx);
+    await sinhViecLap(userId, ngay, tx, p.timezone);
     await dongBo(tx, p, now);
     const ds = await tx.dashboardTask.findMany({ where: locHomNay(userId, ngay, p.timezone), include: kemViec(userId),
       orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
@@ -64,19 +67,26 @@ export async function homNay(userId: number, tz?: string, now = new Date()) {
     const { viecCu, ganHan } = await viecTon(tx, userId, ngay, p.timezone, now);
     const userId_localDate = { userId, localDate: ngay };
     const sk = await tx.growthEvent.findMany({ where: { ...userId_localDate, revokedAt: null }, orderBy: { id: 'desc' } });
-    const deXuat = goiY([...ds, ...ganHan], d.energy, now, p.timezone).map(x => ({ viec: viec(x.viec), lyDo: x.lyDo }));
+    const deXuat = goiY([...ds, ...ganHan], d.energy, now, p.timezone).map(x => ({ viec: viec(x.viec, p.timezone), lyDo: x.lyDo }));
     return { ngay, phienBan: ngay.replaceAll('-', '.'), hoSo: await hoSo(tx, p), muc: goc.muc, nhanVat, cacChang: CAC_CHANG, viecCu,
       vong: { xong: ds.filter(t => t.done).length, tong: ds.length }, viecTiep: deXuat[0] ?? null, goiY: deXuat,
-      viec: ds.map(viec), daLam: await docSuKien(tx, sk), ngayNay: ngayNay(ngay, d), lanDau, vangMat,
+      viec: ds.map(t => viec(t, p.timezone)), daLam: await docSuKien(tx, sk), ngayNay: ngayNay(ngay, d), lanDau, vangMat,
       loiNhan: { ma: nhanVat.trangThai === 'VUA_VE' ? 'CHAO_LAI' : deXuat.length ? 'BAT_DAU' : 'NGHI_NGOI', bien: { vangMat } } };
   }, { timeout: 15000 });
-  const [sapHan, no] = await Promise.all([
-    sapToi(userId, data.ngay, data.hoSo.timezone, 3, now),
+  const { ngay, hoSo: { timezone } } = data;
+  const tu = doiNgay(ngay, -3);
+  const weekStart = tuanCanNhin(ngay, gioDiaPhuong(now, timezone));
+  const [sapHan, no, viecCuKyTruoc, { lich }, daDong] = await Promise.all([
+    sapToi(userId, ngay, timezone, 7, tu),
     prisma.debtScheduleItem.aggregate({ where: { userId, isPaid: false, debt: { userId, status: { not: 'PAID_OFF' } },
       dueDate: { lte: new Date(doiNgay(data.ngay, 3)) } }, _min: { dueDate: true }, _count: true }),
+    prisma.dashboardTask.count({ where: { userId, archivedAt: null, done: false, dueAt: { lt: dauNgay(tu, timezone) } } }),
+    docLich(prisma, { userId, timezone }, [ngay, doiNgay(ngay, 1)], now),
+    weekStart && prisma.growthWeek.findFirst({ where: { userId, weekStart, closedAt: { not: null } } }),
   ]);
   const tien = no._min.dueDate ? { soKhoan: no._count, ganNhat: todayIso(no._min.dueDate) } : null;
-  return { ...data, sapHan, tien };
+  return { ...data, sapHan: sapHan.slice(0, 6), tien, viecCuKyTruoc, denLucNhinTuan: !!weekStart && !daDong,
+    lich: { homNay: lich.ngay[0].muc, ngayMai: lich.ngay[1].muc } };
 }
 
 export async function lich(userId: number, thang: string) {

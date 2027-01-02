@@ -5,7 +5,7 @@ import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js
 import type { viecCu } from './kiemTra.js';
 import { dauNgay, doiNgay } from './ngay.js';
 import type { Tx } from './soDiem.js';
-import { kemViec, locCu, viec } from './viec.js';
+import { gioViec, kemViec, locCu, viec } from './viec.js';
 
 export async function viecTon(tx: Tx, userId: number, ngay: string, timezone: string, now: Date) {
   const where = locCu(userId, ngay);
@@ -22,7 +22,7 @@ export async function viecTon(tx: Tx, userId: number, ngay: string, timezone: st
   const ganHan = tong ? await lay({ dueAt: {
     gte: dauNgay(doiNgay(ngay, -6), timezone), lt: dauNgay(doiNgay(ngay, 8), timezone),
   } }) : [];
-  return { viecCu: { tong, ds: ds.map(viec) }, ganHan };
+  return { viecCu: { tong, ds: ds.map(t => viec(t, timezone)) }, ganHan };
 }
 
 export async function cat(tx: Tx, userId: number, ngay: string, now: Date, loc: { id: number } | { truocNgay: string }) {
@@ -47,13 +47,14 @@ export async function hoanTac(tx: Tx, userId: number, maHoanTac: string, now: Da
   return { daLayLai };
 }
 
-export async function chonViecCu(tx: Tx, userId: number, ngay: string, now: Date, input: z.infer<typeof viecCu>) {
+export async function chonViecCu(tx: Tx, userId: number, timezone: string, ngay: string, now: Date, input: z.infer<typeof viecCu>) {
   const { id, chon } = input;
   if (chon === 'CAT') return cat(tx, userId, ngay, now, { id });
   const date = chon === 'HOM_NAY' ? ngay : input.ngay ?? doiNgay(ngay, 1);
   if (chon === 'DE_SAU' && date <= ngay) throw new BadRequestError('Hãy chọn một ngày sau hôm nay');
-  const doi = await tx.dashboardTask.updateMany({ where: { ...locCu(userId, ngay), id },
-    data: { date, scope: 'today', postponedCount: { increment: 1 } } });
-  if (!doi.count) throw new NotFoundError('Không tìm thấy việc cũ');
-  return viec(await tx.dashboardTask.findFirstOrThrow({ where: { id, userId }, include: kemViec(userId) }));
+  const cu = await tx.dashboardTask.findFirst({ where: { ...locCu(userId, ngay), id } });
+  if (!cu) throw new NotFoundError('Không tìm thấy việc cũ');
+  return viec(await tx.dashboardTask.update({ where: { id, userId, archivedAt: null, done: false },
+    data: { date, scope: 'today', batDauAt: gioViec(date, timezone, undefined, cu), postponedCount: { increment: 1 } },
+    include: kemViec(userId) }), timezone);
 }

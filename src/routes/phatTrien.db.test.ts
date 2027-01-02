@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import type { AddressInfo } from 'node:net';
 import type { PrismaClient } from '@prisma/client';
-import { doiNgay, MUI_GIO, ngayDiaPhuong } from '../services/phatTrien/ngay.js';
+import { doiNgay, gioDiaPhuong, lucDiaPhuong, MUI_GIO, ngayDiaPhuong, thuHai } from '../services/phatTrien/ngay.js';
 
 describe('Phiên bản của mình · HTTP và PostgreSQL', { skip: process.env.WORK_DB_TEST !== '1' }, () => {
   let prisma: PrismaClient, server: import('node:http').Server, base: string;
@@ -58,6 +58,135 @@ describe('Phiên bản của mình · HTTP và PostgreSQL', { skip: process.env.
     await prisma.wallet.deleteMany({ where });
     await prisma.user.deleteMany({ where: { id: { in: users } } });
     await prisma.$disconnect();
+  });
+
+  it('lịch 7 ngày gộp lớp, thi, việc học và việc lặp, không ghi bản dự kiến', async () => {
+    const a = await tao(), b = await tao(), userId = a.id;
+    const tu = doiNgay(thuHai(hn()), 7), den = doiNgay(tu, 6), ngay = doiNgay(tu, 1);
+    const lop = { userId, subject: 'SWP391', classCode: 'SE2072-NET', weekday: 3, startTime: '08:00', endTime: '09:30' };
+    const { id: scheduleId } = await prisma.classSchedule.create({ data: lop });
+    await prisma.classSchedule.createMany({ data: [
+      { ...lop, subject: 'Hết kỳ', endDate: new Date(tu) },
+      { ...lop, subject: 'Chưa tới', startDate: new Date(den) },
+      { ...lop, userId: b.id, subject: tag },
+    ] });
+    await prisma.classAttendance.createMany({ data: [
+      { userId, scheduleId, date: new Date(ngay), status: 'co' },
+      { userId, scheduleId, date: new Date(doiNgay(ngay, -7)), status: 'vang' },
+      { userId, scheduleId, date: new Date(doiNgay(ngay, -14)), status: 'phep' },
+    ] });
+    await prisma.lichThi.create({ data: { userId, ngay: new Date(ngay), monHoc: 'Thi', loai: 'PE', batDau: '09:30', ketThuc: '10:00' } });
+    const ky = await prisma.hocKy.create({ data: { userId, ten: 'Kỳ mới', batDau: new Date(tu) } });
+    const mon = await prisma.monHocKy.create({ data: { userId, hocKyId: ky.id, maMon: 'SWP391', ten: 'Dự án' } });
+    await prisma.nhiemVuHoc.create({ data: { userId, monId: mon.id, tuan: 1, loai: 'LAB', tieuDe: 'Lab',
+      hanChot: new Date(den), gioBatDau: lucDiaPhuong(ngay, '10:00', MUI_GIO) } });
+    const v = await goi(a, 'POST', '/viec', { date: tu, title: 'Đọc sách', batDau: '08:30', estimateMinutes: 30, repeat: 'daily' });
+    await goi(b, 'POST', '/viec', { date: tu, title: tag });
+    const url = '/lich?tu=' + den;
+    const l = await goi(a, 'GET', url);
+    assert.deepEqual([l.tu, l.den, l.ngay.length], [tu, den, 7]);
+    assert.deepEqual(l.nghi, [{ mon: 'SWP391', daVang: 1, conDuoc: 3 }]);
+    const [lopHoc, viec, thi, hoc] = l.ngay[1].muc;
+    assert.deepEqual([lopHoc.tieuDe, lopHoc.phu, lopHoc.trangThai], ['SWP391', 'SE2072-NET', 'CO']);
+    assert.deepEqual([viec.id, viec.batDau, viec.ketThuc], [v.id, '08:30', '09:00']);
+    assert.deepEqual([lopHoc, viec, thi, hoc].map(x => x.chongGio), [true, true, false, false]);
+    assert.deepEqual([thi.loai, hoc.loai, hoc.phu], ['THI', 'HOC_TAP', 'SWP391']);
+    assert.equal(l.ngay[1].muc.length, 4);
+    assert.equal(l.ngay.filter((n: any) => n.muc.some((m: any) => m.id === v.id && m.loai === 'VIEC')).length, 7);
+    assert.deepEqual(await goi(a, 'GET', url), l);
+    assert.equal(await prisma.dashboardTask.count({ where: { userId } }), 1);
+    assert.equal(await prisma.nhiemVuHoc.count({ where: { userId } }), 1);
+    assert.ok(!JSON.stringify(l).includes(tag));
+    assert.ok(!JSON.stringify(await goi(b, 'GET', url)).includes('SWP391'));
+    await goi(a, 'GET', '/lich?tu=2027-02-29', undefined, 400);
+    await goi(null, 'GET', url, undefined, 401);
+  });
+
+  it('giờ theo hồ sơ, đổi ngày giữ giờ, xoá giờ và kiểm chủ việc', async () => {
+    const a = await tao(), b = await tao();
+    await goi(a, 'PUT', '/ho-so', { timezone: 'America/New_York' });
+    const date = '2027-03-13';
+    const v = await goi(a, 'POST', '/viec', { date, title: tag, batDau: '23:30' });
+    const url = '/viec/' + v.id;
+    const luc = async () => (await prisma.dashboardTask.findUniqueOrThrow({ where: { id: v.id } })).batDauAt?.toISOString();
+    assert.equal(v.batDau, '23:30');
+    assert.equal(await luc(), '2027-03-14T04:30:00.000Z');
+    await goi(b, 'PATCH', url, { batDau: null }, 404);
+    await goi(a, 'PATCH', url, { date: '2027-03-14', batDau: '02:30' }, 400);
+    await goi(a, 'PATCH', url, { batDau: '24:00' }, 400);
+    assert.equal((await goi(a, 'PATCH', url, { date: '2027-03-14' })).batDau, '23:30');
+    assert.equal(await luc(), '2027-03-15T03:30:00.000Z');
+    assert.equal((await goi(a, 'PATCH', url, { batDau: null })).batDau, null);
+    assert.equal(await luc(), undefined);
+  });
+
+  it('hôm nay có lịch ngày mai, hạn từ -3 tới +7, tối đa 6 dòng và đếm riêng việc quá hạn lâu', async () => {
+    const a = await tao(), ngay = hn(), userId = a.id;
+    const taoHan = (le: number) => ({ userId, date: ngay, scope: 'today', title: String(le),
+      dueAt: lucDiaPhuong(doiNgay(ngay, le), '12:00', MUI_GIO) });
+    await prisma.dashboardTask.createMany({ data: [
+      ...[-90, -4, -3, 0, 7, 8].map(taoHan), { ...taoHan(-9), done: true }, { ...taoHan(-10), archivedAt: new Date() },
+    ] });
+    const v = await goi(a, 'POST', '/viec', { title: tag, date: doiNgay(ngay, 1), batDau: '07:00' });
+    const h = await goi(a, 'GET', '/hom-nay');
+    assert.deepEqual(h.sapHan.map((x: any) => x.con), [-3, 0, 7]);
+    assert.equal(h.viecCuKyTruoc, 2);
+    assert.equal(h.lich.ngayMai[0].id, v.id);
+    assert.equal(h.lich.homNay.length, 7);
+    assert.equal(typeof h.denLucNhinTuan, 'boolean');
+    await prisma.dashboardTask.createMany({ data: [1, 2, 3, 4].map(taoHan) });
+    assert.deepEqual((await goi(a, 'GET', '/hom-nay')).sapHan.map((x: any) => x.con), [-3, 0, 1, 2, 3, 4]);
+    assert.equal(await prisma.dashboardTask.count({ where: { userId } }), 13);
+  });
+
+  it('đánh giá tuần, giữ câu trả lời từng phần, đóng đồng thời chỉ tạo một việc cho thứ Hai tiếp', async () => {
+    const a = await tao(), b = await tao(), userId = a.id;
+    const tu = '2026-12-28', url = '/tuan/' + tu, doc = '/tuan?ngay=2027-01-01';
+    const task = { userId, scope: 'today', title: tag, date: tu };
+    await prisma.dashboardTask.createMany({ data: [
+      { ...task, done: true }, { ...task, date: '2027-01-01', postponedCount: 4 },
+      { ...task, date: '2026-12-27', done: true }, { ...task, userId: b.id, done: true },
+    ] });
+    const sk = { userId, title: tag, localDate: '2027-01-01', xp: 0, minutes: 15 };
+    await prisma.growthEvent.createMany({ data: [
+      { ...sk, sourceType: 'LANGUAGE', sourceKey: 'lang' }, { ...sk, sourceType: 'FOCUS', sourceKey: 'focus' },
+      { ...sk, sourceType: 'FOCUS', sourceKey: 'cu', revokedAt: new Date() },
+    ] });
+    await goi(a, 'PUT', '/tuan/2027-01-01', { dong: true }, 400);
+    await goi(a, 'PUT', url, { tuHao: tag, tuanSau: 'Làm lab' });
+    const h = await goi(a, 'GET', doc);
+    assert.deepEqual([h.tuan, h.den, h.dongLuc], [tu, '2027-01-03', null]);
+    assert.deepEqual(h.viec, { dat: 2, xong: 1, truoc: 1 });
+    assert.deepEqual([h.phutTapTrung, h.ngoaiNguPhut, h.ngayCoLam], [15, 15, 2]);
+    assert.deepEqual(h.lamTot, [tag]);
+    assert.equal(h.hayHoan[0].soLan, 4);
+    assert.equal(h.theoNgay.length, 7);
+    assert.equal(h.theoNgay[4].dat, 1);
+    assert.equal((await goi(b, 'GET', doc)).traLoi.tuHao, null);
+    const dong = () => goi(a, 'PUT', url, { dong: true, vuong: 'Bận', nhanXetClaude: 'Đã làm' });
+    const [mot, hai] = await Promise.all([dong(), dong()]);
+    assert.ok(mot.dongLuc);
+    assert.equal(mot.dongLuc, hai.dongLuc);
+    assert.deepEqual(mot.traLoi, { tuHao: tag, vuong: 'Bận', tuanSau: 'Làm lab' });
+    assert.equal(mot.nhanXetClaude, 'Đã làm');
+    const ds = await prisma.dashboardTask.findMany({ where: { userId, date: '2027-01-04' } });
+    assert.deepEqual(ds.map(v => [v.title, v.priority]), [['Làm lab', 3]]);
+  });
+
+  it('nhắc lịch chỉ nhận một lần và trả 404 khi gửi khoá của người khác', async () => {
+    const a = await tao(), b = await tao();
+    const now = new Date(), ngay = ngayDiaPhuong(now, MUI_GIO);
+    await goi(a, 'PUT', '/ho-so', { remindFrom: '00:00', remindTo: '00:00' });
+    const v = await goi(a, 'POST', '/viec', { title: tag, date: ngay, batDau: gioDiaPhuong(now, MUI_GIO), estimateMinutes: 60 });
+    const ds = await goi(a, 'GET', '/nhac-lich');
+    assert.equal(ds[0].id, v.id);
+    const nhan = (u: U, loi?: number) => goi(u, 'POST', '/nhac-lich/nhan', { khoa: ds[0].khoa }, loi);
+    await nhan(b, 404);
+    const kq = await Promise.all([nhan(a), nhan(a)]);
+    assert.equal(kq.filter(x => x.nhan).length, 1);
+    assert.deepEqual(await goi(a, 'GET', '/nhac-lich'), []);
+    assert.equal((await nhan(a)).nhan, false);
+    assert.deepEqual(await goi(a, 'GET', '/nhac'), []);
   });
 
   it('mục tiêu → mốc → việc, vòng và nhật ký, cất việc và xoá mục tiêu', async () => {

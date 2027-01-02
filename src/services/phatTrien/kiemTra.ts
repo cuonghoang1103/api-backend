@@ -33,12 +33,18 @@ export const ngayNay = z.object({ energy: z.number().int().min(1).max(3).nullish
   learned: z.string().max(4000).nullish(), closed: z.boolean().optional() }).strict();
 
 export const viec = z.object({
+  batDau: gio.nullish(),
   title: chu(500), date: ngay.optional(), priority: z.number().int().min(0).max(3).optional(),
   repeat: z.enum(['none', 'daily', 'weekly', 'monthly']).optional(), dueAt: moc.nullish(), remindAt: moc.nullish(),
   goalId: id.nullish(), milestoneId: id.nullish(), noteId: id.nullish(), category: category.nullish(), ...ngonNgu,
   linkUrl: link.nullish(), linkLabel: chu(600).nullish(), estimateMinutes: id.max(1440).nullish(),
   note: z.string().max(5000).nullish(),
   activityKey: chu(120).regex(/^(?:(?:lesson|study):[1-9]\d{0,9}|lang:[\w:.-]{1,104})$/).nullish(),
+}).strict();
+export const tuan = z.object({
+  tuHao: z.string().max(4000).nullish(), vuong: z.string().max(4000).nullish(),
+  tuanSau: chu(500).nullish(), nhanXetClaude: z.string().max(10000).nullish(),
+  dong: z.boolean().optional(),
 }).strict();
 export const mucTieu = z.object({ title, why: z.string().max(4000).nullish(), category, categoryName: chu(60).nullish(),
   horizon: z.enum(['DREAM', 'LONG', 'SHORT']), ...ngonNgu, status: z.enum(['ACTIVE', 'PAUSED', 'DONE', 'DROPPED']).optional(),

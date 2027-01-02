@@ -1,4 +1,4 @@
-import { todayIso } from '../../utils/dashboard.js';
+import { scopeDate, todayIso } from '../../utils/dashboard.js';
 
 export const MUI_GIO = 'Asia/Ho_Chi_Minh';
 const MS = 86_400_000;
@@ -20,6 +20,26 @@ export function gioDiaPhuong(luc: Date, timezone: string) {
 // Chỉ cộng số ngày trên nhãn lịch, không cộng 24 giờ vào thời điểm địa phương.
 export const doiNgay = (ngay: string, so: number) => todayIso(new Date(Date.parse(ngay) + so * MS));
 export const cachNgay = (tu: string, den: string) => (Date.parse(den) - Date.parse(tu)) / MS;
+export const thuHai = (ngay: string) => scopeDate('week', new Date(ngay));
+
+// Thử độ lệch ở hai đầu ngày để chọn lần đầu khi đồng hồ lùi.
+// Giờ bị bỏ qua lúc chuyển mùa không có thời điểm tương ứng.
+export function lucDiaPhuong(ngay: string, gio: string, timezone: string) {
+  const muc = Date.parse(ngay + 'T' + gio + ':00Z');
+  for (const le of [-MS, MS]) {
+    const mau = new Date(muc + le);
+    const nhan = ngayDiaPhuong(mau, timezone) + 'T' + gioDiaPhuong(mau, timezone) + ':00Z';
+    const luc = new Date(muc + +mau - Date.parse(nhan));
+    if (ngayDiaPhuong(luc, timezone) === ngay && gioDiaPhuong(luc, timezone) === gio) return luc;
+  }
+  return null;
+}
+
+export function tuanCanNhin(ngay: string, gio: string) {
+  const tu = thuHai(ngay);
+  if (ngay === tu) return doiNgay(tu, -7);
+  return ngay === doiNgay(tu, 6) && gio >= '18:00' ? tu : null;
+}
 
 // Tìm thời điểm đầu tiên của ngày, kể cả nơi đổi giờ mùa hè lúc nửa đêm.
 export function dauNgay(ngay: string, timezone: string) {

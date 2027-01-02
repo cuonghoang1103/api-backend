@@ -1,9 +1,10 @@
 import type { DashboardTask, GrowthProfile, Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
-import { scopeDate, type TaskScope } from '../../utils/dashboard.js';
+import { scopeDate } from '../../utils/dashboard.js';
 import { khiTichXong } from '../dashboard/chamCong.js';
-import { dauNgay, doiNgay, ngayDiaPhuong } from './ngay.js';
+import { dauNgay, doiNgay, gioDiaPhuong, lucDiaPhuong, MUI_GIO, ngayDiaPhuong } from './ngay.js';
+import { kyLap } from './lichLuat.js';
 import { chup } from './nhanVat.js';
 import { khoaViec } from './luat.js';
 import { docMuc, ghiSo, khoaHoSo, suKien, type Tx } from './soDiem.js';
@@ -14,10 +15,19 @@ export const kemViec = (userId: number) => ({
 });
 type DayDu = Prisma.DashboardTaskGetPayload<{ include: ReturnType<typeof kemViec> }>;
 
-export function viec(t: DayDu) {
+export function gioViec(date: string, timezone: string, batDau?: string | null, cu?: DashboardTask) {
+  if (batDau === undefined && (!cu?.batDauAt || cu.date === date)) return undefined;
+  if (batDau === null) return null;
+  const luc = lucDiaPhuong(date, batDau ?? gioDiaPhuong(cu!.batDauAt!, timezone), timezone);
+  if (!luc) throw new BadRequestError('Giờ bắt đầu không tồn tại trong ngày này');
+  return luc;
+}
+
+export function viec(t: DayDu, timezone: string) {
   const { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, growthNoteId: noteId,
     linkUrl, linkLabel, estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt } = t;
   return { id, title, done, date, dueAt, priority, repeat, goalId, milestoneId, noteId, linkUrl, linkLabel,
+    batDau: t.batDauAt ? gioDiaPhuong(t.batDauAt, timezone) : null,
     estimateMinutes, postponedCount, focusStartedAt, focusMinutes, remindAt, note, con, completedAt,
     category: t.category ?? t.goal?.category ?? null, categoryName: t.goal?.categoryName ?? null,
     language: t.language ?? t.goal?.language ?? null, skill: t.skill ?? t.goal?.skill ?? null, goalTitle: t.goal?.title ?? null };
@@ -60,33 +70,33 @@ export async function vong(tx: Tx, p: GrowthProfile, ngay: string) {
 
 // Chuyển quyền lặp từ bản cũ sang bản mới trong cùng giao dịch.
 // Hai tab cùng thấy bản cũ nhưng chỉ một tab tắt được repeat.
-export async function sinhViecLap(userId: number, homNayClient: string, client?: Tx) {
+export async function sinhViecLap(userId: number, homNayClient: string, client?: Tx, timezone?: string) {
   const sinh = async (tx: Tx) => {
-    const moc = new Date(homNayClient);
     const cho = await tx.dashboardTask.findMany({
       where: { userId, archivedAt: null, repeat: { not: 'none' }, date: { lt: homNayClient } },
       orderBy: { id: 'asc' },
     });
     for (const v of cho) {
-      const scopeLap = v.scope === 'today'
-        ? v.repeat === 'weekly' ? 'week' : v.repeat === 'monthly' ? 'month' : 'today'
-        : v.scope as TaskScope;
-      const kyNay = scopeDate(scopeLap, moc);
-      if (v.date >= kyNay) continue;
+      const date = kyLap(v, homNayClient);
+      if (!date) continue;
       const doi = await tx.dashboardTask.updateMany({
         where: { userId, id: v.id, repeat: v.repeat, date: v.date, archivedAt: null }, data: { repeat: 'none' },
       });
       if (!doi.count) continue;
       const { scope, title, exp, activityType, note, priority, repeat, sortOrder, doKho, phutLam, goalId,
         milestoneId, growthNoteId, category, language, skill, linkUrl, linkLabel, activityKey, estimateMinutes } = v;
-      const date = scope === 'today' ? homNayClient : kyNay;
       const daCo = await tx.dashboardTask.findFirst({
         where: { userId, scope, date, title, goalId, milestoneId, growthNoteId, archivedAt: null },
         select: { id: true },
       });
       if (daCo) continue;
+      let batDauAt = null;
+      if (v.batDauAt) {
+        timezone ??= (await tx.growthProfile.findUnique({ where: { userId } }))?.timezone ?? MUI_GIO;
+        batDauAt = lucDiaPhuong(date, gioDiaPhuong(v.batDauAt, timezone), timezone);
+      }
       await tx.dashboardTask.create({ data: { userId, scope, date, title, exp, activityType,
-        note, priority, repeat, sortOrder, doKho, phutLam, goalId, milestoneId, growthNoteId, category,
+        note, priority, repeat, sortOrder, doKho, phutLam, batDauAt, goalId, milestoneId, growthNoteId, category,
         language, skill, linkUrl, linkLabel, activityKey, estimateMinutes } });
     }
   };
@@ -123,7 +133,7 @@ export async function hoanTatViec(tx: Tx, userId: number, id: number, xong: bool
     uyTin = await khiTichXong(userId, truoc, now, tx);
   }
   const task = await layViec(tx, userId, id);
-  const v = viec(task);
+  const v = viec(task, p.timezone);
   const sourceKey = khoaViec(id, task.activityKey, localDate);
   let event = null;
   if (doi && xong) {

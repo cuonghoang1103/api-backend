@@ -269,6 +269,7 @@ model User {
   growthNotes           GrowthNote[]
   growthEvents          GrowthEvent[]
   growthDays            GrowthDay[]
+  growthWeeks           GrowthWeek[]
   growthLetters         GrowthLetter[]
   dashboardCelebrations DashboardCelebration[]
   dashboardUyTinLog     DashboardUyTinLog[]
@@ -19461,6 +19462,21 @@ model GrowthDay {
 
   @@id([userId, localDate])
   @@map("growth_days")
+}
+
+model GrowthWeek {
+  userId         Int       @map("user_id")
+  weekStart      String    @map("week_start") @db.VarChar(10)
+  tuHao          String?   @map("tu_hao") @db.Text
+  vuong          String?   @db.Text
+  tuanSau        String?   @map("tuan_sau") @db.VarChar(500)
+  nhanXetClaude  String?   @map("nhan_xet_claude") @db.Text
+  closedAt       DateTime? @map("closed_at") @db.Timestamptz(3)
+  nhacDaPhat     Json      @default("[]") @map("nhac_da_phat") @db.JsonB
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, weekStart])
+  @@map("growth_weeks")
 }
 
 model GrowthLetter {

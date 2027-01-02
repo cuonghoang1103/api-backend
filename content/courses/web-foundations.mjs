@@ -28,6 +28,7 @@ import s13 from './web-foundations/s13-testing.mjs';
 import s14 from './web-foundations/s14-ship.mjs';
 import s15 from './web-foundations/s15-browser-internals.mjs';
 import { duAn } from './web-foundations/_du-an/index.mjs';
+import { GIANG } from './web-foundations/giang/index.mjs'; // phần "học theo slide" của chương 15 đặt ngay đầu bài
 
 export default {
   category: { slug: 'frontend', name: 'Frontend', icon: 'Layout', sortOrder: 2 },
@@ -70,7 +71,7 @@ export default {
     s13,
     s14,
     s15,
-  ],
+  ].map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
   // Dự án xuyên suốt khoá — hợp đồng docs/du-an-hop-dong.md §1 (đề tài, mốc, tiêu chí tự chọn, bảo vệ).
   duAn,
 };

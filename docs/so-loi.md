@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 02/01/2027 — Web — Khoá học — lời giảng slide chèn câu đệm lặp lại (WEB-160)
+- **Triệu chứng:** 30 bài slide mới (Bảo mật web chương 8–11, Linux chương 17 và 20, Nền tảng web chương 15) có 19–36 % câu tiếng Việt lặp nguyên văn, lời tiếng Anh chép lại chữ trên slide. Phát hiện trước khi lên web.
+- **Nguyên nhân:** phép kiểm đòi tối thiểu 60 chữ mỗi trang nên người soạn thêm câu đệm cho đủ; lúc duyệt chỉ xem hình, không đọc lời giảng.
+- **Cách sửa** (commit cùng mục này): viết lại 541 cặp lời giảng, bỏ mức chữ tối thiểu; `scripts/kiem-slide-{sec,lx,wf}.test.mjs` chặn câu lặp trong chương và lời chép tiêu đề.
+- **Ảnh hưởng:** chưa có người học nào thấy; SWP391 chương 0 và 7 còn khoảng 5 %, đang sửa.
+- **Bài học:** đặt mức tối thiểu về độ dài là mời câu rỗng. Duyệt bài giảng phải đọc lời, không chỉ xem hình.
+
+### 02/01/2027 — Web — Khoá học — bài mẫu dùng tên miền thư thật của trường (WEB-161)
+- **Triệu chứng:** địa chỉ thư của nhân vật mẫu ở 9 khoá và 10 gói mã mẫu dùng tên miền thật, có thể trùng người thật.
+- **Nguyên nhân:** luật "người mẫu hư cấu" chỉ nói tới tên, chưa nói tới tên miền.
+- **Cách sửa** (commit cùng mục này và `9adfd78eb`): đổi sang `demo.local` (cùng độ dài nên không lệch bảng, không đổi số byte), chạy lại mã mẫu và sửa một mã rút gọn sinh từ băm địa chỉ.
+- **Ảnh hưởng:** các bài đang phát vẫn còn tới lần lên web kế tiếp; NestJS, TypeScript, Spring Boot, Testing, Git và Code Lab chưa đổi.
+- **Bài học:** dữ liệu mẫu dùng `.local`, `.example`, `.invalid`. Đổi dữ liệu mẫu thì phải chạy lại, kết quả băm đổi theo.
+
 ### 02/01/2027 — Web — 23 khoá học — bài bảo chạy tệp mà web không cho tải (WEB-159)
 
 - **Triệu chứng:** khoảng 950 bài ghi lệnh kiểu `node chay/<bài>/<tệp>`, người học không có tệp đó nên không làm theo được.
